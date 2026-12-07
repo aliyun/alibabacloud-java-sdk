@@ -32,7 +32,7 @@ public class ListWorkspaceCrossAccountAcrConfigsResponseBody extends TeaModel {
     public java.util.List<ListWorkspaceCrossAccountAcrConfigsResponseBodyItems> items;
 
     /**
-     * <p>Returns the default page size of 20 if maxResults is omitted or set to 0 in the request.</p>
+     * <p>The actual number of items per page. If maxResults is omitted or set to 0 in the request, the default page size of 20 is returned.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -52,7 +52,7 @@ public class ListWorkspaceCrossAccountAcrConfigsResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The pagination token for the next page. This parameter is empty for the last page.</p>
+     * <p>The cursor for the next page. Empty for the last page.</p>
      * 
      * <strong>example:</strong>
      * <p>opaque-cursor</p>
@@ -81,7 +81,7 @@ public class ListWorkspaceCrossAccountAcrConfigsResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The total number of configurations that match the current query conditions.</p>
+     * <p>The total number of configurations matched under the current query conditions.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -169,7 +169,7 @@ public class ListWorkspaceCrossAccountAcrConfigsResponseBody extends TeaModel {
 
     public static class ListWorkspaceCrossAccountAcrConfigsResponseBodyItems extends TeaModel {
         /**
-         * <p>The ACR Enterprise Edition instance ID of the account to which the image belongs. The instance is in the same region as the current workspace.</p>
+         * <p>The ACR Enterprise instance ID of the account to which the image belongs. The instance is in the same region as the current workspace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -199,7 +199,7 @@ public class ListWorkspaceCrossAccountAcrConfigsResponseBody extends TeaModel {
         public String pullRoleArn;
 
         /**
-         * <p>The number of agents in the current workspace that use this instance in at least one running version. The count is deduplicated by agent ID and includes agents that pull images directly or use the cache.</p>
+         * <p>The number of agents that use this instance in at least one running version within the current workspace. The count is deduplicated by agentId and includes agents with direct pull and cache enabled.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -98,7 +98,16 @@ public class CreateWorkspaceRequest extends TeaModel {
 
     public static class CreateWorkspaceRequestBodyNetworkConfiguration extends TeaModel {
         /**
-         * <p>Specifies whether to allow public egress access from the platform. Default value: true. This parameter only controls whether the latest versions of managed and custom agents use the public egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.</p>
+         * <p>Specifies whether to enable private ingress access. If enabled, a VPC must be bound. If not specified, the default value is false.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("privateIngressEnabled")
+        public Boolean privateIngressEnabled;
+
+        /**
+         * <p>Specifies whether to allow public egress access from the platform. If not specified, the default value is true. This parameter only controls whether the latest versions of managed and custom agents use the platform public egress. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -107,7 +116,7 @@ public class CreateWorkspaceRequest extends TeaModel {
         public Boolean publicEgressEnabled;
 
         /**
-         * <p>Specifies whether to allow public ingress access. Default value: true. If set to false, the public ingress for all agent endpoints in the workspace is disabled. If set back to true, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter. If this parameter is set to false, the workspace VPC must be enabled.</p>
+         * <p>Specifies whether to allow public ingress access. If not specified, the default value is true. If set to false, the public ingress for all agent endpoints in the workspace is disabled. If set to true again, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter. If set to false, the workspace VPC must be enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -116,7 +125,7 @@ public class CreateWorkspaceRequest extends TeaModel {
         public Boolean publicIngressEnabled;
 
         /**
-         * <p>The VPC network configuration of the user.</p>
+         * <p>The user VPC network configuration.</p>
          */
         @NameInMap("vpc")
         public CreateWorkspaceRequestBodyNetworkConfigurationVpc vpc;
@@ -124,6 +133,14 @@ public class CreateWorkspaceRequest extends TeaModel {
         public static CreateWorkspaceRequestBodyNetworkConfiguration build(java.util.Map<String, ?> map) throws Exception {
             CreateWorkspaceRequestBodyNetworkConfiguration self = new CreateWorkspaceRequestBodyNetworkConfiguration();
             return TeaModel.build(map, self);
+        }
+
+        public CreateWorkspaceRequestBodyNetworkConfiguration setPrivateIngressEnabled(Boolean privateIngressEnabled) {
+            this.privateIngressEnabled = privateIngressEnabled;
+            return this;
+        }
+        public Boolean getPrivateIngressEnabled() {
+            return this.privateIngressEnabled;
         }
 
         public CreateWorkspaceRequestBodyNetworkConfiguration setPublicEgressEnabled(Boolean publicEgressEnabled) {
@@ -154,7 +171,7 @@ public class CreateWorkspaceRequest extends TeaModel {
 
     public static class CreateWorkspaceRequestBody extends TeaModel {
         /**
-         * <p>If specified, the workspace is directly bound to this AgentSpace, and a new one is not created. The CMS workspace to which it belongs is determined by the server reverse lookup result, and CmsWorkspace does not need to be verified. When the workspace is deleted, it is only unbound, and the AgentSpace is not deleted. It must match the current account and region, and the associated CMS workspace must be found through reverse lookup. Otherwise, InvalidParameter is returned.</p>
+         * <p>If specified, the workspace is directly bound to this AgentSpace, and a new one is not created. The CMS workspace it belongs to is determined by the server reverse lookup result, and CmsWorkspace validation is not required. When the workspace is deleted, it is only unbound, and the AgentSpace is not deleted. The value must match the current account and region, and the reverse lookup must find the associated CMS workspace. Otherwise, InvalidParameter is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>my-agent-space</p>
@@ -163,7 +180,7 @@ public class CreateWorkspaceRequest extends TeaModel {
         public String agentSpace;
 
         /**
-         * <p>If specified, the workspace is bound to this CMS workspace, and the platform does not create a new one. When the workspace is deleted, it is only unbound, and the CMS workspace is not deleted. The CMS workspace must match the current account and region. Otherwise, InvalidParameter is returned.</p>
+         * <p>If specified, the workspace is bound to this CMS workspace, and the platform does not create a new one. When the workspace is deleted, it is only unbound, and the CMS workspace is not deleted. The value must match the current account and region. Otherwise, InvalidParameter is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>my-cms-workspace</p>
@@ -188,7 +205,7 @@ public class CreateWorkspaceRequest extends TeaModel {
         public CreateWorkspaceRequestBodyNetworkConfiguration networkConfiguration;
 
         /**
-         * <p>The optional JSON string for the workspace skill security scan policy. If omitted, the existing compatibility behavior is maintained.</p>
+         * <p>The optional JSON string of the workspace skill security scan policy. If omitted, the existing compatibility behavior is maintained.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;enabled&quot;:false,&quot;minBlockRiskLevel&quot;:&quot;medium&quot;,&quot;maxSkipRatio&quot;:0.8}</p>
@@ -197,7 +214,7 @@ public class CreateWorkspaceRequest extends TeaModel {
         public String scanPolicy;
 
         /**
-         * <p>The storage type of the workspace. PLATFORM indicates platform-managed storage. PRIVATE indicates user private OSS storage.</p>
+         * <p>The workspace storage type. PLATFORM indicates platform-managed storage, and PRIVATE indicates user-owned private OSS storage.</p>
          * 
          * <strong>example:</strong>
          * <p>PRIVATE</p>

@@ -14,7 +14,7 @@ public class ListWorkspaceCrossAccountAcrConfigAgentsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The cursor returned from the previous page. Omit this parameter for the first page and use the same query conditions for subsequent pages.</p>
+     * <p>The cursor returned from the previous page. Omit this parameter for the first page, and use the same query conditions for the next page.</p>
      * 
      * <strong>example:</strong>
      * <p>opaque-cursor</p>

@@ -15,7 +15,7 @@ public class CreateWorkspaceCrossAccountAcrConfigResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The saved cross-account Container Registry configuration for the workspace.</p>
+     * <p>The saved cross-account ACR configuration for the workspace.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("data")
@@ -126,7 +126,7 @@ public class CreateWorkspaceCrossAccountAcrConfigResponseBody extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>The Container Registry instance name.</p>
+         * <p>The ACR instance name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -146,7 +146,7 @@ public class CreateWorkspaceCrossAccountAcrConfigResponseBody extends TeaModel {
         public String pullRoleArn;
 
         /**
-         * <p>The number of agents that use this instance and have at least one running version in the current workspace. The count is deduplicated by agentId and includes agents that pull images directly and agents with caching enabled.</p>
+         * <p>The number of agents that use this instance and have at least one running version in the current workspace. The count is deduplicated by agentId and includes agents that pull images directly and agents that have caching enabled.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

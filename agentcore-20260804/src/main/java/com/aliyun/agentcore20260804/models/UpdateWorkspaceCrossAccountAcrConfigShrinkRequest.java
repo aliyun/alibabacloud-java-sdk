@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateWorkspaceCrossAccountAcrConfigShrinkRequest extends TeaModel {
     /**
-     * <p>Specify the new RAM pull role ARN and pass the impactToken obtained when the user confirms the list of associated agents. This credential must be provided even if the list is empty.</p>
+     * <p>Specifies the new RAM pull role ARN and the impactToken obtained when the user confirms the list of associated agents. This credential is required even if the list is empty.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("body")

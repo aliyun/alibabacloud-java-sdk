@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateWorkspaceShrinkRequest extends TeaModel {
     /**
-     * <p>The request body for updating a workspace.</p>
+     * <p>The update workspace request body.</p>
      */
     @NameInMap("body")
     public String bodyShrink;

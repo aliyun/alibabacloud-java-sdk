@@ -166,6 +166,15 @@ public class UpdateWorkspaceResponseBody extends TeaModel {
 
     public static class UpdateWorkspaceResponseBodyDataNetworkConfiguration extends TeaModel {
         /**
+         * <p>The configuration value of the private ingress switch.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("privateIngressEnabled")
+        public Boolean privateIngressEnabled;
+
+        /**
          * <p>Returns the target configuration value. Updating indicates that the change is still in progress, and UpdateFailed indicates that the current change failed. This parameter only controls whether the latest versions of managed and custom agents use the public egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.</p>
          * 
          * <strong>example:</strong>
@@ -175,7 +184,7 @@ public class UpdateWorkspaceResponseBody extends TeaModel {
         public Boolean publicEgressEnabled;
 
         /**
-         * <p>Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. When disabled, the public ingress for all agent endpoints in the workspace is closed, and the original public ingress is restored when re-enabled. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter.</p>
+         * <p>Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. After this parameter is disabled, the public ingress of all agent endpoints in the workspace is disabled. After it is re-enabled, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -184,7 +193,7 @@ public class UpdateWorkspaceResponseBody extends TeaModel {
         public Boolean publicIngressEnabled;
 
         /**
-         * <p>The VPC network configuration of the user.</p>
+         * <p>The user VPC network configuration.</p>
          */
         @NameInMap("vpc")
         public UpdateWorkspaceResponseBodyDataNetworkConfigurationVpc vpc;
@@ -192,6 +201,14 @@ public class UpdateWorkspaceResponseBody extends TeaModel {
         public static UpdateWorkspaceResponseBodyDataNetworkConfiguration build(java.util.Map<String, ?> map) throws Exception {
             UpdateWorkspaceResponseBodyDataNetworkConfiguration self = new UpdateWorkspaceResponseBodyDataNetworkConfiguration();
             return TeaModel.build(map, self);
+        }
+
+        public UpdateWorkspaceResponseBodyDataNetworkConfiguration setPrivateIngressEnabled(Boolean privateIngressEnabled) {
+            this.privateIngressEnabled = privateIngressEnabled;
+            return this;
+        }
+        public Boolean getPrivateIngressEnabled() {
+            return this.privateIngressEnabled;
         }
 
         public UpdateWorkspaceResponseBodyDataNetworkConfiguration setPublicEgressEnabled(Boolean publicEgressEnabled) {
@@ -222,7 +239,7 @@ public class UpdateWorkspaceResponseBody extends TeaModel {
 
     public static class UpdateWorkspaceResponseBodyData extends TeaModel {
         /**
-         * <p>The authorization status of OSS storage.</p>
+         * <p>The OSS storage authorization status.</p>
          * 
          * <strong>example:</strong>
          * <p>AUTHORIZED</p>
@@ -255,7 +272,7 @@ public class UpdateWorkspaceResponseBody extends TeaModel {
         public UpdateWorkspaceResponseBodyDataNetworkConfiguration networkConfiguration;
 
         /**
-         * <p>The ID of the region where the workspace resides.</p>
+         * <p>The region ID of the workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>

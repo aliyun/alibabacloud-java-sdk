@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateWorkspaceCrossAccountAcrConfigShrinkRequest extends TeaModel {
     /**
-     * <p>The ACR Enterprise instance ID and RAM pull role ARN of the account that owns the image, which are shared with the current workspace.</p>
+     * <p>Specifies the ACR Enterprise instance ID and RAM pull role ARN of the account that owns the image for shared use in the current workspace.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("body")

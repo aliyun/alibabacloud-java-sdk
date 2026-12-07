@@ -15,7 +15,7 @@ public class UpdateWorkspaceCrossAccountAcrConfigResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The saved cross-account ACR configuration of the workspace.</p>
+     * <p>The saved cross-account ACR configuration for the workspace.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("data")

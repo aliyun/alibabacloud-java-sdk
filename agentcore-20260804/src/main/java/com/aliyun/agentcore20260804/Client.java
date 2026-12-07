@@ -98,6 +98,80 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>Returns itemized results synchronously for up to eight files. If directories are included or the number of items exceeds eight, the operation returns a 202 status code and a task ID. A directory includes all its descendants.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes multiple agent files or directories.</p>
+     * 
+     * @param tmpReq BatchDeleteAgentFilesRequest
+     * @param headers BatchDeleteAgentFilesHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return BatchDeleteAgentFilesResponse
+     */
+    public BatchDeleteAgentFilesResponse batchDeleteAgentFilesWithOptions(String workspaceId, String agentId, BatchDeleteAgentFilesRequest tmpReq, BatchDeleteAgentFilesHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        BatchDeleteAgentFilesShrinkRequest request = new BatchDeleteAgentFilesShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.body)) {
+            request.bodyShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.body, "body", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.serviceEndpointId)) {
+            query.put("serviceEndpointId", request.serviceEndpointId);
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.bodyShrink)) {
+            body.put("body", request.bodyShrink);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.idempotencyKey)) {
+            realHeaders.put("Idempotency-Key", com.aliyun.teautil.Common.toJSONString(headers.idempotencyKey));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "BatchDeleteAgentFiles"),
+            new TeaPair("version", "2026-08-04"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/workspaces/" + com.aliyun.openapiutil.Client.getEncodeParam(workspaceId) + "/agents/" + com.aliyun.openapiutil.Client.getEncodeParam(agentId) + "/file-space/actions/batch-delete"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new BatchDeleteAgentFilesResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Returns itemized results synchronously for up to eight files. If directories are included or the number of items exceeds eight, the operation returns a 202 status code and a task ID. A directory includes all its descendants.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes multiple agent files or directories.</p>
+     * 
+     * @param request BatchDeleteAgentFilesRequest
+     * @return BatchDeleteAgentFilesResponse
+     */
+    public BatchDeleteAgentFilesResponse batchDeleteAgentFiles(String workspaceId, String agentId, BatchDeleteAgentFilesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        BatchDeleteAgentFilesHeaders headers = new BatchDeleteAgentFilesHeaders();
+        return this.batchDeleteAgentFilesWithOptions(workspaceId, agentId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Deletes models from a specified workspace in batches. If any model is in use, the entire batch request fails.</p>
      * 
      * <b>summary</b> : 
@@ -348,6 +422,124 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>Stops a specified upload session. Returns 200 if the session is already stopped, 202 if the cancellation is in progress, and 409 if a final submission conflict occurs.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Stops an agent file upload.</p>
+     * 
+     * @param request CancelAgentFileUploadRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CancelAgentFileUploadResponse
+     */
+    public CancelAgentFileUploadResponse cancelAgentFileUploadWithOptions(String workspaceId, String agentId, String uploadId, CancelAgentFileUploadRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.serviceEndpointId)) {
+            query.put("serviceEndpointId", request.serviceEndpointId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CancelAgentFileUpload"),
+            new TeaPair("version", "2026-08-04"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/workspaces/" + com.aliyun.openapiutil.Client.getEncodeParam(workspaceId) + "/agents/" + com.aliyun.openapiutil.Client.getEncodeParam(agentId) + "/file-space/uploads/" + com.aliyun.openapiutil.Client.getEncodeParam(uploadId) + "/cancel"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CancelAgentFileUploadResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Stops a specified upload session. Returns 200 if the session is already stopped, 202 if the cancellation is in progress, and 409 if a final submission conflict occurs.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Stops an agent file upload.</p>
+     * 
+     * @param request CancelAgentFileUploadRequest
+     * @return CancelAgentFileUploadResponse
+     */
+    public CancelAgentFileUploadResponse cancelAgentFileUpload(String workspaceId, String agentId, String uploadId, CancelAgentFileUploadRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.cancelAgentFileUploadWithOptions(workspaceId, agentId, uploadId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Verifies the staged files in the current session and processes the publish request, returning 202 and the original task ID.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Submits an agent file upload.</p>
+     * 
+     * @param tmpReq CommitAgentFileUploadRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CommitAgentFileUploadResponse
+     */
+    public CommitAgentFileUploadResponse commitAgentFileUploadWithOptions(String workspaceId, String agentId, String uploadId, CommitAgentFileUploadRequest tmpReq, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        CommitAgentFileUploadShrinkRequest request = new CommitAgentFileUploadShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.body)) {
+            request.bodyShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.body, "body", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.serviceEndpointId)) {
+            query.put("serviceEndpointId", request.serviceEndpointId);
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.bodyShrink)) {
+            body.put("body", request.bodyShrink);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CommitAgentFileUpload"),
+            new TeaPair("version", "2026-08-04"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/workspaces/" + com.aliyun.openapiutil.Client.getEncodeParam(workspaceId) + "/agents/" + com.aliyun.openapiutil.Client.getEncodeParam(agentId) + "/file-space/uploads/" + com.aliyun.openapiutil.Client.getEncodeParam(uploadId) + "/commit"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CommitAgentFileUploadResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Verifies the staged files in the current session and processes the publish request, returning 202 and the original task ID.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Submits an agent file upload.</p>
+     * 
+     * @param request CommitAgentFileUploadRequest
+     * @return CommitAgentFileUploadResponse
+     */
+    public CommitAgentFileUploadResponse commitAgentFileUpload(String workspaceId, String agentId, String uploadId, CommitAgentFileUploadRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.commitAgentFileUploadWithOptions(workspaceId, agentId, uploadId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, an actual size of 1 byte to 50 MiB, and the content type. By using the metadata and chunking configuration saved during acceptance, the system enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that remains the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the system resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.</p>
      * 
      * <b>summary</b> : 
@@ -456,6 +648,219 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.convertMcpToFreeEditWithOptions(workspaceId, mcpServerId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Creates a subdirectory in the selected parent directory.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates an agent file directory.</p>
+     * 
+     * @param tmpReq CreateAgentDirectoryRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateAgentDirectoryResponse
+     */
+    public CreateAgentDirectoryResponse createAgentDirectoryWithOptions(String workspaceId, String agentId, CreateAgentDirectoryRequest tmpReq, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        CreateAgentDirectoryShrinkRequest request = new CreateAgentDirectoryShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.body)) {
+            request.bodyShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.body, "body", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.serviceEndpointId)) {
+            query.put("serviceEndpointId", request.serviceEndpointId);
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.bodyShrink)) {
+            body.put("body", request.bodyShrink);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateAgentDirectory"),
+            new TeaPair("version", "2026-08-04"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/workspaces/" + com.aliyun.openapiutil.Client.getEncodeParam(workspaceId) + "/agents/" + com.aliyun.openapiutil.Client.getEncodeParam(agentId) + "/file-space/directories"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateAgentDirectoryResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Creates a subdirectory in the selected parent directory.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates an agent file directory.</p>
+     * 
+     * @param request CreateAgentDirectoryRequest
+     * @return CreateAgentDirectoryResponse
+     */
+    public CreateAgentDirectoryResponse createAgentDirectory(String workspaceId, String agentId, CreateAgentDirectoryRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.createAgentDirectoryWithOptions(workspaceId, agentId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Returns the download URL directly for a single file. Returns a 202 status code and an archive task ID for a directory or multiple selections.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Requests the download of agent files.</p>
+     * 
+     * @param tmpReq CreateAgentFileDownloadRequest
+     * @param headers CreateAgentFileDownloadHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateAgentFileDownloadResponse
+     */
+    public CreateAgentFileDownloadResponse createAgentFileDownloadWithOptions(String workspaceId, String agentId, CreateAgentFileDownloadRequest tmpReq, CreateAgentFileDownloadHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        CreateAgentFileDownloadShrinkRequest request = new CreateAgentFileDownloadShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.body)) {
+            request.bodyShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.body, "body", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.serviceEndpointId)) {
+            query.put("serviceEndpointId", request.serviceEndpointId);
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.bodyShrink)) {
+            body.put("body", request.bodyShrink);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.idempotencyKey)) {
+            realHeaders.put("Idempotency-Key", com.aliyun.teautil.Common.toJSONString(headers.idempotencyKey));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateAgentFileDownload"),
+            new TeaPair("version", "2026-08-04"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/workspaces/" + com.aliyun.openapiutil.Client.getEncodeParam(workspaceId) + "/agents/" + com.aliyun.openapiutil.Client.getEncodeParam(agentId) + "/file-space/downloads"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateAgentFileDownloadResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Returns the download URL directly for a single file. Returns a 202 status code and an archive task ID for a directory or multiple selections.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Requests the download of agent files.</p>
+     * 
+     * @param request CreateAgentFileDownloadRequest
+     * @return CreateAgentFileDownloadResponse
+     */
+    public CreateAgentFileDownloadResponse createAgentFileDownload(String workspaceId, String agentId, CreateAgentFileDownloadRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        CreateAgentFileDownloadHeaders headers = new CreateAgentFileDownloadHeaders();
+        return this.createAgentFileDownloadWithOptions(workspaceId, agentId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>After the entire batch is successfully validated and pre-allocated, returns an independent upload session, task, and temporary upload credentials for each file.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Initiates an agent file upload.</p>
+     * 
+     * @param tmpReq CreateAgentFileUploadRequest
+     * @param headers CreateAgentFileUploadHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateAgentFileUploadResponse
+     */
+    public CreateAgentFileUploadResponse createAgentFileUploadWithOptions(String workspaceId, String agentId, CreateAgentFileUploadRequest tmpReq, CreateAgentFileUploadHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        CreateAgentFileUploadShrinkRequest request = new CreateAgentFileUploadShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.body)) {
+            request.bodyShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.body, "body", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.serviceEndpointId)) {
+            query.put("serviceEndpointId", request.serviceEndpointId);
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.bodyShrink)) {
+            body.put("body", request.bodyShrink);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.idempotencyKey)) {
+            realHeaders.put("Idempotency-Key", com.aliyun.teautil.Common.toJSONString(headers.idempotencyKey));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateAgentFileUpload"),
+            new TeaPair("version", "2026-08-04"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/workspaces/" + com.aliyun.openapiutil.Client.getEncodeParam(workspaceId) + "/agents/" + com.aliyun.openapiutil.Client.getEncodeParam(agentId) + "/file-space/uploads"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateAgentFileUploadResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>After the entire batch is successfully validated and pre-allocated, returns an independent upload session, task, and temporary upload credentials for each file.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Initiates an agent file upload.</p>
+     * 
+     * @param request CreateAgentFileUploadRequest
+     * @return CreateAgentFileUploadResponse
+     */
+    public CreateAgentFileUploadResponse createAgentFileUpload(String workspaceId, String agentId, CreateAgentFileUploadRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        CreateAgentFileUploadHeaders headers = new CreateAgentFileUploadHeaders();
+        return this.createAgentFileUploadWithOptions(workspaceId, agentId, request, headers, runtime);
     }
 
     /**
@@ -2816,11 +3221,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates an AgentCore workspace as a resource scope to organize agents, models, MCP services, and collaboration configurations.
+     * <p>Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.
      * After the workspace is created, you can use the returned workspace ID to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace">GetWorkspace</a> to query the details, and then manage agents and associated resources in the workspace. For network configuration fields and their dependencies, see the request parameters table.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates an AgentCore workspace as a resource scope to organize agents, models, MCP services, and collaboration configurations.</p>
+     * <p>Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.</p>
      * 
      * @param tmpReq CreateWorkspaceRequest
      * @param headers map
@@ -2866,11 +3271,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates an AgentCore workspace as a resource scope to organize agents, models, MCP services, and collaboration configurations.
+     * <p>Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.
      * After the workspace is created, you can use the returned workspace ID to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace">GetWorkspace</a> to query the details, and then manage agents and associated resources in the workspace. For network configuration fields and their dependencies, see the request parameters table.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates an AgentCore workspace as a resource scope to organize agents, models, MCP services, and collaboration configurations.</p>
+     * <p>Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.</p>
      * 
      * @param request CreateWorkspaceRequest
      * @return CreateWorkspaceResponse
@@ -3044,6 +3449,80 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.deleteAccessApplicationWithOptions(workspaceId, applicationId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Deleting a directory includes all its descendants. Synchronous completion returns itemized results, while asynchronous processing returns a 202 status code and a task ID.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes an agent file or directory.</p>
+     * 
+     * @param tmpReq DeleteAgentFilesRequest
+     * @param headers DeleteAgentFilesHeaders
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteAgentFilesResponse
+     */
+    public DeleteAgentFilesResponse deleteAgentFilesWithOptions(String workspaceId, String agentId, DeleteAgentFilesRequest tmpReq, DeleteAgentFilesHeaders headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        DeleteAgentFilesShrinkRequest request = new DeleteAgentFilesShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.body)) {
+            request.bodyShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.body, "body", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.serviceEndpointId)) {
+            query.put("serviceEndpointId", request.serviceEndpointId);
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.bodyShrink)) {
+            body.put("body", request.bodyShrink);
+        }
+
+        java.util.Map<String, String> realHeaders = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(headers.commonHeaders)) {
+            realHeaders = headers.commonHeaders;
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(headers.idempotencyKey)) {
+            realHeaders.put("Idempotency-Key", com.aliyun.teautil.Common.toJSONString(headers.idempotencyKey));
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", realHeaders),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteAgentFiles"),
+            new TeaPair("version", "2026-08-04"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/workspaces/" + com.aliyun.openapiutil.Client.getEncodeParam(workspaceId) + "/agents/" + com.aliyun.openapiutil.Client.getEncodeParam(agentId) + "/file-space/deletions"),
+            new TeaPair("method", "DELETE"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteAgentFilesResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Deleting a directory includes all its descendants. Synchronous completion returns itemized results, while asynchronous processing returns a 202 status code and a task ID.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes an agent file or directory.</p>
+     * 
+     * @param request DeleteAgentFilesRequest
+     * @return DeleteAgentFilesResponse
+     */
+    public DeleteAgentFilesResponse deleteAgentFiles(String workspaceId, String agentId, DeleteAgentFilesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        DeleteAgentFilesHeaders headers = new DeleteAgentFilesHeaders();
+        return this.deleteAgentFilesWithOptions(workspaceId, agentId, request, headers, runtime);
     }
 
     /**
@@ -4493,7 +4972,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before deletion, the system rechecks running versions, submitted versions that still depend on the configuration, ongoing deployments, release operations, or cache replication tasks. If dependencies exist, the corresponding conflicts are returned. A successful operation removes only the configuration of the current workspace.</p>
+     * <p>Before deletion, the system rechecks running versions, submitted versions that still depend on the configuration, in-flight deployments, release operations, or cache replication tasks. If dependencies exist, corresponding conflicts are returned. Upon success, only the configuration of the current workspace is removed.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes the shared pull configuration of the current workspace for a specified ACR instance.</p>
@@ -4524,7 +5003,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before deletion, the system rechecks running versions, submitted versions that still depend on the configuration, ongoing deployments, release operations, or cache replication tasks. If dependencies exist, the corresponding conflicts are returned. A successful operation removes only the configuration of the current workspace.</p>
+     * <p>Before deletion, the system rechecks running versions, submitted versions that still depend on the configuration, in-flight deployments, release operations, or cache replication tasks. If dependencies exist, corresponding conflicts are returned. Upon success, only the configuration of the current workspace is removed.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes the shared pull configuration of the current workspace for a specified ACR instance.</p>
@@ -5228,6 +5707,169 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.getAgentCodePackageUploadUrlWithOptions(workspaceId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Returns the text of the specified file and indicates whether the content is truncated.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Previews the text file of an agent.</p>
+     * 
+     * @param request GetAgentFilePreviewRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetAgentFilePreviewResponse
+     */
+    public GetAgentFilePreviewResponse getAgentFilePreviewWithOptions(String workspaceId, String agentId, GetAgentFilePreviewRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.path)) {
+            query.put("path", request.path);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.serviceEndpointId)) {
+            query.put("serviceEndpointId", request.serviceEndpointId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetAgentFilePreview"),
+            new TeaPair("version", "2026-08-04"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/workspaces/" + com.aliyun.openapiutil.Client.getEncodeParam(workspaceId) + "/agents/" + com.aliyun.openapiutil.Client.getEncodeParam(agentId) + "/file-space/preview"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetAgentFilePreviewResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Returns the text of the specified file and indicates whether the content is truncated.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Previews the text file of an agent.</p>
+     * 
+     * @param request GetAgentFilePreviewRequest
+     * @return GetAgentFilePreviewResponse
+     */
+    public GetAgentFilePreviewResponse getAgentFilePreview(String workspaceId, String agentId, GetAgentFilePreviewRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getAgentFilePreviewWithOptions(workspaceId, agentId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Returns the upload progress, archive download URL, or item-by-item deletion results based on the task type.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries an agent file task.</p>
+     * 
+     * @param request GetAgentFileTaskRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetAgentFileTaskResponse
+     */
+    public GetAgentFileTaskResponse getAgentFileTaskWithOptions(String workspaceId, String agentId, String taskId, GetAgentFileTaskRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.serviceEndpointId)) {
+            query.put("serviceEndpointId", request.serviceEndpointId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetAgentFileTask"),
+            new TeaPair("version", "2026-08-04"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/workspaces/" + com.aliyun.openapiutil.Client.getEncodeParam(workspaceId) + "/agents/" + com.aliyun.openapiutil.Client.getEncodeParam(agentId) + "/file-space/tasks/" + com.aliyun.openapiutil.Client.getEncodeParam(taskId) + ""),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetAgentFileTaskResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Returns the upload progress, archive download URL, or item-by-item deletion results based on the task type.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries an agent file task.</p>
+     * 
+     * @param request GetAgentFileTaskRequest
+     * @return GetAgentFileTaskResponse
+     */
+    public GetAgentFileTaskResponse getAgentFileTask(String workspaceId, String agentId, String taskId, GetAgentFileTaskRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getAgentFileTaskWithOptions(workspaceId, agentId, taskId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Retrieves the latest capacity snapshot, reserved bytes, and currently allowed operations.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the file space usage of an agent.</p>
+     * 
+     * @param request GetAgentFileUsageRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetAgentFileUsageResponse
+     */
+    public GetAgentFileUsageResponse getAgentFileUsageWithOptions(String workspaceId, String agentId, GetAgentFileUsageRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.serviceEndpointId)) {
+            query.put("serviceEndpointId", request.serviceEndpointId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetAgentFileUsage"),
+            new TeaPair("version", "2026-08-04"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/workspaces/" + com.aliyun.openapiutil.Client.getEncodeParam(workspaceId) + "/agents/" + com.aliyun.openapiutil.Client.getEncodeParam(agentId) + "/file-space/usage"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetAgentFileUsageResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Retrieves the latest capacity snapshot, reserved bytes, and currently allowed operations.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the file space usage of an agent.</p>
+     * 
+     * @param request GetAgentFileUsageRequest
+     * @return GetAgentFileUsageResponse
+     */
+    public GetAgentFileUsageResponse getAgentFileUsage(String workspaceId, String agentId, GetAgentFileUsageRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getAgentFileUsageWithOptions(workspaceId, agentId, request, headers, runtime);
     }
 
     /**
@@ -8391,6 +9033,83 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>Lists only the direct children of the specified directory and returns the total number of filtered items.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Lists the file directory of an agent.</p>
+     * 
+     * @param request ListAgentFileEntriesRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListAgentFileEntriesResponse
+     */
+    public ListAgentFileEntriesResponse listAgentFileEntriesWithOptions(String workspaceId, String agentId, ListAgentFileEntriesRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.directory)) {
+            query.put("directory", request.directory);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.keyword)) {
+            query.put("keyword", request.keyword);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.kind)) {
+            query.put("kind", request.kind);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("maxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("nextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.serviceEndpointId)) {
+            query.put("serviceEndpointId", request.serviceEndpointId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.skip)) {
+            query.put("skip", request.skip);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListAgentFileEntries"),
+            new TeaPair("version", "2026-08-04"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/workspaces/" + com.aliyun.openapiutil.Client.getEncodeParam(workspaceId) + "/agents/" + com.aliyun.openapiutil.Client.getEncodeParam(agentId) + "/file-space/entries"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListAgentFileEntriesResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Lists only the direct children of the specified directory and returns the total number of filtered items.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Lists the file directory of an agent.</p>
+     * 
+     * @param request ListAgentFileEntriesRequest
+     * @return ListAgentFileEntriesResponse
+     */
+    public ListAgentFileEntriesResponse listAgentFileEntries(String workspaceId, String agentId, ListAgentFileEntriesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listAgentFileEntriesWithOptions(workspaceId, agentId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Queries the IM channels of a specified agent.</p>
      * 
      * <b>summary</b> : 
@@ -11237,7 +11956,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Calculates statistics based on running versions, deduplicates the results by agentId, stably sorts them, and paginates the output. The current role, complete set, and pagination cursor correspond to the same snapshot.</p>
+     * <p>Collects statistics based on running versions, deduplicates by agentId, stably sorts, and then paginates the results. The current role, complete set, and pagination cursor correspond to the same snapshot.</p>
      * 
      * <b>summary</b> : 
      * <p>Lists the agents in the current workspace that have running versions using the instance. Each agent is returned only once.</p>
@@ -11278,7 +11997,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Calculates statistics based on running versions, deduplicates the results by agentId, stably sorts them, and paginates the output. The current role, complete set, and pagination cursor correspond to the same snapshot.</p>
+     * <p>Collects statistics based on running versions, deduplicates by agentId, stably sorts, and then paginates the results. The current role, complete set, and pagination cursor correspond to the same snapshot.</p>
      * 
      * <b>summary</b> : 
      * <p>Lists the agents in the current workspace that have running versions using the instance. Each agent is returned only once.</p>
@@ -11294,10 +12013,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Searches the current workspace by instance name, instance ID, or role ARN, filters all matching items, and then paginates the results.</p>
+     * <p>Searches the current workspace by instance name, ID, or role ARN, filters all matching items, and then paginates the results.</p>
      * 
      * <b>summary</b> : 
-     * <p>Performs a paging query on the cross-account ACR Enterprise Edition instances and their pull roles configured for the current workspace.</p>
+     * <p>Performs a paged query to retrieve the cross-account ACR Enterprise instances and their pull roles configured in the current workspace with paging.</p>
      * 
      * @param request ListWorkspaceCrossAccountAcrConfigsRequest
      * @param headers map
@@ -11339,10 +12058,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Searches the current workspace by instance name, instance ID, or role ARN, filters all matching items, and then paginates the results.</p>
+     * <p>Searches the current workspace by instance name, ID, or role ARN, filters all matching items, and then paginates the results.</p>
      * 
      * <b>summary</b> : 
-     * <p>Performs a paging query on the cross-account ACR Enterprise Edition instances and their pull roles configured for the current workspace.</p>
+     * <p>Performs a paged query to retrieve the cross-account ACR Enterprise instances and their pull roles configured in the current workspace with paging.</p>
      * 
      * @param request ListWorkspaceCrossAccountAcrConfigsRequest
      * @return ListWorkspaceCrossAccountAcrConfigsResponse
@@ -11355,16 +12074,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paged query of workspaces accessible to the current account for selecting a workspace or viewing a workspace overview.</p>
+     * <p>Queries the workspaces accessible to the current account by using paging for workspace selection or workspace overview.</p>
      * <ul>
-     * <li>Use <code>nameLike</code> for fuzzy filtering by name.</li>
-     * <li>Use <code>maxResults</code> to configure the Settings for the number of entries per page. If this parameter is omitted or set to <code>0</code>, the default value is 20.</li>
-     * <li>Use <code>nextToken</code> to query the next page during paging, or use <code>skip</code> to skip a specified number of workspaces.
-     * The list is arranged by creation order. By default, deleted workspaces with the <code>Deleted</code> status are not returned.</li>
+     * <li>Use <code>nameLike</code> to filter workspaces by name using fuzzy match.</li>
+     * <li>Use <code>maxResults</code> to set the number of entries per page. If this parameter is omitted or set to <code>0</code>, the default value is 20.</li>
+     * <li>Use <code>nextToken</code> to query the next page, or use <code>skip</code> to skip a specified number of workspaces.
+     * The list is sorted by creation time. By default, deleted workspaces with the <code>Deleted</code> status are not returned.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Performs a paged query of workspaces under the current tenant. By default, the list does not return soft-deleted records with the Deleted status, and the server performs stable sorting of the results by creation order during paging.</p>
+     * <p>Queries the workspaces under the current tenant by using paging. By default, the list does not return soft-deleted records with the Deleted status, and the results are stably sorted by the server in creation order.</p>
      * 
      * @param request ListWorkspacesRequest
      * @param headers map
@@ -11406,16 +12125,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paged query of workspaces accessible to the current account for selecting a workspace or viewing a workspace overview.</p>
+     * <p>Queries the workspaces accessible to the current account by using paging for workspace selection or workspace overview.</p>
      * <ul>
-     * <li>Use <code>nameLike</code> for fuzzy filtering by name.</li>
-     * <li>Use <code>maxResults</code> to configure the Settings for the number of entries per page. If this parameter is omitted or set to <code>0</code>, the default value is 20.</li>
-     * <li>Use <code>nextToken</code> to query the next page during paging, or use <code>skip</code> to skip a specified number of workspaces.
-     * The list is arranged by creation order. By default, deleted workspaces with the <code>Deleted</code> status are not returned.</li>
+     * <li>Use <code>nameLike</code> to filter workspaces by name using fuzzy match.</li>
+     * <li>Use <code>maxResults</code> to set the number of entries per page. If this parameter is omitted or set to <code>0</code>, the default value is 20.</li>
+     * <li>Use <code>nextToken</code> to query the next page, or use <code>skip</code> to skip a specified number of workspaces.
+     * The list is sorted by creation time. By default, deleted workspaces with the <code>Deleted</code> status are not returned.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Performs a paged query of workspaces under the current tenant. By default, the list does not return soft-deleted records with the Deleted status, and the server performs stable sorting of the results by creation order during paging.</p>
+     * <p>Queries the workspaces under the current tenant by using paging. By default, the list does not return soft-deleted records with the Deleted status, and the results are stably sorted by the server in creation order.</p>
      * 
      * @param request ListWorkspacesRequest
      * @return ListWorkspacesResponse
@@ -11938,6 +12657,59 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.redraftSkillVersionWithOptions(workspaceId, skillName, skillVersion, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Returns HTTP 202 and a refresh ID. Use the capacity query API to retrieve the refresh results.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Refreshes the file space usage of an agent.</p>
+     * 
+     * @param request RefreshAgentFileUsageRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return RefreshAgentFileUsageResponse
+     */
+    public RefreshAgentFileUsageResponse refreshAgentFileUsageWithOptions(String workspaceId, String agentId, RefreshAgentFileUsageRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.serviceEndpointId)) {
+            query.put("serviceEndpointId", request.serviceEndpointId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "RefreshAgentFileUsage"),
+            new TeaPair("version", "2026-08-04"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/workspaces/" + com.aliyun.openapiutil.Client.getEncodeParam(workspaceId) + "/agents/" + com.aliyun.openapiutil.Client.getEncodeParam(agentId) + "/file-space/usage/refresh"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new RefreshAgentFileUsageResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Returns HTTP 202 and a refresh ID. Use the capacity query API to retrieve the refresh results.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Refreshes the file space usage of an agent.</p>
+     * 
+     * @param request RefreshAgentFileUsageRequest
+     * @return RefreshAgentFileUsageResponse
+     */
+    public RefreshAgentFileUsageResponse refreshAgentFileUsage(String workspaceId, String agentId, RefreshAgentFileUsageRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.refreshAgentFileUsageWithOptions(workspaceId, agentId, request, headers, runtime);
     }
 
     /**
@@ -15074,10 +15846,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Modifies the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents. The workspace must be in the <code>Initialized</code> state. To enable VPC networking, set <code>Enabled</code> in the network configuration to <code>true</code> and provide both <code>VpcId</code> and at least one <code>VSwitchIds</code>.</p>
+     * <p>Modifies the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents.
+     * The workspace must be in the <code>Initialized</code> state. To enable VPC networking, set <code>Enabled</code> in the network configuration to <code>true</code> and provide both <code>VpcId</code> and at least one <code>VSwitchIds</code>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. The Status, TenantId, and RegionId fields are maintained by the server and cannot be modified through this operation.</p>
+     * <p>Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. Status, TenantId, and RegionId are maintained by the server and cannot be modified through this operation.</p>
      * 
      * @param tmpReq UpdateWorkspaceRequest
      * @param headers map
@@ -15123,10 +15896,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Modifies the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents. The workspace must be in the <code>Initialized</code> state. To enable VPC networking, set <code>Enabled</code> in the network configuration to <code>true</code> and provide both <code>VpcId</code> and at least one <code>VSwitchIds</code>.</p>
+     * <p>Modifies the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents.
+     * The workspace must be in the <code>Initialized</code> state. To enable VPC networking, set <code>Enabled</code> in the network configuration to <code>true</code> and provide both <code>VpcId</code> and at least one <code>VSwitchIds</code>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. The Status, TenantId, and RegionId fields are maintained by the server and cannot be modified through this operation.</p>
+     * <p>Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. Status, TenantId, and RegionId are maintained by the server and cannot be modified through this operation.</p>
      * 
      * @param request UpdateWorkspaceRequest
      * @return UpdateWorkspaceResponse
@@ -15139,10 +15913,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Validates that the target role can access the instance. During write operations, it atomically verifies the role revision and the complete set of agent IDs corresponding to the impactToken. If either changes, a 409 error is returned and the effective role is retained. If both change, AcrConfigRoleChanged is returned with priority. After the role takes effect, subsequent pulls and newly created cache replication tasks use the new role. Existing replication tasks continue to use the role from their startup time, and the image digest of the agent version remains unchanged.</p>
+     * <p>Verifies that the target role can access the instance. During write operations, it atomically checks the role revision and the complete set of agent IDs corresponding to the impactToken. If either changes, a 409 error is returned and the effective role is retained. If both change, AcrConfigRoleChanged is returned with higher priority. After the role takes effect, subsequent pulls and newly created cache replication tasks use the new role. Existing replication tasks continue to use the role from their startup time, and the image digest of the agent version remains unchanged.</p>
      * 
      * <b>summary</b> : 
-     * <p>Replaces the pull role by using the confirmed list of associated agents. Reconfirmation is required if the role or the list changes.</p>
+     * <p>Replaces the pull role by using the confirmed list of associated agents. Re-confirmation is required if the role or the list changes.</p>
      * 
      * @param tmpReq UpdateWorkspaceCrossAccountAcrConfigRequest
      * @param headers map
@@ -15182,10 +15956,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Validates that the target role can access the instance. During write operations, it atomically verifies the role revision and the complete set of agent IDs corresponding to the impactToken. If either changes, a 409 error is returned and the effective role is retained. If both change, AcrConfigRoleChanged is returned with priority. After the role takes effect, subsequent pulls and newly created cache replication tasks use the new role. Existing replication tasks continue to use the role from their startup time, and the image digest of the agent version remains unchanged.</p>
+     * <p>Verifies that the target role can access the instance. During write operations, it atomically checks the role revision and the complete set of agent IDs corresponding to the impactToken. If either changes, a 409 error is returned and the effective role is retained. If both change, AcrConfigRoleChanged is returned with higher priority. After the role takes effect, subsequent pulls and newly created cache replication tasks use the new role. Existing replication tasks continue to use the role from their startup time, and the image digest of the agent version remains unchanged.</p>
      * 
      * <b>summary</b> : 
-     * <p>Replaces the pull role by using the confirmed list of associated agents. Reconfirmation is required if the role or the list changes.</p>
+     * <p>Replaces the pull role by using the confirmed list of associated agents. Re-confirmation is required if the role or the list changes.</p>
      * 
      * @param request UpdateWorkspaceCrossAccountAcrConfigRequest
      * @return UpdateWorkspaceCrossAccountAcrConfigResponse
