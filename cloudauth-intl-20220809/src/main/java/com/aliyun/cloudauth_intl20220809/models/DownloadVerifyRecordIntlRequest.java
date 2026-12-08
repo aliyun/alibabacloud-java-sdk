@@ -43,7 +43,7 @@ public class DownloadVerifyRecordIntlRequest extends TeaModel {
      * <p>The parameters for the export and download query task.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;productCode\&quot;:\&quot;FACE_LIVENESS\&quot;,\&quot;startDs\&quot;:\&quot;20251121\&quot;,\&quot;endDs\&quot;:\&quot;20251128\&quot;,\&quot;language\&quot;:\&quot;en\&quot;}</p>
+     * <p>{&quot;productCode&quot;:&quot;FACE_LIVENESS&quot;,&quot;startDs&quot;:&quot;20251121&quot;,&quot;endDs&quot;:&quot;20251128&quot;,&quot;language&quot;:&quot;en&quot;}</p>
      */
     @NameInMap("Param")
     public String param;

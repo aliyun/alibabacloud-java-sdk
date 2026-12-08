@@ -160,7 +160,7 @@ public class InitializeV2AdvanceRequest extends TeaModel {
      * <ul>
      * <li><p>N: No. This is the default value.</p>
      * </li>
-     * <li><p>Y: Yes. During the authentication process, a video of the user\&quot;s face scanning process (a 1- to 2-second video file) is collected and returned through the query operation.</p>
+     * <li><p>Y: Yes. During the authentication process, a video of the user&quot;s face scanning process (a 1- to 2-second video file) is collected and returned through the query operation.</p>
      * </li>
      * </ul>
      * <blockquote>
@@ -378,7 +378,7 @@ public class InitializeV2AdvanceRequest extends TeaModel {
      * <p>The Metainfo environment parameter, which must be obtained by using the client SDK.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;bioMetaInfo\&quot;:\&quot;4.1.0:2916352,0\&quot;,\&quot;deviceType\&quot;:\&quot;web\&quot;,\&quot;ua\&quot;:\&quot;Mozilla/5.0\&quot;}</p>
+     * <p>{&quot;bioMetaInfo&quot;:&quot;4.1.0:2916352,0&quot;,&quot;deviceType&quot;:&quot;web&quot;,&quot;ua&quot;:&quot;Mozilla/5.0&quot;}</p>
      */
     @NameInMap("MetaInfo")
     public String metaInfo;

@@ -10,8 +10,8 @@ public class DocOcrMaxRequest extends TeaModel {
      * <li><strong>T</strong>: Enabled.</li>
      * <li><strong>F</strong>: Not enabled (default).<blockquote>
      * <ul>
-     * <li><strong>Applicable identity document types</strong>: Chinese resident identity card (CHN01001) and Chinese mainland driver\&quot;s license (CHN02001).</li>
-     * <li><strong>Data transmission statement</strong>: Enabling this parameter indicates that you agree to transmit the user\&quot;s name and identity document number to an authoritative data source in the Chinese mainland for consistency verification.</li>
+     * <li><strong>Applicable identity document types</strong>: Chinese resident identity card (CHN01001) and Chinese mainland driver&quot;s license (CHN02001).</li>
+     * <li><strong>Data transmission statement</strong>: Enabling this parameter indicates that you agree to transmit the user&quot;s name and identity document number to an authoritative data source in the Chinese mainland for consistency verification.</li>
      * <li><strong>Performance impact</strong>: After this parameter is enabled, the API response time increases by about 1 to 2 seconds. Adjust the timeout settings accordingly.</li>
      * </ul>
      * </blockquote>

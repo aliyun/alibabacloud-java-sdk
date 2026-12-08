@@ -166,7 +166,7 @@ public class InitializeShrinkRequest extends TeaModel {
      * <ul>
      * <li><p>N: Not required. This is the default value.</p>
      * </li>
-     * <li><p>Y: A video of the user\&quot;s face scanning process (a 1 to 2-second video file) is captured during the authentication process and returned through the query API.</p>
+     * <li><p>Y: A video of the user&quot;s face scanning process (a 1 to 2-second video file) is captured during the authentication process and returned through the query API.</p>
      * </li>
      * </ul>
      * <blockquote>
@@ -381,7 +381,7 @@ public class InitializeShrinkRequest extends TeaModel {
      * <p>The MetaInfo environment parameter, which must be obtained through the client SDK.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;bioMetaInfo\&quot;:\&quot;4.1.0:2916352,0\&quot;,\&quot;deviceType\&quot;:\&quot;web\&quot;,\&quot;ua\&quot;:\&quot;Mozilla/5.0 (Macintosh</p>
+     * <p>{&quot;bioMetaInfo&quot;:&quot;4.1.0:2916352,0&quot;,&quot;deviceType&quot;:&quot;web&quot;,&quot;ua&quot;:&quot;Mozilla/5.0 (Macintosh</p>
      */
     @NameInMap("MetaInfo")
     public String metaInfo;
