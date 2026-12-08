@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListGlobalDesktopRuleRelResponseBody extends TeaModel {
     /**
-     * <p>The execution result.</p>
+     * <p>The result code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -74,7 +74,7 @@ public class ListGlobalDesktopRuleRelResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The total number of queried entries.</p>
+     * <p>The total number of entries returned.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -170,7 +170,7 @@ public class ListGlobalDesktopRuleRelResponseBody extends TeaModel {
         public String bindStatus;
 
         /**
-         * <p>Indicates whether the cloud desktop is operable.</p>
+         * <p>Indicates whether the cloud desktop can be operated.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

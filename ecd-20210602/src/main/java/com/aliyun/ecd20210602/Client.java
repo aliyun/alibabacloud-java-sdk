@@ -465,7 +465,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of skills.</p>
+     * <p>Queries the list of skills.</p>
      * 
      * @param request ListSkillsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -517,7 +517,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of skills.</p>
+     * <p>Queries the list of skills.</p>
      * 
      * @param request ListSkillsRequest
      * @return ListSkillsResponse
