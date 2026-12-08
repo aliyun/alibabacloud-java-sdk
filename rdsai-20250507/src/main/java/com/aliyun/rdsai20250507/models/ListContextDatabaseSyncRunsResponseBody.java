@@ -47,7 +47,7 @@ public class ListContextDatabaseSyncRunsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      */
     @NameInMap("Success")
     public Boolean success;
@@ -170,7 +170,7 @@ public class ListContextDatabaseSyncRunsResponseBody extends TeaModel {
         public Integer unchanged;
 
         /**
-         * <p>The number of accepted uploads.</p>
+         * <p>The number of accepted items.</p>
          * 
          * <strong>example:</strong>
          * <p>12</p>
@@ -304,6 +304,12 @@ public class ListContextDatabaseSyncRunsResponseBody extends TeaModel {
         public String finishedAt;
 
         /**
+         * <p>Specifies whether this run is a forced resynchronization. Runs created before the forced resynchronization feature was released return false.</p>
+         */
+        @NameInMap("Force")
+        public Boolean force;
+
+        /**
          * <p>The configuration version number of the import job.</p>
          * 
          * <strong>example:</strong>
@@ -343,7 +349,7 @@ public class ListContextDatabaseSyncRunsResponseBody extends TeaModel {
          * <p>The latest error message.</p>
          * 
          * <strong>example:</strong>
-         * <p>Data source authorization has expired</p>
+         * <p>The data source authorization has expired</p>
          */
         @NameInMap("LastError")
         public String lastError;
@@ -457,6 +463,14 @@ public class ListContextDatabaseSyncRunsResponseBody extends TeaModel {
             return this.finishedAt;
         }
 
+        public ListContextDatabaseSyncRunsResponseBodyDataRuns setForce(Boolean force) {
+            this.force = force;
+            return this;
+        }
+        public Boolean getForce() {
+            return this.force;
+        }
+
         public ListContextDatabaseSyncRunsResponseBodyDataRuns setJobConfigVersion(Integer jobConfigVersion) {
             this.jobConfigVersion = jobConfigVersion;
             return this;
@@ -565,7 +579,7 @@ public class ListContextDatabaseSyncRunsResponseBody extends TeaModel {
 
     public static class ListContextDatabaseSyncRunsResponseBodyData extends TeaModel {
         /**
-         * <p>The page number. Pages start from 1.</p>
+         * <p>The page number, starting from 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateScheduledTaskResponseBody extends TeaModel {
     /**
-     * <p>The response message.</p>
+     * <p>The returned message.</p>
      * 
      * <strong>example:</strong>
      * <p>Scheduled inspection task created successfully</p>
@@ -32,7 +32,7 @@ public class CreateScheduledTaskResponseBody extends TeaModel {
     public String scheduledId;
 
     /**
-     * <p>The request result.</p>
+     * <p>Indicates whether the request was successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

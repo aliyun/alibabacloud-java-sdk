@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyInstanceConfigResponseBody extends TeaModel {
     /**
-     * <p>The reserved parameter.</p>
+     * <p>A reserved parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>Reserved parameter</p>
@@ -13,6 +13,12 @@ public class ModifyInstanceConfigResponseBody extends TeaModel {
     @NameInMap("BranchName")
     public String branchName;
 
+    /**
+     * <p>The ID of the AI application instance.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>ra-supabase-8moov5lxba****</p>
+     */
     @NameInMap("InstanceName")
     public String instanceName;
 

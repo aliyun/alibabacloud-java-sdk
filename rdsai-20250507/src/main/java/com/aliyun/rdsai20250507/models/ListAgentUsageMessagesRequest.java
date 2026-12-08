@@ -15,7 +15,7 @@ public class ListAgentUsageMessagesRequest extends TeaModel {
     public String conversationId;
 
     /**
-     * <p>The cursor returned by the previous query.</p>
+     * <p>The NextCursor returned by the previous query.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-12-02T08:15:42|7f4a9b2c-63de-4e81-9a27-5cb8d103e6f2</p>
@@ -24,7 +24,7 @@ public class ListAgentUsageMessagesRequest extends TeaModel {
     public String cursor;
 
     /**
-     * <p>The number of entries per page. Valid values: 1 to 100. Default value: 50.</p>
+     * <p>The number of items per page. Valid values: 1 to 100. Default value: 50.</p>
      * 
      * <strong>example:</strong>
      * <p>50</p>

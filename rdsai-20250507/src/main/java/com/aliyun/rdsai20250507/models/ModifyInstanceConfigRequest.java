@@ -5,13 +5,16 @@ import com.aliyun.tea.*;
 
 public class ModifyInstanceConfigRequest extends TeaModel {
     /**
-     * <p>The reserved parameter.</p>
+     * <p>A reserved parameter.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>ra-branch-123456789012abcd</p>
      */
     @NameInMap("BranchName")
     public String branchName;
 
     /**
-     * <p>The idempotency parameter.</p>
+     * <p>The client token.</p>
      * 
      * <strong>example:</strong>
      * <p>ETnLKlblzczshOTUbOCz****</p>
@@ -20,7 +23,7 @@ public class ModifyInstanceConfigRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The name of the configuration item to modify. This parameter must be used together with ConfigValue.</p>
+     * <p>The name of the configuration item to be modified. This parameter must be used together with ConfigValue.</p>
      * 
      * <strong>example:</strong>
      * <p>eip、nat</p>
@@ -29,7 +32,7 @@ public class ModifyInstanceConfigRequest extends TeaModel {
     public String configName;
 
     /**
-     * <p>The value of the configuration item to modify. This parameter must be used together with ConfigName.</p>
+     * <p>The value of the configuration item to be modified. This parameter must be used together with ConfigName.</p>
      * 
      * <strong>example:</strong>
      * <p>on、off</p>

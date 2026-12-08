@@ -1327,16 +1327,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engine</h3>
+     * <h3>Applicable engines</h3>
      * <p>RDS PostgreSQL</p>
      * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Warning: This API operation incurs fees. Read the related feature documentation carefully before you perform this operation.
+     * <p>Warning: This API operation incurs fees. Read the related feature documentation carefully before proceeding.
      * <a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Creates a scheduled inspection configuration for batch instances.</p>
+     * <p>Creates a scheduled inspection configuration for multiple instances.</p>
      * 
      * @param request CreateScheduledTaskRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1412,16 +1412,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Applicable engine</h3>
+     * <h3>Applicable engines</h3>
      * <p>RDS PostgreSQL</p>
      * <h3>Related feature documentation</h3>
      * <blockquote>
-     * <p>Warning: This API operation incurs fees. Read the related feature documentation carefully before you perform this operation.
+     * <p>Warning: This API operation incurs fees. Read the related feature documentation carefully before proceeding.
      * <a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Creates a scheduled inspection configuration for batch instances.</p>
+     * <p>Creates a scheduled inspection configuration for multiple instances.</p>
      * 
      * @param request CreateScheduledTaskRequest
      * @return CreateScheduledTaskResponse
@@ -2265,7 +2265,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Applicable engines</h3>
      * <p>RDS Supabase</p>
      * <h3>Related feature documentation</h3>
      * <p><a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a></p>
@@ -2311,7 +2311,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Applicable engines</h3>
      * <p>RDS Supabase</p>
      * <h3>Related feature documentation</h3>
      * <p><a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a></p>
@@ -2641,10 +2641,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Supported engine</h3>
      * <p>ApsaraDB RDS for PostgreSQL</p>
-     * <h3>Related feature documentation</h3>
-     * <p><a href="https://help.aliyun.com/document_detail/2938735.html">ApsaraDB RDS Supabase</a></p>
+     * <h3>Related documentation</h3>
+     * <p><a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a></p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves the SSL configuration of an ApsaraDB RDS AI application instance.</p>
@@ -2687,10 +2687,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported engines</h3>
+     * <h3>Supported engine</h3>
      * <p>ApsaraDB RDS for PostgreSQL</p>
-     * <h3>Related feature documentation</h3>
-     * <p><a href="https://help.aliyun.com/document_detail/2938735.html">ApsaraDB RDS Supabase</a></p>
+     * <h3>Related documentation</h3>
+     * <p><a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a></p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves the SSL configuration of an ApsaraDB RDS AI application instance.</p>
@@ -3403,7 +3403,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the currently active plan for the AI assistant, or the free quota for the current month and available pay-as-you-go instances.</p>
+     * <p>Queries the active plan of the AI assistant, or the free quota and available pay-as-you-go instances for the current month.</p>
      * 
      * @param request GetAgentUsageEntitlementRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3428,7 +3428,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the currently active plan for the AI assistant, or the free quota for the current month and available pay-as-you-go instances.</p>
+     * <p>Queries the active plan of the AI assistant, or the free quota and available pay-as-you-go instances for the current month.</p>
      * 
      * @param request GetAgentUsageEntitlementRequest
      * @return GetAgentUsageEntitlementResponse
@@ -4797,7 +4797,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paged query to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis are aggregated each time you execute a node. Paging is supported.</p>
+     * <p>Queries the settled Credit usage aggregated by session with paging. Inspection and alert analysis are aggregated by each task execution.</p>
      * 
      * @param request ListAgentUsageConversationsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4849,7 +4849,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paged query to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis are aggregated each time you execute a node. Paging is supported.</p>
+     * <p>Queries the settled Credit usage aggregated by session with paging. Inspection and alert analysis are aggregated by each task execution.</p>
      * 
      * @param request ListAgentUsageConversationsRequest
      * @return ListAgentUsageConversationsResponse
@@ -4861,7 +4861,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the settled credit usage aggregated by message for a specified session by using paging.</p>
+     * <p>Performs a paging query to retrieve the settled credit usage aggregated by message in a specified session.</p>
      * 
      * @param request ListAgentUsageMessagesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4909,7 +4909,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the settled credit usage aggregated by message for a specified session by using paging.</p>
+     * <p>Performs a paging query to retrieve the settled credit usage aggregated by message in a specified session.</p>
      * 
      * @param request ListAgentUsageMessagesRequest
      * @return ListAgentUsageMessagesResponse
@@ -5611,11 +5611,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>By default, this operation returns paginated results. The Page and PageSize parameters are optional.
-     * The Data field in the response is returned as an array, and the Total field indicates the total number of items that meet the query conditions.</p>
+     * <p>The list API returns paginated results by default. Page and PageSize are optional parameters.
+     * The Data list field in the response is returned as an array, and Total indicates the total number of matching entries.</p>
      * 
      * <b>summary</b> : 
-     * <p>Lists the runs.</p>
+     * <p>Lists runs.</p>
      * 
      * @param request ListContextDatabaseSyncRunsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5659,11 +5659,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>By default, this operation returns paginated results. The Page and PageSize parameters are optional.
-     * The Data field in the response is returned as an array, and the Total field indicates the total number of items that meet the query conditions.</p>
+     * <p>The list API returns paginated results by default. Page and PageSize are optional parameters.
+     * The Data list field in the response is returned as an array, and Total indicates the total number of matching entries.</p>
      * 
      * <b>summary</b> : 
-     * <p>Lists the runs.</p>
+     * <p>Lists runs.</p>
      * 
      * @param request ListContextDatabaseSyncRunsRequest
      * @return ListContextDatabaseSyncRunsResponse
@@ -5675,7 +5675,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>List operations return paginated results by default. Page and PageSize are optional parameters. The Data list field in the response is returned as an array, and Total indicates the total number of entries that meet the conditions.</p>
+     * <p>Reads the discovered directory nodes of a data source and returns only the nodes that have not expired in the cache (StaleAt is empty). This operation does not trigger discovery. If nodes are missing or have expired, you must first call StartContextDatabaseSyncSourceDiscovery.
+     * If DiscoveryScope is set to full (default), a flat array of all discovered nodes in the entire data source is returned. The array is sorted by ParentKey, Title, and NodeKey. Pagination is not supported, and PageSize does not take effect.
+     * If DiscoveryScope is set to children, only the direct child nodes of the node specified by ParentKey are returned, sorted by Title and NodeKey. If ParentKey is omitted, the root level is queried. This parameter is ignored when DiscoveryScope is set to full. The children mode only supports PageSize (default: 200, minimum: 1, maximum: 1000). The Page parameter and cursors are not supported. If the number of nodes exceeds the limit, only the first PageSize nodes are returned.
+     * The Data field in the response is an array and does not contain a Total field. The Expanded field of a node indicates whether its direct child nodes have been expanded and discovered. ChildrenDiscoveredAt indicates the time when the most recent expansion and discovery was completed. If Expanded is false or the cache for the level is empty, you must first initiate a discovery task with DiscoveryScope set to children, and then re-read the level after the task is completed.</p>
      * 
      * <b>summary</b> : 
      * <p>Lists the discovered tree nodes for the data selection scope.</p>
@@ -5687,6 +5690,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ListContextDatabaseSyncSourceTreeNodesResponse listContextDatabaseSyncSourceTreeNodesWithOptions(ListContextDatabaseSyncSourceTreeNodesRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.discoveryScope)) {
+            query.put("DiscoveryScope", request.discoveryScope);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("PageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.parentKey)) {
+            query.put("ParentKey", request.parentKey);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.sourceId)) {
             query.put("SourceId", request.sourceId);
         }
@@ -5714,7 +5729,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>List operations return paginated results by default. Page and PageSize are optional parameters. The Data list field in the response is returned as an array, and Total indicates the total number of entries that meet the conditions.</p>
+     * <p>Reads the discovered directory nodes of a data source and returns only the nodes that have not expired in the cache (StaleAt is empty). This operation does not trigger discovery. If nodes are missing or have expired, you must first call StartContextDatabaseSyncSourceDiscovery.
+     * If DiscoveryScope is set to full (default), a flat array of all discovered nodes in the entire data source is returned. The array is sorted by ParentKey, Title, and NodeKey. Pagination is not supported, and PageSize does not take effect.
+     * If DiscoveryScope is set to children, only the direct child nodes of the node specified by ParentKey are returned, sorted by Title and NodeKey. If ParentKey is omitted, the root level is queried. This parameter is ignored when DiscoveryScope is set to full. The children mode only supports PageSize (default: 200, minimum: 1, maximum: 1000). The Page parameter and cursors are not supported. If the number of nodes exceeds the limit, only the first PageSize nodes are returned.
+     * The Data field in the response is an array and does not contain a Total field. The Expanded field of a node indicates whether its direct child nodes have been expanded and discovered. ChildrenDiscoveredAt indicates the time when the most recent expansion and discovery was completed. If Expanded is false or the cache for the level is empty, you must first initiate a discovery task with DiscoveryScope set to children, and then re-read the level after the task is completed.</p>
      * 
      * <b>summary</b> : 
      * <p>Lists the discovered tree nodes for the data selection scope.</p>
@@ -7608,7 +7626,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Write operations support idempotence by passing a ClientToken. If no ClientToken is provided, the backend generates one automatically.</p>
+     * <p>You can pass a ClientToken to ensure idempotence for write operations. If not provided, the backend automatically generates one.</p>
      * 
      * <b>summary</b> : 
      * <p>Manually triggers a run.</p>
@@ -7626,6 +7644,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
             query.put("DryRun", request.dryRun);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.force)) {
+            query.put("Force", request.force);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.jobId)) {
@@ -7655,7 +7677,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Write operations support idempotence by passing a ClientToken. If no ClientToken is provided, the backend generates one automatically.</p>
+     * <p>You can pass a ClientToken to ensure idempotence for write operations. If not provided, the backend automatically generates one.</p>
      * 
      * <b>summary</b> : 
      * <p>Manually triggers a run.</p>
@@ -7670,10 +7692,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Write operations support idempotence by passing a ClientToken. If no ClientToken is provided, the backend generates one automatically. Discovery is an asynchronous operation. The operation returns a discovery task identifier. Poll for results to retrieve SelectedNodeKeys.</p>
+     * <p>For write operations, you can pass ClientToken to ensure idempotency. If you do not pass this parameter, the backend automatically generates one.
+     * Discovery is an asynchronous operation. This operation only returns a TaskId. You must call GetContextDatabaseSyncDiscoveryTask to poll the State. After the task succeeds, call ListContextDatabaseSyncSourceTreeNodes to read the corresponding directory level.
+     * If DiscoveryScope is set to full (default), the entire data source is discovered, and the expansion depth is determined by the datasource config. If DiscoveryScope is set to children, only the direct child nodes of the node specified by ParentKey are discovered, with a fixed depth of 1. If ParentKey is omitted, the root level is used.
+     * Discovery tasks with overlapping scopes on the same data source are mutually exclusive. A full or root-level children task is mutually exclusive with any ongoing task. Two children tasks are also mutually exclusive if their nodes are ancestors or descendants of each other. In this case, a 409 error (ResourceAlreadyExists, resource status conflict) is returned. Non-overlapping sibling nodes can be discovered concurrently. If an ongoing children task that has not been requested for cancellation already exists for the same parent node, the TaskId of that task is reused and no new task is created.
+     * After a task is enqueued, it is scheduled based on the concurrency limit at the data source level. If the limit is reached, the task remains in the queued state. This is a normal state. Continue polling.</p>
      * 
      * <b>summary</b> : 
-     * <p>Initiates a snapshot discovery task for data selection scope configuration.</p>
+     * <p>Initiates a snapshot discovery task for the data selection scope configuration.</p>
      * 
      * @param request StartContextDatabaseSyncSourceDiscoveryRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7684,6 +7710,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
             query.put("ClientToken", request.clientToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.discoveryScope)) {
+            query.put("DiscoveryScope", request.discoveryScope);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.parentKey)) {
+            query.put("ParentKey", request.parentKey);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.sourceId)) {
@@ -7713,10 +7747,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Write operations support idempotence by passing a ClientToken. If no ClientToken is provided, the backend generates one automatically. Discovery is an asynchronous operation. The operation returns a discovery task identifier. Poll for results to retrieve SelectedNodeKeys.</p>
+     * <p>For write operations, you can pass ClientToken to ensure idempotency. If you do not pass this parameter, the backend automatically generates one.
+     * Discovery is an asynchronous operation. This operation only returns a TaskId. You must call GetContextDatabaseSyncDiscoveryTask to poll the State. After the task succeeds, call ListContextDatabaseSyncSourceTreeNodes to read the corresponding directory level.
+     * If DiscoveryScope is set to full (default), the entire data source is discovered, and the expansion depth is determined by the datasource config. If DiscoveryScope is set to children, only the direct child nodes of the node specified by ParentKey are discovered, with a fixed depth of 1. If ParentKey is omitted, the root level is used.
+     * Discovery tasks with overlapping scopes on the same data source are mutually exclusive. A full or root-level children task is mutually exclusive with any ongoing task. Two children tasks are also mutually exclusive if their nodes are ancestors or descendants of each other. In this case, a 409 error (ResourceAlreadyExists, resource status conflict) is returned. Non-overlapping sibling nodes can be discovered concurrently. If an ongoing children task that has not been requested for cancellation already exists for the same parent node, the TaskId of that task is reused and no new task is created.
+     * After a task is enqueued, it is scheduled based on the concurrency limit at the data source level. If the limit is reached, the task remains in the queued state. This is a normal state. Continue polling.</p>
      * 
      * <b>summary</b> : 
-     * <p>Initiates a snapshot discovery task for data selection scope configuration.</p>
+     * <p>Initiates a snapshot discovery task for the data selection scope configuration.</p>
      * 
      * @param request StartContextDatabaseSyncSourceDiscoveryRequest
      * @return StartContextDatabaseSyncSourceDiscoveryResponse

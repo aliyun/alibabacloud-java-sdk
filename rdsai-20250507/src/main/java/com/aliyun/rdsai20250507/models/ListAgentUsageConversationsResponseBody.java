@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAgentUsageConversationsResponseBody extends TeaModel {
     /**
-     * <p>The settled usage. Intelligent O&amp;M usage is aggregated by TaskId, while usage from other sources is aggregated by session. The usage type can be free, postpay, included, or mixed.</p>
+     * <p>The settled usage. Intelligent O&amp;M usage is aggregated by TaskId, and usage from other sources is aggregated by session. The usage type can be free, postpay, included, or mixed.</p>
      */
     @NameInMap("Data")
     public ListAgentUsageConversationsResponseBodyData data;
@@ -60,7 +60,7 @@ public class ListAgentUsageConversationsResponseBody extends TeaModel {
         public String channelId;
 
         /**
-         * <p>The type of the visible IM channel. Valid values: dingtalk for DingTalk, feishu for Lark, and wechat for WeCom. This field is empty when the type is unknown.</p>
+         * <p>The type of the visible IM channel. Valid values: dingtalk (DingTalk), feishu (Lark), and wechat (WeCom). This field is empty if the type is unknown.</p>
          * 
          * <strong>example:</strong>
          * <p>dingtalk</p>
@@ -78,7 +78,7 @@ public class ListAgentUsageConversationsResponseBody extends TeaModel {
         public String conversationId;
 
         /**
-         * <p>The ID of the associated connection flow. This field can be empty when there is no visible association.</p>
+         * <p>The ID of the associated flow. This field can be empty if there is no visible association.</p>
          * 
          * <strong>example:</strong>
          * <p>flow-0bf1640de8714271a2d5</p>
@@ -93,7 +93,7 @@ public class ListAgentUsageConversationsResponseBody extends TeaModel {
         public Boolean isDeleted;
 
         /**
-         * <p>The execution completion time corresponding to the most recent usage settlement for the record. The time is recorded in UTC, with the date and time separated by T. Fractional seconds are allowed, and the time zone suffix is omitted.</p>
+         * <p>The execution completion time corresponding to the most recent usage settlement of the record. The time is recorded in UTC, with the date and time separated by T. Fractional seconds are allowed, and the time zone suffix is omitted.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-12-02T08:15:42</p>
@@ -111,7 +111,7 @@ public class ListAgentUsageConversationsResponseBody extends TeaModel {
          * <p>The session title or the display name of the inspection or alert analysis record.</p>
          * 
          * <strong>example:</strong>
-         * <p>Query instances in the Beijing region</p>
+         * <p>Query instances in the China (Beijing) region</p>
          */
         @NameInMap("Name")
         public String name;
@@ -135,7 +135,7 @@ public class ListAgentUsageConversationsResponseBody extends TeaModel {
         public String scheduleId;
 
         /**
-         * <p>The name of the scheduled task. This field is returned only for scheduled task sessions that are associated with tasks under the same primary account and application.</p>
+         * <p>The name of the scheduled task. This field is returned only for scheduled task sessions that are associated with tasks under the same Alibaba Cloud account and application.</p>
          * 
          * <strong>example:</strong>
          * <p>Daily instance check</p>
@@ -144,7 +144,7 @@ public class ListAgentUsageConversationsResponseBody extends TeaModel {
         public String scheduleName;
 
         /**
-         * <p>The ID of the scheduled inspection plan. You can use this ID to navigate to the inspection report list of the plan. This field is empty for manual inspections.</p>
+         * <p>The ID of the scheduled inspection plan. You can use this ID to go to the inspection report list of the plan. This field is empty for manual inspections.</p>
          * 
          * <strong>example:</strong>
          * <p>97317830-5092-48a1-a1e2-15a7dc9fd204</p>
@@ -153,7 +153,7 @@ public class ListAgentUsageConversationsResponseBody extends TeaModel {
         public String scheduledId;
 
         /**
-         * <p>The usage source. Valid values: chat for regular conversations, im for IM, scheduled_task for scheduled tasks, and ai_post for inspection or alert analysis.</p>
+         * <p>The usage source. Valid values: chat (normal conversation), im (IM), scheduled_task (scheduled task), and ai_post (inspection or alert analysis).</p>
          * 
          * <strong>example:</strong>
          * <p>im</p>
@@ -180,7 +180,7 @@ public class ListAgentUsageConversationsResponseBody extends TeaModel {
         public String taskId;
 
         /**
-         * <p>The settled usage for the record, in credits, rounded to one decimal place.</p>
+         * <p>The settled usage of the record, in Credits. The value is rounded to one decimal place.</p>
          * 
          * <strong>example:</strong>
          * <p>48.5</p>
@@ -189,7 +189,7 @@ public class ListAgentUsageConversationsResponseBody extends TeaModel {
         public String totalCredits;
 
         /**
-         * <p>The usage type. Valid values: free for free quota, postpay for pay-as-you-go, included for usage within a plan, and mixed for a combination of multiple usage types.</p>
+         * <p>The usage type. Valid values: free (free quota), postpay (pay-as-you-go), included (usage within a plan), and mixed (multiple usage types).</p>
          * 
          * <strong>example:</strong>
          * <p>free</p>

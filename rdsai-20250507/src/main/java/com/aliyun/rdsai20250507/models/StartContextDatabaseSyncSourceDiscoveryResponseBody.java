@@ -8,7 +8,7 @@ public class StartContextDatabaseSyncSourceDiscoveryResponseBody extends TeaMode
      * <p>The error code.</p>
      * 
      * <strong>example:</strong>
-     * <p>Example value</p>
+     * <p>Sample value</p>
      */
     @NameInMap("Code")
     public String code;
@@ -32,7 +32,7 @@ public class StartContextDatabaseSyncSourceDiscoveryResponseBody extends TeaMode
      * <p>The message.</p>
      * 
      * <strong>example:</strong>
-     * <p>Example value</p>
+     * <p>Sample value</p>
      */
     @NameInMap("Message")
     public String message;
@@ -47,7 +47,7 @@ public class StartContextDatabaseSyncSourceDiscoveryResponseBody extends TeaMode
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      */
     @NameInMap("Success")
     public Boolean success;

@@ -8,7 +8,7 @@ public class ListContextDatabaseSyncSourceTreeNodesResponseBody extends TeaModel
      * <p>The error code.</p>
      * 
      * <strong>example:</strong>
-     * <p>Example value</p>
+     * <p>Sample value</p>
      */
     @NameInMap("Code")
     public String code;
@@ -32,7 +32,7 @@ public class ListContextDatabaseSyncSourceTreeNodesResponseBody extends TeaModel
      * <p>The message.</p>
      * 
      * <strong>example:</strong>
-     * <p>Example value</p>
+     * <p>Sample value</p>
      */
     @NameInMap("Message")
     public String message;
@@ -107,6 +107,15 @@ public class ListContextDatabaseSyncSourceTreeNodesResponseBody extends TeaModel
 
     public static class ListContextDatabaseSyncSourceTreeNodesResponseBodyData extends TeaModel {
         /**
+         * <p>The time when the most recent expansion and discovery of the direct child nodes of the node was completed. The time is in UTC and formatted as yyyy-MM-ddTHH:mm:ss.SSSZ. This field is empty if the nodes have not been expanded.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-12-02T08:00:00.000Z</p>
+         */
+        @NameInMap("ChildrenDiscoveredAt")
+        public String childrenDiscoveredAt;
+
+        /**
          * <p>The discovery time.</p>
          * 
          * <strong>example:</strong>
@@ -114,6 +123,15 @@ public class ListContextDatabaseSyncSourceTreeNodesResponseBody extends TeaModel
          */
         @NameInMap("DiscoveredAt")
         public String discoveredAt;
+
+        /**
+         * <p>Indicates whether the direct child nodes of the node have been expanded and discovered. A value of true indicates that the nodes have been expanded, and you can use DiscoveryScope=children to directly read the cache for this level. A value of false indicates that the nodes have not been expanded, and you must first initiate a children discovery task. This field does not indicate whether the cache is up to date.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("Expanded")
+        public Boolean expanded;
 
         /**
          * <p>The file name extension.</p>
@@ -192,12 +210,28 @@ public class ListContextDatabaseSyncSourceTreeNodesResponseBody extends TeaModel
             return TeaModel.build(map, self);
         }
 
+        public ListContextDatabaseSyncSourceTreeNodesResponseBodyData setChildrenDiscoveredAt(String childrenDiscoveredAt) {
+            this.childrenDiscoveredAt = childrenDiscoveredAt;
+            return this;
+        }
+        public String getChildrenDiscoveredAt() {
+            return this.childrenDiscoveredAt;
+        }
+
         public ListContextDatabaseSyncSourceTreeNodesResponseBodyData setDiscoveredAt(String discoveredAt) {
             this.discoveredAt = discoveredAt;
             return this;
         }
         public String getDiscoveredAt() {
             return this.discoveredAt;
+        }
+
+        public ListContextDatabaseSyncSourceTreeNodesResponseBodyData setExpanded(Boolean expanded) {
+            this.expanded = expanded;
+            return this;
+        }
+        public Boolean getExpanded() {
+            return this.expanded;
         }
 
         public ListContextDatabaseSyncSourceTreeNodesResponseBodyData setExtension(String extension) {

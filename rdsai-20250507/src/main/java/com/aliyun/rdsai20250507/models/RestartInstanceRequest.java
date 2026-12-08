@@ -6,6 +6,9 @@ import com.aliyun.tea.*;
 public class RestartInstanceRequest extends TeaModel {
     /**
      * <p>Reserved parameter.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>ra-branch-123456789012abcd</p>
      */
     @NameInMap("BranchName")
     public String branchName;
