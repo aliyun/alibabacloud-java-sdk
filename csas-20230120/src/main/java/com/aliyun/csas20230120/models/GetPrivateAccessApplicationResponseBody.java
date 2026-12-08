@@ -82,6 +82,56 @@ public class GetPrivateAccessApplicationResponseBody extends TeaModel {
 
     }
 
+    public static class GetPrivateAccessApplicationResponseBodyApplicationPortalDisplay extends TeaModel {
+        /**
+         * <p>Specifies whether to display the application on the desktop client portal.</p>
+         */
+        @NameInMap("Client")
+        public Boolean client;
+
+        /**
+         * <p>Specifies whether to display the application on the mobile client portal.</p>
+         */
+        @NameInMap("Mobile")
+        public Boolean mobile;
+
+        /**
+         * <p>Specifies whether to display the application on the web portal.</p>
+         */
+        @NameInMap("Web")
+        public Boolean web;
+
+        public static GetPrivateAccessApplicationResponseBodyApplicationPortalDisplay build(java.util.Map<String, ?> map) throws Exception {
+            GetPrivateAccessApplicationResponseBodyApplicationPortalDisplay self = new GetPrivateAccessApplicationResponseBodyApplicationPortalDisplay();
+            return TeaModel.build(map, self);
+        }
+
+        public GetPrivateAccessApplicationResponseBodyApplicationPortalDisplay setClient(Boolean client) {
+            this.client = client;
+            return this;
+        }
+        public Boolean getClient() {
+            return this.client;
+        }
+
+        public GetPrivateAccessApplicationResponseBodyApplicationPortalDisplay setMobile(Boolean mobile) {
+            this.mobile = mobile;
+            return this;
+        }
+        public Boolean getMobile() {
+            return this.mobile;
+        }
+
+        public GetPrivateAccessApplicationResponseBodyApplicationPortalDisplay setWeb(Boolean web) {
+            this.web = web;
+            return this;
+        }
+        public Boolean getWeb() {
+            return this.web;
+        }
+
+    }
+
     public static class GetPrivateAccessApplicationResponseBodyApplication extends TeaModel {
         /**
          * <p>The application address groups. This parameter is required when ConfigMode is set to Precise and cannot be specified when ConfigMode is an empty string.</p>
@@ -107,8 +157,8 @@ public class GetPrivateAccessApplicationResponseBody extends TeaModel {
         /**
          * <p>Specifies whether the application is automatically created. Valid values:</p>
          * <ul>
-         * <li>0: Manual creation.</li>
-         * <li>1: Automatic creation.</li>
+         * <li>0: Manually created.</li>
+         * <li>1: Automatically created.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -133,8 +183,8 @@ public class GetPrivateAccessApplicationResponseBody extends TeaModel {
         /**
          * <p>The configuration mode. Valid values:</p>
          * <ul>
-         * <li>Empty string: Default mode.</li>
-         * <li>Precise: Precise mode.</li>
+         * <li>Empty string: default mode.</li>
+         * <li>Precise: precise mode.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -176,7 +226,7 @@ public class GetPrivateAccessApplicationResponseBody extends TeaModel {
         /**
          * <p>The health check mode. Valid values:</p>
          * <ul>
-         * <li>OnAccess: On-access check.</li>
+         * <li>OnAccess: Check on access.</li>
          * <li>Continuous: Continuous check.</li>
          * </ul>
          * 
@@ -226,10 +276,16 @@ public class GetPrivateAccessApplicationResponseBody extends TeaModel {
         public java.util.List<String> policyIds;
 
         /**
-         * <p>The port ranges of the private access application. Multiple port ranges cannot be duplicate or overlap.</p>
+         * <p>The port ranges of the private access application. Multiple port ranges cannot overlap or be duplicated.</p>
          */
         @NameInMap("PortRanges")
         public java.util.List<GetPrivateAccessApplicationResponseBodyApplicationPortRanges> portRanges;
+
+        /**
+         * <p>The application portal display flag.</p>
+         */
+        @NameInMap("PortalDisplay")
+        public GetPrivateAccessApplicationResponseBodyApplicationPortalDisplay portalDisplay;
 
         /**
          * <p>The protocol of the private access application. Valid values:</p>
@@ -265,7 +321,7 @@ public class GetPrivateAccessApplicationResponseBody extends TeaModel {
         public java.util.List<String> tagIds;
 
         /**
-         * <p>The configuration for unauthorized application access requests.</p>
+         * <p>The unauthorized application access request configuration.</p>
          */
         @NameInMap("UnauthorizedAccessConfig")
         public PAApplicationUnauthorizedAccessConfig unauthorizedAccessConfig;
@@ -409,6 +465,14 @@ public class GetPrivateAccessApplicationResponseBody extends TeaModel {
         }
         public java.util.List<GetPrivateAccessApplicationResponseBodyApplicationPortRanges> getPortRanges() {
             return this.portRanges;
+        }
+
+        public GetPrivateAccessApplicationResponseBodyApplication setPortalDisplay(GetPrivateAccessApplicationResponseBodyApplicationPortalDisplay portalDisplay) {
+            this.portalDisplay = portalDisplay;
+            return this;
+        }
+        public GetPrivateAccessApplicationResponseBodyApplicationPortalDisplay getPortalDisplay() {
+            return this.portalDisplay;
         }
 
         public GetPrivateAccessApplicationResponseBodyApplication setProtocol(String protocol) {

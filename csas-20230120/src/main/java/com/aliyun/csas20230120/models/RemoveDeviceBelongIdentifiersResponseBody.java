@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RemoveDeviceBelongIdentifiersResponseBody extends TeaModel {
     /**
-     * <p>The request ID, which can be used to locate the call.</p>
+     * <p>The request ID. You can use this ID to locate the call.</p>
      * 
      * <strong>example:</strong>
      * <p>7A92B549-EC82-5F79-8301-63711AFC9DCE</p>

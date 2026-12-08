@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreatePrivateAccessApplicationRequest extends TeaModel {
     /**
-     * <p>The application address groups. This parameter is required when ConfigMode is set to Precise, and cannot be specified when ConfigMode is an empty string.</p>
+     * <p>The application address groups. This parameter is required when ConfigMode is set to Precise. This parameter cannot be specified when ConfigMode is set to an empty string.</p>
      */
     @NameInMap("AddressGroups")
     public java.util.List<AddressGroup> addressGroups;
@@ -17,7 +17,7 @@ public class CreatePrivateAccessApplicationRequest extends TeaModel {
     public java.util.List<String> addresses;
 
     /**
-     * <p>The browser access status of the private access application. After you enable this feature, you can access private access applications in clientless mode. Default value: <strong>Disabled</strong>. Valid values:</p>
+     * <p>The browser access status of the private access application. After you enable this feature, you can access the private access application without a client. Default value: <strong>Disabled</strong>. Valid values:</p>
      * <ul>
      * <li><strong>Enabled</strong>: enabled.</li>
      * <li><strong>Disabled</strong>: disabled.</li>
@@ -32,8 +32,8 @@ public class CreatePrivateAccessApplicationRequest extends TeaModel {
     /**
      * <p>The configuration mode. Valid values:</p>
      * <ul>
-     * <li>Empty string: default mode.</li>
-     * <li>Precise: precise mode.</li>
+     * <li>Empty string: the default mode.</li>
+     * <li>Precise: the precise mode.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -52,7 +52,7 @@ public class CreatePrivateAccessApplicationRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The health check configuration. This parameter is required when HealthCheckMode is set to Continuous, and cannot be specified when HealthCheckMode is set to OnAccess.</p>
+     * <p>The health check configuration. This parameter is required when HealthCheckMode is set to Continuous. This parameter cannot be specified when HealthCheckMode is set to OnAccess.</p>
      */
     @NameInMap("HealthCheckConfig")
     public HealthCheckConfig healthCheckConfig;
@@ -60,9 +60,9 @@ public class CreatePrivateAccessApplicationRequest extends TeaModel {
     /**
      * <p>The health check mode. Valid values:</p>
      * <ul>
-     * <li>OnAccess: checks upon access without proactive probing.</li>
-     * <li>Continuous: performs continuous checks and proactive probing based on the configurations in HealthCheckConfig.
-     * If this parameter is not specified, the default value is OnAccess. When the application addresses include wildcard domain names or CIDR blocks, or when the number of application addresses exceeds 10, only OnAccess is supported.</li>
+     * <li>OnAccess: Checks upon access without proactive probing.</li>
+     * <li>Continuous: Performs continuous checks and periodically probes based on the configurations in HealthCheckConfig.
+     * If this parameter is left empty, the default value is OnAccess. If the application addresses include wildcard domain names or CIDR blocks, or if the number of application addresses exceeds 10, only OnAccess is supported.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -110,6 +110,12 @@ public class CreatePrivateAccessApplicationRequest extends TeaModel {
      */
     @NameInMap("PortRanges")
     public java.util.List<CreatePrivateAccessApplicationRequestPortRanges> portRanges;
+
+    /**
+     * <p>The display tags for the application portal by client type. If Web is selected, the application must be configured with only one address and one port.</p>
+     */
+    @NameInMap("PortalDisplay")
+    public CreatePrivateAccessApplicationRequestPortalDisplay portalDisplay;
 
     /**
      * <p>The protocol of the private access application. Valid values:</p>
@@ -253,6 +259,14 @@ public class CreatePrivateAccessApplicationRequest extends TeaModel {
         return this.portRanges;
     }
 
+    public CreatePrivateAccessApplicationRequest setPortalDisplay(CreatePrivateAccessApplicationRequestPortalDisplay portalDisplay) {
+        this.portalDisplay = portalDisplay;
+        return this;
+    }
+    public CreatePrivateAccessApplicationRequestPortalDisplay getPortalDisplay() {
+        return this.portalDisplay;
+    }
+
     public CreatePrivateAccessApplicationRequest setProtocol(String protocol) {
         this.protocol = protocol;
         return this;
@@ -325,6 +339,56 @@ public class CreatePrivateAccessApplicationRequest extends TeaModel {
         }
         public Integer getEnd() {
             return this.end;
+        }
+
+    }
+
+    public static class CreatePrivateAccessApplicationRequestPortalDisplay extends TeaModel {
+        /**
+         * <p>Specifies whether to display the application on the desktop client portal.</p>
+         */
+        @NameInMap("Client")
+        public Boolean client;
+
+        /**
+         * <p>Specifies whether to display the application on the mobile client portal.</p>
+         */
+        @NameInMap("Mobile")
+        public Boolean mobile;
+
+        /**
+         * <p>Specifies whether to display the application on the web portal.</p>
+         */
+        @NameInMap("Web")
+        public Boolean web;
+
+        public static CreatePrivateAccessApplicationRequestPortalDisplay build(java.util.Map<String, ?> map) throws Exception {
+            CreatePrivateAccessApplicationRequestPortalDisplay self = new CreatePrivateAccessApplicationRequestPortalDisplay();
+            return TeaModel.build(map, self);
+        }
+
+        public CreatePrivateAccessApplicationRequestPortalDisplay setClient(Boolean client) {
+            this.client = client;
+            return this;
+        }
+        public Boolean getClient() {
+            return this.client;
+        }
+
+        public CreatePrivateAccessApplicationRequestPortalDisplay setMobile(Boolean mobile) {
+            this.mobile = mobile;
+            return this;
+        }
+        public Boolean getMobile() {
+            return this.mobile;
+        }
+
+        public CreatePrivateAccessApplicationRequestPortalDisplay setWeb(Boolean web) {
+            this.web = web;
+            return this;
+        }
+        public Boolean getWeb() {
+            return this.web;
         }
 
     }

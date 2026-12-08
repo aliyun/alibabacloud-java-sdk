@@ -17,9 +17,9 @@ public class UpdatePrivateAccessApplicationShrinkRequest extends TeaModel {
     public java.util.List<String> addresses;
 
     /**
-     * <p>The ID of the private access application. You can obtain the value from the following operations:</p>
+     * <p>The ID of the private access application. Valid values:</p>
      * <ul>
-     * <li><a href="~~ListPrivateAccessApplications~~">ListPrivateAccessApplications</a>: Lists private access applications.</li>
+     * <li><a href="~~ListPrivateAccessApplications~~">ListPrivateAccessApplications</a>: Queries private access applications.</li>
      * <li><a href="~~CreatePrivateAccessApplication~~">CreatePrivateAccessApplication</a>: Creates a private access application.</li>
      * </ul>
      * <p>This parameter is required.</p>
@@ -33,8 +33,8 @@ public class UpdatePrivateAccessApplicationShrinkRequest extends TeaModel {
     /**
      * <p>The configuration mode. Valid values:</p>
      * <ul>
-     * <li>Empty string: Default mode.</li>
-     * <li>Precise: Precise mode.</li>
+     * <li>Empty string: the default mode.</li>
+     * <li>Precise: the precise mode.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -56,7 +56,7 @@ public class UpdatePrivateAccessApplicationShrinkRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The health check configuration. This parameter takes effect only when HealthCheckMode is set to Continuous. You cannot specify this parameter when HealthCheckMode is set to OnAccess.</p>
+     * <p>The health check configuration. This parameter is valid only when HealthCheckMode is set to Continuous. You cannot specify this parameter when HealthCheckMode is set to OnAccess.</p>
      */
     @NameInMap("HealthCheckConfig")
     public String healthCheckConfigShrink;
@@ -64,8 +64,8 @@ public class UpdatePrivateAccessApplicationShrinkRequest extends TeaModel {
     /**
      * <p>The health check mode. Valid values:</p>
      * <ul>
-     * <li>OnAccess: Checks health upon access without active probing.</li>
-     * <li>Continuous: Performs continuous health checks and periodically probes based on the configuration in HealthCheckConfig.
+     * <li>OnAccess: checks upon access without active probing.</li>
+     * <li>Continuous: checks continuously and probes periodically based on the configurations in HealthCheckConfig.
      * If this parameter is not specified, the default value is OnAccess. When the application addresses include wildcard domain names or CIDR blocks, or when the number of application addresses exceeds 10, only OnAccess is supported.</li>
      * </ul>
      * 
@@ -76,13 +76,13 @@ public class UpdatePrivateAccessApplicationShrinkRequest extends TeaModel {
     public String healthCheckMode;
 
     /**
-     * <p>The Layer 7 application configuration in browser access mode.</p>
+     * <p>The browser access mode parameter: the Layer 7 application configuration.</p>
      */
     @NameInMap("L7Config")
     public String l7ConfigShrink;
 
     /**
-     * <p>The prefix of the mapped proxy domain name in browser access mode. The prefix must be 3 to 20 characters in length, and can contain lowercase letters, digits, and hyphens (-).</p>
+     * <p>The browser access mode parameter: the prefix of the mapped proxy domain name. The prefix must be 3 to 20 characters in length, and can contain lowercase letters, digits, and hyphens (-).</p>
      * 
      * <strong>example:</strong>
      * <p>app1-xxx</p>
@@ -91,7 +91,7 @@ public class UpdatePrivateAccessApplicationShrinkRequest extends TeaModel {
     public String l7ProxyDomainAutomaticPrefix;
 
     /**
-     * <p>The custom proxy domain name in browser access mode.</p>
+     * <p>The browser access mode parameter: the custom proxy domain name.</p>
      * 
      * <strong>example:</strong>
      * <p>app1.example.com</p>
@@ -100,7 +100,7 @@ public class UpdatePrivateAccessApplicationShrinkRequest extends TeaModel {
     public String l7ProxyDomainCustom;
 
     /**
-     * <p>The private proxy domain name in browser access mode.</p>
+     * <p>The browser access mode parameter: the private proxy domain name.</p>
      * 
      * <strong>example:</strong>
      * <p>app1.example.com</p>
@@ -112,8 +112,8 @@ public class UpdatePrivateAccessApplicationShrinkRequest extends TeaModel {
     /**
      * <p>The modification type of the private access application. Valid values:</p>
      * <ul>
-     * <li><strong>Cover</strong> (default): Overwrites the original addresses, port ranges, and tag IDs with the values of the <strong>Addresses</strong>, <strong>PortRanges</strong>, and <strong>TagIds</strong> parameters.</li>
-     * <li><strong>Append</strong>: Appends the values of the <strong>Addresses</strong>, <strong>PortRanges</strong>, and <strong>TagIds</strong> parameters to the original addresses, port ranges, and tag IDs.</li>
+     * <li><strong>Cover</strong> (default): overwrites the original addresses, port ranges, and tag IDs with the values of the <strong>Addresses</strong>, <strong>PortRanges</strong>, and <strong>TagIds</strong> parameters.</li>
+     * <li><strong>Append</strong>: appends the values of the <strong>Addresses</strong>, <strong>PortRanges</strong>, and <strong>TagIds</strong> parameters to the original addresses, port ranges, and tag IDs.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -138,9 +138,15 @@ public class UpdatePrivateAccessApplicationShrinkRequest extends TeaModel {
     public java.util.List<UpdatePrivateAccessApplicationShrinkRequestPortRanges> portRanges;
 
     /**
+     * <p>The display tags of the application portal by client type. If Web is selected, the application must be configured with only one address and one port.</p>
+     */
+    @NameInMap("PortalDisplay")
+    public String portalDisplayShrink;
+
+    /**
      * <p>The protocol of the private access application. Valid values:</p>
      * <ul>
-     * <li><strong>All</strong>: All protocols.</li>
+     * <li><strong>All</strong>: all protocols.</li>
      * <li><strong>TCP</strong></li>
      * <li><strong>UDP</strong></li>
      * </ul>
@@ -154,8 +160,8 @@ public class UpdatePrivateAccessApplicationShrinkRequest extends TeaModel {
     /**
      * <p>The status of the private access application. Valid values:</p>
      * <ul>
-     * <li><strong>Enabled</strong>: Enabled.</li>
-     * <li><strong>Disabled</strong>: Disabled.</li>
+     * <li><strong>Enabled</strong>: enabled.</li>
+     * <li><strong>Disabled</strong>: disabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -295,6 +301,14 @@ public class UpdatePrivateAccessApplicationShrinkRequest extends TeaModel {
     }
     public java.util.List<UpdatePrivateAccessApplicationShrinkRequestPortRanges> getPortRanges() {
         return this.portRanges;
+    }
+
+    public UpdatePrivateAccessApplicationShrinkRequest setPortalDisplayShrink(String portalDisplayShrink) {
+        this.portalDisplayShrink = portalDisplayShrink;
+        return this;
+    }
+    public String getPortalDisplayShrink() {
+        return this.portalDisplayShrink;
     }
 
     public UpdatePrivateAccessApplicationShrinkRequest setProtocol(String protocol) {

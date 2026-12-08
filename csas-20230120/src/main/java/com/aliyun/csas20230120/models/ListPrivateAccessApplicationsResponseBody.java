@@ -99,9 +99,59 @@ public class ListPrivateAccessApplicationsResponseBody extends TeaModel {
 
     }
 
+    public static class ListPrivateAccessApplicationsResponseBodyApplicationsPortalDisplay extends TeaModel {
+        /**
+         * <p>Specifies whether to display the application on the desktop client portal.</p>
+         */
+        @NameInMap("Client")
+        public Boolean client;
+
+        /**
+         * <p>Specifies whether to display the application on the mobile client portal.</p>
+         */
+        @NameInMap("Mobile")
+        public Boolean mobile;
+
+        /**
+         * <p>Specifies whether to display the application on the web portal.</p>
+         */
+        @NameInMap("Web")
+        public Boolean web;
+
+        public static ListPrivateAccessApplicationsResponseBodyApplicationsPortalDisplay build(java.util.Map<String, ?> map) throws Exception {
+            ListPrivateAccessApplicationsResponseBodyApplicationsPortalDisplay self = new ListPrivateAccessApplicationsResponseBodyApplicationsPortalDisplay();
+            return TeaModel.build(map, self);
+        }
+
+        public ListPrivateAccessApplicationsResponseBodyApplicationsPortalDisplay setClient(Boolean client) {
+            this.client = client;
+            return this;
+        }
+        public Boolean getClient() {
+            return this.client;
+        }
+
+        public ListPrivateAccessApplicationsResponseBodyApplicationsPortalDisplay setMobile(Boolean mobile) {
+            this.mobile = mobile;
+            return this;
+        }
+        public Boolean getMobile() {
+            return this.mobile;
+        }
+
+        public ListPrivateAccessApplicationsResponseBodyApplicationsPortalDisplay setWeb(Boolean web) {
+            this.web = web;
+            return this;
+        }
+        public Boolean getWeb() {
+            return this.web;
+        }
+
+    }
+
     public static class ListPrivateAccessApplicationsResponseBodyApplications extends TeaModel {
         /**
-         * <p>The application address groups. This parameter is returned when ConfigMode is Precise, and is empty when ConfigMode is an empty string.</p>
+         * <p>The application address groups. This parameter is returned when ConfigMode is set to Precise, and is empty when ConfigMode is an empty string.</p>
          */
         @NameInMap("AddressGroups")
         public java.util.List<AddressGroup> addressGroups;
@@ -124,8 +174,8 @@ public class ListPrivateAccessApplicationsResponseBody extends TeaModel {
         /**
          * <p>Specifies whether the application is automatically created. Valid values:</p>
          * <ul>
-         * <li>0: Manually created.</li>
-         * <li>1: Automatically created.</li>
+         * <li>0: Manual creation.</li>
+         * <li>1: Automatic creation.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -137,8 +187,8 @@ public class ListPrivateAccessApplicationsResponseBody extends TeaModel {
         /**
          * <p>The browser access mode. Valid values:</p>
          * <ul>
-         * <li><strong>Enabled</strong>: Enabled.</li>
-         * <li><strong>Disabled</strong>: Disabled.</li>
+         * <li><strong>Enabled</strong>: enabled.</li>
+         * <li><strong>Disabled</strong>: disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -150,8 +200,8 @@ public class ListPrivateAccessApplicationsResponseBody extends TeaModel {
         /**
          * <p>The configuration mode. Valid values:</p>
          * <ul>
-         * <li>Empty string: Default mode.</li>
-         * <li>Precise: Precise mode.</li>
+         * <li>Empty string: default mode.</li>
+         * <li>Precise: precise mode.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -185,7 +235,7 @@ public class ListPrivateAccessApplicationsResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The health check configuration. This parameter contains valid configurations only when the health check mode is Continuous.</p>
+         * <p>The health check configuration. This parameter contains valid configurations only when the health check mode is set to Continuous.</p>
          */
         @NameInMap("HealthCheckConfig")
         public HealthCheckConfig healthCheckConfig;
@@ -193,8 +243,8 @@ public class ListPrivateAccessApplicationsResponseBody extends TeaModel {
         /**
          * <p>The health check mode. Valid values:</p>
          * <ul>
-         * <li>OnAccess: Check on access.</li>
-         * <li>Continuous: Continuous check.</li>
+         * <li>OnAccess: check upon access.</li>
+         * <li>Continuous: continuous check.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -204,7 +254,7 @@ public class ListPrivateAccessApplicationsResponseBody extends TeaModel {
         public String healthCheckMode;
 
         /**
-         * <p>The parameter for the browser access mode: the mapped proxy domain name.</p>
+         * <p>The mapped proxy domain name for the browser access mode.</p>
          * 
          * <strong>example:</strong>
          * <p>app1-xxx.at.cloudssecsase.com</p>
@@ -213,7 +263,7 @@ public class ListPrivateAccessApplicationsResponseBody extends TeaModel {
         public String l7ProxyDomainAutomatic;
 
         /**
-         * <p>The parameter for the browser access mode: the custom proxy domain name.</p>
+         * <p>The custom proxy domain name for the browser access mode.</p>
          * 
          * <strong>example:</strong>
          * <p>app1.example.com</p>
@@ -237,15 +287,21 @@ public class ListPrivateAccessApplicationsResponseBody extends TeaModel {
         public java.util.List<String> policyIds;
 
         /**
-         * <p>The port ranges of the private access application. Multiple port ranges cannot be duplicated or overlap.</p>
+         * <p>The port ranges of the private access application. Multiple port ranges cannot be duplicate or overlap.</p>
          */
         @NameInMap("PortRanges")
         public java.util.List<ListPrivateAccessApplicationsResponseBodyApplicationsPortRanges> portRanges;
 
         /**
+         * <p>The application portal display flag.</p>
+         */
+        @NameInMap("PortalDisplay")
+        public ListPrivateAccessApplicationsResponseBodyApplicationsPortalDisplay portalDisplay;
+
+        /**
          * <p>The protocol of the private access application. Valid values:</p>
          * <ul>
-         * <li><strong>All</strong>: All protocols.</li>
+         * <li><strong>All</strong>: all protocols.</li>
          * <li><strong>TCP</strong></li>
          * <li><strong>UDP</strong></li>
          * </ul>
@@ -259,8 +315,8 @@ public class ListPrivateAccessApplicationsResponseBody extends TeaModel {
         /**
          * <p>The status of the private access application. Valid values:</p>
          * <ul>
-         * <li><strong>Enabled</strong>: Enabled.</li>
-         * <li><strong>Disabled</strong>: Disabled.</li>
+         * <li><strong>Enabled</strong>: enabled</li>
+         * <li><strong>Disabled</strong>: disabled</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -406,6 +462,14 @@ public class ListPrivateAccessApplicationsResponseBody extends TeaModel {
         }
         public java.util.List<ListPrivateAccessApplicationsResponseBodyApplicationsPortRanges> getPortRanges() {
             return this.portRanges;
+        }
+
+        public ListPrivateAccessApplicationsResponseBodyApplications setPortalDisplay(ListPrivateAccessApplicationsResponseBodyApplicationsPortalDisplay portalDisplay) {
+            this.portalDisplay = portalDisplay;
+            return this;
+        }
+        public ListPrivateAccessApplicationsResponseBodyApplicationsPortalDisplay getPortalDisplay() {
+            return this.portalDisplay;
         }
 
         public ListPrivateAccessApplicationsResponseBodyApplications setProtocol(String protocol) {

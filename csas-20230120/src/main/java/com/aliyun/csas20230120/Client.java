@@ -35,7 +35,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds MAC addresses, system serial numbers, and BIOS serial numbers to the device ownership list of the current tenant in batches. Returns the record IDs in the input order of the added items after the transaction commit. Existing identities and duplicates within the batch are skipped. Returns an empty list if no records are added in the batch. The added IDs can be used to query or remove the records.</p>
+     * <p>Adds MAC addresses, system serial numbers, and BIOS serial numbers to the device ownership list of the current tenant in batches. Returns the record IDs in the input order of the added items after the transaction is committed. Existing identities and duplicates within the batch are skipped. Returns an empty list if no records are added in the batch. The added IDs can be used to query or remove records.</p>
      * 
      * @param request AddDeviceBelongIdentifiersRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -72,7 +72,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds MAC addresses, system serial numbers, and BIOS serial numbers to the device ownership list of the current tenant in batches. Returns the record IDs in the input order of the added items after the transaction commit. Existing identities and duplicates within the batch are skipped. Returns an empty list if no records are added in the batch. The added IDs can be used to query or remove the records.</p>
+     * <p>Adds MAC addresses, system serial numbers, and BIOS serial numbers to the device ownership list of the current tenant in batches. Returns the record IDs in the input order of the added items after the transaction is committed. Existing identities and duplicates within the batch are skipped. Returns an empty list if no records are added in the batch. The added IDs can be used to query or remove records.</p>
      * 
      * @param request AddDeviceBelongIdentifiersRequest
      * @return AddDeviceBelongIdentifiersResponse
@@ -1486,7 +1486,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>By default, you can create up to 500 private access applications.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a private access application within the current Alibaba Cloud account.</p>
+     * <p>Creates a private access application under the current Alibaba Cloud account.</p>
      * 
      * @param tmpReq CreatePrivateAccessApplicationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1502,6 +1502,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(tmpReq.l7Config)) {
             request.l7ConfigShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.l7Config, "L7Config", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.portalDisplay)) {
+            request.portalDisplayShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.portalDisplay, "PortalDisplay", "json");
         }
 
         if (!com.aliyun.teautil.Common.isUnset(tmpReq.unauthorizedAccessConfig)) {
@@ -1558,6 +1562,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             bodyFlat.put("PortRanges", request.portRanges);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.portalDisplayShrink)) {
+            body.put("PortalDisplay", request.portalDisplayShrink);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.protocol)) {
             body.put("Protocol", request.protocol);
         }
@@ -1600,7 +1608,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>By default, you can create up to 500 private access applications.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a private access application within the current Alibaba Cloud account.</p>
+     * <p>Creates a private access application under the current Alibaba Cloud account.</p>
      * 
      * @param request CreatePrivateAccessApplicationRequest
      * @return CreatePrivateAccessApplicationResponse
@@ -5578,7 +5586,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of a private access application within the current Alibaba Cloud account.</p>
+     * <p>Queries the details of a private access application under the current Alibaba Cloud account.</p>
      * 
      * @param request GetPrivateAccessApplicationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5606,7 +5614,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of a private access application within the current Alibaba Cloud account.</p>
+     * <p>Queries the details of a private access application under the current Alibaba Cloud account.</p>
      * 
      * @param request GetPrivateAccessApplicationRequest
      * @return GetPrivateAccessApplicationResponse
@@ -6696,7 +6704,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paging query on the device ownership identifiers of the current tenant. You can filter the results by identifier type, record ID, or the intersection of both. The IDs returned by the batch add operation can be used to query newly added records. The returned record IDs can be used for batch removal.</p>
+     * <p>Performs a paged query of the device ownership identities of the current tenant. The paging mechanism supports filtering by identity type, record ID, or the intersection of both. The IDs returned by the batch add operation are active and can be used to query newly added records. The returned record IDs are active and can be used for batch removal.</p>
      * 
      * @param request ListDeviceBelongIdentifiersRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6757,7 +6765,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paging query on the device ownership identifiers of the current tenant. You can filter the results by identifier type, record ID, or the intersection of both. The IDs returned by the batch add operation can be used to query newly added records. The returned record IDs can be used for batch removal.</p>
+     * <p>Performs a paged query of the device ownership identities of the current tenant. The paging mechanism supports filtering by identity type, record ID, or the intersection of both. The IDs returned by the batch add operation are active and can be used to query newly added records. The returned record IDs are active and can be used for batch removal.</p>
      * 
      * @param request ListDeviceBelongIdentifiersRequest
      * @return ListDeviceBelongIdentifiersResponse
@@ -7980,7 +7988,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about all private access applications under the current Alibaba Cloud account.</p>
+     * <p>Queries the details of all private access applications within the current Alibaba Cloud account.</p>
      * 
      * @param request ListPrivateAccessApplicationsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8052,7 +8060,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about all private access applications under the current Alibaba Cloud account.</p>
+     * <p>Queries the details of all private access applications within the current Alibaba Cloud account.</p>
      * 
      * @param request ListPrivateAccessApplicationsRequest
      * @return ListPrivateAccessApplicationsResponse
@@ -11198,6 +11206,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             request.l7ConfigShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.l7Config, "L7Config", "json");
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.portalDisplay)) {
+            request.portalDisplayShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.portalDisplay, "PortalDisplay", "json");
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(tmpReq.unauthorizedAccessConfig)) {
             request.unauthorizedAccessConfigShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.unauthorizedAccessConfig, "UnauthorizedAccessConfig", "json");
         }
@@ -11258,6 +11270,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.portRanges)) {
             bodyFlat.put("PortRanges", request.portRanges);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.portalDisplayShrink)) {
+            body.put("PortalDisplay", request.portalDisplayShrink);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.protocol)) {
