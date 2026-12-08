@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListMessagesRequest extends TeaModel {
     /**
-     * <p>The maximum number of records to return in this request.</p>
+     * <p>The maximum number of records returned in this request.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -23,7 +23,7 @@ public class ListMessagesRequest extends TeaModel {
     public String messageLevel;
 
     /**
-     * <p>Filters messages with a time earlier than the specified value.</p>
+     * <p>Filters messages with a time earlier than the specified value. UNIX timestamp. Unit: seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1740019610</p>
@@ -32,7 +32,7 @@ public class ListMessagesRequest extends TeaModel {
     public Long messageTimeEarlierThan;
 
     /**
-     * <p>Filters messages with a time later than the specified value.</p>
+     * <p>Filters messages with a time later than the specified value. UNIX timestamp. Unit: seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1740019609</p>
@@ -50,7 +50,7 @@ public class ListMessagesRequest extends TeaModel {
     public String messageType;
 
     /**
-     * <p>The pagination token. If there is a next page, this field has a return value. This parameter indicates that there is a next page as long as data is returned. You can use the returned NextToken as a request parameter to obtain the next page of data until Null is returned, which indicates that all data has been retrieved.</p>
+     * <p>The pagination token. If there is a next page, this field has a return value. As long as this parameter returns data, there is a next page. You can use the returned NextToken as a request parameter to obtain the next page of data until the return value is Null, which indicates that all data has been retrieved.</p>
      * 
      * <strong>example:</strong>
      * <p>cae***********99</p>

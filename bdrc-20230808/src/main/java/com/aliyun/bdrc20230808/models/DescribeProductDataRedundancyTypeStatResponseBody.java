@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class DescribeProductDataRedundancyTypeStatResponseBody extends TeaModel {
     /**
-     * <p>The response data.</p>
+     * <p>The returned data.</p>
      */
     @NameInMap("Data")
     public DescribeProductDataRedundancyTypeStatResponseBodyData data;
 
     /**
-     * <p>The unique request ID.</p>
+     * <p>The unique identifier of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>5748C531-80B1-5C31-8421-63A1830B9E48</p>
@@ -60,7 +60,7 @@ public class DescribeProductDataRedundancyTypeStatResponseBody extends TeaModel 
         public Long resourceCount;
 
         /**
-         * <p>The storage class.</p>
+         * <p>The data storage type.</p>
          * 
          * <strong>example:</strong>
          * <p>STANDARD</p>
@@ -101,7 +101,7 @@ public class DescribeProductDataRedundancyTypeStatResponseBody extends TeaModel 
 
     public static class DescribeProductDataRedundancyTypeStatResponseBodyData extends TeaModel {
         /**
-         * <p>The list of records returned by the request.</p>
+         * <p>The collection of records returned in this request.</p>
          */
         @NameInMap("Content")
         public java.util.List<DescribeProductDataRedundancyTypeStatResponseBodyDataContent> content;

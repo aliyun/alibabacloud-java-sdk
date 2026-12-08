@@ -4,10 +4,15 @@ package com.aliyun.bdrc20230808.models;
 import com.aliyun.tea.*;
 
 public class PrecheckResourceCountResponseBody extends TeaModel {
+    /**
+     * <p>The response data.</p>
+     */
     @NameInMap("Data")
     public PrecheckResourceCountResponseBodyData data;
 
     /**
+     * <p>The request ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>86DEBAC9-AB6A-59AB-9E5C-A540E579ECC9</p>
      */
@@ -37,6 +42,8 @@ public class PrecheckResourceCountResponseBody extends TeaModel {
 
     public static class PrecheckResourceCountResponseBodyData extends TeaModel {
         /**
+         * <p>The ID of the asynchronous task.</p>
+         * 
          * <strong>example:</strong>
          * <p>t-bp1ewftyzmeg3bl4dtd2</p>
          */

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateResourceCategoryRequest extends TeaModel {
     /**
-     * <p>Resource category ID.</p>
+     * <p>The resource categorization ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class UpdateResourceCategoryRequest extends TeaModel {
     public String resourceCategoryId;
 
     /**
-     * <p>Resource category name.</p>
+     * <p>The resource categorization name. Optional. If this parameter is not specified, the resource categorization name is not modified. The name of the default resource categorization cannot be modified.</p>
      * 
      * <strong>example:</strong>
      * <p>My***ResourceCategory</p>
@@ -24,7 +24,7 @@ public class UpdateResourceCategoryRequest extends TeaModel {
     public String resourceCategoryName;
 
     /**
-     * <p>Resource matcher.</p>
+     * <p>The resource matcher. Optional. If this parameter is not specified, the matching rule is not modified. The format is the same as the ResourceMatcher parameter of the CreateResourceCategory operation.</p>
      * 
      * <strong>example:</strong>
      * <p>{

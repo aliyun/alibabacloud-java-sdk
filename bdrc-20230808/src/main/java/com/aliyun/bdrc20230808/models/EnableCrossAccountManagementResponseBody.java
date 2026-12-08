@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class EnableCrossAccountManagementResponseBody extends TeaModel {
     /**
+     * <p>The request ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>14DFF801-A4E3-5136-AAB8-7D246012CD7A</p>
      */

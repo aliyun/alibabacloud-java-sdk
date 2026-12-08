@@ -14,7 +14,7 @@ public class ListProtectionPoliciesRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The paging token.</p>
+     * <p>The pagination token.</p>
      * 
      * <strong>example:</strong>
      * <p>cae**********699</p>
@@ -23,7 +23,7 @@ public class ListProtectionPoliciesRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The protection policy ID.</p>
+     * <p>The ID of the protection policy.</p>
      * 
      * <strong>example:</strong>
      * <p>p-123***7890</p>

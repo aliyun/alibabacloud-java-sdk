@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListProtectionPoliciesResponseBody extends TeaModel {
     /**
-     * <p>The data returned.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("Data")
     public ListProtectionPoliciesResponseBodyData data;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The unique ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>5B2F09BF-CEBD-5A7E-AC01-E7F86169A5E5</p>
@@ -51,7 +51,7 @@ public class ListProtectionPoliciesResponseBody extends TeaModel {
         public String applyStatus;
 
         /**
-         * <p>The count of resources by type.</p>
+         * <p>The resource count by type.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -84,7 +84,7 @@ public class ListProtectionPoliciesResponseBody extends TeaModel {
 
     public static class ListProtectionPoliciesResponseBodyDataContentLatestApplySummaryResourceCount extends TeaModel {
         /**
-         * <p>The count of resources by type.</p>
+         * <p>The resource count by type.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -126,13 +126,13 @@ public class ListProtectionPoliciesResponseBody extends TeaModel {
 
     public static class ListProtectionPoliciesResponseBodyDataContentLatestApplySummary extends TeaModel {
         /**
-         * <p>The count statistics of application status.</p>
+         * <p>The count of application statuses.</p>
          */
         @NameInMap("ApplyStatusCount")
         public java.util.List<ListProtectionPoliciesResponseBodyDataContentLatestApplySummaryApplyStatusCount> applyStatusCount;
 
         /**
-         * <p>The time when the task was completed. Unix timestamp format, in seconds.</p>
+         * <p>The time when the task was completed. This value is a UNIX timestamp in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1742167218</p>
@@ -141,7 +141,7 @@ public class ListProtectionPoliciesResponseBody extends TeaModel {
         public Long completeTime;
 
         /**
-         * <p>The count of resources by type.</p>
+         * <p>The resource count by type.</p>
          */
         @NameInMap("ResourceCount")
         public java.util.List<ListProtectionPoliciesResponseBodyDataContentLatestApplySummaryResourceCount> resourceCount;
@@ -179,16 +179,16 @@ public class ListProtectionPoliciesResponseBody extends TeaModel {
 
     public static class ListProtectionPoliciesResponseBodyDataContentSubProtectionPolicies extends TeaModel {
         /**
-         * <p>The sub-protection policy configuration.</p>
+         * <p>The configuration of the sub-protection policy.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;autoSnapshotPolicyId\&quot;:\&quot;sp-123***7890\&quot;}</p>
+         * <p>{&quot;autoSnapshotPolicyId&quot;:&quot;sp-123***7890&quot;}</p>
          */
         @NameInMap("Config")
         public String config;
 
         /**
-         * <p>The sub-protection policy type.</p>
+         * <p>The type of the sub-protection policy.</p>
          * 
          * <strong>example:</strong>
          * <p>ECS_AUTO_SNAPSHOT_POLICY</p>
@@ -221,19 +221,19 @@ public class ListProtectionPoliciesResponseBody extends TeaModel {
 
     public static class ListProtectionPoliciesResponseBodyDataContent extends TeaModel {
         /**
-         * <p>The attached resource category IDs.</p>
+         * <p>The IDs of the bound resource categories.</p>
          */
         @NameInMap("BoundResourceCategoryIds")
         public java.util.List<String> boundResourceCategoryIds;
 
         /**
-         * <p>The summary of the latest application result.</p>
+         * <p>The summary of the most recent application result.</p>
          */
         @NameInMap("LatestApplySummary")
         public ListProtectionPoliciesResponseBodyDataContentLatestApplySummary latestApplySummary;
 
         /**
-         * <p>The time when the policy was last applied.</p>
+         * <p>The most recent time when the policy was applied. This value is a UNIX timestamp in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1742167218</p>
@@ -242,7 +242,7 @@ public class ListProtectionPoliciesResponseBody extends TeaModel {
         public Long latestApplyTime;
 
         /**
-         * <p>The task ID of the latest policy application.</p>
+         * <p>The task ID of the most recent policy application.</p>
          * 
          * <strong>example:</strong>
          * <p>t-123***7890</p>
@@ -251,7 +251,7 @@ public class ListProtectionPoliciesResponseBody extends TeaModel {
         public String latestTaskId;
 
         /**
-         * <p>The protection policy ID.</p>
+         * <p>The ID of the protection policy.</p>
          * 
          * <strong>example:</strong>
          * <p>p-123***7890</p>
@@ -260,7 +260,7 @@ public class ListProtectionPoliciesResponseBody extends TeaModel {
         public String protectionPolicyId;
 
         /**
-         * <p>The protection policy name.</p>
+         * <p>The name of the protection policy.</p>
          * 
          * <strong>example:</strong>
          * <p>MyProtectionPolicy</p>
@@ -356,7 +356,7 @@ public class ListProtectionPoliciesResponseBody extends TeaModel {
 
     public static class ListProtectionPoliciesResponseBodyData extends TeaModel {
         /**
-         * <p>The response parameters.</p>
+         * <p>The response content.</p>
          */
         @NameInMap("Content")
         public java.util.List<ListProtectionPoliciesResponseBodyDataContent> content;
@@ -371,7 +371,7 @@ public class ListProtectionPoliciesResponseBody extends TeaModel {
         public Integer maxResults;
 
         /**
-         * <p>The paging token.</p>
+         * <p>The pagination token.</p>
          * 
          * <strong>example:</strong>
          * <p>CAESGgoSChAKDGNvbXBsZXRlVGltZRABCgQiAggAGAAiQAoJAOTzWWYAAAAACjMDLgAAADFTNzMyZDMwMzAzMDM4NzA3NTcwMzY2MjMwNzY2ODcyMzAzMTY2Nzg3ODY5MzY=</p>
@@ -380,7 +380,7 @@ public class ListProtectionPoliciesResponseBody extends TeaModel {
         public String nextToken;
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of results.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>

@@ -8,12 +8,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "BDRC";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "regional";
-        this._endpointMap = TeaConverter.buildMap(
-            new TeaPair("cn-shanghai-finance-1", "bdrc.cn-shanghai-finance-1.aliyuncs.com"),
-            new TeaPair("cn-shanghai", "bdrc.cn-shanghai.aliyuncs.com"),
-            new TeaPair("ap-southeast-1", "bdrc.ap-southeast-1.aliyuncs.com")
-        );
         this.checkConfig(config);
         this._endpoint = this.getEndpoint("bdrc", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
     }
@@ -33,7 +31,48 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Checks data protection scoring rules. Calling this operation triggers an asynchronous task to check whether your resources meet the data protection scoring requirements.</p>
+     * <p>Archives a specified session. After the session is archived, it becomes read-only. You can view historical events but cannot send messages or make modifications.</p>
+     * 
+     * @param request ArchiveAgentSessionRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ArchiveAgentSessionResponse
+     */
+    public ArchiveAgentSessionResponse archiveAgentSessionWithOptions(String SessionId, ArchiveAgentSessionRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ArchiveAgentSession"),
+            new TeaPair("version", "2023-08-08"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/agent/sessions/" + com.aliyun.openapiutil.Client.getEncodeParam(SessionId) + "/archive"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ArchiveAgentSessionResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Archives a specified session. After the session is archived, it becomes read-only. You can view historical events but cannot send messages or make modifications.</p>
+     * 
+     * @param request ArchiveAgentSessionRequest
+     * @return ArchiveAgentSessionResponse
+     */
+    public ArchiveAgentSessionResponse archiveAgentSession(String SessionId, ArchiveAgentSessionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.archiveAgentSessionWithOptions(SessionId, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Checks data protection scoring rules. Calling this operation triggers an asynchronous task to check whether your resources meet the requirements of data protection scoring.</p>
      * 
      * @param request CheckRulesRequest
      * @param headers map
@@ -71,7 +110,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Checks data protection scoring rules. Calling this operation triggers an asynchronous task to check whether your resources meet the data protection scoring requirements.</p>
+     * <p>Checks data protection scoring rules. Calling this operation triggers an asynchronous task to check whether your resources meet the requirements of data protection scoring.</p>
      * 
      * @param request CheckRulesRequest
      * @return CheckRulesResponse
@@ -84,7 +123,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Shuts down the Backup and Disaster Recovery Center.</p>
+     * <p>Closes the data disaster recovery center.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -110,13 +149,64 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Shuts down the Backup and Disaster Recovery Center.</p>
+     * <p>Closes the data disaster recovery center.</p>
      * @return CloseBdrcServiceResponse
      */
     public CloseBdrcServiceResponse closeBdrcService() throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.closeBdrcServiceWithOptions(headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Creates a Data Protection Expert agent session and returns the session ID. After the session is created, you can call SendAgentMessage to send messages.</p>
+     * 
+     * @param request CreateAgentSessionRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateAgentSessionResponse
+     */
+    public CreateAgentSessionResponse createAgentSessionWithOptions(CreateAgentSessionRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            body.put("ClientToken", request.clientToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.title)) {
+            body.put("Title", request.title);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateAgentSession"),
+            new TeaPair("version", "2023-08-08"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/agent/sessions"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateAgentSessionResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Creates a Data Protection Expert agent session and returns the session ID. After the session is created, you can call SendAgentMessage to send messages.</p>
+     * 
+     * @param request CreateAgentSessionRequest
+     * @return CreateAgentSessionResponse
+     */
+    public CreateAgentSessionResponse createAgentSession(CreateAgentSessionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.createAgentSessionWithOptions(request, headers, runtime);
     }
 
     /**
@@ -249,6 +339,47 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Deletes a specified session and its associated events and file resources. This operation is irreversible.</p>
+     * 
+     * @param request DeleteAgentSessionRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteAgentSessionResponse
+     */
+    public DeleteAgentSessionResponse deleteAgentSessionWithOptions(String SessionId, DeleteAgentSessionRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteAgentSession"),
+            new TeaPair("version", "2023-08-08"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/agent/sessions/" + com.aliyun.openapiutil.Client.getEncodeParam(SessionId) + ""),
+            new TeaPair("method", "DELETE"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteAgentSessionResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Deletes a specified session and its associated events and file resources. This operation is irreversible.</p>
+     * 
+     * @param request DeleteAgentSessionRequest
+     * @return DeleteAgentSessionResponse
+     */
+    public DeleteAgentSessionResponse deleteAgentSession(String SessionId, DeleteAgentSessionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.deleteAgentSessionWithOptions(SessionId, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Deletes a protection policy.</p>
      * 
      * @param request DeleteProtectionPolicyRequest
@@ -337,7 +468,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the check results for data protection rules.</p>
+     * <p>Queries the check results of data protection rules.</p>
      * 
      * @param request DescribeCheckDetailsRequest
      * @param headers map
@@ -383,7 +514,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the check results for data protection rules.</p>
+     * <p>Queries the check results of data protection rules.</p>
      * 
      * @param request DescribeCheckDetailsRequest
      * @return DescribeCheckDetailsResponse
@@ -396,7 +527,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries statistics on data redundancy types for a cloud service.</p>
+     * <p>Queries statistics information on data redundancy types for cloud services.</p>
      * 
      * @param tmpReq DescribeProductDataRedundancyTypeStatRequest
      * @param headers map
@@ -444,7 +575,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries statistics on data redundancy types for a cloud service.</p>
+     * <p>Queries statistics information on data redundancy types for cloud services.</p>
      * 
      * @param request DescribeProductDataRedundancyTypeStatRequest
      * @return DescribeProductDataRedundancyTypeStatResponse
@@ -522,10 +653,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>BDRC本身是中心化的产品，接口用于部分与Region相关的功能使用。</p>
+     * <p>BDRC is a centralized service. This operation is used for features that are related to specific regions.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries available regions.</p>
+     * <p>Queries the list of regions. BDRC is a centralized service. This operation is used for features that are related to specific regions.</p>
      * 
      * @param request DescribeRegionsRequest
      * @param headers map
@@ -553,10 +684,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>BDRC本身是中心化的产品，接口用于部分与Region相关的功能使用。</p>
+     * <p>BDRC is a centralized service. This operation is used for features that are related to specific regions.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries available regions.</p>
+     * <p>Queries the list of regions. BDRC is a centralized service. This operation is used for features that are related to specific regions.</p>
      * 
      * @param request DescribeRegionsRequest
      * @return DescribeRegionsResponse
@@ -569,7 +700,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Query resources</p>
+     * <p>Queries a list of resources.</p>
      * 
      * @param tmpReq DescribeResourcesRequest
      * @param headers map
@@ -657,7 +788,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Query resources</p>
+     * <p>Queries a list of resources.</p>
      * 
      * @param request DescribeResourcesRequest
      * @return DescribeResourcesResponse
@@ -743,7 +874,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of an asynchronous task.</p>
+     * <p>Queries the details of an asynchronous task.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -769,7 +900,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of an asynchronous task.</p>
+     * <p>Queries the details of an asynchronous task.</p>
      * @return DescribeTaskResponse
      */
     public DescribeTaskResponse describeTask(String TaskId) throws Exception {
@@ -780,7 +911,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves asynchronous tasks.</p>
+     * <p>Queries the list of asynchronous tasks.</p>
      * 
      * @param request DescribeTasksRequest
      * @param headers map
@@ -826,7 +957,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves asynchronous tasks.</p>
+     * <p>Queries the list of asynchronous tasks.</p>
      * 
      * @param request DescribeTasksRequest
      * @return DescribeTasksResponse
@@ -839,7 +970,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the most threatened resources.</p>
+     * <p>Queries the list of resources with the most risks.</p>
      * 
      * @param tmpReq DescribeTopRiskyResourcesRequest
      * @param headers map
@@ -887,7 +1018,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the most threatened resources.</p>
+     * <p>Queries the list of resources with the most risks.</p>
      * 
      * @param request DescribeTopRiskyResourcesRequest
      * @return DescribeTopRiskyResourcesResponse
@@ -900,7 +1031,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Disables the data protection score for a cloud service.</p>
+     * <p>Disables the data protection scoring for a cloud service.</p>
      * 
      * @param request DisableCheckProductRequest
      * @param headers map
@@ -934,7 +1065,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Disables the data protection score for a cloud service.</p>
+     * <p>Disables the data protection scoring for a cloud service.</p>
      * 
      * @param request DisableCheckProductRequest
      * @return DisableCheckProductResponse
@@ -947,7 +1078,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Disables the data protection score for a resource.</p>
+     * <p>Disables the data protection scoring for a resource.</p>
      * 
      * @param request DisableCheckResourceRequest
      * @param headers map
@@ -981,7 +1112,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Disables the data protection score for a resource.</p>
+     * <p>Disables the data protection scoring for a resource.</p>
      * 
      * @param request DisableCheckResourceRequest
      * @return DisableCheckResourceResponse
@@ -994,7 +1125,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Enables data protection scoring for an Alibaba Cloud service.</p>
+     * <p>Enables the data protection scoring for an Alibaba Cloud service.</p>
      * 
      * @param request EnableCheckProductRequest
      * @param headers map
@@ -1028,7 +1159,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Enables data protection scoring for an Alibaba Cloud service.</p>
+     * <p>Enables the data protection scoring for an Alibaba Cloud service.</p>
      * 
      * @param request EnableCheckProductRequest
      * @return EnableCheckProductResponse
@@ -1041,7 +1172,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Enables data protection scoring for a single resource.</p>
+     * <p>Enables the data protection score for a single resource.</p>
      * 
      * @param request EnableCheckResourceRequest
      * @param headers map
@@ -1075,7 +1206,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Enables data protection scoring for a single resource.</p>
+     * <p>Enables the data protection score for a single resource.</p>
      * 
      * @param request EnableCheckResourceRequest
      * @return EnableCheckResourceResponse
@@ -1088,7 +1219,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>开启跨账号管理</p>
+     * <p>Enables cross-account management. Only a BDRC delegated administrator can call this operation. This operation starts the trusted service on the resource directory side.</p>
      * 
      * @param request EnableCrossAccountManagementRequest
      * @param headers map
@@ -1116,7 +1247,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>开启跨账号管理</p>
+     * <p>Enables cross-account management. Only a BDRC delegated administrator can call this operation. This operation starts the trusted service on the resource directory side.</p>
      * 
      * @param request EnableCrossAccountManagementRequest
      * @return EnableCrossAccountManagementResponse
@@ -1129,7 +1260,136 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the status of the Backup and Disaster Recovery Center.</p>
+     * <p>Generates a temporary download URL for a file generated in a session. You must regenerate the URL after it expires.</p>
+     * 
+     * @param request GenerateAgentFileDownloadLinkRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GenerateAgentFileDownloadLinkResponse
+     */
+    public GenerateAgentFileDownloadLinkResponse generateAgentFileDownloadLinkWithOptions(String FileId, GenerateAgentFileDownloadLinkRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.sessionId)) {
+            query.put("SessionId", request.sessionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GenerateAgentFileDownloadLink"),
+            new TeaPair("version", "2023-08-08"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/agent/files/" + com.aliyun.openapiutil.Client.getEncodeParam(FileId) + "/generate-download-link"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GenerateAgentFileDownloadLinkResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Generates a temporary download URL for a file generated in a session. You must regenerate the URL after it expires.</p>
+     * 
+     * @param request GenerateAgentFileDownloadLinkRequest
+     * @return GenerateAgentFileDownloadLinkResponse
+     */
+    public GenerateAgentFileDownloadLinkResponse generateAgentFileDownloadLink(String FileId, GenerateAgentFileDownloadLinkRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.generateAgentFileDownloadLinkWithOptions(FileId, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the details of a specified session, including the session title, creation time, last message time, and archiving time.</p>
+     * 
+     * @param request GetAgentSessionRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetAgentSessionResponse
+     */
+    public GetAgentSessionResponse getAgentSessionWithOptions(String SessionId, GetAgentSessionRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetAgentSession"),
+            new TeaPair("version", "2023-08-08"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/agent/sessions/" + com.aliyun.openapiutil.Client.getEncodeParam(SessionId) + ""),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetAgentSessionResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the details of a specified session, including the session title, creation time, last message time, and archiving time.</p>
+     * 
+     * @param request GetAgentSessionRequest
+     * @return GetAgentSessionResponse
+     */
+    public GetAgentSessionResponse getAgentSession(String SessionId, GetAgentSessionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getAgentSessionWithOptions(SessionId, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the activation status and activation time of the Data Protection Expert Agent service. If the service is not activated or is closed, the AgentServiceNotOpened error code is returned.</p>
+     * 
+     * @param request GetBdrcAgentServiceRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetBdrcAgentServiceResponse
+     */
+    public GetBdrcAgentServiceResponse getBdrcAgentServiceWithOptions(GetBdrcAgentServiceRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetBdrcAgentService"),
+            new TeaPair("version", "2023-08-08"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/agent/service"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetBdrcAgentServiceResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the activation status and activation time of the Data Protection Expert Agent service. If the service is not activated or is closed, the AgentServiceNotOpened error code is returned.</p>
+     * 
+     * @param request GetBdrcAgentServiceRequest
+     * @return GetBdrcAgentServiceResponse
+     */
+    public GetBdrcAgentServiceResponse getBdrcAgentService(GetBdrcAgentServiceRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getBdrcAgentServiceWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the status of the Data Disaster Recovery center.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -1155,7 +1415,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the status of the Backup and Disaster Recovery Center.</p>
+     * <p>Queries the status of the Data Disaster Recovery center.</p>
      * @return GetBdrcServiceResponse
      */
     public GetBdrcServiceResponse getBdrcService() throws Exception {
@@ -1295,7 +1555,205 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>创建跨账号纳管关系</p>
+     * <p>Interrupts the task running in a specified session and returns the session to the idle state. Archived sessions cannot be interrupted.</p>
+     * 
+     * @param request InterruptAgentSessionRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return InterruptAgentSessionResponse
+     */
+    public InterruptAgentSessionResponse interruptAgentSessionWithOptions(String SessionId, InterruptAgentSessionRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "InterruptAgentSession"),
+            new TeaPair("version", "2023-08-08"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/agent/sessions/" + com.aliyun.openapiutil.Client.getEncodeParam(SessionId) + "/interrupt"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new InterruptAgentSessionResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Interrupts the task running in a specified session and returns the session to the idle state. Archived sessions cannot be interrupted.</p>
+     * 
+     * @param request InterruptAgentSessionRequest
+     * @return InterruptAgentSessionResponse
+     */
+    public InterruptAgentSessionResponse interruptAgentSession(String SessionId, InterruptAgentSessionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.interruptAgentSessionWithOptions(SessionId, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Performs a paging query to retrieve the events of a specified session. By default, events are returned in ascending order of processing time. You can use the Order parameter to specify the sort order.</p>
+     * 
+     * @param request ListAgentEventsRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListAgentEventsResponse
+     */
+    public ListAgentEventsResponse listAgentEventsWithOptions(String SessionId, ListAgentEventsRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("MaxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("NextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.order)) {
+            query.put("Order", request.order);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListAgentEvents"),
+            new TeaPair("version", "2023-08-08"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/agent/sessions/" + com.aliyun.openapiutil.Client.getEncodeParam(SessionId) + "/events"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListAgentEventsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Performs a paging query to retrieve the events of a specified session. By default, events are returned in ascending order of processing time. You can use the Order parameter to specify the sort order.</p>
+     * 
+     * @param request ListAgentEventsRequest
+     * @return ListAgentEventsResponse
+     */
+    public ListAgentEventsResponse listAgentEvents(String SessionId, ListAgentEventsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listAgentEventsWithOptions(SessionId, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Performs a paging query to list the sessions created by the current caller, sorted in descending order by creation time.</p>
+     * 
+     * @param request ListAgentSessionsRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListAgentSessionsResponse
+     */
+    public ListAgentSessionsResponse listAgentSessionsWithOptions(ListAgentSessionsRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("MaxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("NextToken", request.nextToken);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListAgentSessions"),
+            new TeaPair("version", "2023-08-08"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/agent/sessions"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListAgentSessionsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Performs a paging query to list the sessions created by the current caller, sorted in descending order by creation time.</p>
+     * 
+     * @param request ListAgentSessionsRequest
+     * @return ListAgentSessionsResponse
+     */
+    public ListAgentSessionsResponse listAgentSessions(ListAgentSessionsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listAgentSessionsWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Performs a paging query to retrieve the list of available skills for the Data Protection Expert agent.</p>
+     * 
+     * @param request ListAgentSkillsRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListAgentSkillsResponse
+     */
+    public ListAgentSkillsResponse listAgentSkillsWithOptions(ListAgentSkillsRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("MaxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("NextToken", request.nextToken);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListAgentSkills"),
+            new TeaPair("version", "2023-08-08"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/agent/skills"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListAgentSkillsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Performs a paging query to retrieve the list of available skills for the Data Protection Expert agent.</p>
+     * 
+     * @param request ListAgentSkillsRequest
+     * @return ListAgentSkillsResponse
+     */
+    public ListAgentSkillsResponse listAgentSkills(ListAgentSkillsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listAgentSkillsWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the list of cross-account management relationships.</p>
      * 
      * @param request ListCrossAccountsRequest
      * @param headers map
@@ -1349,7 +1807,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>创建跨账号纳管关系</p>
+     * <p>Queries the list of cross-account management relationships.</p>
      * 
      * @param request ListCrossAccountsRequest
      * @return ListCrossAccountsResponse
@@ -1488,7 +1946,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the application history of the protection policy.</p>
+     * <p>Retrieves the application history of a protection policy.</p>
      * 
      * @param request ListProtectionPolicyApplicationsRequest
      * @param headers map
@@ -1542,7 +2000,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the application history of the protection policy.</p>
+     * <p>Retrieves the application history of a protection policy.</p>
      * 
      * @param request ListProtectionPolicyApplicationsRequest
      * @return ListProtectionPolicyApplicationsResponse
@@ -1555,7 +2013,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of resource categories.</p>
+     * <p>Retrieves the list of resource categories.</p>
      * 
      * @param request ListResourceCategoriesRequest
      * @param headers map
@@ -1597,7 +2055,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of resource categories.</p>
+     * <p>Retrieves the list of resource categories.</p>
      * 
      * @param request ListResourceCategoriesRequest
      * @return ListResourceCategoriesResponse
@@ -1610,7 +2068,48 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Enables the Backup and Disaster Recovery Center.</p>
+     * <p>Activates the Data Protection Expert Agent service. The service is activated directly without placing an order. If the service is already activated, repeated calls still return a success response to ensure idempotence.</p>
+     * 
+     * @param request OpenBdrcAgentServiceRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return OpenBdrcAgentServiceResponse
+     */
+    public OpenBdrcAgentServiceResponse openBdrcAgentServiceWithOptions(OpenBdrcAgentServiceRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "OpenBdrcAgentService"),
+            new TeaPair("version", "2023-08-08"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/agent/service/open"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new OpenBdrcAgentServiceResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Activates the Data Protection Expert Agent service. The service is activated directly without placing an order. If the service is already activated, repeated calls still return a success response to ensure idempotence.</p>
+     * 
+     * @param request OpenBdrcAgentServiceRequest
+     * @return OpenBdrcAgentServiceResponse
+     */
+    public OpenBdrcAgentServiceResponse openBdrcAgentService(OpenBdrcAgentServiceRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.openBdrcAgentServiceWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Enables the data disaster recovery center.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -1636,7 +2135,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Enables the Backup and Disaster Recovery Center.</p>
+     * <p>Enables the data disaster recovery center.</p>
      * @return OpenBdrcServiceResponse
      */
     public OpenBdrcServiceResponse openBdrcService() throws Exception {
@@ -1647,7 +2146,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>预检查资源数量</p>
+     * <p>Prechecks the resource count.</p>
      * 
      * @param tmpReq PrecheckResourceCountRequest
      * @param headers map
@@ -1691,7 +2190,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>预检查资源数量</p>
+     * <p>Prechecks the resource count.</p>
      * 
      * @param request PrecheckResourceCountRequest
      * @return PrecheckResourceCountResponse
@@ -1704,7 +2203,207 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>更新跨账号纳管关系</p>
+     * <p>Sends a user message to a specified session, triggers asynchronous processing by the agent, and returns the event ID of the user message. You can receive agent replies in real time by calling StreamAgentEvents or query them by calling ListAgentEvents.</p>
+     * 
+     * @param request SendAgentMessageRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return SendAgentMessageResponse
+     */
+    public SendAgentMessageResponse sendAgentMessageWithOptions(String SessionId, SendAgentMessageRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.message)) {
+            body.put("Message", request.message);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "SendAgentMessage"),
+            new TeaPair("version", "2023-08-08"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/agent/sessions/" + com.aliyun.openapiutil.Client.getEncodeParam(SessionId) + "/send-message"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new SendAgentMessageResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Sends a user message to a specified session, triggers asynchronous processing by the agent, and returns the event ID of the user message. You can receive agent replies in real time by calling StreamAgentEvents or query them by calling ListAgentEvents.</p>
+     * 
+     * @param request SendAgentMessageRequest
+     * @return SendAgentMessageResponse
+     */
+    public SendAgentMessageResponse sendAgentMessage(String SessionId, SendAgentMessageRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.sendAgentMessageWithOptions(SessionId, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Receives events for a specified session in real time over Server-Sent Events (SSE) (text/event-stream). If the connection is interrupted, you can resume the stream from the breakpoint by recalling the operation with the ID of the last received event (LastEventId).</p>
+     * 
+     * @param request StreamAgentEventsRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return StreamAgentEventsResponse
+     */
+    public StreamAgentEventsResponse streamAgentEventsWithOptions(String SessionId, StreamAgentEventsRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.lastEventId)) {
+            query.put("LastEventId", request.lastEventId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "StreamAgentEvents"),
+            new TeaPair("version", "2023-08-08"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/agent/sessions/" + com.aliyun.openapiutil.Client.getEncodeParam(SessionId) + "/events/stream"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new StreamAgentEventsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Receives events for a specified session in real time over Server-Sent Events (SSE) (text/event-stream). If the connection is interrupted, you can resume the stream from the breakpoint by recalling the operation with the ID of the last received event (LastEventId).</p>
+     * 
+     * @param request StreamAgentEventsRequest
+     * @return StreamAgentEventsResponse
+     */
+    public StreamAgentEventsResponse streamAgentEvents(String SessionId, StreamAgentEventsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.streamAgentEventsWithOptions(SessionId, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Submits the execute result of a custom tool (such as a follow-up card) to recover a session that is waiting for a response. The corresponding tool calling invoke must still be waiting for a response. Otherwise, a fault is returned.</p>
+     * 
+     * @param request SubmitAgentToolResultRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return SubmitAgentToolResultResponse
+     */
+    public SubmitAgentToolResultResponse submitAgentToolResultWithOptions(String SessionId, SubmitAgentToolResultRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.content)) {
+            body.put("Content", request.content);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.customToolUseId)) {
+            body.put("CustomToolUseId", request.customToolUseId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.isError)) {
+            body.put("IsError", request.isError);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "SubmitAgentToolResult"),
+            new TeaPair("version", "2023-08-08"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/agent/sessions/" + com.aliyun.openapiutil.Client.getEncodeParam(SessionId) + "/submit-tool-result"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new SubmitAgentToolResultResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Submits the execute result of a custom tool (such as a follow-up card) to recover a session that is waiting for a response. The corresponding tool calling invoke must still be waiting for a response. Otherwise, a fault is returned.</p>
+     * 
+     * @param request SubmitAgentToolResultRequest
+     * @return SubmitAgentToolResultResponse
+     */
+    public SubmitAgentToolResultResponse submitAgentToolResult(String SessionId, SubmitAgentToolResultRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.submitAgentToolResultWithOptions(SessionId, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Modifies the title of a specified session. The title can be up to 128 characters in length. Archived sessions are read-only and cannot be modified.</p>
+     * 
+     * @param request UpdateAgentSessionRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateAgentSessionResponse
+     */
+    public UpdateAgentSessionResponse updateAgentSessionWithOptions(String SessionId, UpdateAgentSessionRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            body.put("ClientToken", request.clientToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.title)) {
+            body.put("Title", request.title);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateAgentSession"),
+            new TeaPair("version", "2023-08-08"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/agent/sessions/" + com.aliyun.openapiutil.Client.getEncodeParam(SessionId) + ""),
+            new TeaPair("method", "PATCH"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateAgentSessionResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Modifies the title of a specified session. The title can be up to 128 characters in length. Archived sessions are read-only and cannot be modified.</p>
+     * 
+     * @param request UpdateAgentSessionRequest
+     * @return UpdateAgentSessionResponse
+     */
+    public UpdateAgentSessionResponse updateAgentSession(String SessionId, UpdateAgentSessionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.updateAgentSessionWithOptions(SessionId, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Incrementally updates cross-account management relationships. Only BDRC delegated administrators can call this operation.</p>
      * 
      * @param tmpReq UpdateCrossAccountsRequest
      * @param headers map
@@ -1752,7 +2451,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>更新跨账号纳管关系</p>
+     * <p>Incrementally updates cross-account management relationships. Only BDRC delegated administrators can call this operation.</p>
      * 
      * @param request UpdateCrossAccountsRequest
      * @return UpdateCrossAccountsResponse
@@ -1834,7 +2533,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates a resource category.</p>
+     * <p>Updates a resource categorization.</p>
      * 
      * @param request UpdateResourceCategoryRequest
      * @param headers map
@@ -1876,7 +2575,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates a resource category.</p>
+     * <p>Updates a resource categorization.</p>
      * 
      * @param request UpdateResourceCategoryRequest
      * @return UpdateResourceCategoryResponse
@@ -1889,7 +2588,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the resource list. When you call this operation, an asynchronous task is triggered to update your resource list and data protection score.</p>
+     * <p>Updates the resources. After you call this operation, an asynchronous task is triggered to update your resources and data protection score.</p>
      * 
      * @param request UpdateResourcesRequest
      * @param headers map
@@ -1923,7 +2622,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the resource list. When you call this operation, an asynchronous task is triggered to update your resource list and data protection score.</p>
+     * <p>Updates the resources. After you call this operation, an asynchronous task is triggered to update your resources and data protection score.</p>
      * 
      * @param request UpdateResourcesRequest
      * @return UpdateResourcesResponse

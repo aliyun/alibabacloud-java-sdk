@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateResourcesRequest extends TeaModel {
     /**
-     * <p>The resource type. If this parameter is not specified, all types of resources are updated.</p>
+     * <p>The resource type. If left empty, all types are updated. You can specify multiple resource types separated by commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>ACS::ECS::Instance</p>

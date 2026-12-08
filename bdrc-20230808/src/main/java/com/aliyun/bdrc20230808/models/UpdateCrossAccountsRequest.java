@@ -4,9 +4,15 @@ package com.aliyun.bdrc20230808.models;
 import com.aliyun.tea.*;
 
 public class UpdateCrossAccountsRequest extends TeaModel {
+    /**
+     * <p>The cross-account management relationships to add.</p>
+     */
     @NameInMap("CreateTargets")
     public java.util.List<UpdateCrossAccountsRequestCreateTargets> createTargets;
 
+    /**
+     * <p>The cross-account management relationships to remove.</p>
+     */
     @NameInMap("DeleteTargets")
     public java.util.List<UpdateCrossAccountsRequestDeleteTargets> deleteTargets;
 
@@ -33,6 +39,7 @@ public class UpdateCrossAccountsRequest extends TeaModel {
 
     public static class UpdateCrossAccountsRequestCreateTargets extends TeaModel {
         /**
+         * <p>The ID of the cross-account management target.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -42,6 +49,7 @@ public class UpdateCrossAccountsRequest extends TeaModel {
         public String targetId;
 
         /**
+         * <p>The type of the cross-account management target.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -75,6 +83,7 @@ public class UpdateCrossAccountsRequest extends TeaModel {
 
     public static class UpdateCrossAccountsRequestDeleteTargets extends TeaModel {
         /**
+         * <p>The ID of the cross-account management target.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -84,6 +93,7 @@ public class UpdateCrossAccountsRequest extends TeaModel {
         public String targetId;
 
         /**
+         * <p>The type of the cross-account management target.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

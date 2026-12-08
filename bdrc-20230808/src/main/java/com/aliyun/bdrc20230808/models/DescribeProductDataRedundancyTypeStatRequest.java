@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeProductDataRedundancyTypeStatRequest extends TeaModel {
     /**
-     * <p>The type of the cloud service.</p>
+     * <p>The cloud service type.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class DescribeProductDataRedundancyTypeStatRequest extends TeaModel {
     public String productType;
 
     /**
-     * <p>The resource category ID.</p>
+     * <p>The resource category ID. Filters the computation results by the specified resource category. If this parameter is not specified, no filtering is applied. Separate multiple resource category IDs with commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>rc-000***123</p>
@@ -23,6 +23,9 @@ public class DescribeProductDataRedundancyTypeStatRequest extends TeaModel {
     @NameInMap("ResourceCategoryId")
     public String resourceCategoryId;
 
+    /**
+     * <p>The list of resource owner IDs, used in cross-account unified management. Filters the computation results by the specified accounts. If this parameter is not specified, data for the current logon account is returned.</p>
+     */
     @NameInMap("ResourceOwnerIds")
     public java.util.List<Long> resourceOwnerIds;
 

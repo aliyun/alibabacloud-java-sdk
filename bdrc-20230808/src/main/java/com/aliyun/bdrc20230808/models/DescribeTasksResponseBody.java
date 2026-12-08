@@ -11,7 +11,7 @@ public class DescribeTasksResponseBody extends TeaModel {
     public DescribeTasksResponseBodyData data;
 
     /**
-     * <p>The unique ID of the request.</p>
+     * <p>The unique identifier of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>AE43C4CB-8074-5EBD-9806-8CA6D12800B1</p>
@@ -42,7 +42,7 @@ public class DescribeTasksResponseBody extends TeaModel {
 
     public static class DescribeTasksResponseBodyDataContent extends TeaModel {
         /**
-         * <p>The task\&quot;s completion time, represented as a Unix timestamp in seconds.</p>
+         * <p>The task completion time in UNIX timestamp format. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1724983927</p>
@@ -51,7 +51,7 @@ public class DescribeTasksResponseBody extends TeaModel {
         public Long completeTime;
 
         /**
-         * <p>The error message returned if the task fails.</p>
+         * <p>The error message returned when the call fails.</p>
          * 
          * <strong>example:</strong>
          * <p>device not online</p>
@@ -60,7 +60,7 @@ public class DescribeTasksResponseBody extends TeaModel {
         public String errorMessage;
 
         /**
-         * <p>The execution ID. This parameter is currently unused and returns an empty string.</p>
+         * <p>The execution ID. This field is not currently used and returns an empty value.</p>
          * 
          * <strong>example:</strong>
          * <p>empty</p>
@@ -69,7 +69,7 @@ public class DescribeTasksResponseBody extends TeaModel {
         public String executionId;
 
         /**
-         * <p>The task\&quot;s expiration time, represented as a Unix timestamp in seconds.</p>
+         * <p>The expiration time in UNIX timestamp format. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1724983927</p>
@@ -78,7 +78,7 @@ public class DescribeTasksResponseBody extends TeaModel {
         public Long expireTime;
 
         /**
-         * <p>The progress of the task, ranging from 0 to 10,000.</p>
+         * <p>The progress (0 to 10000).</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -96,7 +96,7 @@ public class DescribeTasksResponseBody extends TeaModel {
         public String requestId;
 
         /**
-         * <p>The task\&quot;s start time, represented as a Unix timestamp in seconds.</p>
+         * <p>The start time in UNIX timestamp format. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1724983927</p>
@@ -141,7 +141,7 @@ public class DescribeTasksResponseBody extends TeaModel {
         public String taskName;
 
         /**
-         * <p>The task priority. Valid values: <code>HIGH</code> (high-priority, for user-initiated tasks) and <code>LOW</code> (low-priority, for background tasks).</p>
+         * <p>The task priority.</p>
          * 
          * <strong>example:</strong>
          * <p>HIGH</p>
@@ -150,7 +150,7 @@ public class DescribeTasksResponseBody extends TeaModel {
         public String taskPriority;
 
         /**
-         * <p>The result of the task.</p>
+         * <p>The task execution result.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;resourceCounts&quot;:[{&quot;resourceType&quot;:&quot;ACS::OSS::Bucket&quot;,&quot;count&quot;:2},{&quot;resourceType&quot;:&quot;ACS::NAS::FileSystem&quot;,&quot;count&quot;:3}]}</p>
@@ -159,7 +159,7 @@ public class DescribeTasksResponseBody extends TeaModel {
         public String taskResult;
 
         /**
-         * <p>The task status. Valid values: <code>CREATED</code>, <code>RUNNING</code>, <code>COMPLETE</code>, <code>FAILED</code>, <code>EXPIRED</code>, and <code>CANCELED</code>.</p>
+         * <p>The task status.</p>
          * 
          * <strong>example:</strong>
          * <p>RUNNING</p>
@@ -168,7 +168,7 @@ public class DescribeTasksResponseBody extends TeaModel {
         public String taskStatus;
 
         /**
-         * <p>The task type. Valid values: <code>TEST</code>, <code>UPDATE_RESOURCES</code>, and <code>CHECK_RULES</code>.</p>
+         * <p>The task type.</p>
          * 
          * <strong>example:</strong>
          * <p>UPDATE_RESOURCES</p>
@@ -305,13 +305,13 @@ public class DescribeTasksResponseBody extends TeaModel {
 
     public static class DescribeTasksResponseBodyData extends TeaModel {
         /**
-         * <p>The list of tasks.</p>
+         * <p>The collection of records returned in this request.</p>
          */
         @NameInMap("Content")
         public java.util.List<DescribeTasksResponseBodyDataContent> content;
 
         /**
-         * <p>The maximum number of entries returned per page.</p>
+         * <p>The maximum number of records returned in this request.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -320,7 +320,7 @@ public class DescribeTasksResponseBody extends TeaModel {
         public Integer maxResults;
 
         /**
-         * <p>The pagination token used to retrieve the next page of results. If this parameter is empty, no more results are available.</p>
+         * <p>The position to which the current call has read. An empty value indicates that all data has been read.</p>
          * 
          * <strong>example:</strong>
          * <p>f4b8c2504545a3b41af5e75147d17d12e3818a0b9b2ff9a2</p>
@@ -329,7 +329,7 @@ public class DescribeTasksResponseBody extends TeaModel {
         public String nextToken;
 
         /**
-         * <p>The total number of entries matching the request criteria. This parameter is optional and is not returned by default.</p>
+         * <p>The total number of records that match the request conditions. This is an optional parameter and may not be returned by default.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>

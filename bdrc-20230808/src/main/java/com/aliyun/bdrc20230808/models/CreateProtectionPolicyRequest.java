@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class CreateProtectionPolicyRequest extends TeaModel {
     /**
-     * <p>The IDs of associated resource categories.</p>
+     * <p>The IDs of the associated resource categories.</p>
      */
     @NameInMap("BoundResourceCategoryIds")
     public java.util.List<String> boundResourceCategoryIds;
 
     /**
-     * <p>The client token used to ensure the idempotence of the request.</p>
-     * <p>You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.</p>
+     * <p>The client token that is used to ensure the idempotence of the request.</p>
+     * <p>You can generate the value from your client to ensure that the value is unique among different requests. The ClientToken parameter supports only ASCII characters.</p>
      * <blockquote>
-     * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> as the <strong>ClientToken</strong>. The <strong>RequestId</strong> may be different for each API request.</p>
+     * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> of each API request may be different.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -100,7 +100,7 @@ public class CreateProtectionPolicyRequest extends TeaModel {
          * <p>The configuration of the sub-protection policy.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;PlaybookUuid\&quot;: \&quot;2093d1ea-0651-48a6-bea2-fa7157285dc1\&quot;, \&quot;ParamType\&quot;: \&quot;custom\&quot;, \&quot;InputParams\&quot;: \&quot;\&quot;}</p>
+         * <p>{&quot;PlaybookUuid&quot;: &quot;2093d1ea-0651-48a6-bea2-fa7157285dc1&quot;, &quot;ParamType&quot;: &quot;custom&quot;, &quot;InputParams&quot;: &quot;&quot;}</p>
          */
         @NameInMap("Config")
         public String config;

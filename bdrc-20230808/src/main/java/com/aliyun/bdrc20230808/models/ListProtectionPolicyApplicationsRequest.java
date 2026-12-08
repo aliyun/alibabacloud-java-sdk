@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListProtectionPolicyApplicationsRequest extends TeaModel {
     /**
-     * <p>The application status.</p>
+     * <p>The application status. Valid values:</p>
      * 
      * <strong>example:</strong>
      * <p>FAILED</p>
@@ -14,7 +14,7 @@ public class ListProtectionPolicyApplicationsRequest extends TeaModel {
     public String applyStatus;
 
     /**
-     * <p>The maximum number of results to return in a single page.</p>
+     * <p>The maximum number of records to return in this request.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -23,7 +23,7 @@ public class ListProtectionPolicyApplicationsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token. The response returns a <code>NextToken</code> value only when more results are available. To retrieve the next page, include the <code>NextToken</code> from the previous response in your request. If the response does not include a <code>NextToken</code> value, all results have been retrieved.</p>
+     * <p>The pagination token. If there is a next page, this field has a return value. If this parameter returns data, there is a next page. You can use the returned NextToken as a request parameter to retrieve the next page of data until the return value is Null, which indicates that all data has been retrieved.</p>
      * 
      * <strong>example:</strong>
      * <p>cae**********699</p>
@@ -32,7 +32,7 @@ public class ListProtectionPolicyApplicationsRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The resource type.</p>
+     * <p>The resource type. Valid values:</p>
      * 
      * <strong>example:</strong>
      * <p>ACS::ECS::Instance</p>
@@ -41,7 +41,7 @@ public class ListProtectionPolicyApplicationsRequest extends TeaModel {
     public String resourceType;
 
     /**
-     * <p>The sub-protection policy type.</p>
+     * <p>The type of the sub-protection policy.</p>
      * 
      * <strong>example:</strong>
      * <p>ECS_AUTO_SNAPSHOT_POLICY</p>
@@ -50,7 +50,7 @@ public class ListProtectionPolicyApplicationsRequest extends TeaModel {
     public String subProtectionPolicyType;
 
     /**
-     * <p>The task ID. You can call the DescribeTasks operation to query task IDs.</p>
+     * <p>The task ID. You can call DescribeTasks to query the task ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

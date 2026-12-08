@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class DescribeTopRiskyResourcesResponseBody extends TeaModel {
     /**
-     * <p>The data returned in the response.</p>
+     * <p>The returned data.</p>
      */
     @NameInMap("Data")
     public DescribeTopRiskyResourcesResponseBodyData data;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The unique identifier of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>34081B20-C4C0-514F-93F6-8EEC3D1A587E</p>
@@ -42,7 +42,7 @@ public class DescribeTopRiskyResourcesResponseBody extends TeaModel {
 
     public static class DescribeTopRiskyResourcesResponseBodyDataContent extends TeaModel {
         /**
-         * <p>The size of data in the Archive storage class, in bytes.</p>
+         * <p>The data volume of the archive storage type.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -51,7 +51,7 @@ public class DescribeTopRiskyResourcesResponseBody extends TeaModel {
         public Long archiveDataSize;
 
         /**
-         * <p>The number of checks that failed.</p>
+         * <p>The number of failed check items.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -60,7 +60,7 @@ public class DescribeTopRiskyResourcesResponseBody extends TeaModel {
         public Long checkFailedCount;
 
         /**
-         * <p>The size of data in the Cold Archive storage class, in bytes.</p>
+         * <p>The data volume of the cold archive storage type.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -69,7 +69,7 @@ public class DescribeTopRiskyResourcesResponseBody extends TeaModel {
         public Long coldArchiveDataSize;
 
         /**
-         * <p>The timestamp indicating when the resource was created.</p>
+         * <p>The creation time of the resource. This value is a UNIX timestamp. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1697798340</p>
@@ -78,7 +78,7 @@ public class DescribeTopRiskyResourcesResponseBody extends TeaModel {
         public Long createTime;
 
         /**
-         * <p>The data redundancy type. For example, \&quot;LRS\&quot; (locally redundant storage).</p>
+         * <p>The data redundancy type.</p>
          * 
          * <strong>example:</strong>
          * <p>LRS</p>
@@ -96,7 +96,7 @@ public class DescribeTopRiskyResourcesResponseBody extends TeaModel {
         public Boolean enableCheck;
 
         /**
-         * <p>The size of data in the Infrequent Access (IA) storage class, in bytes.</p>
+         * <p>The data volume of the infrequent access storage type.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -105,7 +105,7 @@ public class DescribeTopRiskyResourcesResponseBody extends TeaModel {
         public Long iaDataSize;
 
         /**
-         * <p>The product type.</p>
+         * <p>The cloud product type.</p>
          * 
          * <strong>example:</strong>
          * <p>ecs</p>
@@ -114,7 +114,7 @@ public class DescribeTopRiskyResourcesResponseBody extends TeaModel {
         public String productType;
 
         /**
-         * <p>The data protection score of the resource.</p>
+         * <p>The resource protection score.</p>
          * 
          * <strong>example:</strong>
          * <p>90</p>
@@ -123,7 +123,7 @@ public class DescribeTopRiskyResourcesResponseBody extends TeaModel {
         public Integer protectionScore;
 
         /**
-         * <p>The timestamp when the protection score was last updated.</p>
+         * <p>The time when the protection score was last updated. This value is a UNIX timestamp. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1726036498</p>
@@ -132,7 +132,7 @@ public class DescribeTopRiskyResourcesResponseBody extends TeaModel {
         public Long protectionScoreUpdatedTime;
 
         /**
-         * <p>The ID of the region.</p>
+         * <p>The region.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -141,7 +141,7 @@ public class DescribeTopRiskyResourcesResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The Alibaba Cloud Resource Name (ARN) of the resource.</p>
+         * <p>The resource ARN (globally unique).</p>
          * 
          * <strong>example:</strong>
          * <p>acs:ecs:cn-hangzhou:xxxxxxxx:instance/xxxxx</p>
@@ -150,7 +150,7 @@ public class DescribeTopRiskyResourcesResponseBody extends TeaModel {
         public String resourceArn;
 
         /**
-         * <p>The resource ID.</p>
+         * <p>The unique identifier of the resource.</p>
          * 
          * <strong>example:</strong>
          * <p>i-xxxxxxxx</p>
@@ -168,7 +168,7 @@ public class DescribeTopRiskyResourcesResponseBody extends TeaModel {
         public String resourceName;
 
         /**
-         * <p>The ID of the Alibaba Cloud account that owns the resource.</p>
+         * <p>The resource owner ID.</p>
          * 
          * <strong>example:</strong>
          * <p>123***7890</p>
@@ -186,7 +186,7 @@ public class DescribeTopRiskyResourcesResponseBody extends TeaModel {
         public String resourceType;
 
         /**
-         * <p>The number of identified risks.</p>
+         * <p>The number of check items with risks.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -195,7 +195,7 @@ public class DescribeTopRiskyResourcesResponseBody extends TeaModel {
         public Long riskCount;
 
         /**
-         * <p>The size of data in the Standard storage class, in bytes.</p>
+         * <p>The data volume of the standard storage type.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -204,7 +204,7 @@ public class DescribeTopRiskyResourcesResponseBody extends TeaModel {
         public Long standardDataSize;
 
         /**
-         * <p>The status of the resource.</p>
+         * <p>The resource status.</p>
          * 
          * <strong>example:</strong>
          * <p>Running</p>
@@ -213,7 +213,7 @@ public class DescribeTopRiskyResourcesResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The storage class of the data. For example, \&quot;Standard\&quot;.</p>
+         * <p>The data storage class.</p>
          * 
          * <strong>example:</strong>
          * <p>STANDARD</p>
@@ -222,7 +222,7 @@ public class DescribeTopRiskyResourcesResponseBody extends TeaModel {
         public String storageClass;
 
         /**
-         * <p>The total data size, in bytes.</p>
+         * <p>The data volume.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -249,7 +249,7 @@ public class DescribeTopRiskyResourcesResponseBody extends TeaModel {
         public String vpcId;
 
         /**
-         * <p>The ID of the zone.</p>
+         * <p>The zone.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou-j</p>
@@ -458,13 +458,13 @@ public class DescribeTopRiskyResourcesResponseBody extends TeaModel {
 
     public static class DescribeTopRiskyResourcesResponseBodyData extends TeaModel {
         /**
-         * <p>A list of resource objects.</p>
+         * <p>The collection of records returned in this request.</p>
          */
         @NameInMap("Content")
         public java.util.List<DescribeTopRiskyResourcesResponseBodyDataContent> content;
 
         /**
-         * <p>The maximum number of entries to return on each page.</p>
+         * <p>The maximum number of records returned in this request.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -473,7 +473,7 @@ public class DescribeTopRiskyResourcesResponseBody extends TeaModel {
         public Integer maxResults;
 
         /**
-         * <p>A pagination token. It can be used in the next request to retrieve a new page of results. If this parameter is not returned, it indicates that all results have been returned.</p>
+         * <p>The position from which the current call starts reading. An empty value indicates that all data has been read.</p>
          * 
          * <strong>example:</strong>
          * <p>e557bc9a65fe22cb5e2a3b240f06b0de</p>
@@ -482,7 +482,7 @@ public class DescribeTopRiskyResourcesResponseBody extends TeaModel {
         public String nextToken;
 
         /**
-         * <p>The total number of matching entries. This parameter is optional and might not be returned in the response.</p>
+         * <p>The total number of records that match the request conditions. This parameter is optional and may not be returned by default.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CheckRulesRequest extends TeaModel {
     /**
-     * <p>The unique identifier of the resource.</p>
+     * <p>The unique identifier of the resource. Required. You can specify multiple resource ARNs separated by commas (,).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class CheckRulesRequest extends TeaModel {
     public String resourceArn;
 
     /**
-     * <p>The ID of the rule to update. If you do not specify this parameter, all rules are updated.</p>
+     * <p>The ID of the rule to check. If this parameter is not specified, all rules are checked.</p>
      * 
      * <strong>example:</strong>
      * <p>rule-000***dav</p>

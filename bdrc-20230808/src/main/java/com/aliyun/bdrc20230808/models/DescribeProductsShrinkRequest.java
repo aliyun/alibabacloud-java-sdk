@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeProductsShrinkRequest extends TeaModel {
     /**
-     * <p>Filters by the product type of the resource. If this parameter is not specified, all types are queried.</p>
+     * <p>The product to which the resource belongs. Filters the resource calculation results by the specified product. If this parameter is not specified, no filtering is applied.</p>
      * 
      * <strong>example:</strong>
      * <p>oss</p>
@@ -14,7 +14,7 @@ public class DescribeProductsShrinkRequest extends TeaModel {
     public String productType;
 
     /**
-     * <p>The resource category ID.</p>
+     * <p>The resource category ID. Filters the resource calculation results by the specified resource category. If this parameter is not specified, no filtering is applied. Separate multiple resource category IDs with commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>rc-000***123</p>
@@ -23,7 +23,7 @@ public class DescribeProductsShrinkRequest extends TeaModel {
     public String resourceCategoryId;
 
     /**
-     * <p>The list of resource owner IDs. This parameter is used in cross-account scenarios. If this parameter is left empty, data of the current account is returned by default.</p>
+     * <p>The list of resource owner IDs, used in cross-account unified management. Filters the resource calculation results by the specified accounts. If this parameter is not specified, data of the current logon account is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>[123***7890]</p>
@@ -32,7 +32,7 @@ public class DescribeProductsShrinkRequest extends TeaModel {
     public String resourceOwnerIdsShrink;
 
     /**
-     * <p>Filters by the region where the resource resides. If this parameter is not specified, all regions are queried.</p>
+     * <p>The region ID where the resource resides. Filters the resource calculation results by the specified region. If this parameter is not specified, no filtering is applied. Separate multiple region IDs with commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>cn-shanghai</p>

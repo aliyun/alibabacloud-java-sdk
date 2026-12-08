@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class PrecheckResourceCountRequest extends TeaModel {
     /**
+     * <p>The resource type. Optional. If not specified, no restriction is applied to the resource type.</p>
+     * 
      * <strong>example:</strong>
      * <p>ACS::ECS::Instance</p>
      */
@@ -12,6 +14,7 @@ public class PrecheckResourceCountRequest extends TeaModel {
     public String resourceType;
 
     /**
+     * <p>The tag resource matchers. Required. The list of rules used to match resources by tag. Each rule includes a key (the tag key), an operator (supports EQUAL for exact match of the tag key and value, KEY_EXIST for the existence of the tag key, and KEY_EXIST_NOT_EQUAL for the existence of the tag key with a mismatched value), and values (the list of tag values).</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("TagResourceMatchers")
@@ -40,6 +43,7 @@ public class PrecheckResourceCountRequest extends TeaModel {
 
     public static class PrecheckResourceCountRequestTagResourceMatchers extends TeaModel {
         /**
+         * <p>The tag key.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -49,6 +53,7 @@ public class PrecheckResourceCountRequest extends TeaModel {
         public String key;
 
         /**
+         * <p>The operator.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -57,6 +62,9 @@ public class PrecheckResourceCountRequest extends TeaModel {
         @NameInMap("Operator")
         public String operator;
 
+        /**
+         * <p>The list of tag values.</p>
+         */
         @NameInMap("Values")
         public java.util.List<String> values;
 

@@ -42,7 +42,7 @@ public class DescribeRulesResponseBody extends TeaModel {
 
     public static class DescribeRulesResponseBodyDataContent extends TeaModel {
         /**
-         * <p>The number of resources for which the check failed.</p>
+         * <p>The number of resources that failed the check.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -51,14 +51,7 @@ public class DescribeRulesResponseBody extends TeaModel {
         public Long checkFailedResourceCount;
 
         /**
-         * <p>The check status. Valid values:</p>
-         * <ul>
-         * <li>NOT_CHECKED: not checked.</li>
-         * <li>PASSED: check passed.</li>
-         * <li>FAILED: check failed.</li>
-         * <li>CHECKING: checking in progress.</li>
-         * <li>CHECK_FAILED: check execution failed.</li>
-         * </ul>
+         * <p>The check status. Valid values: NOT_CHECKED: not checked. PASSED: passed. FAILED: failed. CHECKING: checking. CHECK_FAILED: check failed.</p>
          * 
          * <strong>example:</strong>
          * <p>PASSED</p>
@@ -67,7 +60,7 @@ public class DescribeRulesResponseBody extends TeaModel {
         public String checkStatus;
 
         /**
-         * <p>The check time.</p>
+         * <p>The check time. This value is a UNIX timestamp in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1704157635</p>
@@ -94,7 +87,7 @@ public class DescribeRulesResponseBody extends TeaModel {
         public String resourceType;
 
         /**
-         * <p>The number of resources with risks.</p>
+         * <p>The number of risky resources.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -225,7 +218,7 @@ public class DescribeRulesResponseBody extends TeaModel {
         public Integer maxResults;
 
         /**
-         * <p>The position from which the current call starts reading. An empty value indicates that all data has been read.</p>
+         * <p>The position from which the current call starts to read. An empty value indicates that all data has been read.</p>
          * 
          * <strong>example:</strong>
          * <p>0975951c75d7b41464c8d08ae17043ca</p>

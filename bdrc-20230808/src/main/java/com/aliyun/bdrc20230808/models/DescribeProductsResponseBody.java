@@ -177,7 +177,7 @@ public class DescribeProductsResponseBody extends TeaModel {
         public Integer protectionScore;
 
         /**
-         * <p>The distribution of resources across different score ranges.</p>
+         * <p>The distribution of resource counts by score range.</p>
          */
         @NameInMap("ProtectionScoreDistribution")
         public java.util.List<DescribeProductsResponseBodyDataContentProtectionScoreDistribution> protectionScoreDistribution;
@@ -347,7 +347,7 @@ public class DescribeProductsResponseBody extends TeaModel {
         public Integer maxResults;
 
         /**
-         * <p>The position from which the current call starts reading. An empty value indicates that all data has been read.</p>
+         * <p>The token that marks the position from which the current call starts reading. An empty value indicates that all data has been read.</p>
          * 
          * <strong>example:</strong>
          * <p>b4fd3cffcacafd65e3818a0b9b2ff9a2</p>
@@ -356,7 +356,7 @@ public class DescribeProductsResponseBody extends TeaModel {
         public String nextToken;
 
         /**
-         * <p>The total number of records that match the request conditions. This is an optional parameter and may not be returned by default.</p>
+         * <p>The total number of records that match the request conditions. This parameter is optional and may not be returned by default.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>

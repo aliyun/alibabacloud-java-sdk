@@ -4,9 +4,15 @@ package com.aliyun.bdrc20230808.models;
 import com.aliyun.tea.*;
 
 public class UpdateCrossAccountsShrinkRequest extends TeaModel {
+    /**
+     * <p>The cross-account management relationships to add.</p>
+     */
     @NameInMap("CreateTargets")
     public String createTargetsShrink;
 
+    /**
+     * <p>The cross-account management relationships to remove.</p>
+     */
     @NameInMap("DeleteTargets")
     public String deleteTargetsShrink;
 

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeTasksRequest extends TeaModel {
     /**
-     * <p>The maximum number of entries to return per page. The valid range is 10 to 500. If this parameter is omitted or its value is less than 10, a default value of 10 is used. Values greater than 500 are treated as 500.</p>
+     * <p>The maximum number of entries to return. Valid values: 10 to 500. Default value: If this parameter is not specified or is set to a value less than 10, the default value is 10. If the value is greater than 500, the default value is 500.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -14,7 +14,7 @@ public class DescribeTasksRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>A pagination token. To retrieve the next page of results, set this parameter to the <code>NextToken</code> value from the response of the previous API call. For more information, see the API description above.</p>
+     * <p>The pagination token. Set this parameter to the value of NextToken that is returned from the previous API call. For more information about how to view the returned data, see the operation description above.</p>
      * 
      * <strong>example:</strong>
      * <p>cae**********699</p>
@@ -23,7 +23,7 @@ public class DescribeTasksRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>Specifies the status of tasks to query. If this parameter is omitted, the API returns tasks in all states. Valid values: <code>CREATED</code>, <code>RUNNING</code>, <code>COMPLETE</code>, <code>FAILED</code>, <code>EXPIRED</code>, and <code>CANCELED</code>.</p>
+     * <p>The task status.</p>
      * 
      * <strong>example:</strong>
      * <p>RUNNING</p>
@@ -32,6 +32,8 @@ public class DescribeTasksRequest extends TeaModel {
     public String taskStatus;
 
     /**
+     * <p>The task type. You can specify multiple task types separated by commas (,).</p>
+     * 
      * <strong>example:</strong>
      * <p>UPDATE_RESOURCES</p>
      */

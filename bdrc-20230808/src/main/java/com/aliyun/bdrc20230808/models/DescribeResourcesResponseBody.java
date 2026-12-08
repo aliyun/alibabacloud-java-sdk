@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class DescribeResourcesResponseBody extends TeaModel {
     /**
-     * <p>The response data.</p>
+     * <p>The returned data.</p>
      */
     @NameInMap("Data")
     public DescribeResourcesResponseBodyData data;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The unique identifier of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>700683DE-0154-56D4-8D76-3B7A2C2C7DF9</p>
@@ -42,7 +42,7 @@ public class DescribeResourcesResponseBody extends TeaModel {
 
     public static class DescribeResourcesResponseBodyDataContent extends TeaModel {
         /**
-         * <p>The amount of data in the Archive storage class.</p>
+         * <p>The data volume of the Archive storage type.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -60,7 +60,7 @@ public class DescribeResourcesResponseBody extends TeaModel {
         public Long checkFailedCount;
 
         /**
-         * <p>The amount of data in the Cold Archive storage class.</p>
+         * <p>The data volume of the Cold Archive storage type.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -69,7 +69,7 @@ public class DescribeResourcesResponseBody extends TeaModel {
         public Long coldArchiveDataSize;
 
         /**
-         * <p>The UNIX timestamp that indicates when the resource was created.</p>
+         * <p>The creation time of the resource. This value is a UNIX timestamp in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1697798340</p>
@@ -87,16 +87,16 @@ public class DescribeResourcesResponseBody extends TeaModel {
         public String dataRedundancyType;
 
         /**
-         * <p>Indicates whether data protection scoring is enabled for the resource.</p>
+         * <p>Indicates whether data protection score assessment is enabled.</p>
          * 
          * <strong>example:</strong>
-         * <p>0</p>
+         * <p>true</p>
          */
         @NameInMap("EnableCheck")
         public Boolean enableCheck;
 
         /**
-         * <p>The amount of data in the Infrequent Access (IA) storage class.</p>
+         * <p>The data volume of the Infrequent Access storage type.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -105,7 +105,7 @@ public class DescribeResourcesResponseBody extends TeaModel {
         public Long iaDataSize;
 
         /**
-         * <p>The type of the cloud service.</p>
+         * <p>The cloud product type.</p>
          * 
          * <strong>example:</strong>
          * <p>ecs</p>
@@ -114,7 +114,7 @@ public class DescribeResourcesResponseBody extends TeaModel {
         public String productType;
 
         /**
-         * <p>The data protection score of the resource.</p>
+         * <p>The resource protection score.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -123,7 +123,7 @@ public class DescribeResourcesResponseBody extends TeaModel {
         public Integer protectionScore;
 
         /**
-         * <p>The UNIX timestamp that indicates when the score was last updated.</p>
+         * <p>The time when the protection score was last updated. This value is a UNIX timestamp in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -132,7 +132,7 @@ public class DescribeResourcesResponseBody extends TeaModel {
         public Long protectionScoreUpdatedTime;
 
         /**
-         * <p>The region ID.</p>
+         * <p>The region.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -141,7 +141,7 @@ public class DescribeResourcesResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The unique resource ARN.</p>
+         * <p>The resource ARN (globally unique).</p>
          * 
          * <strong>example:</strong>
          * <p>acs:ecs:cn-hangzhou:xxxxxxxx:instance/xxxxx</p>
@@ -150,7 +150,7 @@ public class DescribeResourcesResponseBody extends TeaModel {
         public String resourceArn;
 
         /**
-         * <p>The resource ID.</p>
+         * <p>The unique identifier of the resource.</p>
          * 
          * <strong>example:</strong>
          * <p>i-xxxxxxxx</p>
@@ -159,7 +159,7 @@ public class DescribeResourcesResponseBody extends TeaModel {
         public String resourceId;
 
         /**
-         * <p>The name of the resource.</p>
+         * <p>The resource name.</p>
          * 
          * <strong>example:</strong>
          * <p>test server</p>
@@ -186,7 +186,7 @@ public class DescribeResourcesResponseBody extends TeaModel {
         public String resourceType;
 
         /**
-         * <p>The number of check items with potential risks.</p>
+         * <p>The number of check items with risks.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -195,7 +195,7 @@ public class DescribeResourcesResponseBody extends TeaModel {
         public Long riskCount;
 
         /**
-         * <p>The amount of data in the Standard storage class.</p>
+         * <p>The data volume of the Standard storage type.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -213,7 +213,7 @@ public class DescribeResourcesResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The storage class of the resource.</p>
+         * <p>The data storage class.</p>
          * 
          * <strong>example:</strong>
          * <p>STANDARD</p>
@@ -222,7 +222,7 @@ public class DescribeResourcesResponseBody extends TeaModel {
         public String storageClass;
 
         /**
-         * <p>The total amount of data.</p>
+         * <p>The total data volume.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -231,7 +231,7 @@ public class DescribeResourcesResponseBody extends TeaModel {
         public Long totalDataSize;
 
         /**
-         * <p>The vSwitch ID.</p>
+         * <p>The ID of the vSwitch.</p>
          * 
          * <strong>example:</strong>
          * <p>vsw-xxxxxxxx</p>
@@ -240,7 +240,7 @@ public class DescribeResourcesResponseBody extends TeaModel {
         public String vSwitchId;
 
         /**
-         * <p>The VPC ID.</p>
+         * <p>The ID of the VPC.</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-xxxxxxxx</p>
@@ -249,7 +249,7 @@ public class DescribeResourcesResponseBody extends TeaModel {
         public String vpcId;
 
         /**
-         * <p>The zone ID.</p>
+         * <p>The zone.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou-i</p>
@@ -458,13 +458,13 @@ public class DescribeResourcesResponseBody extends TeaModel {
 
     public static class DescribeResourcesResponseBodyData extends TeaModel {
         /**
-         * <p>The list of returned resources.</p>
+         * <p>The collection of records returned in this request.</p>
          */
         @NameInMap("Content")
         public java.util.List<DescribeResourcesResponseBodyDataContent> content;
 
         /**
-         * <p>The maximum number of resources to return on each page.</p>
+         * <p>The maximum number of records returned in this request.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -473,7 +473,7 @@ public class DescribeResourcesResponseBody extends TeaModel {
         public Integer maxResults;
 
         /**
-         * <p>The pagination token to retrieve the next page of results. If this parameter is empty, all results have been returned.</p>
+         * <p>The position from which the current call starts reading. An empty value indicates that all data has been read.</p>
          * 
          * <strong>example:</strong>
          * <p>fb836242f4225fa0f0e0257362dfc6dd</p>
@@ -482,7 +482,7 @@ public class DescribeResourcesResponseBody extends TeaModel {
         public String nextToken;
 
         /**
-         * <p>The total number of resources that match the query criteria. This parameter is optional and is not returned by default.</p>
+         * <p>The total number of records that match the request conditions. This parameter is optional and may not be returned by default.</p>
          * 
          * <strong>example:</strong>
          * <p>149</p>

@@ -14,7 +14,7 @@ public class DescribeResourcesShrinkRequest extends TeaModel {
     public String dataRedundancyType;
 
     /**
-     * <p>A filter for rules that failed the scoring.</p>
+     * <p>The filter for rules with failed scores.</p>
      * 
      * <strong>example:</strong>
      * <p>rule-000c***yc9</p>
@@ -23,7 +23,7 @@ public class DescribeResourcesShrinkRequest extends TeaModel {
     public String failedRuleTemplate;
 
     /**
-     * <p>The page size. Default: 10. Maximum: 100. Values less than 10 are set to 10, and values greater than 100 are set to 100.</p>
+     * <p>The number of entries per page for a paged query. Maximum value: 100. Default value: If the value is not set or is less than 10, the default value is 10. If the value is greater than 100, the default value is 100.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -32,7 +32,7 @@ public class DescribeResourcesShrinkRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token. The service returns a token if the response is truncated. To retrieve the next page of results, include this token in your next request. If no token is returned, all results have been retrieved.</p>
+     * <p>The pagination token. If there is a next page, this field has a return value. If this parameter returns data, a next page exists. Use the returned NextToken as a request parameter to obtain the next page of data. Repeat until the return value is Null, which indicates that all data has been retrieved.</p>
      * 
      * <strong>example:</strong>
      * <p>cae**********699</p>
@@ -41,7 +41,7 @@ public class DescribeResourcesShrinkRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The Resource ARN.</p>
+     * <p>The resource ARN. You can specify multiple resource ARNs separated by commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>acs:ecs:cn-hangzhou:123<em><strong>7890:instance/i-123</strong></em>7890</p>
@@ -50,7 +50,7 @@ public class DescribeResourcesShrinkRequest extends TeaModel {
     public String resourceArn;
 
     /**
-     * <p>The ID of the resource category.</p>
+     * <p>The resource category ID. You can specify multiple resource category IDs separated by commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>rc-000***123</p>
@@ -59,7 +59,7 @@ public class DescribeResourcesShrinkRequest extends TeaModel {
     public String resourceCategoryId;
 
     /**
-     * <p>The resource ID. For example, for an instance, this is the instance ID.</p>
+     * <p>The resource ID. For example, if the resource to query is an instance, this parameter can be understood as the InstanceId.</p>
      * 
      * <strong>example:</strong>
      * <p>i-0003***110</p>
@@ -68,7 +68,7 @@ public class DescribeResourcesShrinkRequest extends TeaModel {
     public String resourceId;
 
     /**
-     * <p>A list of resource owner IDs. Use this parameter for cross-account scenarios. If you omit this parameter, the service returns data for the current account by default.</p>
+     * <p>The list of resource owner IDs. This parameter is used in cross-account scenarios. If left empty, data of the current account is retrieved by default.</p>
      * 
      * <strong>example:</strong>
      * <p>[123***7890]</p>
@@ -95,7 +95,7 @@ public class DescribeResourcesShrinkRequest extends TeaModel {
     public String resourceType;
 
     /**
-     * <p>The sort key.</p>
+     * <p>The sort field.</p>
      * 
      * <strong>example:</strong>
      * <p>protectionScore</p>
@@ -104,7 +104,7 @@ public class DescribeResourcesShrinkRequest extends TeaModel {
     public String sortBy;
 
     /**
-     * <p>The sort order.</p>
+     * <p>The sort order. Valid values: ASC (ascending) and DESC (descending).</p>
      * 
      * <strong>example:</strong>
      * <p>ASC</p>

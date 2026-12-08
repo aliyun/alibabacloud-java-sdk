@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteProtectionPolicyResponseBody extends TeaModel {
     /**
-     * <p>The unique identifier of the request.</p>
+     * <p>The unique ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>5B2F09BF-CEBD-5A7E-AC01-E7F86169A5E5</p>

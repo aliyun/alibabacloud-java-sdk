@@ -11,7 +11,7 @@ public class ListProtectionPolicyApplicationsResponseBody extends TeaModel {
     public ListProtectionPolicyApplicationsResponseBodyData data;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The unique identifier of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>34081B20-C4C0-514F-93F6-8EEC3D1A587E</p>
@@ -42,7 +42,7 @@ public class ListProtectionPolicyApplicationsResponseBody extends TeaModel {
 
     public static class ListProtectionPolicyApplicationsResponseBodyDataContent extends TeaModel {
         /**
-         * <p>The error details, returned when the application fails.</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;errorCode&quot;:&quot;HbrPolicyNotFound&quot;,&quot;errorMessage&quot;:&quot;po-123***7890&quot;}</p>
@@ -51,7 +51,7 @@ public class ListProtectionPolicyApplicationsResponseBody extends TeaModel {
         public String applyDetail;
 
         /**
-         * <p>The policy application status.</p>
+         * <p>The status of the policy application.</p>
          * 
          * <strong>example:</strong>
          * <p>FAILED</p>
@@ -60,16 +60,16 @@ public class ListProtectionPolicyApplicationsResponseBody extends TeaModel {
         public String applyStatus;
 
         /**
-         * <p>The time the policy was applied.</p>
+         * <p>The time when the policy was applied. This value is a UNIX timestamp. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
-         * <p>2024-11-19T02:19:06Z</p>
+         * <p>1731982746</p>
          */
         @NameInMap("ApplyTime")
         public Long applyTime;
 
         /**
-         * <p>The product type.</p>
+         * <p>The type of the product.</p>
          * 
          * <strong>example:</strong>
          * <p>ecs</p>
@@ -78,7 +78,7 @@ public class ListProtectionPolicyApplicationsResponseBody extends TeaModel {
         public String productType;
 
         /**
-         * <p>The protection policy ID.</p>
+         * <p>The ID of the protection policy.</p>
          * 
          * <strong>example:</strong>
          * <p>p-123***7890</p>
@@ -87,7 +87,7 @@ public class ListProtectionPolicyApplicationsResponseBody extends TeaModel {
         public String protectionPolicyId;
 
         /**
-         * <p>The resource ARN.</p>
+         * <p>The Alibaba Cloud Resource Name (ARN) of the resource.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:ecs:123<em><strong>890:cn-shanghai:instance/i-001</strong></em>90</p>
@@ -96,7 +96,7 @@ public class ListProtectionPolicyApplicationsResponseBody extends TeaModel {
         public String resourceArn;
 
         /**
-         * <p>The resource ID.</p>
+         * <p>The ID of the resource.</p>
          * 
          * <strong>example:</strong>
          * <p>i-xxxxxxxx</p>
@@ -105,6 +105,8 @@ public class ListProtectionPolicyApplicationsResponseBody extends TeaModel {
         public String resourceId;
 
         /**
+         * <p>The owner of the resource.</p>
+         * 
          * <strong>example:</strong>
          * <p>123***7890</p>
          */
@@ -112,7 +114,7 @@ public class ListProtectionPolicyApplicationsResponseBody extends TeaModel {
         public Long resourceOwnerId;
 
         /**
-         * <p>The resource type.</p>
+         * <p>The type of the resource.</p>
          * 
          * <strong>example:</strong>
          * <p>ACS::ECS::Instance</p>
@@ -121,7 +123,7 @@ public class ListProtectionPolicyApplicationsResponseBody extends TeaModel {
         public String resourceType;
 
         /**
-         * <p>The sub-protection policy type.</p>
+         * <p>The type of the sub-protection policy.</p>
          * 
          * <strong>example:</strong>
          * <p>ECS_AUTO_SNAPSHOT_POLICY</p>
@@ -130,7 +132,7 @@ public class ListProtectionPolicyApplicationsResponseBody extends TeaModel {
         public String subProtectionPolicyType;
 
         /**
-         * <p>The task ID.</p>
+         * <p>The ID of the task.</p>
          * 
          * <strong>example:</strong>
          * <p>t-0000e4w0u1v592zdf6s7</p>
@@ -241,7 +243,7 @@ public class ListProtectionPolicyApplicationsResponseBody extends TeaModel {
         public java.util.List<ListProtectionPolicyApplicationsResponseBodyDataContent> content;
 
         /**
-         * <p>The maximum number of results to return.</p>
+         * <p>The maximum number of results requested.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -250,7 +252,7 @@ public class ListProtectionPolicyApplicationsResponseBody extends TeaModel {
         public Integer maxResults;
 
         /**
-         * <p>The pagination token for retrieving the next page of results. If this parameter is empty, all results have been returned.</p>
+         * <p>The pagination token.</p>
          * 
          * <strong>example:</strong>
          * <p>fb836242f4225fa0f0e0257362dfc6dd</p>
@@ -259,7 +261,7 @@ public class ListProtectionPolicyApplicationsResponseBody extends TeaModel {
         public String nextToken;
 
         /**
-         * <p>The total number of entries.</p>
+         * <p>The total number of results.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>

@@ -11,7 +11,7 @@ public class CreateResourceCategoryResponseBody extends TeaModel {
     public CreateResourceCategoryResponseBodyData data;
 
     /**
-     * <p>The unique identifier of the request.</p>
+     * <p>The unique ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>AF95C627-D725-5656-B128-B9BCCAF89025</p>

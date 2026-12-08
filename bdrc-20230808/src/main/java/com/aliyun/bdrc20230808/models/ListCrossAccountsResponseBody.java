@@ -4,10 +4,15 @@ package com.aliyun.bdrc20230808.models;
 import com.aliyun.tea.*;
 
 public class ListCrossAccountsResponseBody extends TeaModel {
+    /**
+     * <p>The response data.</p>
+     */
     @NameInMap("Data")
     public ListCrossAccountsResponseBodyData data;
 
     /**
+     * <p>The ID of the request.</p>
+     * 
      * <strong>example:</strong>
      * <p>5B2F09BF-CEBD-5A7E-AC01-E7F86169A5E5</p>
      */
@@ -37,6 +42,8 @@ public class ListCrossAccountsResponseBody extends TeaModel {
 
     public static class ListCrossAccountsResponseBodyDataContent extends TeaModel {
         /**
+         * <p>The creation time. The value is a UNIX timestamp in seconds.</p>
+         * 
          * <strong>example:</strong>
          * <p>1773738311</p>
          */
@@ -44,6 +51,8 @@ public class ListCrossAccountsResponseBody extends TeaModel {
         public Long createdTime;
 
         /**
+         * <p>The management mode.</p>
+         * 
          * <strong>example:</strong>
          * <p>MANUAL</p>
          */
@@ -51,6 +60,8 @@ public class ListCrossAccountsResponseBody extends TeaModel {
         public String managementMode;
 
         /**
+         * <p>The ID of the parent target that triggers the automatic management of the current target. This parameter takes effect only when ManagementMode is set to AUTO.</p>
+         * 
          * <strong>example:</strong>
          * <p>r-***</p>
          */
@@ -58,6 +69,8 @@ public class ListCrossAccountsResponseBody extends TeaModel {
         public String parentTargetId;
 
         /**
+         * <p>The ID of the cross-account management target.</p>
+         * 
          * <strong>example:</strong>
          * <p>123***7890</p>
          */
@@ -65,6 +78,8 @@ public class ListCrossAccountsResponseBody extends TeaModel {
         public String targetId;
 
         /**
+         * <p>The type of the cross-account management target.</p>
+         * 
          * <strong>example:</strong>
          * <p>ACCOUNT</p>
          */
@@ -119,10 +134,15 @@ public class ListCrossAccountsResponseBody extends TeaModel {
     }
 
     public static class ListCrossAccountsResponseBodyData extends TeaModel {
+        /**
+         * <p>The response content.</p>
+         */
         @NameInMap("Content")
         public java.util.List<ListCrossAccountsResponseBodyDataContent> content;
 
         /**
+         * <p>The maximum number of results requested.</p>
+         * 
          * <strong>example:</strong>
          * <p>10</p>
          */
@@ -130,6 +150,8 @@ public class ListCrossAccountsResponseBody extends TeaModel {
         public Integer maxResults;
 
         /**
+         * <p>The pagination token.</p>
+         * 
          * <strong>example:</strong>
          * <p>eKDyCM0zFQ5op7jVMWmNNA==</p>
          */
@@ -137,6 +159,8 @@ public class ListCrossAccountsResponseBody extends TeaModel {
         public String nextToken;
 
         /**
+         * <p>The total number of results.</p>
+         * 
          * <strong>example:</strong>
          * <p>100</p>
          */

@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class GetProtectionPolicyResponseBody extends TeaModel {
     /**
-     * <p>The data returned.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("Data")
     public GetProtectionPolicyResponseBodyData data;
 
     /**
-     * <p>The unique ID of the request.</p>
+     * <p>The unique identifier of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>AE43C4CB-8074-5EBD-9806-8CA6D12800B1</p>
@@ -42,16 +42,16 @@ public class GetProtectionPolicyResponseBody extends TeaModel {
 
     public static class GetProtectionPolicyResponseBodyDataSubProtectionPolicies extends TeaModel {
         /**
-         * <p>The sub-protection policy configuration.</p>
+         * <p>The configuration of the sub-protection policy.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;autoSnapshotPolicyId\&quot;:\&quot;sp-123***7890\&quot;}</p>
+         * <p>{&quot;autoSnapshotPolicyId&quot;:&quot;sp-123***7890&quot;}</p>
          */
         @NameInMap("Config")
         public String config;
 
         /**
-         * <p>The sub-protection policy type.</p>
+         * <p>The type of the sub-protection policy.</p>
          * 
          * <strong>example:</strong>
          * <p>ECS_AUTO_SNAPSHOT_POLICY</p>
@@ -90,7 +90,7 @@ public class GetProtectionPolicyResponseBody extends TeaModel {
         public java.util.List<String> boundResourceCategoryIds;
 
         /**
-         * <p>The time when the policy was last applied.</p>
+         * <p>The most recent application time. This value is a UNIX timestamp. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1742167218</p>
@@ -99,7 +99,7 @@ public class GetProtectionPolicyResponseBody extends TeaModel {
         public Long latestApplyTime;
 
         /**
-         * <p>The ID of the latest application task.</p>
+         * <p>The ID of the most recent application task.</p>
          * 
          * <strong>example:</strong>
          * <p>t-123***7890</p>
@@ -117,7 +117,7 @@ public class GetProtectionPolicyResponseBody extends TeaModel {
         public String protectionPolicyId;
 
         /**
-         * <p>The protection policy name.</p>
+         * <p>The name of the protection policy.</p>
          * 
          * <strong>example:</strong>
          * <p>MyProtectionPolicy</p>

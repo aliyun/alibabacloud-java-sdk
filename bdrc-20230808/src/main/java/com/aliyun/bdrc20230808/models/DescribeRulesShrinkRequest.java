@@ -14,7 +14,7 @@ public class DescribeRulesShrinkRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>Specifies whether a next query token exists. Valid values: If NextToken is empty, no more results exist. If NextToken is returned, the value indicates the token for the next query.</p>
+     * <p>The pagination token. Valid values: If NextToken is empty, no next query exists. If NextToken is returned, the value indicates the token for the next query.</p>
      * 
      * <strong>example:</strong>
      * <p>cae**********699</p>
@@ -23,7 +23,7 @@ public class DescribeRulesShrinkRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The resource category ID.</p>
+     * <p>The resource category ID. Filters the resource calculation results by the specified resource category. If this parameter is not specified, no filtering is applied. You can specify multiple resource category IDs separated by commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>rc-000***123</p>
@@ -31,11 +31,14 @@ public class DescribeRulesShrinkRequest extends TeaModel {
     @NameInMap("ResourceCategoryId")
     public String resourceCategoryId;
 
+    /**
+     * <p>The list of resource owner IDs, used in cross-account unified management. Filters the resource calculation results by the specified accounts. If this parameter is not specified, data of the current logon account is returned.</p>
+     */
     @NameInMap("ResourceOwnerIds")
     public String resourceOwnerIdsShrink;
 
     /**
-     * <p>The region ID of the resource.</p>
+     * <p>The region ID of the resource. Filters the resource calculation results by the specified region. If this parameter is not specified, no filtering is applied. You can specify multiple region IDs separated by commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>

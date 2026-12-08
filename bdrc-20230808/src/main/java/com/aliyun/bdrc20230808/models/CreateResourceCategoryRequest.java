@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateResourceCategoryRequest extends TeaModel {
     /**
-     * <p>The resource category name.</p>
+     * <p>The resource category name. Required.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class CreateResourceCategoryRequest extends TeaModel {
     public String resourceCategoryName;
 
     /**
-     * <p>The resource matcher.</p>
+     * <p>The resource matcher. Required. A matching rule in JSON format that supports TAG (tag) conditions and BOOL (Boolean) combinations. TAG conditions support three operators: EQUAL (tag key-value pair is equal), KEY_EXIST (tag key exists), and KEY_EXIST_NOT_EQUAL (tag key exists but the value is not equal). BOOL conditions support only the AND operator, which indicates that all sub-conditions must be matched.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -51,7 +51,7 @@ public class CreateResourceCategoryRequest extends TeaModel {
     public String resourceMatcher;
 
     /**
-     * <p>The resource type.</p>
+     * <p>The resource type. Optional. If specified, the resource category matches only resources of this type. If not specified, the resource type is not restricted, and the matcher can match resources of all types.</p>
      * 
      * <strong>example:</strong>
      * <p>ACS::ECS::Instance</p>

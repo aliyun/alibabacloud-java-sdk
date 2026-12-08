@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class UpdateProtectionPolicyRequest extends TeaModel {
     /**
-     * <p>The list of associated resource category IDs.</p>
+     * <p>The IDs of the associated resource categories.</p>
      */
     @NameInMap("BoundResourceCategoryIds")
     public java.util.List<String> boundResourceCategoryIds;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters. If you do not specify this parameter, the system automatically uses the request ID as the client token. The request ID may be different for each request.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can generate the value from your client and ensure that the value is unique across different requests. The client token can contain only ASCII characters. Note: If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request may be different.</p>
      * 
      * <strong>example:</strong>
      * <p>a1b2c3d4-<strong><strong>-</strong></strong>-****-a1b2c3d4f5e6</p>
@@ -20,7 +20,7 @@ public class UpdateProtectionPolicyRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The protection policy name.</p>
+     * <p>The name of the protection policy.</p>
      * 
      * <strong>example:</strong>
      * <p>My***Policy</p>
@@ -29,7 +29,7 @@ public class UpdateProtectionPolicyRequest extends TeaModel {
     public String protectionPolicyName;
 
     /**
-     * <p>The list of enabled sub-protection policies.</p>
+     * <p>The enabled sub-protection policies.</p>
      */
     @NameInMap("SubProtectionPolicies")
     public java.util.List<UpdateProtectionPolicyRequestSubProtectionPolicies> subProtectionPolicies;
@@ -73,16 +73,16 @@ public class UpdateProtectionPolicyRequest extends TeaModel {
 
     public static class UpdateProtectionPolicyRequestSubProtectionPolicies extends TeaModel {
         /**
-         * <p>The sub-protection policy configuration.</p>
+         * <p>The configuration of the sub-protection policy.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;autoSnapshotPolicyId\&quot;:\&quot;sp-123***7890\&quot;}</p>
+         * <p>{&quot;autoSnapshotPolicyId&quot;:&quot;sp-123***7890&quot;}</p>
          */
         @NameInMap("Config")
         public String config;
 
         /**
-         * <p>The sub-protection policy type.</p>
+         * <p>The type of the sub-protection policy.</p>
          * 
          * <strong>example:</strong>
          * <p>ECS_AUTO_SNAPSHOT_POLICY</p>

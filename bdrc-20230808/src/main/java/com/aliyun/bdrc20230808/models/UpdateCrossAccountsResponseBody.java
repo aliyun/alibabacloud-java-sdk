@@ -4,10 +4,15 @@ package com.aliyun.bdrc20230808.models;
 import com.aliyun.tea.*;
 
 public class UpdateCrossAccountsResponseBody extends TeaModel {
+    /**
+     * <p>The response data.</p>
+     */
     @NameInMap("Data")
     public UpdateCrossAccountsResponseBodyData data;
 
     /**
+     * <p>The unique ID of the request.</p>
+     * 
      * <strong>example:</strong>
      * <p>8724BC18-904D-5A0D-BFF4-F0554F0037E7</p>
      */
@@ -37,6 +42,8 @@ public class UpdateCrossAccountsResponseBody extends TeaModel {
 
     public static class UpdateCrossAccountsResponseBodyData extends TeaModel {
         /**
+         * <p>The ID of the asynchronous task.</p>
+         * 
          * <strong>example:</strong>
          * <p>t-0000e4w0u1v592zdf6s7</p>
          */

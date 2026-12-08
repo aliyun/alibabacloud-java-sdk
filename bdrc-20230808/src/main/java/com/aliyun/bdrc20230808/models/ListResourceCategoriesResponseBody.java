@@ -11,7 +11,7 @@ public class ListResourceCategoriesResponseBody extends TeaModel {
     public ListResourceCategoriesResponseBodyData data;
 
     /**
-     * <p>The unique ID of the request.</p>
+     * <p>The unique identifier of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>AE43C4CB-8074-5EBD-9806-8CA6D12800B1</p>
@@ -42,7 +42,7 @@ public class ListResourceCategoriesResponseBody extends TeaModel {
 
     public static class ListResourceCategoriesResponseBodyDataContentResourceCount extends TeaModel {
         /**
-         * <p>The number of resources of each type.</p>
+         * <p>The resource count for each resource type.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -84,7 +84,7 @@ public class ListResourceCategoriesResponseBody extends TeaModel {
 
     public static class ListResourceCategoriesResponseBodyDataContent extends TeaModel {
         /**
-         * <p>The applicable product type. If this parameter is empty, all products are matched.</p>
+         * <p>The applicable product type. If empty, all products are matched.</p>
          * 
          * <strong>example:</strong>
          * <p>ecs</p>
@@ -113,10 +113,8 @@ public class ListResourceCategoriesResponseBody extends TeaModel {
         /**
          * <p>The resource category type. Valid values:</p>
          * <ul>
-         * <li><p>DEFAULT: default group created by the system, cannot be deleted.</p>
-         * </li>
-         * <li><p>CUSTOM: custom group, can be deleted.</p>
-         * </li>
+         * <li>DEFAULT: a default group that is created by the system and cannot be deleted.</li>
+         * <li>CUSTOM: a custom group that can be deleted.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -126,22 +124,22 @@ public class ListResourceCategoriesResponseBody extends TeaModel {
         public String resourceCategoryType;
 
         /**
-         * <p>The number of resources of each type.</p>
+         * <p>The resource count for each resource type.</p>
          */
         @NameInMap("ResourceCount")
         public java.util.List<ListResourceCategoriesResponseBodyDataContentResourceCount> resourceCount;
 
         /**
-         * <p>The resource matcher. If this parameter is empty, no resources are matched.</p>
+         * <p>The resource matcher. If empty, no resources are matched.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;type\&quot;:\&quot;BOOL\&quot;,\&quot;operator\&quot;:\&quot;AND\&quot;,\&quot;values\&quot;:[{\&quot;type\&quot;:\&quot;TAG\&quot;,\&quot;key\&quot;:\&quot;createdBy\&quot;,\&quot;operator\&quot;:\&quot;EQUAL\&quot;,\&quot;values\&quot;:[\&quot;me\&quot;]}]}</p>
+         * <p>{&quot;type&quot;:&quot;BOOL&quot;,&quot;operator&quot;:&quot;AND&quot;,&quot;values&quot;:[{&quot;type&quot;:&quot;TAG&quot;,&quot;key&quot;:&quot;createdBy&quot;,&quot;operator&quot;:&quot;EQUAL&quot;,&quot;values&quot;:[&quot;me&quot;]}]}</p>
          */
         @NameInMap("ResourceMatcher")
         public String resourceMatcher;
 
         /**
-         * <p>The applicable resource type. If this parameter is empty, all resources are matched.</p>
+         * <p>The applicable resource type. If empty, all resources are matched.</p>
          * 
          * <strong>example:</strong>
          * <p>ACS::ECS::Instance</p>
@@ -220,7 +218,7 @@ public class ListResourceCategoriesResponseBody extends TeaModel {
         public java.util.List<ListResourceCategoriesResponseBodyDataContent> content;
 
         /**
-         * <p>The maximum number of records returned in this request.</p>
+         * <p>The maximum number of records to return in this request.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -229,7 +227,7 @@ public class ListResourceCategoriesResponseBody extends TeaModel {
         public Integer maxResults;
 
         /**
-         * <p>Indicates the position where the current call returns data from. An empty value indicates that all data has been read.</p>
+         * <p>The position to which the current call has read. An empty value indicates that all data has been read.</p>
          * 
          * <strong>example:</strong>
          * <p>eKDyCM0zFQ5op7jVMWmNNA==</p>
@@ -238,7 +236,7 @@ public class ListResourceCategoriesResponseBody extends TeaModel {
         public String nextToken;
 
         /**
-         * <p>The total number of data entries under the current request conditions. This parameter is optional and can be left unspecified by default.</p>
+         * <p>The total number of records that match the request criteria. This parameter is optional and may not be returned by default.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>

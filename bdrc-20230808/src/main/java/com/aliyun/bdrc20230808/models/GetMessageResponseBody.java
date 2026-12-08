@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class GetMessageResponseBody extends TeaModel {
     /**
-     * <p>The data returned.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("Data")
     public GetMessageResponseBodyData data;
 
     /**
-     * <p>The unique ID of the request.</p>
+     * <p>The unique identifier of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>8724BC18-904D-5A0D-BFF4-F0554F0037E7</p>
@@ -42,7 +42,7 @@ public class GetMessageResponseBody extends TeaModel {
 
     public static class GetMessageResponseBodyData extends TeaModel {
         /**
-         * <p>Message content.</p>
+         * <p>The message content.</p>
          * 
          * <strong>example:</strong>
          * <p>{********}</p>
@@ -51,7 +51,7 @@ public class GetMessageResponseBody extends TeaModel {
         public String messageContent;
 
         /**
-         * <p>Message ID.</p>
+         * <p>The message ID.</p>
          * 
          * <strong>example:</strong>
          * <p>m-123***7890</p>
@@ -60,7 +60,7 @@ public class GetMessageResponseBody extends TeaModel {
         public String messageId;
 
         /**
-         * <p>Message level.</p>
+         * <p>The message level.</p>
          * 
          * <strong>example:</strong>
          * <p>WARNING</p>
@@ -69,7 +69,7 @@ public class GetMessageResponseBody extends TeaModel {
         public String messageLevel;
 
         /**
-         * <p>Message name.</p>
+         * <p>The message name.</p>
          * 
          * <strong>example:</strong>
          * <p>MyMessage</p>
@@ -78,7 +78,7 @@ public class GetMessageResponseBody extends TeaModel {
         public String messageName;
 
         /**
-         * <p>Message source ID.</p>
+         * <p>The message source ID.</p>
          * 
          * <strong>example:</strong>
          * <p>p-123***7890</p>
@@ -87,7 +87,7 @@ public class GetMessageResponseBody extends TeaModel {
         public String messageSourceId;
 
         /**
-         * <p>Message source region ID.</p>
+         * <p>The message source region ID.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -96,7 +96,7 @@ public class GetMessageResponseBody extends TeaModel {
         public String messageSourceRegionId;
 
         /**
-         * <p>Message source type.</p>
+         * <p>The message source type.</p>
          * 
          * <strong>example:</strong>
          * <p>PROTECTION_POLICY</p>
@@ -105,7 +105,7 @@ public class GetMessageResponseBody extends TeaModel {
         public String messageSourceType;
 
         /**
-         * <p>Message time.</p>
+         * <p>The message time. This value is a UNIX timestamp. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1740019609</p>
@@ -114,7 +114,7 @@ public class GetMessageResponseBody extends TeaModel {
         public Long messageTime;
 
         /**
-         * <p>Message type.</p>
+         * <p>The message type.</p>
          * 
          * <strong>example:</strong>
          * <p>SUB_PROTECTION_POLICY_MODIFIED</p>

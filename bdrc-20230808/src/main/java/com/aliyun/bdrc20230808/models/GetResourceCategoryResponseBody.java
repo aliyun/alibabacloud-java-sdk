@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetResourceCategoryResponseBody extends TeaModel {
     /**
-     * <p>The returned data.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("Data")
     public GetResourceCategoryResponseBodyData data;
@@ -42,7 +42,7 @@ public class GetResourceCategoryResponseBody extends TeaModel {
 
     public static class GetResourceCategoryResponseBodyDataResourceCount extends TeaModel {
         /**
-         * <p>Number of resources by type.</p>
+         * <p>The resource count of each type.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -51,7 +51,7 @@ public class GetResourceCategoryResponseBody extends TeaModel {
         public Long count;
 
         /**
-         * <p>Resource type.</p>
+         * <p>The type of the resource.</p>
          * 
          * <strong>example:</strong>
          * <p>ACS::ECS::Instance</p>
@@ -84,7 +84,7 @@ public class GetResourceCategoryResponseBody extends TeaModel {
 
     public static class GetResourceCategoryResponseBodyData extends TeaModel {
         /**
-         * <p>Applicable product type. If empty, matches all products.</p>
+         * <p>The applicable product type. An empty value indicates that all products are matched.</p>
          * 
          * <strong>example:</strong>
          * <p>ecs</p>
@@ -93,7 +93,7 @@ public class GetResourceCategoryResponseBody extends TeaModel {
         public String productType;
 
         /**
-         * <p>Resource category ID, globally unique.</p>
+         * <p>The globally unique ID of the resource category.</p>
          * 
          * <strong>example:</strong>
          * <p>rc-123***7890</p>
@@ -102,7 +102,7 @@ public class GetResourceCategoryResponseBody extends TeaModel {
         public String resourceCategoryId;
 
         /**
-         * <p>Resource name, unique within the namespace.</p>
+         * <p>The name of the resource category. The name is unique within a namespace.</p>
          * 
          * <strong>example:</strong>
          * <p>My***ResourceCategory</p>
@@ -111,12 +111,10 @@ public class GetResourceCategoryResponseBody extends TeaModel {
         public String resourceCategoryName;
 
         /**
-         * <p>Resource category type. Valid values:</p>
+         * <p>The type of the resource category. Valid values:</p>
          * <ul>
-         * <li><p>DEFAULT: default group, created by the system, cannot be deleted.</p>
-         * </li>
-         * <li><p>CUSTOM: custom group, can be deleted.</p>
-         * </li>
+         * <li>DEFAULT: The default group. It is created by the system and cannot be deleted.</li>
+         * <li>CUSTOM: The custom group. It can be deleted.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -126,22 +124,22 @@ public class GetResourceCategoryResponseBody extends TeaModel {
         public String resourceCategoryType;
 
         /**
-         * <p>Number of resources by type.</p>
+         * <p>The resource count of each type.</p>
          */
         @NameInMap("ResourceCount")
         public java.util.List<GetResourceCategoryResponseBodyDataResourceCount> resourceCount;
 
         /**
-         * <p>Resource matcher. If empty, no resources are matched.</p>
+         * <p>The resource matcher. An empty value indicates that no resources are matched.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;type\&quot;:\&quot;BOOL\&quot;,\&quot;operator\&quot;:\&quot;AND\&quot;,\&quot;values\&quot;:[{\&quot;type\&quot;:\&quot;TAG\&quot;,\&quot;key\&quot;:\&quot;createdBy\&quot;,\&quot;operator\&quot;:\&quot;EQUAL\&quot;,\&quot;values\&quot;:[\&quot;me\&quot;]}]}</p>
+         * <p>{&quot;type&quot;:&quot;BOOL&quot;,&quot;operator&quot;:&quot;AND&quot;,&quot;values&quot;:[{&quot;type&quot;:&quot;TAG&quot;,&quot;key&quot;:&quot;createdBy&quot;,&quot;operator&quot;:&quot;EQUAL&quot;,&quot;values&quot;:[&quot;me&quot;]}]}</p>
          */
         @NameInMap("ResourceMatcher")
         public String resourceMatcher;
 
         /**
-         * <p>Applicable resource type. If empty, matches all resources.</p>
+         * <p>The applicable resource type. An empty value indicates that all resources are matched.</p>
          * 
          * <strong>example:</strong>
          * <p>ACS::ECS::Instance</p>

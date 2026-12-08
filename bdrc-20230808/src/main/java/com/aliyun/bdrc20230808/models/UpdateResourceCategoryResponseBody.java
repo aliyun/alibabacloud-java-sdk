@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateResourceCategoryResponseBody extends TeaModel {
     /**
-     * <p>The unique ID of the request.</p>
+     * <p>The unique identifier of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>700683DE-0154-56D4-8D76-3B7A2C2C7DF9</p>

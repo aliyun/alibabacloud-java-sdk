@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class EnableCheckResourceRequest extends TeaModel {
     /**
-     * <p>Unique resource identity.</p>
+     * <p>The unique identifier of the resource.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

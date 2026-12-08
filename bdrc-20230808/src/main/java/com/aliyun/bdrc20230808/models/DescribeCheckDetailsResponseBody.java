@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class DescribeCheckDetailsResponseBody extends TeaModel {
     /**
-     * <p>The data returned.</p>
+     * <p>The returned data.</p>
      */
     @NameInMap("Data")
     public DescribeCheckDetailsResponseBodyData data;
 
     /**
-     * <p>The unique ID of the request.</p>
+     * <p>The unique identifier of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>92793A50-0B97-59F1-BAEA-EAED83BA1998</p>
@@ -42,7 +42,14 @@ public class DescribeCheckDetailsResponseBody extends TeaModel {
 
     public static class DescribeCheckDetailsResponseBodyDataContent extends TeaModel {
         /**
-         * <p>The check status. Valid values: NOT_CHECKED, PASSED, FAILED, CHECKING, and CHECK_FAILED.</p>
+         * <p>The check status. Valid values:</p>
+         * <ul>
+         * <li>NOT_CHECKED: not checked</li>
+         * <li>PASSED: passed</li>
+         * <li>FAILED: failed</li>
+         * <li>CHECKING: checking</li>
+         * <li>CHECK_FAILED: check failed</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>PASSED</p>
@@ -51,7 +58,7 @@ public class DescribeCheckDetailsResponseBody extends TeaModel {
         public String checkStatus;
 
         /**
-         * <p>The time when the check was performed.</p>
+         * <p>The check time, in the format of a UNIX timestamp in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1701725715</p>
@@ -78,7 +85,7 @@ public class DescribeCheckDetailsResponseBody extends TeaModel {
         public String productType;
 
         /**
-         * <p>The globally unique Alibaba Cloud Resource Name (ARN) of the resource.</p>
+         * <p>The ARN of the resource, which is globally unique.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:ecs:123<em><strong>890:cn-shanghai:instance/i-001</strong></em>90</p>
@@ -87,7 +94,7 @@ public class DescribeCheckDetailsResponseBody extends TeaModel {
         public String resourceArn;
 
         /**
-         * <p>The unique ID of the resource.</p>
+         * <p>The unique identifier of the resource.</p>
          * 
          * <strong>example:</strong>
          * <p>i-xxxxxxxx</p>
@@ -123,7 +130,7 @@ public class DescribeCheckDetailsResponseBody extends TeaModel {
         public String resourceType;
 
         /**
-         * <p>The unique ID of the rule.</p>
+         * <p>The unique identifier of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>rule-xxxxxxxx</p>
@@ -237,13 +244,13 @@ public class DescribeCheckDetailsResponseBody extends TeaModel {
 
     public static class DescribeCheckDetailsResponseBodyData extends TeaModel {
         /**
-         * <p>The collection of records returned by this request.</p>
+         * <p>The collection of records returned by the current request.</p>
          */
         @NameInMap("Content")
         public java.util.List<DescribeCheckDetailsResponseBodyDataContent> content;
 
         /**
-         * <p>The maximum number of entries returned in this response.</p>
+         * <p>The maximum number of records returned by the current request.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -252,7 +259,7 @@ public class DescribeCheckDetailsResponseBody extends TeaModel {
         public Integer maxResults;
 
         /**
-         * <p>The token that is used to retrieve the next page of results. If this parameter is empty, it indicates that all data has been retrieved.</p>
+         * <p>The token that indicates the position from which the current call returns data. An empty value indicates that all data has been read.</p>
          * 
          * <strong>example:</strong>
          * <p>CAESGgoSChAKDGNvbXBsZXRlVGltZRABCgQiAggAGAAiQAoJAOTzWWYAAAAACjMDLgAAADFTNzMyZDMwMzAzMDM4NzA3NTcwMzY2MjMwNzY2ODcyMzAzMTY2Nzg3ODY5MzY=</p>
@@ -261,7 +268,7 @@ public class DescribeCheckDetailsResponseBody extends TeaModel {
         public String nextToken;
 
         /**
-         * <p>The total number of entries that meet the query conditions. This parameter is optional and is not returned by default.</p>
+         * <p>The total number of records that meet the request conditions. This parameter is optional and is not returned by default.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>

@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class CreateProtectionPolicyResponseBody extends TeaModel {
     /**
-     * <p>The data returned.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("Data")
     public CreateProtectionPolicyResponseBodyData data;
 
     /**
-     * <p>The unique ID of the request.</p>
+     * <p>The unique identifier of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>34081B20-C4C0-514F-93F6-8EEC3D1A587E</p>

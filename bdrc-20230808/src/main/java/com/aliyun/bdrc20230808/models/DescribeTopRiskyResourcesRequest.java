@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeTopRiskyResourcesRequest extends TeaModel {
     /**
-     * <p>The ID of the resource category.</p>
+     * <p>The resource category ID. Filters the computation results by the specified resource category. If this parameter is not specified, no filtering is applied. You can specify multiple resource category IDs separated by commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>rc-000***123</p>
@@ -13,6 +13,9 @@ public class DescribeTopRiskyResourcesRequest extends TeaModel {
     @NameInMap("ResourceCategoryId")
     public String resourceCategoryId;
 
+    /**
+     * <p>The list of resource owner IDs, used in cross-account unified management. Filters the computation results by the specified accounts. If this parameter is not specified, data of the current logon account is returned.</p>
+     */
     @NameInMap("ResourceOwnerIds")
     public java.util.List<Long> resourceOwnerIds;
 

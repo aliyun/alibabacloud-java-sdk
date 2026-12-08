@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeCheckDetailsRequest extends TeaModel {
     /**
-     * <p>The maximum number of entries to return on each page. The default value is 10.</p>
+     * <p>The maximum number of entries to return on each page in a paged query. Default value: 10.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -14,7 +14,7 @@ public class DescribeCheckDetailsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token that is used to retrieve the next page of results. Set this parameter to the value of NextToken that is returned from the last API call. For more information about how to set this parameter, see the API description.</p>
+     * <p>The query token. The value is the NextToken parameter value returned by the previous API call. For more information about how to configure the returned data for this operation, see the operation description above.</p>
      * 
      * <strong>example:</strong>
      * <p>cae**********699</p>
@@ -33,7 +33,7 @@ public class DescribeCheckDetailsRequest extends TeaModel {
     public String resourceArn;
 
     /**
-     * <p>The unique ID of the data protection rule.</p>
+     * <p>The unique identifier of the data protection rule. This parameter is optional. If you do not specify this parameter, the results are not filtered by rule.</p>
      * 
      * <strong>example:</strong>
      * <p>rule-000***dav</p>

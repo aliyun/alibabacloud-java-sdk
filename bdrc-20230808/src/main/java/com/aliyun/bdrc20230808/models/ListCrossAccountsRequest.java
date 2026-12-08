@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class ListCrossAccountsRequest extends TeaModel {
     /**
+     * <p>The owner of the cross-account management relationship.</p>
+     * 
      * <strong>example:</strong>
      * <p>123***7890</p>
      */
@@ -12,6 +14,8 @@ public class ListCrossAccountsRequest extends TeaModel {
     public Long crossAccountOwnerId;
 
     /**
+     * <p>The cross-account management mode.</p>
+     * 
      * <strong>example:</strong>
      * <p>MANUAL</p>
      */
@@ -19,6 +23,8 @@ public class ListCrossAccountsRequest extends TeaModel {
     public String managementMode;
 
     /**
+     * <p>The maximum number of results to return.</p>
+     * 
      * <strong>example:</strong>
      * <p>10</p>
      */
@@ -26,6 +32,8 @@ public class ListCrossAccountsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
+     * <p>The pagination token.</p>
+     * 
      * <strong>example:</strong>
      * <p>cae**********699</p>
      */
@@ -33,6 +41,8 @@ public class ListCrossAccountsRequest extends TeaModel {
     public String nextToken;
 
     /**
+     * <p>The ID of the cross-account management target.</p>
+     * 
      * <strong>example:</strong>
      * <p>123***7890</p>
      */
@@ -40,6 +50,8 @@ public class ListCrossAccountsRequest extends TeaModel {
     public String targetId;
 
     /**
+     * <p>The type of the cross-account management target.</p>
+     * 
      * <strong>example:</strong>
      * <p>ACCOUNT</p>
      */

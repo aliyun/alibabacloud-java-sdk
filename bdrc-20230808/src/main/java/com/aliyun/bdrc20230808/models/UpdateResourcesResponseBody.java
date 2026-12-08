@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class UpdateResourcesResponseBody extends TeaModel {
     /**
-     * <p>The returned data.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("Data")
     public UpdateResourcesResponseBodyData data;
 
     /**
-     * <p>The unique identity of the request.</p>
+     * <p>The unique identifier of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>5B2F09BF-CEBD-5A7E-AC01-E7F86169A5E5</p>
@@ -42,7 +42,7 @@ public class UpdateResourcesResponseBody extends TeaModel {
 
     public static class UpdateResourcesResponseBodyData extends TeaModel {
         /**
-         * <p>The unique identity of the asynchronous task.</p>
+         * <p>The unique identifier of the asynchronous task.</p>
          * 
          * <strong>example:</strong>
          * <p>t-bp1ewftyzmeg3bl4dtd2</p>

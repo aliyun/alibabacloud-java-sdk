@@ -96,7 +96,7 @@ public class ListMessagesResponseBody extends TeaModel {
         public String messageSourceType;
 
         /**
-         * <p>The message time.</p>
+         * <p>The message time. UNIX timestamp. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1740019609</p>

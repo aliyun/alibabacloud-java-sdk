@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class GetBdrcServiceResponseBody extends TeaModel {
     /**
-     * <p>The data that is returned if the call is successful.</p>
+     * <p>The data returned when the call is successful.</p>
      */
     @NameInMap("Data")
     public GetBdrcServiceResponseBodyData data;
 
     /**
-     * <p>The unique identity of the request.</p>
+     * <p>The unique ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>5748C531-80B1-5C31-8421-63A1830B9E48</p>
@@ -42,7 +42,7 @@ public class GetBdrcServiceResponseBody extends TeaModel {
 
     public static class GetBdrcServiceResponseBodyData extends TeaModel {
         /**
-         * <p>The time when the service was enabled (UNIX timestamp).</p>
+         * <p>The time when the service was activated. This value is a UNIX timestamp in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1726169608</p>
@@ -51,7 +51,7 @@ public class GetBdrcServiceResponseBody extends TeaModel {
         public Long openTime;
 
         /**
-         * <p>The time when the data protection score was updated (UNIX timestamp).</p>
+         * <p>The time when the data protection score was last updated. This value is a UNIX timestamp in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1726169608</p>
@@ -60,7 +60,7 @@ public class GetBdrcServiceResponseBody extends TeaModel {
         public Long protectionScoreUpdatedTime;
 
         /**
-         * <p>The initialization status of the service.</p>
+         * <p>The service initialization status.</p>
          * 
          * <strong>example:</strong>
          * <p>SUCCESS</p>
@@ -69,7 +69,7 @@ public class GetBdrcServiceResponseBody extends TeaModel {
         public String serviceInitializeStatus;
 
         /**
-         * <p>The enabling status of the service.</p>
+         * <p>The service enabling status.</p>
          * 
          * <strong>example:</strong>
          * <p>OPENED</p>
