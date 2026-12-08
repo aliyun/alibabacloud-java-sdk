@@ -22,7 +22,7 @@ public class DescribeDistinctReleasesRequest extends TeaModel {
     /**
      * <p>The UUID of the playbook.</p>
      * <blockquote>
-     * <p>Call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to obtain this parameter.</p>
+     * <p>You can call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to obtain this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -33,7 +33,7 @@ public class DescribeDistinctReleasesRequest extends TeaModel {
     public String playbookUuid;
 
     /**
-     * <p>The MD5 value of the playbook\&quot;s XML configuration.</p>
+     * <p>The MD5 hash value of the playbook XML configuration.</p>
      * 
      * <strong>example:</strong>
      * <p>be0a4ef084dd174abe47xxxxx</p>

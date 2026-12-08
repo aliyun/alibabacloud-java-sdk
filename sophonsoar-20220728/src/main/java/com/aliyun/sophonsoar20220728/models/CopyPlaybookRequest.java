@@ -24,10 +24,12 @@ public class CopyPlaybookRequest extends TeaModel {
     public String displayName;
 
     /**
-     * <p>The language of the content within the request and the response. Valid values:</p>
+     * <p>The language type for the request and response messages. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese (default).</li>
-     * <li><strong>en</strong>: English.</li>
+     * <li><p><strong>zh</strong> (default): Chinese.</p>
+     * </li>
+     * <li><p><strong>en</strong>: English.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -37,10 +39,13 @@ public class CopyPlaybookRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The release version of the playbook that you want to copy. Default value: 0. Valid values:</p>
+     * <p>The release version of the playbook to copy. Default value: 0. Valid values:</p>
      * <ul>
-     * <li>\-1: The version that is being edited.</li>
-     * <li>0: The latest online version of the current playbook.</li>
+     * <li><p>-1: the version currently being edited.</p>
+     * </li>
+     * <li><p>0: the latest published version of the playbook.
+     * When SourcePlaybookUuid points to a preset-type playbook (which you can verify by checking the OwnType field returned by DescribePlaybooks), use ReleaseVersion=0. Preset playbooks do not have editable draft versions. Setting ReleaseVersion=-1 causes the request to fail.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -50,7 +55,7 @@ public class CopyPlaybookRequest extends TeaModel {
     public String releaseVersion;
 
     /**
-     * <p>The ID of the user who switches from the current view to the destination view by using the management account.</p>
+     * <p>The user ID of the member to which the administrator switches the view.</p>
      * 
      * <strong>example:</strong>
      * <p>137602*****718726</p>
@@ -59,10 +64,12 @@ public class CopyPlaybookRequest extends TeaModel {
     public Long roleFor;
 
     /**
-     * <p>The type of the view. Valid values:</p>
+     * <p>The view type. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong> (default): the view of the current account.</li>
-     * <li><strong>1</strong>: the view of the global account.</li>
+     * <li><p><strong>0</strong> (default): the current account view.</p>
+     * </li>
+     * <li><p><strong>1</strong>: the global account view.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -72,9 +79,9 @@ public class CopyPlaybookRequest extends TeaModel {
     public String roleType;
 
     /**
-     * <p>The UUID of the playbook that you want to copy.</p>
+     * <p>The UUID of the playbook to copy.</p>
      * <blockquote>
-     * <p> You can call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to query the UUIDs of playbooks.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/3000306.html">DescribePlaybooks</a> operation to obtain this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

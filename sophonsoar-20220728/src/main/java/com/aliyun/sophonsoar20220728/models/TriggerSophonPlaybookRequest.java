@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class TriggerSophonPlaybookRequest extends TeaModel {
     /**
-     * <p>The idempotency token.</p>
+     * <p>The client token that is used to ensure the idempotence of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>123e4567-e89b-12d3-a456-426614174000</p>
@@ -14,9 +14,9 @@ public class TriggerSophonPlaybookRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The name of the command that you want to trigger.</p>
+     * <p>The name of the command to trigger.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~DescribeSophonCommands~~">DescribeSophonCommands</a> operation to obtain this parameter.</p>
+     * <p>You can call the <a href="~~DescribeSophonCommands~~">DescribeSophonCommands</a> operation to obtain the value of this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -39,7 +39,7 @@ public class TriggerSophonPlaybookRequest extends TeaModel {
     public String inputParams;
 
     /**
-     * <p>The custom ID of the task. If you do not specify this parameter when triggering a playbook, a random ID is generated. This ID is used for troubleshooting.</p>
+     * <p>The custom ID of the business. If you do not specify this parameter when triggering a playbook, a random ID is generated for troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>f916b93e-e814-459f-9662-xxxxxxxxxx</p>
@@ -63,7 +63,7 @@ public class TriggerSophonPlaybookRequest extends TeaModel {
     /**
      * <p>The UUID of the playbook.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to obtain this parameter.</p>
+     * <p>You can call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to obtain the value of this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

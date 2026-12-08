@@ -63,7 +63,7 @@ public class VerifyPythonFileResponseBody extends TeaModel {
          * <p>The error message for the code.</p>
          * 
          * <strong>example:</strong>
-         * <p>undefined name \&quot;ab\&quot;</p>
+         * <p>undefined name &quot;ab&quot;</p>
          */
         @NameInMap("Message")
         public String message;

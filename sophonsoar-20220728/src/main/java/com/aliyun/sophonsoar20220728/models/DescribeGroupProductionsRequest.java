@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class DescribeGroupProductionsRequest extends TeaModel {
     /**
-     * <p>The language of the content within the response. Valid values:</p>
+     * <p>The language type of the received message. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong> (default)</li>
-     * <li><strong>en</strong></li>
+     * <li><strong>zh</strong> (default): Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,7 +18,7 @@ public class DescribeGroupProductionsRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The ID of the user who switches from the current view to the destination view by using the management account.</p>
+     * <p>The user ID used when an administrator switches to the perspective of another member.</p>
      * 
      * <strong>example:</strong>
      * <p>11824150xxx50980</p>
@@ -27,10 +27,10 @@ public class DescribeGroupProductionsRequest extends TeaModel {
     public Long roleFor;
 
     /**
-     * <p>The type of the view. Valid values:</p>
+     * <p>The view type. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>  (default): the view of the current Alibaba Cloud account.</li>
-     * <li><strong>1</strong>: the view of all accounts for the enterprise.</li>
+     * <li>0 (default): the view of the current Alibaba Cloud account.</li>
+     * <li>1: the view of all accounts within the enterprise.</li>
      * </ul>
      * 
      * <strong>example:</strong>

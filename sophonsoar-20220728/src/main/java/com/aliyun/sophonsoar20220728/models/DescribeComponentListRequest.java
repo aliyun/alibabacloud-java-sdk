@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeComponentListRequest extends TeaModel {
     /**
-     * <p>The language of the request and response. Valid values:</p>
+     * <p>The language type of the request and response messages. Valid values:</p>
      * <ul>
      * <li><p><strong>zh</strong> (default): Chinese.</p>
      * </li>
@@ -22,7 +22,7 @@ public class DescribeComponentListRequest extends TeaModel {
     /**
      * <p>The UUID of the playbook.</p>
      * <blockquote>
-     * <p>Call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to get this parameter.</p>
+     * <p>You can call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to obtain this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

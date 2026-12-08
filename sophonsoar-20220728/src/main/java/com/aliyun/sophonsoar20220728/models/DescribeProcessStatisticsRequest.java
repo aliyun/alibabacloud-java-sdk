@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeProcessStatisticsRequest extends TeaModel {
     /**
-     * <p>The language of the response. Valid values:</p>
+     * <p>The language of the response message. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong> (default): Chinese.</li>
      * <li><strong>en</strong>: English.</li>
@@ -18,7 +18,7 @@ public class DescribeProcessStatisticsRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The end time of the query for response tasks. The value is a 13-digit UNIX timestamp.</p>
+     * <p>The end time for querying disposal tasks. Format: a 13-digit timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>17561XXX77435</p>
@@ -27,7 +27,7 @@ public class DescribeProcessStatisticsRequest extends TeaModel {
     public Long processActionEnd;
 
     /**
-     * <p>The start time of the query for response tasks. The value is a 13-digit UNIX timestamp.</p>
+     * <p>The start time for querying disposal tasks. Format: a 13-digit timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>17000XXX83572</p>
@@ -36,7 +36,7 @@ public class DescribeProcessStatisticsRequest extends TeaModel {
     public Long processActionStart;
 
     /**
-     * <p>The user ID of the member to which the administrator switches the view.</p>
+     * <p>The user ID used when an administrator switches to the perspective of another member.</p>
      * 
      * <strong>example:</strong>
      * <p>1709821xxxxx3093</p>
@@ -48,7 +48,7 @@ public class DescribeProcessStatisticsRequest extends TeaModel {
      * <p>The view type. Valid values:</p>
      * <ul>
      * <li>0 (default): the view of the current Alibaba Cloud account.</li>
-     * <li>1: the view of all accounts in the enterprise.</li>
+     * <li>1: the view of all accounts within the enterprise.</li>
      * </ul>
      * 
      * <strong>example:</strong>

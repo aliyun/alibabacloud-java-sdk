@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RunNotifyComponentWithMessageCenterRequest extends TeaModel {
     /**
-     * <p>The name of the playbook action.</p>
+     * <p>The action name of the playbook.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class RunNotifyComponentWithMessageCenterRequest extends TeaModel {
     public String actionName;
 
     /**
-     * <p>The ID of the user who receives the message.</p>
+     * <p>The user ID of the message recipient.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class RunNotifyComponentWithMessageCenterRequest extends TeaModel {
     public String aliuid;
 
     /**
-     * <p>The ID of the asset. This parameter is deprecated.</p>
+     * <p><strong>[Deprecated]</strong> The resource instance ID. This parameter is deprecated and no longer used.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -34,13 +34,13 @@ public class RunNotifyComponentWithMessageCenterRequest extends TeaModel {
     public String assetId;
 
     /**
-     * <p>A collection of channel types. If you do not specify this parameter, messages are sent through all channels by default.</p>
+     * <p>The list of channel types. If this parameter is not specified, messages are sent through all channels configured for the message event. By default, this parameter is left empty.</p>
      */
     @NameInMap("ChannelTypeList")
     public java.util.List<String> channelTypeList;
 
     /**
-     * <p>The name of the playbook component.</p>
+     * <p>The component name of the playbook.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -50,14 +50,11 @@ public class RunNotifyComponentWithMessageCenterRequest extends TeaModel {
     public String componentName;
 
     /**
-     * <p>The ID of the message event in Message Center. Valid values:</p>
+     * <p>The message event ID. Valid values:</p>
      * <ul>
-     * <li><p>yundun_soar_incident_generate: An event is generated.</p>
-     * </li>
-     * <li><p>yundun_soar_alert_generate: An alert is generated.</p>
-     * </li>
-     * <li><p>yundun_soar_incident_update: An event is updated.</p>
-     * </li>
+     * <li>yundun_soar_incident_generate: incident generation</li>
+     * <li>yundun_soar_alert_generate: alert generation</li>
+     * <li>yundun_soar_incident_update: incident update</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -68,12 +65,10 @@ public class RunNotifyComponentWithMessageCenterRequest extends TeaModel {
     public String eventId;
 
     /**
-     * <p>The language of the request and response. Valid values:</p>
+     * <p>The language type for the request and response messages. Valid values:</p>
      * <ul>
-     * <li><p><strong>zh</strong> (default): Chinese</p>
-     * </li>
-     * <li><p><strong>en</strong>: English</p>
-     * </li>
+     * <li><strong>zh</strong> (default): Chinese</li>
+     * <li><strong>en</strong>: English</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -83,7 +78,7 @@ public class RunNotifyComponentWithMessageCenterRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The name of the playbook node.</p>
+     * <p>The node name of the playbook.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -93,14 +88,11 @@ public class RunNotifyComponentWithMessageCenterRequest extends TeaModel {
     public String nodeName;
 
     /**
-     * <p>The template parameters for the message event.</p>
+     * <p>The template parameters of the message event.</p>
      * <ul>
-     * <li><p>Event generation: aliyunUID, incidentName, incidentID, startTime</p>
-     * </li>
-     * <li><p>Alert generation: aliyunUID, alertName, alertID, startTime</p>
-     * </li>
-     * <li><p>Event update: aliyunUID, incidentName, incidentID, startTime, endTime, status, level</p>
-     * </li>
+     * <li>Incident generation: aliyunUID, incidentName, incidentID, startTime</li>
+     * <li>Alert generation: aliyunUID, alertName, alertID, startTime</li>
+     * <li>Incident update: aliyunUID, incidentName, incidentID, startTime, endTime, status, level</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -112,7 +104,7 @@ public class RunNotifyComponentWithMessageCenterRequest extends TeaModel {
     /**
      * <p>The UUID of the playbook.</p>
      * <blockquote>
-     * <p>Call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to obtain the value of this parameter.</p>
+     * <p>You can call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to obtain this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -123,7 +115,7 @@ public class RunNotifyComponentWithMessageCenterRequest extends TeaModel {
     public String playbookUuid;
 
     /**
-     * <p>The user ID of the member. This parameter is used when an administrator calls the operation on behalf of a member.</p>
+     * <p>The user ID of the member to which the administrator switches the view.</p>
      * 
      * <strong>example:</strong>
      * <p>1467894xxx733152</p>
@@ -134,10 +126,8 @@ public class RunNotifyComponentWithMessageCenterRequest extends TeaModel {
     /**
      * <p>The view type. Valid values:</p>
      * <ul>
-     * <li><p>0 (default): The view of the current Alibaba Cloud account.</p>
-     * </li>
-     * <li><p>1: The view of all accounts that belong to the enterprise.</p>
-     * </li>
+     * <li>0 (default): the view of the current Alibaba Cloud account.</li>
+     * <li>1: the view of all accounts within the enterprise.</li>
      * </ul>
      * 
      * <strong>example:</strong>

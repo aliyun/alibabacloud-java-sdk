@@ -12,7 +12,7 @@ public class DeleteComponentAssetRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>12x</p>
+     * <p>10</p>
      */
     @NameInMap("AssetId")
     public Long assetId;

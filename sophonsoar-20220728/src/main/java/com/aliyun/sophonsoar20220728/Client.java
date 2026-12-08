@@ -8,9 +8,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "sophonsoar";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "regional";
         this._endpointMap = TeaConverter.buildMap(
-            new TeaPair("ap-southeast-1", "sophonsoar.ap-southeast-1.aliyuncs.com"),
             new TeaPair("public", "sophonsoar.aliyuncs.com")
         );
         this.checkConfig(config);
@@ -32,7 +34,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Compares the configurations of two published playbook versions.</p>
+     * <p>Compares the configuration information of two published versions of a playbook.</p>
      * 
      * @param request ComparePlaybooksRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -76,7 +78,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Compares the configurations of two published playbook versions.</p>
+     * <p>Compares the configuration information of two published versions of a playbook.</p>
      * 
      * @param request ComparePlaybooksRequest
      * @return ComparePlaybooksResponse
@@ -88,10 +90,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Please ensure that you fully understand the billing method and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the orchestration product before using this interface.</p>
+     * <p>Before you use this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the Security Orchestration Automation Response (SOAR) product (threat analysis and response log ingestion traffic).</p>
      * 
      * <b>summary</b> : 
-     * <p>Convert XML configuration.</p>
+     * <p>Converts the playbook flowchart configuration format from XML to X6. This operation is used for backward compatibility with historical data. Earlier versions used the XML format for playbook configuration, which was later changed to the X6 format.</p>
      * 
      * @param request ConvertPlaybookRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -137,10 +139,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Please ensure that you fully understand the billing method and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the orchestration product before using this interface.</p>
+     * <p>Before you use this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the Security Orchestration Automation Response (SOAR) product (threat analysis and response log ingestion traffic).</p>
      * 
      * <b>summary</b> : 
-     * <p>Convert XML configuration.</p>
+     * <p>Converts the playbook flowchart configuration format from XML to X6. This operation is used for backward compatibility with historical data. Earlier versions used the XML format for playbook configuration, which was later changed to the X6 format.</p>
      * 
      * @param request ConvertPlaybookRequest
      * @return ConvertPlaybookResponse
@@ -152,7 +154,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR) or pricing for the log data added to the Cloud Threat Detection and Response (CTDR) feature. For more information, see <a href="https://www.aliyun.com/price/product#/sas/detail/sas">Pricing</a>.</p>
+     * <p>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</p>
      * 
      * <b>summary</b> : 
      * <p>Copies a playbook.</p>
@@ -213,7 +215,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR) or pricing for the log data added to the Cloud Threat Detection and Response (CTDR) feature. For more information, see <a href="https://www.aliyun.com/price/product#/sas/detail/sas">Pricing</a>.</p>
+     * <p>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</p>
      * 
      * <b>summary</b> : 
      * <p>Copies a playbook.</p>
@@ -228,7 +230,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a new playbook.</p>
+     * <p>Creates an initialized playbook.</p>
      * 
      * @param request CreatePlaybookRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -280,7 +282,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a new playbook.</p>
+     * <p>Creates an initialized playbook.</p>
      * 
      * @param request CreatePlaybookRequest
      * @return CreatePlaybookResponse
@@ -348,7 +350,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a component asset.</p>
+     * <p>Deletes the asset information of a component configuration.</p>
      * 
      * @param request DeleteComponentAssetRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -384,7 +386,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a component asset.</p>
+     * <p>Deletes the asset information of a component configuration.</p>
      * 
      * @param request DeleteComponentAssetRequest
      * @return DeleteComponentAssetResponse
@@ -443,8 +445,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Before you call this operation, you must activate the Cloud Threat Detection and Response (CTDR) service in Security Center. You can obtain the component name by calling the DescribeComponentList operation. When you call this operation, you must provide the PlaybookUuid of the playbook.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Obtains the metadata for a component asset, which defines the fields that constitute the asset.</p>
+     * <p>Retrieves the asset metadata of a component, which specifies the fields that constitute the asset information.</p>
      * 
      * @param request DescribeComponentAssetFormRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -471,8 +476,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Before you call this operation, you must activate the Cloud Threat Detection and Response (CTDR) service in Security Center. You can obtain the component name by calling the DescribeComponentList operation. When you call this operation, you must provide the PlaybookUuid of the playbook.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Obtains the metadata for a component asset, which defines the fields that constitute the asset.</p>
+     * <p>Retrieves the asset metadata of a component, which specifies the fields that constitute the asset information.</p>
      * 
      * @param request DescribeComponentAssetFormRequest
      * @return DescribeComponentAssetFormResponse
@@ -484,7 +492,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the asset list for a component.</p>
+     * <p>Retrieves the list of assets for a specified component.</p>
      * 
      * @param request DescribeComponentAssetsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -512,7 +520,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the asset list for a component.</p>
+     * <p>Retrieves the list of assets for a specified component.</p>
      * 
      * @param request DescribeComponentAssetsRequest
      * @return DescribeComponentAssetsResponse
@@ -524,7 +532,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of standard components that you can use.</p>
+     * <p>Retrieves the list of common components available to the user.</p>
      * 
      * @param request DescribeComponentListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -552,7 +560,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of standard components that you can use.</p>
+     * <p>Retrieves the list of common components available to the user.</p>
      * 
      * @param request DescribeComponentListRequest
      * @return DescribeComponentListResponse
@@ -564,7 +572,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of predefined components.</p>
+     * <p>Retrieves the list of predefined components available to the user.</p>
      * 
      * @param request DescribeComponentPlaybookRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -592,7 +600,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of predefined components.</p>
+     * <p>Retrieves the list of predefined components available to the user.</p>
      * 
      * @param request DescribeComponentPlaybookRequest
      * @return DescribeComponentPlaybookResponse
@@ -603,8 +611,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>When you call this operation, include the view type parameter RoleType in the request to specify the account scope of the query. A value of <strong>0</strong> indicates the current Alibaba Cloud account view, and <strong>1</strong> indicates the view of all accounts in the enterprise. This parameter is not listed in the request parameters. Explicitly pass this parameter with the values described above.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Obtains the JavaScript (JS) file that a component uses to render the page.</p>
+     * <p>Retrieves the JavaScript file of a component for page rendering.</p>
      * 
      * @param request DescribeComponentsJsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -631,8 +642,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>When you call this operation, include the view type parameter RoleType in the request to specify the account scope of the query. A value of <strong>0</strong> indicates the current Alibaba Cloud account view, and <strong>1</strong> indicates the view of all accounts in the enterprise. This parameter is not listed in the request parameters. Explicitly pass this parameter with the values described above.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Obtains the JavaScript (JS) file that a component uses to render the page.</p>
+     * <p>Retrieves the JavaScript file of a component for page rendering.</p>
      * 
      * @param request DescribeComponentsJsRequest
      * @return DescribeComponentsJsResponse
@@ -643,8 +657,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>When you call this operation, the request must include the RoleType parameter to specify the account scope for the query: <strong>0</strong> indicates the current Alibaba Cloud account view, and <strong>1</strong> indicates the view of all accounts in the enterprise. This parameter is not listed in the request parameters. Explicitly pass this parameter with one of the preceding values.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Retrieves a list of distinct playbook releases.</p>
+     * <p>Retrieves a list of deduplicated published playbook versions.</p>
      * 
      * @param request DescribeDistinctReleasesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -671,8 +688,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>When you call this operation, the request must include the RoleType parameter to specify the account scope for the query: <strong>0</strong> indicates the current Alibaba Cloud account view, and <strong>1</strong> indicates the view of all accounts in the enterprise. This parameter is not listed in the request parameters. Explicitly pass this parameter with one of the preceding values.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Retrieves a list of distinct playbook releases.</p>
+     * <p>Retrieves a list of deduplicated published playbook versions.</p>
      * 
      * @param request DescribeDistinctReleasesRequest
      * @return DescribeDistinctReleasesResponse
@@ -684,7 +704,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the enumeration information for a product.</p>
+     * <p>Retrieves the enumeration information required by the product.</p>
      * 
      * @param request DescribeEnumItemsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -712,7 +732,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the enumeration information for a product.</p>
+     * <p>Retrieves the enumeration information required by the product.</p>
      * 
      * @param request DescribeEnumItemsRequest
      * @return DescribeEnumItemsResponse
@@ -724,7 +744,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of executable playbooks that are used to configure automated response plans.</p>
+     * <p>Retrieves a list of executable playbooks for configuring an automatic response plan.</p>
      * 
      * @param request DescribeExecutePlaybooksRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -752,7 +772,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of executable playbooks that are used to configure automated response plans.</p>
+     * <p>Retrieves a list of executable playbooks for configuring an automatic response plan.</p>
      * 
      * @param request DescribeExecutePlaybooksRequest
      * @return DescribeExecutePlaybooksResponse
@@ -763,8 +783,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>When you call this operation, the request must include the RoleType parameter to specify the account scope covered by the query. A value of <strong>0</strong> indicates the view of the current Alibaba Cloud account, and a value of <strong>1</strong> indicates the view of all accounts in the enterprise. This parameter is not listed separately in the request parameter list. Explicitly pass this parameter with the preceding values.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Retrieves global configuration information for the product.</p>
+     * <p>Retrieves the global and general configuration information for the service.</p>
      * 
      * @param request DescribeFieldRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -791,8 +814,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>When you call this operation, the request must include the RoleType parameter to specify the account scope covered by the query. A value of <strong>0</strong> indicates the view of the current Alibaba Cloud account, and a value of <strong>1</strong> indicates the view of all accounts in the enterprise. This parameter is not listed separately in the request parameter list. Explicitly pass this parameter with the preceding values.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Retrieves global configuration information for the product.</p>
+     * <p>Retrieves the global and general configuration information for the service.</p>
      * 
      * @param request DescribeFieldRequest
      * @return DescribeFieldResponse
@@ -804,10 +830,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR). For more information, see <a href="https://www.aliyun.com/price/product#/sas/detail/sas">Pricing</a>.</p>
+     * <p>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries groups of Alibaba Cloud services.</p>
+     * <p>Retrieves the group list of Alibaba Cloud products.</p>
      * 
      * @param request DescribeGroupProductionsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -835,10 +861,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR). For more information, see <a href="https://www.aliyun.com/price/product#/sas/detail/sas">Pricing</a>.</p>
+     * <p>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries groups of Alibaba Cloud services.</p>
+     * <p>Retrieves the group list of Alibaba Cloud products.</p>
      * 
      * @param request DescribeGroupProductionsRequest
      * @return DescribeGroupProductionsResponse
@@ -850,7 +876,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Describes the output structure of each node in a playbook based on the latest execution record.</p>
+     * <p>Dynamically generates the output schema information for each node of a playbook based on the latest execution record.</p>
      * 
      * @param request DescribeLatestRecordSchemaRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -878,7 +904,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Describes the output structure of each node in a playbook based on the latest execution record.</p>
+     * <p>Dynamically generates the output schema information for each node of a playbook based on the latest execution record.</p>
      * 
      * @param request DescribeLatestRecordSchemaRequest
      * @return DescribeLatestRecordSchemaResponse
@@ -930,10 +956,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR). For more information, see <a href="https://www.aliyun.com/price/product#/sas/detail/sas">Pricing</a>.</p>
+     * <p>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries notification templates.</p>
+     * <p>Queries the list of notification message templates.</p>
      * 
      * @param request DescribeNotifyTemplateListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -961,10 +987,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR). For more information, see <a href="https://www.aliyun.com/price/product#/sas/detail/sas">Pricing</a>.</p>
+     * <p>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries notification templates.</p>
+     * <p>Queries the list of notification message templates.</p>
      * 
      * @param request DescribeNotifyTemplateListRequest
      * @return DescribeNotifyTemplateListResponse
@@ -976,10 +1002,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR) or pricing for the log data added to the Cloud Threat Detection and Response (CTDR) feature. For more information, see <a href="https://www.aliyun.com/price/product#/sas/detail/sas">Pricing</a>.</p>
+     * <p>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of an API operation.</p>
+     * <p>Retrieves the details of a product API.</p>
      * 
      * @param request DescribeOpenApiInfoRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1007,10 +1033,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR) or pricing for the log data added to the Cloud Threat Detection and Response (CTDR) feature. For more information, see <a href="https://www.aliyun.com/price/product#/sas/detail/sas">Pricing</a>.</p>
+     * <p>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of an API operation.</p>
+     * <p>Retrieves the details of a product API.</p>
      * 
      * @param request DescribeOpenApiInfoRequest
      * @return DescribeOpenApiInfoResponse
@@ -1022,10 +1048,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you use this API, review the billing methods and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> for the orchestration product, which supports threat analysis, response, log access, and traffic monitoring.</p>
+     * <p>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieve the API list for a product.</p>
+     * <p>Retrieves the list of API operations for a product.</p>
      * 
      * @param request DescribeOpenApiListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1053,10 +1079,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you use this API, review the billing methods and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> for the orchestration product, which supports threat analysis, response, log access, and traffic monitoring.</p>
+     * <p>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieve the API list for a product.</p>
+     * <p>Retrieves the list of API operations for a product.</p>
      * 
      * @param request DescribeOpenApiListRequest
      * @return DescribeOpenApiListResponse
@@ -1068,7 +1094,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the XML configuration of a playbook.</p>
+     * <p>Retrieves the XML configuration information of a playbook.</p>
      * 
      * @param request DescribePlaybookRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1096,7 +1122,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the XML configuration of a playbook.</p>
+     * <p>Retrieves the XML configuration information of a playbook.</p>
      * 
      * @param request DescribePlaybookRequest
      * @return DescribePlaybookResponse
@@ -1108,7 +1134,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the input and output parameter configurations for a playbook.</p>
+     * <p>Retrieves the configuration information of the input and output parameters for a playbook.</p>
      * 
      * @param request DescribePlaybookInputOutputRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1136,7 +1162,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the input and output parameter configurations for a playbook.</p>
+     * <p>Retrieves the configuration information of the input and output parameters for a playbook.</p>
      * 
      * @param request DescribePlaybookInputOutputRequest
      * @return DescribePlaybookInputOutputResponse
@@ -1308,10 +1334,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you understand the billing methods and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> for Security Orchestration, Automation, and Response (SOAR).</p>
+     * <p>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of playbooks.</p>
+     * <p>Retrieves a list of playbooks.</p>
      * 
      * @param request DescribePlaybooksRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1339,10 +1365,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you understand the billing methods and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> for Security Orchestration, Automation, and Response (SOAR).</p>
+     * <p>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of playbooks.</p>
+     * <p>Retrieves a list of playbooks.</p>
      * 
      * @param request DescribePlaybooksRequest
      * @return DescribePlaybooksResponse
@@ -1406,7 +1432,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Make sure that you fully understand the billing method and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (Cloud Threat Detection and Response (CTDR) log traffic) before you call this operation.</p>
+     * <p>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves statistics information.</p>
@@ -1437,7 +1463,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Make sure that you fully understand the billing method and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (Cloud Threat Detection and Response (CTDR) log traffic) before you call this operation.</p>
+     * <p>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves statistics information.</p>
@@ -1492,10 +1518,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Make sure that you are familiar with the billing method and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration feature (the log traffic of Cloud Threat Detection and Response (CTDR)) before you call this operation.</p>
+     * <p>Before calling this operation, make sure that you fully understand the billing methods of the response orchestration service (specifically, the log ingestion traffic of Cloud Threat Detection and Response)&lt;props=&quot;china&quot;&gt; and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves a list of disposal tasks.</p>
+     * <p>Queries the list of response tasks.</p>
      * 
      * @param request DescribeProcessTasksRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1623,10 +1649,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Make sure that you are familiar with the billing method and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration feature (the log traffic of Cloud Threat Detection and Response (CTDR)) before you call this operation.</p>
+     * <p>Before calling this operation, make sure that you fully understand the billing methods of the response orchestration service (specifically, the log ingestion traffic of Cloud Threat Detection and Response)&lt;props=&quot;china&quot;&gt; and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves a list of disposal tasks.</p>
+     * <p>Queries the list of response tasks.</p>
      * 
      * @param request DescribeProcessTasksRequest
      * @return DescribeProcessTasksResponse
@@ -1842,10 +1868,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Please ensure that you fully understand the billing method and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (i.e., threat analysis and response log access traffic) before using this interface.</p>
+     * <p>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the API operations of a cloud service provider.</p>
+     * <p>Queries the list of OpenAPIs from cloud vendors.</p>
      * 
      * @param request DescribeVendorApiListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1897,10 +1923,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Please ensure that you fully understand the billing method and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (i.e., threat analysis and response log access traffic) before using this interface.</p>
+     * <p>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the API operations of a cloud service provider.</p>
+     * <p>Queries the list of OpenAPIs from cloud vendors.</p>
      * 
      * @param request DescribeVendorApiListRequest
      * @return DescribeVendorApiListResponse
@@ -2171,6 +2197,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>When you call this operation, the request must include the RoleType parameter to specify the account scope of the query. A value of <strong>0</strong> specifies the current Alibaba Cloud account view, and <strong>1</strong> specifies the view of all accounts in the enterprise. This parameter is not listed in the request parameters. Explicitly pass this parameter with the specified values.</p>
+     * 
      * <b>summary</b> : 
      * <p>Retrieves a list of all playbooks.</p>
      * 
@@ -2199,6 +2228,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>When you call this operation, the request must include the RoleType parameter to specify the account scope of the query. A value of <strong>0</strong> specifies the current Alibaba Cloud account view, and <strong>1</strong> specifies the view of all accounts in the enterprise. This parameter is not listed in the request parameters. Explicitly pass this parameter with the specified values.</p>
+     * 
      * <b>summary</b> : 
      * <p>Retrieves a list of all playbooks.</p>
      * 
@@ -2211,8 +2243,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This operation is valid only for user-defined (user) playbooks. System preset (preset) playbooks do not support rollback operations.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Rolls back a playbook to a specified version. You can also specify whether to publish that version after the rollback.</p>
+     * <p>Rolls back a playbook to a specified version. You can also specify whether to publish the version during the rollback.</p>
      * 
      * @param request RevertPlaybookReleaseRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2251,8 +2286,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This operation is valid only for user-defined (user) playbooks. System preset (preset) playbooks do not support rollback operations.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Rolls back a playbook to a specified version. You can also specify whether to publish that version after the rollback.</p>
+     * <p>Rolls back a playbook to a specified version. You can also specify whether to publish the version during the rollback.</p>
      * 
      * @param request RevertPlaybookReleaseRequest
      * @return RevertPlaybookReleaseResponse
@@ -2264,10 +2302,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before calling this operation, understand the billing methods and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> for Security Orchestration Application Response (SOAR). SOAR is billed based on the log traffic added to the service.</p>
+     * <p>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</p>
      * 
      * <b>summary</b> : 
-     * <p>Runs the notification component to send an email message.</p>
+     * <p>Sends a message by using the email notification component.</p>
      * 
      * @param request RunNotifyComponentWithEmailRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2339,10 +2377,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before calling this operation, understand the billing methods and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> for Security Orchestration Application Response (SOAR). SOAR is billed based on the log traffic added to the service.</p>
+     * <p>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</p>
      * 
      * <b>summary</b> : 
-     * <p>Runs the notification component to send an email message.</p>
+     * <p>Sends a message by using the email notification component.</p>
      * 
      * @param request RunNotifyComponentWithEmailRequest
      * @return RunNotifyComponentWithEmailResponse
@@ -2354,10 +2392,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you understand the billing methods and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of Security Orchestration Automation Response (SOAR). The service is billed based on the log traffic for threat analysis and response.</p>
+     * <p>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (Threat Analysis and Response log ingestion traffic).</p>
      * 
      * <b>summary</b> : 
-     * <p>Sends a message using the notification component in Message Center.</p>
+     * <p>Executes the notification component to send a message through Message Center.</p>
      * 
      * @param request RunNotifyComponentWithMessageCenterRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2433,10 +2471,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you understand the billing methods and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of Security Orchestration Automation Response (SOAR). The service is billed based on the log traffic for threat analysis and response.</p>
+     * <p>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (Threat Analysis and Response log ingestion traffic).</p>
      * 
      * <b>summary</b> : 
-     * <p>Sends a message using the notification component in Message Center.</p>
+     * <p>Executes the notification component to send a message through Message Center.</p>
      * 
      * @param request RunNotifyComponentWithMessageCenterRequest
      * @return RunNotifyComponentWithMessageCenterResponse
@@ -2448,10 +2486,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you understand the billing methods and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of response orchestration. This feature is billed based on the log traffic for threat analysis and response.</p>
+     * <p>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</p>
      * 
      * <b>summary</b> : 
-     * <p>Sends a message from a notification component using a webhook.</p>
+     * <p>Sends a message by using the notification component webhook.</p>
      * 
      * @param request RunNotifyComponentWithWebhookRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2527,10 +2565,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you understand the billing methods and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of response orchestration. This feature is billed based on the log traffic for threat analysis and response.</p>
+     * <p>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</p>
      * 
      * <b>summary</b> : 
-     * <p>Sends a message from a notification component using a webhook.</p>
+     * <p>Sends a message by using the notification component webhook.</p>
      * 
      * @param request RunNotifyComponentWithWebhookRequest
      * @return RunNotifyComponentWithWebhookResponse
@@ -2542,10 +2580,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you understand the billing methods and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product.</p>
+     * <p>Before you call this operation, make sure that you fully understand the billing methods of the response orchestration feature (that is, the log ingestion traffic of Cloud Threat Detection and Response)&lt;props=&quot;china&quot;&gt; and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Executes a Python 3 code snippet for data processing.</p>
+     * <p>Submits and executes a Python 3 code snippet for data processing only.</p>
      * 
      * @param request RunPython3ScriptRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2595,10 +2633,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you understand the billing methods and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product.</p>
+     * <p>Before you call this operation, make sure that you fully understand the billing methods of the response orchestration feature (that is, the log ingestion traffic of Cloud Threat Detection and Response)&lt;props=&quot;china&quot;&gt; and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Executes a Python 3 code snippet for data processing.</p>
+     * <p>Submits and executes a Python 3 code snippet for data processing only.</p>
      * 
      * @param request RunPython3ScriptRequest
      * @return RunPython3ScriptResponse
@@ -2610,7 +2648,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you understand the billing methods and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of Response Orchestration.</p>
+     * <p>Make sure that you fully understand the billing methods of the response orchestration feature (the traffic for log ingestion in Cloud Threat Detection and Response) &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> before you call this operation.</p>
      * 
      * <b>summary</b> : 
      * <p>Triggers an enabled custom or predefined playbook.</p>
@@ -2649,7 +2687,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you understand the billing methods and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of Response Orchestration.</p>
+     * <p>Make sure that you fully understand the billing methods of the response orchestration feature (the traffic for log ingestion in Cloud Threat Detection and Response) &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> before you call this operation.</p>
      * 
      * <b>summary</b> : 
      * <p>Triggers an enabled custom or predefined playbook.</p>
@@ -2714,10 +2752,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Make sure that you are familiar with the billing method and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of Security Orchestration Automation Response (SOAR) before you call this operation.</p>
+     * <p>Before calling this operation, make sure that you fully understand the billing methods of the response orchestration feature (log ingestion traffic for Cloud Threat Detection and Response)&lt;props=&quot;china&quot;&gt; and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Triggers a playbook or a response command.</p>
+     * <p>Triggers the execution of a playbook or a response command.</p>
      * 
      * @param request TriggerSophonPlaybookRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2769,10 +2807,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Make sure that you are familiar with the billing method and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of Security Orchestration Automation Response (SOAR) before you call this operation.</p>
+     * <p>Before calling this operation, make sure that you fully understand the billing methods of the response orchestration feature (log ingestion traffic for Cloud Threat Detection and Response)&lt;props=&quot;china&quot;&gt; and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Triggers a playbook or a response command.</p>
+     * <p>Triggers the execution of a playbook or a response command.</p>
      * 
      * @param request TriggerSophonPlaybookRequest
      * @return TriggerSophonPlaybookResponse
@@ -2784,7 +2822,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Verifies that a playbook configuration is correct and its orchestration logic is valid.</p>
+     * <p>Validates whether the playbook configuration is correct and whether the orchestration logic is reasonable.</p>
      * 
      * @param request VerifyPlaybookRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2820,7 +2858,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Verifies that a playbook configuration is correct and its orchestration logic is valid.</p>
+     * <p>Validates whether the playbook configuration is correct and whether the orchestration logic is reasonable.</p>
      * 
      * @param request VerifyPlaybookRequest
      * @return VerifyPlaybookResponse

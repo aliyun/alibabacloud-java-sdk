@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeFieldRequest extends TeaModel {
     /**
-     * <p>The language of the request and response messages. Valid values:</p>
+     * <p>The language of the request and response. Valid values:</p>
      * <ul>
      * <li><p><strong>zh</strong> (default): Chinese.</p>
      * </li>
@@ -20,9 +20,9 @@ public class DescribeFieldRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The key of the global configuration. Valid value:</p>
+     * <p>The key of the global configuration. Valid values:</p>
      * <ul>
-     * <li><strong>soar_filed_tags</strong>: Obtains the input field template for a playbook.</li>
+     * <li><strong>soar_filed_tags</strong>: retrieves the input template for playbooks.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

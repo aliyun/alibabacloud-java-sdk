@@ -7,10 +7,8 @@ public class DescribePlaybooksRequest extends TeaModel {
     /**
      * <p>The status of the playbook. Valid values:</p>
      * <ul>
-     * <li><p><strong>1</strong>: The playbook is enabled.</p>
-     * </li>
-     * <li><p><strong>0</strong>: The playbook is disabled.</p>
-     * </li>
+     * <li><strong>1</strong>: Enabled.</li>
+     * <li><strong>0</strong>: Disabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,7 +18,7 @@ public class DescribePlaybooksRequest extends TeaModel {
     public Integer active;
 
     /**
-     * <p>The end of the time range to query. This value is a 13-digit timestamp.</p>
+     * <p>The end time of the query. Format: 13-digit timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>1683858064361</p>
@@ -29,12 +27,10 @@ public class DescribePlaybooksRequest extends TeaModel {
     public Long endMillis;
 
     /**
-     * <p>The language of the content within the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>The language type of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><p><strong>zh</strong>: Chinese.</p>
-     * </li>
-     * <li><p><strong>en</strong>: English.</p>
-     * </li>
+     * <li><strong>zh</strong>: Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -55,10 +51,8 @@ public class DescribePlaybooksRequest extends TeaModel {
     /**
      * <p>The sort order. Default value: <strong>desc</strong>. Valid values:</p>
      * <ul>
-     * <li><p><strong>desc</strong>: descending.</p>
-     * </li>
-     * <li><p><strong>asc</strong>: ascending.</p>
-     * </li>
+     * <li><strong>desc</strong>: descending order.</li>
+     * <li><strong>asc</strong>: ascending order.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -70,10 +64,8 @@ public class DescribePlaybooksRequest extends TeaModel {
     /**
      * <p>The type of the playbook. Valid values:</p>
      * <ul>
-     * <li><p><strong>preset</strong>: predefined playbook.</p>
-     * </li>
-     * <li><p><strong>user</strong>: custom playbook.</p>
-     * </li>
+     * <li><strong>preset</strong>: predefined playbook.</li>
+     * <li><strong>user</strong>: custom playbook.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -83,7 +75,7 @@ public class DescribePlaybooksRequest extends TeaModel {
     public String ownType;
 
     /**
-     * <p>The page number of the page to return. Default value: 1.</p>
+     * <p>The page number from which to start displaying query results. Default value: 1, which indicates that results are displayed starting from page 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -92,9 +84,9 @@ public class DescribePlaybooksRequest extends TeaModel {
     public Long pageNumber;
 
     /**
-     * <p>The number of entries to return on each page. Default value: 20. If you leave this parameter empty, 10 entries are returned by default.</p>
+     * <p>The maximum number of entries per page in a paginated query. The default number of entries per page is 20. If the PageSize parameter is left empty, 10 entries are returned by default.</p>
      * <blockquote>
-     * <p>Specify a value for this parameter.</p>
+     * <p>Do not leave PageSize empty.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -104,26 +96,17 @@ public class DescribePlaybooksRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The trigger type of the playbook. If you do not specify this parameter, playbooks of all trigger types are queried. Valid values:</p>
+     * <p>The playbook trigger type. Default value: <strong>query all</strong>. Valid values:</p>
      * <ul>
-     * <li><p><strong>template-incident</strong>: security event.</p>
-     * </li>
-     * <li><p><strong>template-ip</strong>: IP entity.</p>
-     * </li>
-     * <li><p><strong>template-file</strong>: file entity.</p>
-     * </li>
-     * <li><p><strong>template-process</strong>: process entity.</p>
-     * </li>
-     * <li><p><strong>template-alert</strong>: security alert.</p>
-     * </li>
-     * <li><p><strong>template-domain</strong>: domain name entity.</p>
-     * </li>
-     * <li><p><strong>template-container</strong>: container entity.</p>
-     * </li>
-     * <li><p><strong>template-host</strong>: host entity.</p>
-     * </li>
-     * <li><p><strong>template-custom</strong>: custom.</p>
-     * </li>
+     * <li><strong>template-incident</strong>: security incident.</li>
+     * <li><strong>template-ip</strong>: IP entity.</li>
+     * <li><strong>template-file</strong>: file entity.</li>
+     * <li><strong>template-process</strong>: process entity.</li>
+     * <li><strong>template-alert</strong>: security alert.</li>
+     * <li><strong>template-domain</strong>: domain entity.</li>
+     * <li><strong>template-container</strong>: container entity.</li>
+     * <li><strong>template-host</strong>: host entity.</li>
+     * <li><strong>template-custom</strong>: custom.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -135,7 +118,7 @@ public class DescribePlaybooksRequest extends TeaModel {
     /**
      * <p>The UUID of the playbook.</p>
      * <blockquote>
-     * <p>Call the <a href="~~CreatePlaybook~~">CreatePlaybook</a> operation to obtain this parameter.</p>
+     * <p>You can call the <a href="~~CreatePlaybook~~">CreatePlaybook</a> operation to obtain this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -145,7 +128,7 @@ public class DescribePlaybooksRequest extends TeaModel {
     public String playbookUuid;
 
     /**
-     * <p>A comma-separated list of playbook UUIDs. You can specify up to 100 UUIDs.</p>
+     * <p>The collection of playbook UUIDs. A maximum of 100 UUIDs are supported. Separate multiple UUIDs with commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>8baa6cff-319e-4ede-97bc-1xxxxxx,8rrt6cff-319e-4ede-97bc-1xxxxxx</p>
@@ -154,12 +137,10 @@ public class DescribePlaybooksRequest extends TeaModel {
     public String playbookUuids;
 
     /**
-     * <p>The field to sort by. Default value: <strong>1</strong>. Valid values:</p>
+     * <p>The sorting basis. Default value: <strong>1</strong>. Valid values:</p>
      * <ul>
-     * <li><p><strong>1</strong>: last modification time.</p>
-     * </li>
-     * <li><p><strong>2</strong>: last running time.</p>
-     * </li>
+     * <li><strong>1</strong>: last modified time.</li>
+     * <li><strong>2</strong>: last execution time.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -169,7 +150,7 @@ public class DescribePlaybooksRequest extends TeaModel {
     public Integer sort;
 
     /**
-     * <p>The start of the time range to query. This value is a 13-digit timestamp.</p>
+     * <p>The start time of the query. Format: 13-digit timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>1683526277415</p>

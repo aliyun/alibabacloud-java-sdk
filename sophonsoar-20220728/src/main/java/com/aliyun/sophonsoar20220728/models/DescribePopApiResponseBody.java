@@ -137,7 +137,7 @@ public class DescribePopApiResponseBody extends TeaModel {
         /**
          * <p>The serialization method for an array parameter. Valid values:</p>
          * <ul>
-         * <li><p><strong>repeatList</strong>: An array is serialized in the XXX.N format. Example: Instance.1=i-instance1&amp;\&amp;Instance.2=i-instance2.</p>
+         * <li><p><strong>repeatList</strong>: An array is serialized in the XXX.N format. Example: Instance.1=i-instance1&amp;&amp;Instance.2=i-instance2.</p>
          * </li>
          * <li><p><strong>simple</strong>: An array is serialized as a comma-separated string. Example: i-instance1,i-instance2.</p>
          * </li>
@@ -147,7 +147,7 @@ public class DescribePopApiResponseBody extends TeaModel {
          * </li>
          * <li><p><strong>json</strong>: An array is serialized in JSON format. Example: [&quot;i-instance1&quot;,&quot;i-instance2&quot;].</p>
          * </li>
-         * <li><p><strong>flat</strong>: An array is serialized in the XXX.N format. Example: Instance.1=i-instance1\&amp;Instance.2=i-instance2.</p>
+         * <li><p><strong>flat</strong>: An array is serialized in the XXX.N format. Example: Instance.1=i-instance1&amp;Instance.2=i-instance2.</p>
          * </li>
          * </ul>
          * 

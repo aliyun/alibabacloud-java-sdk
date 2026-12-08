@@ -45,7 +45,7 @@ public class DescribeSophonCommandsResponseBody extends TeaModel {
          * <p>The regular expression that is used to check the format of the field. If this parameter is empty, no check is performed.</p>
          * 
          * <strong>example:</strong>
-         * <p>[0-9]{4}\.[0-9]{4}\.[0-9]{4}\.[0-9]{4}</p>
+         * <p>[0-9]{4}.[0-9]{4}.[0-9]{4}.[0-9]{4}</p>
          */
         @NameInMap("CheckField")
         public String checkField;

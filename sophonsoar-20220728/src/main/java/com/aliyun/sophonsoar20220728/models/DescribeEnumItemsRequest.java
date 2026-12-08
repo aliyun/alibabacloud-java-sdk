@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class DescribeEnumItemsRequest extends TeaModel {
     /**
-     * <p>The type of the enumeration. Valid value:</p>
+     * <p>The type of the enumeration value. Valid values:</p>
      * <ul>
-     * <li><strong>process</strong>: The enumeration for response scenarios.</li>
+     * <li><strong>process</strong>: the enumeration for handling scenarios.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -18,12 +18,10 @@ public class DescribeEnumItemsRequest extends TeaModel {
     public String enumType;
 
     /**
-     * <p>The language of the request and response. Valid values:</p>
+     * <p>The language of the request and response messages. Valid values:</p>
      * <ul>
-     * <li><p><strong>zh_cn</strong>: The default value. Simplified Chinese.</p>
-     * </li>
-     * <li><p><strong>en_us</strong>: American English.</p>
-     * </li>
+     * <li><strong>zh_cn</strong>: Simplified Chinese. This is the default value.</li>
+     * <li><strong>en_us</strong>: English (US).</li>
      * </ul>
      * 
      * <strong>example:</strong>

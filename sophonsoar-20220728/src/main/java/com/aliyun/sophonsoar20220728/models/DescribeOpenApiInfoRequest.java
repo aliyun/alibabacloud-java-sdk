@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeOpenApiInfoRequest extends TeaModel {
     /**
-     * <p>The operation that you want to perform.</p>
+     * <p>The name of the API.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -17,7 +17,7 @@ public class DescribeOpenApiInfoRequest extends TeaModel {
     /**
      * <p>The version number of the API.</p>
      * <blockquote>
-     * <p> You can call the <a href="~~DescribeGroupProductions~~">DescribeGroupProductions</a> operation to query version numbers.</p>
+     * <p>Call the <a href="~~DescribeGroupProductions~~">DescribeGroupProductions</a> operation to obtain this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -28,7 +28,7 @@ public class DescribeOpenApiInfoRequest extends TeaModel {
     public String apiVersion;
 
     /**
-     * <p>The language of the content within the response. Valid values:</p>
+     * <p>The language type of the received messages. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong> (default): Chinese.</li>
      * <li><strong>en</strong>: English.</li>
@@ -41,7 +41,7 @@ public class DescribeOpenApiInfoRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The POP code of the Alibaba Cloud service.</p>
+     * <p>The POP code of the Alibaba Cloud product API.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -51,7 +51,7 @@ public class DescribeOpenApiInfoRequest extends TeaModel {
     public String popCode;
 
     /**
-     * <p>The ID of the user who switches from the current view to the destination view by using the management account.</p>
+     * <p>The user ID used when an administrator switches to the perspective of another member.</p>
      * 
      * <strong>example:</strong>
      * <p>1592757xxx002956</p>
@@ -60,10 +60,10 @@ public class DescribeOpenApiInfoRequest extends TeaModel {
     public Long roleFor;
 
     /**
-     * <p>The type of the view. Valid values:</p>
+     * <p>The view type. Valid values:</p>
      * <ul>
      * <li>0 (default): the view of the current Alibaba Cloud account.</li>
-     * <li>1: the view of all accounts for the enterprise.</li>
+     * <li>1: the view of all accounts within the enterprise.</li>
      * </ul>
      * 
      * <strong>example:</strong>

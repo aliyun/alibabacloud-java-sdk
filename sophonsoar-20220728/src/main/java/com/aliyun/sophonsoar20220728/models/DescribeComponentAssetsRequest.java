@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeComponentAssetsRequest extends TeaModel {
     /**
-     * <p>The component name.</p>
+     * <p>The name of the component, such as python3, sts_openapi, sophon_common_hsf, or AliyunCloudOpenAPI. You can obtain the component name by calling the DescribeComponentList operation. When you call this operation, you must provide the PlaybookUuid of the playbook.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,12 +15,10 @@ public class DescribeComponentAssetsRequest extends TeaModel {
     public String componentName;
 
     /**
-     * <p>The language of the request and response.</p>
+     * <p>The language of the request and response. Valid values:</p>
      * <ul>
-     * <li><p><strong>zh</strong>: Chinese</p>
-     * </li>
-     * <li><p><strong>en</strong>: English</p>
-     * </li>
+     * <li><strong>zh</strong>: Chinese</li>
+     * <li><strong>en</strong>: English</li>
      * </ul>
      * 
      * <strong>example:</strong>

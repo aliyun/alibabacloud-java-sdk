@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RunNotifyComponentWithEmailRequest extends TeaModel {
     /**
-     * <p>The name of the component action.</p>
+     * <p>The action name of the component.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,9 +15,9 @@ public class RunNotifyComponentWithEmailRequest extends TeaModel {
     public String actionName;
 
     /**
-     * <p>The ID of the asset that is used to send the email.</p>
+     * <p>The resource instance ID of the email sender.</p>
      * <blockquote>
-     * <p>Call the <a href="~~DescribeComponentAssets~~">DescribeComponentAssets</a> operation to obtain this parameter.</p>
+     * <p>You can call the <a href="~~DescribeComponentAssets~~">DescribeComponentAssets</a> operation to obtain this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -27,7 +27,7 @@ public class RunNotifyComponentWithEmailRequest extends TeaModel {
     public String assetId;
 
     /**
-     * <p>The name of the playbook component.</p>
+     * <p>The component name of the playbook.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -37,7 +37,7 @@ public class RunNotifyComponentWithEmailRequest extends TeaModel {
     public String componentName;
 
     /**
-     * <p>The body of the email.</p>
+     * <p>The email body.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -49,10 +49,8 @@ public class RunNotifyComponentWithEmailRequest extends TeaModel {
     /**
      * <p>The language of the request and response. Valid values:</p>
      * <ul>
-     * <li><p><strong>zh</strong> (default): Chinese</p>
-     * </li>
-     * <li><p><strong>en</strong>: English</p>
-     * </li>
+     * <li><strong>zh</strong> (default): Chinese</li>
+     * <li><strong>en</strong>: English</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -62,7 +60,7 @@ public class RunNotifyComponentWithEmailRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The name of the playbook node.</p>
+     * <p>The node name of the playbook.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -72,9 +70,9 @@ public class RunNotifyComponentWithEmailRequest extends TeaModel {
     public String nodeName;
 
     /**
-     * <p>The UUID of the playbook.</p>
+     * <p>The playbook UUID.</p>
      * <blockquote>
-     * <p>Call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to obtain this parameter.</p>
+     * <p>You can call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to obtain this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -85,14 +83,14 @@ public class RunNotifyComponentWithEmailRequest extends TeaModel {
     public String playbookUuid;
 
     /**
-     * <p>A list of email addresses.</p>
+     * <p>The list of email addresses.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Receivers")
     public java.util.List<String> receivers;
 
     /**
-     * <p>The UID of the member whose data an administrator wants to access.</p>
+     * <p>The user ID of the member to which the administrator switches the view.</p>
      * 
      * <strong>example:</strong>
      * <p>137602xxx718726</p>
@@ -103,10 +101,8 @@ public class RunNotifyComponentWithEmailRequest extends TeaModel {
     /**
      * <p>The view type. Valid values:</p>
      * <ul>
-     * <li><p>0: The view of the current Alibaba Cloud account.</p>
-     * </li>
-     * <li><p>1: The view of all accounts that belong to the enterprise.</p>
-     * </li>
+     * <li>0: the view of the current Alibaba Cloud account.</li>
+     * <li>1: the view of all accounts within the enterprise.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -116,7 +112,7 @@ public class RunNotifyComponentWithEmailRequest extends TeaModel {
     public String roleType;
 
     /**
-     * <p>The title of the email.</p>
+     * <p>The email subject.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

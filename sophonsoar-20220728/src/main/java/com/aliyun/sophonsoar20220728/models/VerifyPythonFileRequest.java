@@ -12,7 +12,7 @@ public class VerifyPythonFileRequest extends TeaModel {
      * <p>import logging
      * def execute (params):
      *   success=True
-     *   message=\&quot;OK\&quot;
+     *   message=&quot;OK&quot;
      *   data=[]
      *   return (success,message,data)</p>
      */

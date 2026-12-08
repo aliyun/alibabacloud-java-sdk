@@ -5,12 +5,10 @@ import com.aliyun.tea.*;
 
 public class DescribePlaybookRequest extends TeaModel {
     /**
-     * <p>A flag that indicates whether the version is a published version or a debug version. Valid values:</p>
+     * <p>Specifies whether to retrieve the online version or the debug version. Valid values:</p>
      * <ul>
-     * <li><p><strong>1</strong>: retrieves the debug version.</p>
-     * </li>
-     * <li><p><strong>0</strong>: retrieves the published version.</p>
-     * </li>
+     * <li><strong>1</strong>: debug version</li>
+     * <li><strong>0</strong>: online release version</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,12 +18,10 @@ public class DescribePlaybookRequest extends TeaModel {
     public Integer debugFlag;
 
     /**
-     * <p>The language of the request and response. The default value is <strong>zh</strong>. Valid values:</p>
+     * <p>Specifies the language type of the request and response messages. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><p><strong>zh</strong>: Chinese</p>
-     * </li>
-     * <li><p><strong>en</strong>: English</p>
-     * </li>
+     * <li><strong>zh</strong>: Chinese</li>
+     * <li><strong>en</strong>: English</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -48,7 +44,7 @@ public class DescribePlaybookRequest extends TeaModel {
     public String playbookUuid;
 
     /**
-     * <p>The MD5 value of the playbook configuration.</p>
+     * <p>The MD5 hash value of the playbook configuration.</p>
      * 
      * <strong>example:</strong>
      * <p>7a8f608dc64c242632aa578xxxxx</p>

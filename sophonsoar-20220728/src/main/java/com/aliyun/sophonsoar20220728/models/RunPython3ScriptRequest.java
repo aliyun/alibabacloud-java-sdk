@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RunPython3ScriptRequest extends TeaModel {
     /**
-     * <p>The name of the playbook node.</p>
+     * <p>The name of the node in the playbook.</p>
      * 
      * <strong>example:</strong>
      * <p>python3_3</p>
@@ -28,7 +28,8 @@ public class RunPython3ScriptRequest extends TeaModel {
     /**
      * <p>The UUID of the playbook.</p>
      * <blockquote>
-     * <p>Call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to obtain this parameter.</p>
+     * <p>You can call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to obtain this parameter.</p>
+     * <p>When you call this operation, you must specify both PlaybookUuid and NodeName to locate the Python 3 node to be executed in the playbook.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -38,15 +39,15 @@ public class RunPython3ScriptRequest extends TeaModel {
     public String playbookUuid;
 
     /**
-     * <p>The Python 3 script.</p>
+     * <p>The Python 3 script. The entry function of the script must be named execute with the signature execute(params), where params is the dictionary parsed from the Params parameter (a JSON string). The script must return a tuple of (success, message, data), which indicates whether the execution is successful, the prompt message, and the returned data.</p>
      * 
      * <strong>example:</strong>
      * <p>import logging
      * def execute (params):
-     *   #ip = params[\&quot;ip\&quot;]
+     *   #ip = params[&quot;ip&quot;]
      *   #logging.info(&quot;enter execute,ip is &quot;+ip)
      *   success=True
-     *   message=\&quot;OK\&quot;
+     *   message=&quot;OK&quot;
      *   data=[]
      *   return (success,message,data)</p>
      */

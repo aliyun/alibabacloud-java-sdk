@@ -5,12 +5,10 @@ import com.aliyun.tea.*;
 
 public class RevertPlaybookReleaseRequest extends TeaModel {
     /**
-     * <p>Specifies whether to publish the playbook after the rollback.</p>
+     * <p>Specifies whether to publish the version directly after the rollback.</p>
      * <ul>
-     * <li><p><strong>true</strong> (default): Publishes the playbook after the rollback.</p>
-     * </li>
-     * <li><p><strong>false</strong>: Rolls back the playbook without publishing it.</p>
-     * </li>
+     * <li><strong>true</strong> (default): Publish and roll back.</li>
+     * <li><strong>false</strong>: Only roll back without publishing.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,14 +18,14 @@ public class RevertPlaybookReleaseRequest extends TeaModel {
     public Boolean isPublish;
 
     /**
-     * <p>The ID of the published playbook version.</p>
+     * <p>The ID of the playbook release version.</p>
      * <blockquote>
-     * <p>Call the <a href="~~DescribePlaybookReleases~~">DescribePlaybookReleases</a> operation to obtain this parameter.</p>
+     * <p>You can call the <a href="~~DescribePlaybookReleases~~">DescribePlaybookReleases</a> operation to obtain this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>3f97b56e-064e-47e7-a309-xxxxxxx</p>
+     * <p>32372</p>
      */
     @NameInMap("PlayReleaseId")
     public Integer playReleaseId;
@@ -35,7 +33,7 @@ public class RevertPlaybookReleaseRequest extends TeaModel {
     /**
      * <p>The UUID of the playbook.</p>
      * <blockquote>
-     * <p>Call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to obtain this parameter.</p>
+     * <p>You can call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to obtain this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

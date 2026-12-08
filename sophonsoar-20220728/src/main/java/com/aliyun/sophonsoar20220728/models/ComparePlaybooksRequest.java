@@ -5,12 +5,10 @@ import com.aliyun.tea.*;
 
 public class ComparePlaybooksRequest extends TeaModel {
     /**
-     * <p>The language of the request and response.</p>
+     * <p>The language of the request and response. Valid values:</p>
      * <ul>
-     * <li><p><strong>zh</strong> (default): Chinese</p>
-     * </li>
-     * <li><p><strong>en</strong>: English</p>
-     * </li>
+     * <li><strong>zh</strong> (default): Chinese</li>
+     * <li><strong>en</strong>: English</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,10 +18,8 @@ public class ComparePlaybooksRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The UUID of the second published version for comparison.</p>
-     * <blockquote>
-     * <p>To obtain the UUID of a historical version, call the <a href="~~DescribePlaybookReleases~~">DescribePlaybookReleases</a> operation. The system automatically generates a UUID for a new version.</p>
-     * </blockquote>
+     * <p>The UUID of the second published version used for comparison.
+     * You can call the <a href="~~DescribePlaybookReleases~~">DescribePlaybookReleases</a> operation to obtain this parameter for historical versions. The system automatically generates this parameter for newly published versions.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -33,10 +29,8 @@ public class ComparePlaybooksRequest extends TeaModel {
     public Integer newPlaybookReleaseId;
 
     /**
-     * <p>The UUID of the first published version for comparison.</p>
-     * <blockquote>
-     * <p>To obtain the UUID of a historical version, call the <a href="~~DescribePlaybookReleases~~">DescribePlaybookReleases</a> operation. The system automatically generates a UUID for a new version.</p>
-     * </blockquote>
+     * <p>The UUID of the first published version used for comparison.
+     * You can call the <a href="~~DescribePlaybookReleases~~">DescribePlaybookReleases</a> operation to obtain this parameter for historical versions. The system automatically generates this parameter for newly published versions.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -46,10 +40,8 @@ public class ComparePlaybooksRequest extends TeaModel {
     public Integer oldPlaybookReleaseId;
 
     /**
-     * <p>The UUID of the playbook.</p>
-     * <blockquote>
-     * <p>Call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to obtain this parameter.</p>
-     * </blockquote>
+     * <p>The UUID of the playbook.
+     * You can call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to obtain this parameter.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

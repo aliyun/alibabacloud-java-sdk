@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeOpenApiListRequest extends TeaModel {
     /**
-     * <p>The API name.</p>
+     * <p>The name of the API.</p>
      * 
      * <strong>example:</strong>
      * <p>DescribePopApiItemList</p>
@@ -14,9 +14,9 @@ public class DescribeOpenApiListRequest extends TeaModel {
     public String apiName;
 
     /**
-     * <p>The API version number.</p>
+     * <p>The version number of the API.</p>
      * <blockquote>
-     * <p>Call the <a href="~~DescribeGroupProductions~~">DescribeGroupProductions</a> API to get this parameter.</p>
+     * <p>Call the <a href="~~DescribeGroupProductions~~">DescribeGroupProductions</a> operation to obtain this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -27,12 +27,10 @@ public class DescribeOpenApiListRequest extends TeaModel {
     public String apiVersion;
 
     /**
-     * <p>The language type for requests and responses. The default value is <strong>zh</strong>. Values:</p>
+     * <p>The language type for requests and responses. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li><p><strong>zh</strong>: Chinese</p>
-     * </li>
-     * <li><p><strong>en</strong>: English</p>
-     * </li>
+     * <li><strong>zh</strong>: Chinese</li>
+     * <li><strong>en</strong>: English</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -42,7 +40,7 @@ public class DescribeOpenApiListRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The POP CODE of the Alibaba Cloud product API.</p>
+     * <p>The POP code of the Alibaba Cloud product API.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -52,7 +50,7 @@ public class DescribeOpenApiListRequest extends TeaModel {
     public String popCode;
 
     /**
-     * <p>The user ID of the member whose perspective the administrator switches to.</p>
+     * <p>The user ID used when an administrator switches to the perspective of another member.</p>
      * 
      * <strong>example:</strong>
      * <p>137602xxx8718726</p>
@@ -61,12 +59,10 @@ public class DescribeOpenApiListRequest extends TeaModel {
     public Long roleFor;
 
     /**
-     * <p>The view type. The default is 0. Values:</p>
+     * <p>The view type. Default value: 0. Valid values:</p>
      * <ul>
-     * <li><p>0: Current Alibaba Cloud account view.</p>
-     * </li>
-     * <li><p>1: View of all accounts under the enterprise.</p>
-     * </li>
+     * <li>0: the view of the current Alibaba Cloud account.</li>
+     * <li>1: the view of all accounts within the enterprise.</li>
      * </ul>
      * 
      * <strong>example:</strong>

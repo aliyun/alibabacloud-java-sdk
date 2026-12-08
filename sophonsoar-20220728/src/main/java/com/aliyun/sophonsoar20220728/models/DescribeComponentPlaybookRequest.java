@@ -20,10 +20,8 @@ public class DescribeComponentPlaybookRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The UUID of the component playbook.</p>
-     * <blockquote>
-     * <p>Call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to obtain this parameter.</p>
-     * </blockquote>
+     * <p>The UUID of the playbook.
+     * You can call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to retrieve this parameter.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

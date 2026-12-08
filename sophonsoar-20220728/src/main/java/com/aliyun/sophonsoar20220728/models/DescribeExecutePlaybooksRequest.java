@@ -5,16 +5,12 @@ import com.aliyun.tea.*;
 
 public class DescribeExecutePlaybooksRequest extends TeaModel {
     /**
-     * <p>The entity type of the input parameter for the playbook. To query multiple entity types, separate them with commas.</p>
+     * <p>The entity types of the playbook input parameters. To query multiple entity types, separate them with commas. Valid values:</p>
      * <ul>
-     * <li><p><strong>ip</strong>: IP entity.</p>
-     * </li>
-     * <li><p><strong>file</strong>: file entity.</p>
-     * </li>
-     * <li><p><strong>process</strong>: process entity.</p>
-     * </li>
-     * <li><p><strong>incident</strong>: event entity.</p>
-     * </li>
+     * <li><strong>ip</strong>: IP entity.</li>
+     * <li><strong>file</strong>: File entity.</li>
+     * <li><strong>process</strong>: Process entity.</li>
+     * <li><strong>incident</strong>: Incident entity.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -26,10 +22,8 @@ public class DescribeExecutePlaybooksRequest extends TeaModel {
     /**
      * <p>The language of the request and response. Valid values:</p>
      * <ul>
-     * <li><p><strong>zh</strong> (default): Chinese</p>
-     * </li>
-     * <li><p><strong>en</strong>: English</p>
-     * </li>
+     * <li><strong>zh</strong> (default): Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -39,16 +33,12 @@ public class DescribeExecutePlaybooksRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The type of the input parameter for the playbook.</p>
+     * <p>The input parameter type of the playbook. Valid values:</p>
      * <ul>
-     * <li><p><strong>template-ip</strong>: IP request template.</p>
-     * </li>
-     * <li><p><strong>template-file</strong>: file request template.</p>
-     * </li>
-     * <li><p><strong>template-process</strong>: process request template.</p>
-     * </li>
-     * <li><p><strong>custom</strong>: custom parameter.</p>
-     * </li>
+     * <li><strong>template-ip</strong>: IP request template.</li>
+     * <li><strong>template-file</strong>: File request template.</li>
+     * <li><strong>template-process</strong>: Process request template.</li>
+     * <li><strong>custom</strong>: Custom parameter.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -69,7 +59,7 @@ public class DescribeExecutePlaybooksRequest extends TeaModel {
     /**
      * <p>The UUID of the playbook.</p>
      * <blockquote>
-     * <p>Call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to obtain this parameter.</p>
+     * <p>You can call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to obtain this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

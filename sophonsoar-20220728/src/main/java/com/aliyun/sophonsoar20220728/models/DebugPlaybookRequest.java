@@ -20,10 +20,7 @@ public class DebugPlaybookRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The UUID of the playbook.</p>
-     * <blockquote>
-     * <p>Call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to obtain this parameter.</p>
-     * </blockquote>
+     * <p>The UUID of the playbook. You can call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to obtain this parameter.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -45,10 +42,7 @@ public class DebugPlaybookRequest extends TeaModel {
     public String record;
 
     /**
-     * <p>The XML configuration of the playbook.</p>
-     * <blockquote>
-     * <p>Call the <a href="~~DescribePlaybook~~">DescribePlaybook</a> operation to obtain this configuration.</p>
-     * </blockquote>
+     * <p>The XML configuration of the playbook. You can call the <a href="~~DescribePlaybook~~">DescribePlaybook</a> operation to obtain this configuration.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
