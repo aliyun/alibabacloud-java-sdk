@@ -14,7 +14,7 @@ public class GetComputeInstanceResponseBody extends TeaModel {
     public Long code;
 
     /**
-     * <p>The returned data.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("Data")
     public GetComputeInstanceResponseBodyData data;
@@ -168,6 +168,18 @@ public class GetComputeInstanceResponseBody extends TeaModel {
         public String resourceGroupId;
 
         /**
+         * <p>The ID of the security group configured during the deployment of the stream compute instance.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sg-bp1a2b3c4d5e6f7g8h9i</p>
+         * 
+         * <strong>if can be null:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("SecurityGroupId")
+        public String securityGroupId;
+
+        /**
          * <p>The service status of the instance.</p>
          * 
          * <strong>example:</strong>
@@ -292,6 +304,14 @@ public class GetComputeInstanceResponseBody extends TeaModel {
         }
         public String getResourceGroupId() {
             return this.resourceGroupId;
+        }
+
+        public GetComputeInstanceResponseBodyData setSecurityGroupId(String securityGroupId) {
+            this.securityGroupId = securityGroupId;
+            return this;
+        }
+        public String getSecurityGroupId() {
+            return this.securityGroupId;
         }
 
         public GetComputeInstanceResponseBodyData setServiceStatus(String serviceStatus) {

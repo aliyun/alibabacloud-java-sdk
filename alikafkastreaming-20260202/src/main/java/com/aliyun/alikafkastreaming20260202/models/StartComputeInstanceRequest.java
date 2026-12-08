@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class StartComputeInstanceRequest extends TeaModel {
     /**
-     * <p>The ID of the instance.</p>
+     * <p>The instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -32,6 +32,15 @@ public class StartComputeInstanceRequest extends TeaModel {
      */
     @NameInMap("RegionId")
     public String regionId;
+
+    /**
+     * <p>The ID of the existing security group for the stream compute instance. The security group must belong to the selected VPC. If this parameter is not specified, the system creates a default security group for the instance.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>sg-bp1a2b3c4d5e6f7g8h9i</p>
+     */
+    @NameInMap("SecurityGroup")
+    public String securityGroup;
 
     /**
      * <p>The list of vSwitch IDs.</p>
@@ -77,6 +86,14 @@ public class StartComputeInstanceRequest extends TeaModel {
     }
     public String getRegionId() {
         return this.regionId;
+    }
+
+    public StartComputeInstanceRequest setSecurityGroup(String securityGroup) {
+        this.securityGroup = securityGroup;
+        return this;
+    }
+    public String getSecurityGroup() {
+        return this.securityGroup;
     }
 
     public StartComputeInstanceRequest setVSwitchIds(java.util.List<String> vSwitchIds) {

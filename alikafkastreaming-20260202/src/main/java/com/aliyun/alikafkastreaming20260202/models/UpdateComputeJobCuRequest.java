@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateComputeJobCuRequest extends TeaModel {
     /**
-     * <p><strong>The CU limit for the job.</strong></p>
+     * <p><strong>The CU limit of the job.</strong></p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,9 +15,9 @@ public class UpdateComputeJobCuRequest extends TeaModel {
     public Double cuLimit;
 
     /**
-     * <p><strong>The reserved CUs for the job.</strong></p>
+     * <p><strong>The reserved CUs of the job.</strong></p>
      * <blockquote>
-     * <p>The number of reserved CUs must not exceed the CU limit.</p>
+     * <p>The reserved CUs must not exceed the CU limit.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -28,7 +28,7 @@ public class UpdateComputeJobCuRequest extends TeaModel {
     public Double cuReserved;
 
     /**
-     * <p><strong>The compute instance ID.</strong></p>
+     * <p><strong>The computing instance ID.</strong></p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -38,7 +38,7 @@ public class UpdateComputeJobCuRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p><strong>The name of the compute job.</strong></p>
+     * <p><strong>The name of the computing job.</strong></p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

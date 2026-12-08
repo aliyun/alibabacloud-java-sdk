@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class StopComputeJobRequest extends TeaModel {
     /**
-     * <p>The ID of the compute instance, excluding the region name.</p>
+     * <p>The ID of the computing instance, excluding the region name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class StopComputeJobRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The name of the compute job.</p>
+     * <p>The name of the computing job.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -33,6 +33,21 @@ public class StopComputeJobRequest extends TeaModel {
      */
     @NameInMap("RegionId")
     public String regionId;
+
+    /**
+     * <p>The job stop strategy. Default value: <code>CANCEL</code> if omitted.</p>
+     * <ul>
+     * <li><code>CANCEL</code>: Stops the job directly and skips the current savepoint.</li>
+     * <li><code>STOP_WITH_SAVEPOINT</code>: Creates a savepoint and then stops the job.</li>
+     * <li><code>STOP_WITH_DRAIN</code>: Stops the job in drain mode and creates a savepoint, triggering the output of event time windows.</li>
+     * </ul>
+     * <p>Strategies with savepoints apply only to running production jobs.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>STOP_WITH_SAVEPOINT</p>
+     */
+    @NameInMap("StopStrategy")
+    public String stopStrategy;
 
     public static StopComputeJobRequest build(java.util.Map<String, ?> map) throws Exception {
         StopComputeJobRequest self = new StopComputeJobRequest();
@@ -61,6 +76,14 @@ public class StopComputeJobRequest extends TeaModel {
     }
     public String getRegionId() {
         return this.regionId;
+    }
+
+    public StopComputeJobRequest setStopStrategy(String stopStrategy) {
+        this.stopStrategy = stopStrategy;
+        return this;
+    }
+    public String getStopStrategy() {
+        return this.stopStrategy;
     }
 
 }

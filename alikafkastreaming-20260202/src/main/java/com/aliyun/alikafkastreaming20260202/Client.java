@@ -973,14 +973,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Configures the network and deploys a compute instance in the pending deployment state.</p>
+     * <p>Configures the network and initiates deployment for a compute instance in the pending deployment state.</p>
      * <ul>
      * <li>API version: 2026-02-02</li>
      * <li>Action: StartComputeInstance</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Configures the network and deploys a compute instance in the pending deployment state.</p>
+     * <p>Configures the network and initiates deployment for a compute instance in the pending deployment state.</p>
      * 
      * @param tmpReq StartComputeInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1005,6 +1005,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
             query.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.securityGroup)) {
+            query.put("SecurityGroup", request.securityGroup);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.vSwitchIdsShrink)) {
@@ -1034,14 +1038,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Configures the network and deploys a compute instance in the pending deployment state.</p>
+     * <p>Configures the network and initiates deployment for a compute instance in the pending deployment state.</p>
      * <ul>
      * <li>API version: 2026-02-02</li>
      * <li>Action: StartComputeInstance</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Configures the network and deploys a compute instance in the pending deployment state.</p>
+     * <p>Configures the network and initiates deployment for a compute instance in the pending deployment state.</p>
      * 
      * @param request StartComputeInstanceRequest
      * @return StartComputeInstanceResponse
@@ -1201,12 +1205,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This operation stops the production or debug runtime instance of a specified compute job.</li>
+     * <li>This operation stops the production or debug running instance of a specified computing job.</li>
      * <li>A successful response indicates that the stop request has been accepted, but it does not mean that the job stops immediately.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Stops a compute job in a specified region and instance.</p>
+     * <p>Stops a computing job in a specified region and instance.</p>
      * 
      * @param request StopComputeJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1225,6 +1229,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
             query.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.stopStrategy)) {
+            query.put("StopStrategy", request.stopStrategy);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
@@ -1248,12 +1256,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This operation stops the production or debug runtime instance of a specified compute job.</li>
+     * <li>This operation stops the production or debug running instance of a specified computing job.</li>
      * <li>A successful response indicates that the stop request has been accepted, but it does not mean that the job stops immediately.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Stops a compute job in a specified region and instance.</p>
+     * <p>Stops a computing job in a specified region and instance.</p>
      * 
      * @param request StopComputeJobRequest
      * @return StopComputeJobResponse
@@ -1404,10 +1412,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h2>Request description</h2>
-     * <p>This operation allows you to modify the compute unit (CU) limit and the number of reserved CUs for a specific compute job. Before calling this operation, ensure that the specified <code>InstanceId</code> and <code>JobName</code> are correct and that the instance is in the running state. Additionally, verify the validity and reasonableness of the <code>CuLimit</code> and <code>CuReserved</code> parameters to prevent request failures caused by exceeding limits or violating business logic.</p>
+     * <p>This API operation allows you to modify the compute unit (CU) limit and the number of reserved CUs for a specific computing job. Before calling this operation, ensure that the provided <code>InstanceId</code> and <code>JobName</code> are correct and that the instance is in the running state. Additionally, verify the validity and reasonableness of the <code>CuLimit</code> and <code>CuReserved</code> parameters to avoid request failures caused by exceeding limits or violating business logic.</p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the compute unit (CU) limit and the number of reserved CUs for a specified compute job.</p>
+     * <p>Modifies the CU limit and reserved CUs of a specified computing job.</p>
      * 
      * @param request UpdateComputeJobCuRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1456,10 +1464,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h2>Request description</h2>
-     * <p>This operation allows you to modify the compute unit (CU) limit and the number of reserved CUs for a specific compute job. Before calling this operation, ensure that the specified <code>InstanceId</code> and <code>JobName</code> are correct and that the instance is in the running state. Additionally, verify the validity and reasonableness of the <code>CuLimit</code> and <code>CuReserved</code> parameters to prevent request failures caused by exceeding limits or violating business logic.</p>
+     * <p>This API operation allows you to modify the compute unit (CU) limit and the number of reserved CUs for a specific computing job. Before calling this operation, ensure that the provided <code>InstanceId</code> and <code>JobName</code> are correct and that the instance is in the running state. Additionally, verify the validity and reasonableness of the <code>CuLimit</code> and <code>CuReserved</code> parameters to avoid request failures caused by exceeding limits or violating business logic.</p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the compute unit (CU) limit and the number of reserved CUs for a specified compute job.</p>
+     * <p>Modifies the CU limit and reserved CUs of a specified computing job.</p>
      * 
      * @param request UpdateComputeJobCuRequest
      * @return UpdateComputeJobCuResponse
