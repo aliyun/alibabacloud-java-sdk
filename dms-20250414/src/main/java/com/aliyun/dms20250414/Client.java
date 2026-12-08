@@ -2605,7 +2605,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invokes the DescribeDataAgentTheme operation to query the details of a specific DataAgent theme, including the theme name, stage, source, common scenarios, description, and creation and modification time.</p>
+     * <p>Invokes the DescribeDataAgentTheme operation to query the details of a single DataAgent theme, including the theme name, stage, source, common scenarios, description, and creation and modification times.</p>
      * 
      * @param request DescribeDataAgentThemeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2637,7 +2637,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invokes the DescribeDataAgentTheme operation to query the details of a specific DataAgent theme, including the theme name, stage, source, common scenarios, description, and creation and modification time.</p>
+     * <p>Invokes the DescribeDataAgentTheme operation to query the details of a single DataAgent theme, including the theme name, stage, source, common scenarios, description, and creation and modification times.</p>
      * 
      * @param request DescribeDataAgentThemeRequest
      * @return DescribeDataAgentThemeResponse
@@ -4595,7 +4595,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the SQL execution history within the current tenant, sorted in descending order by execution start time. Only includes AGENT_QUERY and WORKFLOW_QUERY.</p>
+     * <p>Queries the SQL execution history within the current tenant, sorted in descending order by execution start time. Only AGENT_QUERY and WORKFLOW_QUERY scenarios are included.</p>
      * 
      * @param request ListAgenticGlobalSqlExecutionHistoriesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4671,7 +4671,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the SQL execution history within the current tenant, sorted in descending order by execution start time. Only includes AGENT_QUERY and WORKFLOW_QUERY.</p>
+     * <p>Queries the SQL execution history within the current tenant, sorted in descending order by execution start time. Only AGENT_QUERY and WORKFLOW_QUERY scenarios are included.</p>
      * 
      * @param request ListAgenticGlobalSqlExecutionHistoriesRequest
      * @return ListAgenticGlobalSqlExecutionHistoriesResponse
@@ -4757,7 +4757,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the SQL execution history visible to the current caller, sorted in descending order by execution start time. Only includes AGENT_QUERY and WORKFLOW_QUERY.</p>
+     * <p>Queries the SQL execution history visible to the current caller, sorted in descending order by execution start time. Only AGENT_QUERY and WORKFLOW_QUERY are included.</p>
      * 
      * @param request ListAgenticSqlExecutionHistoriesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4833,7 +4833,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the SQL execution history visible to the current caller, sorted in descending order by execution start time. Only includes AGENT_QUERY and WORKFLOW_QUERY.</p>
+     * <p>Queries the SQL execution history visible to the current caller, sorted in descending order by execution start time. Only AGENT_QUERY and WORKFLOW_QUERY are included.</p>
      * 
      * @param request ListAgenticSqlExecutionHistoriesRequest
      * @return ListAgenticSqlExecutionHistoriesResponse
@@ -5693,7 +5693,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Calls the ListDataAgentTheme operation to query the DataAgent theme list by paging. You can filter results by theme stage, source, and common scenario.</p>
+     * <p>Invokes the ListDataAgentTheme operation to perform a paging query for DataAgent themes. You can filter the themes by theme stage, source, and common scenarios.</p>
      * 
      * @param request ListDataAgentThemeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5753,7 +5753,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Calls the ListDataAgentTheme operation to query the DataAgent theme list by paging. You can filter results by theme stage, source, and common scenario.</p>
+     * <p>Invokes the ListDataAgentTheme operation to perform a paging query for DataAgent themes. You can filter the themes by theme stage, source, and common scenarios.</p>
      * 
      * @param request ListDataAgentThemeRequest
      * @return ListDataAgentThemeResponse

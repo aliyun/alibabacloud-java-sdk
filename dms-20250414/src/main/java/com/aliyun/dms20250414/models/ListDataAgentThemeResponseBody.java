@@ -11,7 +11,7 @@ public class ListDataAgentThemeResponseBody extends TeaModel {
     public java.util.List<ListDataAgentThemeResponseBodyData> data;
 
     /**
-     * <p>The error code returned if the request failed.</p>
+     * <p>The error code returned when an exception occurs.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -20,7 +20,7 @@ public class ListDataAgentThemeResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message returned if the request failed.</p>
+     * <p>The error message returned when the call fails.</p>
      * 
      * <strong>example:</strong>
      * <p>UnknownError</p>
@@ -29,7 +29,7 @@ public class ListDataAgentThemeResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The number of entries per page.</p>
+     * <p>The page size.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -56,7 +56,7 @@ public class ListDataAgentThemeResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page.</p>
+     * <p>The page size.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -65,7 +65,7 @@ public class ListDataAgentThemeResponseBody extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The request ID, which is used to locate logs and troubleshoot issues.</p>
+     * <p>The request ID. You can use this ID to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>67E910F2-4B62-5B0C-ACA3-7547695C****</p>
@@ -74,9 +74,9 @@ public class ListDataAgentThemeResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The request was successful.</li>
+     * <li><strong>true</strong>: The request is successful.</li>
      * <li><strong>false</strong>: The request failed.</li>
      * </ul>
      */
@@ -84,7 +84,7 @@ public class ListDataAgentThemeResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The total number of records.</p>
+     * <p>The total number of entries.</p>
      * 
      * <strong>example:</strong>
      * <p>3</p>
@@ -196,7 +196,7 @@ public class ListDataAgentThemeResponseBody extends TeaModel {
 
     public static class ListDataAgentThemeResponseBodyData extends TeaModel {
         /**
-         * <p>The common scenario of the theme. Valid values: report, infographic, and others.</p>
+         * <p>The common scenarios, such as report or infographic.</p>
          * 
          * <strong>example:</strong>
          * <p>report</p>
@@ -232,7 +232,7 @@ public class ListDataAgentThemeResponseBody extends TeaModel {
         public String modifiedAt;
 
         /**
-         * <p>The traceability reference that points to the UUID of the source theme.</p>
+         * <p>The tracing information, which points to the UUID of the source theme.</p>
          * 
          * <strong>example:</strong>
          * <p>6d1e3f9a-<strong><strong>-</strong></strong>-****-2b8c4e6f0a1d</p>
@@ -241,12 +241,13 @@ public class ListDataAgentThemeResponseBody extends TeaModel {
         public String referTo;
 
         /**
-         * <p>The source of the theme. Valid values:</p>
-         * <ul>
-         * <li>system</li>
-         * <li>custom</li>
-         * <li>derived</li>
-         * </ul>
+         * <p>The list of custom agents associated with the theme.</p>
+         */
+        @NameInMap("RelatedCustomAgentIds")
+        public java.util.List<String> relatedCustomAgentIds;
+
+        /**
+         * <p>The source. Valid values: system, custom, and derived.</p>
          * 
          * <strong>example:</strong>
          * <p>custom</p>
@@ -264,7 +265,7 @@ public class ListDataAgentThemeResponseBody extends TeaModel {
         public String themeId;
 
         /**
-         * <p>The display name of the theme.</p>
+         * <p>The display name.</p>
          * 
          * <strong>example:</strong>
          * <p>weekly report</p>
@@ -273,11 +274,7 @@ public class ListDataAgentThemeResponseBody extends TeaModel {
         public String themeName;
 
         /**
-         * <p>The theme stage. Valid values:</p>
-         * <ul>
-         * <li>design: The theme contains only design.md.</li>
-         * <li>template: The theme is complete and renderable.</li>
-         * </ul>
+         * <p>The theme stage. Valid values: design (design.md only) and template (complete and renderable).</p>
          * 
          * <strong>example:</strong>
          * <p>template</p>
@@ -328,6 +325,14 @@ public class ListDataAgentThemeResponseBody extends TeaModel {
         }
         public String getReferTo() {
             return this.referTo;
+        }
+
+        public ListDataAgentThemeResponseBodyData setRelatedCustomAgentIds(java.util.List<String> relatedCustomAgentIds) {
+            this.relatedCustomAgentIds = relatedCustomAgentIds;
+            return this;
+        }
+        public java.util.List<String> getRelatedCustomAgentIds() {
+            return this.relatedCustomAgentIds;
         }
 
         public ListDataAgentThemeResponseBodyData setThemeFrom(String themeFrom) {

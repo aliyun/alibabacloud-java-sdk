@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAgenticGlobalSqlExecutionHistoriesRequest extends TeaModel {
     /**
-     * <p>The ID of the executor. User IDs start with usr_, and agent IDs start with agt_. If you do not specify this parameter, all records within the current tenant are queried. If you specify a user ID, the records of the user and their agents are included. If you specify an agent ID, only the records of the agent are matched. The executor must belong to the current tenant.</p>
+     * <p>The ID of the actor. User IDs start with usr_, and agent IDs start with agt_. If you do not specify this parameter, all records within the current tenant are queried. If you specify a user ID, the records of the user and their agents are included. If you specify an agent ID, only the records of the agent are matched. The actor must belong to the current tenant.</p>
      * 
      * <strong>example:</strong>
      * <p>usr_10001</p>
@@ -14,7 +14,7 @@ public class ListAgenticGlobalSqlExecutionHistoriesRequest extends TeaModel {
     public String actorId;
 
     /**
-     * <p>The name of the executor for exact match.</p>
+     * <p>The name of the actor for exact matching.</p>
      * 
      * <strong>example:</strong>
      * <p>demo-user</p>
@@ -23,7 +23,11 @@ public class ListAgenticGlobalSqlExecutionHistoriesRequest extends TeaModel {
     public String actorName;
 
     /**
-     * <p>The type of the executor for exact match. Valid values: HUMAN and AGENT.</p>
+     * <p>The type of the actor for exact matching. Valid values:</p>
+     * <ul>
+     * <li>HUMAN: User.</li>
+     * <li>AGENT: Agent.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>HUMAN</p>
@@ -32,7 +36,7 @@ public class ListAgenticGlobalSqlExecutionHistoriesRequest extends TeaModel {
     public String actorType;
 
     /**
-     * <p>The Catalog UUID for exact match. You can obtain this value by calling ListAgenticCatalog or SearchAgenticCatalog.</p>
+     * <p>The catalog UUID for exact matching. You can obtain this value by calling ListAgenticCatalog or SearchAgenticCatalog.</p>
      * 
      * <strong>example:</strong>
      * <p>mc-HZ-OfjcNc2z***</p>
@@ -41,7 +45,7 @@ public class ListAgenticGlobalSqlExecutionHistoriesRequest extends TeaModel {
     public String catalogUuid;
 
     /**
-     * <p>The Database UUID for exact match. You can obtain this value by calling ListAgenticDatabase or SearchAgenticDatabase.</p>
+     * <p>The database UUID for exact matching. You can obtain this value by calling ListAgenticDatabase or SearchAgenticDatabase.</p>
      * 
      * <strong>example:</strong>
      * <p>md-HZ-fp9K7r***</p>
@@ -68,7 +72,12 @@ public class ListAgenticGlobalSqlExecutionHistoriesRequest extends TeaModel {
     public Integer page;
 
     /**
-     * <p>The execution scenario for exact match. Valid values: AGENT_QUERY (the agent directly executes the SQL statement) and WORKFLOW_QUERY (the SQL statement is asynchronously executed through a workflow). If you do not specify this parameter, both scenarios are queried.</p>
+     * <p>The execution scenario for exact matching. Valid values:</p>
+     * <ul>
+     * <li>AGENT_QUERY: The agent directly executes the SQL statement.</li>
+     * <li>WORKFLOW_QUERY: The SQL statement is asynchronously executed through a workflow.
+     * If you do not specify this parameter, both scenarios are queried.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>AGENT_QUERY</p>
@@ -86,7 +95,7 @@ public class ListAgenticGlobalSqlExecutionHistoriesRequest extends TeaModel {
     public Integer size;
 
     /**
-     * <p>The keyword for fuzzy match against the original SQL statement.</p>
+     * <p>The keyword for fuzzy matching against the original SQL statement.</p>
      * 
      * <strong>example:</strong>
      * <p>SELECT</p>
@@ -95,7 +104,7 @@ public class ListAgenticGlobalSqlExecutionHistoriesRequest extends TeaModel {
     public String sqlKeyword;
 
     /**
-     * <p>The SQL type for exact match.</p>
+     * <p>The SQL type for exact matching.</p>
      * 
      * <strong>example:</strong>
      * <p>SELECT</p>

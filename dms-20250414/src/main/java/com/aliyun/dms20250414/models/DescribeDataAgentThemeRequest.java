@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDataAgentThemeRequest extends TeaModel {
     /**
-     * <p>The business ID of the theme.</p>
+     * <p>The business identifier of the theme.</p>
      * 
      * <strong>example:</strong>
      * <p>0f8b2c1d************9a3e5f7b1c2d</p>

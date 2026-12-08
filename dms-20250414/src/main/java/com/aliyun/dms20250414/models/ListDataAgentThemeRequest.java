@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListDataAgentThemeRequest extends TeaModel {
     /**
-     * <p>The common scenario of the theme. Valid values: report, infographic, and others.</p>
+     * <p>The common scenarios, such as report or infographic.</p>
      * 
      * <strong>example:</strong>
      * <p>report</p>
@@ -14,7 +14,7 @@ public class ListDataAgentThemeRequest extends TeaModel {
     public String category;
 
     /**
-     * <p><strong>[Not currently supported]</strong> The maximum number of entries per page. Maximum value: 100.</p>
+     * <p><strong>[Not supported]</strong> The page size. Maximum value: 100.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -23,10 +23,10 @@ public class ListDataAgentThemeRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p><strong>[Not currently supported]</strong> The pagination token for the next query. Valid values:</p>
+     * <p><strong>[Not supported]</strong> The pagination token for the next query. Valid values:</p>
      * <ul>
-     * <li>If <strong>NextToken</strong> is empty, no next query exists.</li>
-     * <li>If <strong>NextToken</strong> has a return value, the value is the token for the next query.</li>
+     * <li>If <strong>NextToken</strong> is empty, no subsequent query is available.</li>
+     * <li>If <strong>NextToken</strong> returns a value, the value is the token used to start the next query.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -45,7 +45,7 @@ public class ListDataAgentThemeRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page.</p>
+     * <p>The page size.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -54,12 +54,7 @@ public class ListDataAgentThemeRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The source of the theme. Valid values:</p>
-     * <ul>
-     * <li>system</li>
-     * <li>custom</li>
-     * <li>derived</li>
-     * </ul>
+     * <p>The source. Valid values: system, custom, and derived.</p>
      * 
      * <strong>example:</strong>
      * <p>custom</p>
@@ -68,11 +63,7 @@ public class ListDataAgentThemeRequest extends TeaModel {
     public String themeFrom;
 
     /**
-     * <p>The theme stage. Valid values:</p>
-     * <ul>
-     * <li>design: The theme contains only design.md.</li>
-     * <li>template: The theme is complete and renderable.</li>
-     * </ul>
+     * <p>The theme stage. Valid values: design (design.md only) and template (complete and renderable).</p>
      * 
      * <strong>example:</strong>
      * <p>template</p>
@@ -81,7 +72,7 @@ public class ListDataAgentThemeRequest extends TeaModel {
     public String themeType;
 
     /**
-     * <p>The workspace context. If this parameter is left empty or set to personal, the personal workspace is used. To query themes in a collaborative workspace, specify the workspace ID.</p>
+     * <p>The workspace context. If this parameter is left empty or set to personal, the personal workspace is queried. To query a specific collaborative workspace, specify its ID.</p>
      * 
      * <strong>example:</strong>
      * <p>99fad*******6c0l4nlacu</p>

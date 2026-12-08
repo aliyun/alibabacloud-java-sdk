@@ -11,7 +11,7 @@ public class ListAgenticGlobalSqlExecutionHistoriesResponseBody extends TeaModel
     public java.util.List<ListAgenticGlobalSqlExecutionHistoriesResponseBodyData> data;
 
     /**
-     * <p>The error code. This parameter is empty when the request is successful.</p>
+     * <p>The error code. This field is empty when the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>INVALID_PARAMETER</p>
@@ -38,7 +38,11 @@ public class ListAgenticGlobalSqlExecutionHistoriesResponseBody extends TeaModel
     public String requestId;
 
     /**
-     * <p>Indicates whether the request is successful. Valid values: true and false.</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
+     * <ul>
+     * <li>true: The request is successful.</li>
+     * <li>false: The request fails.</li>
+     * </ul>
      */
     @NameInMap("Success")
     public Boolean success;
@@ -107,7 +111,7 @@ public class ListAgenticGlobalSqlExecutionHistoriesResponseBody extends TeaModel
 
     public static class ListAgenticGlobalSqlExecutionHistoriesResponseBodyData extends TeaModel {
         /**
-         * <p>The ID of the executor. User IDs start with usr_, and agent IDs start with agt_.</p>
+         * <p>The ID of the actor. User IDs start with usr_, and agent IDs start with agt_.</p>
          * 
          * <strong>example:</strong>
          * <p>usr_10001</p>
@@ -116,7 +120,7 @@ public class ListAgenticGlobalSqlExecutionHistoriesResponseBody extends TeaModel
         public String actorId;
 
         /**
-         * <p>The name of the executor.</p>
+         * <p>The name of the actor.</p>
          * 
          * <strong>example:</strong>
          * <p>demo-user</p>
@@ -125,7 +129,11 @@ public class ListAgenticGlobalSqlExecutionHistoriesResponseBody extends TeaModel
         public String actorName;
 
         /**
-         * <p>The type of the executor. Valid values: HUMAN (user) and AGENT (agent).</p>
+         * <p>The type of the actor. Valid values:</p>
+         * <ul>
+         * <li>HUMAN: User.</li>
+         * <li>AGENT: Agent.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>HUMAN</p>
@@ -143,7 +151,7 @@ public class ListAgenticGlobalSqlExecutionHistoriesResponseBody extends TeaModel
         public Long affectedRows;
 
         /**
-         * <p>The ID of the user to which the agent belongs. The ID starts with usr_.</p>
+         * <p>The ID of the user to whom the agent belongs, starting with usr_.</p>
          * 
          * <strong>example:</strong>
          * <p>usr_10001</p>
@@ -152,7 +160,25 @@ public class ListAgenticGlobalSqlExecutionHistoriesResponseBody extends TeaModel
         public String agentOwnerId;
 
         /**
-         * <p>The Catalog UUID to which the current execution belongs.</p>
+         * <p>The API ID of the data service.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>api-hzkp1dtxxxxxx</p>
+         */
+        @NameInMap("ApiId")
+        public String apiId;
+
+        /**
+         * <p>The name of the data service API.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>user_test_api</p>
+         */
+        @NameInMap("ApiName")
+        public String apiName;
+
+        /**
+         * <p>The catalog UUID to which this execution belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>mc-HZ-OfjcNc2z***</p>
@@ -161,7 +187,7 @@ public class ListAgenticGlobalSqlExecutionHistoriesResponseBody extends TeaModel
         public String catalogUuid;
 
         /**
-         * <p>The IP address of the client that initiates the execution, excluding the port. This parameter is empty in workflow scenarios or when not recorded.</p>
+         * <p>The IP address of the client that initiated the execution, excluding the port. This field is empty in workflow scenarios or when the IP address is not recorded.</p>
          * 
          * <strong>example:</strong>
          * <p>203.0.113.10</p>
@@ -188,7 +214,7 @@ public class ListAgenticGlobalSqlExecutionHistoriesResponseBody extends TeaModel
         public String databaseSearchName;
 
         /**
-         * <p>The Database UUID to which the current execution belongs.</p>
+         * <p>The database UUID to which this execution belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>md-HZ-fp9K7r***</p>
@@ -197,7 +223,7 @@ public class ListAgenticGlobalSqlExecutionHistoriesResponseBody extends TeaModel
         public String databaseUuid;
 
         /**
-         * <p>The error message when the execution fails.</p>
+         * <p>The error message returned when the execution fails.</p>
          * 
          * <strong>example:</strong>
          * <p>syntax error</p>
@@ -206,7 +232,7 @@ public class ListAgenticGlobalSqlExecutionHistoriesResponseBody extends TeaModel
         public String error;
 
         /**
-         * <p>The actually executed SQL statement.</p>
+         * <p>The actual SQL statement executed.</p>
          * 
          * <strong>example:</strong>
          * <p>SELECT 1</p>
@@ -215,7 +241,12 @@ public class ListAgenticGlobalSqlExecutionHistoriesResponseBody extends TeaModel
         public String executedSql;
 
         /**
-         * <p>The execution status. Valid values: SUCCESS, FAILED, and BLOCKED (intercepted or not actually executed).</p>
+         * <p>The execution status. Valid values:</p>
+         * <ul>
+         * <li>SUCCESS: The execution is successful.</li>
+         * <li>FAILED: The execution fails.</li>
+         * <li>BLOCKED: The execution is intercepted or not actually executed.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>SUCCESS</p>
@@ -233,7 +264,7 @@ public class ListAgenticGlobalSqlExecutionHistoriesResponseBody extends TeaModel
         public String originalSql;
 
         /**
-         * <p>The query ID of the current execution.</p>
+         * <p>The query ID of this execution.</p>
          * 
          * <strong>example:</strong>
          * <p>trace-10001</p>
@@ -251,7 +282,11 @@ public class ListAgenticGlobalSqlExecutionHistoriesResponseBody extends TeaModel
         public Long returnedRows;
 
         /**
-         * <p>The execution scenario. Valid values: AGENT_QUERY (the agent directly executes the SQL statement) and WORKFLOW_QUERY (the SQL statement is asynchronously executed through a workflow).</p>
+         * <p>The execution scenario. Valid values:</p>
+         * <ul>
+         * <li>AGENT_QUERY: The agent directly executes the SQL statement.</li>
+         * <li>WORKFLOW_QUERY: The SQL statement is asynchronously executed through a workflow.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>AGENT_QUERY</p>
@@ -278,7 +313,7 @@ public class ListAgenticGlobalSqlExecutionHistoriesResponseBody extends TeaModel
         public String startTime;
 
         /**
-         * <p>The workflow ID. This parameter may be empty in non-workflow scenarios.</p>
+         * <p>The workflow ID. This field may be empty in non-workflow scenarios.</p>
          * 
          * <strong>example:</strong>
          * <p>wf-10001</p>
@@ -329,6 +364,22 @@ public class ListAgenticGlobalSqlExecutionHistoriesResponseBody extends TeaModel
         }
         public String getAgentOwnerId() {
             return this.agentOwnerId;
+        }
+
+        public ListAgenticGlobalSqlExecutionHistoriesResponseBodyData setApiId(String apiId) {
+            this.apiId = apiId;
+            return this;
+        }
+        public String getApiId() {
+            return this.apiId;
+        }
+
+        public ListAgenticGlobalSqlExecutionHistoriesResponseBodyData setApiName(String apiName) {
+            this.apiName = apiName;
+            return this;
+        }
+        public String getApiName() {
+            return this.apiName;
         }
 
         public ListAgenticGlobalSqlExecutionHistoriesResponseBodyData setCatalogUuid(String catalogUuid) {

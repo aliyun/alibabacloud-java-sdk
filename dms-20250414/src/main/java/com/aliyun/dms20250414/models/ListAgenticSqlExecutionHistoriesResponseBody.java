@@ -11,7 +11,7 @@ public class ListAgenticSqlExecutionHistoriesResponseBody extends TeaModel {
     public java.util.List<ListAgenticSqlExecutionHistoriesResponseBodyData> data;
 
     /**
-     * <p>The error code. This field is empty when the request is successful.</p>
+     * <p>The error code. This parameter is empty when the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>INVALID_PARAMETER</p>
@@ -151,13 +151,31 @@ public class ListAgenticSqlExecutionHistoriesResponseBody extends TeaModel {
         public Long affectedRows;
 
         /**
-         * <p>The ID of the user to whom the agent belongs, starting with usr_.</p>
+         * <p>The ID of the user to which the agent belongs. The ID starts with usr_.</p>
          * 
          * <strong>example:</strong>
          * <p>usr_10001</p>
          */
         @NameInMap("AgentOwnerId")
         public String agentOwnerId;
+
+        /**
+         * <p>The API ID of the data service.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>api-hzkp1dtxxxxxx</p>
+         */
+        @NameInMap("ApiId")
+        public String apiId;
+
+        /**
+         * <p>The name of the data service API.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>user_test_api</p>
+         */
+        @NameInMap("ApiName")
+        public String apiName;
 
         /**
          * <p>The catalog UUID to which this execution belongs.</p>
@@ -169,7 +187,7 @@ public class ListAgenticSqlExecutionHistoriesResponseBody extends TeaModel {
         public String catalogUuid;
 
         /**
-         * <p>The IP address of the client that initiated the execution, excluding the port. This field is empty in workflow scenarios or when not recorded.</p>
+         * <p>The IP address of the client that initiated the execution, excluding the port. This parameter is empty in workflow scenarios or when not recorded.</p>
          * 
          * <strong>example:</strong>
          * <p>203.0.113.10</p>
@@ -267,7 +285,7 @@ public class ListAgenticSqlExecutionHistoriesResponseBody extends TeaModel {
          * <p>The execution scenario. Valid values:</p>
          * <ul>
          * <li>AGENT_QUERY: The agent directly executes the SQL statement.</li>
-         * <li>WORKFLOW_QUERY: The SQL statement is executed asynchronously through a workflow.</li>
+         * <li>WORKFLOW_QUERY: The SQL statement is asynchronously executed through a workflow.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -286,7 +304,7 @@ public class ListAgenticSqlExecutionHistoriesResponseBody extends TeaModel {
         public String sqlType;
 
         /**
-         * <p>The execution start time, in the yyyy-MM-dd HH:mm:ss format.</p>
+         * <p>The execution start time. Format: yyyy-MM-dd HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-01-01 00:00:00</p>
@@ -295,7 +313,7 @@ public class ListAgenticSqlExecutionHistoriesResponseBody extends TeaModel {
         public String startTime;
 
         /**
-         * <p>The workflow ID. This field may be empty in non-workflow scenarios.</p>
+         * <p>The workflow ID. This parameter may be empty in non-workflow scenarios.</p>
          * 
          * <strong>example:</strong>
          * <p>wf-10001</p>
@@ -346,6 +364,22 @@ public class ListAgenticSqlExecutionHistoriesResponseBody extends TeaModel {
         }
         public String getAgentOwnerId() {
             return this.agentOwnerId;
+        }
+
+        public ListAgenticSqlExecutionHistoriesResponseBodyData setApiId(String apiId) {
+            this.apiId = apiId;
+            return this;
+        }
+        public String getApiId() {
+            return this.apiId;
+        }
+
+        public ListAgenticSqlExecutionHistoriesResponseBodyData setApiName(String apiName) {
+            this.apiName = apiName;
+            return this;
+        }
+        public String getApiName() {
+            return this.apiName;
         }
 
         public ListAgenticSqlExecutionHistoriesResponseBodyData setCatalogUuid(String catalogUuid) {
