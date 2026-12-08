@@ -13,7 +13,7 @@ public class CreateOpaStrategyNewShrinkRequest extends TeaModel {
     /**
      * <p>The cluster ID.</p>
      * <blockquote>
-     * <p>Notice: <strong>[Deprecated]</strong></notice></p>
+     * <p>Notice: Deprecated.</notice></p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -26,7 +26,7 @@ public class CreateOpaStrategyNewShrinkRequest extends TeaModel {
     /**
      * <p>The cluster name.</p>
      * <blockquote>
-     * <p>Notice: <strong>[Deprecated]</strong></notice></p>
+     * <p>Notice: Deprecated.</notice></p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -58,7 +58,7 @@ public class CreateOpaStrategyNewShrinkRequest extends TeaModel {
     public java.util.List<String> label;
 
     /**
-     * <p>Specifies whether the policy supports malicious images from the Internet. Valid values:</p>
+     * <p>Specifies whether the policy applies to malicious images from the Internet. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: Supported.</li>
      * <li><strong>false</strong>: Not supported.</li>
@@ -69,6 +69,12 @@ public class CreateOpaStrategyNewShrinkRequest extends TeaModel {
      */
     @NameInMap("MaliciousImage")
     public Boolean maliciousImage;
+
+    /**
+     * <p>The list of sources included in the check. If this parameter is left empty, all sources are included. Limits the ACR image sources to which the rule applies. If this parameter is omitted, images are not filtered by source.</p>
+     */
+    @NameInMap("RegistryScope")
+    public String registryScopeShrink;
 
     /**
      * <p>The action to perform when the policy is matched. Valid values:</p>
@@ -91,11 +97,8 @@ public class CreateOpaStrategyNewShrinkRequest extends TeaModel {
     public java.util.List<CreateOpaStrategyNewShrinkRequestScopes> scopes;
 
     /**
-     * <p>The policy ID.</p>
-     * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2623574.html">ListOpaClusterStrategyNew</a> operation to obtain this parameter.</p>
-     * </blockquote>
-     * <p><notice>This parameter does not take effect when you create a policy.</notice></p>
+     * <p>The policy ID. You can call the <a href="https://help.aliyun.com/document_detail/2623574.html">ListOpaClusterStrategyNew</a> operation to obtain this parameter.</p>
+     * <p><notice>This parameter is ignored when creating a policy.</notice></p>
      * 
      * <strong>example:</strong>
      * <p>16</p>
@@ -113,10 +116,7 @@ public class CreateOpaStrategyNewShrinkRequest extends TeaModel {
     public String strategyName;
 
     /**
-     * <p>The policy template ID.</p>
-     * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2539952.html">GetOpaStrategyTemplateSummary</a> operation to obtain this parameter.</p>
-     * </blockquote>
+     * <p>The policy template ID. You can call the <a href="https://help.aliyun.com/document_detail/2539952.html">GetOpaStrategyTemplateSummary</a> operation to obtain this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>109</p>
@@ -125,7 +125,7 @@ public class CreateOpaStrategyNewShrinkRequest extends TeaModel {
     public Long strategyTemplateId;
 
     /**
-     * <p>Specifies whether the policy supports unscanned images. Valid values:</p>
+     * <p>Specifies whether the policy applies to unscanned images. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: Supported.</li>
      * <li><strong>false</strong>: Not supported.</li>
@@ -206,6 +206,14 @@ public class CreateOpaStrategyNewShrinkRequest extends TeaModel {
         return this.maliciousImage;
     }
 
+    public CreateOpaStrategyNewShrinkRequest setRegistryScopeShrink(String registryScopeShrink) {
+        this.registryScopeShrink = registryScopeShrink;
+        return this;
+    }
+    public String getRegistryScopeShrink() {
+        return this.registryScopeShrink;
+    }
+
     public CreateOpaStrategyNewShrinkRequest setRuleAction(Integer ruleAction) {
         this.ruleAction = ruleAction;
         return this;
@@ -266,7 +274,7 @@ public class CreateOpaStrategyNewShrinkRequest extends TeaModel {
         /**
          * <p>The instance ID of the policy in the cluster.</p>
          * <blockquote>
-         * <p>Notice: This parameter is not required during creation.</p>
+         * <p>Notice: This parameter is not required when creating a policy.</notice></p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -289,10 +297,7 @@ public class CreateOpaStrategyNewShrinkRequest extends TeaModel {
         public Integer allNamespace;
 
         /**
-         * <p>The ID of the cluster included in the policy.</p>
-         * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/421736.html">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
-         * </blockquote>
+         * <p>The ID of the cluster included in the policy. You can call the <a href="https://help.aliyun.com/document_detail/421736.html">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>cc50d***015d2</p>

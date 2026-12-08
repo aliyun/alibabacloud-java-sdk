@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.aliyun</groupId>
   <artifactId>sas20181203</artifactId>
-  <version>12.1.1</version>
+  <version>12.1.2</version>
   <packaging>jar</packaging>
   <name>sas20181203</name>
   <description>Alibaba Cloud Threat Detection  (20181203) SDK for Java
@@ -66,7 +66,7 @@
     <dependency>
       <groupId>com.aliyun</groupId>
       <artifactId>alibabacloud-gateway-pop</artifactId>
-      <version>0.1.7</version>
+      <version>0.1.8</version>
     </dependency>
   </dependencies>
   <build>

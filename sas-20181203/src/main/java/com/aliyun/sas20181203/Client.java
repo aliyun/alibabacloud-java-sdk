@@ -288,7 +288,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds check items to the whitelist for cloud platform configuration checks.</p>
+     * <p>Adds check items to the whitelist for cloud service configuration checks.</p>
      * 
      * @param request AddCheckResultWhiteListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -356,7 +356,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds check items to the whitelist for cloud platform configuration checks.</p>
+     * <p>Adds check items to the whitelist for cloud service configuration checks.</p>
      * 
      * @param request AddCheckResultWhiteListRequest
      * @return AddCheckResultWhiteListResponse
@@ -5506,7 +5506,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a risky image blocking policy.</p>
+     * <p>Creates a policy to block risky images.</p>
      * 
      * @param tmpReq CreateOpaStrategyNewRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5518,6 +5518,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.openapiutil.Client.convert(tmpReq, request);
         if (!com.aliyun.teautil.Common.isUnset(tmpReq.alarmDetail)) {
             request.alarmDetailShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.alarmDetail, "AlarmDetail", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.registryScope)) {
+            request.registryScopeShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.registryScope, "RegistryScope", "json");
         }
 
         java.util.Map<String, Object> query = new java.util.HashMap<>();
@@ -5547,6 +5551,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.maliciousImage)) {
             query.put("MaliciousImage", request.maliciousImage);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.registryScopeShrink)) {
+            query.put("RegistryScope", request.registryScopeShrink);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.ruleAction)) {
@@ -5596,7 +5604,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a risky image blocking policy.</p>
+     * <p>Creates a policy to block risky images.</p>
      * 
      * @param request CreateOpaStrategyNewRequest
      * @return CreateOpaStrategyNewResponse
@@ -55482,7 +55490,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the blocking policy for risky images.</p>
+     * <p>Updates the risky image blocking policy.</p>
      * 
      * @param tmpReq UpdateOpaStrategyNewRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -55494,6 +55502,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.openapiutil.Client.convert(tmpReq, request);
         if (!com.aliyun.teautil.Common.isUnset(tmpReq.alarmDetail)) {
             request.alarmDetailShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.alarmDetail, "AlarmDetail", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.registryScope)) {
+            request.registryScopeShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.registryScope, "RegistryScope", "json");
         }
 
         java.util.Map<String, Object> query = new java.util.HashMap<>();
@@ -55523,6 +55535,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.maliciousImage)) {
             query.put("MaliciousImage", request.maliciousImage);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.registryScopeShrink)) {
+            query.put("RegistryScope", request.registryScopeShrink);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.ruleAction)) {
@@ -55572,7 +55588,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the blocking policy for risky images.</p>
+     * <p>Updates the risky image blocking policy.</p>
      * 
      * @param request UpdateOpaStrategyNewRequest
      * @return UpdateOpaStrategyNewResponse

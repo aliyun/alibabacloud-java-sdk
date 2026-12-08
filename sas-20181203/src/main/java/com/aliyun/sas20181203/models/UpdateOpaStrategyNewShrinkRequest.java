@@ -11,9 +11,9 @@ public class UpdateOpaStrategyNewShrinkRequest extends TeaModel {
     public String alarmDetailShrink;
 
     /**
-     * <p>The cluster ID.</p>
+     * <p>The ID of the cluster.</p>
      * <blockquote>
-     * <p>Notice: This parameter is deprecated. Use the Scopes parameter to specify the clusters to which the policy applies.</notice></p>
+     * <p>Notice: This parameter is deprecated. Use the Scopes parameter to specify the effective cluster scope.</notice></p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class UpdateOpaStrategyNewShrinkRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The cluster name.</p>
+     * <p>The name of the cluster.</p>
      * <blockquote>
      * <p>Notice: This parameter is deprecated.</notice></p>
      * </blockquote>
@@ -37,7 +37,7 @@ public class UpdateOpaStrategyNewShrinkRequest extends TeaModel {
     public String clusterName;
 
     /**
-     * <p>The policy description.</p>
+     * <p>The description of the policy.</p>
      * 
      * <strong>example:</strong>
      * <p>4566</p>
@@ -58,7 +58,7 @@ public class UpdateOpaStrategyNewShrinkRequest extends TeaModel {
     public java.util.List<String> label;
 
     /**
-     * <p>Specifies whether the policy supports malicious images from the Internet. Valid values:</p>
+     * <p>Specifies whether the policy applies to malicious images from the Internet. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: Supported.</li>
      * <li><strong>false</strong>: Not supported.</li>
@@ -71,7 +71,13 @@ public class UpdateOpaStrategyNewShrinkRequest extends TeaModel {
     public Boolean maliciousImage;
 
     /**
-     * <p>The action to perform when the policy is triggered. Valid values:</p>
+     * <p>The ACR image sources to which the restriction rules apply. If omitted during creation, no source filtering is applied. If omitted during an update, the original configuration is retained.</p>
+     */
+    @NameInMap("RegistryScope")
+    public String registryScopeShrink;
+
+    /**
+     * <p>The action to perform when the policy is matched. Valid values:</p>
      * <ul>
      * <li><strong>1</strong>: Alert.</li>
      * <li><strong>2</strong>: Block.</li>
@@ -91,9 +97,9 @@ public class UpdateOpaStrategyNewShrinkRequest extends TeaModel {
     public java.util.List<UpdateOpaStrategyNewShrinkRequestScopes> scopes;
 
     /**
-     * <p>The policy ID.</p>
+     * <p>The ID of the policy.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2623574.html">ListOpaClusterStrategyNew</a> operation to query this parameter.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2623574.html">ListOpaClusterStrategyNew</a> operation to obtain this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -112,9 +118,9 @@ public class UpdateOpaStrategyNewShrinkRequest extends TeaModel {
     public String strategyName;
 
     /**
-     * <p>The policy template ID.</p>
+     * <p>The ID of the policy template.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2539952.html">GetOpaStrategyTemplateSummary</a> operation to query this parameter.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2539952.html">GetOpaStrategyTemplateSummary</a> operation to obtain this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -124,7 +130,7 @@ public class UpdateOpaStrategyNewShrinkRequest extends TeaModel {
     public Long strategyTemplateId;
 
     /**
-     * <p>Specifies whether the policy supports unscanned images. Valid values:</p>
+     * <p>Specifies whether the policy applies to unscanned images. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: Supported.</li>
      * <li><strong>false</strong>: Not supported.</li>
@@ -205,6 +211,14 @@ public class UpdateOpaStrategyNewShrinkRequest extends TeaModel {
         return this.maliciousImage;
     }
 
+    public UpdateOpaStrategyNewShrinkRequest setRegistryScopeShrink(String registryScopeShrink) {
+        this.registryScopeShrink = registryScopeShrink;
+        return this;
+    }
+    public String getRegistryScopeShrink() {
+        return this.registryScopeShrink;
+    }
+
     public UpdateOpaStrategyNewShrinkRequest setRuleAction(Integer ruleAction) {
         this.ruleAction = ruleAction;
         return this;
@@ -263,7 +277,7 @@ public class UpdateOpaStrategyNewShrinkRequest extends TeaModel {
 
     public static class UpdateOpaStrategyNewShrinkRequestScopes extends TeaModel {
         /**
-         * <p>The instance ID of the policy in the cluster.</p>
+         * <p>The policy instance ID in the cluster.</p>
          * <blockquote>
          * <p>You can invoke the <a href="~~GetOpaStrategyDetailNew~~">GetOpaStrategyDetailNew</a> operation to obtain this parameter.</p>
          * </blockquote>
@@ -275,10 +289,10 @@ public class UpdateOpaStrategyNewShrinkRequest extends TeaModel {
         public String ackPolicyInstanceId;
 
         /**
-         * <p>Specifies whether all namespaces are included. Valid values:</p>
+         * <p>Specifies whether to include all namespaces. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: no</li>
-         * <li><strong>1</strong>: yes</li>
+         * <li><strong>0</strong>: No.</li>
+         * <li><strong>1</strong>: Yes.</li>
          * </ul>
          * 
          * <strong>example:</strong>

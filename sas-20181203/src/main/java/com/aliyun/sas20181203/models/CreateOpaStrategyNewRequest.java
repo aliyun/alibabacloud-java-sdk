@@ -13,7 +13,7 @@ public class CreateOpaStrategyNewRequest extends TeaModel {
     /**
      * <p>The cluster ID.</p>
      * <blockquote>
-     * <p>Notice: <strong>[Deprecated]</strong></notice></p>
+     * <p>Notice: Deprecated.</notice></p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -26,7 +26,7 @@ public class CreateOpaStrategyNewRequest extends TeaModel {
     /**
      * <p>The cluster name.</p>
      * <blockquote>
-     * <p>Notice: <strong>[Deprecated]</strong></notice></p>
+     * <p>Notice: Deprecated.</notice></p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -58,7 +58,7 @@ public class CreateOpaStrategyNewRequest extends TeaModel {
     public java.util.List<String> label;
 
     /**
-     * <p>Specifies whether the policy supports malicious images from the Internet. Valid values:</p>
+     * <p>Specifies whether the policy applies to malicious images from the Internet. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: Supported.</li>
      * <li><strong>false</strong>: Not supported.</li>
@@ -69,6 +69,12 @@ public class CreateOpaStrategyNewRequest extends TeaModel {
      */
     @NameInMap("MaliciousImage")
     public Boolean maliciousImage;
+
+    /**
+     * <p>The list of sources included in the check. If this parameter is left empty, all sources are included. Limits the ACR image sources to which the rule applies. If this parameter is omitted, images are not filtered by source.</p>
+     */
+    @NameInMap("RegistryScope")
+    public CreateOpaStrategyNewRequestRegistryScope registryScope;
 
     /**
      * <p>The action to perform when the policy is matched. Valid values:</p>
@@ -91,11 +97,8 @@ public class CreateOpaStrategyNewRequest extends TeaModel {
     public java.util.List<CreateOpaStrategyNewRequestScopes> scopes;
 
     /**
-     * <p>The policy ID.</p>
-     * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2623574.html">ListOpaClusterStrategyNew</a> operation to obtain this parameter.</p>
-     * </blockquote>
-     * <p><notice>This parameter does not take effect when you create a policy.</notice></p>
+     * <p>The policy ID. You can call the <a href="https://help.aliyun.com/document_detail/2623574.html">ListOpaClusterStrategyNew</a> operation to obtain this parameter.</p>
+     * <p><notice>This parameter is ignored when creating a policy.</notice></p>
      * 
      * <strong>example:</strong>
      * <p>16</p>
@@ -113,10 +116,7 @@ public class CreateOpaStrategyNewRequest extends TeaModel {
     public String strategyName;
 
     /**
-     * <p>The policy template ID.</p>
-     * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2539952.html">GetOpaStrategyTemplateSummary</a> operation to obtain this parameter.</p>
-     * </blockquote>
+     * <p>The policy template ID. You can call the <a href="https://help.aliyun.com/document_detail/2539952.html">GetOpaStrategyTemplateSummary</a> operation to obtain this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>109</p>
@@ -125,7 +125,7 @@ public class CreateOpaStrategyNewRequest extends TeaModel {
     public Long strategyTemplateId;
 
     /**
-     * <p>Specifies whether the policy supports unscanned images. Valid values:</p>
+     * <p>Specifies whether the policy applies to unscanned images. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: Supported.</li>
      * <li><strong>false</strong>: Not supported.</li>
@@ -206,6 +206,14 @@ public class CreateOpaStrategyNewRequest extends TeaModel {
         return this.maliciousImage;
     }
 
+    public CreateOpaStrategyNewRequest setRegistryScope(CreateOpaStrategyNewRequestRegistryScope registryScope) {
+        this.registryScope = registryScope;
+        return this;
+    }
+    public CreateOpaStrategyNewRequestRegistryScope getRegistryScope() {
+        return this.registryScope;
+    }
+
     public CreateOpaStrategyNewRequest setRuleAction(Integer ruleAction) {
         this.ruleAction = ruleAction;
         return this;
@@ -264,10 +272,7 @@ public class CreateOpaStrategyNewRequest extends TeaModel {
 
     public static class CreateOpaStrategyNewRequestAlarmDetailBaselineItem extends TeaModel {
         /**
-         * <p>The ID of the baseline check item.</p>
-         * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/2539883.html">GetOpaClusterBaseLineList</a> operation to query this value (ItemKey).</p>
-         * </blockquote>
+         * <p>The ID of the baseline check item. You can call the <a href="https://help.aliyun.com/document_detail/2539883.html">GetOpaClusterBaseLineList</a> operation to query this value (ItemKey).</p>
          * 
          * <strong>example:</strong>
          * <p>hc.image.checklist.identify.hc_exploit_couchdb_linux.item</p>
@@ -276,10 +281,7 @@ public class CreateOpaStrategyNewRequest extends TeaModel {
         public String id;
 
         /**
-         * <p>The name of the baseline check item.</p>
-         * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/2539883.html">GetOpaClusterBaseLineList</a> operation to query this value (Alias).</p>
-         * </blockquote>
+         * <p>The name of the baseline check item. You can call the <a href="https://help.aliyun.com/document_detail/2539883.html">GetOpaClusterBaseLineList</a> operation to query this value (Alias).</p>
          * 
          * <strong>example:</strong>
          * <p>Unauthorized access to CouchDB configuration risk</p>
@@ -348,10 +350,7 @@ public class CreateOpaStrategyNewRequest extends TeaModel {
 
     public static class CreateOpaStrategyNewRequestAlarmDetailBuildRiskItem extends TeaModel {
         /**
-         * <p>The ID of the risky image build command type.</p>
-         * <blockquote>
-         * <p>You can call the <a href="~~ListImageBuildRiskItem~~">ListImageBuildRiskItem</a> operation to query this value.</p>
-         * </blockquote>
+         * <p>The ID of the risky image build command type. You can call the <a href="~~ListImageBuildRiskItem~~">ListImageBuildRiskItem</a> operation to query this value.</p>
          * 
          * <strong>example:</strong>
          * <p>key</p>
@@ -360,10 +359,7 @@ public class CreateOpaStrategyNewRequest extends TeaModel {
         public String id;
 
         /**
-         * <p>The name of the risky image build command type.</p>
-         * <blockquote>
-         * <p>You can call the <a href="~~ListImageBuildRiskItem~~">ListImageBuildRiskItem</a> operation to query this value.</p>
-         * </blockquote>
+         * <p>The name of the risky image build command type. You can call the <a href="~~ListImageBuildRiskItem~~">ListImageBuildRiskItem</a> operation to query this value.</p>
          * 
          * <strong>example:</strong>
          * <p>name</p>
@@ -432,10 +428,7 @@ public class CreateOpaStrategyNewRequest extends TeaModel {
 
     public static class CreateOpaStrategyNewRequestAlarmDetailMaliciousFileItem extends TeaModel {
         /**
-         * <p>The ID of the malicious sample.</p>
-         * <blockquote>
-         * <p>You can call the <a href="~~DescribeMatchedMaliciousNames~~">DescribeMatchedMaliciousNames</a> operation to query this value.</p>
-         * </blockquote>
+         * <p>The ID of the malicious sample. You can call the <a href="~~DescribeMatchedMaliciousNames~~">DescribeMatchedMaliciousNames</a> operation to query this value.</p>
          * 
          * <strong>example:</strong>
          * <p>3685699</p>
@@ -444,10 +437,7 @@ public class CreateOpaStrategyNewRequest extends TeaModel {
         public String id;
 
         /**
-         * <p>The name of the malicious sample.</p>
-         * <blockquote>
-         * <p>You can call the <a href="~~DescribeMatchedMaliciousNames~~">DescribeMatchedMaliciousNames</a> operation to query this value.</p>
-         * </blockquote>
+         * <p>The name of the malicious sample. You can call the <a href="~~DescribeMatchedMaliciousNames~~">DescribeMatchedMaliciousNames</a> operation to query this value.</p>
          * 
          * <strong>example:</strong>
          * <p>abnormal binary file</p>
@@ -516,10 +506,7 @@ public class CreateOpaStrategyNewRequest extends TeaModel {
 
     public static class CreateOpaStrategyNewRequestAlarmDetailSensitiveFileItem extends TeaModel {
         /**
-         * <p>The ID of the sensitive file type.</p>
-         * <blockquote>
-         * <p>You can call the <a href="~~GetSensitiveDefineRuleConfig~~">GetSensitiveDefineRuleConfig</a> operation to query this value.</p>
-         * </blockquote>
+         * <p>The ID of the sensitive file type. You can call the <a href="~~GetSensitiveDefineRuleConfig~~">GetSensitiveDefineRuleConfig</a> operation to query this value.</p>
          * 
          * <strong>example:</strong>
          * <p>key</p>
@@ -528,10 +515,7 @@ public class CreateOpaStrategyNewRequest extends TeaModel {
         public String id;
 
         /**
-         * <p>The name of the sensitive file type.</p>
-         * <blockquote>
-         * <p>You can call the <a href="~~GetSensitiveDefineRuleConfig~~">GetSensitiveDefineRuleConfig</a> operation to query this value.</p>
-         * </blockquote>
+         * <p>The name of the sensitive file type. You can call the <a href="~~GetSensitiveDefineRuleConfig~~">GetSensitiveDefineRuleConfig</a> operation to query this value.</p>
          * 
          * <strong>example:</strong>
          * <p>name</p>
@@ -600,10 +584,7 @@ public class CreateOpaStrategyNewRequest extends TeaModel {
 
     public static class CreateOpaStrategyNewRequestAlarmDetailVulItem extends TeaModel {
         /**
-         * <p>The vulnerability ID.</p>
-         * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/471928.html">DescribeVulListPage</a> operation to query this value.</p>
-         * </blockquote>
+         * <p>The vulnerability ID. You can call the <a href="https://help.aliyun.com/document_detail/471928.html">DescribeVulListPage</a> operation to query this value.</p>
          * 
          * <strong>example:</strong>
          * <p>CVE-2023-36034</p>
@@ -612,10 +593,7 @@ public class CreateOpaStrategyNewRequest extends TeaModel {
         public String id;
 
         /**
-         * <p>The vulnerability name.</p>
-         * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/471928.html">DescribeVulListPage</a> operation to query this value.</p>
-         * </blockquote>
+         * <p>The vulnerability name. You can call the <a href="https://help.aliyun.com/document_detail/471928.html">DescribeVulListPage</a> operation to query this value.</p>
          * 
          * <strong>example:</strong>
          * <p>Microsoft Edge vul</p>
@@ -824,11 +802,165 @@ public class CreateOpaStrategyNewRequest extends TeaModel {
 
     }
 
+    public static class CreateOpaStrategyNewRequestRegistryScopeExclude extends TeaModel {
+        /**
+         * <p>The name of the ACR namespace. If only the namespace is specified, the scope covers existing and future repositories in the namespace.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>example-team</p>
+         */
+        @NameInMap("Namespace")
+        public String namespace;
+
+        /**
+         * <p>The domain name of the repository in the image pull address, which can include a port. Use the domain name that is actually used when the image is pulled.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>registry.cn-hangzhou.aliyuncs.com</p>
+         */
+        @NameInMap("Registry")
+        public String registry;
+
+        /**
+         * <p>The name of the ACR repository. If specified, only this repository is matched. If omitted, the entire namespace is matched.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>order-api</p>
+         */
+        @NameInMap("Repository")
+        public String repository;
+
+        public static CreateOpaStrategyNewRequestRegistryScopeExclude build(java.util.Map<String, ?> map) throws Exception {
+            CreateOpaStrategyNewRequestRegistryScopeExclude self = new CreateOpaStrategyNewRequestRegistryScopeExclude();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateOpaStrategyNewRequestRegistryScopeExclude setNamespace(String namespace) {
+            this.namespace = namespace;
+            return this;
+        }
+        public String getNamespace() {
+            return this.namespace;
+        }
+
+        public CreateOpaStrategyNewRequestRegistryScopeExclude setRegistry(String registry) {
+            this.registry = registry;
+            return this;
+        }
+        public String getRegistry() {
+            return this.registry;
+        }
+
+        public CreateOpaStrategyNewRequestRegistryScopeExclude setRepository(String repository) {
+            this.repository = repository;
+            return this;
+        }
+        public String getRepository() {
+            return this.repository;
+        }
+
+    }
+
+    public static class CreateOpaStrategyNewRequestRegistryScopeInclude extends TeaModel {
+        /**
+         * <p>The name of the ACR namespace. If only the namespace is specified, the scope covers existing and future repositories in the namespace.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>example-team</p>
+         */
+        @NameInMap("Namespace")
+        public String namespace;
+
+        /**
+         * <p>The domain name of the repository in the image pull address, which can include a port. Use the domain name that is actually used when the image is pulled.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>registry.cn-hangzhou.aliyuncs.com</p>
+         */
+        @NameInMap("Registry")
+        public String registry;
+
+        /**
+         * <p>The name of the ACR repository. If specified, only this repository is matched. If omitted, the entire namespace is matched.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>order-api</p>
+         */
+        @NameInMap("Repository")
+        public String repository;
+
+        public static CreateOpaStrategyNewRequestRegistryScopeInclude build(java.util.Map<String, ?> map) throws Exception {
+            CreateOpaStrategyNewRequestRegistryScopeInclude self = new CreateOpaStrategyNewRequestRegistryScopeInclude();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateOpaStrategyNewRequestRegistryScopeInclude setNamespace(String namespace) {
+            this.namespace = namespace;
+            return this;
+        }
+        public String getNamespace() {
+            return this.namespace;
+        }
+
+        public CreateOpaStrategyNewRequestRegistryScopeInclude setRegistry(String registry) {
+            this.registry = registry;
+            return this;
+        }
+        public String getRegistry() {
+            return this.registry;
+        }
+
+        public CreateOpaStrategyNewRequestRegistryScopeInclude setRepository(String repository) {
+            this.repository = repository;
+            return this;
+        }
+        public String getRepository() {
+            return this.repository;
+        }
+
+    }
+
+    public static class CreateOpaStrategyNewRequestRegistryScope extends TeaModel {
+        /**
+         * <p>The list of excluded sources. If an image matches both an included source and an excluded source, the exclusion takes precedence.</p>
+         */
+        @NameInMap("Exclude")
+        public java.util.List<CreateOpaStrategyNewRequestRegistryScopeExclude> exclude;
+
+        /**
+         * <p>The list of sources included in the check. If this parameter is left empty, all sources are included.</p>
+         */
+        @NameInMap("Include")
+        public java.util.List<CreateOpaStrategyNewRequestRegistryScopeInclude> include;
+
+        public static CreateOpaStrategyNewRequestRegistryScope build(java.util.Map<String, ?> map) throws Exception {
+            CreateOpaStrategyNewRequestRegistryScope self = new CreateOpaStrategyNewRequestRegistryScope();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateOpaStrategyNewRequestRegistryScope setExclude(java.util.List<CreateOpaStrategyNewRequestRegistryScopeExclude> exclude) {
+            this.exclude = exclude;
+            return this;
+        }
+        public java.util.List<CreateOpaStrategyNewRequestRegistryScopeExclude> getExclude() {
+            return this.exclude;
+        }
+
+        public CreateOpaStrategyNewRequestRegistryScope setInclude(java.util.List<CreateOpaStrategyNewRequestRegistryScopeInclude> include) {
+            this.include = include;
+            return this;
+        }
+        public java.util.List<CreateOpaStrategyNewRequestRegistryScopeInclude> getInclude() {
+            return this.include;
+        }
+
+    }
+
     public static class CreateOpaStrategyNewRequestScopes extends TeaModel {
         /**
          * <p>The instance ID of the policy in the cluster.</p>
          * <blockquote>
-         * <p>Notice: This parameter is not required during creation.</p>
+         * <p>Notice: This parameter is not required when creating a policy.</notice></p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -851,10 +983,7 @@ public class CreateOpaStrategyNewRequest extends TeaModel {
         public Integer allNamespace;
 
         /**
-         * <p>The ID of the cluster included in the policy.</p>
-         * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/421736.html">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
-         * </blockquote>
+         * <p>The ID of the cluster included in the policy. You can call the <a href="https://help.aliyun.com/document_detail/421736.html">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>cc50d***015d2</p>

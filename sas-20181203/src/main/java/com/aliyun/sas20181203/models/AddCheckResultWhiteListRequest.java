@@ -7,14 +7,14 @@ public class AddCheckResultWhiteListRequest extends TeaModel {
     /**
      * <p>The IDs of the check items.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~ListCheckResult~~">ListCheckResult</a> operation to obtain the value of this parameter.</p>
+     * <p>Call the <a href="~~ListCheckResult~~">ListCheckResult</a> operation to obtain this parameter.</p>
      * </blockquote>
      */
     @NameInMap("CheckIds")
     public java.util.List<Long> checkIds;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. Different requests must use different tokens. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>02fb3da4-130e-11e9-8e44-0016e04115b</p>
@@ -23,13 +23,13 @@ public class AddCheckResultWhiteListRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>Specifies whether to only precheck the request. A value of true indicates that only the request is prechecked and no actual operations are performed. A value of false indicates that the request is normally executed. Default value: false.</p>
+     * <p>Specifies whether to only precheck the request. A value of true indicates that only the request is checked and no actual operation is performed. A value of false indicates that the request is normally executed. Default value: false.</p>
      */
     @NameInMap("DryRun")
     public Boolean dryRun;
 
     /**
-     * <p>The effective end time of the whitelist rule. The value is a UNIX timestamp in milliseconds. This parameter is required when EffectType is set to CUSTOM. The whitelist automatically expires after the specified end time.</p>
+     * <p>The end time when the whitelist takes effect. The value is a UNIX timestamp in milliseconds. This parameter is required when EffectType is set to CUSTOM, and the value must be greater than or equal to the value of EffectStartTime.</p>
      * 
      * <strong>example:</strong>
      * <p>1774915200000</p>
@@ -38,7 +38,7 @@ public class AddCheckResultWhiteListRequest extends TeaModel {
     public Long effectEndTime;
 
     /**
-     * <p>The effective start time of the whitelist rule. The value is a UNIX timestamp in milliseconds. This parameter is required when EffectType is set to CUSTOM, and the value must be less than or equal to the value of EffectEndTime.</p>
+     * <p>The start time when the whitelist takes effect. The value is a UNIX timestamp in milliseconds. This parameter is required when EffectType is set to CUSTOM.</p>
      * 
      * <strong>example:</strong>
      * <p>1767225600000</p>
@@ -47,7 +47,7 @@ public class AddCheckResultWhiteListRequest extends TeaModel {
     public Long effectStartTime;
 
     /**
-     * <p>The effective pattern of the whitelist rule. Valid values: PERMANENT (permanently effective, default value) and CUSTOM (custom effective period). If you set this parameter to CUSTOM, you must specify both EffectStartTime and EffectEndTime.</p>
+     * <p>The effective mode of the whitelist.</p>
      * 
      * <strong>example:</strong>
      * <p>PERMANENT</p>
@@ -56,13 +56,13 @@ public class AddCheckResultWhiteListRequest extends TeaModel {
     public String effectType;
 
     /**
-     * <p>The instance IDs of the cloud services to be added to the whitelist. Separate multiple instance IDs with commas (,).</p>
+     * <p>The instance IDs of the cloud service instances to be added to the whitelist. Separate multiple instance IDs with commas (,).</p>
      */
     @NameInMap("InstanceIds")
     public java.util.List<String> instanceIds;
 
     /**
-     * <p>The remark. The maximum length is 65,535 bytes.</p>
+     * <p>The remark. The maximum size is 65,535 bytes.</p>
      * 
      * <strong>example:</strong>
      * <p>Sample remark for whitelisting</p>
@@ -71,6 +71,11 @@ public class AddCheckResultWhiteListRequest extends TeaModel {
     public String remark;
 
     /**
+     * <p>The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.</p>
+     * <blockquote>
+     * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
      * <strong>example:</strong>
      * <p>127608589417****</p>
      */
