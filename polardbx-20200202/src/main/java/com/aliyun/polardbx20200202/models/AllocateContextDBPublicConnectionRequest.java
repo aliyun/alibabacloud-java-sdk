@@ -42,7 +42,7 @@ public class AllocateContextDBPublicConnectionRequest extends TeaModel {
     public String port;
 
     /**
-     * <p>The region ID.</p>
+     * <p>The region ID of the instance.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class DeleteOpenSearchAccountResponseBody extends TeaModel {
     /**
-     * <p>The access denial details.</p>
+     * <p>The details of the access denial.</p>
      */
     @NameInMap("AccessDeniedDetail")
     public DeleteOpenSearchAccountResponseBodyAccessDeniedDetail accessDeniedDetail;
 
     /**
-     * <p>The data structure.</p>
+     * <p>The data struct.</p>
      */
     @NameInMap("Data")
     public DeleteOpenSearchAccountResponseBodyData data;
@@ -65,7 +65,7 @@ public class DeleteOpenSearchAccountResponseBody extends TeaModel {
         public String authAction;
 
         /**
-         * <p>The display name of the authentication principal.</p>
+         * <p>The display name of the security principal.</p>
          * 
          * <strong>example:</strong>
          * <p>Sample RAM user</p>
@@ -74,7 +74,7 @@ public class DeleteOpenSearchAccountResponseBody extends TeaModel {
         public String authPrincipalDisplayName;
 
         /**
-         * <p>The owner ID of the authentication principal.</p>
+         * <p>The owner ID of the security principal.</p>
          * 
          * <strong>example:</strong>
          * <p>111</p>
@@ -83,7 +83,7 @@ public class DeleteOpenSearchAccountResponseBody extends TeaModel {
         public String authPrincipalOwnerId;
 
         /**
-         * <p>The type of the authentication principal.</p>
+         * <p>The type of the security principal.</p>
          * 
          * <strong>example:</strong>
          * <p>222</p>

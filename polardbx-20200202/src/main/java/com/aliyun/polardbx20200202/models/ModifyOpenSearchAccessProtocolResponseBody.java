@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ModifyOpenSearchAccessProtocolResponseBody extends TeaModel {
     /**
-     * <p>The details of the access denied error.</p>
+     * <p>The access denial details.</p>
      */
     @NameInMap("AccessDeniedDetail")
     public ModifyOpenSearchAccessProtocolResponseBodyAccessDeniedDetail accessDeniedDetail;
 
     /**
-     * <p>The response message. If the request is successful, success is returned. If an error occurs, the corresponding error code is returned.</p>
+     * <p>The returned message. If the request is successful, success is returned. If an error occurs, the corresponding error code is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -87,7 +87,7 @@ public class ModifyOpenSearchAccessProtocolResponseBody extends TeaModel {
 
     public static class ModifyOpenSearchAccessProtocolResponseBodyAccessDeniedDetail extends TeaModel {
         /**
-         * <p>The authentication action.</p>
+         * <p>The authorization action.</p>
          * 
          * <strong>example:</strong>
          * <p>polardbx:ModifyOpenSearchAccessProtocol</p>
@@ -114,11 +114,11 @@ public class ModifyOpenSearchAccessProtocolResponseBody extends TeaModel {
         public String authPrincipalOwnerId;
 
         /**
-         * <p>The type of identity used for authentication in the request. Valid values:</p>
+         * <p>The type of the identity used for authentication in the request. Valid values:</p>
          * <ul>
-         * <li>SubUser: RAM user</li>
-         * <li>AssumedRoleUser: RAM role</li>
-         * <li>Federated: SSO federated identity</li>
+         * <li>SubUser: RAM user.</li>
+         * <li>AssumedRoleUser: RAM role.</li>
+         * <li>Federated: SSO federated identity.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -137,7 +137,7 @@ public class ModifyOpenSearchAccessProtocolResponseBody extends TeaModel {
         public String encodedDiagnosticMessage;
 
         /**
-         * <p>The permission denial type.</p>
+         * <p>The type of the access denial.</p>
          * 
          * <strong>example:</strong>
          * <p>ImplicitDeny</p>

@@ -24,11 +24,11 @@ public class ModifyContextDBSecurityIpsRequest extends TeaModel {
     public String groupName;
 
     /**
-     * <p>The whitelist modification mode. Valid values:</p>
+     * <p>The modification mode for the whitelist. Valid values:</p>
      * <ul>
-     * <li>0: overwrites the whitelist group.</li>
-     * <li>1: adds IP addresses to the whitelist group.</li>
-     * <li>2: removes IP addresses from the whitelist group.</li>
+     * <li>0: Overwrites the whitelist group.</li>
+     * <li>1: Adds to the whitelist group.</li>
+     * <li>2: Deletes the whitelist group.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -48,7 +48,7 @@ public class ModifyContextDBSecurityIpsRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The IP addresses in the whitelist group. Separate multiple IP addresses with commas (,).</p>
+     * <p>The list of IP addresses in the whitelist group. Separate multiple IP addresses with commas (,).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

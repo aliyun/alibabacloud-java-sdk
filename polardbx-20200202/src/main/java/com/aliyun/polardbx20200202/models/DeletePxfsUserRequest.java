@@ -15,7 +15,7 @@ public class DeletePxfsUserRequest extends TeaModel {
     public String DBInstanceName;
 
     /**
-     * <p>The name of the identity.</p>
+     * <p>The identity name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -35,7 +35,7 @@ public class DeletePxfsUserRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the tenant.</p>
+     * <p>The tenant ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeletePxfsUserResponseBody extends TeaModel {
     /**
-     * <p>The details of the access denial.</p>
+     * <p>The access denial details.</p>
      */
     @NameInMap("AccessDeniedDetail")
     public DeletePxfsUserResponseBodyAccessDeniedDetail accessDeniedDetail;
@@ -17,7 +17,7 @@ public class DeletePxfsUserResponseBody extends TeaModel {
     public DeletePxfsUserResponseBodyData data;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</p>
@@ -92,7 +92,7 @@ public class DeletePxfsUserResponseBody extends TeaModel {
         public String authPrincipalType;
 
         /**
-         * <p>The diagnostic information.</p>
+         * <p>The diagnostic message.</p>
          * 
          * <strong>example:</strong>
          * <p>AQEAAAAAaKPfwjY0MzMyODRGLUZCQkQtNTA1RS04MUUxLTc5NTkzODk2MUIzMg==</p>
@@ -192,7 +192,7 @@ public class DeletePxfsUserResponseBody extends TeaModel {
         public Boolean deleted;
 
         /**
-         * <p>The name of the identity.</p>
+         * <p>The identity name.</p>
          * 
          * <strong>example:</strong>
          * <p>agent-runtime</p>
@@ -201,7 +201,7 @@ public class DeletePxfsUserResponseBody extends TeaModel {
         public String identityName;
 
         /**
-         * <p>The ID of the tenant.</p>
+         * <p>The tenant ID.</p>
          * 
          * <strong>example:</strong>
          * <p>tenant-001</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteContextDBResponseBody extends TeaModel {
     /**
-     * <p>The details of the access denial.</p>
+     * <p>The access denied details.</p>
      */
     @NameInMap("AccessDeniedDetail")
     public DeleteContextDBResponseBodyAccessDeniedDetail accessDeniedDetail;
@@ -59,7 +59,7 @@ public class DeleteContextDBResponseBody extends TeaModel {
          * <p>The authentication action.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>polardbx:DeleteContextDB</p>
          */
         @NameInMap("AuthAction")
         public String authAction;
@@ -68,7 +68,7 @@ public class DeleteContextDBResponseBody extends TeaModel {
          * <p>The display name of the authentication principal.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>Sample RAM user</p>
          */
         @NameInMap("AuthPrincipalDisplayName")
         public String authPrincipalDisplayName;
@@ -83,7 +83,7 @@ public class DeleteContextDBResponseBody extends TeaModel {
         public String authPrincipalOwnerId;
 
         /**
-         * <p>The type of the authentication principal.</p>
+         * <p>The authentication principal type.</p>
          * 
          * <strong>example:</strong>
          * <p>222</p>
@@ -101,7 +101,7 @@ public class DeleteContextDBResponseBody extends TeaModel {
         public String encodedDiagnosticMessage;
 
         /**
-         * <p>The type of the permission denial.</p>
+         * <p>The no permission type.</p>
          * 
          * <strong>example:</strong>
          * <p>ImplicitDeny</p>
@@ -201,7 +201,7 @@ public class DeleteContextDBResponseBody extends TeaModel {
         public String DBInstanceName;
 
         /**
-         * <p>The context service dashboard instance name.</p>
+         * <p>The dashboard instance name of the context service.</p>
          * 
          * <strong>example:</strong>
          * <p>pxt-*********-d</p>
@@ -210,7 +210,7 @@ public class DeleteContextDBResponseBody extends TeaModel {
         public String dashboardReplicaSetName;
 
         /**
-         * <p>The context service service instance name.</p>
+         * <p>The service instance name of the context service.</p>
          * 
          * <strong>example:</strong>
          * <p>pxt-*********-s</p>

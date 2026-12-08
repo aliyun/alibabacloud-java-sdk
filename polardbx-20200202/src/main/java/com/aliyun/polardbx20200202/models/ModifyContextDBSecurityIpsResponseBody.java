@@ -106,7 +106,7 @@ public class ModifyContextDBSecurityIpsResponseBody extends TeaModel {
         public String encodedDiagnosticMessage;
 
         /**
-         * <p>The no permission type.</p>
+         * <p>The no-permission type.</p>
          * 
          * <strong>example:</strong>
          * <p>ImplicitDeny</p>
@@ -224,7 +224,7 @@ public class ModifyContextDBSecurityIpsResponseBody extends TeaModel {
         public Integer taskId;
 
         /**
-         * <p>The list of task IDs in the task group.</p>
+         * <p>The list of task IDs under the task group.</p>
          */
         @NameInMap("TaskIds")
         public java.util.List<Integer> taskIds;

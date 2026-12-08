@@ -4,11 +4,14 @@ package com.aliyun.polardbx20200202.models;
 import com.aliyun.tea.*;
 
 public class DescribeMem0InfoResponseBody extends TeaModel {
+    /**
+     * <p>The authentication failure details.</p>
+     */
     @NameInMap("AccessDeniedDetail")
     public DescribeMem0InfoResponseBodyAccessDeniedDetail accessDeniedDetail;
 
     /**
-     * <p>The returned data.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("Data")
     public DescribeMem0InfoResponseBodyData data;
@@ -17,7 +20,7 @@ public class DescribeMem0InfoResponseBody extends TeaModel {
      * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
-     * <p>C457B28E-9CAB-4B77-B5C6-5D71B7870B6E</p>
+     * <p>C457B28E-xxxx-xxxx-xxxx-5D71B7870B6E</p>
      */
     @NameInMap("RequestId")
     public String requestId;
@@ -52,24 +55,66 @@ public class DescribeMem0InfoResponseBody extends TeaModel {
     }
 
     public static class DescribeMem0InfoResponseBodyAccessDeniedDetail extends TeaModel {
+        /**
+         * <p>The authentication action.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>drds:DescribeDrdsInstances</p>
+         */
         @NameInMap("AuthAction")
         public String authAction;
 
+        /**
+         * <p>The display name of the authentication principal.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>demo-user</p>
+         */
         @NameInMap("AuthPrincipalDisplayName")
         public String authPrincipalDisplayName;
 
+        /**
+         * <p>The ID of the account to which the authentication principal belongs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1234567890123456</p>
+         */
         @NameInMap("AuthPrincipalOwnerId")
         public String authPrincipalOwnerId;
 
+        /**
+         * <p>The authentication principal type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SubUser</p>
+         */
         @NameInMap("AuthPrincipalType")
         public String authPrincipalType;
 
+        /**
+         * <p>The encoded diagnostic message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ZXhhbXBsZS1kaWFnbm9zdGljLWluZm8=</p>
+         */
         @NameInMap("EncodedDiagnosticMessage")
         public String encodedDiagnosticMessage;
 
+        /**
+         * <p>The no-permission type: ImplicitDeny or ExplicitDeny.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ExplicitDeny</p>
+         */
         @NameInMap("NoPermissionType")
         public String noPermissionType;
 
+        /**
+         * <p>The policy type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>IdentityBasedPolicy</p>
+         */
         @NameInMap("PolicyType")
         public String policyType;
 
@@ -141,7 +186,7 @@ public class DescribeMem0InfoResponseBody extends TeaModel {
          * <p>The endpoint.</p>
          * 
          * <strong>example:</strong>
-         * <p>pxc-spsil01pww4hfz.polarx.singapore.rds.aliyuncs.com</p>
+         * <p>pxc-spsil01pwwxxxx.polarx.singapore.rds.aliyuncs.com</p>
          */
         @NameInMap("ConnectionString")
         public String connectionString;
@@ -168,7 +213,7 @@ public class DescribeMem0InfoResponseBody extends TeaModel {
          * <p>VPC ID</p>
          * 
          * <strong>example:</strong>
-         * <p>vpc-t4n4hf9xey7ea3lp4bwwx</p>
+         * <p>vpc-t4n4hf9xey7ea3lp4xxxx</p>
          */
         @NameInMap("VPCId")
         public String VPCId;
@@ -177,16 +222,16 @@ public class DescribeMem0InfoResponseBody extends TeaModel {
          * <p>The vSwitch ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>vsw-t4ny14pr37spmjsbv5dc2</p>
+         * <p>vsw-t4ny14pr37spmjsbvxxxx</p>
          */
         @NameInMap("VSwitchId")
         public String vSwitchId;
 
         /**
-         * <p>The VPC instance ID.</p>
+         * <p>The VPC-connected instance ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>pxc-spsil01pww4hfzjayd-cn-20251013180429</p>
+         * <p>pxc-spsil01pww4hfxxxx-cn-20251013180429</p>
          */
         @NameInMap("VpcInstanceId")
         public String vpcInstanceId;
@@ -275,7 +320,7 @@ public class DescribeMem0InfoResponseBody extends TeaModel {
          * <p>The instance ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>pxc-spsil01pww4hfz-mem</p>
+         * <p>pxc-spsil01pwwxxxx-mem</p>
          */
         @NameInMap("InstanceId")
         public String instanceId;
@@ -320,7 +365,7 @@ public class DescribeMem0InfoResponseBody extends TeaModel {
          * <p>VPC ID</p>
          * 
          * <strong>example:</strong>
-         * <p>vpc-t4n4hf9xey7ea3lp4bwwx</p>
+         * <p>vpc-t4n4hf9xey7ea3lp4xxxx</p>
          */
         @NameInMap("VPCId")
         public String VPCId;
@@ -329,7 +374,7 @@ public class DescribeMem0InfoResponseBody extends TeaModel {
          * <p>The vSwitch ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>vsw-t4ny14pr37spmjsbv5dc2</p>
+         * <p>vsw-t4ny14pr37spmjsbvxxxx</p>
          */
         @NameInMap("VSwitchId")
         public String vSwitchId;

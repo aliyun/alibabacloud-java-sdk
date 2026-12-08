@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ResetOpenSearchPasswordResponseBody extends TeaModel {
     /**
-     * <p>The detailed reasons for access denial.</p>
+     * <p>The details about the access denial.</p>
      */
     @NameInMap("AccessDeniedDetail")
     public ResetOpenSearchPasswordResponseBodyAccessDeniedDetail accessDeniedDetail;
@@ -59,16 +59,16 @@ public class ResetOpenSearchPasswordResponseBody extends TeaModel {
          * <p>The authentication action.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>polardbx:ResetOpenSearchPassword</p>
          */
         @NameInMap("AuthAction")
         public String authAction;
 
         /**
-         * <p>The display name of the authentication principal.</p>
+         * <p>The name of the authentication principal.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>Sample RAM user</p>
          */
         @NameInMap("AuthPrincipalDisplayName")
         public String authPrincipalDisplayName;
@@ -92,7 +92,7 @@ public class ResetOpenSearchPasswordResponseBody extends TeaModel {
         public String authPrincipalType;
 
         /**
-         * <p>The diagnostic message.</p>
+         * <p>The diagnostic information.</p>
          * 
          * <strong>example:</strong>
          * <p>AQEAAAAAaKPfwjY0MzMyODRGLUZCQkQtNTA1RS04MUUxLTc5NTkzODk2MUIzMg==</p>
@@ -101,7 +101,7 @@ public class ResetOpenSearchPasswordResponseBody extends TeaModel {
         public String encodedDiagnosticMessage;
 
         /**
-         * <p>The type of the missing permission.</p>
+         * <p>The no-permission type.</p>
          * 
          * <strong>example:</strong>
          * <p>ImplicitDeny</p>
@@ -183,7 +183,7 @@ public class ResetOpenSearchPasswordResponseBody extends TeaModel {
 
     public static class ResetOpenSearchPasswordResponseBodyData extends TeaModel {
         /**
-         * <p>The additional information returned by the API operation. If the request is successful, success is returned. If the request fails, the corresponding error code is returned.</p>
+         * <p>The additional information returned by the API operation. If the request is successful, success is returned. If an error occurs, the corresponding error code is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>[Environment: huanghe]\nhuanghe 503_UC_OUTBOUND alert exceeds the threshold!\n\nFor details, see: <a href="https://grafana-cn-lbj34sreu03.grafana.aliyuncs.com/d/_rOiq2lNk/asm-status-code-monitor?var-datasource=DataSource-HUANGHE%5Cn">https://grafana-cn-lbj34sreu03.grafana.aliyuncs.com/d/_rOiq2lNk/asm-status-code-monitor?var-datasource=DataSource-HUANGHE\n</a></p>

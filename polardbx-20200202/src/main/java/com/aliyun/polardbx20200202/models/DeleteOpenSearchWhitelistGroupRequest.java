@@ -25,7 +25,7 @@ public class DeleteOpenSearchWhitelistGroupRequest extends TeaModel {
     public String groupId;
 
     /**
-     * <p>The region ID of the instance. &gt; You can call the <a href="https://help.aliyun.com/document_detail/196841.html">DescribeRegions</a> operation to query the regions supported by PolarDB-X, including the region IDs.</p>
+     * <p>The region ID of the instance. You can call the <a href="https://help.aliyun.com/document_detail/196841.html">DescribeRegions</a> operation to query the details of regions supported by PolarDB-X, including region IDs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

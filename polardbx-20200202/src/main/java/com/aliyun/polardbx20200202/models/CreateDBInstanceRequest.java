@@ -27,7 +27,7 @@ public class CreateDBInstanceRequest extends TeaModel {
     public Integer CNNodeCount;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can specify a unique value for each creation request.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can generate a unique value for each request.</p>
      * 
      * <strong>example:</strong>
      * <p>xxxxxx-xxx</p>
@@ -36,8 +36,8 @@ public class CreateDBInstanceRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The compute node specifications. This parameter is required when you create an Enterprise Edition instance and is not required when you create a Standard Edition instance.</p>
-     * <p>Local SSD specifications for Enterprise Edition:</p>
+     * <p>The compute node specifications. This parameter is required when you create an Enterprise Edition instance and is not required for a Standard Edition instance.</p>
+     * <p>Local disk specifications for Enterprise Edition:</p>
      * <ul>
      * <li><strong>polarx.x4.medium.2e</strong>: 2 cores, 8 GB (general-purpose)</li>
      * <li><strong>polarx.x4.large.2e</strong>: 4 cores, 16 GB (general-purpose)</li>
@@ -77,8 +77,8 @@ public class CreateDBInstanceRequest extends TeaModel {
     public String cnClass;
 
     /**
-     * <p>The instance type of the node. This parameter is required when you create a Standard Edition instance and is not required when you create an Enterprise Edition instance.</p>
-     * <p>Local SSD specifications for Standard Edition:</p>
+     * <p>The node specifications. This parameter is required when you create a Standard Edition instance and is not required for an Enterprise Edition instance.</p>
+     * <p>Local disk specifications for Standard Edition:</p>
      * <ul>
      * <li><strong>mysql.n8.small.25</strong>: 1 core, 8 GB (general-purpose)</li>
      * <li><strong>mysql.n2.medium.25</strong>: 2 cores, 4 GB (general-purpose)</li>
@@ -149,7 +149,7 @@ public class CreateDBInstanceRequest extends TeaModel {
     public String DBNodeClass;
 
     /**
-     * <p>The number of nodes in the instance.</p>
+     * <p>The number of nodes in the instance. Valid values:</p>
      * <ul>
      * <li>Standard Edition: 1</li>
      * <li>Enterprise Edition: &gt;=2</li>
@@ -180,8 +180,8 @@ public class CreateDBInstanceRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The storage node specifications. This parameter is required when you create an Enterprise Edition instance and is not required when you create a Standard Edition instance.</p>
-     * <p>Local SSD specifications for Enterprise Edition:</p>
+     * <p>The storage node specifications. This parameter is required when you create an Enterprise Edition instance and is not required for a Standard Edition instance.</p>
+     * <p>Local disk specifications for Enterprise Edition:</p>
      * <ul>
      * <li><strong>mysql.n2.medium.25</strong>: 2 cores, 4 GB (general-purpose)</li>
      * <li><strong>mysql.n4.medium.25</strong>: 2 cores, 8 GB (general-purpose)</li>
@@ -229,7 +229,7 @@ public class CreateDBInstanceRequest extends TeaModel {
     public String dnClass;
 
     /**
-     * <p>The disk space size of the storage node.</p>
+     * <p>The disk space of the storage node.</p>
      * 
      * <strong>example:</strong>
      * <p>1500</p>
@@ -248,7 +248,7 @@ public class CreateDBInstanceRequest extends TeaModel {
     public String engineVersion;
 
     /**
-     * <p>The extra parameters.</p>
+     * <p>The additional parameters.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -279,7 +279,7 @@ public class CreateDBInstanceRequest extends TeaModel {
     public Boolean isReadDBInstance;
 
     /**
-     * <p>The network type of the instance. Only VPC is supported.</p>
+     * <p>The network type. Only VPC is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>vpc</p>
@@ -288,7 +288,7 @@ public class CreateDBInstanceRequest extends TeaModel {
     public String networkType;
 
     /**
-     * <p>The minor engine version. This parameter is generally not required.</p>
+     * <p>The minor version number. This parameter is generally not required.</p>
      * 
      * <strong>example:</strong>
      * <p>polardb-2.4.0_standard_xcluster8.4.20-20260331</p>
@@ -311,7 +311,7 @@ public class CreateDBInstanceRequest extends TeaModel {
     public String payType;
 
     /**
-     * <p>The billing cycle. Valid values: Year and Month for subscription, and Hour for pay-as-you-go.</p>
+     * <p>The billing cycle. Valid values for subscription: Year and Month. Default value for pay-as-you-go: Hour.</p>
      * 
      * <strong>example:</strong>
      * <p>Month</p>
@@ -348,7 +348,7 @@ public class CreateDBInstanceRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The resource group ID. This parameter is not supported and can be left empty.</p>
+     * <p>The resource group ID. This parameter can be left empty. Resource groups are not supported.</p>
      * 
      * <strong>example:</strong>
      * <p>null</p>
@@ -366,7 +366,7 @@ public class CreateDBInstanceRequest extends TeaModel {
     public String secondaryZone;
 
     /**
-     * <p>The edition of the instance. Valid values:</p>
+     * <p>The instance edition. Valid values:</p>
      * <ul>
      * <li>enterprise: Enterprise Edition</li>
      * <li>standard: Standard Edition</li>
@@ -381,7 +381,7 @@ public class CreateDBInstanceRequest extends TeaModel {
     /**
      * <p>The storage type. Valid values:</p>
      * <ul>
-     * <li>custom_local_ssd: local SSD</li>
+     * <li>custom_local_ssd: local disk</li>
      * <li>cloud_auto: cloud disk</li>
      * </ul>
      * 
@@ -392,7 +392,7 @@ public class CreateDBInstanceRequest extends TeaModel {
     public String storageType;
 
     /**
-     * <p>The tertiary zone. This is the third active zone in a Three-zone deployment.</p>
+     * <p>The third active zone in a Three-zone deployment.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-shenzhen-e</p>
@@ -403,8 +403,8 @@ public class CreateDBInstanceRequest extends TeaModel {
     /**
      * <p>The topology type. Valid values:</p>
      * <ul>
-     * <li><strong>3azones</strong>: Three-zone deployment</li>
-     * <li><strong>1azone</strong>: single active zone</li>
+     * <li><strong>3azones</strong>: Three-zone deployment (three active zones).</li>
+     * <li><strong>1azone</strong>: Single-zone deployment (one active zone).</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -415,7 +415,7 @@ public class CreateDBInstanceRequest extends TeaModel {
     public String topologyType;
 
     /**
-     * <p>The subscription duration. You can specify a duration in months or years when the billing method is set to subscription.</p>
+     * <p>The subscription duration. This parameter is valid when the billing method is subscription.</p>
      * <blockquote>
      * <p>If Period is set to Year, valid values are 1, 2, and 3.</p>
      * </blockquote>

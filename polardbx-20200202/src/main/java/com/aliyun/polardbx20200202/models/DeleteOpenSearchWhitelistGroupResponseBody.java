@@ -65,7 +65,7 @@ public class DeleteOpenSearchWhitelistGroupResponseBody extends TeaModel {
         public String authAction;
 
         /**
-         * <p>The display name of the authentication principal.</p>
+         * <p>The name of the authentication principal.</p>
          * 
          * <strong>example:</strong>
          * <p>Sample RAM user</p>
@@ -101,7 +101,7 @@ public class DeleteOpenSearchWhitelistGroupResponseBody extends TeaModel {
         public String encodedDiagnosticMessage;
 
         /**
-         * <p>The type of the permission denial.</p>
+         * <p>The type of the access denial.</p>
          * 
          * <strong>example:</strong>
          * <p>ImplicitDeny</p>
@@ -183,7 +183,7 @@ public class DeleteOpenSearchWhitelistGroupResponseBody extends TeaModel {
 
     public static class DeleteOpenSearchWhitelistGroupResponseBodyData extends TeaModel {
         /**
-         * <p>The returned message. If the request is successful, success is returned. If the request fails, the corresponding error code is returned.</p>
+         * <p>The returned message. success is returned if the request is successful, and the corresponding error code is returned if an error occurs.</p>
          * 
          * <strong>example:</strong>
          * <p>get app list success</p>
