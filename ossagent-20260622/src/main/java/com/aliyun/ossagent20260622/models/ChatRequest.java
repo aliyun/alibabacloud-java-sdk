@@ -19,6 +19,15 @@ public class ChatRequest extends TeaModel {
     @NameInMap("sessionId")
     public String sessionId;
 
+    /**
+     * <p>The name of the dedicated environment for the agent.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>poc</p>
+     */
+    @NameInMap("env")
+    public String env;
+
     public static ChatRequest build(java.util.Map<String, ?> map) throws Exception {
         ChatRequest self = new ChatRequest();
         return TeaModel.build(map, self);
@@ -40,9 +49,17 @@ public class ChatRequest extends TeaModel {
         return this.sessionId;
     }
 
+    public ChatRequest setEnv(String env) {
+        this.env = env;
+        return this;
+    }
+    public String getEnv() {
+        return this.env;
+    }
+
     public static class ChatRequestMessages extends TeaModel {
         /**
-         * <p>The conversation text content.</p>
+         * <p>The text content of the conversation.</p>
          * 
          * <strong>example:</strong>
          * <p>Hello</p>
