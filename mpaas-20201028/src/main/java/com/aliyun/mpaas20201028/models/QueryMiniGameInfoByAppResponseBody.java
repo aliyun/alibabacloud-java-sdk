@@ -241,8 +241,14 @@ public class QueryMiniGameInfoByAppResponseBody extends TeaModel {
         @NameInMap("MiniProgramName")
         public String miniProgramName;
 
+        @NameInMap("MonetizationType")
+        public String monetizationType;
+
         @NameInMap("Slogan")
         public String slogan;
+
+        @NameInMap("SubType")
+        public String subType;
 
         @NameInMap("UserProfileData")
         public QueryMiniGameInfoByAppResponseBodyContentUserProfileData userProfileData;
@@ -351,12 +357,28 @@ public class QueryMiniGameInfoByAppResponseBody extends TeaModel {
             return this.miniProgramName;
         }
 
+        public QueryMiniGameInfoByAppResponseBodyContent setMonetizationType(String monetizationType) {
+            this.monetizationType = monetizationType;
+            return this;
+        }
+        public String getMonetizationType() {
+            return this.monetizationType;
+        }
+
         public QueryMiniGameInfoByAppResponseBodyContent setSlogan(String slogan) {
             this.slogan = slogan;
             return this;
         }
         public String getSlogan() {
             return this.slogan;
+        }
+
+        public QueryMiniGameInfoByAppResponseBodyContent setSubType(String subType) {
+            this.subType = subType;
+            return this;
+        }
+        public String getSubType() {
+            return this.subType;
         }
 
         public QueryMiniGameInfoByAppResponseBodyContent setUserProfileData(QueryMiniGameInfoByAppResponseBodyContentUserProfileData userProfileData) {
