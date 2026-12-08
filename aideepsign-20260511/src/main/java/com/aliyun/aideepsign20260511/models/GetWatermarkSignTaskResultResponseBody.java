@@ -14,7 +14,7 @@ public class GetWatermarkSignTaskResultResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The task error code. This parameter is returned when Status is FAILED.</p>
+     * <p>The error code of the task. This parameter is returned when Status is FAILED.</p>
      * 
      * <strong>example:</strong>
      * <p>C2PA_CERTIFICATE_SERVICE_UNAVAILABLE</p>
@@ -23,7 +23,7 @@ public class GetWatermarkSignTaskResultResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The task error message. The return condition is the same as that of ErrorCode.</p>
+     * <p>The error message of the task. The return condition is the same as that of ErrorCode.</p>
      * 
      * <strong>example:</strong>
      * <p>the certificate service is temporarily unavailable</p>
@@ -50,7 +50,7 @@ public class GetWatermarkSignTaskResultResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The destination object key returned when the signing result is written to the user bucket. This parameter is returned only when the task succeeds.</p>
+     * <p>The destination object key returned when the signing result is written to the user&quot;s bucket. This parameter is returned only when the task succeeds.</p>
      * 
      * <strong>example:</strong>
      * <p>ai-deepsign-signed/example_signed.png</p>

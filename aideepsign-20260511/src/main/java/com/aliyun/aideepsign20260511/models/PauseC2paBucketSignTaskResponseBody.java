@@ -41,7 +41,7 @@ public class PauseC2paBucketSignTaskResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The pause processing status. PAUSING is returned if submitted files exist. Otherwise, PAUSED is returned.</p>
+     * <p>The pause processing status. The value is PAUSING if files have been submitted, or PAUSED otherwise.</p>
      * 
      * <strong>example:</strong>
      * <p>PAUSING</p>
@@ -50,7 +50,7 @@ public class PauseC2paBucketSignTaskResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

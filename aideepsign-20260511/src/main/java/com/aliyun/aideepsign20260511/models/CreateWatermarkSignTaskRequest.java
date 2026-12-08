@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateWatermarkSignTaskRequest extends TeaModel {
     /**
-     * <p>Specifies whether to allow overwriting when the target object already exists. Default value: false. If the target object exists, the creation is rejected. Set this parameter to true to allow overwriting existing objects and support in-place signing, where the target object key can be the same as the source.</p>
+     * <p>Specifies whether to allow overwriting when the target object already exists. Default value: false. If the default value is used and the target object exists, the creation is rejected. If you set this parameter to true, existing objects can be overwritten, which supports in-place signing where the target object key can be the same as the source object key.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -23,7 +23,7 @@ public class CreateWatermarkSignTaskRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The optional custom C2PA assertions provided as a JSON array string. Up to 64 assertions are supported, and each assertion cannot exceed 4,096 bytes.</p>
+     * <p>The optional custom C2PA assertions. The value is a JSON array string. You can specify up to 64 assertions, and each assertion cannot exceed 4,096 bytes.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;label&quot;:&quot;com.xxx.internal&quot;,&quot;data&quot;:{&quot;meta_id&quot;:&quot;emp001&quot;,&quot;generation&quot;:{&quot;modelVersion&quot;:&quot;2.1&quot;,&quot;count&quot;:3},&quot;tags&quot;:[&quot;AI-generated&quot;,&quot;E-commerce&quot;],&quot;enabled&quot;:true,&quot;optional&quot;:null}}]</p>
@@ -32,7 +32,7 @@ public class CreateWatermarkSignTaskRequest extends TeaModel {
     public String customAssertions;
 
     /**
-     * <p>The file type. Valid values: image, video, and audio. For audio files, watermarks are always processed through the Elastic Algorithm Service (EAS) pipeline with a fixed capacity of 32 bits (auto_len is invalid), and the file extension of the signed output is always .wav.</p>
+     * <p>The file type. Valid values: image, video, and audio. For audio files, watermarks are always processed through the EAS pipeline, the capacity is always 32 bits (auto_len is invalid), and the file name extension of the signed output is always .wav.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -42,7 +42,7 @@ public class CreateWatermarkSignTaskRequest extends TeaModel {
     public String fileType;
 
     /**
-     * <p>The URL of the file to be processed. Either this parameter or ObjectKey is required. Images, videos, and audio files are supported, and only the HTTP and HTTPS protocols are supported. The source file extension is validated against the intersection of C2PA signing capabilities and watermark tier capabilities: only .jpg, .jpeg, and .png for images, only .mp4 (up to 10 minutes and 100 MB) for videos, and only .flac, .m4a, .mp3, and .wav for audio files.</p>
+     * <p>The URL of the file to be processed. You must specify either this parameter or ObjectKey. Images, videos, and audio files are supported. Only HTTP and HTTPS protocols are supported. The source file name extension is verified based on the intersection of the C2PA signing capabilities and the watermark level capabilities. For images, only .jpg, .jpeg, and .png are supported. For videos, only .mp4 is supported, and the video duration cannot exceed 10 minutes and the file size cannot exceed 100 MB. For audio files, only .flac, .m4a, .mp3, and .wav are supported.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://example.com/images/photo.png?token=xxx">https://example.com/images/photo.png?token=xxx</a></p>
@@ -61,7 +61,7 @@ public class CreateWatermarkSignTaskRequest extends TeaModel {
     public String level;
 
     /**
-     * <p>The reserved parameter used to pass extended parameters such as subkeys, for example, subkey:xxx. The subkey is used to isolate different customers under the same primary key and cannot contain commas.</p>
+     * <p>The reserved parameter. It is used to pass extended parameters such as subkeys. Example: subkey:xxx. A subkey is used to isolate different customers under the same primary key and cannot contain commas.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -70,7 +70,7 @@ public class CreateWatermarkSignTaskRequest extends TeaModel {
     public String reserved;
 
     /**
-     * <p>The optional name of the software that generated the content for C2PA tracing. The current version does not support writing to the DigiCert manifest.</p>
+     * <p>The optional name of the software that generated the content. It is used for C2PA tracing. The current version does not support writing to the DigiCert manifest.</p>
      * 
      * <strong>example:</strong>
      * <p>Adobe Photoshop 25.0</p>
@@ -79,7 +79,7 @@ public class CreateWatermarkSignTaskRequest extends TeaModel {
     public String softwareAgent;
 
     /**
-     * <p>The optional content source type for C2PA tracing. The current version does not support writing to the DigiCert manifest.</p>
+     * <p>The optional content source type. It is used for C2PA tracing. The current version does not support writing to the DigiCert manifest.</p>
      * 
      * <strong>example:</strong>
      * <p>digitalCapture</p>
@@ -88,7 +88,7 @@ public class CreateWatermarkSignTaskRequest extends TeaModel {
     public String sourceType;
 
     /**
-     * <p>The optional name of the user&quot;s Object Storage Service (OSS) bucket to which the signing result is written. If this parameter is empty, the result is written to an internal bucket of the service and returned through SignedFileUrl.</p>
+     * <p>The optional name of the user&quot;s OSS bucket to which the signing result is written. If this parameter is left empty, the result is written to an internal bucket of the service and returned through SignedFileUrl.</p>
      * 
      * <strong>example:</strong>
      * <p>test-bucket</p>
@@ -97,7 +97,7 @@ public class CreateWatermarkSignTaskRequest extends TeaModel {
     public String targetBucketName;
 
     /**
-     * <p>The region ID of the user&quot;s OSS bucket. This parameter is required when TargetBucketName is not empty, for example, cn-hangzhou.</p>
+     * <p>The region ID of the user&quot;s OSS bucket. This parameter is required when TargetBucketName is not empty. Example: cn-hangzhou.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -106,7 +106,7 @@ public class CreateWatermarkSignTaskRequest extends TeaModel {
     public String targetBucketRegion;
 
     /**
-     * <p>The optional complete object key for writing the signed output to the user&quot;s bucket. This parameter must be provided together with TargetBucketName. It must start with ai-deepsign-signed/ and be a complete object name with a file extension, rather than a directory prefix. The server does not append the _signed suffix or a trailing slash.</p>
+     * <p>The optional full object key of the signed output written to the user&quot;s bucket. This parameter must be provided together with TargetBucketName. The value must start with ai-deepsign-signed/ and must be a full object name including the file name extension, not a directory prefix. The server does not append the _signed suffix or a trailing slash.</p>
      * 
      * <strong>example:</strong>
      * <p>ai-deepsign-signed/2026/photo.png</p>
@@ -115,7 +115,7 @@ public class CreateWatermarkSignTaskRequest extends TeaModel {
     public String targetObjectKey;
 
     /**
-     * <p>The watermark content. The service internally maps this content to an integer watermark ID and restores the original content upon extraction.</p>
+     * <p>The watermark content. The service internally maps the content to an integer watermark ID and restores the original content when the watermark is extracted.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

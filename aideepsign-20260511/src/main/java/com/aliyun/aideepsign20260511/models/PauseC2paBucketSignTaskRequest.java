@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class PauseC2paBucketSignTaskRequest extends TeaModel {
     /**
-     * <p>The bucket parent task ID returned by CreateC2paBucketSignTask.</p>
+     * <p>The parent bucket task ID returned by CreateC2paBucketSignTask.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

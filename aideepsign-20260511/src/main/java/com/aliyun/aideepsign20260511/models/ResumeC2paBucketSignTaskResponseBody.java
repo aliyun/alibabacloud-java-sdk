@@ -23,7 +23,7 @@ public class ResumeC2paBucketSignTaskResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The response message.</p>
+     * <p>The returned message.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -41,7 +41,7 @@ public class ResumeC2paBucketSignTaskResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The task status after resumption. The value PROCESSING is returned.</p>
+     * <p>The task status after resumption. The value is PROCESSING.</p>
      * 
      * <strong>example:</strong>
      * <p>PROCESSING</p>
@@ -50,7 +50,7 @@ public class ResumeC2paBucketSignTaskResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -59,7 +59,7 @@ public class ResumeC2paBucketSignTaskResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The Bucket batch signing task ID.</p>
+     * <p>The ID of the batch signing task for the bucket.</p>
      * 
      * <strong>example:</strong>
      * <p>047b8305-9572-4eed-b7fb-8588b989b6e5</p>

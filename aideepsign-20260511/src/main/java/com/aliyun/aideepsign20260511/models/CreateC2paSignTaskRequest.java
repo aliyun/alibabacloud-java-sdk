@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateC2paSignTaskRequest extends TeaModel {
     /**
-     * <p>Specifies whether to allow overwriting when the destination object already exists. Default value: false. If the destination object exists, the creation is rejected. If you set this parameter to true, existing objects can be overwritten, which supports in-place signing where the destination object key can be the same as the source.</p>
+     * <p>Specifies whether to allow overwriting when the destination object already exists. Default value: false. If the destination object exists and this parameter is set to false, the creation is rejected. If this parameter is set to true, existing objects can be overwritten, which supports in-place signing where the destination object key can be the same as the source.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -41,7 +41,7 @@ public class CreateC2paSignTaskRequest extends TeaModel {
     public String cawgCredentialId;
 
     /**
-     * <p>The optional list of custom assertions. Pass a JSON array character string. The original JSON text can be up to 4,096 UTF-8 bytes in length and contain up to 64 assertions. Each item must and can only contain label and data. The data field supports any JSON value. Objects and arrays can be nested up to 5 levels deep. JSON integers must be within the signed 64-bit range. The assertions are written into the manifest of the signature file and can be read and authenticated for integrity by label. For detailed formats, limits, and examples, refer to the supplementary description of request parameters.</p>
+     * <p>The optional list of custom assertions. Pass a character string representing a JSON array. The original JSON text can be up to 4,096 UTF-8 bytes in length and contain up to 64 assertions. Each item must and can only contain <code>label</code> and <code>data</code>. <code>data</code> supports any JSON value. Objects and arrays can be nested up to 5 levels deep. JSON integers must be within the signed 64-bit range. The assertions are written into the manifest of the signature file and can be read and authenticated for integrity by <code>label</code>. For detailed formats, limits, and examples, see the supplementary description of request parameters.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;label&quot;:&quot;com.example.internal&quot;,&quot;data&quot;:{&quot;meta_id&quot;:&quot;emp001&quot;,&quot;generation&quot;:{&quot;modelVersion&quot;:&quot;2.1&quot;,&quot;count&quot;:3},&quot;tags&quot;:[&quot;AI-generated&quot;,&quot;E-commerce&quot;],&quot;enabled&quot;:true,&quot;optional&quot;:null}}]</p>
@@ -50,7 +50,7 @@ public class CreateC2paSignTaskRequest extends TeaModel {
     public String customAssertions;
 
     /**
-     * <p>The absolute HTTP or HTTPS URL of signature file to be signed. The URL can be up to 4,096 characters in length and cannot contain URL user information. The URL path must end with a .jpg, .jpeg, .png, .mp4, .flac, .m4a, .mp3, or .wav file name. Signature file extension is case-insensitive. The URL query is not used for file name identification. The source URL must be accessible by the service and directly return an HTTP 200 status code. Redirection is not supported. The size of a single file cannot exceed 800 MiB.</p>
+     * <p>The absolute HTTP or HTTPS URL of signature file to be signed. The URL can be up to 4,096 characters in length and cannot contain URL user information. The URL path must end with a <code>.jpg</code>, <code>.jpeg</code>, <code>.png</code>, <code>.mp4</code>, <code>.flac</code>, <code>.m4a</code>, <code>.mp3</code>, or <code>.wav</code> file name. Signature file extension is case-insensitive. The URL query is not used for file name identification. The source URL must be accessible by the service and directly return an HTTP 200 status code. Redirection is not supported. The size of a single file cannot exceed 800 MiB.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://example.com/images/photo.png?token=xxx">https://example.com/images/photo.png?token=xxx</a></p>
@@ -68,7 +68,7 @@ public class CreateC2paSignTaskRequest extends TeaModel {
     public String objectKey;
 
     /**
-     * <p>The optional name of the software that generated or processed the content. The value can be up to 128 characters in length, such as Example Studio 1.0. This software information is written into the content credentials of the signature file and is independent of SourceType and CustomAssertions.</p>
+     * <p>The optional name of the software that generated or processed the content. The value can be up to 128 characters in length, such as <code>Example Studio 1.0</code>. This software information is written into the content credentials of the signature file and is independent of <code>SourceType</code> and <code>CustomAssertions</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>Alibaba Cloud Qwen ImageGen</p>
@@ -77,7 +77,7 @@ public class CreateC2paSignTaskRequest extends TeaModel {
     public String softwareAgent;
 
     /**
-     * <p>The optional content source type. The value can be up to 128 characters in length. It supports 19 short names and their corresponding full HTTP URIs, and is case-sensitive. Examples include digitalCapture and trainedAlgorithmicMedia. The source declaration is written into the content credentials of the signature file. If this parameter is left empty, no additional source type is declared. The service will deny invalid values during the creation phase. For the complete enumeration and URIs, refer to the supplementary description of request parameters.</p>
+     * <p>The optional content source type. The value can be up to 128 characters in length. It supports 19 short names and their corresponding full HTTP URIs, and is case-sensitive. Examples include <code>digitalCapture</code> and <code>trainedAlgorithmicMedia</code>. The source declaration is written into the content credentials of the signature file. If this parameter is left empty, no additional source type is declared. The service will deny invalid values during the creation phase. For the complete enumeration and URIs, see the supplementary description of request parameters.</p>
      * 
      * <strong>example:</strong>
      * <p>trainedAlgorithmicMedia</p>
@@ -86,7 +86,7 @@ public class CreateC2paSignTaskRequest extends TeaModel {
     public String sourceType;
 
     /**
-     * <p>The optional name of the user&quot;s OSS bucket to which the signing result is written. If this parameter is left empty, the result is written to an internal bucket of the service and returned through SignedFileUrl.</p>
+     * <p>The optional name of the user&quot;s OSS bucket to which the signing result is written. If this parameter is left empty, the result is written to an internal bucket of the service and returned by using SignedFileUrl.</p>
      * 
      * <strong>example:</strong>
      * <p>example-target-bucket</p>
@@ -104,7 +104,7 @@ public class CreateC2paSignTaskRequest extends TeaModel {
     public String targetBucketRegion;
 
     /**
-     * <p>The optional full object key of the signing artifact written to the user&quot;s bucket. This parameter must be provided together with TargetBucketName. It must start with ai-deepsign-signed/ and be a full object name with an extension, not a directory prefix. The server does not append the _signed suffix or a trailing slash.</p>
+     * <p>The optional full object key of the signing artifact written to the user&quot;s bucket. This parameter must be provided together with TargetBucketName. It must start with <code>ai-deepsign-signed/</code> and be a full object name with an extension, not a directory prefix. The server does not append the <code>_signed</code> suffix or a trailing slash.</p>
      * 
      * <strong>example:</strong>
      * <p>ai-deepsign-signed/2026/photo.png</p>

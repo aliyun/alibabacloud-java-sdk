@@ -50,7 +50,7 @@ public class CreateWatermarkSignTaskResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The ID of the combined task, which is used for subsequent GetWatermarkSignTaskResult queries.</p>
+     * <p>The ID of the combined task. You can use this ID to query the task result by calling GetWatermarkSignTaskResult.</p>
      * 
      * <strong>example:</strong>
      * <p>f47ac10b-58cc-4372-a567-0e02b2c3d479</p>

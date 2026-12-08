@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateC2paSignTaskResponseBody extends TeaModel {
     /**
-     * <p>The business error code. If the request is successful, OK is returned.</p>
+     * <p>The business error code. If the request is successful, <code>OK</code> is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -23,7 +23,7 @@ public class CreateC2paSignTaskResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The additional information. If the request is successful, success is returned.</p>
+     * <p>The additional information. If the request is successful, <code>success</code> is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -32,7 +32,7 @@ public class CreateC2paSignTaskResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID generated when you invoke this OpenAPI.</p>
+     * <p>The request ID of the current OpenAPI invoke.</p>
      * 
      * <strong>example:</strong>
      * <p>A1B2C3D4-E5F6-7890-ABCD-EF1234567890</p>

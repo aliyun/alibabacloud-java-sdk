@@ -23,7 +23,7 @@ public class CancelC2paBucketSignTaskResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The response message.</p>
+     * <p>The returned message.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -41,7 +41,7 @@ public class CancelC2paBucketSignTaskResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The stop processing status. CANCELING indicates that the stop process is being finalized. Repeated requests may return the completed CANCELED status.</p>
+     * <p>The cancellation status. A value of CANCELING indicates that the task is being canceled. Repeated requests may return the completed CANCELED status.</p>
      * 
      * <strong>example:</strong>
      * <p>CANCELING</p>
@@ -59,7 +59,7 @@ public class CancelC2paBucketSignTaskResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The ID of the bucket batch signing task.</p>
+     * <p>The ID of the batch bucket signing task.</p>
      * 
      * <strong>example:</strong>
      * <p>047b8305-9572-4eed-b7fb-8588b989b6e5</p>

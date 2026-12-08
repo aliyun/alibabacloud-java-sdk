@@ -31,15 +31,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>This operation stops a batch trusted signing task for a bucket owned by the currently authenticated account. TaskId is the parent task ID of the bucket returned by CreateC2paBucketSignTask.</li>
-     * <li>When the returned Status is <code>CANCELING</code>, the task is completing the stop process. Repeated requests may return the completed <code>CANCELED</code> status.</li>
-     * <li>Call GetC2paSignResult to query the task status and final result.</li>
+     * <li>This operation stops the batch trusted signing task for a bucket owned by the current authenticated account. TaskId is the parent bucket task ID returned by CreateC2paBucketSignTask.</li>
+     * <li>If the returned Status is CANCELING, the task is being canceled. Repeated requests may return the completed CANCELED status.</li>
+     * <li>You can call GetC2paSignResult to query the task status and final result.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Stops a batch C2PA trusted signing task for a specified OSS bucket.</p>
+     * <p>Stops the batch C2PA trusted signing task for a specified OSS bucket.</p>
      * 
      * @param request CancelC2paBucketSignTaskRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -71,15 +71,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>This operation stops a batch trusted signing task for a bucket owned by the currently authenticated account. TaskId is the parent task ID of the bucket returned by CreateC2paBucketSignTask.</li>
-     * <li>When the returned Status is <code>CANCELING</code>, the task is completing the stop process. Repeated requests may return the completed <code>CANCELED</code> status.</li>
-     * <li>Call GetC2paSignResult to query the task status and final result.</li>
+     * <li>This operation stops the batch trusted signing task for a bucket owned by the current authenticated account. TaskId is the parent bucket task ID returned by CreateC2paBucketSignTask.</li>
+     * <li>If the returned Status is CANCELING, the task is being canceled. Repeated requests may return the completed CANCELED status.</li>
+     * <li>You can call GetC2paSignResult to query the task status and final result.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Stops a batch C2PA trusted signing task for a specified OSS bucket.</p>
+     * <p>Stops the batch C2PA trusted signing task for a specified OSS bucket.</p>
      * 
      * @param request CancelC2paBucketSignTaskRequest
      * @return CancelC2paBucketSignTaskResponse
@@ -91,10 +91,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates a batch standard C2PA content credential signing task for an OSS bucket. The service recursively scans non-directory objects under <code>SourcePrefix</code> and supports JPEG/JPG, PNG, and MP4, as well as FLAC, M4A, MP3, and WAV audio files. By default, a single task includes up to 20,000 non-directory objects, and the size of a single file cannot exceed 800 MiB.
-     * Before you call this operation, make sure that the <code>AliyunServiceRoleForAIDeepSign</code> service-linked role has been granted the OSS List and Get permissions on the source prefix, and the Get and Put permissions on the output prefix. <code>SourceType</code>, <code>SoftwareAgent</code>, and <code>CustomAssertions</code> are optional parameters. The values specified during creation are applied to each file in the batch.
-     * A successful creation only indicates that the task has been accepted. Save the returned <code>TaskId</code> and call <code>GetC2paSignResult</code> to query the status and statistics. You can use <code>PauseC2paBucketSignTask</code>, <code>ResumeC2paBucketSignTask</code>, and <code>CancelC2paBucketSignTask</code> to control the task.
-     * The signature files are written to <code>ai-deepsign-signed/&lt;TaskId&gt;/&lt;folder of the object relative to SourcePrefix&gt;/&lt;original file name&gt;_signed.&lt;extension&gt;</code> in the same bucket, preserving the relative subdirectory and source file extensions. The final JSON report is saved as <code>ai-deepsign-signed/&lt;TaskId&gt;/c2pa_report.json</code>.
+     * <p>Creates a batch standard C2PA content credential signing task for an OSS bucket. The service recursively scans non-directory objects under SourcePrefix and supports JPEG/JPG, PNG, MP4, as well as FLAC, M4A, MP3, and WAV audio formats. A single task includes up to 20,000 non-directory objects by default, and the size of a single file cannot exceed 800 MiB.
+     * Before you call this operation, make sure that AliyunServiceRoleForAIDeepSign has been granted the OSS List and Get permissions on the source prefix, and the Get and Put permissions on the output prefix. SourceType, SoftwareAgent, and CustomAssertions are optional parameters. The values specified during creation are applied to each file in the batch.
+     * A successful creation only indicates that the task has been accepted. Save the returned TaskId to query the status and statistics by using GetC2paSignResult. You can use PauseC2paBucketSignTask, ResumeC2paBucketSignTask, and CancelC2paBucketSignTask to control the task.
+     * The signature files are written to ai-deepsign-signed/<TaskId>/<folder of the object relative to SourcePrefix>/<original file name>_signed.<extension> in the same bucket, preserving the relative subdirectory and source file extensions. The final JSON report is saved as ai-deepsign-signed/<TaskId>/c2pa_report.json.
      * This operation is metered based on the number of successfully signed files. The same account can create multiple tasks for the same bucket and prefix, and each task uses an independent output directory. Duplicate creations may result in duplicate signing and metering.</p>
      * 
      * <b>summary</b> : 
@@ -150,10 +150,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates a batch standard C2PA content credential signing task for an OSS bucket. The service recursively scans non-directory objects under <code>SourcePrefix</code> and supports JPEG/JPG, PNG, and MP4, as well as FLAC, M4A, MP3, and WAV audio files. By default, a single task includes up to 20,000 non-directory objects, and the size of a single file cannot exceed 800 MiB.
-     * Before you call this operation, make sure that the <code>AliyunServiceRoleForAIDeepSign</code> service-linked role has been granted the OSS List and Get permissions on the source prefix, and the Get and Put permissions on the output prefix. <code>SourceType</code>, <code>SoftwareAgent</code>, and <code>CustomAssertions</code> are optional parameters. The values specified during creation are applied to each file in the batch.
-     * A successful creation only indicates that the task has been accepted. Save the returned <code>TaskId</code> and call <code>GetC2paSignResult</code> to query the status and statistics. You can use <code>PauseC2paBucketSignTask</code>, <code>ResumeC2paBucketSignTask</code>, and <code>CancelC2paBucketSignTask</code> to control the task.
-     * The signature files are written to <code>ai-deepsign-signed/&lt;TaskId&gt;/&lt;folder of the object relative to SourcePrefix&gt;/&lt;original file name&gt;_signed.&lt;extension&gt;</code> in the same bucket, preserving the relative subdirectory and source file extensions. The final JSON report is saved as <code>ai-deepsign-signed/&lt;TaskId&gt;/c2pa_report.json</code>.
+     * <p>Creates a batch standard C2PA content credential signing task for an OSS bucket. The service recursively scans non-directory objects under SourcePrefix and supports JPEG/JPG, PNG, MP4, as well as FLAC, M4A, MP3, and WAV audio formats. A single task includes up to 20,000 non-directory objects by default, and the size of a single file cannot exceed 800 MiB.
+     * Before you call this operation, make sure that AliyunServiceRoleForAIDeepSign has been granted the OSS List and Get permissions on the source prefix, and the Get and Put permissions on the output prefix. SourceType, SoftwareAgent, and CustomAssertions are optional parameters. The values specified during creation are applied to each file in the batch.
+     * A successful creation only indicates that the task has been accepted. Save the returned TaskId to query the status and statistics by using GetC2paSignResult. You can use PauseC2paBucketSignTask, ResumeC2paBucketSignTask, and CancelC2paBucketSignTask to control the task.
+     * The signature files are written to ai-deepsign-signed/<TaskId>/<folder of the object relative to SourcePrefix>/<original file name>_signed.<extension> in the same bucket, preserving the relative subdirectory and source file extensions. The final JSON report is saved as ai-deepsign-signed/<TaskId>/c2pa_report.json.
      * This operation is metered based on the number of successfully signed files. The same account can create multiple tasks for the same bucket and prefix, and each task uses an independent output directory. Duplicate creations may result in duplicate signing and metering.</p>
      * 
      * <b>summary</b> : 
@@ -169,10 +169,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Adds standard C2PA content credentials to a single JPEG, JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file. The operation receives an accessible absolute HTTP or HTTPS file URL, asynchronously retrieves and signs the file, and returns a TaskId for querying the result. The size of a single file cannot exceed 800 MiB.
-     * Supports declaring the content source, software name, and custom business data through the optional SourceType, SoftwareAgent, and CustomAssertions parameters. This information is written into the content credentials of the signature file.
-     * A successful creation only indicates that the request has been accepted. Save the returned TaskId and call GetC2paSignResult to query the final status and signing result.
-     * This operation is independent of the synchronous SignUserImage operation. It only supports creating tasks through file URLs and does not accept file content, buckets, object keys, caller-specified TaskIds, or idempotency keys. This operation is metered based on the number of successfully signed files. Repeated calls create different tasks. Do not create tasks repeatedly before confirming the task result to avoid duplicate signing and metering.</p>
+     * <p>Adds standard C2PA content credentials to a single JPEG, JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file. The operation receives an accessible absolute HTTP or HTTPS file URL, asynchronously retrieves and signs the file, and returns a <code>TaskId</code> for querying the result. The size of a single file cannot exceed 800 MiB.
+     * You can declare the content source, software name, and custom business data by using the optional <code>SourceType</code>, <code>SoftwareAgent</code>, and <code>CustomAssertions</code> parameters. This information is written into the content credentials of the signature file.
+     * A successful creation only indicates that the request is accepted. Save the returned <code>TaskId</code> and call <code>GetC2paSignResult</code> to query the final status and signing result.
+     * This operation is independent of the synchronous <code>SignUserImage</code> operation. It only supports creating tasks by using file URLs and does not accept file content, buckets, object keys, caller-specified task IDs, or idempotency keys. This operation is metered based on the number of successfully signed files. Repeated calls create different tasks. Do not create tasks repeatedly before confirming the task result to avoid duplicate signing and metering.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a C2PA content credential signing task for a specified file and returns the task ID.</p>
@@ -251,10 +251,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Adds standard C2PA content credentials to a single JPEG, JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file. The operation receives an accessible absolute HTTP or HTTPS file URL, asynchronously retrieves and signs the file, and returns a TaskId for querying the result. The size of a single file cannot exceed 800 MiB.
-     * Supports declaring the content source, software name, and custom business data through the optional SourceType, SoftwareAgent, and CustomAssertions parameters. This information is written into the content credentials of the signature file.
-     * A successful creation only indicates that the request has been accepted. Save the returned TaskId and call GetC2paSignResult to query the final status and signing result.
-     * This operation is independent of the synchronous SignUserImage operation. It only supports creating tasks through file URLs and does not accept file content, buckets, object keys, caller-specified TaskIds, or idempotency keys. This operation is metered based on the number of successfully signed files. Repeated calls create different tasks. Do not create tasks repeatedly before confirming the task result to avoid duplicate signing and metering.</p>
+     * <p>Adds standard C2PA content credentials to a single JPEG, JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file. The operation receives an accessible absolute HTTP or HTTPS file URL, asynchronously retrieves and signs the file, and returns a <code>TaskId</code> for querying the result. The size of a single file cannot exceed 800 MiB.
+     * You can declare the content source, software name, and custom business data by using the optional <code>SourceType</code>, <code>SoftwareAgent</code>, and <code>CustomAssertions</code> parameters. This information is written into the content credentials of the signature file.
+     * A successful creation only indicates that the request is accepted. Save the returned <code>TaskId</code> and call <code>GetC2paSignResult</code> to query the final status and signing result.
+     * This operation is independent of the synchronous <code>SignUserImage</code> operation. It only supports creating tasks by using file URLs and does not accept file content, buckets, object keys, caller-specified task IDs, or idempotency keys. This operation is metered based on the number of successfully signed files. Repeated calls create different tasks. Do not create tasks repeatedly before confirming the task result to avoid duplicate signing and metering.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a C2PA content credential signing task for a specified file and returns the task ID.</p>
@@ -637,7 +637,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>This operation creates an AI video generation task. The system generates a video based on the positive prompt provided by the user.</li>
      * <li>By default, the generated video is automatically embedded with a C2PA digital signature.</li>
-     * <li>After creating the task, use the <code>TaskId</code> to call the <code>GetVideoTaskResult</code> operation to query the generation result.</li>
+     * <li>After the task is created, call the <code>GetVideoTaskResult</code> operation with the <code>TaskId</code> to query the generation result.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -717,7 +717,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>This operation creates an AI video generation task. The system generates a video based on the positive prompt provided by the user.</li>
      * <li>By default, the generated video is automatically embedded with a C2PA digital signature.</li>
-     * <li>After creating the task, use the <code>TaskId</code> to call the <code>GetVideoTaskResult</code> operation to query the generation result.</li>
+     * <li>After the task is created, call the <code>GetVideoTaskResult</code> operation with the <code>TaskId</code> to query the generation result.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -997,7 +997,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Completes invisible watermark embedding and official C2PA signing in a single call. The service first embeds an invisible watermark into an image, video, or audio file, and then applies an official DigiCert C2PA signature to the result. You only need to upload and download the file once.</p>
+     * <p>Completes invisible watermark embedding and official C2PA signing in a single call. It first embeds an invisible watermark into an image, video, or audio file, and then applies an official DigiCert C2PA signature to the result. You only need to upload and download the file once.</p>
      * 
      * <b>summary</b> : 
      * <p>Submits a combined task for invisible watermark embedding and C2PA signing.</p>
@@ -1080,7 +1080,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Completes invisible watermark embedding and official C2PA signing in a single call. The service first embeds an invisible watermark into an image, video, or audio file, and then applies an official DigiCert C2PA signature to the result. You only need to upload and download the file once.</p>
+     * <p>Completes invisible watermark embedding and official C2PA signing in a single call. It first embeds an invisible watermark into an image, video, or audio file, and then applies an official DigiCert C2PA signature to the result. You only need to upload and download the file once.</p>
      * 
      * <b>summary</b> : 
      * <p>Submits a combined task for invisible watermark embedding and C2PA signing.</p>
@@ -1225,14 +1225,338 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This operation queries the status and final results of tasks created by invoking CreateC2paSignTask or CreateC2paBucketSignTask.</li>
-     * <li>You can query signing tasks for images, videos, and various audio formats such as FLAC, M4A, MP3, and WAV.</li>
-     * <li>For BUCKET tasks, intermediate statistics information is not provided when the task is in the PROCESSING, PAUSING, PAUSED, or CANCELING state. Complete statistics information and the report location are returned only after the task enters the SUCCEEDED or CANCELED state.</li>
-     * <li>You must provide a valid TaskId when querying. The ID must be the value returned when the task was created. Standard UUID formats are supported and compatible with legacy decimal task IDs.</li>
+     * <li>This operation supports synchronous invisible watermark embedding for text across three different channels (content, prompt, and reasoning). Each channel must be Base64-encoded UTF-8 text.</li>
+     * <li>You must provide at least one non-empty text channel, and the total decoded byte size across all channels must not exceed 64 KiB.</li>
+     * <li>If the decoded length of a single channel is less than 256 bytes, it may be returned as-is due to insufficient embedding positions and marked with Watermarked=false. This does not indicate a request failure.</li>
+     * <li>Chinese and English are supported. Other languages will result in a TextWatermarkUnsupportedLanguage error.</li>
+     * <li>The prompt channel participates only in the embedding process and is not returned in the response.</li>
+     * <li>For longer text (≤256 KiB), use the EmbedStreamingTextWatermark operation.</li>
+     * <li>The watermark content is generated by the server and cannot be customized.</li>
+     * <li>All inputs and outputs must be passed in Base64 encoding, and the server validates the UTF-8 validity after decoding.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the status and results of a single-file or OSS Bucket batch C2PA signing task.</p>
+     * <p>Embeds invisible watermarks synchronously into the content, prompt, and reasoning text channels of large language model outputs.</p>
+     * 
+     * @param request EmbedMultiChannelTextWatermarkRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return EmbedMultiChannelTextWatermarkResponse
+     */
+    public EmbedMultiChannelTextWatermarkResponse embedMultiChannelTextWatermarkWithOptions(EmbedMultiChannelTextWatermarkRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.content)) {
+            query.put("Content", request.content);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.prompt)) {
+            query.put("Prompt", request.prompt);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.reasoningContent)) {
+            query.put("ReasoningContent", request.reasoningContent);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "EmbedMultiChannelTextWatermark"),
+            new TeaPair("version", "2026-05-11"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new EmbedMultiChannelTextWatermarkResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <h2>Request description</h2>
+     * <ul>
+     * <li>This operation supports synchronous invisible watermark embedding for text across three different channels (content, prompt, and reasoning). Each channel must be Base64-encoded UTF-8 text.</li>
+     * <li>You must provide at least one non-empty text channel, and the total decoded byte size across all channels must not exceed 64 KiB.</li>
+     * <li>If the decoded length of a single channel is less than 256 bytes, it may be returned as-is due to insufficient embedding positions and marked with Watermarked=false. This does not indicate a request failure.</li>
+     * <li>Chinese and English are supported. Other languages will result in a TextWatermarkUnsupportedLanguage error.</li>
+     * <li>The prompt channel participates only in the embedding process and is not returned in the response.</li>
+     * <li>For longer text (≤256 KiB), use the EmbedStreamingTextWatermark operation.</li>
+     * <li>The watermark content is generated by the server and cannot be customized.</li>
+     * <li>All inputs and outputs must be passed in Base64 encoding, and the server validates the UTF-8 validity after decoding.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Embeds invisible watermarks synchronously into the content, prompt, and reasoning text channels of large language model outputs.</p>
+     * 
+     * @param request EmbedMultiChannelTextWatermarkRequest
+     * @return EmbedMultiChannelTextWatermarkResponse
+     */
+    public EmbedMultiChannelTextWatermarkResponse embedMultiChannelTextWatermark(EmbedMultiChannelTextWatermarkRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.embedMultiChannelTextWatermarkWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <h2>Request description</h2>
+     * <ul>
+     * <li>This operation embeds invisible watermarks frame by frame into streaming output text, ensuring that the reading experience and semantic content remain unchanged.</li>
+     * <li>The server is stateless: no task_id exists. The caller must store and pass back the historical output and cursors required for frame concatenation in each frame. Any request can be routed to any instance.</li>
+     * <li>Each frame synchronously returns the cumulative watermarked full text up to the current point.</li>
+     * <li>Supported languages are Chinese and English. Other languages are not supported.</li>
+     * <li>All text input parameters must be Base64-encoded UTF-8 text. The server explicitly validates UTF-8 compliance after decoding.</li>
+     * <li>Output parameters are Base64-encoded text and must be decoded before publishing.</li>
+     * <li>The <code>Content</code> field in the response is the cumulative watermarked full text. Replace the published text entirely with this content. Do not append it, as appending causes exponential bloat.</li>
+     * <li>The watermark payload is a fixed tracing identifier on the server side. Custom watermark content is not accepted.</li>
+     * <li>Extraction: After streaming ends, pass the final cumulative watermarked output entirely to ExtractTextWatermark (up to 260 KiB, linked to the streaming limit). Streaming extraction is not required.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Embeds invisible watermarks frame by frame into streaming output text.</p>
+     * 
+     * @param request EmbedStreamingTextWatermarkRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return EmbedStreamingTextWatermarkResponse
+     */
+    public EmbedStreamingTextWatermarkResponse embedStreamingTextWatermarkWithOptions(EmbedStreamingTextWatermarkRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.content)) {
+            query.put("Content", request.content);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.contentCommittedBytes)) {
+            query.put("ContentCommittedBytes", request.contentCommittedBytes);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.isFinal)) {
+            query.put("IsFinal", request.isFinal);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.prompt)) {
+            query.put("Prompt", request.prompt);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.reasoningClosed)) {
+            query.put("ReasoningClosed", request.reasoningClosed);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.reasoningCommittedBytes)) {
+            query.put("ReasoningCommittedBytes", request.reasoningCommittedBytes);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.reasoningContent)) {
+            query.put("ReasoningContent", request.reasoningContent);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.watermarkedContent)) {
+            query.put("WatermarkedContent", request.watermarkedContent);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.watermarkedReasoningContent)) {
+            query.put("WatermarkedReasoningContent", request.watermarkedReasoningContent);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "EmbedStreamingTextWatermark"),
+            new TeaPair("version", "2026-05-11"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new EmbedStreamingTextWatermarkResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <h2>Request description</h2>
+     * <ul>
+     * <li>This operation embeds invisible watermarks frame by frame into streaming output text, ensuring that the reading experience and semantic content remain unchanged.</li>
+     * <li>The server is stateless: no task_id exists. The caller must store and pass back the historical output and cursors required for frame concatenation in each frame. Any request can be routed to any instance.</li>
+     * <li>Each frame synchronously returns the cumulative watermarked full text up to the current point.</li>
+     * <li>Supported languages are Chinese and English. Other languages are not supported.</li>
+     * <li>All text input parameters must be Base64-encoded UTF-8 text. The server explicitly validates UTF-8 compliance after decoding.</li>
+     * <li>Output parameters are Base64-encoded text and must be decoded before publishing.</li>
+     * <li>The <code>Content</code> field in the response is the cumulative watermarked full text. Replace the published text entirely with this content. Do not append it, as appending causes exponential bloat.</li>
+     * <li>The watermark payload is a fixed tracing identifier on the server side. Custom watermark content is not accepted.</li>
+     * <li>Extraction: After streaming ends, pass the final cumulative watermarked output entirely to ExtractTextWatermark (up to 260 KiB, linked to the streaming limit). Streaming extraction is not required.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Embeds invisible watermarks frame by frame into streaming output text.</p>
+     * 
+     * @param request EmbedStreamingTextWatermarkRequest
+     * @return EmbedStreamingTextWatermarkResponse
+     */
+    public EmbedStreamingTextWatermarkResponse embedStreamingTextWatermark(EmbedStreamingTextWatermarkRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.embedStreamingTextWatermarkWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <h2>Request instructions</h2>
+     * <ul>
+     * <li>This operation supports synchronously embedding an invisible watermark into a piece of Chinese or English text, ensuring that the reading experience and the semantics of the original content remain unchanged.</li>
+     * <li>The text must be passed in Base64 encoding. The maximum size of the decoded UTF-8 bytes is 64 KiB.</li>
+     * <li>If the text length is less than 256 bytes, it may be returned as-is due to insufficient embedding positions. In this case, <code>Watermarked=false</code>.</li>
+     * <li>Custom watermark content is not accepted. The watermark payload is a fixed tracing identifier on the server side.</li>
+     * <li>Only Chinese and English are supported. Other languages will result in a <code>TextWatermarkUnsupportedLanguage</code> error.</li>
+     * <li>All inputs and outputs are Base64-encoded UTF-8 text, and the server validates UTF-8 validity.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Synchronously embeds an invisible watermark into Chinese or English text while preserving semantics and readability.</p>
+     * 
+     * @param request EmbedTextWatermarkRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return EmbedTextWatermarkResponse
+     */
+    public EmbedTextWatermarkResponse embedTextWatermarkWithOptions(EmbedTextWatermarkRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.content)) {
+            query.put("Content", request.content);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "EmbedTextWatermark"),
+            new TeaPair("version", "2026-05-11"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new EmbedTextWatermarkResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <h2>Request instructions</h2>
+     * <ul>
+     * <li>This operation supports synchronously embedding an invisible watermark into a piece of Chinese or English text, ensuring that the reading experience and the semantics of the original content remain unchanged.</li>
+     * <li>The text must be passed in Base64 encoding. The maximum size of the decoded UTF-8 bytes is 64 KiB.</li>
+     * <li>If the text length is less than 256 bytes, it may be returned as-is due to insufficient embedding positions. In this case, <code>Watermarked=false</code>.</li>
+     * <li>Custom watermark content is not accepted. The watermark payload is a fixed tracing identifier on the server side.</li>
+     * <li>Only Chinese and English are supported. Other languages will result in a <code>TextWatermarkUnsupportedLanguage</code> error.</li>
+     * <li>All inputs and outputs are Base64-encoded UTF-8 text, and the server validates UTF-8 validity.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Synchronously embeds an invisible watermark into Chinese or English text while preserving semantics and readability.</p>
+     * 
+     * @param request EmbedTextWatermarkRequest
+     * @return EmbedTextWatermarkResponse
+     */
+    public EmbedTextWatermarkResponse embedTextWatermark(EmbedTextWatermarkRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.embedTextWatermarkWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <h2>Request description</h2>
+     * <ul>
+     * <li>This operation synchronously detects whether a piece of text contains an invisible text watermark embedded by this service and provides detailed hierarchical hit information.</li>
+     * <li>Supported languages are Chinese and English. Other languages return a <code>TextWatermarkUnsupportedLanguage</code> error.</li>
+     * <li>All text input parameters must be submitted in Base64-encoded UTF-8 format, and the decoded raw byte size must not exceed 260 KiB.</li>
+     * <li>The watermark content is generated by the server and cannot be customized.</li>
+     * <li>The extraction process may take a long time, especially for large texts close to the size limit. Set a reasonable timeout period for the client.</li>
+     * <li>If <code>Detected</code> is <code>false</code> and the request is successful, no watermark is detected. This differs from a failure caused by a service exception.</li>
+     * <li>The optional parameter <code>FromStart</code> specifies whether to start scanning from the beginning of the text. The default value is <code>false</code>. The <code>IncludePoints</code> parameter specifies whether to return specific hit point details. By default, hit point details are not returned.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Synchronously detects whether text contains an invisible text watermark for a specified account and provides hit details.</p>
+     * 
+     * @param request ExtractTextWatermarkRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ExtractTextWatermarkResponse
+     */
+    public ExtractTextWatermarkResponse extractTextWatermarkWithOptions(ExtractTextWatermarkRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.fromStart)) {
+            query.put("FromStart", request.fromStart);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.includePoints)) {
+            query.put("IncludePoints", request.includePoints);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.text)) {
+            query.put("Text", request.text);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ExtractTextWatermark"),
+            new TeaPair("version", "2026-05-11"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ExtractTextWatermarkResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <h2>Request description</h2>
+     * <ul>
+     * <li>This operation synchronously detects whether a piece of text contains an invisible text watermark embedded by this service and provides detailed hierarchical hit information.</li>
+     * <li>Supported languages are Chinese and English. Other languages return a <code>TextWatermarkUnsupportedLanguage</code> error.</li>
+     * <li>All text input parameters must be submitted in Base64-encoded UTF-8 format, and the decoded raw byte size must not exceed 260 KiB.</li>
+     * <li>The watermark content is generated by the server and cannot be customized.</li>
+     * <li>The extraction process may take a long time, especially for large texts close to the size limit. Set a reasonable timeout period for the client.</li>
+     * <li>If <code>Detected</code> is <code>false</code> and the request is successful, no watermark is detected. This differs from a failure caused by a service exception.</li>
+     * <li>The optional parameter <code>FromStart</code> specifies whether to start scanning from the beginning of the text. The default value is <code>false</code>. The <code>IncludePoints</code> parameter specifies whether to return specific hit point details. By default, hit point details are not returned.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Synchronously detects whether text contains an invisible text watermark for a specified account and provides hit details.</p>
+     * 
+     * @param request ExtractTextWatermarkRequest
+     * @return ExtractTextWatermarkResponse
+     */
+    public ExtractTextWatermarkResponse extractTextWatermark(ExtractTextWatermarkRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.extractTextWatermarkWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <h2>Request description</h2>
+     * <ul>
+     * <li>This operation queries the status and final results of a node created by calling <code>CreateC2paSignTask</code> or <code>CreateC2paBucketSignTask</code>.</li>
+     * <li>It supports querying signing nodes for images, videos, and multiple audio formats such as FLAC, M4A, MP3, and WAV.</li>
+     * <li>For <code>BUCKET</code> nodes, intermediate statistics information is not provided when the node is in the <code>PROCESSING</code>, <code>PAUSING</code>, <code>PAUSED</code>, or <code>CANCELING</code> state. Complete statistics information and the report location are returned only after the node enters the <code>SUCCEEDED</code> or <code>CANCELED</code> state.</li>
+     * <li>A valid <code>TaskId</code> must be provided for the query. This ID must be the value returned when the node was created. Standard UUID formats and node IDs compatible with legacy decimal formats are supported.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the status and results of a single-file or OSS bucket batch C2PA signing task.</p>
      * 
      * @param request GetC2paSignResultRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1266,14 +1590,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This operation queries the status and final results of tasks created by invoking CreateC2paSignTask or CreateC2paBucketSignTask.</li>
-     * <li>You can query signing tasks for images, videos, and various audio formats such as FLAC, M4A, MP3, and WAV.</li>
-     * <li>For BUCKET tasks, intermediate statistics information is not provided when the task is in the PROCESSING, PAUSING, PAUSED, or CANCELING state. Complete statistics information and the report location are returned only after the task enters the SUCCEEDED or CANCELED state.</li>
-     * <li>You must provide a valid TaskId when querying. The ID must be the value returned when the task was created. Standard UUID formats are supported and compatible with legacy decimal task IDs.</li>
+     * <li>This operation queries the status and final results of a node created by calling <code>CreateC2paSignTask</code> or <code>CreateC2paBucketSignTask</code>.</li>
+     * <li>It supports querying signing nodes for images, videos, and multiple audio formats such as FLAC, M4A, MP3, and WAV.</li>
+     * <li>For <code>BUCKET</code> nodes, intermediate statistics information is not provided when the node is in the <code>PROCESSING</code>, <code>PAUSING</code>, <code>PAUSED</code>, or <code>CANCELING</code> state. Complete statistics information and the report location are returned only after the node enters the <code>SUCCEEDED</code> or <code>CANCELED</code> state.</li>
+     * <li>A valid <code>TaskId</code> must be provided for the query. This ID must be the value returned when the node was created. Standard UUID formats and node IDs compatible with legacy decimal formats are supported.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the status and results of a single-file or OSS Bucket batch C2PA signing task.</p>
+     * <p>Queries the status and results of a single-file or OSS bucket batch C2PA signing task.</p>
      * 
      * @param request GetC2paSignResultRequest
      * @return GetC2paSignResultResponse
@@ -1613,10 +1937,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
+     * <h2>Request description</h2>
      * <ul>
      * <li>You can call this operation to query the execution status and result of an asynchronous video generation task created by calling <code>CreateVideoTask</code>.</li>
-     * <li>Poll the task at an interval of 2 to 5 seconds until the task status changes to <code>succeeded</code> or <code>failed</code>.</li>
+     * <li>Poll the task status at an interval of 2 to 5 seconds until the task status changes to <code>succeeded</code> or <code>failed</code>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -1652,10 +1976,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
+     * <h2>Request description</h2>
      * <ul>
      * <li>You can call this operation to query the execution status and result of an asynchronous video generation task created by calling <code>CreateVideoTask</code>.</li>
-     * <li>Poll the task at an interval of 2 to 5 seconds until the task status changes to <code>succeeded</code> or <code>failed</code>.</li>
+     * <li>Poll the task status at an interval of 2 to 5 seconds until the task status changes to <code>succeeded</code> or <code>failed</code>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -1803,10 +2127,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the status and result of a merged task submitted by the CreateWatermarkSignTask operation. Returns the current processing stage, such as watermark embedding or C2PA signing, and the URL of the final output.</p>
+     * <p>Queries the status and result of a merged task submitted by CreateWatermarkSignTask, and returns the current processing stage (watermark embedding or C2PA signing) and the URL of the final output.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the task result of the merged node for invisible watermark embedding and C2PA signing.</p>
+     * <p>Queries the task result of a merged node for invisible watermark embedding and C2PA signing.</p>
      * 
      * @param request GetWatermarkSignTaskResultRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1842,10 +2166,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the status and result of a merged task submitted by the CreateWatermarkSignTask operation. Returns the current processing stage, such as watermark embedding or C2PA signing, and the URL of the final output.</p>
+     * <p>Queries the status and result of a merged task submitted by CreateWatermarkSignTask, and returns the current processing stage (watermark embedding or C2PA signing) and the URL of the final output.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the task result of the merged node for invisible watermark embedding and C2PA signing.</p>
+     * <p>Queries the task result of a merged node for invisible watermark embedding and C2PA signing.</p>
      * 
      * @param request GetWatermarkSignTaskResultRequest
      * @return GetWatermarkSignTaskResultResponse
@@ -1857,18 +2181,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>This operation pauses a batch trusted signing parent task for a bucket that is owned and still controllable by the currently authenticated account.</li>
-     * <li>The paused state is persisted to the database and remains effective after a service restart.</li>
-     * <li>If no files have been submitted to the trusted signing service, the task directly enters the <code>PAUSED</code> state. If submitted files exist, the task first enters the <code>PAUSING</code> state, stops scanning and new submissions, and continues to query the actual results of those files. After all results converge, the task enters the <code>PAUSED</code> state.</li>
-     * <li>Pausing does not interrupt an in-progress individual OSS or trusted signing service invoke, nor does it revoke signatures or metering that have already been completed.</li>
-     * <li>Invoking this operation repeatedly on a task that is already in the <code>PAUSING</code> or <code>PAUSED</code> state is idempotent and succeeds.</li>
+     * <li>This operation pauses the parent batch trusted signing task for a bucket that is owned and controlled by the current authenticated account.</li>
+     * <li>The paused state is persisted to the database and remains valid after a service restart.</li>
+     * <li>If no files have been submitted to the trusted signing service, the task directly enters the <code>PAUSED</code> state. If files have been submitted, the task first enters the <code>PAUSING</code> state, stops scanning and submitting new files, and continues to query the actual results of these files. After all queries converge, the task enters the <code>PAUSED</code> state.</li>
+     * <li>Pausing the task does not interrupt ongoing individual OSS or trusted signing service invocations, nor does it revoke completed signatures or metering.</li>
+     * <li>If you invoke this operation repeatedly for a task that is already in the <code>PAUSING</code> or <code>PAUSED</code> state, the operation is idempotent and succeeds.</li>
      * <li>Tasks in the <code>SUCCEEDED</code>, <code>FAILED</code>, <code>CANCELING</code>, or <code>CANCELED</code> state cannot be paused.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Pauses a batch C2PA trusted signing task for a specified OSS bucket.</p>
+     * <p>Pauses the batch C2PA trusted signing task for a specified OSS bucket.</p>
      * 
      * @param request PauseC2paBucketSignTaskRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1900,18 +2224,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>This operation pauses a batch trusted signing parent task for a bucket that is owned and still controllable by the currently authenticated account.</li>
-     * <li>The paused state is persisted to the database and remains effective after a service restart.</li>
-     * <li>If no files have been submitted to the trusted signing service, the task directly enters the <code>PAUSED</code> state. If submitted files exist, the task first enters the <code>PAUSING</code> state, stops scanning and new submissions, and continues to query the actual results of those files. After all results converge, the task enters the <code>PAUSED</code> state.</li>
-     * <li>Pausing does not interrupt an in-progress individual OSS or trusted signing service invoke, nor does it revoke signatures or metering that have already been completed.</li>
-     * <li>Invoking this operation repeatedly on a task that is already in the <code>PAUSING</code> or <code>PAUSED</code> state is idempotent and succeeds.</li>
+     * <li>This operation pauses the parent batch trusted signing task for a bucket that is owned and controlled by the current authenticated account.</li>
+     * <li>The paused state is persisted to the database and remains valid after a service restart.</li>
+     * <li>If no files have been submitted to the trusted signing service, the task directly enters the <code>PAUSED</code> state. If files have been submitted, the task first enters the <code>PAUSING</code> state, stops scanning and submitting new files, and continues to query the actual results of these files. After all queries converge, the task enters the <code>PAUSED</code> state.</li>
+     * <li>Pausing the task does not interrupt ongoing individual OSS or trusted signing service invocations, nor does it revoke completed signatures or metering.</li>
+     * <li>If you invoke this operation repeatedly for a task that is already in the <code>PAUSING</code> or <code>PAUSED</code> state, the operation is idempotent and succeeds.</li>
      * <li>Tasks in the <code>SUCCEEDED</code>, <code>FAILED</code>, <code>CANCELING</code>, or <code>CANCELED</code> state cannot be paused.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Pauses a batch C2PA trusted signing task for a specified OSS bucket.</p>
+     * <p>Pauses the batch C2PA trusted signing task for a specified OSS bucket.</p>
      * 
      * @param request PauseC2paBucketSignTaskRequest
      * @return PauseC2paBucketSignTaskResponse
@@ -1923,18 +2247,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>This operation resumes a Bucket batch trusted signing parent task owned by the currently authenticated account.</li>
-     * <li>After resumption, the task continues execution from the saved scan cursor and per-file stage. It does not rebuild the object list or resubmit trusted signing service tasks that have already been persisted.</li>
-     * <li>This operation supports resuming from the <code>PAUSED</code> or <code>PAUSING</code> state. For tasks already in the <code>PROCESSING</code> state, repeated calls are idempotent and succeed.</li>
-     * <li>If the task was previously auto-paused due to failures in shared dependencies such as user OSS, internal OSS, or the trusted signing service, the pause error recorded on the parent task is cleared upon resumption. If the dependencies have not yet recovered, the task may enter the <code>PAUSING</code> or <code>PAUSED</code> state again with a new reason recorded.</li>
-     * <li>Before resuming a task that was paused due to permission issues, restore the OSS permissions of <code>AliyunServiceRoleForAIDeepSign</code> for the source prefix and output prefix. Otherwise, the task will be auto-paused again.</li>
+     * <li>This operation resumes a batch trusted signing parent task for a bucket owned by the current authenticated account.</li>
+     * <li>After resumption, the task continues from the saved scan cursor and file-by-file stage. It does not rebuild the object inventory or resubmit persisted trusted signing service tasks.</li>
+     * <li>This operation supports resumption from the <code>PAUSED</code> or <code>PAUSING</code> state. Repeated calls for tasks already in the <code>PROCESSING</code> state are idempotent and succeed.</li>
+     * <li>If the task was previously auto-paused due to shared dependency failures such as user OSS, internal OSS, or the trusted signing service, the pause errors recorded on the parent task are cleared upon resumption. If the dependencies remain unresolved, the task may re-enter the <code>PAUSING</code> or <code>PAUSED</code> state and record a new cause.</li>
+     * <li>Before resuming a task paused due to permission issues, restore the OSS permissions of <code>AliyunServiceRoleForAIDeepSign</code> for the source and output prefixes. Otherwise, the task will be auto-paused again.</li>
      * <li>Tasks in the <code>SUCCEEDED</code>, <code>FAILED</code>, <code>CANCELING</code>, or <code>CANCELED</code> state cannot be resumed.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Resumes a paused or pausing OSS Bucket batch C2PA trusted signing task.</p>
+     * <p>Resumes a paused or pausing batch C2PA trusted signing task for an OSS bucket.</p>
      * 
      * @param request ResumeC2paBucketSignTaskRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1966,18 +2290,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>This operation resumes a Bucket batch trusted signing parent task owned by the currently authenticated account.</li>
-     * <li>After resumption, the task continues execution from the saved scan cursor and per-file stage. It does not rebuild the object list or resubmit trusted signing service tasks that have already been persisted.</li>
-     * <li>This operation supports resuming from the <code>PAUSED</code> or <code>PAUSING</code> state. For tasks already in the <code>PROCESSING</code> state, repeated calls are idempotent and succeed.</li>
-     * <li>If the task was previously auto-paused due to failures in shared dependencies such as user OSS, internal OSS, or the trusted signing service, the pause error recorded on the parent task is cleared upon resumption. If the dependencies have not yet recovered, the task may enter the <code>PAUSING</code> or <code>PAUSED</code> state again with a new reason recorded.</li>
-     * <li>Before resuming a task that was paused due to permission issues, restore the OSS permissions of <code>AliyunServiceRoleForAIDeepSign</code> for the source prefix and output prefix. Otherwise, the task will be auto-paused again.</li>
+     * <li>This operation resumes a batch trusted signing parent task for a bucket owned by the current authenticated account.</li>
+     * <li>After resumption, the task continues from the saved scan cursor and file-by-file stage. It does not rebuild the object inventory or resubmit persisted trusted signing service tasks.</li>
+     * <li>This operation supports resumption from the <code>PAUSED</code> or <code>PAUSING</code> state. Repeated calls for tasks already in the <code>PROCESSING</code> state are idempotent and succeed.</li>
+     * <li>If the task was previously auto-paused due to shared dependency failures such as user OSS, internal OSS, or the trusted signing service, the pause errors recorded on the parent task are cleared upon resumption. If the dependencies remain unresolved, the task may re-enter the <code>PAUSING</code> or <code>PAUSED</code> state and record a new cause.</li>
+     * <li>Before resuming a task paused due to permission issues, restore the OSS permissions of <code>AliyunServiceRoleForAIDeepSign</code> for the source and output prefixes. Otherwise, the task will be auto-paused again.</li>
      * <li>Tasks in the <code>SUCCEEDED</code>, <code>FAILED</code>, <code>CANCELING</code>, or <code>CANCELED</code> state cannot be resumed.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Resumes a paused or pausing OSS Bucket batch C2PA trusted signing task.</p>
+     * <p>Resumes a paused or pausing batch C2PA trusted signing task for an OSS bucket.</p>
      * 
      * @param request ResumeC2paBucketSignTaskRequest
      * @return ResumeC2paBucketSignTaskResponse
