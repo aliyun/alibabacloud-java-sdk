@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class GetExportTransferFileRecordsResultResponseBody extends TeaModel {
     /**
-     * <p>Indicates whether the export task is completed.</p>
+     * <p>Indicates whether the export task is complete.</p>
      */
     @NameInMap("IsCompleted")
     public Boolean isCompleted;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The unique identifier of the API request.</p>
      * 
      * <strong>example:</strong>
      * <p>A87DBB05-653A-5E4B-B72B-5F4A1E07****</p>

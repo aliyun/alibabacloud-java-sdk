@@ -11,7 +11,7 @@ public class DescribeClientEventsResponseBody extends TeaModel {
     public java.util.List<DescribeClientEventsResponseBodyEvents> events;
 
     /**
-     * <p>The pagination token for the next query. If NextToken is empty, no more results exist.</p>
+     * <p>The token used to start the next query. An empty NextToken indicates that no more results are available.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAV3MpHK1AP0pfERHZN5pu6nmB7qrRFJ8vmttjxPL****</p>
@@ -29,7 +29,7 @@ public class DescribeClientEventsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of entries.</p>
+     * <p>The total count.</p>
      * 
      * <strong>example:</strong>
      * <p>15</p>
@@ -76,7 +76,7 @@ public class DescribeClientEventsResponseBody extends TeaModel {
 
     public static class DescribeClientEventsResponseBodyEventsTerminalInfo extends TeaModel {
         /**
-         * <p>The terminal device model.</p>
+         * <p>The terminal device type.</p>
          * 
          * <strong>example:</strong>
          * <p>wuying_mac_x86_64</p>
@@ -135,7 +135,7 @@ public class DescribeClientEventsResponseBody extends TeaModel {
 
     public static class DescribeClientEventsResponseBodyEvents extends TeaModel {
         /**
-         * <p>The Alibaba Cloud account associated with the event.</p>
+         * <p>The information about the Alibaba Cloud account associated with the event.</p>
          * 
          * <strong>example:</strong>
          * <p>112259558861****</p>
@@ -144,7 +144,7 @@ public class DescribeClientEventsResponseBody extends TeaModel {
         public String aliUid;
 
         /**
-         * <p>The number of bytes received. Unit: bytes.</p>
+         * <p>The number of received bytes. Unit: bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>8665</p>
@@ -153,13 +153,31 @@ public class DescribeClientEventsResponseBody extends TeaModel {
         public String bytesReceived;
 
         /**
-         * <p>The number of bytes sent. Unit: bytes.</p>
+         * <p>The number of sent bytes. Unit: bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>2345</p>
          */
         @NameInMap("BytesSend")
         public String bytesSend;
+
+        /**
+         * <p>The Chinese name of the city to which the client IP address belongs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>北京市</p>
+         */
+        @NameInMap("City")
+        public String city;
+
+        /**
+         * <p>The English name of the city to which the client IP address belongs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Beijing</p>
+         */
+        @NameInMap("CityEn")
+        public String cityEn;
 
         /**
          * <p>The client IP address.</p>
@@ -198,7 +216,7 @@ public class DescribeClientEventsResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The cloud computer pool ID.</p>
+         * <p>The ID of the cloud desktop group.</p>
          * 
          * <strong>example:</strong>
          * <p>dg-kadkdfaf****</p>
@@ -207,7 +225,7 @@ public class DescribeClientEventsResponseBody extends TeaModel {
         public String desktopGroupId;
 
         /**
-         * <p>The cloud computer pool name.</p>
+         * <p>The name of the cloud desktop group.</p>
          * 
          * <strong>example:</strong>
          * <p>testName</p>
@@ -216,7 +234,7 @@ public class DescribeClientEventsResponseBody extends TeaModel {
         public String desktopGroupName;
 
         /**
-         * <p>The cloud computer ID.</p>
+         * <p>The ID of the cloud desktop.</p>
          * 
          * <strong>example:</strong>
          * <p>ecd-8fupvkhg0aayu****</p>
@@ -225,7 +243,7 @@ public class DescribeClientEventsResponseBody extends TeaModel {
         public String desktopId;
 
         /**
-         * <p>The IP address of the cloud computer.</p>
+         * <p>The IP address of the cloud desktop.</p>
          * 
          * <strong>example:</strong>
          * <p>10.10.XX.XX</p>
@@ -234,16 +252,16 @@ public class DescribeClientEventsResponseBody extends TeaModel {
         public String desktopIp;
 
         /**
-         * <p>The name of the cloud computer.</p>
+         * <p>The name of the cloud desktop.</p>
          * 
          * <strong>example:</strong>
-         * <p>Finance cloud computer</p>
+         * <p>Finance Department Cloud Desktop</p>
          */
         @NameInMap("DesktopName")
         public String desktopName;
 
         /**
-         * <p>The directory ID to which the cloud computer belongs.</p>
+         * <p>The ID of the directory to which the cloud desktop belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou+dir-bh77qa8nmjot4****</p>
@@ -261,7 +279,7 @@ public class DescribeClientEventsResponseBody extends TeaModel {
         public String directoryType;
 
         /**
-         * <p>The logon user information, which is a Resource Access Management (RAM) user ID or AD username.</p>
+         * <p>The logon user information, which is the Resource Access Management (RAM) user ID or the Active Directory (AD) username.</p>
          * 
          * <strong>example:</strong>
          * <p>28961708130834****</p>
@@ -279,7 +297,7 @@ public class DescribeClientEventsResponseBody extends TeaModel {
         public String eventId;
 
         /**
-         * <p>The time when the event occurred. The time is in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format (UTC).</p>
+         * <p>The time when the event occurred. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-11-30T06:32:31Z</p>
@@ -297,7 +315,7 @@ public class DescribeClientEventsResponseBody extends TeaModel {
         public String eventType;
 
         /**
-         * <p>The ID of the office network to which the cloud computer belongs.</p>
+         * <p>The ID of the office network to which the cloud desktop belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou+dir-bh77qa8nmjot4****</p>
@@ -309,7 +327,7 @@ public class DescribeClientEventsResponseBody extends TeaModel {
          * <p>The name of the office network.</p>
          * 
          * <strong>example:</strong>
-         * <p>R&amp;D office network</p>
+         * <p>R&amp;D Department Office Network</p>
          */
         @NameInMap("OfficeSiteName")
         public String officeSiteName;
@@ -333,9 +351,9 @@ public class DescribeClientEventsResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The status of the event action. This field typically appears in <code>DESKTOP_DISCONNECT</code> and <code>GET_CONNECTION_TICKET</code> events. Valid values:</p>
+         * <p>The status of the event action. This field is generally included in <code>DESKTOP_DISCONNECT</code> and <code>GET_CONNECTION_TICKET</code> events. Valid values:</p>
          * <ul>
-         * <li>200: success.</li>
+         * <li>200: Success.</li>
          * <li>A failure message, such as FailedToGetConnectionTicket.</li>
          * </ul>
          * 
@@ -378,6 +396,22 @@ public class DescribeClientEventsResponseBody extends TeaModel {
         }
         public String getBytesSend() {
             return this.bytesSend;
+        }
+
+        public DescribeClientEventsResponseBodyEvents setCity(String city) {
+            this.city = city;
+            return this;
+        }
+        public String getCity() {
+            return this.city;
+        }
+
+        public DescribeClientEventsResponseBodyEvents setCityEn(String cityEn) {
+            this.cityEn = cityEn;
+            return this;
+        }
+        public String getCityEn() {
+            return this.cityEn;
         }
 
         public DescribeClientEventsResponseBodyEvents setClientIp(String clientIp) {

@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.aliyun</groupId>
   <artifactId>ecd20200930</artifactId>
-  <version>5.13.0</version>
+  <version>5.13.1</version>
   <packaging>jar</packaging>
   <name>ecd20200930</name>
   <description>Alibaba Cloud ecd (20200930) SDK for Java
@@ -66,7 +66,7 @@
     <dependency>
       <groupId>com.aliyun</groupId>
       <artifactId>alibabacloud-gateway-pop</artifactId>
-      <version>0.1.7</version>
+      <version>0.1.8</version>
     </dependency>
   </dependencies>
   <build>

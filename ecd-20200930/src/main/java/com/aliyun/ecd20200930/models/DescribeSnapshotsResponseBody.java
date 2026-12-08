@@ -14,7 +14,7 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>51592A88-0F2C-55E6-AD2C-2AD9C10D****</p>
@@ -23,7 +23,7 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The collection of snapshot information.</p>
+     * <p>The snapshot list.</p>
      */
     @NameInMap("Snapshots")
     public java.util.List<DescribeSnapshotsResponseBodySnapshots> snapshots;
@@ -78,7 +78,7 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
         public String creator;
 
         /**
-         * <p>The time when the snapshot was deleted. The time is displayed in UTC and follows the ISO 8601 standard in the <code>yyyy-mm-ddthh:mm:ssz</code> format.
+         * <p>The time when the snapshot was created. The time is displayed in UTC and follows the ISO 8601 standard in the <code>yyyy-mm-ddthh:mm:ssz</code> format.
          * <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a></p>
          * 
          * <strong>example:</strong>
@@ -88,7 +88,7 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
         public String deletionTime;
 
         /**
-         * <p>The description of the snapshot.</p>
+         * <p>The snapshot description.</p>
          * 
          * <strong>example:</strong>
          * <p>testDescription</p>
@@ -115,7 +115,7 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
         public String desktopName;
 
         /**
-         * <p>The status of the cloud desktop.</p>
+         * <p>The cloud desktop status.</p>
          * 
          * <strong>example:</strong>
          * <p>Running</p>
@@ -150,6 +150,12 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
         @NameInMap("EnvType")
         public String envType;
 
+        /**
+         * <p>The ID of the cloud desktop.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>jvs-8kunwolqj6bwc****</p>
+         */
         @NameInMap("JvsId")
         public String jvsId;
 
@@ -163,7 +169,7 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
         public String osType;
 
         /**
-         * <p>The progress of the snapshot creation. Unit: %.</p>
+         * <p>The snapshot creation progress. Unit: %.</p>
          * 
          * <strong>example:</strong>
          * <p>100%</p>
@@ -181,9 +187,9 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
         public String protocolType;
 
         /**
-         * <p>The remaining time required to complete the snapshot creation. Unit: seconds.</p>
+         * <p>The remaining time required to create the snapshot. Unit: seconds.</p>
          * <blockquote>
-         * <p>If <code>Status</code> is <code>PROGRESSING</code>, a <code>RemainTime</code> value of <code>-1</code> indicates that the remaining time is being calculated.</p>
+         * <p>If <code>Status</code> is <code>PROGRESSING</code>, a value of <code>-1</code> for <code>RemainTime</code> indicates that the remaining time is being calculated.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -193,7 +199,7 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
         public Integer remainTime;
 
         /**
-         * <p>The ID of the restore point.</p>
+         * <p>The restore point ID.</p>
          * 
          * <strong>example:</strong>
          * <p>rp-btgmaa20wkcju****</p>
@@ -202,7 +208,7 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
         public String restorePointId;
 
         /**
-         * <p>The name of the restore point.</p>
+         * <p>The restore point name.</p>
          * 
          * <strong>example:</strong>
          * <p>Data cloud disk backup</p>
@@ -220,7 +226,7 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
         public String snapshotId;
 
         /**
-         * <p>The name of the snapshot.</p>
+         * <p>The snapshot name.</p>
          * 
          * <strong>example:</strong>
          * <p>testSnapshotName</p>
@@ -229,7 +235,7 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
         public String snapshotName;
 
         /**
-         * <p>The creation type of the snapshot.</p>
+         * <p>The snapshot creation type.</p>
          * 
          * <strong>example:</strong>
          * <p>USER</p>
@@ -247,7 +253,7 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
         public String sourceDiskSize;
 
         /**
-         * <p>The type of the source cloud disk.</p>
+         * <p>The source cloud disk type.</p>
          * 
          * <strong>example:</strong>
          * <p>SYSTEM</p>
@@ -256,7 +262,7 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
         public String sourceDiskType;
 
         /**
-         * <p>The status of the snapshot.</p>
+         * <p>The snapshot status.</p>
          * 
          * <strong>example:</strong>
          * <p>ACCOMPLISHED</p>
@@ -265,7 +271,7 @@ public class DescribeSnapshotsResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>Specifies whether cloud disk encryption is enabled.</p>
+         * <p>Indicates whether cloud disk encryption is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>

@@ -8706,7 +8706,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the operation logs of end users, including events such as cloud computer startup, shutdown, and session disconnection.</p>
+     * <p>Queries the operation logs of end users, including events such as starting and stopping cloud desktops, and disconnecting sessions.</p>
      * 
      * @param request DescribeClientEventsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8802,7 +8802,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the operation logs of end users, including events such as cloud computer startup, shutdown, and session disconnection.</p>
+     * <p>Queries the operation logs of end users, including events such as starting and stopping cloud desktops, and disconnecting sessions.</p>
      * 
      * @param request DescribeClientEventsRequest
      * @return DescribeClientEventsResponse
@@ -13930,7 +13930,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the snapshot list and details of a cloud desktop.</p>
+     * <p>Queries a list of snapshots and snapshot details for a cloud desktop.</p>
      * 
      * @param request DescribeSnapshotsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -14014,7 +14014,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the snapshot list and details of a cloud desktop.</p>
+     * <p>Queries a list of snapshots and snapshot details for a cloud desktop.</p>
      * 
      * @param request DescribeSnapshotsRequest
      * @return DescribeSnapshotsResponse
@@ -14506,7 +14506,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the Object Storage Service (OSS) paths associated with a specified user.</p>
+     * <p>Queries the Object Storage Service (OSS) path associated with a specified user.</p>
      * 
      * @param request DescribeUserOssPathRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -14538,7 +14538,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the Object Storage Service (OSS) paths associated with a specified user.</p>
+     * <p>Queries the Object Storage Service (OSS) path associated with a specified user.</p>
      * 
      * @param request DescribeUserOssPathRequest
      * @return DescribeUserOssPathResponse
