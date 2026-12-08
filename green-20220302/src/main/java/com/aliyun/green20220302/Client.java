@@ -1693,7 +1693,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the detection results of the enhanced audio moderation.</p>
+     * <p>Retrieves the detection results of the enhanced audio moderation service.</p>
      * 
      * @param request VoiceModerationResultRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1729,7 +1729,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the detection results of the enhanced audio moderation.</p>
+     * <p>Retrieves the detection results of the enhanced audio moderation service.</p>
      * 
      * @param request VoiceModerationResultRequest
      * @return VoiceModerationResultResponse

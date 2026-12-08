@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class MultiModalAsyncCancelRequest extends TeaModel {
     /**
-     * <p>The moderation service type. Valid values:
+     * <p>The type of the moderation service. Valid values:
      * audio_stream_security_check</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class MultiModalAsyncCancelRequest extends TeaModel {
     public String service;
 
     /**
-     * <p>The parameter set required for the moderation service, in JSON string format.</p>
+     * <p>The set of parameters required by the moderation service, in JSON string format.</p>
      * <p>taskId: required. The task ID.</p>
      * 
      * <strong>example:</strong>

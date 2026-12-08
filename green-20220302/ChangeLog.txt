@@ -1,3 +1,7 @@
+2026-12-08 Version: 3.7.1
+- Update API VoiceModerationResult: add response parameters Body.Data.AudioSummarys.
+
+
 2026-11-30 Version: 3.7.0
 - Support API MultiModalAsyncCancel.
 
