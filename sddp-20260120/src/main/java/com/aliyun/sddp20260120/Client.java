@@ -483,6 +483,102 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Retrieves audit risk rules by using paging and returns rule information, alerting statistics, and handling statuses. You can filter results by rule name, rule categorization, instance, or risk level.</p>
+     * 
+     * @param request ListAuditRiskRulesRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListAuditRiskRulesResponse
+     */
+    public ListAuditRiskRulesResponse listAuditRiskRulesWithOptions(ListAuditRiskRulesRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.alarmSource)) {
+            query.put("AlarmSource", request.alarmSource);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.currentPage)) {
+            query.put("CurrentPage", request.currentPage);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.handleEndTime)) {
+            query.put("HandleEndTime", request.handleEndTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.handleStartTime)) {
+            query.put("HandleStartTime", request.handleStartTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.handleStatus)) {
+            query.put("HandleStatus", request.handleStatus);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
+            query.put("InstanceId", request.instanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("PageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.productCode)) {
+            query.put("ProductCode", request.productCode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.ruleCategoryId)) {
+            query.put("RuleCategoryId", request.ruleCategoryId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.ruleCategoryIds)) {
+            query.put("RuleCategoryIds", request.ruleCategoryIds);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.ruleId)) {
+            query.put("RuleId", request.ruleId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.ruleName)) {
+            query.put("RuleName", request.ruleName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.warnLevel)) {
+            query.put("WarnLevel", request.warnLevel);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.warnLevelName)) {
+            query.put("WarnLevelName", request.warnLevelName);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListAuditRiskRules"),
+            new TeaPair("version", "2026-01-20"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListAuditRiskRulesResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Retrieves audit risk rules by using paging and returns rule information, alerting statistics, and handling statuses. You can filter results by rule name, rule categorization, instance, or risk level.</p>
+     * 
+     * @param request ListAuditRiskRulesRequest
+     * @return ListAuditRiskRulesResponse
+     */
+    public ListAuditRiskRulesResponse listAuditRiskRules(ListAuditRiskRulesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listAuditRiskRulesWithOptions(request, runtime);
+    }
+
+    /**
      * <b>description</b> :
      * <p>Performs a paging query for the columns in a data table and the detection results. If both DataAssetSourceId and InstanceName are specified, DataAssetSourceId takes precedence. In PostgreSQL and Oracle scenarios, you can use the schema.table format for TableName and pass the corresponding EngineType. To query the execution status of column encryption, call ListDataMaskingColumns.
      * To be compatible with historical detection results, if the specified template has no first-screen results and is not filtered by sensitivity level or detection model, the results may fall back to the built-in general detection results. If strict template attribution is required, use the level or model conditions within the template for verification.
