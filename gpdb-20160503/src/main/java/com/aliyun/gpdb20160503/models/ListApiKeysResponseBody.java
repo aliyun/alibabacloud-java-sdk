@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListApiKeysResponseBody extends TeaModel {
     /**
-     * <p>The list of API keys.</p>
+     * <p>The list of plans.</p>
      */
     @NameInMap("Items")
     public java.util.List<ListApiKeysResponseBodyItems> items;
 
     /**
-     * <p>The maximum number of records to return in this query.</p>
+     * <p>The maximum number of records to return for the current request.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -20,7 +20,7 @@ public class ListApiKeysResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token for the next page in a paged query.</p>
+     * <p>The start token for the next paging query.</p>
      * 
      * <strong>example:</strong>
      * <p>caeba0bbb2be03f84eb48b699f0a4883</p>
@@ -93,7 +93,7 @@ public class ListApiKeysResponseBody extends TeaModel {
 
     public static class ListApiKeysResponseBodyItemsAuthServices extends TeaModel {
         /**
-         * <p>The service IDs.</p>
+         * <p>The service ID.</p>
          * 
          * <strong>example:</strong>
          * <p>agdb-xxxxxx</p>
@@ -140,7 +140,7 @@ public class ListApiKeysResponseBody extends TeaModel {
 
     public static class ListApiKeysResponseBodyItems extends TeaModel {
         /**
-         * <p>The service IDs.</p>
+         * <p>The service ID.</p>
          */
         @NameInMap("AuthServices")
         public java.util.List<ListApiKeysResponseBodyItemsAuthServices> authServices;
@@ -155,7 +155,7 @@ public class ListApiKeysResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The description of the API key.</p>
+         * <p>The plugin description.</p>
          * 
          * <strong>example:</strong>
          * <p>my first api key</p>

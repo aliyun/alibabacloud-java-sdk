@@ -4,48 +4,123 @@ package com.aliyun.gpdb20160503.models;
 import com.aliyun.tea.*;
 
 public class ColumnMetadata extends TeaModel {
+    /**
+     * <p>The default value.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>&quot;example&quot;::text</p>
+     */
     @NameInMap("ColumnDefault")
     public String columnDefault;
 
+    /**
+     * <p>The column description.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Sample column comment</p>
+     */
     @NameInMap("Comment")
     public String comment;
 
+    /**
+     * <p>The data type.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>text</p>
+     */
     @NameInMap("DataType")
     public String dataType;
 
+    /**
+     * <p>Indicates whether the column is case-sensitive.</p>
+     */
     @NameInMap("IsCaseSensitive")
     public Boolean isCaseSensitive;
 
+    /**
+     * <p>Indicates whether the column stores currency values.</p>
+     */
     @NameInMap("IsCurrency")
     public Boolean isCurrency;
 
+    /**
+     * <p>Indicates whether the column is a primary key.</p>
+     */
     @NameInMap("IsPrimaryKey")
     public Boolean isPrimaryKey;
 
+    /**
+     * <p>Indicates whether the column is signed.</p>
+     */
     @NameInMap("IsSigned")
     public Boolean isSigned;
 
+    /**
+     * <p>The maximum character length.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>255</p>
+     */
     @NameInMap("MaxLength")
     public Integer maxLength;
 
+    /**
+     * <p>The column name.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>content</p>
+     */
     @NameInMap("Name")
     public String name;
 
+    /**
+     * <p>Indicates whether NULL values are allowed.</p>
+     */
     @NameInMap("Nullable")
     public Boolean nullable;
 
+    /**
+     * <p>The column precision, which indicates the total number of digits in the integer and fractional parts of a decimal number.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>10</p>
+     */
     @NameInMap("Precision")
     public Integer precision;
 
+    /**
+     * <p>The column scale, which indicates the number of digits in the fractional part of a decimal number.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>2</p>
+     */
     @NameInMap("Scale")
     public Integer scale;
 
+    /**
+     * <p>The schema name.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>ns1</p>
+     */
     @NameInMap("SchemaName")
     public String schemaName;
 
+    /**
+     * <p>The table name.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>dc1</p>
+     */
     @NameInMap("TableName")
     public String tableName;
 
+    /**
+     * <p>The name of the base data type used by the column.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>text</p>
+     */
     @NameInMap("UdtName")
     public String udtName;
 

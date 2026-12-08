@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class SwitchDBInstanceNetTypeRequest extends TeaModel {
     /**
-     * <p>The prefix of the custom endpoint.</p>
+     * <p>The prefix of the custom endpoint:</p>
      * <ul>
-     * <li>The prefix can contain lowercase letters, digits, and hyphens (-) and must start with a lowercase letter.</li>
-     * <li>The prefix can be up to 30 characters in length.</li>
+     * <li>It consists of lowercase letters, digits, and hyphens, and must start with a letter.</li>
+     * <li>It can be up to 30 characters in length.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -21,7 +21,7 @@ public class SwitchDBInstanceNetTypeRequest extends TeaModel {
     /**
      * <p>The instance ID.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2361776.html">DescribeDBInstances</a> operation to query the information about all AnalyticDB for PostgreSQL instances within a region, including instance IDs.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2361776.html">DescribeDBInstances</a> operation to query the details of all AnalyticDB for PostgreSQL instances in a specified region, including the instance ID.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

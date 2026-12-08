@@ -17,7 +17,7 @@ public class QueryKnowledgeBasesContentRequest extends TeaModel {
     /**
      * <p>The instance ID.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> operation to query the details of all AnalyticDB for PostgreSQL instances in a region, including instance IDs.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> operation to query the details of all AnalyticDB for PostgreSQL instances in a specific region, including the instance IDs.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -60,11 +60,11 @@ public class QueryKnowledgeBasesContentRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The reranking factor. If this parameter is not empty, the vector retrieval results are reranked. Valid values: 1 &lt; RerankFactor &lt;= 5.</p>
+     * <p>The reranking factor. If this value is not empty, the vector retrieve results are reranked. Valid values: 1 &lt; RerankFactor &lt;= 5.</p>
      * <blockquote>
      * <ul>
      * <li>Reranking is slow when document chunks are sparse.</li>
-     * <li>The recommended reranking count (TopK × Factor, rounded up) should not exceed 50.</li>
+     * <li>We recommend that the number of reranked items (TopK × Factor, rounded up) does not exceed 50.</li>
      * </ul>
      * </blockquote>
      * 
@@ -75,20 +75,20 @@ public class QueryKnowledgeBasesContentRequest extends TeaModel {
     public Double rerankFactor;
 
     /**
-     * <p>The reranking model parameters for performing an additional reranking on the overall results after multi-channel merging.</p>
+     * <p>The reranking model parameters used to rerank the merged multi-channel results.</p>
      */
     @NameInMap("RerankModel")
     public QueryKnowledgeBasesContentRequestRerankModel rerankModel;
 
     /**
-     * <p>The information about the multiple collections to retrieve.</p>
+     * <p>The information about multiple collections to be retrieved.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("SourceCollection")
     public java.util.List<QueryKnowledgeBasesContentRequestSourceCollection> sourceCollection;
 
     /**
-     * <p>The number of top results to return after multi-channel recall merging.</p>
+     * <p>The number of top results to return after the multi-channel recall results are merged.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -183,7 +183,7 @@ public class QueryKnowledgeBasesContentRequest extends TeaModel {
 
     public static class QueryKnowledgeBasesContentRequestMergeMethodArgsRrf extends TeaModel {
         /**
-         * <p>The k constant in the scoring algorithm <code>1/(k+rank_i)</code>. The value must be a positive integer greater than 1.</p>
+         * <p>The constant k in the score calculation formula 1/(k+rank_i). The value must be a positive integer greater than 1.</p>
          * 
          * <strong>example:</strong>
          * <p>60</p>
@@ -266,7 +266,7 @@ public class QueryKnowledgeBasesContentRequest extends TeaModel {
 
     public static class QueryKnowledgeBasesContentRequestRerankModel extends TeaModel {
         /**
-         * <p>This parameter can be set when RerankModel.Name is set to qwen3-rerank. Specifies a custom ranking task type description that guides the model to adopt different ranking strategies.</p>
+         * <p>This parameter can be set when RerankModel.Name is set to qwen3-rerank. Adds a custom sorting task type description. This parameter guides the model to adopt different sorting strategies.</p>
          * 
          * <strong>example:</strong>
          * <p>Given a web search query, retrieve relevant passages that answer the query</p>
@@ -275,7 +275,7 @@ public class QueryKnowledgeBasesContentRequest extends TeaModel {
         public String instruct;
 
         /**
-         * <p>The reranking model name. Valid values: qwen3-rerank, gte-rerank-v2.</p>
+         * <p>The name of the reranking model. Valid values: qwen3-rerank and gte-rerank-v2.</p>
          * 
          * <strong>example:</strong>
          * <p>qwen3-rerank</p>
@@ -333,7 +333,7 @@ public class QueryKnowledgeBasesContentRequest extends TeaModel {
 
     public static class QueryKnowledgeBasesContentRequestSourceCollectionQueryParamsRerankModel extends TeaModel {
         /**
-         * <p>This parameter can be set when RerankModel.Name is set to qwen3-rerank. Specifies a custom ranking task type description that guides the model to adopt different ranking strategies.</p>
+         * <p>This parameter can be set when RerankModel.Name is set to qwen3-rerank. Adds a custom sorting task type description. This parameter guides the model to adopt different sorting strategies.</p>
          * 
          * <strong>example:</strong>
          * <p>Given a web search query, retrieve relevant passages that answer the query</p>
@@ -342,7 +342,7 @@ public class QueryKnowledgeBasesContentRequest extends TeaModel {
         public String instruct;
 
         /**
-         * <p>The reranking model name. Valid values: qwen3-rerank, gte-rerank-v2.</p>
+         * <p>The name of the reranking model. Valid values: qwen3-rerank and gte-rerank-v2.</p>
          * 
          * <strong>example:</strong>
          * <p>qwen3-rerank</p>
@@ -350,6 +350,12 @@ public class QueryKnowledgeBasesContentRequest extends TeaModel {
         @NameInMap("Name")
         public String name;
 
+        /**
+         * <p>The metadata fields that participate in reranking. Separate multiple fields with commas (,). By default, only the document content (content) is used for reranking. The field names must be defined in the metadata of the collection.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>title</p>
+         */
         @NameInMap("RerankMetadataFields")
         public String rerankMetadataFields;
 
@@ -386,15 +392,15 @@ public class QueryKnowledgeBasesContentRequest extends TeaModel {
 
     public static class QueryKnowledgeBasesContentRequestSourceCollectionQueryParams extends TeaModel {
         /**
-         * <p>The filter conditions for the data to query, in SQL WHERE clause format. This is an expression that returns a Boolean value (true or false). Conditions can be simple comparison operators such as equal to (=), not equal to (&lt;&gt; or !=), greater than (&gt;), less than (&lt;), greater than or equal to (&gt;=), or less than or equal to (&lt;=). Conditions can also be more complex expressions combined with logical operators (AND, OR, NOT), as well as conditions using the IN, BETWEEN, and LIKE keywords.</p>
+         * <p>The filter condition for the data to be queried, in the SQL WHERE clause format. This is an expression that returns a Boolean value (true or false). The condition can be a simple comparison operator, such as equal to (=), not equal to (&lt;&gt; or !=), greater than (&gt;), less than (&lt;), greater than or equal to (&gt;=), or less than or equal to (&lt;=). It can also be a more complex expression that combines logical operators (AND, OR, NOT), or a condition that uses keywords such as IN, BETWEEN, and LIKE.</p>
          * <blockquote>
          * <ul>
-         * <li>For detailed syntax, refer to: <a href="https://www.postgresqltutorial.com/postgresql-tutorial/postgresql-where/">https://www.postgresqltutorial.com/postgresql-tutorial/postgresql-where/</a></li>
+         * <li>For detailed syntax, refer to <a href="https://www.postgresqltutorial.com/postgresql-tutorial/postgresql-where/">https://www.postgresqltutorial.com/postgresql-tutorial/postgresql-where/</a>.</li>
          * </ul>
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>id = \&quot;llm-52tvykqt6u67iw73_j6ovptwjk7_file_6ce3da1f7e69495d9f491f2180c86973_11967297\&quot;</p>
+         * <p>id = &quot;llm-52tvykqt6u67iw73_j6ovptwjk7_file_6ce3da1f7e69495d9f491f2180c86973_11967297&quot;</p>
          */
         @NameInMap("Filter")
         public String filter;
@@ -415,12 +421,12 @@ public class QueryKnowledgeBasesContentRequest extends TeaModel {
         public QueryKnowledgeBasesContentRequestSourceCollectionQueryParamsGraphSearchArgs graphSearchArgs;
 
         /**
-         * <p>The multi-channel recall algorithm. Default value: empty (scores from dense vectors and full-text retrieval are directly compared and sorted).</p>
+         * <p>The multi-channel recall algorithm. Default value: empty, which means the scores of dense vectors and full-text retrieve are directly compared and reranked.</p>
          * <p>Valid values:</p>
          * <ul>
-         * <li>RRF: Reciprocal rank fusion. A parameter k controls the fusion effect. For more information, see the HybridSearchArgs configuration.</li>
-         * <li>Weight: Weighted ranking. Parameters control the score weights of vector retrieval and full-text retrieval results before sorting. For more information, see the HybridSearchArgs configuration.</li>
-         * <li>Cascaded: Full-text retrieval is performed first, followed by vector retrieval on the full-text retrieval results.</li>
+         * <li>RRF: Reciprocal Rank Fusion. A parameter k is used to control the fusion effect. For more information, see the HybridSearchArgs configuration.</li>
+         * <li>Weight: Weighted reranking. Parameters are used to control the score weights of vectors and full-text retrieve before reranking. For more information, see the HybridSearchArgs configuration.</li>
+         * <li>Cascaded: full-text retrieve is performed first, followed by vector retrieve based on the full-text retrieve results.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -430,9 +436,9 @@ public class QueryKnowledgeBasesContentRequest extends TeaModel {
         public String hybridSearch;
 
         /**
-         * <p>The algorithm parameters for multi-channel recall. RRF and Weight are supported. HybridPathsSetting specifies the recall paths: dense vectors (dense), sparse vectors (sparse), and full-text retrieval (fulltext). If this value is empty, dense vectors (dense) and full-text retrieval (fulltext) are used by default.</p>
+         * <p>The algorithm parameters for multi-channel recall. RRF and Weight are supported. You can use HybridPathsSetting to specify the recall of dense vectors, sparse vectors, and full-text retrieve. If this value is empty, dense vectors and full-text retrieve are recalled by default.</p>
          * <ul>
-         * <li>RRF: The k constant in the scoring algorithm <code>1/(k+rank_i)</code>. The value must be a positive integer greater than 1. Format:</li>
+         * <li>RRF: Specifies the constant k in the score calculation formula <code>1/(k+rank_i)</code>. The value must be a positive integer greater than 1. Format:</li>
          * </ul>
          * <pre><code>{
          *   &quot;HybridPathsSetting&quot;: {
@@ -445,8 +451,8 @@ public class QueryKnowledgeBasesContentRequest extends TeaModel {
          * </code></pre>
          * <ul>
          * <li>Weight: <ul>
-         * <li>Dual-path recall (without specifying HybridPathsSetting, only specifying alpha):<ul>
-         * <li>Formula: alpha * dense_score + (1-alpha) * fulltext_score. The alpha parameter specifies the score weight between dense vectors and full-text retrieval. Valid values: 0 to 1, where 0 indicates full-text retrieval only and 1 indicates dense vectors only:</li>
+         * <li>Dual-channel recall (HybridPathsSetting is not specified, and only alpha is specified):<ul>
+         * <li>Calculation formula: alpha * dense_score + (1-alpha) * fulltext_score. The alpha parameter represents the retrieve score weight of dense vectors and full-text retrieve. Valid values: 0 to 1. A value of 0 indicates full-text retrieve only, and a value of 1 indicates dense vectors only. Format:</li>
          * </ul>
          * </li>
          * </ul>
@@ -459,8 +465,8 @@ public class QueryKnowledgeBasesContentRequest extends TeaModel {
          * }
          * </code></pre>
          * <ul>
-         * <li>Three-path recall pattern:<ul>
-         * <li>Formula: normalized_dense * dense_score + normalized_sparse * sparse_score + normalized_fulltext * fulltext_score. The dense, sparse, and fulltext parameters represent the weights for dense vectors, sparse vectors, and full-text retrieval respectively. Valid values: greater than or equal to 0. The system automatically applies normalization to the weights to 0 to 1 (normalized_x = x / (dense + sparse + fulltext)).</li>
+         * <li>Triple-channel recall pattern:<ul>
+         * <li>Calculation formula: normalized_dense * dense_score + normalized_sparse * sparse_score + normalized_fulltext * fulltext_score. The dense, sparse, and fulltext parameters represent the weights of dense vectors, sparse vectors, and full-text retrieve, respectively. Valid values: greater than or equal to 0. The system automatically performs normalization of the weights to 0 to 1 (that is, normalized_x = x / (dense + sparse + fulltext)). Format:</li>
          * </ul>
          * </li>
          * </ul>
@@ -475,6 +481,9 @@ public class QueryKnowledgeBasesContentRequest extends TeaModel {
          *   }
          * }
          * </code></pre>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;RRF&quot;:{&quot;k&quot;:60}}</p>
          */
         @NameInMap("HybridSearchArgs")
         public java.util.Map<String, ?> hybridSearchArgs;
@@ -483,8 +492,8 @@ public class QueryKnowledgeBasesContentRequest extends TeaModel {
          * <p>The method used to build the vector index. Valid values:</p>
          * <ul>
          * <li>l2: Euclidean distance.</li>
-         * <li>ip: inner product distance.</li>
-         * <li>cosine: cosine similarity.</li>
+         * <li>ip: Dot product (inner product) distance.</li>
+         * <li>cosine: Cosine similarity.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -494,7 +503,7 @@ public class QueryKnowledgeBasesContentRequest extends TeaModel {
         public String metrics;
 
         /**
-         * <p>The offset for paged query. Used for paging through results.</p>
+         * <p>The offset used for paging in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -503,8 +512,8 @@ public class QueryKnowledgeBasesContentRequest extends TeaModel {
         public Integer offset;
 
         /**
-         * <p>The field used for sorting. Default value: empty.</p>
-         * <p>The field must belong to metadata or a default field in the table, such as id. Supported formats:</p>
+         * <p>The field based on which the results are sorted. Default value: empty.</p>
+         * <p>The field must belong to metadata or be a default field in the table, such as id. Supported formats:</p>
          * <p>A single field, such as chunk_id.
          * Multiple fields separated by commas, such as block_id, chunk_id.
          * Descending order, such as block_id DESC, chunk_id DESC.</p>
@@ -516,23 +525,26 @@ public class QueryKnowledgeBasesContentRequest extends TeaModel {
         public String orderBy;
 
         /**
-         * <p>The recall window. If this value is not empty, additional context is returned for the retrieval results. The format is a two-element array: List&lt;A, B&gt;, where -10 &lt;= A &lt;= 0 and 0 &lt;= B &lt;= 10.</p>
+         * <p>The recall window. If this value is not empty, the context of the retrieval results is additionally returned. The value must be an array of two elements in the List&lt;A, B&gt; format, where -10 &lt;= A &lt;= 0 and 0 &lt;= B &lt;= 10.</p>
          * <blockquote>
          * <ul>
-         * <li>Use this parameter when document chunks are too granular and retrieval may lose context information.</li>
-         * <li>Reranking takes priority over windowing. Reranking is performed first, followed by windowing.</li>
+         * <li>We recommend that you use this parameter when document chunks are too small and retrieval may lose context information.</li>
+         * <li>Reranking takes precedence over windowing. That is, reranking is performed before windowing.</li>
          * </ul>
          * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>[0,0]</p>
          */
         @NameInMap("RecallWindow")
         public java.util.List<Long> recallWindow;
 
         /**
-         * <p>The reranking factor. If this parameter is not empty, the vector retrieval results are reranked. Valid values: 1 &lt; RerankFactor &lt;= 5.</p>
+         * <p>The reranking factor. If this value is not empty, the vector retrieve results are reranked. Valid values: 1 &lt; RerankFactor &lt;= 5.</p>
          * <blockquote>
          * <ul>
          * <li>Reranking is slow when document chunks are sparse.</li>
-         * <li>The recommended reranking count (TopK × Factor, rounded up) should not exceed 50.</li>
+         * <li>We recommend that the number of reranked items (TopK × Factor, rounded up) does not exceed 50.</li>
          * </ul>
          * </blockquote>
          * 
@@ -558,7 +570,7 @@ public class QueryKnowledgeBasesContentRequest extends TeaModel {
         public Long topK;
 
         /**
-         * <p>Specifies whether to use full-text retrieval (dual-path recall). Default value: false, which indicates that only vector retrieval is used.</p>
+         * <p>Specifies whether to use full-text retrieve (dual-channel recall). Default value: false, which indicates that only vector retrieve is used.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -679,9 +691,9 @@ public class QueryKnowledgeBasesContentRequest extends TeaModel {
 
     public static class QueryKnowledgeBasesContentRequestSourceCollection extends TeaModel {
         /**
-         * <p>The document collection name.</p>
+         * <p>The name of the document collection.</p>
          * <blockquote>
-         * <p>Created by the <a href="https://help.aliyun.com/document_detail/2618448.html">CreateDocumentCollection</a> operation. You can call the <a href="https://help.aliyun.com/document_detail/2618452.html">ListDocumentCollections</a> operation to view existing document collections.</p>
+         * <p>The document collection is created by calling the <a href="https://help.aliyun.com/document_detail/2618448.html">CreateDocumentCollection</a> operation. You can call the <a href="https://help.aliyun.com/document_detail/2618452.html">ListDocumentCollections</a> operation to view the created document collections.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -694,7 +706,7 @@ public class QueryKnowledgeBasesContentRequest extends TeaModel {
         /**
          * <p>The namespace.</p>
          * <blockquote>
-         * <p>You can create a namespace by calling the <a href="https://help.aliyun.com/document_detail/2401495.html">CreateNamespace</a> operation and view the list by calling the <a href="https://help.aliyun.com/document_detail/2401502.html">ListNamespaces</a> operation.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/2401495.html">CreateNamespace</a> operation to create a namespace and call the <a href="https://help.aliyun.com/document_detail/2401502.html">ListNamespaces</a> operation to view the namespace list.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -706,7 +718,7 @@ public class QueryKnowledgeBasesContentRequest extends TeaModel {
         /**
          * <p>The password for the namespace.</p>
          * <blockquote>
-         * <p>This value is specified by the <a href="https://help.aliyun.com/document_detail/2401495.html">CreateNamespace</a> operation.</p>
+         * <p>This value is specified when you call the <a href="https://help.aliyun.com/document_detail/2401495.html">CreateNamespace</a> operation.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -717,7 +729,7 @@ public class QueryKnowledgeBasesContentRequest extends TeaModel {
         public String namespacePassword;
 
         /**
-         * <p>The filter conditions for the data to query, in SQL WHERE clause format.</p>
+         * <p>The filter condition for the data, in the SQL WHERE clause format.</p>
          */
         @NameInMap("QueryParams")
         public QueryKnowledgeBasesContentRequestSourceCollectionQueryParams queryParams;

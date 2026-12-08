@@ -17,7 +17,7 @@ public class DescribeUserEncryptionKeyListRequest extends TeaModel {
      * <p>The number of KMS keys to return on each page. Default value: 10.</p>
      * 
      * <strong>example:</strong>
-     * <p>30</p>
+     * <p>10</p>
      */
     @NameInMap("PageSize")
     public String pageSize;
@@ -27,7 +27,7 @@ public class DescribeUserEncryptionKeyListRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>cn-hangzhou</p>
+     * <p>ap-southeast-1</p>
      */
     @NameInMap("RegionId")
     public String regionId;

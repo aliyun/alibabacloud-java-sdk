@@ -23,7 +23,7 @@ public class DescribeNamespaceResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The name of the namespace.</p>
+     * <p>The namespace.</p>
      * 
      * <strong>example:</strong>
      * <p>mynamespace</p>
@@ -32,13 +32,16 @@ public class DescribeNamespaceResponseBody extends TeaModel {
     public String namespace;
 
     /**
-     * <p>The queried namespace.</p>
+     * <p>The namespace information.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;key&quot;:&quot;{}&quot;}</p>
      */
     @NameInMap("NamespaceInfo")
     public java.util.Map<String, String> namespaceInfo;
 
     /**
-     * <p>The region ID of the instance.</p>
+     * <p>The region ID.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -56,10 +59,10 @@ public class DescribeNamespaceResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>The API execution status. Valid values:</p>
      * <ul>
-     * <li><strong>success</strong></li>
-     * <li><strong>fail</strong></li>
+     * <li><strong>success</strong>: The execution succeeded.</li>
+     * <li><strong>fail</strong>: The execution failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

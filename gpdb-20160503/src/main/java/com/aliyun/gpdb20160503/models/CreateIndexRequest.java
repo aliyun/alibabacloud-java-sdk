@@ -39,7 +39,7 @@ public class CreateIndexRequest extends TeaModel {
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>{&quot;b-tree&quot;:{&quot;fillFactor&quot;:90}} or {&quot;gin&quot;:{&quot;fastUpdate&quot;:false}}</p>
+     * <p>{&quot;b-tree&quot;:{&quot;fillFactor&quot;:90}} 或者 {&quot;gin&quot;:{&quot;fastUpdate&quot;:false}}</p>
      */
     @NameInMap("IndexConfig")
     public String indexConfig;

@@ -7,7 +7,7 @@ public class DeleteExtensionRequest extends TeaModel {
     /**
      * <p>The instance ID.</p>
      * <blockquote>
-     * <p> You can call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> operation to query the IDs of all AnalyticDB for PostgreSQL instances in a specific region.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> operation to query the IDs of all AnalyticDB for PostgreSQL instances in the specified region.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -18,7 +18,7 @@ public class DeleteExtensionRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The name of the database.</p>
+     * <p>The name of the database in the instance.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -28,7 +28,7 @@ public class DeleteExtensionRequest extends TeaModel {
     public String DBNames;
 
     /**
-     * <p>The name of the extension.</p>
+     * <p>The name of the plug-in.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

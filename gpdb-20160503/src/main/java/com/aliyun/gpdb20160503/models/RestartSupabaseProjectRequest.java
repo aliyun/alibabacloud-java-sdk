@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RestartSupabaseProjectRequest extends TeaModel {
     /**
-     * <p>The Supabase project ID.</p>
+     * <p>The ID of the Supabase project.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class RestartSupabaseProjectRequest extends TeaModel {
     public String projectId;
 
     /**
-     * <p>The region ID. Specifies the region in which to query or perform the operation.</p>
+     * <p>The region ID. Specifies the region for the query or operation.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>

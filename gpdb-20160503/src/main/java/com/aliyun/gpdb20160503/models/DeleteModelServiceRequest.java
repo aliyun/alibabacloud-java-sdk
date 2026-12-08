@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteModelServiceRequest extends TeaModel {
     /**
-     * <p>The cluster ID.</p>
+     * <p>The instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class DeleteModelServiceRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The ID of the model service to be deleted.</p>
+     * <p>The ID of the model service to delete.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

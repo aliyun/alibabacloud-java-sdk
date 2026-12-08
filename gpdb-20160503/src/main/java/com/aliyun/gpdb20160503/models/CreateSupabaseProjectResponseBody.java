@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateSupabaseProjectResponseBody extends TeaModel {
     /**
-     * <p>The associated order ID.</p>
+     * <p>The ID of the associated order.</p>
      * 
      * <strong>example:</strong>
      * <p>278880417310796</p>

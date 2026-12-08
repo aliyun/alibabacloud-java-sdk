@@ -5,11 +5,10 @@ import com.aliyun.tea.*;
 
 public class ModifySupabaseAutoScalePolicyRequest extends TeaModel {
     /**
-     * <p>Specifies whether to enable <strong>auto start/stop</strong>.</p>
-     * <p>Valid values:</p>
+     * <p>Specifies whether to enable <strong>automatic start and stop</strong>. Valid values:</p>
      * <ul>
-     * <li>true: Enabled. After this feature is enabled, Supabase automatically pauses and resumes based on traffic conditions.</li>
-     * <li>false: Disabled. After this feature is disabled, the auto start/stop feature of Supabase is turned off.</li>
+     * <li>true: Enabled. After this feature is enabled, Supabase automatically pauses and resumes based on traffic.</li>
+     * <li>false: Disabled. After this feature is disabled, the automatic start and stop feature for Supabase is turned off.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -20,7 +19,7 @@ public class ModifySupabaseAutoScalePolicyRequest extends TeaModel {
     public Boolean autoScale;
 
     /**
-     * <p>The idle time before auto stop, in hours.</p>
+     * <p>The idle time for automatic start and stop, in hours.</p>
      * 
      * <strong>example:</strong>
      * <p>0.5</p>
@@ -29,7 +28,7 @@ public class ModifySupabaseAutoScalePolicyRequest extends TeaModel {
     public String idleTimeHours;
 
     /**
-     * <p>The ID of the Supabase project. You can obtain the workspace ID from the Supabase page in the console.</p>
+     * <p>The ID of the Supabase project. You can log on to the Supabase page in the console to obtain the workspace ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

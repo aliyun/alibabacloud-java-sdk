@@ -58,7 +58,7 @@ public class ListAINodePoolsResponseBody extends TeaModel {
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>bound</p>
+         * <p>bound：表示已绑定。</p>
          */
         @NameInMap("BindStatus")
         public String bindStatus;

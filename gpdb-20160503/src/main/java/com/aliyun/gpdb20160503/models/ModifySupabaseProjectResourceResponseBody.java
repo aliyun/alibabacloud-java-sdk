@@ -8,7 +8,7 @@ public class ModifySupabaseProjectResourceResponseBody extends TeaModel {
      * <p>The order ID.</p>
      * 
      * <strong>example:</strong>
-     * <hr>
+     * <p>123456789</p>
      */
     @NameInMap("OrderId")
     public String orderId;

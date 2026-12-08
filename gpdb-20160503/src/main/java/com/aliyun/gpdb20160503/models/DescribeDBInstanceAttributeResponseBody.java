@@ -153,6 +153,15 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         @NameInMap("DeployMode")
         public String deployMode;
 
+        /**
+         * <p>实例磁盘告警阈值，百分比字符串；未配置时为空。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>80%</p>
+         */
+        @NameInMap("DiskNotifyThreshold")
+        public String diskNotifyThreshold;
+
         @NameInMap("EncryptionKey")
         public String encryptionKey;
 
@@ -183,6 +192,15 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         @NameInMap("InstanceSpec")
         public String instanceSpec;
 
+        /**
+         * <p>实例类型：main表示主实例，readonly表示只读实例</p>
+         * 
+         * <strong>example:</strong>
+         * <p>readonly</p>
+         */
+        @NameInMap("InstanceType")
+        public String instanceType;
+
         @NameInMap("LockMode")
         public String lockMode;
 
@@ -200,6 +218,15 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
 
         @NameInMap("MasterCU")
         public Integer masterCU;
+
+        /**
+         * <p>master磁盘锁定阈值，百分比字符串；未配置时为空。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>95%</p>
+         */
+        @NameInMap("MasterDiskLockThreshold")
+        public String masterDiskLockThreshold;
 
         @NameInMap("MasterNodeNum")
         public Integer masterNodeNum;
@@ -224,6 +251,15 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
 
         @NameInMap("Port")
         public String port;
+
+        /**
+         * <p>主实例ID；当前实例为主实例时为空</p>
+         * 
+         * <strong>example:</strong>
+         * <p>gp-2ze3iph733ou550t7</p>
+         */
+        @NameInMap("PrimaryDBInstanceId")
+        public String primaryDBInstanceId;
 
         @NameInMap("ProdType")
         public String prodType;
@@ -254,6 +290,15 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
 
         @NameInMap("SegmentCounts")
         public Integer segmentCounts;
+
+        /**
+         * <p>segment磁盘锁定阈值，百分比字符串；未配置时为空。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>95%</p>
+         */
+        @NameInMap("SegmentDiskLockThreshold")
+        public String segmentDiskLockThreshold;
 
         @NameInMap("ServerlessMode")
         public String serverlessMode;
@@ -478,6 +523,14 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
             return this.deployMode;
         }
 
+        public DescribeDBInstanceAttributeResponseBodyItemsDBInstanceAttribute setDiskNotifyThreshold(String diskNotifyThreshold) {
+            this.diskNotifyThreshold = diskNotifyThreshold;
+            return this;
+        }
+        public String getDiskNotifyThreshold() {
+            return this.diskNotifyThreshold;
+        }
+
         public DescribeDBInstanceAttributeResponseBodyItemsDBInstanceAttribute setEncryptionKey(String encryptionKey) {
             this.encryptionKey = encryptionKey;
             return this;
@@ -558,6 +611,14 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
             return this.instanceSpec;
         }
 
+        public DescribeDBInstanceAttributeResponseBodyItemsDBInstanceAttribute setInstanceType(String instanceType) {
+            this.instanceType = instanceType;
+            return this;
+        }
+        public String getInstanceType() {
+            return this.instanceType;
+        }
+
         public DescribeDBInstanceAttributeResponseBodyItemsDBInstanceAttribute setLockMode(String lockMode) {
             this.lockMode = lockMode;
             return this;
@@ -604,6 +665,14 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         }
         public Integer getMasterCU() {
             return this.masterCU;
+        }
+
+        public DescribeDBInstanceAttributeResponseBodyItemsDBInstanceAttribute setMasterDiskLockThreshold(String masterDiskLockThreshold) {
+            this.masterDiskLockThreshold = masterDiskLockThreshold;
+            return this;
+        }
+        public String getMasterDiskLockThreshold() {
+            return this.masterDiskLockThreshold;
         }
 
         public DescribeDBInstanceAttributeResponseBodyItemsDBInstanceAttribute setMasterNodeNum(Integer masterNodeNum) {
@@ -668,6 +737,14 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         }
         public String getPort() {
             return this.port;
+        }
+
+        public DescribeDBInstanceAttributeResponseBodyItemsDBInstanceAttribute setPrimaryDBInstanceId(String primaryDBInstanceId) {
+            this.primaryDBInstanceId = primaryDBInstanceId;
+            return this;
+        }
+        public String getPrimaryDBInstanceId() {
+            return this.primaryDBInstanceId;
         }
 
         public DescribeDBInstanceAttributeResponseBodyItemsDBInstanceAttribute setProdType(String prodType) {
@@ -748,6 +825,14 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         }
         public Integer getSegmentCounts() {
             return this.segmentCounts;
+        }
+
+        public DescribeDBInstanceAttributeResponseBodyItemsDBInstanceAttribute setSegmentDiskLockThreshold(String segmentDiskLockThreshold) {
+            this.segmentDiskLockThreshold = segmentDiskLockThreshold;
+            return this;
+        }
+        public String getSegmentDiskLockThreshold() {
+            return this.segmentDiskLockThreshold;
         }
 
         public DescribeDBInstanceAttributeResponseBodyItemsDBInstanceAttribute setServerlessMode(String serverlessMode) {

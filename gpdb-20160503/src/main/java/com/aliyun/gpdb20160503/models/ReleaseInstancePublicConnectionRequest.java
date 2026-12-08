@@ -12,7 +12,7 @@ public class ReleaseInstancePublicConnectionRequest extends TeaModel {
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>primary</p>
+     * <p>Intranet</p>
      */
     @NameInMap("AddressType")
     public String addressType;

@@ -11,7 +11,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
     public java.util.List<ListWorkspacesResponseBodyItems> items;
 
     /**
-     * <p>The maximum number of entries to return. Default value: 10.</p>
+     * <p>The maximum number of entries to return for this request. Default value: 10.</p>
      * 
      * <strong>example:</strong>
      * <p>50</p>
@@ -20,7 +20,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token for the next query.</p>
+     * <p>The token used to start the next query.</p>
      * 
      * <strong>example:</strong>
      * <p>caeba0bbb2be03f84eb48b699f0a****</p>
@@ -38,7 +38,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of records on the current page.</p>
+     * <p>The number of entries on the current page.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -56,7 +56,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of records.</p>
+     * <p>The total number of entries.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -279,21 +279,64 @@ public class ListWorkspacesResponseBody extends TeaModel {
     }
 
     public static class ListWorkspacesResponseBodyItemsServicesComponents extends TeaModel {
+        /**
+         * <p>The creation time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-03-09T02:26:48Z</p>
+         */
         @NameInMap("CreateTime")
         public String createTime;
 
+        /**
+         * <p>The compute resources.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
+         */
         @NameInMap("Cu")
         public String cu;
 
+        /**
+         * <p>Specifies whether release protection is enabled.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>True</p>
+         */
         @NameInMap("DeletionProtection")
         public Boolean deletionProtection;
 
+        /**
+         * <p>The service component status. Valid values:</p>
+         * <ul>
+         * <li>creating: The component is being created.</li>
+         * <li>active: The component is running.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
         @NameInMap("Status")
         public String status;
 
+        /**
+         * <p>The component ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sas-xxxx</p>
+         */
         @NameInMap("componentId")
         public String componentId;
 
+        /**
+         * <p>The component type. Valid values:</p>
+         * <ul>
+         * <li>game</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>game</p>
+         */
         @NameInMap("componentType")
         public String componentType;
 
@@ -353,6 +396,9 @@ public class ListWorkspacesResponseBody extends TeaModel {
     }
 
     public static class ListWorkspacesResponseBodyItemsServices extends TeaModel {
+        /**
+         * <p>The list of service components.</p>
+         */
         @NameInMap("Components")
         public java.util.List<ListWorkspacesResponseBodyItemsServicesComponents> components;
 
@@ -366,7 +412,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The compute resource.</p>
+         * <p>The compute resources.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -374,6 +420,12 @@ public class ListWorkspacesResponseBody extends TeaModel {
         @NameInMap("Cu")
         public String cu;
 
+        /**
+         * <p>Specifies whether release protection is enabled.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
         @NameInMap("DeletionProtection")
         public Boolean deletionProtection;
 
@@ -387,15 +439,15 @@ public class ListWorkspacesResponseBody extends TeaModel {
         public String expireTime;
 
         /**
-         * <p>The billing type. Valid values:</p>
+         * <p>The billing method. Valid values:</p>
          * <ul>
-         * <li><strong>POSTPAY</strong>: pay-as-you-go.</li>
-         * <li><strong>PREPAY</strong>: subscription.</li>
+         * <li><strong>POSTPAY</strong>: pay-as-you-go</li>
+         * <li><strong>PREPAY</strong>: subscription</li>
          * </ul>
          * <blockquote>
          * <ul>
-         * <li>If this parameter is not specified, the default value is pay-as-you-go.</li>
-         * <li>In subscription billing mode, a discount is available when you purchase a duration of one year or longer. Select the billing type as needed.</li>
+         * <li>If this parameter is not specified, the pay-as-you-go billing method is used by default.</li>
+         * <li>In subscription mode, a discount is provided when you purchase a subscription for one year or longer. Select a billing method based on your business requirements.</li>
          * </ul>
          * </blockquote>
          * 
@@ -555,7 +607,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
 
     public static class ListWorkspacesResponseBodyItems extends TeaModel {
         /**
-         * <p>The list of API keys for the workspace.</p>
+         * <p>The list of API keys in the workspace.</p>
          */
         @NameInMap("Apikeys")
         public java.util.List<ListWorkspacesResponseBodyItemsApikeys> apikeys;
@@ -587,7 +639,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
         /**
          * <p>The workspace name.</p>
          * <ul>
-         * <li>Maximum length: 50.</li>
+         * <li>Maximum length: 50 characters.</li>
          * <li>Must be unique.</li>
          * <li>Special characters are not allowed.</li>
          * </ul>

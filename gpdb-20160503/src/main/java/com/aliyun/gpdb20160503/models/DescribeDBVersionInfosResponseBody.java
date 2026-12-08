@@ -14,7 +14,7 @@ public class DescribeDBVersionInfosResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The queried minor versions.</p>
+     * <p>The data structure.</p>
      */
     @NameInMap("VersionDetails")
     public DescribeDBVersionInfosResponseBodyVersionDetails versionDetails;
@@ -42,7 +42,7 @@ public class DescribeDBVersionInfosResponseBody extends TeaModel {
 
     public static class DescribeDBVersionInfosResponseBodyVersionDetails extends TeaModel {
         /**
-         * <p>The queried minor version information about the instance in Serverless mode.</p>
+         * <p>The kernel version information for the cloud-native mode.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;Serverless&quot;: [
@@ -72,7 +72,7 @@ public class DescribeDBVersionInfosResponseBody extends TeaModel {
         public Object serverless;
 
         /**
-         * <p>The queried minor version information about the instance in elastic storage mode.</p>
+         * <p>The kernel version information for the storage elastic mode.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;StorageElasic&quot;: [

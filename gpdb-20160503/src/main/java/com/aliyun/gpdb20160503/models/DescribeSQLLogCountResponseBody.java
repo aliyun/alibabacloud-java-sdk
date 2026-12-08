@@ -23,7 +23,7 @@ public class DescribeSQLLogCountResponseBody extends TeaModel {
     public String endTime;
 
     /**
-     * <p>The name of the instance.</p>
+     * <p>The list of returned items.</p>
      */
     @NameInMap("Items")
     public java.util.List<DescribeSQLLogCountResponseBodyItems> items;
@@ -93,7 +93,7 @@ public class DescribeSQLLogCountResponseBody extends TeaModel {
 
     public static class DescribeSQLLogCountResponseBodyItemsSeriesValues extends TeaModel {
         /**
-         * <p>The time when the audit logs were generated and the number of the audit logs.</p>
+         * <p>The list of audit log statistical points. Each element contains the generation time and count of audit logs.</p>
          */
         @NameInMap("Point")
         public java.util.List<String> point;
@@ -115,7 +115,7 @@ public class DescribeSQLLogCountResponseBody extends TeaModel {
 
     public static class DescribeSQLLogCountResponseBodyItemsSeries extends TeaModel {
         /**
-         * <p>Details of the audit logs.</p>
+         * <p>The return values.</p>
          */
         @NameInMap("Values")
         public java.util.List<DescribeSQLLogCountResponseBodyItemsSeriesValues> values;
@@ -137,7 +137,7 @@ public class DescribeSQLLogCountResponseBody extends TeaModel {
 
     public static class DescribeSQLLogCountResponseBodyItems extends TeaModel {
         /**
-         * <p>The name of the table.</p>
+         * <p>The instance name.</p>
          * 
          * <strong>example:</strong>
          * <p>gp-xxxxxxxx</p>
@@ -146,7 +146,7 @@ public class DescribeSQLLogCountResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>Details of the audit logs.</p>
+         * <p>The collection of return values.</p>
          */
         @NameInMap("Series")
         public java.util.List<DescribeSQLLogCountResponseBodyItemsSeries> series;

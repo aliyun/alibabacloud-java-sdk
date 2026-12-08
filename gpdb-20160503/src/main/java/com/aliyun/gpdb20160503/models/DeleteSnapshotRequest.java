@@ -25,7 +25,7 @@ public class DeleteSnapshotRequest extends TeaModel {
     public String projectId;
 
     /**
-     * <p>The region ID. Specifies the region in which to query or perform the operation.</p>
+     * <p>The region ID. This parameter restricts the query or operation to a specific region.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>

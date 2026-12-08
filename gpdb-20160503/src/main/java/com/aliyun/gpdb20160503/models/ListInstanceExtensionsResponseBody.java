@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListInstanceExtensionsResponseBody extends TeaModel {
     /**
-     * <p>The queried extensions.</p>
+     * <p>The extensions.</p>
      */
     @NameInMap("Items")
     public java.util.List<ListInstanceExtensionsResponseBodyItems> items;
@@ -20,7 +20,7 @@ public class ListInstanceExtensionsResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page.</p>
+     * <p>The number of entries on the current page.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -38,7 +38,7 @@ public class ListInstanceExtensionsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of entries returned.</p>
+     * <p>The total number of entries.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -111,7 +111,7 @@ public class ListInstanceExtensionsResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The extension ID.</p>
+         * <p>The ID of the extension.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -120,7 +120,7 @@ public class ListInstanceExtensionsResponseBody extends TeaModel {
         public String extensionId;
 
         /**
-         * <p>The names of the databases in which the extension is installed.</p>
+         * <p>The databases where the extension is installed.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -129,7 +129,7 @@ public class ListInstanceExtensionsResponseBody extends TeaModel {
         public String installedDatabases;
 
         /**
-         * <p>Indicates whether an instance restart is required after you install the extension for the extension to take effect.</p>
+         * <p>Specifies whether the instance must be restarted to install the extension.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>

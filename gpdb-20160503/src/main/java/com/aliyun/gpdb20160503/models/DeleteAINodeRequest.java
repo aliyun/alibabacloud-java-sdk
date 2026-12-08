@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteAINodeRequest extends TeaModel {
     /**
-     * <p>The number of AINodes to be deleted.</p>
+     * <p>The number of AI nodes to delete.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class DeleteAINodeRequest extends TeaModel {
     public Integer AINodeNum;
 
     /**
-     * <p>The ID of the AINode resource pool.</p>
+     * <p>The ID of the AI node pool.</p>
      * 
      * <strong>example:</strong>
      * <p>aipool-xxxx</p>
@@ -26,7 +26,7 @@ public class DeleteAINodeRequest extends TeaModel {
     /**
      * <p>The ID of the instance.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> operation to query the information about all AnalyticDB for PostgreSQL instances within a region, including instance IDs.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> operation to view the details of all AnalyticDB for PostgreSQL instances in the target region, including the instance ID.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -37,7 +37,7 @@ public class DeleteAINodeRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The list of AINodes to be deleted.</p>
+     * <p>The list of AI nodes to delete.</p>
      */
     @NameInMap("NodeNames")
     public java.util.List<String> nodeNames;

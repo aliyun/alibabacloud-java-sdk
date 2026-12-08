@@ -14,14 +14,14 @@ public class AddAINodeRequest extends TeaModel {
     public String AINodePoolId;
 
     /**
-     * <p>The AI node specifications.</p>
+     * <p>The node specifications of the AI nodes.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("AINodeSpecInfos")
     public java.util.List<AddAINodeRequestAINodeSpecInfos> AINodeSpecInfos;
 
     /**
-     * <p>The cluster ID.</p>
+     * <p>The instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -61,7 +61,7 @@ public class AddAINodeRequest extends TeaModel {
 
     public static class AddAINodeRequestAINodeSpecInfos extends TeaModel {
         /**
-         * <p>The number of AI nodes.</p>
+         * <p>The number of nodes.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -71,7 +71,7 @@ public class AddAINodeRequest extends TeaModel {
         public String nodeNum;
 
         /**
-         * <p>The AI node specifications.</p>
+         * <p>The node specifications.</p>
          * <pre><code>ADB.AIStandard.1
          * ADB.AIMedium.1
          * ADB.AILarge.1

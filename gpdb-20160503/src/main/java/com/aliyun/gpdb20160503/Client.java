@@ -14,6 +14,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "gpdb";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "regional";
         this._endpointMap = TeaConverter.buildMap(
             new TeaPair("cn-hangzhou", "gpdb.aliyuncs.com"),
@@ -171,13 +174,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2><a href="#"></a>Usage notes</h2>
-     * <p>This operation is used to add an AINode node.</p>
-     * <h2><a href="#qps-"></a>QPS limit</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. Exceeding the limit will trigger API rate limiting, which may impact your business. Please call the API responsibly.</p>
+     * <h2>Usage notes</h2>
+     * <p>You can call this operation to add an AI node.</p>
+     * <h2>QPS limits</h2>
+     * <p>The default QPS limit per user for this operation is 1,000 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.
+     * &lt;props=&quot;china&quot;&gt;The QPS limits in this document are for reference only. For accurate information, see <a href="https://quotas.console.aliyun.com/flow-control-products/gpdb/quotas">API rate limits</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Adds AI nodes to the cluster.</p>
+     * <p>Adds an AI node.</p>
      * 
      * @param request AddAINodeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -217,13 +221,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2><a href="#"></a>Usage notes</h2>
-     * <p>This operation is used to add an AINode node.</p>
-     * <h2><a href="#qps-"></a>QPS limit</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. Exceeding the limit will trigger API rate limiting, which may impact your business. Please call the API responsibly.</p>
+     * <h2>Usage notes</h2>
+     * <p>You can call this operation to add an AI node.</p>
+     * <h2>QPS limits</h2>
+     * <p>The default QPS limit per user for this operation is 1,000 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.
+     * &lt;props=&quot;china&quot;&gt;The QPS limits in this document are for reference only. For accurate information, see <a href="https://quotas.console.aliyun.com/flow-control-products/gpdb/quotas">API rate limits</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Adds AI nodes to the cluster.</p>
+     * <p>Adds an AI node.</p>
      * 
      * @param request AddAINodeRequest
      * @return AddAINodeResponse
@@ -375,7 +380,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Cancels an index creation job.</p>
+     * <p>Cancels an index creation task.</p>
      * 
      * @param request CancelCreateIndexJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -435,7 +440,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Cancels an index creation job.</p>
+     * <p>Cancels an index creation task.</p>
      * 
      * @param request CancelCreateIndexJobRequest
      * @return CancelCreateIndexJobResponse
@@ -447,13 +452,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is related to the UploadDocumentAsync operation. You can call this operation to cancel a document upload job.</p>
+     * <p>This operation is related to UploadDocumentAsync and is used to cancel an upload task.</p>
      * <blockquote>
-     * <p> If the canceling operation is complete, failed, or is canceled, you cannot call the operation again. The canceling operation only interrupts the document upload job. To remove the uploaded data, you must manually remove it or call the DeleteCollectionData operation. You can also call the document upload operation to overwrite the data by using the same FileName parameter.</p>
+     * <p>You cannot call this operation again if the task has already succeeded, failed, or been canceled. Calling this operation only interrupts the upload task. For the data that has already been written, you must manually delete it, call the DeleteCollectionData operation to delete it, or upload a file with the same FileName to overwrite it.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Cancels an asynchronous document upload job based on the job ID.</p>
+     * <p>Cancels an asynchronous document upload task by job ID.</p>
      * 
      * @param request CancelUploadDocumentJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -511,13 +516,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is related to the UploadDocumentAsync operation. You can call this operation to cancel a document upload job.</p>
+     * <p>This operation is related to UploadDocumentAsync and is used to cancel an upload task.</p>
      * <blockquote>
-     * <p> If the canceling operation is complete, failed, or is canceled, you cannot call the operation again. The canceling operation only interrupts the document upload job. To remove the uploaded data, you must manually remove it or call the DeleteCollectionData operation. You can also call the document upload operation to overwrite the data by using the same FileName parameter.</p>
+     * <p>You cannot call this operation again if the task has already succeeded, failed, or been canceled. Calling this operation only interrupts the upload task. For the data that has already been written, you must manually delete it, call the DeleteCollectionData operation to delete it, or upload a file with the same FileName to overwrite it.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Cancels an asynchronous document upload job based on the job ID.</p>
+     * <p>Cancels an asynchronous document upload task by job ID.</p>
      * 
      * @param request CancelUploadDocumentJobRequest
      * @return CancelUploadDocumentJobResponse
@@ -529,13 +534,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is related to the <code>UpsertCollectionDataAsync</code> operation. You can call this operation to cancel an upload job.</p>
+     * <p>This operation is related to <code>UpsertCollectionDataAsync</code>. It is used to cancel an upload task.</p>
      * <blockquote>
-     * <p> If the canceling operation is complete, failed, or is canceled, you cannot call the operation again. The canceling operation only interrupts the upload job. To remove the uploaded data, you must manually remove it or call the DeleteCollectionData operation.</p>
+     * <p>You cannot call this operation to cancel a task that has already succeeded, failed, or been canceled. Calling this operation only interrupts the upload task. You must manually delete the data that has already been written or call the DeleteCollectionData operation to delete it.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Cancels an asynchronous vector data upload job by using a job ID.</p>
+     * <p>Cancels an asynchronous vector data upload task by job ID.</p>
      * 
      * @param request CancelUpsertCollectionDataJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -597,13 +602,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is related to the <code>UpsertCollectionDataAsync</code> operation. You can call this operation to cancel an upload job.</p>
+     * <p>This operation is related to <code>UpsertCollectionDataAsync</code>. It is used to cancel an upload task.</p>
      * <blockquote>
-     * <p> If the canceling operation is complete, failed, or is canceled, you cannot call the operation again. The canceling operation only interrupts the upload job. To remove the uploaded data, you must manually remove it or call the DeleteCollectionData operation.</p>
+     * <p>You cannot call this operation to cancel a task that has already succeeded, failed, or been canceled. Calling this operation only interrupts the upload task. You must manually delete the data that has already been written or call the DeleteCollectionData operation to delete it.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Cancels an asynchronous vector data upload job by using a job ID.</p>
+     * <p>Cancels an asynchronous vector data upload task by job ID.</p>
      * 
      * @param request CancelUpsertCollectionDataJobRequest
      * @return CancelUpsertCollectionDataJobResponse
@@ -615,16 +620,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API allows users to interact with a large model through specified knowledge base collections to obtain answers based on knowledge base content. It supports configuring various parameters to customize requests, including but not limited to database instance ID, knowledge retrieval parameters, model inference parameters, etc. Additionally, it provides a default system prompt template and allows users to customize system prompts.</p>
+     * <p>This API allows you to interact with large language models through specified knowledge base collections to obtain answers based on knowledge base content. You can configure various parameters to customize requests, including but not limited to the database instance ID, knowledge retrieval parameters, and model inference parameters. In addition, a default system prompt template is provided, and you can customize system prompts.</p>
      * <ul>
-     * <li><strong>DBInstanceId</strong>: Required. Specifies the database instance ID.</li>
-     * <li><strong>KnowledgeParams</strong>: Optional. Contains parameters related to knowledge retrieval, such as retrieval content, merge strategies, etc.</li>
-     * <li><strong>ModelParams</strong>: Required. Contains parameters related to model inference, such as message list, model name, etc.</li>
-     * <li><strong>PromptTemplate</strong>: Optional. Used to customize the system prompt template.</li>
+     * <li><strong>DBInstanceId</strong>: Required. The ID of the database instance.</li>
+     * <li><strong>KnowledgeParams</strong>: Optional. The parameters related to knowledge retrieval, such as retrieval content and merge strategies.</li>
+     * <li><strong>ModelParams</strong>: Required. The parameters related to model inference, such as the message list and the model name.</li>
+     * <li><strong>PromptTemplate</strong>: Optional. The custom system prompt template.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Provides intelligent Q&amp;A services by combining knowledge bases with large models.</p>
+     * <p>Provides intelligent Q&amp;A services by combining knowledge bases and large language models.</p>
      * 
      * @param tmpReq ChatWithKnowledgeBaseRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -690,16 +695,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API allows users to interact with a large model through specified knowledge base collections to obtain answers based on knowledge base content. It supports configuring various parameters to customize requests, including but not limited to database instance ID, knowledge retrieval parameters, model inference parameters, etc. Additionally, it provides a default system prompt template and allows users to customize system prompts.</p>
+     * <p>This API allows you to interact with large language models through specified knowledge base collections to obtain answers based on knowledge base content. You can configure various parameters to customize requests, including but not limited to the database instance ID, knowledge retrieval parameters, and model inference parameters. In addition, a default system prompt template is provided, and you can customize system prompts.</p>
      * <ul>
-     * <li><strong>DBInstanceId</strong>: Required. Specifies the database instance ID.</li>
-     * <li><strong>KnowledgeParams</strong>: Optional. Contains parameters related to knowledge retrieval, such as retrieval content, merge strategies, etc.</li>
-     * <li><strong>ModelParams</strong>: Required. Contains parameters related to model inference, such as message list, model name, etc.</li>
-     * <li><strong>PromptTemplate</strong>: Optional. Used to customize the system prompt template.</li>
+     * <li><strong>DBInstanceId</strong>: Required. The ID of the database instance.</li>
+     * <li><strong>KnowledgeParams</strong>: Optional. The parameters related to knowledge retrieval, such as retrieval content and merge strategies.</li>
+     * <li><strong>ModelParams</strong>: Required. The parameters related to model inference, such as the message list and the model name.</li>
+     * <li><strong>PromptTemplate</strong>: Optional. The custom system prompt template.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Provides intelligent Q&amp;A services by combining knowledge bases with large models.</p>
+     * <p>Provides intelligent Q&amp;A services by combining knowledge bases and large language models.</p>
      * 
      * @param request ChatWithKnowledgeBaseRequest
      * @return ChatWithKnowledgeBaseResponse
@@ -711,16 +716,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API allows you to interact with a large language model by using specified knowledge base collections to obtain answers based on knowledge base content. You can configure various parameters to customize requests, including but not limited to the database instance ID, knowledge retrieval parameters, and model inference parameters. A default system prompt template is provided, and you can also customize the system prompt.</p>
+     * <p>This API allows you to interact with large language models through specified knowledge base collections to obtain answers based on the knowledge base content. You can configure various parameters to customize requests, including but not limited to the database instance ID, knowledge retrieval parameters, and model inference parameters. Additionally, this API provides a default system prompt template and allows you to customize system prompts.</p>
      * <ul>
-     * <li>DBInstanceId: Required. Specifies the database instance ID.</li>
-     * <li>KnowledgeParams: Optional. Contains knowledge retrieval parameters such as retrieval content and merge strategy.</li>
-     * <li>ModelParams: Required. Contains model inference parameters such as the message list and model name.</li>
-     * <li>PromptTemplate: Optional. Specifies a custom system prompt template.</li>
+     * <li>DBInstanceId: required. Specifies the ID of the database instance.</li>
+     * <li>KnowledgeParams: optional. Contains parameters related to knowledge retrieval, such as retrieval content and merge strategies.</li>
+     * <li>ModelParams: required. Contains parameters related to model inference, such as the message list and the model name.</li>
+     * <li>PromptTemplate: optional. Used to customize the system prompt template.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Provides AI chat services by combining knowledge bases with large language models. This is a streaming API called through SSE or the Java asynchronous SDK.</p>
+     * <p>Provides AI chat services by combining knowledge bases and large language models. This streaming API can be invoked by using Server-Sent Events (SSE) or the Java asynchronous SDK.</p>
      * 
      * @param tmpReq ChatWithKnowledgeBaseStreamRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -786,16 +791,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API allows you to interact with a large language model by using specified knowledge base collections to obtain answers based on knowledge base content. You can configure various parameters to customize requests, including but not limited to the database instance ID, knowledge retrieval parameters, and model inference parameters. A default system prompt template is provided, and you can also customize the system prompt.</p>
+     * <p>This API allows you to interact with large language models through specified knowledge base collections to obtain answers based on the knowledge base content. You can configure various parameters to customize requests, including but not limited to the database instance ID, knowledge retrieval parameters, and model inference parameters. Additionally, this API provides a default system prompt template and allows you to customize system prompts.</p>
      * <ul>
-     * <li>DBInstanceId: Required. Specifies the database instance ID.</li>
-     * <li>KnowledgeParams: Optional. Contains knowledge retrieval parameters such as retrieval content and merge strategy.</li>
-     * <li>ModelParams: Required. Contains model inference parameters such as the message list and model name.</li>
-     * <li>PromptTemplate: Optional. Specifies a custom system prompt template.</li>
+     * <li>DBInstanceId: required. Specifies the ID of the database instance.</li>
+     * <li>KnowledgeParams: optional. Contains parameters related to knowledge retrieval, such as retrieval content and merge strategies.</li>
+     * <li>ModelParams: required. Contains parameters related to model inference, such as the message list and the model name.</li>
+     * <li>PromptTemplate: optional. Used to customize the system prompt template.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Provides AI chat services by combining knowledge bases with large language models. This is a streaming API called through SSE or the Java asynchronous SDK.</p>
+     * <p>Provides AI chat services by combining knowledge bases and large language models. This streaming API can be invoked by using Server-Sent Events (SSE) or the Java asynchronous SDK.</p>
      * 
      * @param request ChatWithKnowledgeBaseStreamRequest
      * @return ChatWithKnowledgeBaseStreamResponse
@@ -807,7 +812,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Checks the configurations of a Hadoop data source.</p>
+     * <p>Checks the Hadoop datasource config.</p>
      * 
      * @param request CheckHadoopDataSourceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -851,7 +856,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Checks the configurations of a Hadoop data source.</p>
+     * <p>Checks the Hadoop datasource config.</p>
      * 
      * @param request CheckHadoopDataSourceRequest
      * @return CheckHadoopDataSourceResponse
@@ -863,7 +868,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Checks the network connectivity of a Hadoop external data source.</p>
+     * <p>Checks the network connectivity of an external Hadoop data source.</p>
      * 
      * @param request CheckHadoopNetConnectionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -907,7 +912,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Checks the network connectivity of a Hadoop external data source.</p>
+     * <p>Checks the network connectivity of an external Hadoop data source.</p>
      * 
      * @param request CheckHadoopNetConnectionRequest
      * @return CheckHadoopNetConnectionResponse
@@ -919,7 +924,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Check the network connectivity of the JDBC connection string</p>
+     * <p>Checks the network connectivity of a JDBC connection string.</p>
      * 
      * @param request CheckJDBCSourceNetConnectionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -963,7 +968,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Check the network connectivity of the JDBC connection string</p>
+     * <p>Checks the network connectivity of a JDBC connection string.</p>
      * 
      * @param request CheckJDBCSourceNetConnectionRequest
      * @return CheckJDBCSourceNetConnectionResponse
@@ -975,10 +980,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Checks the available update versions for a SaaS service.</p>
+     * <p>Checks for available updates for a SaaS service.</p>
      * 
      * <b>summary</b> : 
-     * <p>Checks the available update versions for a SaaS service.</p>
+     * <p>Checks for available updates for a SaaS service.</p>
      * 
      * @param request CheckSaasServiceVersionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1014,10 +1019,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Checks the available update versions for a SaaS service.</p>
+     * <p>Checks for available updates for a SaaS service.</p>
      * 
      * <b>summary</b> : 
-     * <p>Checks the available update versions for a SaaS service.</p>
+     * <p>Checks for available updates for a SaaS service.</p>
      * 
      * @param request CheckSaasServiceVersionRequest
      * @return CheckSaasServiceVersionResponse
@@ -1029,7 +1034,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Checks whether a service-linked role is created.</p>
+     * <p>Checks whether the service-linked role is created.</p>
      * 
      * @param request CheckServiceLinkedRoleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1061,7 +1066,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Checks whether a service-linked role is created.</p>
+     * <p>Checks whether the service-linked role is created.</p>
      * 
      * @param request CheckServiceLinkedRoleRequest
      * @return CheckServiceLinkedRoleResponse
@@ -1073,7 +1078,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Restores data to a new AnalyticDB for PostgreSQL instance.</p>
+     * <p>Restores data to a specified instance.</p>
      * 
      * @param request CloneDBInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1113,7 +1118,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Restores data to a new AnalyticDB for PostgreSQL instance.</p>
+     * <p>Restores data to a specified instance.</p>
      * 
      * @param request CloneDBInstanceRequest
      * @return CloneDBInstanceResponse
@@ -1189,15 +1194,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  Before you can use an AnalyticDB for PostgreSQL instance, you must create an initial account for the instance.</p>
      * <ul>
-     * <li>You can call this operation to create only initial accounts. For information about how to create other types of accounts, see <a href="https://help.aliyun.com/document_detail/50206.html">Create a database account</a>.</li>
+     * <li>Before using an AnalyticDB for PostgreSQL instance, you must create an initial account.</li>
+     * <li>This operation only supports creating an initial account. To create other accounts, refer to <a href="https://help.aliyun.com/document_detail/50206.html">Create a database account</a>.</li>
      * </ul>
-     * <h2>Limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates an initial account for an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Creates the initial account for an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request CreateAccountRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1253,15 +1256,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  Before you can use an AnalyticDB for PostgreSQL instance, you must create an initial account for the instance.</p>
      * <ul>
-     * <li>You can call this operation to create only initial accounts. For information about how to create other types of accounts, see <a href="https://help.aliyun.com/document_detail/50206.html">Create a database account</a>.</li>
+     * <li>Before using an AnalyticDB for PostgreSQL instance, you must create an initial account.</li>
+     * <li>This operation only supports creating an initial account. To create other accounts, refer to <a href="https://help.aliyun.com/document_detail/50206.html">Create a database account</a>.</li>
      * </ul>
-     * <h2>Limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates an initial account for an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Creates the initial account for an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request CreateAccountRequest
      * @return CreateAccountResponse
@@ -1345,7 +1346,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a backup set.</p>
+     * <p>Creates a backup.</p>
      * 
      * @param request CreateBackupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1377,7 +1378,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a backup set.</p>
+     * <p>Creates a backup.</p>
      * 
      * @param request CreateBackupRequest
      * @return CreateBackupResponse
@@ -1389,7 +1390,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates a new Supabase branch based on a specified parent branch. By default, a child branch inherits the region, network, storage, and other resource configurations from the primary branch.</p>
+     * <p>Creates a new Supabase branch based on a specified parent branch. By default, a child branch inherits resource configurations such as region, network, and storage from the main branch.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a Supabase project branch.</p>
@@ -1468,7 +1469,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates a new Supabase branch based on a specified parent branch. By default, a child branch inherits the region, network, storage, and other resource configurations from the primary branch.</p>
+     * <p>Creates a new Supabase branch based on a specified parent branch. By default, a child branch inherits resource configurations such as region, network, and storage from the main branch.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a Supabase project branch.</p>
@@ -1483,7 +1484,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Create a vector dataset.</p>
+     * <p>Creates a vector dataset.</p>
      * 
      * @param tmpReq CreateCollectionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1609,7 +1610,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Create a vector dataset.</p>
+     * <p>Creates a vector dataset.</p>
      * 
      * @param request CreateCollectionRequest
      * @return CreateCollectionResponse
@@ -1635,6 +1636,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.AINodeSpecInfos)) {
             query.put("AINodeSpecInfos", request.AINodeSpecInfos);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.autoRenew)) {
+            query.put("AutoRenew", request.autoRenew);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.backupId)) {
@@ -1851,7 +1856,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds an IP whitelist group.</p>
+     * <p>Creates an IP whitelist group for an instance.</p>
      * 
      * @param tmpReq CreateDBInstanceIPArrayRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1901,7 +1906,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds an IP whitelist group.</p>
+     * <p>Creates an IP whitelist group for an instance.</p>
      * 
      * @param request CreateDBInstanceIPArrayRequest
      * @return CreateDBInstanceIPArrayResponse
@@ -1913,14 +1918,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  The plan management feature is supported only for pay-as-you-go instances.</p>
      * <ul>
-     * <li>When you change the compute node specifications or change the number of compute nodes, transient connections may occur. We recommend that you perform these operations during off-peak hours.
-     * Before you call this operation, make sure that you are familiar with the billing of AnalyticDB for PostgreSQL. For more information, see <a href="https://help.aliyun.com/document_detail/35406.html">Billing methods</a> and <a href="https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing">AnalyticDB for PostgreSQL pricing</a>.</li>
+     * <li>The billing method of the instance must be pay-as-you-go.</li>
+     * <li>When you change the specifications or scale the instance, transient disconnections may occur. Set the execution time to off-peak hours.
+     * Make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/35406.html">billing methods</a> and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing">pricing</a> of AnalyticDB for PostgreSQL before you call this operation.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a plan for an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Creates a scheduled plan.</p>
      * 
      * @param request CreateDBInstancePlanRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1984,14 +1989,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  The plan management feature is supported only for pay-as-you-go instances.</p>
      * <ul>
-     * <li>When you change the compute node specifications or change the number of compute nodes, transient connections may occur. We recommend that you perform these operations during off-peak hours.
-     * Before you call this operation, make sure that you are familiar with the billing of AnalyticDB for PostgreSQL. For more information, see <a href="https://help.aliyun.com/document_detail/35406.html">Billing methods</a> and <a href="https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing">AnalyticDB for PostgreSQL pricing</a>.</li>
+     * <li>The billing method of the instance must be pay-as-you-go.</li>
+     * <li>When you change the specifications or scale the instance, transient disconnections may occur. Set the execution time to off-peak hours.
+     * Make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/35406.html">billing methods</a> and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing">pricing</a> of AnalyticDB for PostgreSQL before you call this operation.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a plan for an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Creates a scheduled plan.</p>
      * 
      * @param request CreateDBInstancePlanRequest
      * @return CreateDBInstancePlanResponse
@@ -2353,7 +2358,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Create External Data Service</p>
+     * <p>Creates an external data service.</p>
      * 
      * @param request CreateExternalDataServiceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2401,7 +2406,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Create External Data Service</p>
+     * <p>Creates an external data service.</p>
      * 
      * @param request CreateExternalDataServiceRequest
      * @return CreateExternalDataServiceResponse
@@ -2413,7 +2418,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Create Hadoop data source configuration</p>
+     * <p>Creates a Hadoop datasource config.</p>
      * 
      * @param request CreateHadoopDataSourceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2493,7 +2498,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Create Hadoop data source configuration</p>
+     * <p>Creates a Hadoop datasource config.</p>
      * 
      * @param request CreateHadoopDataSourceRequest
      * @return CreateHadoopDataSourceResponse
@@ -2669,7 +2674,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a model creation operator API key.</p>
+     * <p>Creates an API key for a model creation operator.</p>
      * 
      * @param request CreateModelOperatorApiKeyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2701,7 +2706,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a model creation operator API key.</p>
+     * <p>Creates an API key for a model creation operator.</p>
      * 
      * @param request CreateModelOperatorApiKeyRequest
      * @return CreateModelOperatorApiKeyResponse
@@ -2713,10 +2718,80 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/35406.html">billing methods</a> and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing">pricing</a> of AnalyticDB for PostgreSQL.</p>
+     * <p><em>Before invoking this operation, make sure that you fully understand the billing methods and pricing of the model creation operator sub-service, and confirm the prices for the target region and specifications in the console.</em>*
+     * This operation creates a model creation operator sub-service and generates a sales order. If the request is successful, a ServiceId and an OrderId are returned. The sub-service is asynchronously activated by a sales callback, which does not mean that the sub-service is immediately active. You can invoke ListModelOperatorServices to query the sub-service status. After the sub-service is activated, you can invoke CreateModelOperatorApiKey to create invocation credentials.
+     * Each successful invocation may generate a new order. Do not query the progress by repeatedly creating sub-services. If an invocation timeout occurs or the result is ambiguous, check the original order and sub-service before you decide whether to retry.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a model service.</p>
+     * <p>Creates a model creation operator sub-service.</p>
+     * 
+     * @param request CreateModelOperatorServiceRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateModelOperatorServiceResponse
+     */
+    public CreateModelOperatorServiceResponse createModelOperatorServiceWithOptions(CreateModelOperatorServiceRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.cu)) {
+            query.put("Cu", request.cu);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.payType)) {
+            query.put("PayType", request.payType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.period)) {
+            query.put("Period", request.period);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.usedTime)) {
+            query.put("UsedTime", request.usedTime);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateModelOperatorService"),
+            new TeaPair("version", "2016-05-03"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateModelOperatorServiceResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p><em>Before invoking this operation, make sure that you fully understand the billing methods and pricing of the model creation operator sub-service, and confirm the prices for the target region and specifications in the console.</em>*
+     * This operation creates a model creation operator sub-service and generates a sales order. If the request is successful, a ServiceId and an OrderId are returned. The sub-service is asynchronously activated by a sales callback, which does not mean that the sub-service is immediately active. You can invoke ListModelOperatorServices to query the sub-service status. After the sub-service is activated, you can invoke CreateModelOperatorApiKey to create invocation credentials.
+     * Each successful invocation may generate a new order. Do not query the progress by repeatedly creating sub-services. If an invocation timeout occurs or the result is ambiguous, check the original order and sub-service before you decide whether to retry.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates a model creation operator sub-service.</p>
+     * 
+     * @param request CreateModelOperatorServiceRequest
+     * @return CreateModelOperatorServiceResponse
+     */
+    public CreateModelOperatorServiceResponse createModelOperatorService(CreateModelOperatorServiceRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.createModelOperatorServiceWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Before you call this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/35406.html">billing methods</a> and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing">pricing</a> of AnalyticDB for PostgreSQL.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates a model creation service.</p>
      * 
      * @param tmpReq CreateModelServiceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2800,10 +2875,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/35406.html">billing methods</a> and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing">pricing</a> of AnalyticDB for PostgreSQL.</p>
+     * <p>Before you call this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/35406.html">billing methods</a> and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing">pricing</a> of AnalyticDB for PostgreSQL.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a model service.</p>
+     * <p>Creates a model creation service.</p>
      * 
      * @param request CreateModelServiceRequest
      * @return CreateModelServiceResponse
@@ -2815,7 +2890,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a vector namespace.</p>
+     * <p>Creates a namespace for vector data.</p>
      * 
      * @param request CreateNamespaceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2875,7 +2950,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a vector namespace.</p>
+     * <p>Creates a namespace for vector data.</p>
      * 
      * @param request CreateNamespaceRequest
      * @return CreateNamespaceResponse
@@ -2967,7 +3042,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you use this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/35406.html">billing methods</a> and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing">pricing</a> of AnalyticDB for PostgreSQL.</p>
+     * <p>Before you call this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/35406.html">billing methods</a> and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing">pricing</a> of AnalyticDB for PostgreSQL.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a SaaS service.</p>
@@ -3030,7 +3105,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you use this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/35406.html">billing methods</a> and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing">pricing</a> of AnalyticDB for PostgreSQL.</p>
+     * <p>Before you call this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/35406.html">billing methods</a> and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing">pricing</a> of AnalyticDB for PostgreSQL.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a SaaS service.</p>
@@ -3107,7 +3182,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an access credential for an AnalyticDB for PostgreSQL instance by using the name and password of a database account.</p>
+     * <p>Creates a credential for accessing an instance by using a username and password.</p>
      * 
      * @param request CreateSecretRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3171,7 +3246,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an access credential for an AnalyticDB for PostgreSQL instance by using the name and password of a database account.</p>
+     * <p>Creates a credential for accessing an instance by using a username and password.</p>
      * 
      * @param request CreateSecretRequest
      * @return CreateSecretResponse
@@ -3183,7 +3258,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a service-linked role.</p>
+     * <p>Creates a service-linked role (SLR).</p>
      * 
      * @param request CreateServiceLinkedRoleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3219,7 +3294,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a service-linked role.</p>
+     * <p>Creates a service-linked role (SLR).</p>
      * 
      * @param request CreateServiceLinkedRoleRequest
      * @return CreateServiceLinkedRoleResponse
@@ -3231,7 +3306,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates a snapshot for a Supabase project based on a specified point in time or Log Sequence Number (LSN). You must specify either SnapshotTimestamp or Lsn. ClientToken is used to ensure idempotence of the request.</p>
+     * <p>This operation creates a snapshot for a Supabase project based on a specified point in time or log sequence number (LSN). You must specify either SnapshotTimestamp or Lsn. ClientToken ensures request idempotence.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a snapshot for a Supabase project.</p>
@@ -3282,7 +3357,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates a snapshot for a Supabase project based on a specified point in time or Log Sequence Number (LSN). You must specify either SnapshotTimestamp or Lsn. ClientToken is used to ensure idempotence of the request.</p>
+     * <p>This operation creates a snapshot for a Supabase project based on a specified point in time or log sequence number (LSN). You must specify either SnapshotTimestamp or Lsn. ClientToken ensures request idempotence.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a snapshot for a Supabase project.</p>
@@ -3425,7 +3500,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Create External Data Source Configuration</p>
+     * <p>Creates a real-time data synchronization task.</p>
      * 
      * @param tmpReq CreateStreamingJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3559,7 +3634,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Create External Data Source Configuration</p>
+     * <p>Creates a real-time data synchronization task.</p>
      * 
      * @param request CreateStreamingJobRequest
      * @return CreateStreamingJobResponse
@@ -3571,7 +3646,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The instance must be in the Running state. After a successful call, you can call ListSupabaseBackupJobs to query the progress of the backup job and call ListSupabaseDataBackups to query backup sets.</p>
+     * <p>The instance must be in the running state. After a successful call, you can call ListSupabaseBackupJobs to query the progress of the backup job and call ListSupabaseDataBackups to query the backup sets.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a backup job for a specified Supabase instance and returns the backup job ID.</p>
@@ -3610,7 +3685,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The instance must be in the Running state. After a successful call, you can call ListSupabaseBackupJobs to query the progress of the backup job and call ListSupabaseDataBackups to query backup sets.</p>
+     * <p>The instance must be in the running state. After a successful call, you can call ListSupabaseBackupJobs to query the progress of the backup job and call ListSupabaseDataBackups to query the backup sets.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a backup job for a specified Supabase instance and returns the backup job ID.</p>
@@ -3625,7 +3700,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates a Supabase project in a specified region and active zone. This operation supports the free, pay-as-you-go, and subscription billing methods. You can specify the network, specifications, storage, access whitelist, DPI engine version, and auto-start and auto-stop configurations.</p>
+     * <p>This operation creates a Supabase project in a specified region and active zone. It supports the free, pay-as-you-go, and subscription billing methods, and allows you to specify the network, project specifications, storage, access whitelist, DPI engine version, and auto-start and auto-stop configurations.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a Supabase project.</p>
@@ -3659,6 +3734,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.diskPerformanceLevel)) {
             query.put("DiskPerformanceLevel", request.diskPerformanceLevel);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.enableMultiTenant)) {
+            query.put("EnableMultiTenant", request.enableMultiTenant);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.engineVersion)) {
@@ -3740,7 +3819,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates a Supabase project in a specified region and active zone. This operation supports the free, pay-as-you-go, and subscription billing methods. You can specify the network, specifications, storage, access whitelist, DPI engine version, and auto-start and auto-stop configurations.</p>
+     * <p>This operation creates a Supabase project in a specified region and active zone. It supports the free, pay-as-you-go, and subscription billing methods, and allows you to specify the network, project specifications, storage, access whitelist, DPI engine version, and auto-start and auto-stop configurations.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a Supabase project.</p>
@@ -3917,13 +3996,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  Subscription instances cannot be manually released. They are automatically released when they expire.</p>
      * <ul>
-     * <li>You can call this operation to release pay-as-you-go instances only when they are in the <strong>Running</strong> state.</li>
+     * <li>Subscription instances do not support manual release, and automatic release is triggered when the instance expires.</li>
+     * <li>Only pay-as-you-go instances in the <strong>Running</strong> state can be released by calling this operation.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Delete AI Node</p>
+     * <p>Deletes AI nodes.</p>
      * 
      * @param request DeleteAINodeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3967,13 +4046,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  Subscription instances cannot be manually released. They are automatically released when they expire.</p>
      * <ul>
-     * <li>You can call this operation to release pay-as-you-go instances only when they are in the <strong>Running</strong> state.</li>
+     * <li>Subscription instances do not support manual release, and automatic release is triggered when the instance expires.</li>
+     * <li>Only pay-as-you-go instances in the <strong>Running</strong> state can be released by calling this operation.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Delete AI Node</p>
+     * <p>Deletes AI nodes.</p>
      * 
      * @param request DeleteAINodeRequest
      * @return DeleteAINodeResponse
@@ -4139,7 +4218,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a backup set. You can call this operation to delete only physical backup sets that are manually backed up.</p>
+     * <p>Deletes a backup. Note: Only physical manual backups can be deleted.</p>
      * 
      * @param request DeleteBackupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4175,7 +4254,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a backup set. You can call this operation to delete only physical backup sets that are manually backed up.</p>
+     * <p>Deletes a backup. Note: Only physical manual backups can be deleted.</p>
      * 
      * @param request DeleteBackupRequest
      * @return DeleteBackupResponse
@@ -4187,7 +4266,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Deletes a specified Supabase branch. The default branch or a branch that still has child branches cannot be deleted.</p>
+     * <p>Deletes a specified Supabase branch. You cannot delete the default branch or a branch that has child branches.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes a Supabase branch.</p>
@@ -4226,7 +4305,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Deletes a specified Supabase branch. The default branch or a branch that still has child branches cannot be deleted.</p>
+     * <p>Deletes a specified Supabase branch. You cannot delete the default branch or a branch that has child branches.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes a Supabase branch.</p>
@@ -4241,7 +4320,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes chunks from a document collection.</p>
+     * <p>Deletes document chunks.</p>
      * 
      * @param tmpReq DeleteChunksRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4299,7 +4378,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes chunks from a document collection.</p>
+     * <p>Deletes document chunks.</p>
      * 
      * @param request DeleteChunksRequest
      * @return DeleteChunksResponse
@@ -4379,7 +4458,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes vector data.</p>
+     * <p>Deletes a vector dataset.</p>
      * 
      * @param request DeleteCollectionDataRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4443,7 +4522,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes vector data.</p>
+     * <p>Deletes a vector dataset.</p>
      * 
      * @param request DeleteCollectionDataRequest
      * @return DeleteCollectionDataResponse
@@ -4455,12 +4534,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  Subscription instances cannot be manually released. They are automatically released when they expire.</p>
      * <ul>
-     * <li>You can call this operation to release pay-as-you-go instances only when they are in the <strong>Running</strong> state.</li>
+     * <li>Subscription instances do not support manual release. Automatic release is triggered when the instance expires.</li>
+     * <li>Only pay-as-you-go instances in the <strong>Running</strong> state can be released by calling this operation.</li>
      * </ul>
-     * <h2>Limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
      * 
      * <b>summary</b> : 
      * <p>Releases a pay-as-you-go AnalyticDB for PostgreSQL instance.</p>
@@ -4507,12 +4584,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  Subscription instances cannot be manually released. They are automatically released when they expire.</p>
      * <ul>
-     * <li>You can call this operation to release pay-as-you-go instances only when they are in the <strong>Running</strong> state.</li>
+     * <li>Subscription instances do not support manual release. Automatic release is triggered when the instance expires.</li>
+     * <li>Only pay-as-you-go instances in the <strong>Running</strong> state can be released by calling this operation.</li>
      * </ul>
-     * <h2>Limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
      * 
      * <b>summary</b> : 
      * <p>Releases a pay-as-you-go AnalyticDB for PostgreSQL instance.</p>
@@ -4527,7 +4602,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes an IP whitelist group from an instance.</p>
+     * <p>Deletes an IP address whitelist group for an instance.</p>
      * 
      * @param request DeleteDBInstanceIPArrayRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4563,7 +4638,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes an IP whitelist group from an instance.</p>
+     * <p>Deletes an IP address whitelist group for an instance.</p>
      * 
      * @param request DeleteDBInstanceIPArrayRequest
      * @return DeleteDBInstanceIPArrayResponse
@@ -4574,13 +4649,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>If you no longer need a plan, you can call this operation to delete the plan. The plan management feature is supported only for AnalyticDB for PostgreSQL instances in Serverless mode.</p>
-     * <h2>Limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
-     * 
      * <b>summary</b> : 
-     * <p>Deletes a plan from an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Deletes a plan for an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request DeleteDBInstancePlanRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4619,13 +4689,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>If you no longer need a plan, you can call this operation to delete the plan. The plan management feature is supported only for AnalyticDB for PostgreSQL instances in Serverless mode.</p>
-     * <h2>Limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
-     * 
      * <b>summary</b> : 
-     * <p>Deletes a plan from an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Deletes a plan for an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request DeleteDBInstancePlanRequest
      * @return DeleteDBInstancePlanResponse
@@ -4737,7 +4802,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Delete Document</p>
+     * <p>Deletes a document from a document collection.</p>
      * 
      * @param request DeleteDocumentRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4793,7 +4858,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Delete Document</p>
+     * <p>Deletes a document from a document collection.</p>
      * 
      * @param request DeleteDocumentRequest
      * @return DeleteDocumentResponse
@@ -4869,7 +4934,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Uninstalls extensions.</p>
+     * <p>Uninstalls a plug-in.</p>
      * 
      * @param request DeleteExtensionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4913,7 +4978,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Uninstalls extensions.</p>
+     * <p>Uninstalls a plug-in.</p>
      * 
      * @param request DeleteExtensionRequest
      * @return DeleteExtensionResponse
@@ -4925,7 +4990,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Delete External Data Service</p>
+     * <p>Deletes an external data service.</p>
      * 
      * @param request DeleteExternalDataServiceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4965,7 +5030,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Delete External Data Service</p>
+     * <p>Deletes an external data service.</p>
      * 
      * @param request DeleteExternalDataServiceRequest
      * @return DeleteExternalDataServiceResponse
@@ -5153,10 +5218,120 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>Deletes a specified API key. A successful request indicates that the deletion intent is accepted, and external credentials are asynchronously cleaned up by the system. This does not mean that all underlying resources have been deleted.
+     * After the deletion is accepted, the key no longer appears in the ListModelOperatorApiKeys response. During the cleanup process, DescribeModelOperatorApiKey returns Deleting and does not return the plaintext key or the endpoint. After the cleanup is complete, it returns a resource not found error.
+     * Use the endpoint of the region to which the target key belongs, and specify an ApiKeyId greater than 0.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes a model operator API key.</p>
+     * 
+     * @param request DeleteModelOperatorApiKeyRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteModelOperatorApiKeyResponse
+     */
+    public DeleteModelOperatorApiKeyResponse deleteModelOperatorApiKeyWithOptions(DeleteModelOperatorApiKeyRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.apiKeyId)) {
+            query.put("ApiKeyId", request.apiKeyId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteModelOperatorApiKey"),
+            new TeaPair("version", "2016-05-03"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteModelOperatorApiKeyResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Deletes a specified API key. A successful request indicates that the deletion intent is accepted, and external credentials are asynchronously cleaned up by the system. This does not mean that all underlying resources have been deleted.
+     * After the deletion is accepted, the key no longer appears in the ListModelOperatorApiKeys response. During the cleanup process, DescribeModelOperatorApiKey returns Deleting and does not return the plaintext key or the endpoint. After the cleanup is complete, it returns a resource not found error.
+     * Use the endpoint of the region to which the target key belongs, and specify an ApiKeyId greater than 0.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes a model operator API key.</p>
+     * 
+     * @param request DeleteModelOperatorApiKeyRequest
+     * @return DeleteModelOperatorApiKeyResponse
+     */
+    public DeleteModelOperatorApiKeyResponse deleteModelOperatorApiKey(DeleteModelOperatorApiKeyRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.deleteModelOperatorApiKeyWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Releases a specified model operator service. Standard deletion supports services in the active or locked state. You cannot initiate a new release for services in processing states such as locking or unlocking.
+     * Delete all API keys under the service that have not been marked for deletion. Subscription services must be unsubscribed or refunded through the sales process and cannot be released directly through this operation. Pay-as-you-go services are accepted for deletion after passing ownership, billing type, and associated key checks.
+     * A successful request indicates that the deletion intent is accepted and the system asynchronously cleans up associated resources. It does not mean that all underlying resources are deleted. You can call ListModelOperatorServices to query the deleting state. After all keys and gateway resources are physically cleaned up, the service no longer appears in the list.
+     * Use the endpoint of the region where the service resides to make the call. The Force parameter is not provided as a user parameter for this operation and cannot be used to bypass the associated key check.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Releases a model operator service.</p>
+     * 
+     * @param request DeleteModelOperatorServiceRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteModelOperatorServiceResponse
+     */
+    public DeleteModelOperatorServiceResponse deleteModelOperatorServiceWithOptions(DeleteModelOperatorServiceRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.serviceId)) {
+            query.put("ServiceId", request.serviceId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteModelOperatorService"),
+            new TeaPair("version", "2016-05-03"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteModelOperatorServiceResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Releases a specified model operator service. Standard deletion supports services in the active or locked state. You cannot initiate a new release for services in processing states such as locking or unlocking.
+     * Delete all API keys under the service that have not been marked for deletion. Subscription services must be unsubscribed or refunded through the sales process and cannot be released directly through this operation. Pay-as-you-go services are accepted for deletion after passing ownership, billing type, and associated key checks.
+     * A successful request indicates that the deletion intent is accepted and the system asynchronously cleans up associated resources. It does not mean that all underlying resources are deleted. You can call ListModelOperatorServices to query the deleting state. After all keys and gateway resources are physically cleaned up, the service no longer appears in the list.
+     * Use the endpoint of the region where the service resides to make the call. The Force parameter is not provided as a user parameter for this operation and cannot be used to bypass the associated key check.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Releases a model operator service.</p>
+     * 
+     * @param request DeleteModelOperatorServiceRequest
+     * @return DeleteModelOperatorServiceResponse
+     */
+    public DeleteModelOperatorServiceResponse deleteModelOperatorService(DeleteModelOperatorServiceRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.deleteModelOperatorServiceWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Deletes a model service.</p>
      * 
      * <b>summary</b> : 
-     * <p>Delete Model Service</p>
+     * <p>Deletes a model service.</p>
      * 
      * @param request DeleteModelServiceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5195,7 +5370,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Deletes a model service.</p>
      * 
      * <b>summary</b> : 
-     * <p>Delete Model Service</p>
+     * <p>Deletes a model service.</p>
      * 
      * @param request DeleteModelServiceRequest
      * @return DeleteModelServiceResponse
@@ -5489,10 +5664,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Deletes a snapshot from a specified Supabase project by ProjectId and Lsn.</p>
+     * <p>Deletes a snapshot in a specified Supabase project by ProjectId and Lsn.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a snapshot of a Supabase project.</p>
+     * <p>Deletes a Supabase project snapshot.</p>
      * 
      * @param request DeleteSnapshotRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5532,10 +5707,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Deletes a snapshot from a specified Supabase project by ProjectId and Lsn.</p>
+     * <p>Deletes a snapshot in a specified Supabase project by ProjectId and Lsn.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a snapshot of a Supabase project.</p>
+     * <p>Deletes a Supabase project snapshot.</p>
      * 
      * @param request DeleteSnapshotRequest
      * @return DeleteSnapshotResponse
@@ -5599,7 +5774,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Delete a real-time data source.</p>
+     * <p>Deletes a real-time data source.</p>
      * 
      * @param request DeleteStreamingDataSourceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5639,7 +5814,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Delete a real-time data source.</p>
+     * <p>Deletes a real-time data source.</p>
      * 
      * @param request DeleteStreamingDataSourceRequest
      * @return DeleteStreamingDataSourceResponse
@@ -5998,13 +6173,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>This operation is called to query the information of the privileged account in an AnalyticDB for PostgreSQL instance, such as its state, description, and the instance.</p>
-     * <h2>Limit</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered and may affect your business. We recommend that you take note of the limit when you call this operation.</p>
-     * 
      * <b>summary</b> : 
-     * <p>Queries the information about database accounts for an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Queries the account information of an AnalyticDB for PostgreSQL database.</p>
      * 
      * @param request DescribeAccountsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6043,13 +6213,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>This operation is called to query the information of the privileged account in an AnalyticDB for PostgreSQL instance, such as its state, description, and the instance.</p>
-     * <h2>Limit</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered and may affect your business. We recommend that you take note of the limit when you call this operation.</p>
-     * 
      * <b>summary</b> : 
-     * <p>Queries the information about database accounts for an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Queries the account information of an AnalyticDB for PostgreSQL database.</p>
      * 
      * @param request DescribeAccountsRequest
      * @return DescribeAccountsResponse
@@ -6137,10 +6302,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before creating an AnalyticDB for PostgreSQL instance, you can use this operation to query the available instance offerings in a specified availability zone.</p>
+     * <p>When you create an AnalyticDB for PostgreSQL instance, you can call this operation to query the available resources in the destination zone.</p>
      * 
      * <b>summary</b> : 
-     * <p>Gets the purchasable resources for AnalyticDB for PostgreSQL.</p>
+     * <p>Queries the available resources for AnalyticDB for PostgreSQL.</p>
      * 
      * @param request DescribeAvailableResourcesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6180,10 +6345,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before creating an AnalyticDB for PostgreSQL instance, you can use this operation to query the available instance offerings in a specified availability zone.</p>
+     * <p>When you create an AnalyticDB for PostgreSQL instance, you can call this operation to query the available resources in the destination zone.</p>
      * 
      * <b>summary</b> : 
-     * <p>Gets the purchasable resources for AnalyticDB for PostgreSQL.</p>
+     * <p>Queries the available resources for AnalyticDB for PostgreSQL.</p>
      * 
      * @param request DescribeAvailableResourcesRequest
      * @return DescribeAvailableResourcesResponse
@@ -6195,7 +6360,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about a backup job.</p>
+     * <p>Retrieves the details of a backup task.</p>
      * 
      * @param request DescribeBackupJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6231,7 +6396,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about a backup job.</p>
+     * <p>Retrieves the details of a backup task.</p>
      * 
      * @param request DescribeBackupJobRequest
      * @return DescribeBackupJobResponse
@@ -6243,9 +6408,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to query the backup settings of an AnalyticDB for PostgreSQL instance in elastic storage mode. Periodically backing data can prevent data loss. For more information about how to modify backup policies, see <a href="https://help.aliyun.com/document_detail/210095.html">ModifyBackupPolicy</a>.</p>
-     * <h2>Limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>Periodic data backups effectively prevent data loss. You can call this operation to query the backup policy of an instance in elastic storage mode. To modify the backup policy, see <a href="https://help.aliyun.com/document_detail/210095.html">ModifyBackupPolicy</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the backup policy of an AnalyticDB for PostgreSQL instance.</p>
@@ -6280,9 +6443,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to query the backup settings of an AnalyticDB for PostgreSQL instance in elastic storage mode. Periodically backing data can prevent data loss. For more information about how to modify backup policies, see <a href="https://help.aliyun.com/document_detail/210095.html">ModifyBackupPolicy</a>.</p>
-     * <h2>Limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>Periodic data backups effectively prevent data loss. You can call this operation to query the backup policy of an instance in elastic storage mode. To modify the backup policy, see <a href="https://help.aliyun.com/document_detail/210095.html">ModifyBackupPolicy</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the backup policy of an AnalyticDB for PostgreSQL instance.</p>
@@ -6351,7 +6512,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about a vector collection.</p>
+     * <p>Queries the details of a vector dataset.</p>
      * 
      * @param request DescribeCollectionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6407,7 +6568,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about a vector collection.</p>
+     * <p>Queries the details of a vector dataset.</p>
      * 
      * @param request DescribeCollectionRequest
      * @return DescribeCollectionResponse
@@ -6419,7 +6580,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about an index creation job.</p>
+     * <p>Retrieves an index creation task.</p>
      * 
      * @param request DescribeCreateIndexJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6479,7 +6640,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about an index creation job.</p>
+     * <p>Retrieves an index creation task.</p>
      * 
      * @param request DescribeCreateIndexJobRequest
      * @return DescribeCreateIndexJobResponse
@@ -6551,10 +6712,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Monitoring information can only be queried for the last 30 days.</p>
+     * <p>You can query monitoring information only for the last 30 days.</p>
      * 
      * <b>summary</b> : 
-     * <p>View the Performance Monitoring of an AnalyticDB for PostgreSQL instance over a specified time period.</p>
+     * <p>Queries the performance monitoring data of an AnalyticDB for PostgreSQL instance within a specified time period.</p>
      * 
      * @param request DescribeDBClusterPerformanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6610,10 +6771,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Monitoring information can only be queried for the last 30 days.</p>
+     * <p>You can query monitoring information only for the last 30 days.</p>
      * 
      * <b>summary</b> : 
-     * <p>View the Performance Monitoring of an AnalyticDB for PostgreSQL instance over a specified time period.</p>
+     * <p>Queries the performance monitoring data of an AnalyticDB for PostgreSQL instance within a specified time period.</p>
      * 
      * @param request DescribeDBClusterPerformanceRequest
      * @return DescribeDBClusterPerformanceResponse
@@ -6625,11 +6786,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
-     * <p>This operation is used to query information about an AnalyticDB for PostgreSQL instance, such as the instance specifications, network type, and instance status.</p>
+     * <h2>Usage notes</h2>
+     * <p>This operation is typically used to query the specifications, network type, and instance status of an AnalyticDB for PostgreSQL instance.</p>
      * <h2>QPS limit</h2>
-     * <p>The default QPS limit for a single user for this operation is 1,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation as needed.
-     * &lt;props=&quot;china&quot;&gt;The QPS limit in this topic is a default reference value. For accurate information, refer to the <a href="https://quotas.console.aliyun.com/flow-control-products/gpdb/quotas">API rate limit list</a>.</p>
+     * <p>The default queries per second (QPS) limit per user for this operation is 1,000. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable frequency.
+     * &lt;props=&quot;china&quot;&gt;The QPS value in this topic is only a default reference value. For accurate information, see <a href="https://quotas.console.aliyun.com/flow-control-products/gpdb/quotas">API rate limits</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the details of an AnalyticDB for PostgreSQL instance.</p>
@@ -6672,11 +6833,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
-     * <p>This operation is used to query information about an AnalyticDB for PostgreSQL instance, such as the instance specifications, network type, and instance status.</p>
+     * <h2>Usage notes</h2>
+     * <p>This operation is typically used to query the specifications, network type, and instance status of an AnalyticDB for PostgreSQL instance.</p>
      * <h2>QPS limit</h2>
-     * <p>The default QPS limit for a single user for this operation is 1,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation as needed.
-     * &lt;props=&quot;china&quot;&gt;The QPS limit in this topic is a default reference value. For accurate information, refer to the <a href="https://quotas.console.aliyun.com/flow-control-products/gpdb/quotas">API rate limit list</a>.</p>
+     * <p>The default queries per second (QPS) limit per user for this operation is 1,000. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable frequency.
+     * &lt;props=&quot;china&quot;&gt;The QPS value in this topic is only a default reference value. For accurate information, see <a href="https://quotas.console.aliyun.com/flow-control-products/gpdb/quotas">API rate limits</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the details of an AnalyticDB for PostgreSQL instance.</p>
@@ -6691,12 +6852,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to query the details of data bloat on an AnalyticDB for PostgreSQL instance in elastic storage mode. The minor version of the instance must be V6.3.10.1 or later. For more information about how to view and update the minor version of an instance, see <a href="https://help.aliyun.com/document_detail/277424.html">View the minor engine version</a> and <a href="https://help.aliyun.com/document_detail/139271.html">Update the minor engine version</a>.</p>
-     * <h2>Limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>This operation queries the data bloat status of an AnalyticDB for PostgreSQL instance in elastic storage mode. The minor engine version of the instance must be V6.3.10.1 or later. For more information about how to view and upgrade the minor engine version, see <a href="https://help.aliyun.com/document_detail/277424.html">Minor engine version</a> and <a href="https://help.aliyun.com/document_detail/139271.html">Version upgrade</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the information about data bloat for an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Queries the data bloat status of an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request DescribeDBInstanceDataBloatRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6744,12 +6903,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to query the details of data bloat on an AnalyticDB for PostgreSQL instance in elastic storage mode. The minor version of the instance must be V6.3.10.1 or later. For more information about how to view and update the minor version of an instance, see <a href="https://help.aliyun.com/document_detail/277424.html">View the minor engine version</a> and <a href="https://help.aliyun.com/document_detail/139271.html">Update the minor engine version</a>.</p>
-     * <h2>Limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>This operation queries the data bloat status of an AnalyticDB for PostgreSQL instance in elastic storage mode. The minor engine version of the instance must be V6.3.10.1 or later. For more information about how to view and upgrade the minor engine version, see <a href="https://help.aliyun.com/document_detail/277424.html">Minor engine version</a> and <a href="https://help.aliyun.com/document_detail/139271.html">Version upgrade</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the information about data bloat for an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Queries the data bloat status of an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request DescribeDBInstanceDataBloatRequest
      * @return DescribeDBInstanceDataBloatResponse
@@ -6761,12 +6918,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>To prevent data skew from affecting your database service, you can call this operation to query the details about data skew on an AnalyticDB for PostgreSQL instance.</p>
-     * <h2>Limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>Data skew affects database performance. AnalyticDB for PostgreSQL provides the DescribeDBInstanceDataSkew operation to help you query the data skew of an instance so that you can eliminate data skew promptly.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the information about data skew for an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Queries the data skew of an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request DescribeDBInstanceDataSkewRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6814,12 +6969,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>To prevent data skew from affecting your database service, you can call this operation to query the details about data skew on an AnalyticDB for PostgreSQL instance.</p>
-     * <h2>Limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>Data skew affects database performance. AnalyticDB for PostgreSQL provides the DescribeDBInstanceDataSkew operation to help you query the data skew of an instance so that you can eliminate data skew promptly.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the information about data skew for an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Queries the data skew of an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request DescribeDBInstanceDataSkewRequest
      * @return DescribeDBInstanceDataSkewResponse
@@ -6831,10 +6984,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to query the distribution and states of coordinator and compute nodes in an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Queries the distribution and status of coordinator and compute nodes in an AnalyticDB for PostgreSQL instance.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the information about nodes in an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Retrieves the node details of an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request DescribeDBInstanceDiagnosisSummaryRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6886,10 +7039,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to query the distribution and states of coordinator and compute nodes in an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Queries the distribution and status of coordinator and compute nodes in an AnalyticDB for PostgreSQL instance.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the information about nodes in an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Retrieves the node details of an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request DescribeDBInstanceDiagnosisSummaryRequest
      * @return DescribeDBInstanceDiagnosisSummaryResponse
@@ -6900,13 +7053,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>You can call this operation to query the error logs of an AnalyticDB for PostgreSQL instance.</p>
-     * <h2>Limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
-     * 
      * <b>summary</b> : 
-     * <p>Queries the error logs of an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Retrieves the error logs of an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request DescribeDBInstanceErrorLogRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6973,13 +7121,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>You can call this operation to query the error logs of an AnalyticDB for PostgreSQL instance.</p>
-     * <h2>Limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
-     * 
      * <b>summary</b> : 
-     * <p>Queries the error logs of an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Retrieves the error logs of an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request DescribeDBInstanceErrorLogRequest
      * @return DescribeDBInstanceErrorLogResponse
@@ -7053,11 +7196,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Appropriate indexes can accelerate database queries. You can call this operation to query the index usage of an AnalyticDB for PostgreSQL instance.
-     * This operation is available only for instances of V6.3.10.1 or later in elastic storage mode. For information about how to view and update the minor version of an instance, see <a href="https://help.aliyun.com/document_detail/277424.html">View the minor engine version</a> and <a href="https://help.aliyun.com/document_detail/139271.html">Update the minor engine version</a>.</p>
+     * <p>Proper use of indexes can improve database query speeds. This operation queries the index usage of an AnalyticDB for PostgreSQL instance.
+     * Currently, this feature is supported only for instances in elastic storage mode with a minor engine version of V6.3.10.1 or later. For more information about how to view and upgrade the minor engine version, see <a href="https://help.aliyun.com/document_detail/277424.html">View the minor engine version</a> and <a href="https://help.aliyun.com/document_detail/139271.html">Upgrade the Milvus version</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the index usage of an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Retrieves the index usage statistics of an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request DescribeDBInstanceIndexUsageRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7105,11 +7248,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Appropriate indexes can accelerate database queries. You can call this operation to query the index usage of an AnalyticDB for PostgreSQL instance.
-     * This operation is available only for instances of V6.3.10.1 or later in elastic storage mode. For information about how to view and update the minor version of an instance, see <a href="https://help.aliyun.com/document_detail/277424.html">View the minor engine version</a> and <a href="https://help.aliyun.com/document_detail/139271.html">Update the minor engine version</a>.</p>
+     * <p>Proper use of indexes can improve database query speeds. This operation queries the index usage of an AnalyticDB for PostgreSQL instance.
+     * Currently, this feature is supported only for instances in elastic storage mode with a minor engine version of V6.3.10.1 or later. For more information about how to view and upgrade the minor engine version, see <a href="https://help.aliyun.com/document_detail/277424.html">View the minor engine version</a> and <a href="https://help.aliyun.com/document_detail/139271.html">Upgrade the Milvus version</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the index usage of an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Retrieves the index usage statistics of an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request DescribeDBInstanceIndexUsageRequest
      * @return DescribeDBInstanceIndexUsageResponse
@@ -7169,7 +7312,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about performance metrics of an AnalyticDB for PostgreSQL instance within a time range.</p>
+     * <p>Queries the performance monitoring data of specified performance metrics for an AnalyticDB for PostgreSQL instance in reserved storage mode within a specified time period.</p>
      * 
      * @param request DescribeDBInstancePerformanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7217,7 +7360,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about performance metrics of an AnalyticDB for PostgreSQL instance within a time range.</p>
+     * <p>Queries the performance monitoring data of specified performance metrics for an AnalyticDB for PostgreSQL instance in reserved storage mode within a specified time period.</p>
      * 
      * @param request DescribeDBInstancePerformanceRequest
      * @return DescribeDBInstancePerformanceResponse
@@ -7307,7 +7450,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the SSL information about an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Retrieves the SSL information of an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request DescribeDBInstanceSSLRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7339,7 +7482,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the SSL information about an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Retrieves the SSL information of an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request DescribeDBInstanceSSLRequest
      * @return DescribeDBInstanceSSLResponse
@@ -7581,7 +7724,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the resource management mode of an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Retrieves the resource management mode of an instance.</p>
      * 
      * @param request DescribeDBResourceManagementModeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7617,7 +7760,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the resource management mode of an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Retrieves the resource management mode of an instance.</p>
      * 
      * @param request DescribeDBResourceManagementModeRequest
      * @return DescribeDBResourceManagementModeResponse
@@ -7629,7 +7772,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the kernel update version information.</p>
+     * <p>Queries kernel update version information.</p>
      * 
      * @param request DescribeDBVersionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7665,7 +7808,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the kernel update version information.</p>
+     * <p>Queries kernel update version information.</p>
      * 
      * @param request DescribeDBVersionRequest
      * @return DescribeDBVersionResponse
@@ -7677,7 +7820,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about minor versions of AnalyticDB for PostgreSQL instances.</p>
+     * <p>Queries the kernel version information.</p>
      * 
      * @param request DescribeDBVersionInfosRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7725,7 +7868,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about minor versions of AnalyticDB for PostgreSQL instances.</p>
+     * <p>Queries the kernel version information.</p>
      * 
      * @param request DescribeDBVersionInfosRequest
      * @return DescribeDBVersionInfosResponse
@@ -7737,10 +7880,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to query a list of backup sets and backup details only for instances in elastic storage mode.</p>
+     * <p>Currently, only instances in elastic storage mode support viewing the backup list and backup details.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of backup sets of full backup or point-in-time backup for an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Queries the data backups and restorable points of an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request DescribeDataBackupsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7804,10 +7947,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to query a list of backup sets and backup details only for instances in elastic storage mode.</p>
+     * <p>Currently, only instances in elastic storage mode support viewing the backup list and backup details.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of backup sets of full backup or point-in-time backup for an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Queries the data backups and restorable points of an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request DescribeDataBackupsRequest
      * @return DescribeDataBackupsResponse
@@ -7819,7 +7962,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the data redistribution information about an AnalyticDB for PostgreSQL V6.0 instance in elastic storage mode.</p>
+     * <p>Queries the data redistribution progress during node scaling for an AnalyticDB for PostgreSQL V6.0 instance in elastic storage mode.</p>
      * 
      * @param request DescribeDataReDistributeInfoRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7855,7 +7998,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the data redistribution information about an AnalyticDB for PostgreSQL V6.0 instance in elastic storage mode.</p>
+     * <p>Queries the data redistribution progress during node scaling for an AnalyticDB for PostgreSQL V6.0 instance in elastic storage mode.</p>
      * 
      * @param request DescribeDataReDistributeInfoRequest
      * @return DescribeDataReDistributeInfoResponse
@@ -7867,10 +8010,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Data sharing is supported only for instances in Serverless mode.</p>
+     * <p>Currently, only serverless instances support the data sharing feature.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the status of data sharing for AnalyticDB for PostgreSQL instances.</p>
+     * <p>Queries the status of data sharing.</p>
      * 
      * @param request DescribeDataShareInstancesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7922,10 +8065,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Data sharing is supported only for instances in Serverless mode.</p>
+     * <p>Currently, only serverless instances support the data sharing feature.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the status of data sharing for AnalyticDB for PostgreSQL instances.</p>
+     * <p>Queries the status of data sharing.</p>
      * 
      * @param request DescribeDataShareInstancesRequest
      * @return DescribeDataShareInstancesResponse
@@ -7937,10 +8080,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Only serverless instances support the data sharing feature.</p>
+     * <p>Currently, only serverless instances support the data sharing feature.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the performance metrics of data sharing.</p>
+     * <p>Queries the performance metrics for data sharing.</p>
      * 
      * @param request DescribeDataSharePerformanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7988,10 +8131,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Only serverless instances support the data sharing feature.</p>
+     * <p>Currently, only serverless instances support the data sharing feature.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the performance metrics of data sharing.</p>
+     * <p>Queries the performance metrics for data sharing.</p>
      * 
      * @param request DescribeDataSharePerformanceRequest
      * @return DescribeDataSharePerformanceResponse
@@ -8003,7 +8146,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Describes the basic information about an AnalyticDB for PostgreSQL database.</p>
+     * <p>Queries the basic information of an AnalyticDB for PostgreSQL database.</p>
      * 
      * @param request DescribeDatabaseRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8039,7 +8182,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Describes the basic information about an AnalyticDB for PostgreSQL database.</p>
+     * <p>Queries the basic information of an AnalyticDB for PostgreSQL database.</p>
      * 
      * @param request DescribeDatabaseRequest
      * @return DescribeDatabaseResponse
@@ -8050,13 +8193,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>To facilitate management, you can call this operation to query all databases and database accounts on an AnalyticDB for PostgreSQL instance.</p>
-     * <h2>Limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
-     * 
      * <b>summary</b> : 
-     * <p>Queries all databases and database accounts of an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Retrieves all databases and users in an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request DescribeDiagnosisDimensionsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8087,13 +8225,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>To facilitate management, you can call this operation to query all databases and database accounts on an AnalyticDB for PostgreSQL instance.</p>
-     * <h2>Limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
-     * 
      * <b>summary</b> : 
-     * <p>Queries all databases and database accounts of an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Retrieves all databases and users in an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request DescribeDiagnosisDimensionsRequest
      * @return DescribeDiagnosisDimensionsResponse
@@ -8104,13 +8237,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>You can call this operation to query the details of query execution on an AnalyticDB for PostgreSQL instance in elastic storage mode within a specified time range.</p>
-     * <h2>Limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
-     * 
      * <b>summary</b> : 
-     * <p>Queries the details of query execution on an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Queries the SQL execution information of an AnalyticDB for PostgreSQL instance in elastic storage mode within a specified time period.</p>
      * 
      * @param request DescribeDiagnosisMonitorPerformanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8161,13 +8289,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>You can call this operation to query the details of query execution on an AnalyticDB for PostgreSQL instance in elastic storage mode within a specified time range.</p>
-     * <h2>Limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
-     * 
      * <b>summary</b> : 
-     * <p>Queries the details of query execution on an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Queries the SQL execution information of an AnalyticDB for PostgreSQL instance in elastic storage mode within a specified time period.</p>
      * 
      * @param request DescribeDiagnosisMonitorPerformanceRequest
      * @return DescribeDiagnosisMonitorPerformanceResponse
@@ -8178,13 +8301,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>You can call this operation to query the details of SQL queries on an AnalyticDB for PostgreSQL instance within a specified time range.</p>
-     * <h2>Limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
-     * 
      * <b>summary</b> : 
-     * <p>Queries the information about SQL queries for an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Retrieves a list of SQL queries for an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request DescribeDiagnosisRecordsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8251,13 +8369,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>You can call this operation to query the details of SQL queries on an AnalyticDB for PostgreSQL instance within a specified time range.</p>
-     * <h2>Limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
-     * 
      * <b>summary</b> : 
-     * <p>Queries the information about SQL queries for an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Retrieves a list of SQL queries for an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request DescribeDiagnosisRecordsRequest
      * @return DescribeDiagnosisRecordsResponse
@@ -8269,11 +8382,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to query the information about a query for an AnalyticDB for PostgreSQL instance, including the SQL statement, execution plan text, and execution plan tree.
-     * This operation is available only for instances of V6.3.10.1 or later in elastic storage mode. For information about how to view and update the minor version of an instance, see <a href="https://help.aliyun.com/document_detail/277424.html">View the minor engine version</a> and <a href="https://help.aliyun.com/document_detail/139271.html">Update the minor engine version</a>.</p>
+     * <p>This operation queries the details of a specified query in an AnalyticDB for PostgreSQL instance, such as the query statement, execution plan text, and execution plan tree. Currently, this feature is supported only for instances in elastic storage mode with a minor engine version of V6.3.10.1 or later. For more information about how to view and upgrade the minor engine version, see <a href="https://help.aliyun.com/document_detail/277424.html">View the minor engine version</a> and <a href="https://help.aliyun.com/document_detail/139271.html">Upgrade the Milvus version</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the information about a query for an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Queries the details of a specified query statement in an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request DescribeDiagnosisSQLInfoRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8313,11 +8425,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to query the information about a query for an AnalyticDB for PostgreSQL instance, including the SQL statement, execution plan text, and execution plan tree.
-     * This operation is available only for instances of V6.3.10.1 or later in elastic storage mode. For information about how to view and update the minor version of an instance, see <a href="https://help.aliyun.com/document_detail/277424.html">View the minor engine version</a> and <a href="https://help.aliyun.com/document_detail/139271.html">Update the minor engine version</a>.</p>
+     * <p>This operation queries the details of a specified query in an AnalyticDB for PostgreSQL instance, such as the query statement, execution plan text, and execution plan tree. Currently, this feature is supported only for instances in elastic storage mode with a minor engine version of V6.3.10.1 or later. For more information about how to view and upgrade the minor engine version, see <a href="https://help.aliyun.com/document_detail/277424.html">View the minor engine version</a> and <a href="https://help.aliyun.com/document_detail/139271.html">Upgrade the Milvus version</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the information about a query for an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Queries the details of a specified query statement in an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request DescribeDiagnosisSQLInfoRequest
      * @return DescribeDiagnosisSQLInfoResponse
@@ -8329,7 +8440,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about a document.</p>
+     * <p>Retrieves the details of a document.</p>
      * 
      * @param request DescribeDocumentRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8385,7 +8496,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about a document.</p>
+     * <p>Retrieves the details of a document.</p>
      * 
      * @param request DescribeDocumentRequest
      * @return DescribeDocumentResponse
@@ -8453,7 +8564,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the last five download records of slow query logs for an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Retrieves the five most recent download records of slow query information for AnalyticDB for PostgreSQL.</p>
      * 
      * @param request DescribeDownloadSQLLogsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8485,7 +8596,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the last five download records of slow query logs for an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Retrieves the five most recent download records of slow query information for AnalyticDB for PostgreSQL.</p>
      * 
      * @param request DescribeDownloadSQLLogsRequest
      * @return DescribeDownloadSQLLogsResponse
@@ -8497,7 +8608,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Describes the extension information.</p>
+     * <p>Queries the details of an extension.</p>
      * 
      * @param request DescribeExtensionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8537,7 +8648,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Describes the extension information.</p>
+     * <p>Queries the details of an extension.</p>
      * 
      * @param request DescribeExtensionRequest
      * @return DescribeExtensionResponse
@@ -8549,7 +8660,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about an external data service.</p>
+     * <p>Retrieves the details of an external data service.</p>
      * 
      * @param request DescribeExternalDataServiceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8589,7 +8700,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about an external data service.</p>
+     * <p>Retrieves the details of an external data service.</p>
      * 
      * @param request DescribeExternalDataServiceRequest
      * @return DescribeExternalDataServiceResponse
@@ -8601,7 +8712,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves E-MapReduce (EMR) clusters in the same Virtual Private Cloud (VPC).</p>
+     * <p>Retrieves EMR cluster instances in the same VPC.</p>
      * 
      * @param request DescribeHadoopClustersInSameNetRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8637,7 +8748,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves E-MapReduce (EMR) clusters in the same Virtual Private Cloud (VPC).</p>
+     * <p>Retrieves EMR cluster instances in the same VPC.</p>
      * 
      * @param request DescribeHadoopClustersInSameNetRequest
      * @return DescribeHadoopClustersInSameNetResponse
@@ -8649,7 +8760,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the configuration information about a Hadoop cluster.</p>
+     * <p>Retrieves the configuration information of a Hadoop cluster.</p>
      * 
      * @param request DescribeHadoopConfigsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8693,7 +8804,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the configuration information about a Hadoop cluster.</p>
+     * <p>Retrieves the configuration information of a Hadoop cluster.</p>
      * 
      * @param request DescribeHadoopConfigsRequest
      * @return DescribeHadoopConfigsResponse
@@ -8757,12 +8868,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is called to query the health status of an AnalyticDB for PostgreSQL instance in elastic storage mode or Serverless mode and its coordinator and compute nodes.</p>
-     * <h2>Limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>This operation queries the health status of instances, coordinator nodes (also known as master nodes), and compute nodes (also known as segment nodes) in AnalyticDB for PostgreSQL instances of the elastic storage mode and Serverless edition.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the health status of an AnalyticDB for PostgreSQL instance and its nodes.</p>
+     * <p>Queries the health status of instances and nodes.</p>
      * 
      * @param request DescribeHealthStatusRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8798,12 +8907,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is called to query the health status of an AnalyticDB for PostgreSQL instance in elastic storage mode or Serverless mode and its coordinator and compute nodes.</p>
-     * <h2>Limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>This operation queries the health status of instances, coordinator nodes (also known as master nodes), and compute nodes (also known as segment nodes) in AnalyticDB for PostgreSQL instances of the elastic storage mode and Serverless edition.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the health status of an AnalyticDB for PostgreSQL instance and its nodes.</p>
+     * <p>Queries the health status of instances and nodes.</p>
      * 
      * @param request DescribeHealthStatusRequest
      * @return DescribeHealthStatusResponse
@@ -9091,7 +9198,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the usage metrics of model operators.</p>
+     * <p>Retrieves the usage of model operators.</p>
      * 
      * @param tmpReq DescribeModelOperatorUsageRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9161,7 +9268,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the usage metrics of model operators.</p>
+     * <p>Retrieves the usage of model operators.</p>
      * 
      * @param request DescribeModelOperatorUsageRequest
      * @return DescribeModelOperatorUsageResponse
@@ -9173,13 +9280,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
-     * <p>You can call this operation to query the details of a model service.</p>
-     * <h2>Rate limit</h2>
-     * <p>The maximum number of queries per second (QPS) per user for this operation is 1,000. If the number of calls exceeds the limit, throttling is triggered. Throttling may affect your business. Call this operation as needed.</p>
+     * <h2>Usage notes</h2>
+     * <p>This operation queries the details of a model service.</p>
+     * <h2>QPS limit</h2>
+     * <p>The default queries per second (QPS) limit for a single user calling this operation is 1,000. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a model service.</p>
+     * <p>Queries the model service.</p>
      * 
      * @param request DescribeModelServiceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9215,13 +9322,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
-     * <p>You can call this operation to query the details of a model service.</p>
-     * <h2>Rate limit</h2>
-     * <p>The maximum number of queries per second (QPS) per user for this operation is 1,000. If the number of calls exceeds the limit, throttling is triggered. Throttling may affect your business. Call this operation as needed.</p>
+     * <h2>Usage notes</h2>
+     * <p>This operation queries the details of a model service.</p>
+     * <h2>QPS limit</h2>
+     * <p>The default queries per second (QPS) limit for a single user calling this operation is 1,000. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a model service.</p>
+     * <p>Queries the model service.</p>
      * 
      * @param request DescribeModelServiceRequest
      * @return DescribeModelServiceResponse
@@ -9233,7 +9340,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the parameter modification logs of an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Queries the parameter modification history of an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request DescribeModifyParameterLogRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9273,7 +9380,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the parameter modification logs of an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Queries the parameter modification history of an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request DescribeModifyParameterLogRequest
      * @return DescribeModifyParameterLogResponse
@@ -9285,7 +9392,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about a namespace.</p>
+     * <p>Queries namespace information.</p>
      * 
      * @param request DescribeNamespaceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9341,7 +9448,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about a namespace.</p>
+     * <p>Queries namespace information.</p>
      * 
      * @param request DescribeNamespaceRequest
      * @return DescribeNamespaceResponse
@@ -9353,12 +9460,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation can be called to query the details of parameters in an AnalyticDB for PostgreSQL instance in elastic storage mode or Serverless mode.</p>
-     * <h2>Limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered and may affect your business. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>This operation only supports querying the configuration parameters and related information of AnalyticDB for PostgreSQL instances in elastic storage mode and Serverless Edition.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the information about configuration parameters for an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Queries the configuration parameter information of an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request DescribeParametersRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9390,12 +9495,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation can be called to query the details of parameters in an AnalyticDB for PostgreSQL instance in elastic storage mode or Serverless mode.</p>
-     * <h2>Limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered and may affect your business. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>This operation only supports querying the configuration parameters and related information of AnalyticDB for PostgreSQL instances in elastic storage mode and Serverless Edition.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the information about configuration parameters for an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Queries the configuration parameter information of an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request DescribeParametersRequest
      * @return DescribeParametersResponse
@@ -9407,7 +9510,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains the details of a private RAG service.</p>
+     * <p>Retrieves the details of a private RAG service.</p>
      * 
      * @param request DescribePrivateRAGServiceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9439,7 +9542,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains the details of a private RAG service.</p>
+     * <p>Retrieves the details of a private RAG service.</p>
      * 
      * @param request DescribePrivateRAGServiceRequest
      * @return DescribePrivateRAGServiceResponse
@@ -9451,12 +9554,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>When you create AnalyticDB for PostgreSQL instances, you can call this operation to query the details of vSwitches within a specified region or zone.</p>
-     * <h2>Limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>When you create an AnalyticDB for PostgreSQL instance, you can call this operation to query available vSwitches in the specified region and zone.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of vSwitches.</p>
+     * <p>Queries vSwitches.</p>
      * 
      * @param request DescribeRdsVSwitchsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9520,12 +9621,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>When you create AnalyticDB for PostgreSQL instances, you can call this operation to query the details of vSwitches within a specified region or zone.</p>
-     * <h2>Limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>When you create an AnalyticDB for PostgreSQL instance, you can call this operation to query available vSwitches in the specified region and zone.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of vSwitches.</p>
+     * <p>Queries vSwitches.</p>
      * 
      * @param request DescribeRdsVSwitchsRequest
      * @return DescribeRdsVSwitchsResponse
@@ -9537,12 +9636,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>When you create an AnalyticDB for PostgreSQL instance, you can call this operation to query the available VPCs within a specified region or zone.</p>
-     * <h2>Limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>When you create an AnalyticDB for PostgreSQL instance, you can call this operation to query available VPCs in the specified region and zone.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of VPCs.</p>
+     * <p>Retrieves a list of VPCs.</p>
      * 
      * @param request DescribeRdsVpcsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9602,12 +9699,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>When you create an AnalyticDB for PostgreSQL instance, you can call this operation to query the available VPCs within a specified region or zone.</p>
-     * <h2>Limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>When you create an AnalyticDB for PostgreSQL instance, you can call this operation to query available VPCs in the specified region and zone.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of VPCs.</p>
+     * <p>Retrieves a list of VPCs.</p>
      * 
      * @param request DescribeRdsVpcsRequest
      * @return DescribeRdsVpcsResponse
@@ -9713,7 +9808,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of roles.</p>
+     * <p>Retrieves a list of roles.</p>
      * 
      * @param request DescribeRolesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9749,7 +9844,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of roles.</p>
+     * <p>Retrieves a list of roles.</p>
      * 
      * @param request DescribeRolesRequest
      * @return DescribeRolesResponse
@@ -9761,10 +9856,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API does not support instances of the storage-reserved type.</p>
+     * <p>This operation does not support instances in reserved storage mode.</p>
      * 
      * <b>summary</b> : 
-     * <p>Obtain the quantity of audit logs for an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Retrieves the number of audit logs for an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request DescribeSQLLogCountRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9844,10 +9939,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API does not support instances of the storage-reserved type.</p>
+     * <p>This operation does not support instances in reserved storage mode.</p>
      * 
      * <b>summary</b> : 
-     * <p>Obtain the quantity of audit logs for an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Retrieves the number of audit logs for an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request DescribeSQLLogCountRequest
      * @return DescribeSQLLogCountResponse
@@ -9860,11 +9955,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>This operation is no longer used. To query SQL execution logs, call the <a href="https://help.aliyun.com/document_detail/453722.html">DescribeSQLLogsV2</a> operation.</p>
+     * <p>This operation is deprecated. To query SQL execution records, refer to <a href="https://help.aliyun.com/document_detail/453722.html">DescribeSQLLogsV2</a>.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Queries the SQL execution logs of an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Queries SQL execution records.</p>
      * 
      * @param request DescribeSQLLogsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9953,11 +10048,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>This operation is no longer used. To query SQL execution logs, call the <a href="https://help.aliyun.com/document_detail/453722.html">DescribeSQLLogsV2</a> operation.</p>
+     * <p>This operation is deprecated. To query SQL execution records, refer to <a href="https://help.aliyun.com/document_detail/453722.html">DescribeSQLLogsV2</a>.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Queries the SQL execution logs of an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Queries SQL execution records.</p>
      * 
      * @param request DescribeSQLLogsRequest
      * @return DescribeSQLLogsResponse
@@ -10245,7 +10340,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a real-time data synchronization job.</p>
+     * <p>Queries real-time data synchronization tasks.</p>
      * 
      * @param request DescribeStreamingJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10285,7 +10380,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a real-time data synchronization job.</p>
+     * <p>Queries real-time data synchronization tasks.</p>
      * 
      * @param request DescribeStreamingJobRequest
      * @return DescribeStreamingJobResponse
@@ -10351,7 +10446,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the features that are supported by an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Queries the features supported by the current AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request DescribeSupportFeaturesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10387,7 +10482,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the features that are supported by an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Queries the features supported by the current AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request DescribeSupportFeaturesRequest
      * @return DescribeSupportFeaturesResponse
@@ -10399,7 +10494,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of a table.</p>
+     * <p>Retrieves the details of a table.</p>
      * 
      * @param request DescribeTableRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10459,7 +10554,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of a table.</p>
+     * <p>Retrieves the details of a table.</p>
      * 
      * @param request DescribeTableRequest
      * @return DescribeTableResponse
@@ -10653,12 +10748,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to query the lock diagnostics records only for an AnalyticDB for PostgreSQL V6.0 instance in elastic storage mode.</p>
-     * <h2>Limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>This operation only supports querying the lock diagnosis list for instances of V6.0 in elastic storage mode.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the lock diagnostic records of an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Retrieves the lock diagnosis list for an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request DescribeWaitingSQLRecordsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10726,12 +10819,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to query the lock diagnostics records only for an AnalyticDB for PostgreSQL V6.0 instance in elastic storage mode.</p>
-     * <h2>Limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>This operation only supports querying the lock diagnosis list for instances of V6.0 in elastic storage mode.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the lock diagnostic records of an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Retrieves the lock diagnosis list for an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request DescribeWaitingSQLRecordsRequest
      * @return DescribeWaitingSQLRecordsResponse
@@ -10743,7 +10834,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains the deployable zone of the private RAG service.</p>
+     * <p>Retrieves the zones available for deploying the private RAG service.</p>
      * 
      * @param request DescribeZonesPrivateRAGServiceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10779,7 +10870,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains the deployable zone of the private RAG service.</p>
+     * <p>Retrieves the zones available for deploying the private RAG service.</p>
      * 
      * @param request DescribeZonesPrivateRAGServiceRequest
      * @return DescribeZonesPrivateRAGServiceResponse
@@ -10853,13 +10944,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to download the query diagnostic information of an AnalyticDB for PostgreSQL instance. After the download is complete, you can call the <a href="https://help.aliyun.com/document_detail/447712.html">DescribeDownloadRecords</a> operation to query download records and download URLs.
-     * This operation is available only for instances of V6.3.10.1 or later in elastic storage mode. For more information about how to view and update the minor engine version of an instance, see <a href="https://help.aliyun.com/document_detail/277424.html">View the minor engine version</a> and <a href="https://help.aliyun.com/document_detail/139271.html">Update the minor engine version</a>.</p>
-     * <h2>Limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>This operation downloads the query diagnostic records of an AnalyticDB for PostgreSQL instance. After the download is complete, you can call the <a href="https://help.aliyun.com/document_detail/447712.html">DescribeDownloadRecords</a> operation to view download records and obtain the download URL.
+     * This feature is supported only for instances in elastic storage mode with a minor engine version of V6.3.10.1 or later. For more information about how to view and upgrade the minor engine version, see <a href="https://help.aliyun.com/document_detail/277424.html">View the minor engine version</a> and <a href="https://help.aliyun.com/document_detail/139271.html">Upgrade the Milvus version</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Downloads the query diagnostic information of an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Downloads the query diagnostic records of an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request DownloadDiagnosisRecordsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10919,13 +11008,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to download the query diagnostic information of an AnalyticDB for PostgreSQL instance. After the download is complete, you can call the <a href="https://help.aliyun.com/document_detail/447712.html">DescribeDownloadRecords</a> operation to query download records and download URLs.
-     * This operation is available only for instances of V6.3.10.1 or later in elastic storage mode. For more information about how to view and update the minor engine version of an instance, see <a href="https://help.aliyun.com/document_detail/277424.html">View the minor engine version</a> and <a href="https://help.aliyun.com/document_detail/139271.html">Update the minor engine version</a>.</p>
-     * <h2>Limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>This operation downloads the query diagnostic records of an AnalyticDB for PostgreSQL instance. After the download is complete, you can call the <a href="https://help.aliyun.com/document_detail/447712.html">DescribeDownloadRecords</a> operation to view download records and obtain the download URL.
+     * This feature is supported only for instances in elastic storage mode with a minor engine version of V6.3.10.1 or later. For more information about how to view and upgrade the minor engine version, see <a href="https://help.aliyun.com/document_detail/277424.html">View the minor engine version</a> and <a href="https://help.aliyun.com/document_detail/139271.html">Upgrade the Milvus version</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Downloads the query diagnostic information of an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Downloads the query diagnostic records of an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request DownloadDiagnosisRecordsRequest
      * @return DownloadDiagnosisRecordsResponse
@@ -11121,7 +11208,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Enables knowledge graph construction for the knowledge base.</p>
+     * <p>Enables knowledge graph construction for a knowledge base.</p>
      * 
      * @param tmpReq EnableCollectionGraphRAGRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11207,7 +11294,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Enables knowledge graph construction for the knowledge base.</p>
+     * <p>Enables knowledge graph construction for a knowledge base.</p>
      * 
      * @param request EnableCollectionGraphRAGRequest
      * @return EnableCollectionGraphRAGResponse
@@ -11219,14 +11306,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  You can call this operation only for AnalyticDB for PostgreSQL V6.0 instances in elastic storage mode whose minor version is V6.6.1.0 or later.</p>
      * <ul>
-     * <li>You can call this operation to enable resource group management only for AnalyticDB for PostgreSQL instances that are in the <strong>Running</strong> state.</li>
-     * <li>**Note: When the resource management mode is changed, your AnalyticDB for PostgreSQL instance is restarted and remains unavailable within 5 minutes. To prevent your business from being affected, call this operation during off-peak hours.</li>
+     * <li>This operation is supported only for instances in elastic storage mode V6.0 with a minor version of v6.6.1.0 or later.</li>
+     * <li>You can call this operation to enable resource group management only for instances in the <strong>Running</strong> state.</li>
+     * <li><strong>Note: The instance is restarted during the switchover process and will be unavailable for about 5 minutes. Plan your business accordingly to avoid impacts.</strong></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Enables resource group management for an AnalyticDB for PostgreSQL V6.0 instance in elastic storage mode. After resource group management is enabled, the resource management mode of the instance is changed from resource queue to resource group.</p>
+     * <p>Enables resource group management for an AnalyticDB for PostgreSQL instance in elastic storage mode V6.0. After this feature is enabled, the resource management mode of the instance switches from resource queues to resource groups.</p>
      * 
      * @param request EnableDBResourceGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11262,14 +11349,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  You can call this operation only for AnalyticDB for PostgreSQL V6.0 instances in elastic storage mode whose minor version is V6.6.1.0 or later.</p>
      * <ul>
-     * <li>You can call this operation to enable resource group management only for AnalyticDB for PostgreSQL instances that are in the <strong>Running</strong> state.</li>
-     * <li>**Note: When the resource management mode is changed, your AnalyticDB for PostgreSQL instance is restarted and remains unavailable within 5 minutes. To prevent your business from being affected, call this operation during off-peak hours.</li>
+     * <li>This operation is supported only for instances in elastic storage mode V6.0 with a minor version of v6.6.1.0 or later.</li>
+     * <li>You can call this operation to enable resource group management only for instances in the <strong>Running</strong> state.</li>
+     * <li><strong>Note: The instance is restarted during the switchover process and will be unavailable for about 5 minutes. Plan your business accordingly to avoid impacts.</strong></li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Enables resource group management for an AnalyticDB for PostgreSQL V6.0 instance in elastic storage mode. After resource group management is enabled, the resource management mode of the instance is changed from resource queue to resource group.</p>
+     * <p>Enables resource group management for an AnalyticDB for PostgreSQL instance in elastic storage mode V6.0. After this feature is enabled, the resource management mode of the instance switches from resource queues to resource groups.</p>
      * 
      * @param request EnableDBResourceGroupRequest
      * @return EnableDBResourceGroupResponse
@@ -11385,7 +11472,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves information about a specific account.</p>
+     * <p>Queries the details of a specific account.</p>
      * 
      * @param request GetAccountRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11421,7 +11508,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves information about a specific account.</p>
+     * <p>Queries the details of a specific account.</p>
      * 
      * @param request GetAccountRequest
      * @return GetAccountResponse
@@ -11545,7 +11632,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the schema SQL content of a specified database in a specified branch. The system databases postgres, template0, and template1 are not supported.</p>
+     * <p>This operation queries the schema SQL content of a specified database in a specified branch. System databases such as postgres, template0, and template1 are not supported.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves the database schema of a Supabase branch.</p>
@@ -11592,7 +11679,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the schema SQL content of a specified database in a specified branch. The system databases postgres, template0, and template1 are not supported.</p>
+     * <p>This operation queries the schema SQL content of a specified database in a specified branch. System databases such as postgres, template0, and template1 are not supported.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves the database schema of a Supabase branch.</p>
@@ -11675,6 +11762,72 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>Summarizes SaaS DataUnit usage by scenario, project, and UTC hour or day. A single query can span up to 7 days, and the start time must be within the last 30 days. The statistics are based on the rules at the time of the query, not the historical actual billing records.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the SaaS DataUnit usage.</p>
+     * 
+     * @param request GetSaasDataUnitUsageRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetSaasDataUnitUsageResponse
+     */
+    public GetSaasDataUnitUsageResponse getSaasDataUnitUsageWithOptions(GetSaasDataUnitUsageRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.endTime)) {
+            query.put("EndTime", request.endTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.serviceId)) {
+            query.put("ServiceId", request.serviceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.startTime)) {
+            query.put("StartTime", request.startTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.timeUnit)) {
+            query.put("TimeUnit", request.timeUnit);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetSaasDataUnitUsage"),
+            new TeaPair("version", "2016-05-03"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetSaasDataUnitUsageResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Summarizes SaaS DataUnit usage by scenario, project, and UTC hour or day. A single query can span up to 7 days, and the start time must be within the last 30 days. The statistics are based on the rules at the time of the query, not the historical actual billing records.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the SaaS DataUnit usage.</p>
+     * 
+     * @param request GetSaasDataUnitUsageRequest
+     * @return GetSaasDataUnitUsageResponse
+     */
+    public GetSaasDataUnitUsageResponse getSaasDataUnitUsage(GetSaasDataUnitUsageRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getSaasDataUnitUsageWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Deletes a model service.</p>
      * 
      * <b>summary</b> : 
@@ -11729,7 +11882,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about an access credential.</p>
+     * <p>Retrieves the details of a credential.</p>
      * 
      * @param request GetSecretValueRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11781,7 +11934,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about an access credential.</p>
+     * <p>Retrieves the details of a credential.</p>
      * 
      * @param request GetSecretValueRequest
      * @return GetSecretValueResponse
@@ -11793,13 +11946,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
-     * <p>This operation is used to query information about all model services.</p>
+     * <h2>Usage notes</h2>
+     * <p>This operation queries information about all model services.</p>
      * <h2>QPS limit</h2>
-     * <p>The default single-user QPS limit for this operation is 1,000 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation as needed.</p>
+     * <p>The default queries per second (QPS) limit per user for this operation is 1,000. If you exceed the limit, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves access information for a SaaS service.</p>
+     * <p>Retrieves the access information for a SaaS service.</p>
      * 
      * @param request GetServiceAccessInfoRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11835,13 +11988,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
-     * <p>This operation is used to query information about all model services.</p>
+     * <h2>Usage notes</h2>
+     * <p>This operation queries information about all model services.</p>
      * <h2>QPS limit</h2>
-     * <p>The default single-user QPS limit for this operation is 1,000 calls per second. If this limit is exceeded, the API calls are throttled, which may affect your business. Call this operation as needed.</p>
+     * <p>The default queries per second (QPS) limit per user for this operation is 1,000. If you exceed the limit, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves access information for a SaaS service.</p>
+     * <p>Retrieves the access information for a SaaS service.</p>
      * 
      * @param request GetServiceAccessInfoRequest
      * @return GetServiceAccessInfoResponse
@@ -11917,7 +12070,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the details of a Supabase instance.</p>
+     * <p>This operation queries the details of a Supabase instance.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the details of a Supabase instance.</p>
@@ -11956,7 +12109,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the details of a Supabase instance.</p>
+     * <p>This operation queries the details of a Supabase instance.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the details of a Supabase instance.</p>
@@ -11971,10 +12124,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation queries the API keys and JWT secrets for a Supabase instance.</p>
+     * <p>Queries the API keys and JWT secrets of a Supabase instance.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the API keys and JWT secrets for a Supabase instance.</p>
+     * <p>Queries the API keys and JWT secrets of a Supabase instance.</p>
      * 
      * @param request GetSupabaseProjectApiKeysRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12010,10 +12163,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation queries the API keys and JWT secrets for a Supabase instance.</p>
+     * <p>Queries the API keys and JWT secrets of a Supabase instance.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the API keys and JWT secrets for a Supabase instance.</p>
+     * <p>Queries the API keys and JWT secrets of a Supabase instance.</p>
      * 
      * @param request GetSupabaseProjectApiKeysRequest
      * @return GetSupabaseProjectApiKeysResponse
@@ -12025,10 +12178,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Query Supabase Project Dashboard Account Information</p>
+     * <p>Queries the dashboard account information of a Supabase project.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the username and password for the dashboard of a specific Supabase project.</p>
+     * <p>Queries the dashboard account information of a Supabase project.</p>
      * 
      * @param request GetSupabaseProjectDashboardAccountRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12064,10 +12217,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Query Supabase Project Dashboard Account Information</p>
+     * <p>Queries the dashboard account information of a Supabase project.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the username and password for the dashboard of a specific Supabase project.</p>
+     * <p>Queries the dashboard account information of a Supabase project.</p>
      * 
      * @param request GetSupabaseProjectDashboardAccountRequest
      * @return GetSupabaseProjectDashboardAccountResponse
@@ -12079,7 +12232,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the specifications and zones available for creating Supabase projects in a specified region.</p>
+     * <p>This operation queries the specifications and zones available for creating Supabase projects in a specified region.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the available specifications for Supabase projects.</p>
@@ -12114,7 +12267,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the specifications and zones available for creating Supabase projects in a specified region.</p>
+     * <p>This operation queries the specifications and zones available for creating Supabase projects in a specified region.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the available specifications for Supabase projects.</p>
@@ -12132,7 +12285,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>This operation queries the currently recommended stable version and the latest upgradable version for a specified Supabase project.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the upgradable versions for a Supabase project.</p>
+     * <p>Queries the upgradable version information for a Supabase project.</p>
      * 
      * @param request GetSupabaseUpdateVersionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12171,7 +12324,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>This operation queries the currently recommended stable version and the latest upgradable version for a specified Supabase project.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the upgradable versions for a Supabase project.</p>
+     * <p>Queries the upgradable version information for a Supabase project.</p>
      * 
      * @param request GetSupabaseUpdateVersionRequest
      * @return GetSupabaseUpdateVersionResponse
@@ -12185,9 +12338,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>This operation is related to UploadDocumentAsync. You can call UploadDocumentAsync to create an upload task and obtain a job ID, and then call this operation to view the execution information of the job.</p>
      * <blockquote>
-     * <p>Usage notes</p>
+     * <p>Usage recommendations</p>
      * <ul>
-     * <li>Estimate the timeout based on the document complexity and the number of vector entries after chunking. The timeout generally does not exceed 2 hours.</li>
+     * <li>Evaluate the timeout period based on the document complexity and the number of vectors after chunking. Generally, the timeout period does not exceed 2 hours.</li>
      * </ul>
      * </blockquote>
      * 
@@ -12252,9 +12405,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>This operation is related to UploadDocumentAsync. You can call UploadDocumentAsync to create an upload task and obtain a job ID, and then call this operation to view the execution information of the job.</p>
      * <blockquote>
-     * <p>Usage notes</p>
+     * <p>Usage recommendations</p>
      * <ul>
-     * <li>Estimate the timeout based on the document complexity and the number of vector entries after chunking. The timeout generally does not exceed 2 hours.</li>
+     * <li>Evaluate the timeout period based on the document complexity and the number of vectors after chunking. Generally, the timeout period does not exceed 2 hours.</li>
      * </ul>
      * </blockquote>
      * 
@@ -12271,13 +12424,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is related to the <code>UpsertCollectionDataAsync</code> operation. You can call the <code>UpsertCollectionDataAsync</code> operation to create an upload job and obtain a job ID, and then call the GetUpsertCollectionDataJob operation to query the execution information of the job.</p>
+     * <p>This operation is related to <code>UpsertCollectionDataAsync</code>. You can call <code>UpsertCollectionDataAsync</code> to create an upload task and obtain a job ID, and then call this operation to query the execution information of the job.</p>
      * <blockquote>
-     * <p> We recommend that you evaluate the amount of time required for the upload job based on 1,000 data entries every second, and then query the job progress every 5 seconds. The timeout period can be set to 30 minutes after the evaluated amount of time.</p>
+     * <p>Recommendation: Estimate the duration of the upload task based on 1 second per 1,000 vector data records, and then query the task progress every 5 seconds. Set the timeout period to 30 minutes plus the initially estimated duration.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Queries the progress and result of an asynchronous vector data upload job by using a job ID.</p>
+     * <p>Queries the progress and result of an asynchronous vector data upload task by job ID.</p>
      * 
      * @param request GetUpsertCollectionDataJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12339,13 +12492,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is related to the <code>UpsertCollectionDataAsync</code> operation. You can call the <code>UpsertCollectionDataAsync</code> operation to create an upload job and obtain a job ID, and then call the GetUpsertCollectionDataJob operation to query the execution information of the job.</p>
+     * <p>This operation is related to <code>UpsertCollectionDataAsync</code>. You can call <code>UpsertCollectionDataAsync</code> to create an upload task and obtain a job ID, and then call this operation to query the execution information of the job.</p>
      * <blockquote>
-     * <p> We recommend that you evaluate the amount of time required for the upload job based on 1,000 data entries every second, and then query the job progress every 5 seconds. The timeout period can be set to 30 minutes after the evaluated amount of time.</p>
+     * <p>Recommendation: Estimate the duration of the upload task based on 1 second per 1,000 vector data records, and then query the task progress every 5 seconds. Set the timeout period to 30 minutes plus the initially estimated duration.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Queries the progress and result of an asynchronous vector data upload job by using a job ID.</p>
+     * <p>Queries the progress and result of an asynchronous vector data upload task by job ID.</p>
      * 
      * @param request GetUpsertCollectionDataJobRequest
      * @return GetUpsertCollectionDataJobResponse
@@ -12416,7 +12569,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Retrieves the details of an API key.</p>
      * 
      * <b>summary</b> : 
-     * <p>Authorizes an API key to access SaaS services.</p>
+     * <p>Grants an API key access to SaaS services.</p>
      * 
      * @param tmpReq GrantApiKeyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12469,7 +12622,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Retrieves the details of an API key.</p>
      * 
      * <b>summary</b> : 
-     * <p>Authorizes an API key to access SaaS services.</p>
+     * <p>Grants an API key access to SaaS services.</p>
      * 
      * @param request GrantApiKeyRequest
      * @return GrantApiKeyResponse
@@ -12557,7 +12710,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Processes active queries.</p>
+     * <p>Processes one or more active queries.</p>
      * 
      * @param request HandleActiveSQLRecordRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12597,7 +12750,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Processes active queries.</p>
+     * <p>Processes one or more active queries.</p>
      * 
      * @param request HandleActiveSQLRecordRequest
      * @return HandleActiveSQLRecordResponse
@@ -12609,7 +12762,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Initializes vector databases.</p>
+     * <p>Performs initialization for the vector retrieve database.</p>
      * 
      * @param request InitVectorDatabaseRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12661,7 +12814,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Initializes vector databases.</p>
+     * <p>Performs initialization for the vector retrieve database.</p>
      * 
      * @param request InitVectorDatabaseRequest
      * @return InitVectorDatabaseResponse
@@ -12731,7 +12884,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the list of AI services.</p>
+     * <p>Retrieves a list of AI services.</p>
      * 
      * @param request ListAIServicesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12775,7 +12928,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the list of AI services.</p>
+     * <p>Retrieves a list of AI services.</p>
      * 
      * @param request ListAIServicesRequest
      * @return ListAIServicesResponse
@@ -12787,10 +12940,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries a list of API keys.</p>
+     * <p>Queries the list of API keys.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of API keys.</p>
+     * <p>Queries the list of API keys.</p>
      * 
      * @param request ListApiKeysRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12838,10 +12991,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries a list of API keys.</p>
+     * <p>Queries the list of API keys.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of API keys.</p>
+     * <p>Queries the list of API keys.</p>
      * 
      * @param request ListApiKeysRequest
      * @return ListApiKeysResponse
@@ -12853,7 +13006,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of backup jobs.</p>
+     * <p>Queries backup tasks.</p>
      * 
      * @param request ListBackupJobsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12889,7 +13042,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of backup jobs.</p>
+     * <p>Queries backup tasks.</p>
      * 
      * @param request ListBackupJobsRequest
      * @return ListBackupJobsResponse
@@ -12901,10 +13054,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation performs a paging query of all branches under a specified Supabase project. You can filter results by parent branch, keyword, and sorting conditions.</p>
+     * <p>This operation performs a paging query for all branches under a specified Supabase project and supports filtering by parent branch, keyword, and sorting conditions.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the branch list of a Supabase project.</p>
+     * <p>Queries the list of branches for a Supabase project.</p>
      * 
      * @param request ListBranchesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12968,10 +13121,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation performs a paging query of all branches under a specified Supabase project. You can filter results by parent branch, keyword, and sorting conditions.</p>
+     * <p>This operation performs a paging query for all branches under a specified Supabase project and supports filtering by parent branch, keyword, and sorting conditions.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the branch list of a Supabase project.</p>
+     * <p>Queries the list of branches for a Supabase project.</p>
      * 
      * @param request ListBranchesRequest
      * @return ListBranchesResponse
@@ -13063,7 +13216,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of vector collections.</p>
+     * <p>Queries a list of vector datasets.</p>
      * 
      * @param request ListCollectionsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -13115,7 +13268,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of vector collections.</p>
+     * <p>Queries a list of vector datasets.</p>
      * 
      * @param request ListCollectionsRequest
      * @return ListCollectionsResponse
@@ -13127,7 +13280,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>List all extensions installed in the instance.</p>
+     * <p>Lists all extensions installed on the instance.</p>
      * 
      * @param request ListDatabaseExtensionsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -13163,7 +13316,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>List all extensions installed in the instance.</p>
+     * <p>Lists all extensions installed on the instance.</p>
      * 
      * @param request ListDatabaseExtensionsRequest
      * @return ListDatabaseExtensionsResponse
@@ -13175,7 +13328,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of databases.</p>
+     * <p>Lists databases.</p>
      * 
      * @param request ListDatabasesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -13231,7 +13384,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of databases.</p>
+     * <p>Lists databases.</p>
      * 
      * @param request ListDatabasesRequest
      * @return ListDatabasesResponse
@@ -13243,7 +13396,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists document collections.</p>
+     * <p>Queries the list of collections.</p>
      * 
      * @param request ListDocumentCollectionsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -13291,7 +13444,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists document collections.</p>
+     * <p>Queries the list of collections.</p>
      * 
      * @param request ListDocumentCollectionsRequest
      * @return ListDocumentCollectionsResponse
@@ -13303,7 +13456,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of documents in a collection.</p>
+     * <p>Queries the list of documents in a document collection.</p>
      * 
      * @param request ListDocumentsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -13363,7 +13516,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of documents in a collection.</p>
+     * <p>Queries the list of documents in a document collection.</p>
      * 
      * @param request ListDocumentsRequest
      * @return ListDocumentsResponse
@@ -13555,7 +13708,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>List all databases in an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Lists all databases in an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request ListInstanceDatabasesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -13595,7 +13748,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>List all databases in an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Lists all databases in an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request ListInstanceDatabasesRequest
      * @return ListInstanceDatabasesResponse
@@ -13671,7 +13824,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the list of API keys for model operators.</p>
+     * <p>Retrieves a list of API keys for model operators.</p>
      * 
      * @param request ListModelOperatorApiKeysRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -13707,7 +13860,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the list of API keys for model operators.</p>
+     * <p>Retrieves a list of API keys for model operators.</p>
      * 
      * @param request ListModelOperatorApiKeysRequest
      * @return ListModelOperatorApiKeysResponse
@@ -13719,7 +13872,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of model services.</p>
+     * <p>Queries the list of model services.</p>
      * 
      * @param request ListModelOperatorServicesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -13755,7 +13908,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of model services.</p>
+     * <p>Queries the list of model services.</p>
      * 
      * @param request ListModelOperatorServicesRequest
      * @return ListModelOperatorServicesResponse
@@ -13835,7 +13988,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of namespaces.</p>
+     * <p>Queries the list of namespaces.</p>
      * 
      * @param request ListNamespacesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -13887,7 +14040,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of namespaces.</p>
+     * <p>Queries the list of namespaces.</p>
      * 
      * @param request ListNamespacesRequest
      * @return ListNamespacesResponse
@@ -14019,7 +14172,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of schemas.</p>
+     * <p>Lists schemas.</p>
      * 
      * @param request ListSchemasRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -14079,7 +14232,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of schemas.</p>
+     * <p>Lists schemas.</p>
      * 
      * @param request ListSchemasRequest
      * @return ListSchemasResponse
@@ -14091,7 +14244,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>View the access credential list.</p>
+     * <p>Retrieves a list of access credentials.</p>
      * 
      * @param request ListSecretsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -14135,7 +14288,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>View the access credential list.</p>
+     * <p>Retrieves a list of access credentials.</p>
      * 
      * @param request ListSecretsRequest
      * @return ListSecretsResponse
@@ -14147,7 +14300,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries slow SQL queries.</p>
+     * <p>Queries slow SQL records.</p>
      * 
      * @param request ListSlowSQLRecordsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -14223,7 +14376,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries slow SQL queries.</p>
+     * <p>Queries slow SQL records.</p>
      * 
      * @param request ListSlowSQLRecordsRequest
      * @return ListSlowSQLRecordsResponse
@@ -14463,7 +14616,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of Supabase data backups.</p>
+     * <p>Queries a list of Supabase data backups.</p>
      * 
      * @param request ListSupabaseDataBackupsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -14539,7 +14692,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of Supabase data backups.</p>
+     * <p>Queries a list of Supabase data backups.</p>
      * 
      * @param request ListSupabaseDataBackupsRequest
      * @return ListSupabaseDataBackupsResponse
@@ -14552,11 +14705,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>This operation queries the tag list of Supabase instances.</li>
+     * <li>This operation queries the list of Supabase instances.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the tags of a Supabase instance.</p>
+     * <p>Queries the list of tags for a Supabase instance.</p>
      * 
      * @param request ListSupabaseProjectTagsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -14605,11 +14758,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>This operation queries the tag list of Supabase instances.</li>
+     * <li>This operation queries the list of Supabase instances.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the tags of a Supabase instance.</p>
+     * <p>Queries the list of tags for a Supabase instance.</p>
      * 
      * @param request ListSupabaseProjectTagsRequest
      * @return ListSupabaseProjectTagsResponse
@@ -14622,11 +14775,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Lists Supabase instances.</li>
+     * <li>This operation queries the list of Supabase instances.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Returns a list of Supabase instances.</p>
+     * <p>Queries the list of Supabase instances.</p>
      * 
      * @param request ListSupabaseProjectsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -14691,11 +14844,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Lists Supabase instances.</li>
+     * <li>This operation queries the list of Supabase instances.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Returns a list of Supabase instances.</p>
+     * <p>Queries the list of Supabase instances.</p>
      * 
      * @param request ListSupabaseProjectsRequest
      * @return ListSupabaseProjectsResponse
@@ -14757,7 +14910,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of tables in a database.</p>
+     * <p>Lists data tables.</p>
      * 
      * @param request ListTablesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -14821,7 +14974,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of tables in a database.</p>
+     * <p>Lists data tables.</p>
      * 
      * @param request ListTablesRequest
      * @return ListTablesResponse
@@ -14909,8 +15062,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
-     * <p>This operation is used to view information about all workspaces.</p>
+     * <h2>Usage notes</h2>
+     * <p>This operation queries the information about all workspaces.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the list of SaaS workspaces.</p>
@@ -14961,8 +15114,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
-     * <p>This operation is used to view information about all workspaces.</p>
+     * <h2>Usage notes</h2>
+     * <p>This operation queries the information about all workspaces.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the list of SaaS workspaces.</p>
@@ -14977,7 +15130,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the whitelist of an AI service.</p>
+     * <p>Modifies the AI service whitelist.</p>
      * 
      * @param request ModifyAIServiceSecurityIpsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15021,7 +15174,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the whitelist of an AI service.</p>
+     * <p>Modifies the AI service whitelist.</p>
      * 
      * @param request ModifyAIServiceSecurityIpsRequest
      * @return ModifyAIServiceSecurityIpsResponse
@@ -15033,7 +15186,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the description of a database account for an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Modifies the description of a database account.</p>
      * 
      * @param request ModifyAccountDescriptionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15077,7 +15230,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the description of a database account for an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Modifies the description of a database account.</p>
      * 
      * @param request ModifyAccountDescriptionRequest
      * @return ModifyAccountDescriptionResponse
@@ -15089,7 +15242,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Configures the backup policy of an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Configures the backup policy for an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request ModifyBackupPolicyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15141,7 +15294,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Configures the backup policy of an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Configures the backup policy for an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request ModifyBackupPolicyRequest
      * @return ModifyBackupPolicyResponse
@@ -15225,7 +15378,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Changes the threshold of computing resources and the wait period of idle resources for an AnalyticDB for PostgreSQL instance in Serverless automatic scheduling mode.</p>
+     * <p>Modifies the compute resource threshold and idle release wait time of an AnalyticDB for PostgreSQL Serverless instance in automatic scheduling mode.</p>
      * 
      * @param request ModifyDBInstanceConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15273,7 +15426,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Changes the threshold of computing resources and the wait period of idle resources for an AnalyticDB for PostgreSQL instance in Serverless automatic scheduling mode.</p>
+     * <p>Modifies the compute resource threshold and idle release wait time of an AnalyticDB for PostgreSQL Serverless instance in automatic scheduling mode.</p>
      * 
      * @param request ModifyDBInstanceConfigRequest
      * @return ModifyDBInstanceConfigResponse
@@ -15400,13 +15553,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>To make it easy to identify AnalyticDB for PostgreSQL instances, you can call this operation to modify the description of instances.</p>
-     * <h2>Limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
-     * 
      * <b>summary</b> : 
-     * <p>Changes the description of an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Modifies the description of an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request ModifyDBInstanceDescriptionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15445,13 +15593,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>To make it easy to identify AnalyticDB for PostgreSQL instances, you can call this operation to modify the description of instances.</p>
-     * <h2>Limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
-     * 
      * <b>summary</b> : 
-     * <p>Changes the description of an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Modifies the description of an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request ModifyDBInstanceDescriptionRequest
      * @return ModifyDBInstanceDescriptionResponse
@@ -15462,11 +15605,6 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The system maintains AnalyticDB for PostgreSQL instances during the maintenance window that you specify. We recommend that you set the maintenance window to off-peak hours to minimize the impact on your business.</p>
-     * <h2>Limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
-     * 
      * <b>summary</b> : 
      * <p>Modifies the maintenance window of an AnalyticDB for PostgreSQL instance.</p>
      * 
@@ -15511,11 +15649,6 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The system maintains AnalyticDB for PostgreSQL instances during the maintenance window that you specify. We recommend that you set the maintenance window to off-peak hours to minimize the impact on your business.</p>
-     * <h2>Limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
-     * 
      * <b>summary</b> : 
      * <p>Modifies the maintenance window of an AnalyticDB for PostgreSQL instance.</p>
      * 
@@ -15529,13 +15662,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2></h2>
-     * <p>This operation is available only for AnalyticDB for PostgreSQL instances in reserved storage mode.</p>
+     * <h2>Usage notes</h2>
+     * <p>This operation only supports changing the network type of AnalyticDB for PostgreSQL instances that use the reserved storage mode.</p>
      * <h2>QPS limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>The default QPS limit per user for this operation is 1,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
+     * &lt;props=&quot;china&quot;&gt;The QPS values in this document are default reference values only. For accurate information, see <a href="https://quotas.console.aliyun.com/flow-control-products/gpdb/quotas">API rate limit quotas</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Changes the network type of an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Switches the network type of an instance.</p>
      * 
      * @param request ModifyDBInstanceNetworkTypeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15583,13 +15717,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2></h2>
-     * <p>This operation is available only for AnalyticDB for PostgreSQL instances in reserved storage mode.</p>
+     * <h2>Usage notes</h2>
+     * <p>This operation only supports changing the network type of AnalyticDB for PostgreSQL instances that use the reserved storage mode.</p>
      * <h2>QPS limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>The default QPS limit per user for this operation is 1,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
+     * &lt;props=&quot;china&quot;&gt;The QPS values in this document are default reference values only. For accurate information, see <a href="https://quotas.console.aliyun.com/flow-control-products/gpdb/quotas">API rate limit quotas</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Changes the network type of an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Switches the network type of an instance.</p>
      * 
      * @param request ModifyDBInstanceNetworkTypeRequest
      * @return ModifyDBInstanceNetworkTypeResponse
@@ -15657,10 +15792,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Resource Management allows you to build an organizational structure for resources based on your business requirements. You can use resource directories, folders, accounts, and resource groups to hierarchically organize and manage resources. For more information, see <a href="https://help.aliyun.com/document_detail/94475.html">What is Resource Management?</a></p>
+     * <p>Resource Management allows you to build appropriate resource organizational structures based on your business needs. You can use directories, folders, accounts, and resource groups to hierarchically organize and manage your cloud resources. For more information, see <a href="https://help.aliyun.com/document_detail/94475.html">What is Resource Management?</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Moves an AnalyticDB for PostgreSQL instance to a resource group.</p>
+     * <p>Moves an AnalyticDB for PostgreSQL instance to a specified resource group.</p>
      * 
      * @param request ModifyDBInstanceResourceGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15716,10 +15851,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Resource Management allows you to build an organizational structure for resources based on your business requirements. You can use resource directories, folders, accounts, and resource groups to hierarchically organize and manage resources. For more information, see <a href="https://help.aliyun.com/document_detail/94475.html">What is Resource Management?</a></p>
+     * <p>Resource Management allows you to build appropriate resource organizational structures based on your business needs. You can use directories, folders, accounts, and resource groups to hierarchically organize and manage your cloud resources. For more information, see <a href="https://help.aliyun.com/document_detail/94475.html">What is Resource Management?</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Moves an AnalyticDB for PostgreSQL instance to a resource group.</p>
+     * <p>Moves an AnalyticDB for PostgreSQL instance to a specified resource group.</p>
      * 
      * @param request ModifyDBInstanceResourceGroupRequest
      * @return ModifyDBInstanceResourceGroupResponse
@@ -15783,7 +15918,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the configurations of a resource group.</p>
+     * <p>Modifies a resource group.</p>
      * 
      * @param tmpReq ModifyDBResourceGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15829,7 +15964,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the configurations of a resource group.</p>
+     * <p>Modifies a resource group.</p>
      * 
      * @param request ModifyDBResourceGroupRequest
      * @return ModifyDBResourceGroupResponse
@@ -15841,7 +15976,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modify External Data Service</p>
+     * <p>Modifies an external data service.</p>
      * 
      * @param request ModifyExternalDataServiceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15889,7 +16024,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modify External Data Service</p>
+     * <p>Modifies an external data service.</p>
      * 
      * @param request ModifyExternalDataServiceRequest
      * @return ModifyExternalDataServiceResponse
@@ -16137,9 +16272,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation can be called to modify parameters of an AnalyticDB for PostgreSQL instance in elastic storage mode or Serverless mode.</p>
-     * <h2>Limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered and may affect your business. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>This operation modifies the configuration parameters only for AnalyticDB for PostgreSQL instances in elastic storage mode or Serverless Edition.</p>
      * 
      * <b>summary</b> : 
      * <p>Modifies the configuration parameters of an AnalyticDB for PostgreSQL instance.</p>
@@ -16182,9 +16315,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation can be called to modify parameters of an AnalyticDB for PostgreSQL instance in elastic storage mode or Serverless mode.</p>
-     * <h2>Limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered and may affect your business. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>This operation modifies the configuration parameters only for AnalyticDB for PostgreSQL instances in elastic storage mode or Serverless Edition.</p>
      * 
      * <b>summary</b> : 
      * <p>Modifies the configuration parameters of an AnalyticDB for PostgreSQL instance.</p>
@@ -16263,13 +16394,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  You can call this operation only for AnalyticDB for PostgreSQL instances in reserved storage mode.</p>
      * <ul>
-     * <li>You can call this operation only for AnalyticDB for PostgreSQL instances in Serverless automatic scheduling mode.</li>
+     * <li>Only storage-reserved instances are supported.</li>
+     * <li>Only the Serverless auto-scheduling edition is supported.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Enables or disables the SQL Explorer feature for an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Enables or disables the SQL Explorer feature for a specified instance.</p>
      * 
      * @param request ModifySQLCollectorPolicyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -16305,13 +16436,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  You can call this operation only for AnalyticDB for PostgreSQL instances in reserved storage mode.</p>
      * <ul>
-     * <li>You can call this operation only for AnalyticDB for PostgreSQL instances in Serverless automatic scheduling mode.</li>
+     * <li>Only storage-reserved instances are supported.</li>
+     * <li>Only the Serverless auto-scheduling edition is supported.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Enables or disables the SQL Explorer feature for an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Enables or disables the SQL Explorer feature for a specified instance.</p>
      * 
      * @param request ModifySQLCollectorPolicyRequest
      * @return ModifySQLCollectorPolicyResponse
@@ -16718,7 +16849,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the auto start/stop policy for a Supabase instance.</p>
+     * <p>Modifies the automatic start and stop policy for Supabase.</p>
      * 
      * @param request ModifySupabaseAutoScalePolicyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -16767,7 +16898,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the auto start/stop policy for a Supabase instance.</p>
+     * <p>Modifies the automatic start and stop policy for Supabase.</p>
      * 
      * @param request ModifySupabaseAutoScalePolicyRequest
      * @return ModifySupabaseAutoScalePolicyResponse
@@ -16779,10 +16910,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call DescribeSupabaseBackupPolicy to query the current backup policy, and then call this operation again to confirm the configurations after the modification.</p>
+     * <p>You can call the DescribeSupabaseBackupPolicy operation to query the current backup policy, and then call this operation again to confirm the configuration after modification.</p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the data backup cycle, backup time, backup retention period, and automatic recovery point configurations of a specified Supabase instance.</p>
+     * <p>Modifies the data backup cycle, backup time, backup retention period, and automatic recovery point configuration of a specified Supabase instance.</p>
      * 
      * @param request ModifySupabaseBackupPolicyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -16838,10 +16969,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call DescribeSupabaseBackupPolicy to query the current backup policy, and then call this operation again to confirm the configurations after the modification.</p>
+     * <p>You can call the DescribeSupabaseBackupPolicy operation to query the current backup policy, and then call this operation again to confirm the configuration after modification.</p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the data backup cycle, backup time, backup retention period, and automatic recovery point configurations of a specified Supabase instance.</p>
+     * <p>Modifies the data backup cycle, backup time, backup retention period, and automatic recovery point configuration of a specified Supabase instance.</p>
      * 
      * @param request ModifySupabaseBackupPolicyRequest
      * @return ModifySupabaseBackupPolicyResponse
@@ -16853,7 +16984,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p><em>Before you use this operation, make sure that you fully understand the billing method and <a href="https://www.alibabacloud.com/help/en/analyticdb/analyticdb-for-postgresql/product-overview/pricing-1#9eefcc7b5acz1">pricing</a> of AnalyticDB for PostgreSQL Supabase</em>*.。</p>
+     * <p><em>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/help/en/analyticdb/analyticdb-for-postgresql/product-overview/pricing-1#9eefcc7b5acz1">pricing</a> of AnalyticDB for PostgreSQL Supabase.</em>*</p>
      * 
      * <b>summary</b> : 
      * <p>Modifies the description of a Supabase project.</p>
@@ -16896,7 +17027,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p><em>Before you use this operation, make sure that you fully understand the billing method and <a href="https://www.alibabacloud.com/help/en/analyticdb/analyticdb-for-postgresql/product-overview/pricing-1#9eefcc7b5acz1">pricing</a> of AnalyticDB for PostgreSQL Supabase</em>*.。</p>
+     * <p><em>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/help/en/analyticdb/analyticdb-for-postgresql/product-overview/pricing-1#9eefcc7b5acz1">pricing</a> of AnalyticDB for PostgreSQL Supabase.</em>*</p>
      * 
      * <b>summary</b> : 
      * <p>Modifies the description of a Supabase project.</p>
@@ -16911,10 +17042,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p><em>Before using this operation, make sure that you fully understand the billing method and <a href="https://www.alibabacloud.com/help/en/analyticdb/analyticdb-for-postgresql/product-overview/pricing-1#9eefcc7b5acz1">pricing</a> of AnalyticDB for PostgreSQL Supabase</em>*.</p>
+     * <p><em>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/help/en/analyticdb/analyticdb-for-postgresql/product-overview/pricing-1#9eefcc7b5acz1">pricing</a> of AnalyticDB for PostgreSQL Supabase.</em>*</p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the resources of a Supabase instance, including upgrading or downgrading compute resources and expanding storage resources (cloud disk size).</p>
+     * <p>Modifies the resources of a Supabase instance to upgrade or decrease the quota of compute resources, or expand storage resources (cloud disk size).</p>
      * 
      * @param request ModifySupabaseProjectResourceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -16962,10 +17093,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p><em>Before using this operation, make sure that you fully understand the billing method and <a href="https://www.alibabacloud.com/help/en/analyticdb/analyticdb-for-postgresql/product-overview/pricing-1#9eefcc7b5acz1">pricing</a> of AnalyticDB for PostgreSQL Supabase</em>*.</p>
+     * <p><em>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/help/en/analyticdb/analyticdb-for-postgresql/product-overview/pricing-1#9eefcc7b5acz1">pricing</a> of AnalyticDB for PostgreSQL Supabase.</em>*</p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the resources of a Supabase instance, including upgrading or downgrading compute resources and expanding storage resources (cloud disk size).</p>
+     * <p>Modifies the resources of a Supabase instance to upgrade or decrease the quota of compute resources, or expand storage resources (cloud disk size).</p>
      * 
      * @param request ModifySupabaseProjectResourceRequest
      * @return ModifySupabaseProjectResourceResponse
@@ -17043,7 +17174,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the vector search engine optimization configuration of an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Modifies the vector engine optimization configuration of an instance.</p>
      * 
      * @param request ModifyVectorConfigurationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17083,7 +17214,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the vector search engine optimization configuration of an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Modifies the vector engine optimization configuration of an instance.</p>
      * 
      * @param request ModifyVectorConfigurationRequest
      * @return ModifyVectorConfigurationResponse
@@ -17209,10 +17340,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Deletes a model service.</p>
+     * <p>Deletes the model service.</p>
      * 
      * <b>summary</b> : 
-     * <p>Pauses a SaaS service.</p>
+     * <p>Pauses the SaaS service.</p>
      * 
      * @param request PauseSaasServiceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17248,10 +17379,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Deletes a model service.</p>
+     * <p>Deletes the model service.</p>
      * 
      * <b>summary</b> : 
-     * <p>Pauses a SaaS service.</p>
+     * <p>Pauses the SaaS service.</p>
      * 
      * @param request PauseSaasServiceRequest
      * @return PauseSaasServiceResponse
@@ -17263,7 +17394,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Pauses a Supabase instance.</p>
+     * <p>This operation pauses a Supabase instance.</p>
      * 
      * <b>summary</b> : 
      * <p>Pauses a Supabase instance.</p>
@@ -17302,7 +17433,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Pauses a Supabase instance.</p>
+     * <p>This operation pauses a Supabase instance.</p>
      * 
      * <b>summary</b> : 
      * <p>Pauses a Supabase instance.</p>
@@ -17317,7 +17448,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieving vector data.</p>
+     * <p>Retrieves vector data.</p>
      * 
      * @param tmpReq QueryCollectionDataRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17449,7 +17580,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieving vector data.</p>
+     * <p>Retrieves vector data.</p>
      * 
      * @param request QueryCollectionDataRequest
      * @return QueryCollectionDataResponse
@@ -17461,7 +17592,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves vectors and metadata from a specified document collection by using natural language.</p>
+     * <p>Retrieves vectors and metadata from a specified document collection by using natural language queries.</p>
      * 
      * @param tmpReq QueryContentRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17613,7 +17744,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves vectors and metadata from a specified document collection by using natural language.</p>
+     * <p>Retrieves vectors and metadata from a specified document collection by using natural language queries.</p>
      * 
      * @param request QueryContentRequest
      * @return QueryContentResponse
@@ -17695,7 +17826,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
                 new TeaPair("contentType", "")
             ));
             ossHeader = TeaConverter.buildMap(
-                new TeaPair("host", com.aliyun.openapiutil.Client.getEndpoint(authResponseBody.get("Endpoint"), useAccelerate, _endpointType)),
+                new TeaPair("host", authResponseBody.get("Endpoint")),
                 new TeaPair("OSSAccessKeyId", authResponseBody.get("AccessKeyId")),
                 new TeaPair("policy", authResponseBody.get("EncodedPolicy")),
                 new TeaPair("Signature", authResponseBody.get("Signature")),
@@ -17703,7 +17834,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
                 new TeaPair("file", fileObj),
                 new TeaPair("success_action_status", "201")
             );
-            this._postOSSObject(authResponseBody.get("Bucket"), ossHeader, runtime);
+            this._uploadOSSObject(authResponseBody.get("Bucket"), ossHeader, useAccelerate, runtime);
             queryContentReq.fileUrl = "http://" + authResponseBody.get("Bucket") + "." + authResponseBody.get("Endpoint") + "/" + authResponseBody.get("ObjectKey") + "";
         }
 
@@ -17713,7 +17844,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves vectors and metadata from multiple specified document collections using natural language statements, merges multi-channel recall results, and returns the combined results.</p>
+     * <p>Retrieves vectors and metadata from multiple specified document collections using natural language queries, and returns the merged multi-channel recall results.</p>
      * 
      * @param tmpReq QueryKnowledgeBasesContentRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17795,7 +17926,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves vectors and metadata from multiple specified document collections using natural language statements, merges multi-channel recall results, and returns the combined results.</p>
+     * <p>Retrieves vectors and metadata from multiple specified document collections using natural language queries, and returns the merged multi-channel recall results.</p>
      * 
      * @param request QueryKnowledgeBasesContentRequest
      * @return QueryKnowledgeBasesContentResponse
@@ -17807,7 +17938,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Rebalances an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Balances the deployment of an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request RebalanceDBInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17843,7 +17974,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Rebalances an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Balances the deployment of an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request RebalanceDBInstanceRequest
      * @return RebalanceDBInstanceResponse
@@ -17907,7 +18038,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>The Rerank operation can resolve the issue of inaccurate ranking of vector and full-text search results. It re-scores and reranks the retrieved data through semantic understanding to significantly improve the relevance and accuracy of the results. AnalyticDB for PostgreSQL allows you to rerank search results by using Rerank models, but does not provide models.</p>
+     * <p>Reranks the results of vector retrieval and full-text retrieval to address inaccurate sorting by using semantic understanding to rescore and reorder recalled data, which significantly improves result relevance and accuracy. AnalyticDB for PostgreSQL allows you to invoke rerank models to reorder retrieval results, but does not provide the models.</p>
      * 
      * @param tmpReq RerankRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17983,7 +18114,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>The Rerank operation can resolve the issue of inaccurate ranking of vector and full-text search results. It re-scores and reranks the retrieved data through semantic understanding to significantly improve the relevance and accuracy of the results. AnalyticDB for PostgreSQL allows you to rerank search results by using Rerank models, but does not provide models.</p>
+     * <p>Reranks the results of vector retrieval and full-text retrieval to address inaccurate sorting by using semantic understanding to rescore and reorder recalled data, which significantly improves result relevance and accuracy. AnalyticDB for PostgreSQL allows you to invoke rerank models to reorder retrieval results, but does not provide the models.</p>
      * 
      * @param request RerankRequest
      * @return RerankResponse
@@ -17995,7 +18126,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Resets the password of a database account for an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Resets the password of an account.</p>
      * 
      * @param request ResetAccountPasswordRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -18035,7 +18166,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Resets the password of a database account for an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Resets the password of an account.</p>
      * 
      * @param request ResetAccountPasswordRequest
      * @return ResetAccountPasswordResponse
@@ -18047,7 +18178,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Resets a child branch to the latest data of its parent branch. The main branch, branches without a parent branch, branches with child branches, and protected branches cannot be reset.</p>
+     * <p>This operation resets a child branch to the latest data of its parent branch. You cannot reset the main branch, branches without a parent branch, branches that have child branches, or protected branches.</p>
      * 
      * <b>summary</b> : 
      * <p>Resets a Supabase branch.</p>
@@ -18090,7 +18221,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Resets a child branch to the latest data of its parent branch. The main branch, branches without a parent branch, branches with child branches, and protected branches cannot be reset.</p>
+     * <p>This operation resets a child branch to the latest data of its parent branch. You cannot reset the main branch, branches without a parent branch, branches that have child branches, or protected branches.</p>
      * 
      * <b>summary</b> : 
      * <p>Resets a Supabase branch.</p>
@@ -18105,7 +18236,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Resets the IMV statistics.</p>
+     * <p>Resets the IMV statistics information.</p>
      * 
      * @param request ResetIMVMonitorDataRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -18141,7 +18272,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Resets the IMV statistics.</p>
+     * <p>Resets the IMV statistics information.</p>
      * 
      * @param request ResetIMVMonitorDataRequest
      * @return ResetIMVMonitorDataResponse
@@ -18215,9 +18346,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>A restart takes about 3 to 30 minutes. During the restart, services are unavailable. We recommend that you restart the instance during off-peak hours. After the instance is restarted and enters the running state, you can access the instance.</p>
-     * <h2>Limit</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered and may affect your business. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>The restart process typically takes 3 to 30 minutes. During the restart, the instance cannot provide external services. Perform this operation during off-peak hours. After the restart is complete, the instance status changes to Running, and you can access the instance normally.</p>
      * 
      * <b>summary</b> : 
      * <p>Restarts an AnalyticDB for PostgreSQL instance.</p>
@@ -18256,9 +18385,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>A restart takes about 3 to 30 minutes. During the restart, services are unavailable. We recommend that you restart the instance during off-peak hours. After the instance is restarted and enters the running state, you can access the instance.</p>
-     * <h2>Limit</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered and may affect your business. We recommend that you take note of the limit when you call this operation.</p>
+     * <p>The restart process typically takes 3 to 30 minutes. During the restart, the instance cannot provide external services. Perform this operation during off-peak hours. After the restart is complete, the instance status changes to Running, and you can access the instance normally.</p>
      * 
      * <b>summary</b> : 
      * <p>Restarts an AnalyticDB for PostgreSQL instance.</p>
@@ -18273,7 +18400,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Restarts a specified Supabase project. After a successful call, a request ID is returned, and the restart process is executed asynchronously in the backend.</p>
+     * <p>Restarts a specified Supabase project. A request ID is returned upon a successful call, and the restart process runs asynchronously in the backend.</p>
      * 
      * <b>summary</b> : 
      * <p>Restarts a Supabase project.</p>
@@ -18312,7 +18439,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Restarts a specified Supabase project. After a successful call, a request ID is returned, and the restart process is executed asynchronously in the backend.</p>
+     * <p>Restarts a specified Supabase project. A request ID is returned upon a successful call, and the restart process runs asynchronously in the backend.</p>
      * 
      * <b>summary</b> : 
      * <p>Restarts a Supabase project.</p>
@@ -18327,10 +18454,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Recovers a target branch to a specified point in time or LSN of the source branch. Before recovery, you can specify a backup branch name to preserve the original target branch.</p>
+     * <p>This operation restores the target branch to a specified point in time or LSN of the source branch. You can specify a backup branch name to preserve the original target branch before the restoration.</p>
      * 
      * <b>summary</b> : 
-     * <p>Recovers a Supabase branch.</p>
+     * <p>Restores a Supabase branch.</p>
      * 
      * @param request RestoreBranchRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -18390,10 +18517,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Recovers a target branch to a specified point in time or LSN of the source branch. Before recovery, you can specify a backup branch name to preserve the original target branch.</p>
+     * <p>This operation restores the target branch to a specified point in time or LSN of the source branch. You can specify a backup branch name to preserve the original target branch before the restoration.</p>
      * 
      * <b>summary</b> : 
-     * <p>Recovers a Supabase branch.</p>
+     * <p>Restores a Supabase branch.</p>
      * 
      * @param request RestoreBranchRequest
      * @return RestoreBranchResponse
@@ -18405,7 +18532,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Restores to a target branch based on a snapshot LSN. You can specify the restored branch name and the target branch. FinalizeRestore controls whether to complete the restoration immediately.</p>
+     * <p>This operation restores a project to a target branch based on a snapshot LSN. You can specify the name of the restored branch and the target branch. The FinalizeRestore parameter specifies whether to complete the restoration immediately.</p>
      * 
      * <b>summary</b> : 
      * <p>Restores a Supabase project from a snapshot.</p>
@@ -18464,7 +18591,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Restores to a target branch based on a snapshot LSN. You can specify the restored branch name and the target branch. FinalizeRestore controls whether to complete the restoration immediately.</p>
+     * <p>This operation restores a project to a target branch based on a snapshot LSN. You can specify the name of the restored branch and the target branch. The FinalizeRestore parameter specifies whether to complete the restoration immediately.</p>
      * 
      * <b>summary</b> : 
      * <p>Restores a Supabase project from a snapshot.</p>
@@ -18596,7 +18723,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Deletes a model service.</p>
      * 
      * <b>summary</b> : 
-     * <p>Resumes a SaaS service.</p>
+     * <p>Restores a SaaS service.</p>
      * 
      * @param request ResumeSaasServiceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -18635,7 +18762,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Deletes a model service.</p>
      * 
      * <b>summary</b> : 
-     * <p>Resumes a SaaS service.</p>
+     * <p>Restores a SaaS service.</p>
      * 
      * @param request ResumeSaasServiceRequest
      * @return ResumeSaasServiceResponse
@@ -18647,7 +18774,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the details of a Supabase instance.</p>
+     * <p>This operation queries the details of a Supabase instance.</p>
      * 
      * <b>summary</b> : 
      * <p>Resumes a Supabase instance.</p>
@@ -18686,7 +18813,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the details of a Supabase instance.</p>
+     * <p>This operation queries the details of a Supabase instance.</p>
      * 
      * <b>summary</b> : 
      * <p>Resumes a Supabase instance.</p>
@@ -18701,10 +18828,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Revokes the access permissions of an API key to SaaS services.</p>
+     * <p>Revokes the access permissions of an API key pair to SaaS services.</p>
      * 
      * <b>summary</b> : 
-     * <p>Revokes the access permissions of an API key to SaaS services.</p>
+     * <p>Revokes the access permissions of an API key pair to SaaS services.</p>
      * 
      * @param tmpReq RevokeApiKeyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -18754,10 +18881,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Revokes the access permissions of an API key to SaaS services.</p>
+     * <p>Revokes the access permissions of an API key pair to SaaS services.</p>
      * 
      * <b>summary</b> : 
-     * <p>Revokes the access permissions of an API key to SaaS services.</p>
+     * <p>Revokes the access permissions of an API key pair to SaaS services.</p>
      * 
      * @param request RevokeApiKeyRequest
      * @return RevokeApiKeyResponse
@@ -18769,7 +18896,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Sets a specified branch as the default branch for a Supabase project.</p>
+     * <p>Sets the specified branch as the default branch for a Supabase project.</p>
      * 
      * <b>summary</b> : 
      * <p>Sets the default branch for a Supabase project.</p>
@@ -18812,7 +18939,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Sets a specified branch as the default branch for a Supabase project.</p>
+     * <p>Sets the specified branch as the default branch for a Supabase project.</p>
      * 
      * <b>summary</b> : 
      * <p>Sets the default branch for a Supabase project.</p>
@@ -18826,11 +18953,6 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>You can call this operation to enable or disable a specified plan. The plan management feature is supported only for AnalyticDB for PostgreSQL instances in Serverless mode.</p>
-     * <h2>Limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
-     * 
      * <b>summary</b> : 
      * <p>Enables or disables a plan for an AnalyticDB for PostgreSQL instance.</p>
      * 
@@ -18875,11 +18997,6 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>You can call this operation to enable or disable a specified plan. The plan management feature is supported only for AnalyticDB for PostgreSQL instances in Serverless mode.</p>
-     * <h2>Limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
-     * 
      * <b>summary</b> : 
      * <p>Enables or disables a plan for an AnalyticDB for PostgreSQL instance.</p>
      * 
@@ -18961,10 +19078,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is not supported for AnalyticDB for PostgreSQL instances in elastic storage mode or Serverless mode.</p>
+     * <p>This operation is not supported for instances in elastic storage mode or serverless instances.</p>
      * 
      * <b>summary</b> : 
-     * <p>Switches between the internal and public endpoints of an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Switches the internal and public endpoints of an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request SwitchDBInstanceNetTypeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -19004,10 +19121,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is not supported for AnalyticDB for PostgreSQL instances in elastic storage mode or Serverless mode.</p>
+     * <p>This operation is not supported for instances in elastic storage mode or serverless instances.</p>
      * 
      * <b>summary</b> : 
-     * <p>Switches between the internal and public endpoints of an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Switches the internal and public endpoints of an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request SwitchDBInstanceNetTypeRequest
      * @return SwitchDBInstanceNetTypeResponse
@@ -19225,7 +19342,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Unbinds database roles from a resource group.</p>
+     * <p>Disassociates a resource group from database roles.</p>
      * 
      * @param tmpReq UnbindDBResourceGroupWithRoleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -19275,7 +19392,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Unbinds database roles from a resource group.</p>
+     * <p>Disassociates a resource group from database roles.</p>
      * 
      * @param request UnbindDBResourceGroupWithRoleRequest
      * @return UnbindDBResourceGroupWithRoleResponse
@@ -19345,7 +19462,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Removes tags from AnalyticDB for PostgreSQL instances. If the tags that you remove are not added to other instances, the tags are automatically deleted.</p>
+     * <p>Detaches tags from the specified AnalyticDB for PostgreSQL instances. After a tag is detached, it is automatically deleted if it is not attached to any other instances.</p>
      * 
      * @param request UntagResourcesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -19409,7 +19526,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Removes tags from AnalyticDB for PostgreSQL instances. If the tags that you remove are not added to other instances, the tags are automatically deleted.</p>
+     * <p>Detaches tags from the specified AnalyticDB for PostgreSQL instances. After a tag is detached, it is automatically deleted if it is not attached to any other instances.</p>
      * 
      * @param request UntagResourcesRequest
      * @return UntagResourcesResponse
@@ -19421,10 +19538,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the details of a Supabase instance.</p>
+     * <p>This operation queries the details of a Supabase instance.</p>
      * 
      * <b>summary</b> : 
-     * <p>Unbinds tags from a Supabase instance.</p>
+     * <p>Removes tags from a Supabase instance.</p>
      * 
      * @param request UntagSupabaseProjectRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -19472,10 +19589,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the details of a Supabase instance.</p>
+     * <p>This operation queries the details of a Supabase instance.</p>
      * 
      * <b>summary</b> : 
-     * <p>Unbinds tags from a Supabase instance.</p>
+     * <p>Removes tags from a Supabase instance.</p>
      * 
      * @param request UntagSupabaseProjectRequest
      * @return UntagSupabaseProjectResponse
@@ -19659,12 +19776,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to modify a plan for an AnalyticDB for PostgreSQL instance in Serverless mode. For example, you can modify a plan for periodically pausing and resuming an instance or scaling an instance.</p>
-     * <h2>Limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <ul>
+     * <li>The instance must use the pay-as-you-go billing method.</li>
+     * <li>Changing the instance specifications may cause transient disconnections. Schedule the execution during off-peak hours.
+     * Before you call this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/35406.html">billing methods</a> and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing">pricing</a> of AnalyticDB for PostgreSQL.</li>
+     * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modifies a plan for an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Modifies a scheduled plan for AnalyticDB for PostgreSQL.</p>
      * 
      * @param request UpdateDBInstancePlanRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -19724,12 +19843,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to modify a plan for an AnalyticDB for PostgreSQL instance in Serverless mode. For example, you can modify a plan for periodically pausing and resuming an instance or scaling an instance.</p>
-     * <h2>Limits</h2>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <ul>
+     * <li>The instance must use the pay-as-you-go billing method.</li>
+     * <li>Changing the instance specifications may cause transient disconnections. Schedule the execution during off-peak hours.
+     * Before you call this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/35406.html">billing methods</a> and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing">pricing</a> of AnalyticDB for PostgreSQL.</li>
+     * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modifies a plan for an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Modifies a scheduled plan for AnalyticDB for PostgreSQL.</p>
      * 
      * @param request UpdateDBInstancePlanRequest
      * @return UpdateDBInstancePlanResponse
@@ -19795,7 +19916,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Upgrades a specified Supabase project to a target minor version. You can query the supported target versions by calling GetSupabaseUpdateVersion.</p>
+     * <p>Upgrades a specified Supabase project to a target minor version. You can query the target version by calling GetSupabaseUpdateVersion.</p>
      * 
      * <b>summary</b> : 
      * <p>Upgrades the version of a Supabase project.</p>
@@ -19807,6 +19928,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public UpdateSupabaseVersionResponse updateSupabaseVersionWithOptions(UpdateSupabaseVersionRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.enableMultiTenant)) {
+            query.put("EnableMultiTenant", request.enableMultiTenant);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.minorVersion)) {
             query.put("MinorVersion", request.minorVersion);
         }
@@ -19838,7 +19963,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Upgrades a specified Supabase project to a target minor version. You can query the supported target versions by calling GetSupabaseUpdateVersion.</p>
+     * <p>Upgrades a specified Supabase project to a target minor version. You can query the target version by calling GetSupabaseUpdateVersion.</p>
      * 
      * <b>summary</b> : 
      * <p>Upgrades the version of a Supabase project.</p>
@@ -19853,11 +19978,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation does not support instances in storage reservation mode.
+     * <p>This operation does not support modifying instances in reserved storage mode.
      * Before you call this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/35406.html">billing methods</a> and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing">pricing</a> of AnalyticDB for PostgreSQL.</p>
      * 
      * <b>summary</b> : 
-     * <p>Changes the specifications of an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Modifies the specifications of an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request UpgradeDBInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -19953,11 +20078,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation does not support instances in storage reservation mode.
+     * <p>This operation does not support modifying instances in reserved storage mode.
      * Before you call this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/35406.html">billing methods</a> and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing">pricing</a> of AnalyticDB for PostgreSQL.</p>
      * 
      * <b>summary</b> : 
-     * <p>Changes the specifications of an AnalyticDB for PostgreSQL instance.</p>
+     * <p>Modifies the specifications of an AnalyticDB for PostgreSQL instance.</p>
      * 
      * @param request UpgradeDBInstanceRequest
      * @return UpgradeDBInstanceResponse
@@ -20041,7 +20166,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates extensions.</p>
+     * <p>Upgrades plug-ins.</p>
      * 
      * @param request UpgradeExtensionsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -20085,7 +20210,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates extensions.</p>
+     * <p>Upgrades plug-ins.</p>
      * 
      * @param request UpgradeExtensionsRequest
      * @return UpgradeExtensionsResponse
@@ -20097,15 +20222,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The server loads and splits a document based on the file name extension, performs vectorization by using the embedding model specified when you invoke the CreateDocumentCollection operation, and then writes the document to the specified document collection. This operation supports multimodal embedding of text and images in various formats.
+     * <p>The server loads and splits the document based on the file name extension, performs vectorization by using the embedding model specified when the CreateDocumentCollection operation is called, and then writes the document to the specified document collection. This operation supports multimodal embeddings for text and images in various formats.
      * Related operations:</p>
      * <ul>
-     * <li>You can invoke the GetUploadDocumentJob operation to query the progress and result of a document upload job.</li>
-     * <li>You can invoke the CancelUploadDocumentJob operation to cancel a document upload job.<blockquote>
+     * <li>You can call the GetUploadDocumentJob operation to query the progress and result of a document upload job.</li>
+     * <li>You can call the CancelUploadDocumentJob operation to cancel a document upload job.<blockquote>
      * <ul>
-     * <li>After you commit a document upload request, the request is queued for processing. A maximum of 20 documents in the Pending and Running states can be processed for each Resource Access Management (RAM) user or Alibaba Cloud account.</li>
+     * <li>After you submit a document upload request, the request is queued for processing. Under a Resource Access Management (RAM) user or an Alibaba Cloud account, a maximum of 20 documents in the Pending and Running states can be processed.</li>
      * <li>A text document can be split into a maximum of 100,000 chunks.</li>
-     * <li>If the document collection uses the OnePeace model, a maximum of 10,000 images can be uploaded and queried for each RAM user or Alibaba Cloud account.</li>
+     * <li>If the document collection uses the OnePeace model, each RAM user or Alibaba Cloud account can upload and query a maximum of 10,000 images.</li>
      * </ul>
      * </blockquote>
      * </li>
@@ -20224,15 +20349,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The server loads and splits a document based on the file name extension, performs vectorization by using the embedding model specified when you invoke the CreateDocumentCollection operation, and then writes the document to the specified document collection. This operation supports multimodal embedding of text and images in various formats.
+     * <p>The server loads and splits the document based on the file name extension, performs vectorization by using the embedding model specified when the CreateDocumentCollection operation is called, and then writes the document to the specified document collection. This operation supports multimodal embeddings for text and images in various formats.
      * Related operations:</p>
      * <ul>
-     * <li>You can invoke the GetUploadDocumentJob operation to query the progress and result of a document upload job.</li>
-     * <li>You can invoke the CancelUploadDocumentJob operation to cancel a document upload job.<blockquote>
+     * <li>You can call the GetUploadDocumentJob operation to query the progress and result of a document upload job.</li>
+     * <li>You can call the CancelUploadDocumentJob operation to cancel a document upload job.<blockquote>
      * <ul>
-     * <li>After you commit a document upload request, the request is queued for processing. A maximum of 20 documents in the Pending and Running states can be processed for each Resource Access Management (RAM) user or Alibaba Cloud account.</li>
+     * <li>After you submit a document upload request, the request is queued for processing. Under a Resource Access Management (RAM) user or an Alibaba Cloud account, a maximum of 20 documents in the Pending and Running states can be processed.</li>
      * <li>A text document can be split into a maximum of 100,000 chunks.</li>
-     * <li>If the document collection uses the OnePeace model, a maximum of 10,000 images can be uploaded and queried for each RAM user or Alibaba Cloud account.</li>
+     * <li>If the document collection uses the OnePeace model, each RAM user or Alibaba Cloud account can upload and query a maximum of 10,000 images.</li>
      * </ul>
      * </blockquote>
      * </li>
@@ -20321,7 +20446,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
                 new TeaPair("contentType", "")
             ));
             ossHeader = TeaConverter.buildMap(
-                new TeaPair("host", com.aliyun.openapiutil.Client.getEndpoint(authResponseBody.get("Endpoint"), useAccelerate, _endpointType)),
+                new TeaPair("host", authResponseBody.get("Endpoint")),
                 new TeaPair("OSSAccessKeyId", authResponseBody.get("AccessKeyId")),
                 new TeaPair("policy", authResponseBody.get("EncodedPolicy")),
                 new TeaPair("Signature", authResponseBody.get("Signature")),
@@ -20329,7 +20454,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
                 new TeaPair("file", fileObj),
                 new TeaPair("success_action_status", "201")
             );
-            this._postOSSObject(authResponseBody.get("Bucket"), ossHeader, runtime);
+            this._uploadOSSObject(authResponseBody.get("Bucket"), ossHeader, useAccelerate, runtime);
             uploadDocumentAsyncReq.fileUrl = "http://" + authResponseBody.get("Bucket") + "." + authResponseBody.get("Endpoint") + "/" + authResponseBody.get("ObjectKey") + "";
         }
 
@@ -20339,10 +20464,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The vector algorithm that is used for the document is specified when you call the CreateDocumentCollection operation.</p>
+     * <p>The vectorization algorithm used for the documents is the one specified in the CreateDocumentCollection operation when the knowledge base is created.</p>
      * 
      * <b>summary</b> : 
-     * <p>Splits a document into chunks and uploads the vectorized chunks to a document collection.</p>
+     * <p>Vectorizes a list of chunked documents and uploads them to a document collection.</p>
      * 
      * @param tmpReq UpsertChunksRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -20418,10 +20543,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The vector algorithm that is used for the document is specified when you call the CreateDocumentCollection operation.</p>
+     * <p>The vectorization algorithm used for the documents is the one specified in the CreateDocumentCollection operation when the knowledge base is created.</p>
      * 
      * <b>summary</b> : 
-     * <p>Splits a document into chunks and uploads the vectorized chunks to a document collection.</p>
+     * <p>Vectorizes a list of chunked documents and uploads them to a document collection.</p>
      * 
      * @param request UpsertChunksRequest
      * @return UpsertChunksResponse
@@ -20435,17 +20560,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <blockquote>
      * <p>Notice: 
-     * <strong>SDK于2023-11-8日升级，从最大512KB数据请求量升级到10MB。</strong>
-     * 请使用最新版SDK或不低于此版本：</p>
+     * <strong>The SDK was upgraded on November 8, 2023, increasing the maximum data request size from 512 KB to 10 MB.</strong>
+     * Use the latest SDK or a version no earlier than the following:</p>
      * </blockquote>
      * <ul>
-     * <li>Java：1.2.1 </li>
-     * <li>Go：v3.3.1 </li>
-     * <li>Python：3.3.1</li>
+     * <li>Java: 1.2.1 </li>
+     * <li>Go: v3.3.1 </li>
+     * <li>Python: 3.3.1</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Uploads vector data to a vector collection.</p>
+     * <p>Uploads vector data to a specified collection.</p>
      * 
      * @param tmpReq UpsertCollectionDataRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -20515,17 +20640,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <blockquote>
      * <p>Notice: 
-     * <strong>SDK于2023-11-8日升级，从最大512KB数据请求量升级到10MB。</strong>
-     * 请使用最新版SDK或不低于此版本：</p>
+     * <strong>The SDK was upgraded on November 8, 2023, increasing the maximum data request size from 512 KB to 10 MB.</strong>
+     * Use the latest SDK or a version no earlier than the following:</p>
      * </blockquote>
      * <ul>
-     * <li>Java：1.2.1 </li>
-     * <li>Go：v3.3.1 </li>
-     * <li>Python：3.3.1</li>
+     * <li>Java: 1.2.1 </li>
+     * <li>Go: v3.3.1 </li>
+     * <li>Python: 3.3.1</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Uploads vector data to a vector collection.</p>
+     * <p>Uploads vector data to a specified collection.</p>
      * 
      * @param request UpsertCollectionDataRequest
      * @return UpsertCollectionDataResponse
@@ -20707,7 +20832,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
                 new TeaPair("contentType", "")
             ));
             ossHeader = TeaConverter.buildMap(
-                new TeaPair("host", com.aliyun.openapiutil.Client.getEndpoint(authResponseBody.get("Endpoint"), useAccelerate, _endpointType)),
+                new TeaPair("host", authResponseBody.get("Endpoint")),
                 new TeaPair("OSSAccessKeyId", authResponseBody.get("AccessKeyId")),
                 new TeaPair("policy", authResponseBody.get("EncodedPolicy")),
                 new TeaPair("Signature", authResponseBody.get("Signature")),
@@ -20715,11 +20840,22 @@ public class Client extends com.aliyun.teaopenapi.Client {
                 new TeaPair("file", fileObj),
                 new TeaPair("success_action_status", "201")
             );
-            this._postOSSObject(authResponseBody.get("Bucket"), ossHeader, runtime);
+            this._uploadOSSObject(authResponseBody.get("Bucket"), ossHeader, useAccelerate, runtime);
             upsertCollectionDataAsyncReq.fileUrl = "http://" + authResponseBody.get("Bucket") + "." + authResponseBody.get("Endpoint") + "/" + authResponseBody.get("ObjectKey") + "";
         }
 
         UpsertCollectionDataAsyncResponse upsertCollectionDataAsyncResp = this.upsertCollectionDataAsyncWithOptions(upsertCollectionDataAsyncReq, runtime);
         return upsertCollectionDataAsyncResp;
+    }
+
+    public java.util.Map<String, ?> _uploadOSSObject(String bucketName, java.util.Map<String, ?> data, Boolean useAccelerate, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        String ossPrivateUrl = this.getOSSPrivateUrl(runtime);
+        if (!com.aliyun.teautil.Common.empty(ossPrivateUrl)) {
+            return this.postOSSObjectWithURL(ossPrivateUrl, bucketName, data, runtime);
+        }
+
+        java.util.Map<String, Object> form = com.aliyun.teautil.Common.assertAsMap(data);
+        form.put("host", com.aliyun.openapiutil.Client.getEndpoint(com.aliyun.teautil.Common.assertAsString(form.get("host")), useAccelerate, _endpointType));
+        return this._postOSSObject(bucketName, form, runtime);
     }
 }

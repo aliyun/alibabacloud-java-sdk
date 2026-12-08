@@ -14,7 +14,7 @@ public class ListSchemasResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>A pagination token. It can be used in the next request to retrieve a new page of results. If NextToken is empty, no next page exists.</p>
+     * <p>The paging token used to start the next paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>caeba0bbb2be03f84eb48b699f0a4883</p>
@@ -35,10 +35,10 @@ public class ListSchemasResponseBody extends TeaModel {
     public ListSchemasResponseBodySchemas schemas;
 
     /**
-     * <p>The status of the operation. Valid values:</p>
+     * <p>The execution status of the API operation. Valid values:</p>
      * <ul>
-     * <li><strong>success</strong></li>
-     * <li><strong>fail</strong></li>
+     * <li><strong>success</strong>: The execution succeeded.</li>
+     * <li><strong>fail</strong>: The execution failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

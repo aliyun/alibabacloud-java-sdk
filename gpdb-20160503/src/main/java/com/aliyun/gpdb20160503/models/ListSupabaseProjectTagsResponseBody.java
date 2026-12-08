@@ -23,7 +23,7 @@ public class ListSupabaseProjectTagsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The details.</p>
+     * <p>The tag resource details.</p>
      */
     @NameInMap("TagResources")
     public java.util.List<ListSupabaseProjectTagsResponseBodyTagResources> tagResources;

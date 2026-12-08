@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ResumeSupabaseProjectRequest extends TeaModel {
     /**
-     * <p>The instance ID of the Supabase instance.</p>
+     * <p>The Supabase instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

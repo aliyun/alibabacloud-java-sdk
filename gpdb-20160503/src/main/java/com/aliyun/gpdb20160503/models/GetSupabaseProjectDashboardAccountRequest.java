@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetSupabaseProjectDashboardAccountRequest extends TeaModel {
     /**
-     * <p>The Supabase project ID.</p>
+     * <p>The Supabase instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

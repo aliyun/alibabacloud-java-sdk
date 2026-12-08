@@ -7,7 +7,7 @@ public class ListInstanceExtensionsRequest extends TeaModel {
     /**
      * <p>The instance ID.</p>
      * <blockquote>
-     * <p> You can call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> operation to query the information about all AnalyticDB for PostgreSQL instances within a region, including instance IDs.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> operation to query the details of all AnalyticDB for PostgreSQL instances in a specific region, including the instance IDs.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -29,9 +29,9 @@ public class ListInstanceExtensionsRequest extends TeaModel {
     /**
      * <p>The installation status of the extension. Valid values:</p>
      * <ul>
-     * <li>installed</li>
-     * <li>installing</li>
-     * <li>uninstalled</li>
+     * <li>installed: Installed.</li>
+     * <li>installing: Installing.</li>
+     * <li>uninstalled: Uninstalled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -41,7 +41,7 @@ public class ListInstanceExtensionsRequest extends TeaModel {
     public String installStatus;
 
     /**
-     * <p>The page number. Pages start from page 1. Default value: 1.</p>
+     * <p>The page number.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

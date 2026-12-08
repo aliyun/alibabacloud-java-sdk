@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class GetSecretValueRequest extends TeaModel {
     /**
-     * <p>The instance ID.</p>
+     * <p>The ID of the instance.</p>
      * <blockquote>
-     * <p> You can call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> operation to query the information about all AnalyticDB for PostgreSQL instances within a region, including instance IDs.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> operation to query the details of all AnalyticDB for PostgreSQL instances in the specified region, including instance IDs.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -30,9 +30,9 @@ public class GetSecretValueRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The Alibaba Cloud Resource Name (ARN) of the access credential for the created Data API account. Format: <code>acs:gpdb:{{region}}:{{accountId}}:secret/{{secretName}}-{{32 digits random string}</code>.</p>
+     * <p>The Alibaba Cloud Resource Name (ARN) that uniquely specifies the logon credentials and permissions of the Data API account created by the user. Format: <code>acs:gpdb:{{region}}:{{accountId}}:secret/{{secretName}}-{{32 digits random string}</code></p>
      * <blockquote>
-     * <p> You must specify one of the SecretArn and SecretName parameters.</p>
+     * <p>Specify either this parameter or the SecretName parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -42,9 +42,9 @@ public class GetSecretValueRequest extends TeaModel {
     public String secretArn;
 
     /**
-     * <p>The name of the access credential.</p>
+     * <p>The name of the user credential.</p>
      * <blockquote>
-     * <p> You must specify one of the SecretArn and SecretName parameters.</p>
+     * <p>Specify either this parameter or the SecretArn parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -54,7 +54,7 @@ public class GetSecretValueRequest extends TeaModel {
     public String secretName;
 
     /**
-     * <p>The ID of the workspace that consists of multiple AnalyticDB for PostgreSQL instances. You must specify one of the WorkspaceId and DBInstanceId parameters. If you specify both parameters, the WorkspaceId parameter takes effect.</p>
+     * <p>The ID of the workspace that consists of multiple database instances. This parameter and the DBInstanceId parameter cannot be empty at the same time. If both parameters are specified, this parameter takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>gp-ws-*****</p>

@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class UpdateDBInstancePlanRequest extends TeaModel {
     /**
-     * <p>The ID of the instance.</p>
+     * <p>The instance ID.</p>
      * <blockquote>
-     * <p> You can call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> operation to query the details of all AnalyticDB for PostgreSQL instances in a specific region, including instance IDs.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> operation to query the details of all AnalyticDB for PostgreSQL instances in a specific region, including the instance IDs.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -21,7 +21,7 @@ public class UpdateDBInstancePlanRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The execution information of the plan. Specify the parameter in the JSON format. The parameter value varies based on the values of <strong>PlanType</strong> and <strong>PlanScheduleType</strong>. The following section describes the PlanConfig parameter.</p>
+     * <p>The detailed configuration of the execution plan. The value must be in JSON format. Adjust the content based on the values of the <strong>PlanType</strong> and <strong>PlanScheduleType</strong> parameters. For more information, see the supplementary instructions below.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;pause&quot;:{&quot;executeTime&quot;:&quot;2022-08-30T16:00:00Z&quot;}}</p>
@@ -39,15 +39,13 @@ public class UpdateDBInstancePlanRequest extends TeaModel {
     public String planDesc;
 
     /**
-     * <p>The end time of the plan. Specify the time in the ISO 8601 standard in the <em>yyyy-MM-dd</em>T<em>HH:mm:ss</em>Z format. The time must be in UTC. The end time must be later than the start time.</p>
+     * <p>The end time of the plan. The end time must be later than the start time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.</p>
      * <blockquote>
-     * </blockquote>
      * <ul>
-     * <li><p>This parameter must be specified only for <strong>periodically executed</strong> plans.</p>
-     * </li>
-     * <li><p>If you do not specify this parameter, the plan stops until the plan is deleted.</p>
-     * </li>
+     * <li>This parameter is required only for plans that are executed <strong>periodically</strong>.</li>
+     * <li>This parameter is optional. If you do not specify an end time, the periodic execution continues until the plan is deleted.</li>
      * </ul>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>2023-04-17T23:00Z</p>
@@ -56,9 +54,9 @@ public class UpdateDBInstancePlanRequest extends TeaModel {
     public String planEndDate;
 
     /**
-     * <p>The ID of the plan.</p>
+     * <p>The plan ID.</p>
      * <blockquote>
-     * <p> You can call the <a href="https://help.aliyun.com/document_detail/449398.html">DescribeDBInstancePlans</a> operation to query the details of plans, including plan IDs.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/449398.html">DescribeDBInstancePlans</a> operation to query the details of a plan, including the plan ID.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -78,15 +76,13 @@ public class UpdateDBInstancePlanRequest extends TeaModel {
     public String planName;
 
     /**
-     * <p>The start time of the plan. Specify the time in the ISO 8601 standard in the <em>yyyy-MM-dd</em>T<em>HH:mm:ss</em>Z format. The time must be in UTC.</p>
+     * <p>The start time of the plan. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.</p>
      * <blockquote>
-     * </blockquote>
      * <ul>
-     * <li><p>This parameter must be specified only for <strong>periodically executed</strong> plans.</p>
-     * </li>
-     * <li><p>If you do not specify this parameter, the current time is used.</p>
-     * </li>
+     * <li>This parameter is required only for plans that are executed <strong>periodically</strong>.</li>
+     * <li>If you do not specify this parameter, the current time is used by default.</li>
      * </ul>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>2022-04-17T23:00Z</p>

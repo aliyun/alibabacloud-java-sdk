@@ -7,7 +7,7 @@ public class ChatWithKnowledgeBaseStreamShrinkRequest extends TeaModel {
     /**
      * <p>The instance ID.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> operation to query the IDs of all AnalyticDB for PostgreSQL instances in a region.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> operation to query the IDs of all AnalyticDB for PostgreSQL instances in the specified region.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -18,7 +18,7 @@ public class ChatWithKnowledgeBaseStreamShrinkRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>Specifies whether to return recall results. Default value: false.</p>
+     * <p>Specifies whether to return the retrieval results. Default value: false.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -27,13 +27,13 @@ public class ChatWithKnowledgeBaseStreamShrinkRequest extends TeaModel {
     public Boolean includeKnowledgeBaseResults;
 
     /**
-     * <p>The knowledge retrieval parameter object. If this parameter is not specified, only chat is performed.</p>
+     * <p>The knowledge retrieval parameters. If this parameter is not specified, only the chat feature is used.</p>
      */
     @NameInMap("KnowledgeParams")
     public String knowledgeParamsShrink;
 
     /**
-     * <p>The large language model (LLM) invocation parameter object.</p>
+     * <p>The call parameters for the large language model (LLM).</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("ModelParams")
@@ -43,10 +43,10 @@ public class ChatWithKnowledgeBaseStreamShrinkRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The system prompt template. The template must include {{ text_chunks }}, {{ user_system_prompt }}, {{ graph_entities }}, and {{ graph_relations }}. If not specified, this part does not take effect.</p>
+     * <p>The system prompt template. It must include {{ text_chunks }}, {{ user_system_prompt }}, {{ graph_entities }}, and {{ graph_relations }}. If this parameter is not specified, this part does not take effect.</p>
      * 
      * <strong>example:</strong>
-     * <p>&quot;参考以下知识回答问题:{{ text_chunks }}&quot;</p>
+     * <p>&quot;Answer the question based on the following knowledge: {{ text_chunks }}&quot;</p>
      */
     @NameInMap("PromptParams")
     public String promptParams;

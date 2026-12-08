@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RevokeApiKeyShrinkRequest extends TeaModel {
     /**
-     * <p>API KEY ID。</p>
+     * <p>The API key ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class RevokeApiKeyShrinkRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The list of service IDs to be authorized.</p>
+     * <p>The list of service IDs to authorize.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("ServiceIds")

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDiagnosisDimensionsResponseBody extends TeaModel {
     /**
-     * <p>The names of the databases.</p>
+     * <p>The database names.</p>
      */
     @NameInMap("Databases")
     public java.util.List<String> databases;
@@ -20,7 +20,7 @@ public class DescribeDiagnosisDimensionsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The names of the database accounts.</p>
+     * <p>The usernames.</p>
      */
     @NameInMap("UserNames")
     public java.util.List<String> userNames;

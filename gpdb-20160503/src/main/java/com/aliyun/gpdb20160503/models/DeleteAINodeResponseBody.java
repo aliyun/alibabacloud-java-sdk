@@ -8,7 +8,7 @@ public class DeleteAINodeResponseBody extends TeaModel {
      * <p>Id of the request</p>
      * 
      * <strong>example:</strong>
-     * <hr>
+     * <p>123456789</p>
      */
     @NameInMap("OrderId")
     public String orderId;

@@ -233,7 +233,7 @@ public class ListStreamingJobsResponseBody extends TeaModel {
          * </ol>
          * 
          * <strong>example:</strong>
-         * <p>basic / professional</p>
+         * <p>Basic / Professional</p>
          */
         @NameInMap("Mode")
         public String mode;

@@ -7,7 +7,7 @@ public class ModifyAIServiceSecurityIpsRequest extends TeaModel {
     /**
      * <p>The instance ID.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/196830.html">DescribeDBInstances</a> operation to query the details of all instances in a region, including instance IDs.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/196830.html">DescribeDBInstances</a> operation to query the details of all instances in a specific region, including instance IDs.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -18,10 +18,10 @@ public class ModifyAIServiceSecurityIpsRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The list of IP addresses in the IP address whitelist group. You can add up to 1,000 IP addresses, separated by commas (,). The value 127.0.0.1 indicates that no external IP addresses are allowed to access the instance. The following formats are supported:</p>
+     * <p>The IP addresses in the IP address whitelist. You can add up to 1,000 IP addresses and separate them with commas (,). 127.0.0.1 indicates that no external IP addresses are allowed to access the instance. The formats are as follows:</p>
      * <ul>
      * <li>10.23.12.24 (IP address)</li>
-     * <li>10.23.12.24/24 (CIDR pattern, Classless Inter-Domain Routing. /24 specifies the prefix length, which ranges from 1 to 32.)</li>
+     * <li>10.23.12.24/24 (CIDR pattern. Classless Inter-Domain Routing. /24 indicates the length of the prefix in the address. Valid values: 1 to 32.)</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyExternalDataServiceRequest extends TeaModel {
     /**
-     * <p>Instance ID.</p>
+     * <p>The instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,9 +15,9 @@ public class ModifyExternalDataServiceRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>Region ID.</p>
+     * <p>The region ID.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/86912.html">DescribeRegions</a> API to view available region IDs.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/86912.html">DescribeRegions</a> operation to query available region IDs.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -27,7 +27,7 @@ public class ModifyExternalDataServiceRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>Service description.</p>
+     * <p>The service description.</p>
      * 
      * <strong>example:</strong>
      * <p>pxf test</p>
@@ -36,7 +36,7 @@ public class ModifyExternalDataServiceRequest extends TeaModel {
     public String serviceDescription;
 
     /**
-     * <p>Service ID.</p>
+     * <p>The service ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -46,7 +46,7 @@ public class ModifyExternalDataServiceRequest extends TeaModel {
     public String serviceId;
 
     /**
-     * <p>Service specification (in CU), value:</p>
+     * <p>The service specification in CUs. Valid values:</p>
      * <ul>
      * <li>8</li>
      * </ul>

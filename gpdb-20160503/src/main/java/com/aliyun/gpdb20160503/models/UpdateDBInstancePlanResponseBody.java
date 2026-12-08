@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateDBInstancePlanResponseBody extends TeaModel {
     /**
-     * <p>The ID of the instance.</p>
+     * <p>The instance ID.</p>
      * 
      * <strong>example:</strong>
      * <p>gp-bp12ga6v69h86****</p>
@@ -14,17 +14,17 @@ public class UpdateDBInstancePlanResponseBody extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The error message returned.</p>
-     * <p>This parameter is returned only when the operation fails.</p>
+     * <p>The error message.</p>
+     * <p>This parameter is returned only when the API operation fails.</p>
      * 
      * <strong>example:</strong>
-     * <hr>
+     * <p>Sample error message</p>
      */
     @NameInMap("ErrorMessage")
     public String errorMessage;
 
     /**
-     * <p>The ID of the plan.</p>
+     * <p>The plan ID.</p>
      * 
      * <strong>example:</strong>
      * <p>1234</p>
@@ -33,7 +33,7 @@ public class UpdateDBInstancePlanResponseBody extends TeaModel {
     public String planId;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>34b32a0a-08ef-4a87-b6be-cdd9f56fc3ad</p>
@@ -42,8 +42,8 @@ public class UpdateDBInstancePlanResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The state of the operation.</p>
-     * <p>If the operation is successful, <strong>success</strong> is returned. If the operation fails, this parameter is not returned.</p>
+     * <p>The execution status of the API operation.</p>
+     * <p>If the execution is successful, <strong>success</strong> is returned. If the execution fails, this parameter is not returned.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>

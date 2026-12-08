@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetSupabaseProjectResponseBody extends TeaModel {
     /**
-     * <p>The auto-pause duration in hours.</p>
+     * <p>The automatic pause time.</p>
      * 
      * <strong>example:</strong>
      * <p>0.5</p>
@@ -14,11 +14,10 @@ public class GetSupabaseProjectResponseBody extends TeaModel {
     public String appliedIdleTimeHours;
 
     /**
-     * <p>Specifies whether <strong>auto start/stop</strong> is enabled.</p>
-     * <p>Valid values:</p>
+     * <p>Indicates whether the <strong>auto-pause and resume</strong> feature is enabled. Valid values:</p>
      * <ul>
-     * <li>true: Enabled. After this feature is enabled, Supabase automatically pauses and resumes based on traffic conditions.</li>
-     * <li>false: Disabled. After this feature is disabled, the auto start/stop feature of Supabase is turned off.</li>
+     * <li>true: enabled. After this feature is enabled, Supabase automatically pauses and resumes the instance based on traffic.</li>
+     * <li>false: disabled. After this feature is disabled, the auto-pause and resume feature of Supabase is turned off.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -28,7 +27,7 @@ public class GetSupabaseProjectResponseBody extends TeaModel {
     public String autoScale;
 
     /**
-     * <p>The creation time.</p>
+     * <p>The time when the instance was created.</p>
      * 
      * <strong>example:</strong>
      * <p>2019-09-08T16:00:00Z</p>
@@ -46,7 +45,7 @@ public class GetSupabaseProjectResponseBody extends TeaModel {
     public String DBSecurityIpList;
 
     /**
-     * <p>The Supabase Dashboard password (not currently used).</p>
+     * <p>The password for the Supabase Dashboard. This parameter is not used.</p>
      * 
      * <strong>example:</strong>
      * <p>xxpassword</p>
@@ -55,7 +54,7 @@ public class GetSupabaseProjectResponseBody extends TeaModel {
     public String dashboardPassword;
 
     /**
-     * <p>The Supabase Dashboard username (not currently used).</p>
+     * <p>The username for the Supabase Dashboard. This parameter is not used.</p>
      * 
      * <strong>example:</strong>
      * <p>username</p>
@@ -64,7 +63,7 @@ public class GetSupabaseProjectResponseBody extends TeaModel {
     public String dashboardUserName;
 
     /**
-     * <p>The cloud disk performance level. Valid values:</p>
+     * <p>The performance level (PL) of the cloud disk. Valid values:</p>
      * <ul>
      * <li>PL0</li>
      * <li>PL1</li>
@@ -77,7 +76,52 @@ public class GetSupabaseProjectResponseBody extends TeaModel {
     public String diskPerformanceLevel;
 
     /**
-     * <p>The database engine type.</p>
+     * <p>The upper limit of the dynamic elastic capacity. Unit: CU.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>8</p>
+     */
+    @NameInMap("ElasticMaxCu")
+    public Double elasticMaxCu;
+
+    /**
+     * <p>The lower limit of the dynamic elastic capacity. Unit: CU.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1.5</p>
+     */
+    @NameInMap("ElasticMinCu")
+    public Double elasticMinCu;
+
+    /**
+     * <p>Indicates whether dynamic elastic scaling is enabled for the instance. A value of true indicates that dynamic elastic scaling is enabled, and a value of false indicates that dynamic elastic scaling is disabled.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
+    @NameInMap("EnableDynamicElastic")
+    public Boolean enableDynamicElastic;
+
+    /**
+     * <p>Indicates whether high availability is enabled for the instance. A value of true indicates that high availability is enabled, and a value of false indicates that high availability is disabled. This field is omitted when the status cannot be obtained.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
+    @NameInMap("EnableHA")
+    public Boolean enableHA;
+
+    /**
+     * <p>Indicates whether the multi-tenant mode is enabled for the instance. A value of true indicates that the mode is enabled, and a value of false indicates that the mode is disabled.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
+    @NameInMap("EnableMultiTenant")
+    public Boolean enableMultiTenant;
+
+    /**
+     * <p>The type of the database engine.</p>
      * 
      * <strong>example:</strong>
      * <p>postgres</p>
@@ -86,7 +130,7 @@ public class GetSupabaseProjectResponseBody extends TeaModel {
     public String engine;
 
     /**
-     * <p>The database DPI engine version.</p>
+     * <p>The DPI engine version.</p>
      * 
      * <strong>example:</strong>
      * <p>15</p>
@@ -95,7 +139,7 @@ public class GetSupabaseProjectResponseBody extends TeaModel {
     public String engineVersion;
 
     /**
-     * <p>The elastic network interface controller (NIC) ID.</p>
+     * <p>The ID of the elastic network interface controller (NIC).</p>
      * 
      * <strong>example:</strong>
      * <p>eni-xxxxxx</p>
@@ -104,7 +148,7 @@ public class GetSupabaseProjectResponseBody extends TeaModel {
     public String eni;
 
     /**
-     * <p>The current instance version.</p>
+     * <p>The current version of the instance.</p>
      * 
      * <strong>example:</strong>
      * <p>v1.0.3</p>
@@ -113,7 +157,7 @@ public class GetSupabaseProjectResponseBody extends TeaModel {
     public String instanceVersion;
 
     /**
-     * <p>Indicates whether the project is a lightweight edition.</p>
+     * <p>Indicates whether the project is a lightweight project.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -124,10 +168,8 @@ public class GetSupabaseProjectResponseBody extends TeaModel {
     /**
      * <p>The billing method. Valid values:</p>
      * <ul>
-     * <li><p>POSTPAY: pay-as-you-go.</p>
-     * </li>
-     * <li><p>PREPAY: subscription.</p>
-     * </li>
+     * <li>POSTPAY: pay-as-you-go.</li>
+     * <li>PREPAY: subscription.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -137,7 +179,7 @@ public class GetSupabaseProjectResponseBody extends TeaModel {
     public String payType;
 
     /**
-     * <p>The Supabase Dashboard internal network connection string.</p>
+     * <p>The internal network connection string for the Supabase Dashboard.</p>
      * 
      * <strong>example:</strong>
      * <p>192.168.0.11</p>
@@ -155,7 +197,7 @@ public class GetSupabaseProjectResponseBody extends TeaModel {
     public String projectDescription;
 
     /**
-     * <p>The Supabase instance ID.</p>
+     * <p>The instance ID of the Supabase instance.</p>
      * 
      * <strong>example:</strong>
      * <p>sbp-545434</p>
@@ -164,7 +206,7 @@ public class GetSupabaseProjectResponseBody extends TeaModel {
     public String projectId;
 
     /**
-     * <p>The Supabase project name.</p>
+     * <p>The name of the Supabase project.</p>
      * 
      * <strong>example:</strong>
      * <p>supabase_project</p>
@@ -173,7 +215,7 @@ public class GetSupabaseProjectResponseBody extends TeaModel {
     public String projectName;
 
     /**
-     * <p>The Supabase instance specifications.</p>
+     * <p>The specifications of the Supabase instance.</p>
      * 
      * <strong>example:</strong>
      * <p>1C1G</p>
@@ -182,7 +224,7 @@ public class GetSupabaseProjectResponseBody extends TeaModel {
     public String projectSpec;
 
     /**
-     * <p>The Supabase Dashboard public network connection string.</p>
+     * <p>The public network connection string for the Supabase Dashboard.</p>
      * 
      * <strong>example:</strong>
      * <p>10.154.11.10</p>
@@ -212,7 +254,7 @@ public class GetSupabaseProjectResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The list of IP addresses in the IP whitelist group, separated by commas.</p>
+     * <p>The IP addresses in the IP whitelist, separated by commas.</p>
      * 
      * <strong>example:</strong>
      * <p>127.0.0.1</p>
@@ -221,7 +263,7 @@ public class GetSupabaseProjectResponseBody extends TeaModel {
     public String securityIpList;
 
     /**
-     * <p>The Supabase instance status.</p>
+     * <p>The status of the Supabase instance.</p>
      * 
      * <strong>example:</strong>
      * <p>running</p>
@@ -230,7 +272,7 @@ public class GetSupabaseProjectResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>The storage size, in GB.</p>
+     * <p>The size of the storage space. Unit: GB.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -254,7 +296,7 @@ public class GetSupabaseProjectResponseBody extends TeaModel {
     public String storageType;
 
     /**
-     * <p>The vSwitch ID. This parameter is required if a VPC ID is specified.</p>
+     * <p>The vSwitch ID. This parameter is required if the VPC ID is specified.</p>
      * 
      * <strong>example:</strong>
      * <p>vsw-bp1cpq8mr64paltkb****</p>
@@ -348,6 +390,46 @@ public class GetSupabaseProjectResponseBody extends TeaModel {
     }
     public String getDiskPerformanceLevel() {
         return this.diskPerformanceLevel;
+    }
+
+    public GetSupabaseProjectResponseBody setElasticMaxCu(Double elasticMaxCu) {
+        this.elasticMaxCu = elasticMaxCu;
+        return this;
+    }
+    public Double getElasticMaxCu() {
+        return this.elasticMaxCu;
+    }
+
+    public GetSupabaseProjectResponseBody setElasticMinCu(Double elasticMinCu) {
+        this.elasticMinCu = elasticMinCu;
+        return this;
+    }
+    public Double getElasticMinCu() {
+        return this.elasticMinCu;
+    }
+
+    public GetSupabaseProjectResponseBody setEnableDynamicElastic(Boolean enableDynamicElastic) {
+        this.enableDynamicElastic = enableDynamicElastic;
+        return this;
+    }
+    public Boolean getEnableDynamicElastic() {
+        return this.enableDynamicElastic;
+    }
+
+    public GetSupabaseProjectResponseBody setEnableHA(Boolean enableHA) {
+        this.enableHA = enableHA;
+        return this;
+    }
+    public Boolean getEnableHA() {
+        return this.enableHA;
+    }
+
+    public GetSupabaseProjectResponseBody setEnableMultiTenant(Boolean enableMultiTenant) {
+        this.enableMultiTenant = enableMultiTenant;
+        return this;
+    }
+    public Boolean getEnableMultiTenant() {
+        return this.enableMultiTenant;
     }
 
     public GetSupabaseProjectResponseBody setEngine(String engine) {

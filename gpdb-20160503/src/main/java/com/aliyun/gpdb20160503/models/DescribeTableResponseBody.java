@@ -17,7 +17,7 @@ public class DescribeTableResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>ABB39CC3-4488-4857-905D-2E4A051D0521</p>
@@ -28,8 +28,8 @@ public class DescribeTableResponseBody extends TeaModel {
     /**
      * <p>The execution status of the API operation. Valid values:</p>
      * <ul>
-     * <li><strong>success</strong>: The execution was successful.</li>
-     * <li><strong>fail</strong>: The execution failed.</li>
+     * <li><strong>success</strong>: Execution succeeded.</li>
+     * <li><strong>fail</strong>: Execution failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

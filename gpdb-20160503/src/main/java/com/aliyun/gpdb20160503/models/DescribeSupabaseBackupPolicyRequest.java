@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeSupabaseBackupPolicyRequest extends TeaModel {
     /**
-     * <p>Instance ID of the Supabase instance. You can obtain instance ID from the Supabase page in the console.</p>
+     * <p>Instance ID of the Supabase instance. You can obtain instance ID on the Supabase page in the console.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

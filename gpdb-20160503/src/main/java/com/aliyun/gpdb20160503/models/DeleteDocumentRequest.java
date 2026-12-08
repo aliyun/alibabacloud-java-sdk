@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class DeleteDocumentRequest extends TeaModel {
     /**
-     * <p>Document collection name.</p>
+     * <p>The name of the document collection.</p>
      * <blockquote>
-     * <p>Created by the <a href="https://help.aliyun.com/document_detail/2618448.html">CreateDocumentCollection</a> API. You can use the <a href="https://help.aliyun.com/document_detail/2618452.html">ListDocumentCollections</a> API to view the list of created document collections.</p>
+     * <p>The document collection is created by calling the <a href="https://help.aliyun.com/document_detail/2618448.html">CreateDocumentCollection</a> API operation. You can call the <a href="https://help.aliyun.com/document_detail/2618452.html">ListDocumentCollections</a> API operation to view the created document collections.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -18,9 +18,9 @@ public class DeleteDocumentRequest extends TeaModel {
     public String collection;
 
     /**
-     * <p>Instance ID.</p>
+     * <p>The instance ID.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> API to view details of all AnalyticDB PostgreSQL instances in the target region, including the instance ID.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> API operation to query the details of all AnalyticDB for PostgreSQL instances in the specified region, including the instance ID.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -31,9 +31,9 @@ public class DeleteDocumentRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>File name.</p>
+     * <p>The file name.</p>
      * <blockquote>
-     * <p>The name of an uploaded file. You can query the list of files using the <a href="https://help.aliyun.com/document_detail/2618453.html">ListDocuments</a> API.</p>
+     * <p>The name of the uploaded file. You can call the <a href="https://help.aliyun.com/document_detail/2618453.html">ListDocuments</a> API operation to query the file list.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -44,9 +44,9 @@ public class DeleteDocumentRequest extends TeaModel {
     public String fileName;
 
     /**
-     * <p>The name of the namespace. Default value: public.</p>
+     * <p>The namespace. Default value: public.</p>
      * <blockquote>
-     * <p> You can call the <a href="https://help.aliyun.com/document_detail/2401495.html">CreateNamespace</a> operation to create a namespace and call the <a href="https://help.aliyun.com/document_detail/2401502.html">ListNamespaces</a> operation to query a list of namespaces.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2401495.html">CreateNamespace</a> API operation to create a namespace, and call the <a href="https://help.aliyun.com/document_detail/2401502.html">ListNamespaces</a> API operation to view the namespace list.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -56,9 +56,9 @@ public class DeleteDocumentRequest extends TeaModel {
     public String namespace;
 
     /**
-     * <p>Password for the namespace.</p>
+     * <p>The password of the namespace.</p>
      * <blockquote>
-     * <p>This value is specified in the <a href="https://help.aliyun.com/document_detail/2401495.html">CreateNamespace</a> API.</p>
+     * <p>This value is specified when you call the <a href="https://help.aliyun.com/document_detail/2401495.html">CreateNamespace</a> API operation.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -72,7 +72,7 @@ public class DeleteDocumentRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>Region ID where the instance is located.</p>
+     * <p>The region ID of the instance.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

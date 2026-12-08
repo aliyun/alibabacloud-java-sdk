@@ -4,21 +4,51 @@ package com.aliyun.gpdb20160503.models;
 import com.aliyun.tea.*;
 
 public class Field extends TeaModel {
+    /**
+     * <p>The Base64-encoded binary.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>aGVsbG8=</p>
+     */
     @NameInMap("BlobValue")
     public String blobValue;
 
+    /**
+     * <p>The Boolean value.</p>
+     */
     @NameInMap("BooleanValue")
     public Boolean booleanValue;
 
+    /**
+     * <p>The Double value.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1.25</p>
+     */
     @NameInMap("DoubleValue")
     public Double doubleValue;
 
+    /**
+     * <p>The null status.</p>
+     */
     @NameInMap("IsNull")
     public Boolean isNull;
 
+    /**
+     * <p>The Long value.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>123456789</p>
+     */
     @NameInMap("LongValue")
     public Long longValue;
 
+    /**
+     * <p>The string.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Sample text</p>
+     */
     @NameInMap("StringValue")
     public String stringValue;
 

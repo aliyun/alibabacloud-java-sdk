@@ -14,7 +14,7 @@ public class PauseSaasServiceRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The service ID.</p>
+     * <p>The ID of the service.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

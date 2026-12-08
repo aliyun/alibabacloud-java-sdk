@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpgradeDBInstanceRequest extends TeaModel {
     /**
-     * <p>The Serverless cache storage capacity. Unit: GB.</p>
+     * <p>The cache space of the Serverless instance. Unit: GB.</p>
      * <blockquote>
      * <p>This parameter is required only for Serverless Pro instances.</p>
      * </blockquote>
@@ -37,7 +37,7 @@ public class UpgradeDBInstanceRequest extends TeaModel {
     /**
      * <p>The instance ID.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> operation to query the IDs of all AnalyticDB for PostgreSQL instances in a specific region.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> operation to query the IDs of all AnalyticDB for PostgreSQL instances in the specified region.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -48,10 +48,10 @@ public class UpgradeDBInstanceRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The effective period. Valid values:</p>
+     * <p>The effective time. Valid values:</p>
      * <ul>
      * <li><strong>Immediate</strong> (default): The change takes effect immediately.</li>
-     * <li><strong>MaintainTime</strong>: The change takes effect during the maintenance window. For more information, see ModifyDBInstanceMaintainTime.</li>
+     * <li><strong>MaintainTime</strong>: The change takes effect during the specified maintenance window. For more information, see ModifyDBInstanceMaintainTime.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -61,9 +61,9 @@ public class UpgradeDBInstanceRequest extends TeaModel {
     public String effectiveTime;
 
     /**
-     * <p>The specifications of segment nodes. For information about supported node specifications, see <a href="https://help.aliyun.com/document_detail/35406.html">Instance specifications</a>.</p>
+     * <p>The specifications of segment nodes. For more information about supported node specifications, see <a href="https://help.aliyun.com/document_detail/35406.html">Specifications and selection</a>.</p>
      * <blockquote>
-     * <p>This parameter is supported only for elastic storage mode instances.</p>
+     * <p>This parameter is supported only for instances in elastic storage mode.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -106,7 +106,7 @@ public class UpgradeDBInstanceRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the resource group to which the instance belongs. For information about how to obtain the resource group ID, see <a href="https://help.aliyun.com/document_detail/151181.html">View basic information of a resource group</a>.</p>
+     * <p>The ID of the resource group to which the instance belongs. For more information about how to obtain the resource group ID, see <a href="https://help.aliyun.com/document_detail/151181.html">View the basic information of a resource group</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-bp67acfmxazb4p****</p>
@@ -115,7 +115,7 @@ public class UpgradeDBInstanceRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The performance level (PL) of the disk. Valid values:</p>
+     * <p>The performance level (PL) of the cloud disk. Valid values:</p>
      * <ul>
      * <li><strong>pl0</strong>: PL0.</li>
      * <li><strong>pl1</strong>: PL1.</li>
@@ -129,11 +129,11 @@ public class UpgradeDBInstanceRequest extends TeaModel {
     public String segDiskPerformanceLevel;
 
     /**
-     * <p>The number of segment nodes. The supported number of nodes varies based on the instance resource type and instance edition:</p>
+     * <p>The number of segment nodes. The supported number of nodes varies based on the instance resource type and edition as follows:</p>
      * <ul>
-     * <li>Elastic storage mode, high-availability edition: valid values are 4 to 512, in increments of 4.</li>
-     * <li>Elastic storage mode, &lt;props=&quot;china&quot;&gt;basic edition (formerly high-performance edition)&lt;props=&quot;intl&quot;&gt;high-performance edition: valid values are 2 to 512, in increments of 2.</li>
-     * <li>Serverless manual scheduling mode: valid values are 2 to 512, in increments of 2.</li>
+     * <li>High-availability Edition in elastic storage mode: Valid values: 4 to 512. Step: 4.</li>
+     * <li>&lt;props=&quot;china&quot;&gt;Basic Edition (formerly High-instance edition)&lt;props=&quot;intl&quot;&gt;High-instance edition in elastic storage mode: Valid values: 2 to 512. Step: 2.</li>
+     * <li>Serverless manual scheduling mode: Valid values: 2 to 512. Step: 2.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -143,7 +143,7 @@ public class UpgradeDBInstanceRequest extends TeaModel {
     public String segNodeNum;
 
     /**
-     * <p>The cloud disk storage type after the change. Currently, only ESSD cloud disks are supported. Set the value to <strong>cloud_essd</strong>.</p>
+     * <p>The new disk storage type. Currently, only ESSDs (standard SSDs) are supported. Set the value to <strong>cloud_essd</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>cloud_essd</p>
@@ -153,17 +153,18 @@ public class UpgradeDBInstanceRequest extends TeaModel {
 
     /**
      * <ul>
-     * <li><p>Serverless instances:
-     * The compute resource threshold. Valid values: 8 to 32, in increments of 8. Unit: ACU. Default value: 32.</p>
+     * <li><p>Serverless instance:
+     * The threshold of compute resources. Valid values: 8 to 32. Step: 8. Unit: ACU. Default value: 32.</p>
      * </li>
-     * <li><p>Serverless Pro instances: The reserved compute resources. Valid values: 16 to 1024. Unit: ACU. Default value: 16. The increment rules are as follows:</p>
+     * <li><p>Serverless Pro instance:
+     * The reserved compute resources. Valid values: 16 to 1024. Unit: ACU. Default value: 16. Step rules:</p>
      * <ul>
-     * <li>Range 16 to 32: increments of 4.</li>
-     * <li>Range 32 to 64: increments of 8.</li>
-     * <li>Range 64 to 128: increments of 16.</li>
-     * <li>Range 128 to 256: increments of 32.</li>
-     * <li>Range greater than 256: increments of 64.<blockquote>
-     * <p>This parameter is required only for Serverless automatic scheduling mode and Serverless Pro instances.</p>
+     * <li>16 to 32: Step is 4.</li>
+     * <li>32 to 64: Step is 8.</li>
+     * <li>64 to 128: Step is 16.</li>
+     * <li>128 to 256: Step is 32.</li>
+     * <li>Greater than 256: Step is 64.<blockquote>
+     * <p>This parameter is required only for instances in Serverless automatic scheduling mode and Serverless Pro instances.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -177,9 +178,9 @@ public class UpgradeDBInstanceRequest extends TeaModel {
     public String serverlessResource;
 
     /**
-     * <p>The storage capacity of segment nodes. Unit: GB. Valid values: 50 to &lt;props=&quot;china&quot;&gt;8000&lt;props=&quot;intl&quot;&gt;6000, in increments of 50.</p>
+     * <p>The storage capacity of segment nodes. Unit: GB. Valid values: 50 to &lt;props=&quot;china&quot;&gt;8000&lt;props=&quot;intl&quot;&gt;6000. Step: 50.</p>
      * <blockquote>
-     * <p>This parameter is supported only for elastic storage mode instances.</p>
+     * <p>This parameter is supported only for instances in elastic storage mode.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -189,22 +190,22 @@ public class UpgradeDBInstanceRequest extends TeaModel {
     public String storageSize;
 
     /**
-     * <p>The type of the specification change. Valid values:</p>
+     * <p>The type of instance specification change. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong> (default): Changes the number of segment nodes. SegNodeNum is required. Other parameters do not take effect.</li>
-     * <li><strong>1</strong>: Changes the segment node specifications and instance storage capacity. InstanceSpec is required. StorageSize is optional and must be greater than or equal to the current instance storage capacity.</li>
-     * <li><strong>2</strong>: Changes the number of master nodes. MasterNodeNum is required. Other parameters do not take effect.</li>
-     * <li><strong>3</strong>: Changes the cloud disk storage type and performance level (PL). SegDiskPerformanceLevel and SegStorageType are required. Other parameters do not take effect.</li>
+     * <li><strong>0</strong> (default): Changes the number of segment nodes. The SegNodeNum parameter is required, and other parameters do not take effect.</li>
+     * <li><strong>1</strong>: Changes the node specifications and storage space size of segment nodes. The InstanceSpec parameter is required. The StorageSize parameter is optional and must be greater than or equal to the current instance storage.</li>
+     * <li><strong>2</strong>: Changes the number of master nodes. The MasterNodeNum parameter is required, and other parameters do not take effect.</li>
+     * <li><strong>3</strong>: Changes the disk storage type and performance level (PL). The SegDiskPerformanceLevel and SegStorageType parameters are required, and other parameters do not take effect.</li>
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>Different instance resource types support different Upgrade/Downgrade operations for compute nodes. For more information, see <a href="https://help.aliyun.com/document_detail/50956.html">Precautions</a>.</li>
+     * <li>The support for changing the specifications of compute nodes varies based on the instance resource type. For more information, see <a href="https://help.aliyun.com/document_detail/50956.html">Precautions</a>.</li>
      * </ul>
      * </blockquote>
      * <ul>
-     * <li>After you select a specification change type, only the corresponding parameters take effect. Other parameters do not take effect. For example, if <strong>UpgradeType</strong> is set to 0 and you specify both the number of segment nodes and the number of master nodes, only the number of segment nodes is changed.</li>
-     * <li>Changing the number of master nodes is supported only on the China site (aliyun.com).</li>
-     * <li>You can change the cloud disk storage type only from standard SSD to ESSD cloud disk.</li>
+     * <li>After you select a change type, only the corresponding parameters take effect. For example, if you set the <strong>UpgradeType</strong> parameter to 0 and specify parameters for changing both the number of segment nodes and the number of master nodes, only the parameters for changing the number of segment nodes take effect.</li>
+     * <li>Only the China site supports changing the number of master nodes.</li>
+     * <li>You can only change the disk storage type from ultra disk to ESSD (standard SSD).</li>
      * </ul>
      * 
      * <strong>example:</strong>

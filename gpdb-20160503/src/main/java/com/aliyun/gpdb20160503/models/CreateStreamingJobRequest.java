@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateStreamingJobRequest extends TeaModel {
     /**
-     * <p>Target database account.</p>
+     * <p>The account for the destination database.</p>
      * 
      * <strong>example:</strong>
      * <p>test-account</p>
@@ -14,7 +14,7 @@ public class CreateStreamingJobRequest extends TeaModel {
     public String account;
 
     /**
-     * <p>Delivery guarantee.</p>
+     * <p>The delivery guarantee.</p>
      * 
      * <strong>example:</strong>
      * <p>ATLEAST / EXACTLY</p>
@@ -23,7 +23,7 @@ public class CreateStreamingJobRequest extends TeaModel {
     public String consistency;
 
     /**
-     * <p>Instance ID.</p>
+     * <p>The instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -33,7 +33,7 @@ public class CreateStreamingJobRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>Data source ID.</p>
+     * <p>The data source ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -43,13 +43,13 @@ public class CreateStreamingJobRequest extends TeaModel {
     public String dataSourceId;
 
     /**
-     * <p>Target data table mapping field list.</p>
+     * <p>The list of mapped fields in the destination table.</p>
      */
     @NameInMap("DestColumns")
     public java.util.List<String> destColumns;
 
     /**
-     * <p>Target database name.</p>
+     * <p>The name of the destination database.</p>
      * 
      * <strong>example:</strong>
      * <p>dest-db</p>
@@ -58,7 +58,7 @@ public class CreateStreamingJobRequest extends TeaModel {
     public String destDatabase;
 
     /**
-     * <p>Target namespace.</p>
+     * <p>The destination namespace.</p>
      * 
      * <strong>example:</strong>
      * <p>dest-schema</p>
@@ -67,7 +67,7 @@ public class CreateStreamingJobRequest extends TeaModel {
     public String destSchema;
 
     /**
-     * <p>Target table name.</p>
+     * <p>The name of the destination table.</p>
      * 
      * <strong>example:</strong>
      * <p>dest-table</p>
@@ -76,7 +76,7 @@ public class CreateStreamingJobRequest extends TeaModel {
     public String destTable;
 
     /**
-     * <p>When data in Kafka does not match the ADBPG target table, it will cause a write failure. This value is the number of error rows allowed; exceeding this will cause the task to fail.</p>
+     * <p>The maximum number of allowed error rows. When data in Kafka does not match the destination AnalyticDB for PostgreSQL table, a write failure occurs. If the number of error rows exceeds this value, the task fails.</p>
      * 
      * <strong>example:</strong>
      * <p>5</p>
@@ -85,9 +85,9 @@ public class CreateStreamingJobRequest extends TeaModel {
     public Long errorLimitCount;
 
     /**
-     * <p>FallbackOffset, fallback offset</p>
+     * <p>The fallback offset.</p>
      * <ul>
-     * <li>The FallbackOffset parameter defines the behavior when the consumer does not request a specific offset or the requested offset exceeds the current Kafka cluster\&quot;s recorded offset information. You can choose to start consuming from the earliest (newest) or latest (oldest) offset.</li>
+     * <li>The FallbackOffset parameter defines the behavior when a consumer does not request a specific offset to consume, or when the requested offset exceeds the offset range recorded in the current Kafka cluster. You can choose to start consuming from the earliest or latest offset.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -97,7 +97,7 @@ public class CreateStreamingJobRequest extends TeaModel {
     public String fallbackOffset;
 
     /**
-     * <p>Kafka group name</p>
+     * <p>The name of the Kafka group.</p>
      * 
      * <strong>example:</strong>
      * <p>group_name。</p>
@@ -106,7 +106,7 @@ public class CreateStreamingJobRequest extends TeaModel {
     public String groupName;
 
     /**
-     * <p>Job configuration file, required for professional mode.</p>
+     * <p>The task configuration file. This parameter is required in professional mode.</p>
      * 
      * <strong>example:</strong>
      * <p>DATABASE: adbpgss_test
@@ -126,7 +126,7 @@ public class CreateStreamingJobRequest extends TeaModel {
      *         TYPE: int
      *       FORMAT: delimited
      *       DELIMITED_OPTION:
-     *         DELIMITER: \&quot;|\&quot;
+     *         DELIMITER: &quot;|&quot;
      *     VALUE:
      *       COLUMNS:
      *       - TYPE: integer
@@ -163,7 +163,7 @@ public class CreateStreamingJobRequest extends TeaModel {
      *         NAME: l_comment
      *       FORMAT: delimited
      *       DELIMITED_OPTION:
-     *         DELIMITER: \&quot;|\&quot;
+     *         DELIMITER: &quot;|&quot;
      *     ERROR_LIMIT: 10
      *   OUTPUT:
      *     SCHEMA: adbpgss_test
@@ -234,7 +234,7 @@ public class CreateStreamingJobRequest extends TeaModel {
     public String jobConfig;
 
     /**
-     * <p>Job description.</p>
+     * <p>The task description.</p>
      * 
      * <strong>example:</strong>
      * <p>test-job</p>
@@ -243,7 +243,7 @@ public class CreateStreamingJobRequest extends TeaModel {
     public String jobDescription;
 
     /**
-     * <p>Job name.</p>
+     * <p>The task name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -253,16 +253,16 @@ public class CreateStreamingJobRequest extends TeaModel {
     public String jobName;
 
     /**
-     * <p>Match columns, usually all primary key columns of the target table. If all column values in this configuration are the same, the two rows of data are considered duplicates.</p>
+     * <p>The match columns. Typically, these are all the primary key columns of the destination table. If the values of all columns in this configuration are the same, the two rows of data are considered duplicate.</p>
      */
     @NameInMap("MatchColumns")
     public java.util.List<String> matchColumns;
 
     /**
-     * <p>Configuration mode</p>
+     * <p>The configuration mode.</p>
      * <ol>
-     * <li>Basic mode requires specifying some configuration fields</li>
-     * <li>Professional mode supports submitting a YAML file</li>
+     * <li>The basic mode requires you to specify certain configuration fields.</li>
+     * <li>The professional mode supports submitting a YAML file.</li>
      * </ol>
      * 
      * <strong>example:</strong>
@@ -272,7 +272,7 @@ public class CreateStreamingJobRequest extends TeaModel {
     public String mode;
 
     /**
-     * <p>Target database password.</p>
+     * <p>The password for the destination database.</p>
      * 
      * <strong>example:</strong>
      * <p>pwd123</p>
@@ -281,9 +281,9 @@ public class CreateStreamingJobRequest extends TeaModel {
     public String password;
 
     /**
-     * <p>Region ID.</p>
+     * <p>The region ID.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/86912.html">DescribeRegions</a> API to view available region IDs.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/86912.html">DescribeRegions</a> operation to query available region IDs.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -293,13 +293,13 @@ public class CreateStreamingJobRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>Source data field list.</p>
+     * <p>The list of source data fields.</p>
      */
     @NameInMap("SrcColumns")
     public java.util.List<String> srcColumns;
 
     /**
-     * <p>Whether to test the real-time task, values:</p>
+     * <p>Specifies whether to test the real-time task. Valid values:</p>
      * <ul>
      * <li><p>true</p>
      * </li>
@@ -315,13 +315,13 @@ public class CreateStreamingJobRequest extends TeaModel {
     public Boolean tryRun;
 
     /**
-     * <p>Update columns, usually all non-primary key columns of the target table. When data is determined to be duplicate through MatchColumns, updating the UpdateColumns column values will result in new data overwriting old data.</p>
+     * <p>The update columns. Typically, these are all the non-primary key columns of the destination table. When duplicate data is identified based on MatchColumns, updating the values of the UpdateColumns overwrites the old data with the new data.</p>
      */
     @NameInMap("UpdateColumns")
     public java.util.List<String> updateColumns;
 
     /**
-     * <p>Write mode.</p>
+     * <p>The write mode.</p>
      * 
      * <strong>example:</strong>
      * <p>INSERT/UPDATE/MERGE</p>

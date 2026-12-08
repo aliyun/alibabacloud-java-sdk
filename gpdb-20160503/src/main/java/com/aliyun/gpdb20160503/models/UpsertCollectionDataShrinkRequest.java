@@ -5,7 +5,10 @@ import com.aliyun.tea.*;
 
 public class UpsertCollectionDataShrinkRequest extends TeaModel {
     /**
-     * <p>The name of the collection.</p>
+     * <p>The collection name.</p>
+     * <blockquote>
+     * <p>You can create a collection by calling <a href="https://help.aliyun.com/document_detail/2401497.html">CreateCollection</a> and view the list of collections by calling <a href="https://help.aliyun.com/document_detail/2401503.html">ListCollections</a>.</p>
+     * </blockquote>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -17,7 +20,7 @@ public class UpsertCollectionDataShrinkRequest extends TeaModel {
     /**
      * <p>The instance ID.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> operation to query the information about all AnalyticDB for PostgreSQL instances within a region, including instance IDs.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> operation to query the details of all AnalyticDB for PostgreSQL instances in a specified region, including the instance IDs.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -27,9 +30,9 @@ public class UpsertCollectionDataShrinkRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The name of the namespace. Default value: public.</p>
+     * <p>The namespace used for tenant isolation. Default value: public.</p>
      * <blockquote>
-     * <p> You can call the <a href="https://help.aliyun.com/document_detail/2401495.html">CreateNamespace</a> operation to create a namespace and call the <a href="https://help.aliyun.com/document_detail/2401502.html">ListNamespaces</a> operation to query a list of namespaces.</p>
+     * <p>You can create a namespace by calling <a href="https://help.aliyun.com/document_detail/2401495.html">CreateNamespace</a> and view the list of namespaces by calling <a href="https://help.aliyun.com/document_detail/2401502.html">ListNamespaces</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -39,7 +42,7 @@ public class UpsertCollectionDataShrinkRequest extends TeaModel {
     public String namespace;
 
     /**
-     * <p>The password of the namespace.</p>
+     * <p>The password for the namespace.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -53,9 +56,6 @@ public class UpsertCollectionDataShrinkRequest extends TeaModel {
 
     /**
      * <p>The region ID of the instance.</p>
-     * <blockquote>
-     * <p> You can call the <a href="https://help.aliyun.com/document_detail/86912.html">DescribeRegions</a> operation to query the most recent region list.</p>
-     * </blockquote>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -65,13 +65,13 @@ public class UpsertCollectionDataShrinkRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The vector data that you want to upload.</p>
+     * <p>The list of vector data.</p>
      */
     @NameInMap("Rows")
     public String rowsShrink;
 
     /**
-     * <p>The ID of the workspace that consists of multiple AnalyticDB for PostgreSQL instances. You must specify one of the WorkspaceId and DBInstanceId parameters. If you specify both parameters, the WorkspaceId parameter takes effect.</p>
+     * <p>The ID of the workspace that consists of multiple database instances. This parameter and the DBInstanceId parameter cannot be both empty. If both parameters are specified, this parameter takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>gp-ws-*****</p>

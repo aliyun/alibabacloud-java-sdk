@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateDocumentCollectionResponseBody extends TeaModel {
     /**
-     * <p>The response message.</p>
+     * <p>The returned message.</p>
      * 
      * <strong>example:</strong>
      * <p>Successful</p>
@@ -25,8 +25,8 @@ public class CreateDocumentCollectionResponseBody extends TeaModel {
     /**
      * <p>The API execution status. Valid values:</p>
      * <ul>
-     * <li><strong>success</strong>: The operation was successful.</li>
-     * <li><strong>fail</strong>: The operation failed.</li>
+     * <li><strong>success</strong>: The execution is successful.</li>
+     * <li><strong>fail</strong>: The execution fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>

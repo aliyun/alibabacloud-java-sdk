@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifySupabaseProjectResourceRequest extends TeaModel {
     /**
-     * <p>The specification change type.</p>
+     * <p>The modification type.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -43,7 +43,7 @@ public class ModifySupabaseProjectResourceRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The storage size, in GB.</p>
+     * <p>The storage capacity. Unit: GB.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>

@@ -5,8 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyDBInstanceDescriptionRequest extends TeaModel {
     /**
-     * <p>The description of the instance.</p>
-     * <p>The description must be 2 to 256 characters in length. It cannot start with http:// or https://.</p>
+     * <p>The description of the instance. The description must be 2 to 256 characters in length and cannot start with http:// or https://.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -16,9 +15,9 @@ public class ModifyDBInstanceDescriptionRequest extends TeaModel {
     public String DBInstanceDescription;
 
     /**
-     * <p>The ID of the instance.</p>
+     * <p>Instance ID of the instance.</p>
      * <blockquote>
-     * <p> You can call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> operation to query the instance IDs of all AnalyticDB for PostgreSQL instances in a specific region.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> operation to query instance IDs of all AnalyticDB for PostgreSQL instances in a specific region.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -29,7 +28,7 @@ public class ModifyDBInstanceDescriptionRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>This parameter is no longer used.</p>
+     * <p><strong>[Deprecated]</strong> You do not need to specify this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>null</p>

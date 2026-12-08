@@ -14,7 +14,7 @@ public class DescribeDBClusterPerformanceResponseBody extends TeaModel {
     public String DBClusterId;
 
     /**
-     * <p>The end time of the query. The time follows the ISO 8601 standard in the <code>YYYY-MM-DDTHH:mmZ</code> format. The time is displayed in UTC.</p>
+     * <p>The end time of the query in UTC. Specify the time in the <code>YYYY-MM-DDTHH:mmZ</code> format.</p>
      * 
      * <strong>example:</strong>
      * <p>2021-11-03T15:10Z</p>
@@ -23,7 +23,7 @@ public class DescribeDBClusterPerformanceResponseBody extends TeaModel {
     public String endTime;
 
     /**
-     * <p>The name of the performance metric. For more information, see <a href="https://help.aliyun.com/document_detail/86943.html">Performance parameters</a>.</p>
+     * <p>The list of performance metric values for the instance.</p>
      */
     @NameInMap("PerformanceKeys")
     public java.util.List<DescribeDBClusterPerformanceResponseBodyPerformanceKeys> performanceKeys;
@@ -38,7 +38,7 @@ public class DescribeDBClusterPerformanceResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The start time of the query. The time follows the ISO 8601 standard in the <code>YYYY-MM-DDTHH:mmZ</code> format. The time is displayed in UTC.</p>
+     * <p>The start time of the query in UTC. Specify the time in the <code>YYYY-MM-DDTHH:mmZ</code> format.</p>
      * 
      * <strong>example:</strong>
      * <p>2021-11-03T15:00Z</p>
@@ -93,7 +93,7 @@ public class DescribeDBClusterPerformanceResponseBody extends TeaModel {
 
     public static class DescribeDBClusterPerformanceResponseBodyPerformanceKeysSeriesValues extends TeaModel {
         /**
-         * <p>The value of the performance metric and the time when the metric value was collected.</p>
+         * <p>The performance metric value.</p>
          */
         @NameInMap("Point")
         public java.util.List<String> point;
@@ -126,9 +126,9 @@ public class DescribeDBClusterPerformanceResponseBody extends TeaModel {
         /**
          * <p>The role of the node. Valid values:</p>
          * <ul>
-         * <li><strong>master</strong>: primary coordinator node</li>
-         * <li><strong>standby</strong>: standby coordinator node</li>
-         * <li><strong>segment</strong>: compute node</li>
+         * <li><strong>master</strong>: Master node.</li>
+         * <li><strong>standby</strong>: Standby node.</li>
+         * <li><strong>segment</strong>: Compute node.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -138,7 +138,7 @@ public class DescribeDBClusterPerformanceResponseBody extends TeaModel {
         public String role;
 
         /**
-         * <p>The value of the performance metric collected at a point in time.</p>
+         * <p>The performance metric values. Each value corresponds to a collection time point.</p>
          */
         @NameInMap("Values")
         public java.util.List<DescribeDBClusterPerformanceResponseBodyPerformanceKeysSeriesValues> values;
@@ -176,7 +176,7 @@ public class DescribeDBClusterPerformanceResponseBody extends TeaModel {
 
     public static class DescribeDBClusterPerformanceResponseBodyPerformanceKeys extends TeaModel {
         /**
-         * <p>The name of the performance metric. For more information, see <a href="https://help.aliyun.com/document_detail/86943.html">Performance parameters</a>.</p>
+         * <p>The name of the performance metric. For more information, see <a href="https://help.aliyun.com/document_detail/86943.html">Performance metric table</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>adbpg_group_cpu_used_percent</p>
@@ -185,13 +185,13 @@ public class DescribeDBClusterPerformanceResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>Details of the performance metric of a node.</p>
+         * <p>The collection of performance metrics.</p>
          */
         @NameInMap("Series")
         public java.util.List<DescribeDBClusterPerformanceResponseBodyPerformanceKeysSeries> series;
 
         /**
-         * <p>The unit of the performance metric.</p>
+         * <p>The unit of the monitoring metrics.</p>
          * 
          * <strong>example:</strong>
          * <p>%</p>

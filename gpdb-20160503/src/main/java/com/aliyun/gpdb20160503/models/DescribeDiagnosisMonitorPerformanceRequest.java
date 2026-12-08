@@ -7,7 +7,7 @@ public class DescribeDiagnosisMonitorPerformanceRequest extends TeaModel {
     /**
      * <p>The ID of the instance.</p>
      * <blockquote>
-     * <p> You can call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> operation to query the details of all AnalyticDB for PostgreSQL instances in a specific region, including instance IDs.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> operation to query the details of all AnalyticDB for PostgreSQL instances in the specified region, including instance IDs.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -28,7 +28,7 @@ public class DescribeDiagnosisMonitorPerformanceRequest extends TeaModel {
     public String database;
 
     /**
-     * <p>The end of the time range to query. Specify the time in the <em>yyyy-MM-dd</em>T<em>HH:mm</em>Z format. The time must be in UTC. The end time must be later than the start time.</p>
+     * <p>The end time of the query. The end time must be later than the start time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format. The time must be in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2022-05-07T07:59Z</p>
@@ -37,19 +37,15 @@ public class DescribeDiagnosisMonitorPerformanceRequest extends TeaModel {
     public String endTime;
 
     /**
-     * <p>The filter condition on queries. Specify the value in the JSON format. Valid values:</p>
+     * <p>The filter conditions for the query. The value must be in JSON format. Valid values:</p>
      * <ul>
-     * <li><p><code>{&quot;Type&quot;:&quot;maxCost&quot;, &quot;Value&quot;:&quot;100&quot;}</code>: filters the top 100 queries that are the most time-consuming.</p>
-     * </li>
-     * <li><p><code>{&quot;Type&quot;:&quot;status&quot;,&quot;Value&quot;:&quot;finished&quot;}</code>: filters completed queries.</p>
-     * </li>
-     * <li><p><code>{&quot;Type&quot;:&quot;status&quot;,&quot;Value&quot;:&quot;running&quot;}</code>: filters running queries.</p>
-     * </li>
-     * <li><p><code>{&quot;Type&quot;:&quot;cost&quot;,&quot;Min&quot;:&quot;30&quot;,&quot;Max&quot;:&quot;50&quot;}</code>: filters the queries that consume 30 milliseconds or more and less than 50 milliseconds. You can customize a filter condition by setting <strong>Min</strong> and <strong>Max</strong>.</p>
-     * <ul>
-     * <li>If only <strong>Min</strong> is specified, the queries that consume a period of time that is greater than or equal to the Min value are filtered.</li>
-     * <li>If only <strong>Max</strong> is specified, the queries that consume a period of time that is less than the Max value are filtered.</li>
-     * <li>If both <strong>Min</strong> and <strong>Max</strong> are specified, the queries that consume a period of time that is greater than or equal to the <strong>Min</strong> value and less than the <strong>Max</strong> value are filtered.</li>
+     * <li><code>{&quot;Type&quot;:&quot;maxCost&quot;, &quot;Value&quot;:&quot;100&quot;}</code>: The 100 queries that take the longest time to execute.</li>
+     * <li><code>{&quot;Type&quot;:&quot;status&quot;,&quot;Value&quot;:&quot;finished&quot;}</code>: Completed queries.</li>
+     * <li><code>{&quot;Type&quot;:&quot;status&quot;,&quot;Value&quot;:&quot;running&quot;}</code>: Running queries.</li>
+     * <li><code>{&quot;Type&quot;:&quot;cost&quot;,&quot;Min&quot;:&quot;30&quot;,&quot;Max&quot;:&quot;50&quot;}</code>: Queries with custom execution durations. You can specify the minimum and maximum execution durations. <strong>Min</strong> specifies the minimum execution duration. <strong>Max</strong> specifies the maximum execution duration. Unit: milliseconds.<ul>
+     * <li>If you specify only <strong>Min</strong>, the system returns queries whose execution duration is greater than the specified value.</li>
+     * <li>If you specify only <strong>Max</strong>, the system returns queries whose execution duration is less than the specified value.</li>
+     * <li>If you specify both <strong>Min</strong> and <strong>Max</strong>, the system returns queries whose execution duration is greater than or equal to the value of <strong>Min</strong> and less than or equal to the value of <strong>Max</strong>.</li>
      * </ul>
      * </li>
      * </ul>
@@ -61,7 +57,7 @@ public class DescribeDiagnosisMonitorPerformanceRequest extends TeaModel {
     public String queryCondition;
 
     /**
-     * <p>The beginning of the time range to query. Specify the time in the <em>yyyy-MM-dd</em>T<em>HH:mm</em>Z format. The time must be in UTC.</p>
+     * <p>The start time of the query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format. The time must be in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2022-05-07T06:59Z</p>
@@ -70,7 +66,7 @@ public class DescribeDiagnosisMonitorPerformanceRequest extends TeaModel {
     public String startTime;
 
     /**
-     * <p>The name of the database account.</p>
+     * <p>The username.</p>
      * 
      * <strong>example:</strong>
      * <p>adbpguser</p>

@@ -5,12 +5,12 @@ import com.aliyun.tea.*;
 
 public class UntagResourcesRequest extends TeaModel {
     /**
-     * <p>Whether to untag all tags on the instance. This parameter is only effective when TagKey.N is not set in the request. The value range is:</p>
+     * <p>Specifies whether to detach all tags from the instances. This parameter is valid only when TagKey.N is not specified in the request. Valid values:</p>
      * <ul>
      * <li>true</li>
      * <li>false</li>
      * </ul>
-     * <p>Default value: false</p>
+     * <p>Default value: false.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -25,7 +25,7 @@ public class UntagResourcesRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>Region ID, you can view available region IDs through the <a href="https://help.aliyun.com/document_detail/86912.html">DescribeRegions</a> interface.</p>
+     * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/86912.html">DescribeRegions</a> operation to query available region IDs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -35,7 +35,7 @@ public class UntagResourcesRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>Instance ID. N\&quot;s value range: 1~50</p>
+     * <p>The instance ID. Valid values of N: 1 to 50.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("ResourceId")
@@ -48,10 +48,10 @@ public class UntagResourcesRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>Resource type. The value range is:</p>
+     * <p>The resource type. Valid values:</p>
      * <ul>
-     * <li><code>instance</code>: Reserved mode instance.</li>
-     * <li><code>ALIYUN::GPDB::INSTANCE</code>: Elastic mode instance.</li>
+     * <li><code>instance</code>: reserved mode instance.</li>
+     * <li><code>ALIYUN::GPDB::INSTANCE</code>: elastic mode instance.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -62,7 +62,7 @@ public class UntagResourcesRequest extends TeaModel {
     public String resourceType;
 
     /**
-     * <p>Resource tag key. N\&quot;s value range: 1~20</p>
+     * <p>The tag key of the resource. Valid values of N: 1 to 20.</p>
      */
     @NameInMap("TagKey")
     public java.util.List<String> tagKey;

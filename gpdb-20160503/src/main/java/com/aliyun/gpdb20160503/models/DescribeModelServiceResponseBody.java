@@ -50,7 +50,7 @@ public class DescribeModelServiceResponseBody extends TeaModel {
      * <p>The model parameters.</p>
      * 
      * <strong>example:</strong>
-     * <p>Not yet available.</p>
+     * <p>Not yet available</p>
      */
     @NameInMap("ModelParams")
     public java.util.Map<String, ?> modelParams;
@@ -92,7 +92,7 @@ public class DescribeModelServiceResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The list of IP addresses in the IP whitelist, separated by commas.</p>
+     * <p>The list of IP addresses in the IP whitelist group, separated by commas.</p>
      * 
      * <strong>example:</strong>
      * <p>127.0.0.1</p>

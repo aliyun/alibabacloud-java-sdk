@@ -17,7 +17,7 @@ public class QueryKnowledgeBasesContentShrinkRequest extends TeaModel {
     /**
      * <p>The instance ID.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> operation to query the details of all AnalyticDB for PostgreSQL instances in a region, including instance IDs.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> operation to query the details of all AnalyticDB for PostgreSQL instances in a specific region, including the instance IDs.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -60,11 +60,11 @@ public class QueryKnowledgeBasesContentShrinkRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The reranking factor. If this parameter is not empty, the vector retrieval results are reranked. Valid values: 1 &lt; RerankFactor &lt;= 5.</p>
+     * <p>The reranking factor. If this value is not empty, the vector retrieve results are reranked. Valid values: 1 &lt; RerankFactor &lt;= 5.</p>
      * <blockquote>
      * <ul>
      * <li>Reranking is slow when document chunks are sparse.</li>
-     * <li>The recommended reranking count (TopK × Factor, rounded up) should not exceed 50.</li>
+     * <li>We recommend that the number of reranked items (TopK × Factor, rounded up) does not exceed 50.</li>
      * </ul>
      * </blockquote>
      * 
@@ -75,20 +75,20 @@ public class QueryKnowledgeBasesContentShrinkRequest extends TeaModel {
     public Double rerankFactor;
 
     /**
-     * <p>The reranking model parameters for performing an additional reranking on the overall results after multi-channel merging.</p>
+     * <p>The reranking model parameters used to rerank the merged multi-channel results.</p>
      */
     @NameInMap("RerankModel")
     public String rerankModelShrink;
 
     /**
-     * <p>The information about the multiple collections to retrieve.</p>
+     * <p>The information about multiple collections to be retrieved.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("SourceCollection")
     public String sourceCollectionShrink;
 
     /**
-     * <p>The number of top results to return after multi-channel recall merging.</p>
+     * <p>The number of top results to return after the multi-channel recall results are merged.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

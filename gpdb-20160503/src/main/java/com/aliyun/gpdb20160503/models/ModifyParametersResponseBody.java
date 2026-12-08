@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyParametersResponseBody extends TeaModel {
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>3FE698B6-6579-547C-A403-07**********</p>

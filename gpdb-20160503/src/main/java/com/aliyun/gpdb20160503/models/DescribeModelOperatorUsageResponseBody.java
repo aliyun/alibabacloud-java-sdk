@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeModelOperatorUsageResponseBody extends TeaModel {
     /**
-     * <p>The end time of the query. The time is in the <i>YYYY-MM-DDThh:mmZ</i> format (UTC).</p>
+     * <p>The end time of the query. The format is <i>YYYY-MM-DDThh:mmZ</i> (UTC time).</p>
      * 
      * <strong>example:</strong>
      * <p>2026-06-02T00:00Z</p>
@@ -20,7 +20,7 @@ public class DescribeModelOperatorUsageResponseBody extends TeaModel {
     public java.util.List<DescribeModelOperatorUsageResponseBodyKeys> keys;
 
     /**
-     * <p>The actual bucket size used, in seconds.</p>
+     * <p>The final bucket size used in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -38,7 +38,7 @@ public class DescribeModelOperatorUsageResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The start time of the query. The time is in the <i>YYYY-MM-DDThh:mmZ</i> format (UTC).</p>
+     * <p>The start time of the query. The format is <i>YYYY-MM-DDThh:mmZ</i> (UTC time).</p>
      * 
      * <strong>example:</strong>
      * <p>2026-06-01T00:00Z</p>
@@ -93,7 +93,7 @@ public class DescribeModelOperatorUsageResponseBody extends TeaModel {
 
     public static class DescribeModelOperatorUsageResponseBodyKeysSeriesValues extends TeaModel {
         /**
-         * <p>The specific metric information, consisting of a timestamp and a metric value.</p>
+         * <p>The specific metric information, which consists of the time and the metric value.</p>
          */
         @NameInMap("Point")
         public java.util.List<String> point;
@@ -115,7 +115,7 @@ public class DescribeModelOperatorUsageResponseBody extends TeaModel {
 
     public static class DescribeModelOperatorUsageResponseBodyKeysSeries extends TeaModel {
         /**
-         * <p>The API key ID. This value is returned only when GroupBy contains api_key.</p>
+         * <p>This value is returned only when GroupBy includes api_key.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -124,7 +124,7 @@ public class DescribeModelOperatorUsageResponseBody extends TeaModel {
         public Integer apiKeyId;
 
         /**
-         * <p>The model name when GroupBy contains model. The api_key_id string when GroupBy contains only api_key.</p>
+         * <p>The model name if GroupBy includes model, or the api_key_id string if GroupBy includes only api_key.</p>
          * 
          * <strong>example:</strong>
          * <p>qwen3.6-plus</p>
@@ -197,7 +197,7 @@ public class DescribeModelOperatorUsageResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The collection of metric values.</p>
+         * <p>The metric value set.</p>
          */
         @NameInMap("Series")
         public java.util.List<DescribeModelOperatorUsageResponseBodyKeysSeries> series;

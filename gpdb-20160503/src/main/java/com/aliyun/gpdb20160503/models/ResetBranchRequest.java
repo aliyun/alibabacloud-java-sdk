@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ResetBranchRequest extends TeaModel {
     /**
-     * <p>The branch ID that uniquely identifies a Supabase branch.</p>
+     * <p>The ID of the branch. This ID uniquely identifies a Supabase branch.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class ResetBranchRequest extends TeaModel {
     public String branchId;
 
     /**
-     * <p>The Supabase project ID that corresponds to the main branch.</p>
+     * <p>The ID of the Supabase project to which the main branch belongs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class ResetBranchRequest extends TeaModel {
     public String projectId;
 
     /**
-     * <p>The region ID. This parameter is required when you create a main branch. When you create a child branch, the region is inherited from the main branch by default.</p>
+     * <p>The region ID. This parameter is required when you create a main branch. When you create a child branch, the region ID of the main branch is inherited by default.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-beijing</p>

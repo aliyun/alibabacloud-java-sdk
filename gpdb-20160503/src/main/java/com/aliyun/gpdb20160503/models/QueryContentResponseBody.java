@@ -46,8 +46,8 @@ public class QueryContentResponseBody extends TeaModel {
     /**
      * <p>The status. Valid values:</p>
      * <ul>
-     * <li><strong>success</strong>: Successful.</li>
-     * <li><strong>fail</strong>: Failed.</li>
+     * <li><strong>success</strong>: Success.</li>
+     * <li><strong>fail</strong>: Failure.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -57,7 +57,7 @@ public class QueryContentResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>The resource usage of the current query.</p>
+     * <p>The resource usage of this query.</p>
      */
     @NameInMap("Usage")
     public QueryContentResponseBodyUsage usage;

@@ -23,7 +23,7 @@ public class DescribeDBInstancePerformanceResponseBody extends TeaModel {
     public String endTime;
 
     /**
-     * <p>The database engine of the instance.</p>
+     * <p>The database engine.</p>
      * 
      * <strong>example:</strong>
      * <p>gpdb</p>
@@ -32,13 +32,13 @@ public class DescribeDBInstancePerformanceResponseBody extends TeaModel {
     public String engine;
 
     /**
-     * <p>The queried performance metrics.</p>
+     * <p>The list of performance metric values for the instance.</p>
      */
     @NameInMap("PerformanceKeys")
     public java.util.List<String> performanceKeys;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>5E85244A-AB47-46A3-A3AD-5F307DCB407E</p>

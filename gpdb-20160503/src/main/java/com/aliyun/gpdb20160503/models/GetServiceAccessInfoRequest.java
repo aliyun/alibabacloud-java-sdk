@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetServiceAccessInfoRequest extends TeaModel {
     /**
-     * <p>The region ID where the SaaS service resides.</p>
+     * <p>The region ID of the SaaS service.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-beijing</p>

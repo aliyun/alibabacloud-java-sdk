@@ -8,7 +8,7 @@ public class DeleteNamespaceResponseBody extends TeaModel {
      * <p>The returned message.</p>
      * 
      * <strong>example:</strong>
-     * <p>success</p>
+     * <p>Successful</p>
      */
     @NameInMap("Message")
     public String message;

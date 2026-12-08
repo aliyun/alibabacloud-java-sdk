@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetApiKeyRequest extends TeaModel {
     /**
-     * <p>API KEY ID。</p>
+     * <p>The API key ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -27,7 +27,7 @@ public class DescribeTagsRequest extends TeaModel {
      * <p>This parameter is no longer used.</p>
      * 
      * <strong>example:</strong>
-     * <p>null</p>
+     * <p>rg-bp67acfmxazb4p****</p>
      */
     @NameInMap("ResourceGroupId")
     public String resourceGroupId;

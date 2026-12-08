@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DownloadSlowSQLRecordsResponseBody extends TeaModel {
     /**
-     * <p>The cluster ID.</p>
+     * <p>The instance ID.</p>
      * 
      * <strong>example:</strong>
      * <p>gp-xxxxxxxxx</p>
@@ -14,7 +14,7 @@ public class DownloadSlowSQLRecordsResponseBody extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The unique ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>ABB39CC3-4488-4857-905D-2E4A051D0521</p>

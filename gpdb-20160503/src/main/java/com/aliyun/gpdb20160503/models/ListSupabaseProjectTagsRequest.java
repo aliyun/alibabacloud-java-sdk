@@ -25,7 +25,7 @@ public class ListSupabaseProjectTagsRequest extends TeaModel {
     /**
      * <p>The instance ID.</p>
      * <blockquote>
-     * <p>You must specify at least one of ResourceId and Tag.</p>
+     * <p>You must specify at least one of the ResourceId and Tag parameters.</p>
      * </blockquote>
      */
     @NameInMap("ResourceId")
@@ -43,7 +43,7 @@ public class ListSupabaseProjectTagsRequest extends TeaModel {
     /**
      * <p>The list of tags.</p>
      * <blockquote>
-     * <p>You must specify at least one of ResourceId and Tag.</p>
+     * <p>You must specify at least one of the ResourceId and Tag parameters.</p>
      * </blockquote>
      */
     @NameInMap("Tag")
@@ -97,12 +97,12 @@ public class ListSupabaseProjectTagsRequest extends TeaModel {
     public static class ListSupabaseProjectTagsRequestTag extends TeaModel {
         /**
          * <p>The tag key. The tag key must be 1 to 64 characters in length.</p>
-         * <p>Tag.N is used to exactly match Supabase instances that have the specified tags bound. A tag is a key-value pair.</p>
+         * <p><code>Tag.N</code> is used to precisely search for AnalyticDB for PostgreSQL instances that are bound to specific tags. It consists of a key-value pair.</p>
          * <p>Valid values of N: 1 to 20.</p>
          * <ul>
-         * <li>If you specify only Tag.N.Key, all instances associated with the specified tag key are returned.</li>
-         * <li>If you specify only Tag.N.Value, the error message <code>InvalidParameter.TagValue</code> is returned.</li>
-         * <li>If you specify multiple tag key-value pairs at the same time, only instances that match all the specified tag key-value pairs are returned.</li>
+         * <li>If only <code>Tag.N.Key</code> is specified, all instances associated with the tag key are returned.</li>
+         * <li>If only <code>Tag.N.Value</code> is specified, the <code>InvalidParameter.TagValue</code> error is returned.</li>
+         * <li>If multiple tag key-value pairs are specified, only AnalyticDB for PostgreSQL instances that match all the specified tag key-value pairs are returned.</li>
          * </ul>
          * 
          * <strong>example:</strong>

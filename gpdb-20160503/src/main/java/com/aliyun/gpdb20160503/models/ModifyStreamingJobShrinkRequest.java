@@ -121,7 +121,7 @@ public class ModifyStreamingJobShrinkRequest extends TeaModel {
      *         TYPE: int
      *       FORMAT: delimited
      *       DELIMITED_OPTION:
-     *         DELIMITER: \&quot;|\&quot;
+     *         DELIMITER: &quot;|&quot;
      *     VALUE:
      *       COLUMNS:
      *       - TYPE: integer
@@ -158,7 +158,7 @@ public class ModifyStreamingJobShrinkRequest extends TeaModel {
      *         NAME: l_comment
      *       FORMAT: delimited
      *       DELIMITED_OPTION:
-     *         DELIMITER: \&quot;|\&quot;
+     *         DELIMITER: &quot;|&quot;
      *     ERROR_LIMIT: 10
      *   OUTPUT:
      *     SCHEMA: adbpgss_test

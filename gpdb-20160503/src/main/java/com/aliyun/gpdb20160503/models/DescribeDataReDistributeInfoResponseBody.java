@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDataReDistributeInfoResponseBody extends TeaModel {
     /**
-     * <p>The data redistribution information.</p>
+     * <p>The data redistribution task information.</p>
      */
     @NameInMap("DataReDistributeInfo")
     public DescribeDataReDistributeInfoResponseBodyDataReDistributeInfo dataReDistributeInfo;
@@ -42,7 +42,7 @@ public class DescribeDataReDistributeInfoResponseBody extends TeaModel {
 
     public static class DescribeDataReDistributeInfoResponseBodyDataReDistributeInfo extends TeaModel {
         /**
-         * <p>The execution information. If an error occurs, the error message is returned.</p>
+         * <p>The runtime information. If an error occurs, detailed error information is displayed.</p>
          * 
          * <strong>example:</strong>
          * <p>redistributing</p>
@@ -51,7 +51,7 @@ public class DescribeDataReDistributeInfoResponseBody extends TeaModel {
         public String message;
 
         /**
-         * <p>The progress of data redistribution. Unit: %.</p>
+         * <p>The data redistribution progress, in percentage.</p>
          * 
          * <strong>example:</strong>
          * <p>33</p>
@@ -87,7 +87,7 @@ public class DescribeDataReDistributeInfoResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The execution type. The value <strong>immediate</strong> is returned, indicating immediate execution.</p>
+         * <p>The execution type. The value is fixed as <strong>immediate</strong>, which indicates immediate execution.</p>
          * 
          * <strong>example:</strong>
          * <p>immediate</p>

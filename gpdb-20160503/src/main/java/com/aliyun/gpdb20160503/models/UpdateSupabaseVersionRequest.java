@@ -5,6 +5,12 @@ import com.aliyun.tea.*;
 
 public class UpdateSupabaseVersionRequest extends TeaModel {
     /**
+     * <p>Specifies whether to enable schema multi-tenant mode. Set the value to true to enable multi-tenant mode for an existing single-tenant instance. If you do not specify this parameter, the original version upgrade behavior is retained. Multi-tenant mode cannot be disabled for instances where it is already enabled.</p>
+     */
+    @NameInMap("EnableMultiTenant")
+    public Boolean enableMultiTenant;
+
+    /**
      * <p>The target minor version. You can query the supported upgrade versions for the current project by calling GetSupabaseUpdateVersion.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +30,7 @@ public class UpdateSupabaseVersionRequest extends TeaModel {
     public String projectId;
 
     /**
-     * <p>The region ID.</p>
+     * <p>The region ID. It specifies the region for the query or operation.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -35,6 +41,14 @@ public class UpdateSupabaseVersionRequest extends TeaModel {
     public static UpdateSupabaseVersionRequest build(java.util.Map<String, ?> map) throws Exception {
         UpdateSupabaseVersionRequest self = new UpdateSupabaseVersionRequest();
         return TeaModel.build(map, self);
+    }
+
+    public UpdateSupabaseVersionRequest setEnableMultiTenant(Boolean enableMultiTenant) {
+        this.enableMultiTenant = enableMultiTenant;
+        return this;
+    }
+    public Boolean getEnableMultiTenant() {
+        return this.enableMultiTenant;
     }
 
     public UpdateSupabaseVersionRequest setMinorVersion(String minorVersion) {

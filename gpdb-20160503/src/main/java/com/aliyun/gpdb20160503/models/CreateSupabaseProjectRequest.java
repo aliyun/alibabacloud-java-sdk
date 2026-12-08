@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateSupabaseProjectRequest extends TeaModel {
     /**
-     * <p>The initial account password.</p>
+     * <p>The initial password of the account.</p>
      * <p>Password rules:</p>
      * <ul>
      * <li>The password must be 8 to 32 characters in length.</li>
@@ -30,9 +30,9 @@ public class CreateSupabaseProjectRequest extends TeaModel {
     public Boolean autoScale;
 
     /**
-     * <p>The backup set ID.</p>
+     * <p>The ID of the backup set.</p>
      * <blockquote>
-     * <p>You can call <a href="https://help.aliyun.com/document_detail/3064623.html">ListSupabaseDataBackups</a> to view the IDs of all backup sets under the target Supabase project.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/3064623.html">ListSupabaseDataBackups</a> operation to query the IDs of all backup sets under the target Supabase project.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -42,7 +42,7 @@ public class CreateSupabaseProjectRequest extends TeaModel {
     public String backupId;
 
     /**
-     * <p>The client token. It is used to ensure idempotence and prevent duplicate requests from executing the same operation.</p>
+     * <p>The idempotency token. It is used to ensure that repeated requests do not trigger the same operation multiple times.</p>
      * 
      * <strong>example:</strong>
      * <p>123e4567-e89b-12d3-a456-426655440000</p>
@@ -74,6 +74,12 @@ public class CreateSupabaseProjectRequest extends TeaModel {
      */
     @NameInMap("DiskPerformanceLevel")
     public String diskPerformanceLevel;
+
+    /**
+     * <p>Specifies whether to enable the schema multi-tenant mode. Valid values: true: enables the mode. false: disables the mode. If you do not specify this parameter, the original single-tenant creation behavior is retained.</p>
+     */
+    @NameInMap("EnableMultiTenant")
+    public Boolean enableMultiTenant;
 
     /**
      * <p>The DPI engine version. If you do not specify this parameter, the default value is PG15. PostgreSQL 17 and later versions support the data sandbox (branch) feature.</p>
@@ -114,11 +120,11 @@ public class CreateSupabaseProjectRequest extends TeaModel {
     public String payType;
 
     /**
-     * <p>The unit of the subscription duration. This parameter takes effect only when PayType is set to Prepaid. If you do not specify this parameter, the default value is Month.</p>
+     * <p>The unit of the subscription duration. This parameter takes effect only when PayType is set to PrePay. If you do not specify this parameter, the default value is Month.</p>
      * <p>Valid values:</p>
      * <ul>
-     * <li>Month: month.</li>
-     * <li>Year: year.</li>
+     * <li>Month: months.</li>
+     * <li>Year: years.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -144,7 +150,7 @@ public class CreateSupabaseProjectRequest extends TeaModel {
     public String projectName;
 
     /**
-     * <p>The specifications of the Supabase project. The free billing method uses the free specifications. For paid billing methods, the specifications must be consistent with those available in the console.</p>
+     * <p>The specifications of the Supabase project. The free billing method uses the free specifications. For paid billing methods, the specifications must be the same as those available in the console.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -154,7 +160,7 @@ public class CreateSupabaseProjectRequest extends TeaModel {
     public String projectSpec;
 
     /**
-     * <p>The region ID.</p>
+     * <p>The region ID. Specifies the region where the query or operation is performed.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -182,7 +188,7 @@ public class CreateSupabaseProjectRequest extends TeaModel {
     public String srcProjectId;
 
     /**
-     * <p>The storage capacity. Unit: GB. If you do not specify this parameter for a non-free billing method, the default value is 1.</p>
+     * <p>The storage capacity. Unit: GB. If you do not specify this parameter for a non-free billing method, the default value is 1 GB.</p>
      * 
      * <strong>example:</strong>
      * <p>50</p>
@@ -197,7 +203,7 @@ public class CreateSupabaseProjectRequest extends TeaModel {
     public java.util.List<CreateSupabaseProjectRequestTags> tags;
 
     /**
-     * <p>The subscription duration of the resource. This parameter takes effect only when PayType is set to Prepaid. If you do not specify this parameter, the default value is 1.</p>
+     * <p>The subscription duration of the resource. This parameter takes effect only when PayType is set to PrePay. If you do not specify this parameter, the default value is 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -206,7 +212,7 @@ public class CreateSupabaseProjectRequest extends TeaModel {
     public String usedTime;
 
     /**
-     * <p>The vSwitch ID. This parameter is required. The zone of the vSwitch must be the same as the value of ZoneId.</p>
+     * <p>The vSwitch ID. This parameter is required, and the zone of the vSwitch must be the same as the value of ZoneId.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -286,6 +292,14 @@ public class CreateSupabaseProjectRequest extends TeaModel {
     }
     public String getDiskPerformanceLevel() {
         return this.diskPerformanceLevel;
+    }
+
+    public CreateSupabaseProjectRequest setEnableMultiTenant(Boolean enableMultiTenant) {
+        this.enableMultiTenant = enableMultiTenant;
+        return this;
+    }
+    public Boolean getEnableMultiTenant() {
+        return this.enableMultiTenant;
     }
 
     public CreateSupabaseProjectRequest setEngineVersion(String engineVersion) {
@@ -412,9 +426,9 @@ public class CreateSupabaseProjectRequest extends TeaModel {
         /**
          * <p>The tag key. Limits:</p>
          * <ul>
-         * <li>It cannot be an empty string.</li>
-         * <li>It can be up to 128 characters in length.</li>
-         * <li>It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</li>
+         * <li>The tag key cannot be an empty string.</li>
+         * <li>The tag key can be up to 128 characters in length.</li>
+         * <li>The tag key cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -424,7 +438,7 @@ public class CreateSupabaseProjectRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value. The value can be an empty string. It can be up to 128 characters in length and cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>The tag value. The tag value can be an empty string. The tag value can be up to 128 characters in length and cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>test-value</p>

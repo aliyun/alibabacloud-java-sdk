@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeModelOperatorApiKeyRequest extends TeaModel {
     /**
-     * <p>API KEY ID。</p>
+     * <p>The API key ID.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

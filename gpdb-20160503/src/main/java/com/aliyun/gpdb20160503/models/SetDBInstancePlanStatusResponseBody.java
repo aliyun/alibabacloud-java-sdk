@@ -5,17 +5,17 @@ import com.aliyun.tea.*;
 
 public class SetDBInstancePlanStatusResponseBody extends TeaModel {
     /**
-     * <p>The error message returned.</p>
-     * <p>This parameter is returned only when the operation fails.</p>
+     * <p>The error message.</p>
+     * <p>This parameter is returned only when the API call fails.</p>
      * 
      * <strong>example:</strong>
-     * <hr>
+     * <p>Sample error message</p>
      */
     @NameInMap("ErrorMessage")
     public String errorMessage;
 
     /**
-     * <p>The ID of the plan.</p>
+     * <p>The plan ID.</p>
      * 
      * <strong>example:</strong>
      * <p>1234</p>
@@ -24,7 +24,7 @@ public class SetDBInstancePlanStatusResponseBody extends TeaModel {
     public String planId;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>34b32a0a-08ef-4a87-b6be-cdd988888888</p>
@@ -33,8 +33,8 @@ public class SetDBInstancePlanStatusResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The state of the operation.</p>
-     * <p>If the operation is successful, <strong>success</strong> is returned. If the operation fails, this parameter is not returned.</p>
+     * <p>The execution status of the API operation.</p>
+     * <p>If the call is successful, <strong>success</strong> is returned. If the call fails, this parameter is not returned.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>

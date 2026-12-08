@@ -97,7 +97,7 @@ public class ListExternalDataServicesResponseBody extends TeaModel {
          * <p>The description of the service.</p>
          * 
          * <strong>example:</strong>
-         * <p>test-pxf</p>
+         * <p>test-adbpgss</p>
          */
         @NameInMap("ServiceDescription")
         public String serviceDescription;
@@ -115,7 +115,7 @@ public class ListExternalDataServicesResponseBody extends TeaModel {
          * <p>The name of the service.</p>
          * 
          * <strong>example:</strong>
-         * <p>test-pxf</p>
+         * <p>test-adbpgss</p>
          */
         @NameInMap("ServiceName")
         public String serviceName;
@@ -124,7 +124,7 @@ public class ListExternalDataServicesResponseBody extends TeaModel {
          * <p>The specifications of the service. Unit: compute units (CUs).</p>
          * 
          * <strong>example:</strong>
-         * <p>8</p>
+         * <p>2</p>
          */
         @NameInMap("ServiceSpec")
         public String serviceSpec;

@@ -58,7 +58,7 @@ public class DescribeJDBCDataSourceResponseBody extends TeaModel {
      * <p>The type of the data source.</p>
      * 
      * <strong>example:</strong>
-     * <p>mysql</p>
+     * <p>MySQL</p>
      */
     @NameInMap("DataSourceType")
     public String dataSourceType;
@@ -76,7 +76,7 @@ public class DescribeJDBCDataSourceResponseBody extends TeaModel {
      * <p>The JDBC connection string.</p>
      * 
      * <strong>example:</strong>
-     * <p>jdbc:mysql://rm-xxx.mysql.rds.aliyuncs.com:3306/testadmin</p>
+     * <p>xxxxxx</p>
      */
     @NameInMap("JDBCConnectionString")
     public String JDBCConnectionString;
@@ -85,7 +85,7 @@ public class DescribeJDBCDataSourceResponseBody extends TeaModel {
      * <p>The password of the database account.</p>
      * 
      * <strong>example:</strong>
-     * <p>testpasswd</p>
+     * <p>xxxxxx</p>
      */
     @NameInMap("JDBCPassword")
     public String JDBCPassword;
@@ -94,7 +94,7 @@ public class DescribeJDBCDataSourceResponseBody extends TeaModel {
      * <p>The name of the database account.</p>
      * 
      * <strong>example:</strong>
-     * <p>testuser</p>
+     * <p>xxxxxx</p>
      */
     @NameInMap("JDBCUserName")
     public String JDBCUserName;
@@ -103,7 +103,7 @@ public class DescribeJDBCDataSourceResponseBody extends TeaModel {
      * <p>The time when the data source was last modified.</p>
      * 
      * <strong>example:</strong>
-     * <p>2024-09-04T02:27:55Z</p>
+     * <p>2024-08-27T02:01:10Z</p>
      */
     @NameInMap("ModifyTime")
     public String modifyTime;

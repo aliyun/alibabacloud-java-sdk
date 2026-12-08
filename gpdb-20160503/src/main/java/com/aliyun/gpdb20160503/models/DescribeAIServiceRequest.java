@@ -5,10 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeAIServiceRequest extends TeaModel {
     /**
-     * <p>The instance ID.</p>
-     * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/196830.html">DescribeDBInstances</a> operation to query the details of all instances in a region, including instance IDs.</p>
-     * </blockquote>
+     * <p>The instance ID. You can call the <a href="https://help.aliyun.com/document_detail/196830.html">DescribeDBInstances</a> operation to query the details of all instances in a specific region, including instance IDs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

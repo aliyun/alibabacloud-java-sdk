@@ -7,7 +7,7 @@ public class DescribeDocumentRequest extends TeaModel {
     /**
      * <p>The name of the document collection.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2618448.html">CreateDocumentCollection</a> operation to create a document collection. and call the <a href="https://help.aliyun.com/document_detail/2618452.html">ListDocumentCollections</a> operation to query a list of document collections.</p>
+     * <p>The document collection is created by calling the <a href="https://help.aliyun.com/document_detail/2618448.html">CreateDocumentCollection</a> operation. You can call the <a href="https://help.aliyun.com/document_detail/2618452.html">ListDocumentCollections</a> operation to view the created document collections.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -18,9 +18,9 @@ public class DescribeDocumentRequest extends TeaModel {
     public String collection;
 
     /**
-     * <p>The cluster ID.</p>
+     * <p>The instance ID.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> operation to query the information about all AnalyticDB for PostgreSQL instances within a region, including instance IDs.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> operation to query the details of all AnalyticDB for PostgreSQL instances in the specified region, including instance IDs.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -31,9 +31,9 @@ public class DescribeDocumentRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The name of the document.</p>
+     * <p>The document name.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2618453.html">ListDocuments</a> operation to query a list of documents.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2618453.html">ListDocuments</a> operation to view the document list.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -44,9 +44,9 @@ public class DescribeDocumentRequest extends TeaModel {
     public String fileName;
 
     /**
-     * <p>The name of the namespace. Default value: public.</p>
+     * <p>The namespace. Default value: public.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2401495.html">CreateNamespace</a> operation to create a namespace and call the <a href="https://help.aliyun.com/document_detail/2401502.html">ListNamespaces</a> operation to query a list of namespaces.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2401495.html">CreateNamespace</a> operation to create a namespace and the <a href="https://help.aliyun.com/document_detail/2401502.html">ListNamespaces</a> operation to view the namespace list.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -56,9 +56,9 @@ public class DescribeDocumentRequest extends TeaModel {
     public String namespace;
 
     /**
-     * <p>The password of the namespace.</p>
+     * <p>The password for the namespace.</p>
      * <blockquote>
-     * <p>The value of this parameter is specified when you call the <a href="https://help.aliyun.com/document_detail/2401495.html">CreateNamespace</a> operation.</p>
+     * <p>This value is specified when you call the <a href="https://help.aliyun.com/document_detail/2401495.html">CreateNamespace</a> operation.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

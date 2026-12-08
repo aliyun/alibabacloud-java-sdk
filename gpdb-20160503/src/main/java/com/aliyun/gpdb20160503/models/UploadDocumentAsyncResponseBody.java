@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UploadDocumentAsyncResponseBody extends TeaModel {
     /**
-     * <p>The job ID, which is used to check the job status or cancel the job.</p>
+     * <p>The job ID, which is used to check the job status or cancel the job later.</p>
      * 
      * <strong>example:</strong>
      * <p>231460f8-75dc-405e-a669-0c5204887e91</p>
@@ -32,11 +32,7 @@ public class UploadDocumentAsyncResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The creation status. Valid values:</p>
-     * <ul>
-     * <li>success: The document was uploaded.</li>
-     * <li>fail: The document failed to be uploaded.</li>
-     * </ul>
+     * <p>The creation status. Valid values: success: Successful. fail: Failed.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>

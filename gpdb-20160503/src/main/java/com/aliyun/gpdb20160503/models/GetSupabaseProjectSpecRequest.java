@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetSupabaseProjectSpecRequest extends TeaModel {
     /**
-     * <p>The region ID.</p>
+     * <p>The region ID. Specifies the region for the query or operation.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>

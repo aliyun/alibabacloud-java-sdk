@@ -101,6 +101,23 @@ public class ListModelOperatorServicesResponseBody extends TeaModel {
         @NameInMap("ServiceId")
         public String serviceId;
 
+        /**
+         * <p>The lifecycle status of the model operator service. The return value from the server is retained. Valid values:</p>
+         * <ul>
+         * <li>active: Running.</li>
+         * <li>locking: Locking.</li>
+         * <li>locked: Locked.</li>
+         * <li>unlocking: Unlocking.</li>
+         * <li>deleting: Deleting. The underlying resources are still being asynchronously cleaned up.</li>
+         * </ul>
+         * <p>This field indicates the service status, which differs from the Creating, Running, Locked, and Deleting statuses of an API key. A transitional status does not indicate that the operation is complete. After a service is deleted, it no longer appears in the list.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>active</p>
+         */
+        @NameInMap("Status")
+        public String status;
+
         public static ListModelOperatorServicesResponseBodyServices build(java.util.Map<String, ?> map) throws Exception {
             ListModelOperatorServicesResponseBodyServices self = new ListModelOperatorServicesResponseBodyServices();
             return TeaModel.build(map, self);
@@ -112,6 +129,14 @@ public class ListModelOperatorServicesResponseBody extends TeaModel {
         }
         public String getServiceId() {
             return this.serviceId;
+        }
+
+        public ListModelOperatorServicesResponseBodyServices setStatus(String status) {
+            this.status = status;
+            return this;
+        }
+        public String getStatus() {
+            return this.status;
         }
 
     }

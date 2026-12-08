@@ -14,7 +14,7 @@ public class DescribeActiveSQLRecordsResponseBody extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The queried SQL records.</p>
+     * <p>The query details.</p>
      */
     @NameInMap("Queries")
     public java.util.List<DescribeActiveSQLRecordsResponseBodyQueries> queries;
@@ -59,7 +59,7 @@ public class DescribeActiveSQLRecordsResponseBody extends TeaModel {
 
     public static class DescribeActiveSQLRecordsResponseBodyQueries extends TeaModel {
         /**
-         * <p>The IP address of the client.</p>
+         * <p>The client address.</p>
          * 
          * <strong>example:</strong>
          * <p>0.0.0.0</p>
@@ -68,7 +68,7 @@ public class DescribeActiveSQLRecordsResponseBody extends TeaModel {
         public String clientAddr;
 
         /**
-         * <p>The name of the database.</p>
+         * <p>The database name.</p>
          * 
          * <strong>example:</strong>
          * <p>xg_analyse</p>
@@ -77,7 +77,7 @@ public class DescribeActiveSQLRecordsResponseBody extends TeaModel {
         public String database;
 
         /**
-         * <p>The progress ID.</p>
+         * <p>The process ID.</p>
          * 
          * <strong>example:</strong>
          * <p>6164</p>
@@ -86,7 +86,7 @@ public class DescribeActiveSQLRecordsResponseBody extends TeaModel {
         public String PID;
 
         /**
-         * <p>The SQL statement of the query.</p>
+         * <p>The SQL text of the query.</p>
          * 
          * <strong>example:</strong>
          * <p>Select * from t1,t2 where t1.id=t2.id;</p>
@@ -95,7 +95,7 @@ public class DescribeActiveSQLRecordsResponseBody extends TeaModel {
         public String query;
 
         /**
-         * <p>The execution duration of the query. Unit: seconds.</p>
+         * <p>The execution duration of the query, in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>60</p>
@@ -113,7 +113,7 @@ public class DescribeActiveSQLRecordsResponseBody extends TeaModel {
         public String queryStart;
 
         /**
-         * <p>The session ID.</p>
+         * <p>The ID of the session to which the query belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>6612</p>
@@ -122,10 +122,10 @@ public class DescribeActiveSQLRecordsResponseBody extends TeaModel {
         public String sessionID;
 
         /**
-         * <p>Indicates whether the SQL statement is truncated. Valid values:</p>
+         * <p>Specifies whether the SQL statement is truncated. Valid values:</p>
          * <ul>
-         * <li>true</li>
-         * <li>false</li>
+         * <li>true: Yes.</li>
+         * <li>false: No.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -135,7 +135,7 @@ public class DescribeActiveSQLRecordsResponseBody extends TeaModel {
         public String sqlTruncated;
 
         /**
-         * <p>The threshold that is used to truncate the SQL statement.</p>
+         * <p>The truncation threshold for the SQL statement.</p>
          * 
          * <strong>example:</strong>
          * <p>1024</p>
@@ -144,10 +144,10 @@ public class DescribeActiveSQLRecordsResponseBody extends TeaModel {
         public String sqlTruncatedThreshold;
 
         /**
-         * <p>The status of the asynchronous request. Valid values:</p>
+         * <p>The execution status of the asynchronous request. Valid values:</p>
          * <ul>
-         * <li><strong>running</strong></li>
-         * <li><strong>block</strong></li>
+         * <li><strong>running</strong>: Running.</li>
+         * <li><strong>block</strong>: Blocked.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -157,7 +157,7 @@ public class DescribeActiveSQLRecordsResponseBody extends TeaModel {
         public String state;
 
         /**
-         * <p>The name of the database account.</p>
+         * <p>The username.</p>
          * 
          * <strong>example:</strong>
          * <p>testuser</p>

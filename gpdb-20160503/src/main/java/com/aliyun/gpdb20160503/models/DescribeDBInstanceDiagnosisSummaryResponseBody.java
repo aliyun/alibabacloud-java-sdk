@@ -5,19 +5,19 @@ import com.aliyun.tea.*;
 
 public class DescribeDBInstanceDiagnosisSummaryResponseBody extends TeaModel {
     /**
-     * <p>The group ID.</p>
+     * <p>The list of node details for the instance.</p>
      */
     @NameInMap("Items")
     public java.util.List<DescribeDBInstanceDiagnosisSummaryResponseBodyItems> items;
 
     /**
-     * <p>The state information about the coordinator node.</p>
+     * <p>The statistics information about the status of coordinator nodes.</p>
      */
     @NameInMap("MasterStatusInfo")
     public DescribeDBInstanceDiagnosisSummaryResponseBodyMasterStatusInfo masterStatusInfo;
 
     /**
-     * <p>The page number.</p>
+     * <p>The current page number.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -35,13 +35,13 @@ public class DescribeDBInstanceDiagnosisSummaryResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The state information about compute nodes.</p>
+     * <p>The statistics information about the status of compute nodes.</p>
      */
     @NameInMap("SegmentStatusInfo")
     public DescribeDBInstanceDiagnosisSummaryResponseBodySegmentStatusInfo segmentStatusInfo;
 
     /**
-     * <p>The total number of entries returned.</p>
+     * <p>The total number of entries.</p>
      * 
      * <strong>example:</strong>
      * <p>6</p>
@@ -122,7 +122,7 @@ public class DescribeDBInstanceDiagnosisSummaryResponseBody extends TeaModel {
         public String nodeAddress;
 
         /**
-         * <p>The node group ID.</p>
+         * <p>The group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>-1</p>
@@ -158,12 +158,12 @@ public class DescribeDBInstanceDiagnosisSummaryResponseBody extends TeaModel {
         public String nodePort;
 
         /**
-         * <p>The initial role of the node. Valid values:</p>
+         * <p>The original role of the node. Valid values:</p>
          * <ul>
-         * <li><strong>primary</strong>: primary node.</li>
-         * <li><strong>mirror</strong>: secondary node.</li>
+         * <li><strong>primary</strong>: The primary node.</li>
+         * <li><strong>mirror</strong>: The mirror node.</li>
          * </ul>
-         * <p>If the value of this parameter is the same as that of <strong>NodeRole</strong>, no primary/secondary switchover occurs. If the value of this parameter is different from that of <strong>NodeRole</strong>, a primary/secondary switchover occurs.</p>
+         * <p>If the value of this parameter is the same as the value of the <strong>NodeRole</strong> parameter, no role reversal (primary/secondary switchover) has occurred. If the values are different, a role reversal has occurred.</p>
          * 
          * <strong>example:</strong>
          * <p>primary</p>
@@ -172,11 +172,11 @@ public class DescribeDBInstanceDiagnosisSummaryResponseBody extends TeaModel {
         public String nodePreferredRole;
 
         /**
-         * <p>The data synchronization state of the node. Valid values:</p>
+         * <p>The data synchronization status of the node. Valid values:</p>
          * <ul>
-         * <li><strong>Synced</strong>: The node data is synchronized.</li>
-         * <li><strong>Not Syncing</strong>: The node data is not synchronized.</li>
-         * <li><strong>No sync required</strong>: Data synchronization is not required. This value may be returned only for the coordinator node.</li>
+         * <li><strong>Synced</strong>: The data is synchronized.</li>
+         * <li><strong>Not Syncing</strong>: The data is not synchronized.</li>
+         * <li><strong>No sync required</strong>: No synchronization is required. This mode applies only to coordinator nodes.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -188,8 +188,8 @@ public class DescribeDBInstanceDiagnosisSummaryResponseBody extends TeaModel {
         /**
          * <p>The current role of the node. Valid values:</p>
          * <ul>
-         * <li><strong>primary</strong>: primary node.</li>
-         * <li><strong>mirror</strong>: secondary node.</li>
+         * <li><strong>primary</strong>: The primary node.</li>
+         * <li><strong>mirror</strong>: The mirror node.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -199,10 +199,10 @@ public class DescribeDBInstanceDiagnosisSummaryResponseBody extends TeaModel {
         public String nodeRole;
 
         /**
-         * <p>The running state of the node. Valid values:</p>
+         * <p>The running status of the node. Valid values:</p>
          * <ul>
          * <li><strong>UP</strong>: The node is running.</li>
-         * <li><strong>DOWN</strong>: The node is faulty.</li>
+         * <li><strong>DOWN</strong>: The node has failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -212,11 +212,11 @@ public class DescribeDBInstanceDiagnosisSummaryResponseBody extends TeaModel {
         public String nodeStatus;
 
         /**
-         * <p>The type of the node. Valid values:</p>
+         * <p>The node type. Valid values:</p>
          * <ul>
-         * <li><strong>master</strong>: primary coordinator node.</li>
-         * <li><strong>slave</strong>: standby coordinator node.</li>
-         * <li><strong>segment</strong>: compute node.</li>
+         * <li><strong>master</strong>: The coordinator node.</li>
+         * <li><strong>slave</strong>: The secondary coordinator node.</li>
+         * <li><strong>segment</strong>: The compute node.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -322,7 +322,7 @@ public class DescribeDBInstanceDiagnosisSummaryResponseBody extends TeaModel {
 
     public static class DescribeDBInstanceDiagnosisSummaryResponseBodyMasterStatusInfo extends TeaModel {
         /**
-         * <p>The number of abnormal nodes.</p>
+         * <p>The number of nodes in the abnormal state.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -331,7 +331,7 @@ public class DescribeDBInstanceDiagnosisSummaryResponseBody extends TeaModel {
         public Integer exceptionNodeNum;
 
         /**
-         * <p>The number of normal nodes.</p>
+         * <p>The number of nodes in the normal state.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -340,7 +340,7 @@ public class DescribeDBInstanceDiagnosisSummaryResponseBody extends TeaModel {
         public Integer normalNodeNum;
 
         /**
-         * <p>The number of nodes whose roles are reversed.</p>
+         * <p>The number of nodes whose roles have been switched due to a primary/secondary switchover.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -358,7 +358,7 @@ public class DescribeDBInstanceDiagnosisSummaryResponseBody extends TeaModel {
         public Integer notSyncingNodeNum;
 
         /**
-         * <p>The number of nodes whose roles are normal.</p>
+         * <p>The number of nodes with normal roles.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -432,7 +432,7 @@ public class DescribeDBInstanceDiagnosisSummaryResponseBody extends TeaModel {
 
     public static class DescribeDBInstanceDiagnosisSummaryResponseBodySegmentStatusInfo extends TeaModel {
         /**
-         * <p>The number of abnormal nodes.</p>
+         * <p>The number of nodes in the abnormal state.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -441,7 +441,7 @@ public class DescribeDBInstanceDiagnosisSummaryResponseBody extends TeaModel {
         public Integer exceptionNodeNum;
 
         /**
-         * <p>The number of normal nodes.</p>
+         * <p>The number of nodes in the normal state.</p>
          * 
          * <strong>example:</strong>
          * <p>4</p>
@@ -450,7 +450,7 @@ public class DescribeDBInstanceDiagnosisSummaryResponseBody extends TeaModel {
         public Integer normalNodeNum;
 
         /**
-         * <p>The number of nodes whose roles are reversed.</p>
+         * <p>The number of nodes whose roles have been switched due to a primary/secondary switchover.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -468,7 +468,7 @@ public class DescribeDBInstanceDiagnosisSummaryResponseBody extends TeaModel {
         public Integer notSyncingNodeNum;
 
         /**
-         * <p>The number of nodes whose roles are normal.</p>
+         * <p>The number of nodes with normal roles.</p>
          * 
          * <strong>example:</strong>
          * <p>4</p>

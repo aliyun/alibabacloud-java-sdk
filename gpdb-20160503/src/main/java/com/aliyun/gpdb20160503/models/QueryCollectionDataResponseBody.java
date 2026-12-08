@@ -4,14 +4,11 @@ package com.aliyun.gpdb20160503.models;
 import com.aliyun.tea.*;
 
 public class QueryCollectionDataResponseBody extends TeaModel {
-    /**
-     * <p>The matched results.</p>
-     */
     @NameInMap("Matches")
     public QueryCollectionDataResponseBodyMatches matches;
 
     /**
-     * <p>Details about the error, returned if the request fails.</p>
+     * <p>The detailed information returned when the request fails.</p>
      * 
      * <strong>example:</strong>
      * <p>0.1234</p>
@@ -29,12 +26,10 @@ public class QueryCollectionDataResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The status of the request. Valid values:</p>
+     * <p>The status. Valid values:</p>
      * <ul>
-     * <li><p><strong>success</strong>: The request was successful.</p>
-     * </li>
-     * <li><p><strong>fail</strong>: The request failed.</p>
-     * </li>
+     * <li><strong>success</strong>: Successful.</li>
+     * <li><strong>fail</strong>: Failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -44,7 +39,7 @@ public class QueryCollectionDataResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>The total number of hits for the search. This parameter is returned only when the Offset parameter in the request is not 0.</p>
+     * <p>The total number of hits for the search condition. This parameter is returned only when the Offset parameter in the request is not 0.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
