@@ -74,7 +74,7 @@ public class ConditionBasicInfo extends TeaModel {
      * <p>User group</p>
      * 
      * <strong>example:</strong>
-     * <p>xxxx</p>
+     * <p>1234abc56</p>
      */
     @NameInMap("UserGroup")
     public String userGroup;

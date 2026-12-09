@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetNextResultToVerifyRequest extends TeaModel {
     /**
-     * <p>Workspace ID.</p>
+     * <p>The workspace ID.</p>
      * 
      * <strong>example:</strong>
      * <p>123456</p>
@@ -14,7 +14,7 @@ public class GetNextResultToVerifyRequest extends TeaModel {
     public Long baseMeAgentId;
 
     /**
-     * <p>Complete JSON string information. See the details below.</p>
+     * <p>The complete JSON string information. For more information, see the following details.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

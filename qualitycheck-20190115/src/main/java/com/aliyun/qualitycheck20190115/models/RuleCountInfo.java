@@ -445,7 +445,7 @@ public class RuleCountInfo extends TeaModel {
      * <p>The user group.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxxx</p>
+     * <p>123abc456</p>
      */
     @NameInMap("UserGroup")
     public String userGroup;

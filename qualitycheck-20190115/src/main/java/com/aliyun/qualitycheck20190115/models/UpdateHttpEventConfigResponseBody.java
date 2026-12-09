@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class UpdateHttpEventConfigResponseBody extends TeaModel {
     /**
+     * <p>The result code. A value of 200 indicates success. Other values indicate failure and can be used to identify the cause.</p>
+     * 
      * <strong>example:</strong>
      * <p>200</p>
      */
@@ -12,6 +14,8 @@ public class UpdateHttpEventConfigResponseBody extends TeaModel {
     public String code;
 
     /**
+     * <p>The configuration ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>4</p>
      */
@@ -19,6 +23,8 @@ public class UpdateHttpEventConfigResponseBody extends TeaModel {
     public String data;
 
     /**
+     * <p>The error details returned when the request fails. The value is successful when the request succeeds.</p>
+     * 
      * <strong>example:</strong>
      * <p>successful</p>
      */
@@ -26,6 +32,8 @@ public class UpdateHttpEventConfigResponseBody extends TeaModel {
     public String message;
 
     /**
+     * <p>Id of the request</p>
+     * 
      * <strong>example:</strong>
      * <p>9987D326-83D9-4A42-B9A5-0B27F9B40539</p>
      */
@@ -33,6 +41,8 @@ public class UpdateHttpEventConfigResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>Indicates whether the request is successful. A value of true indicates success. A value of false or null indicates failure.</p>
+     * 
      * <strong>example:</strong>
      * <p>true</p>
      */

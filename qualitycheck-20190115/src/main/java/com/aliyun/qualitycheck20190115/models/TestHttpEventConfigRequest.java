@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class TestHttpEventConfigRequest extends TeaModel {
     /**
+     * <p>The workspace ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>123456</p>
      */
@@ -12,6 +14,8 @@ public class TestHttpEventConfigRequest extends TeaModel {
     public Long baseMeAgentId;
 
     /**
+     * <p>The complete JSON string of the request parameters.</p>
+     * 
      * <strong>example:</strong>
      * <p>{
      *     &quot;callbackUrl&quot;: &quot;<a href="http://123213.com">http://123213.com</a>&quot;,

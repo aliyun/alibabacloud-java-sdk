@@ -1117,6 +1117,12 @@ public class GetResultToReviewResponseBody extends TeaModel {
         @NameInMap("Complainable")
         public Boolean complainable;
 
+        @NameInMap("Rid")
+        public Long rid;
+
+        @NameInMap("RuleName")
+        public String ruleName;
+
         @NameInMap("ScoreId")
         public Long scoreId;
 
@@ -1148,6 +1154,22 @@ public class GetResultToReviewResponseBody extends TeaModel {
         }
         public Boolean getComplainable() {
             return this.complainable;
+        }
+
+        public GetResultToReviewResponseBodyDataManualScoreInfoListManualScoreInfo setRid(Long rid) {
+            this.rid = rid;
+            return this;
+        }
+        public Long getRid() {
+            return this.rid;
+        }
+
+        public GetResultToReviewResponseBodyDataManualScoreInfoListManualScoreInfo setRuleName(String ruleName) {
+            this.ruleName = ruleName;
+            return this;
+        }
+        public String getRuleName() {
+            return this.ruleName;
         }
 
         public GetResultToReviewResponseBodyDataManualScoreInfoListManualScoreInfo setScoreId(Long scoreId) {

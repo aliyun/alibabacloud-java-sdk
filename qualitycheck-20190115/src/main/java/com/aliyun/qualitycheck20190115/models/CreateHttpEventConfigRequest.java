@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class CreateHttpEventConfigRequest extends TeaModel {
     /**
+     * <p>The workspace ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>123456</p>
      */
@@ -12,6 +14,8 @@ public class CreateHttpEventConfigRequest extends TeaModel {
     public Long baseMeAgentId;
 
     /**
+     * <p>The request parameters as a complete JSON string.</p>
+     * 
      * <strong>example:</strong>
      * <p>{
      *     &quot;switchFlag&quot;: true,

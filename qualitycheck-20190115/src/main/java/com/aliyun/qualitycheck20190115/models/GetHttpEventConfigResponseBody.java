@@ -5,16 +5,23 @@ import com.aliyun.tea.*;
 
 public class GetHttpEventConfigResponseBody extends TeaModel {
     /**
+     * <p>The result code. A value of 200 indicates success, and other values indicate failure. You can use this code to determine the cause of the failure.</p>
+     * 
      * <strong>example:</strong>
      * <p>200</p>
      */
     @NameInMap("Code")
     public String code;
 
+    /**
+     * <p>The HTTP callback event configuration.</p>
+     */
     @NameInMap("Data")
     public GetHttpEventConfigResponseBodyData data;
 
     /**
+     * <p>The error details returned when the request fails, or &quot;successful&quot; when the request succeeds.</p>
+     * 
      * <strong>example:</strong>
      * <p>successful</p>
      */
@@ -22,6 +29,8 @@ public class GetHttpEventConfigResponseBody extends TeaModel {
     public String message;
 
     /**
+     * <p>Id of the request</p>
+     * 
      * <strong>example:</strong>
      * <p>9987D326-83D9-4A42-B9A5-0B27F9B40539</p>
      */
@@ -29,6 +38,8 @@ public class GetHttpEventConfigResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>Indicates whether the request is successful. A value of true indicates success, and a value of false or null indicates failure.</p>
+     * 
      * <strong>example:</strong>
      * <p>true</p>
      */
@@ -82,6 +93,8 @@ public class GetHttpEventConfigResponseBody extends TeaModel {
 
     public static class GetHttpEventConfigResponseBodyDataEventConfig extends TeaModel {
         /**
+         * <p>The appeal event.</p>
+         * 
          * <strong>example:</strong>
          * <p>true</p>
          */
@@ -89,6 +102,8 @@ public class GetHttpEventConfigResponseBody extends TeaModel {
         public Boolean complaintHandledEvent;
 
         /**
+         * <p>The file review event.</p>
+         * 
          * <strong>example:</strong>
          * <p>true</p>
          */
@@ -96,6 +111,8 @@ public class GetHttpEventConfigResponseBody extends TeaModel {
         public Boolean fileReviewedEvent;
 
         /**
+         * <p>The real-time quality inspection completion event.</p>
+         * 
          * <strong>example:</strong>
          * <p>true</p>
          */
@@ -103,6 +120,8 @@ public class GetHttpEventConfigResponseBody extends TeaModel {
         public Boolean syncTaskCompleteEvent;
 
         /**
+         * <p>The offline quality inspection completion event.</p>
+         * 
          * <strong>example:</strong>
          * <p>true</p>
          */
@@ -150,6 +169,8 @@ public class GetHttpEventConfigResponseBody extends TeaModel {
 
     public static class GetHttpEventConfigResponseBodyData extends TeaModel {
         /**
+         * <p>The callback URL.</p>
+         * 
          * <strong>example:</strong>
          * <p><a href="http://123213.com">http://123213.com</a></p>
          */
@@ -157,6 +178,8 @@ public class GetHttpEventConfigResponseBody extends TeaModel {
         public String callbackUrl;
 
         /**
+         * <p>The collection of event subscription switches. Each field in the collection is a Boolean value. A value of true indicates that the corresponding event is subscribed to, and a value of false indicates that the event is not subscribed to.</p>
+         * 
          * <strong>example:</strong>
          * <p>&quot;eventConfig&quot;: { &quot;taskCompleteEvent&quot;:true}</p>
          */
@@ -164,6 +187,8 @@ public class GetHttpEventConfigResponseBody extends TeaModel {
         public GetHttpEventConfigResponseBodyDataEventConfig eventConfig;
 
         /**
+         * <p>The callback request method.</p>
+         * 
          * <strong>example:</strong>
          * <p>GET</p>
          */
@@ -171,6 +196,8 @@ public class GetHttpEventConfigResponseBody extends TeaModel {
         public String httpMethod;
 
         /**
+         * <p>Specifies whether HTTP callback push is enabled.</p>
+         * 
          * <strong>example:</strong>
          * <p>true</p>
          */

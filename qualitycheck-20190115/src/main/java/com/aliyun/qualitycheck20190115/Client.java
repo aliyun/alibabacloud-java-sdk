@@ -647,7 +647,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>创建HTTP回调事件配置</p>
+     * <p>Creates an HTTP callback event configuration.</p>
      * 
      * @param request CreateHttpEventConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -683,7 +683,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>创建HTTP回调事件配置</p>
+     * <p>Creates an HTTP callback event configuration.</p>
      * 
      * @param request CreateHttpEventConfigRequest
      * @return CreateHttpEventConfigResponse
@@ -2405,7 +2405,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>获取HTTP回调事件配置</p>
+     * <p>Retrieves the HTTP callback event configuration.</p>
      * 
      * @param request GetHttpEventConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2441,7 +2441,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>获取HTTP回调事件配置</p>
+     * <p>Retrieves the HTTP callback event configuration.</p>
      * 
      * @param request GetHttpEventConfigRequest
      * @return GetHttpEventConfigResponse
@@ -2597,12 +2597,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieve the next file details for manual verification.</p>
+     * <p>Retrieves the details of the next file for manual verification.</p>
+     * 
+     * @deprecated OpenAPI GetNextResultToVerify is deprecated
      * 
      * @param request GetNextResultToVerifyRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetNextResultToVerifyResponse
      */
+    @Deprecated
+    // Deprecated
     public GetNextResultToVerifyResponse getNextResultToVerifyWithOptions(GetNextResultToVerifyRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
@@ -2633,11 +2637,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieve the next file details for manual verification.</p>
+     * <p>Retrieves the details of the next file for manual verification.</p>
+     * 
+     * @deprecated OpenAPI GetNextResultToVerify is deprecated
      * 
      * @param request GetNextResultToVerifyRequest
      * @return GetNextResultToVerifyResponse
      */
+    @Deprecated
+    // Deprecated
     public GetNextResultToVerifyResponse getNextResultToVerify(GetNextResultToVerifyRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.getNextResultToVerifyWithOptions(request, runtime);
@@ -4887,7 +4895,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>测试HTTP回调事件配置</p>
+     * <p>Tests the HTTP callback event configuration.</p>
      * 
      * @param request TestHttpEventConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4923,7 +4931,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>测试HTTP回调事件配置</p>
+     * <p>Tests the HTTP callback event configuration.</p>
      * 
      * @param request TestHttpEventConfigRequest
      * @return TestHttpEventConfigResponse
@@ -5135,7 +5143,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>修改HTTP回调事件配置</p>
+     * <p>Updates the HTTP callback event configuration.</p>
      * 
      * @param request UpdateHttpEventConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5171,7 +5179,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>修改HTTP回调事件配置</p>
+     * <p>Updates the HTTP callback event configuration.</p>
      * 
      * @param request UpdateHttpEventConfigRequest
      * @return UpdateHttpEventConfigResponse

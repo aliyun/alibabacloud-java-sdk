@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class GetHttpEventConfigRequest extends TeaModel {
     /**
+     * <p>The workspace ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>123456</p>
      */
@@ -12,8 +14,10 @@ public class GetHttpEventConfigRequest extends TeaModel {
     public Long baseMeAgentId;
 
     /**
+     * <p>The complete JSON string of the request parameters.</p>
+     * 
      * <strong>example:</strong>
-     * <p>{&quot;id&quot;:&quot;配置ID&quot;}</p>
+     * <p>{&quot;id&quot;:&quot;Configuration ID&quot;}</p>
      */
     @NameInMap("JsonStr")
     public String jsonStr;
