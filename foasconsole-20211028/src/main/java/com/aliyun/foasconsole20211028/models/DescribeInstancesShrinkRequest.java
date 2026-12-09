@@ -68,7 +68,7 @@ public class DescribeInstancesShrinkRequest extends TeaModel {
     public Integer pageIndex;
 
     /**
-     * <p>The number of entries to return on each page in the paging Settings for a paged query. Maximum value: 100. Default value: 10.</p>
+     * <p>The paging Settings for the number of entries per page in a paged query. Maximum value: 100. Default value: 10.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

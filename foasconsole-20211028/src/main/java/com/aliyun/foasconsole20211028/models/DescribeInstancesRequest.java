@@ -68,7 +68,7 @@ public class DescribeInstancesRequest extends TeaModel {
     public Integer pageIndex;
 
     /**
-     * <p>The number of entries to return on each page in the paging Settings for a paged query. Maximum value: 100. Default value: 10.</p>
+     * <p>The paging Settings for the number of entries per page in a paged query. Maximum value: 100. Default value: 10.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -205,8 +205,7 @@ public class DescribeInstancesRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value.
-         * The value can be up to 64 Unicode characters in length.</p>
+         * <p>The tag value. The value can be up to 64 Unicode characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>ys</p>

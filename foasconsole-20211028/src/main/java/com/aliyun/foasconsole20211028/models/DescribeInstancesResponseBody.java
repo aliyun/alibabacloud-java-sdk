@@ -353,7 +353,7 @@ public class DescribeInstancesResponseBody extends TeaModel {
         public String slbIp;
 
         /**
-         * <p>The status of the load balancing instance.</p>
+         * <p>The instance status of the load balancing instance.</p>
          * 
          * <strong>example:</strong>
          * <p>active</p>
@@ -482,7 +482,7 @@ public class DescribeInstancesResponseBody extends TeaModel {
         public String subStatus;
 
         /**
-         * <p>The URLs related to the cluster.</p>
+         * <p>The cluster-related URLs.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://flink-cn-hongkong.data.aliyun.com">https://flink-cn-hongkong.data.aliyun.com</a></p>
@@ -497,7 +497,7 @@ public class DescribeInstancesResponseBody extends TeaModel {
         public DescribeInstancesResponseBodyInstancesClusterStateUserSlbDto userSlbDto;
 
         /**
-         * <p>The CIDR block of the VPC where the cluster is located.</p>
+         * <p>The CIDR block of the VPC where the cluster is deployed.</p>
          * 
          * <strong>example:</strong>
          * <p>10.0.0.0/16</p>
@@ -605,7 +605,7 @@ public class DescribeInstancesResponseBody extends TeaModel {
         public Float elasticUsedMemory;
 
         /**
-         * <p>The number of elastic resources used.</p>
+         * <p>The resource count of elastic resources used.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -632,7 +632,7 @@ public class DescribeInstancesResponseBody extends TeaModel {
         public Float guaranteedUsedMemory;
 
         /**
-         * <p>The number of guaranteed resources used.</p>
+         * <p>The resource count of guaranteed resources used.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -659,7 +659,7 @@ public class DescribeInstancesResponseBody extends TeaModel {
         public Float haUsedCpu;
 
         /**
-         * <p>The amount of zone-disaster recovery memory used.</p>
+         * <p>The amount of active available memory used for zone-disaster recovery.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -959,7 +959,7 @@ public class DescribeInstancesResponseBody extends TeaModel {
         public Long availableIpAddressCount;
 
         /**
-         * <p>The description of the VPC.</p>
+         * <p>The VPC description.</p>
          * 
          * <strong>example:</strong>
          * <p>“”</p>
@@ -1138,7 +1138,7 @@ public class DescribeInstancesResponseBody extends TeaModel {
          * <p>The AccessKey ID for OSS.</p>
          * 
          * <strong>example:</strong>
-         * <p>XXXXXX</p>
+         * <p>ak***</p>
          */
         @NameInMap("AccessId")
         public String accessId;
@@ -1147,7 +1147,7 @@ public class DescribeInstancesResponseBody extends TeaModel {
          * <p>The AccessKey secret for OSS.</p>
          * 
          * <strong>example:</strong>
-         * <p>XXXXXXXX</p>
+         * <p>sk***</p>
          */
         @NameInMap("AccessKey")
         public String accessKey;
@@ -1295,10 +1295,10 @@ public class DescribeInstancesResponseBody extends TeaModel {
 
     public static class DescribeInstancesResponseBodyInstancesStorage extends TeaModel {
         /**
-         * <p>Specifies whether fully managed storage is selected. Valid values:</p>
+         * <p>Specifies whether fully managed storage is used. Valid values:</p>
          * <ul>
-         * <li>true: Fully managed storage is used.</li>
-         * <li>false: Fully managed storage is not used.</li>
+         * <li>true: Used.</li>
+         * <li>false: Not used.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1329,7 +1329,7 @@ public class DescribeInstancesResponseBody extends TeaModel {
         public DescribeInstancesResponseBodyInstancesStorageOss oss;
 
         /**
-         * <p>Specifies whether fully managed storage can be created.</p>
+         * <p>Specifies whether the creation of fully managed storage is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -1482,7 +1482,7 @@ public class DescribeInstancesResponseBody extends TeaModel {
         public String vSwitchId;
 
         /**
-         * <p>The name of the vSwitch.</p>
+         * <p>The vSwitch name.</p>
          * 
          * <strong>example:</strong>
          * <p>“”</p>
@@ -1838,7 +1838,7 @@ public class DescribeInstancesResponseBody extends TeaModel {
         public java.util.List<DescribeInstancesResponseBodyInstancesHaVSwitchInfo> haVSwitchInfo;
 
         /**
-         * <p>The secondary zone ID for zone-disaster recovery.</p>
+         * <p>The ID of the secondary zone for zone-disaster recovery.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hongkong-b</p>
@@ -1881,7 +1881,7 @@ public class DescribeInstancesResponseBody extends TeaModel {
         public String monitorType;
 
         /**
-         * <p>The order status of the Realtime Compute for Apache Flink service. Valid values:</p>
+         * <p>The order status of the Flink compute service. Valid values:</p>
          * <ul>
          * <li>NOT_INIT: The order is placed but components are not deployed.</li>
          * <li>NORMAL: Normal.</li>
@@ -1896,13 +1896,13 @@ public class DescribeInstancesResponseBody extends TeaModel {
         public String orderState;
 
         /**
-         * <p>The access configuration for OSS.</p>
+         * <p>The access configuration information for OSS storage.</p>
          */
         @NameInMap("OssInfo")
         public DescribeInstancesResponseBodyInstancesOssInfo ossInfo;
 
         /**
-         * <p>The region to which the instance belongs.</p>
+         * <p>The region of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-beijing</p>
@@ -1980,7 +1980,7 @@ public class DescribeInstancesResponseBody extends TeaModel {
         public String uid;
 
         /**
-         * <p>The list of vSwitch IDs.</p>
+         * <p>The vSwitch IDs.</p>
          */
         @NameInMap("VSwitchIds")
         public java.util.List<String> vSwitchIds;

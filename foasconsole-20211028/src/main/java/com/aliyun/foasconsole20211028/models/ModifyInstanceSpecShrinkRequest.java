@@ -35,6 +35,10 @@ public class ModifyInstanceSpecShrinkRequest extends TeaModel {
     @NameInMap("InstanceId")
     public String instanceId;
 
+    /**
+     * <strong>example:</strong>
+     * <p>mock-promotion-code</p>
+     */
     @NameInMap("PromotionCode")
     public String promotionCode;
 
@@ -55,6 +59,10 @@ public class ModifyInstanceSpecShrinkRequest extends TeaModel {
     @NameInMap("ResourceSpec")
     public String resourceSpecShrink;
 
+    /**
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
     @NameInMap("UsePromotionCode")
     public Boolean usePromotionCode;
 

@@ -42,6 +42,9 @@ public class FlussResourceSpec extends TeaModel {
 
     /**
      * <p>The baseline resource count of the lake-stream synchronization service, in CUs.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>0</p>
      */
     @NameInMap("TieringPreCu")
     public Long tieringPreCu;

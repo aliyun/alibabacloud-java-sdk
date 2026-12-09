@@ -21,6 +21,9 @@ public class FlussInstance extends TeaModel {
 
     /**
      * <p>The console access URL of the Fluss instance.</p>
+     * 
+     * <strong>example:</strong>
+     * <p><a href="https://fluss.console.aliyun.com">https://fluss.console.aliyun.com</a></p>
      */
     @NameInMap("ConsoleUrl")
     public String consoleUrl;
@@ -132,6 +135,9 @@ public class FlussInstance extends TeaModel {
 
     /**
      * <p>The base compute resource count for the lake-stream synchronization service, in CUs.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>0</p>
      */
     @NameInMap("TieringPreCu")
     public Long tieringPreCu;

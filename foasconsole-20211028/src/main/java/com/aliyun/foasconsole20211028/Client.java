@@ -51,6 +51,107 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Purchases other Lingxiao resources.</p>
+     * 
+     * @param request BuyLxCommodityRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return BuyLxCommodityResponse
+     */
+    public BuyLxCommodityResponse buyLxCommodityWithOptions(BuyLxCommodityRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        java.util.Map<String, Object> bodyFlat = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.buyLxCommodityRequest)) {
+            bodyFlat.put("BuyLxCommodityRequest", request.buyLxCommodityRequest);
+        }
+
+        body = TeaConverter.merge(Object.class,
+            body,
+            com.aliyun.openapiutil.Client.query(bodyFlat)
+        );
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "BuyLxCommodity"),
+            new TeaPair("version", "2021-10-28"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new BuyLxCommodityResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Purchases other Lingxiao resources.</p>
+     * 
+     * @param request BuyLxCommodityRequest
+     * @return BuyLxCommodityResponse
+     */
+    public BuyLxCommodityResponse buyLxCommodity(BuyLxCommodityRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.buyLxCommodityWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Cancels cross-workspace project replication.</p>
+     * 
+     * @param request CancelCloneNamespaceRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CancelCloneNamespaceResponse
+     */
+    public CancelCloneNamespaceResponse cancelCloneNamespaceWithOptions(CancelCloneNamespaceRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
+            query.put("InstanceId", request.instanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.namespace)) {
+            query.put("Namespace", request.namespace);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.region)) {
+            query.put("Region", request.region);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CancelCloneNamespace"),
+            new TeaPair("version", "2021-10-28"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CancelCloneNamespaceResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Cancels cross-workspace project replication.</p>
+     * 
+     * @param request CancelCloneNamespaceRequest
+     * @return CancelCloneNamespaceResponse
+     */
+    public CancelCloneNamespaceResponse cancelCloneNamespace(CancelCloneNamespaceRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.cancelCloneNamespaceWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Modifies the resource group.</p>
      * 
      * @param request ChangeResourceGroupRequest
@@ -102,10 +203,112 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Copies a project across workspaces.</p>
+     * 
+     * @param tmpReq CloneNamespaceRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CloneNamespaceResponse
+     */
+    public CloneNamespaceResponse cloneNamespaceWithOptions(CloneNamespaceRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        CloneNamespaceShrinkRequest request = new CloneNamespaceShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.deploymentIds)) {
+            request.deploymentIdsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.deploymentIds, "DeploymentIds", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.selectedCloneTypes)) {
+            request.selectedCloneTypesShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.selectedCloneTypes, "SelectedCloneTypes", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.cloneDeploymentWithState)) {
+            query.put("CloneDeploymentWithState", request.cloneDeploymentWithState);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.cloneType)) {
+            query.put("CloneType", request.cloneType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.cloneVersion)) {
+            query.put("CloneVersion", request.cloneVersion);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.deploymentCloneType)) {
+            query.put("DeploymentCloneType", request.deploymentCloneType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.deploymentIdsShrink)) {
+            query.put("DeploymentIds", request.deploymentIdsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.errorHandlingMode)) {
+            query.put("ErrorHandlingMode", request.errorHandlingMode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.region)) {
+            query.put("Region", request.region);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.runningStreamDeploymentCloneMode)) {
+            query.put("RunningStreamDeploymentCloneMode", request.runningStreamDeploymentCloneMode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.selectedCloneTypesShrink)) {
+            query.put("SelectedCloneTypes", request.selectedCloneTypesShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sourceInstanceId)) {
+            query.put("SourceInstanceId", request.sourceInstanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sourceNamespace)) {
+            query.put("SourceNamespace", request.sourceNamespace);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.targetInstanceId)) {
+            query.put("TargetInstanceId", request.targetInstanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.targetNamespace)) {
+            query.put("TargetNamespace", request.targetNamespace);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CloneNamespace"),
+            new TeaPair("version", "2021-10-28"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CloneNamespaceResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Copies a project across workspaces.</p>
+     * 
+     * @param request CloneNamespaceRequest
+     * @return CloneNamespaceResponse
+     */
+    public CloneNamespaceResponse cloneNamespace(CloneNamespaceRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.cloneNamespaceWithOptions(request, runtime);
+    }
+
+    /**
      * <b>description</b> :
      * <p>Disables the Flink AI service.</p>
      * <blockquote>
-     * <p><strong>AI/Agent invocation guidelines</strong>: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage">official skill provided by the platform</a>. If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.</p>
+     * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage">official skill provided by the platform</a>. If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -143,7 +346,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>Disables the Flink AI service.</p>
      * <blockquote>
-     * <p><strong>AI/Agent invocation guidelines</strong>: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage">official skill provided by the platform</a>. If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.</p>
+     * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage">official skill provided by the platform</a>. If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -813,7 +1016,63 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a paginated list of Apache Fluss streaming storage instances in a specified region. The results can be filtered by instance ID.</p>
+     * <p>Queries the details of namespace cloning history for a workspace.</p>
+     * 
+     * @param request DescribeCloneNamespaceRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DescribeCloneNamespaceResponse
+     */
+    public DescribeCloneNamespaceResponse describeCloneNamespaceWithOptions(DescribeCloneNamespaceRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
+            query.put("InstanceId", request.instanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageIndex)) {
+            query.put("PageIndex", request.pageIndex);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("PageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.region)) {
+            query.put("Region", request.region);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DescribeCloneNamespace"),
+            new TeaPair("version", "2021-10-28"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DescribeCloneNamespaceResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the details of namespace cloning history for a workspace.</p>
+     * 
+     * @param request DescribeCloneNamespaceRequest
+     * @return DescribeCloneNamespaceResponse
+     */
+    public DescribeCloneNamespaceResponse describeCloneNamespace(DescribeCloneNamespaceRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.describeCloneNamespaceWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries a paginated list of Apache Fluss streaming storage instances in a specified region. Results can be filtered by instance ID.</p>
      * 
      * @param request DescribeFlussInstancesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -865,7 +1124,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a paginated list of Apache Fluss streaming storage instances in a specified region. The results can be filtered by instance ID.</p>
+     * <p>Queries a paginated list of Apache Fluss streaming storage instances in a specified region. Results can be filtered by instance ID.</p>
      * 
      * @param request DescribeFlussInstancesRequest
      * @return DescribeFlussInstancesResponse
@@ -878,8 +1137,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>You cannot release a workspace in the following scenarios: - In pay-as-you-go mode, the workspace is in the Creating, Releasing, or Creation Timed Out state. - If the billing method is subscription, unsubscribe from the resources on the Unsubscription page in the User Center.
-     * <strong>AI/Agent invocation guide</strong>: If you call this API operation in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage">officially encapsulated skill</a>. If you integrate the OpenAPI client and call the API operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI/Agent scenarios.</p>
+     * <p>You cannot release a workspace in the following scenarios: - In pay-as-you-go mode, the workspace is in the Creating, Releasing, or Creation Timed Out state. - For subscription workspaces, unsubscribe from the resources on the Unsubscription page in the User Center.
+     * <strong>AI/Agent invocation guide</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage">officially encapsulated skill</a>. If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -918,8 +1177,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>You cannot release a workspace in the following scenarios: - In pay-as-you-go mode, the workspace is in the Creating, Releasing, or Creation Timed Out state. - If the billing method is subscription, unsubscribe from the resources on the Unsubscription page in the User Center.
-     * <strong>AI/Agent invocation guide</strong>: If you call this API operation in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage">officially encapsulated skill</a>. If you integrate the OpenAPI client and call the API operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI/Agent scenarios.</p>
+     * <p>You cannot release a workspace in the following scenarios: - In pay-as-you-go mode, the workspace is in the Creating, Releasing, or Creation Timed Out state. - For subscription workspaces, unsubscribe from the resources on the Unsubscription page in the User Center.
+     * <strong>AI/Agent invocation guide</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage">officially encapsulated skill</a>. If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -1092,7 +1351,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>Retrieves the status of the Flink AI service.</p>
      * <blockquote>
-     * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage">official platform-encapsulated skill</a>. If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.</p>
+     * <p><strong>AI and agent invocation guidelines</strong>: If you call this OpenAPI operation in automated scenarios such as AI assistants or code agents, we recommend that you install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage">official skill encapsulated by the platform</a>. If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -1130,7 +1389,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>Retrieves the status of the Flink AI service.</p>
      * <blockquote>
-     * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage">official platform-encapsulated skill</a>. If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.</p>
+     * <p><strong>AI and agent invocation guidelines</strong>: If you call this OpenAPI operation in automated scenarios such as AI assistants or code agents, we recommend that you install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage">official skill encapsulated by the platform</a>. If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -1146,13 +1405,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the usage of the free quota for Flink AI services.</p>
+     * <p>Retrieves the free quota usage for Flink AI.</p>
      * <blockquote>
-     * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage">official platform-encapsulated skill</a>. If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.</p>
+     * <p><strong>AI/Agent invocation guidelines</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage">officially packaged skill</a>. If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Queries the usage of the free quota for Flink AI services.</p>
+     * <p>Retrieves the free quota usage for Flink AI.</p>
      * 
      * @param request GetFlinkAiServiceFreeQuotaRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1184,13 +1443,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the usage of the free quota for Flink AI services.</p>
+     * <p>Retrieves the free quota usage for Flink AI.</p>
      * <blockquote>
-     * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage">official platform-encapsulated skill</a>. If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.</p>
+     * <p><strong>AI/Agent invocation guidelines</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage">officially packaged skill</a>. If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Queries the usage of the free quota for Flink AI services.</p>
+     * <p>Retrieves the free quota usage for Flink AI.</p>
      * 
      * @param request GetFlinkAiServiceFreeQuotaRequest
      * @return GetFlinkAiServiceFreeQuotaResponse
@@ -1274,13 +1533,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Modifies the shutdown protection for Flink AI services.</p>
+     * <p>Modifies the shutdown protection for a Flink AI service.</p>
      * <blockquote>
-     * <p><strong>AI/Agent invocation guide</strong>: If you call this API in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage">official platform-encapsulated skill</a>. If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.</p>
+     * <p><strong>AI/Agent invocation guidelines</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage">official skill provided by the platform</a>. If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the shutdown protection for Flink AI services.</p>
+     * <p>Modifies the shutdown protection for a Flink AI service.</p>
      * 
      * @param request ModifyAiServiceProtectionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1316,13 +1575,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Modifies the shutdown protection for Flink AI services.</p>
+     * <p>Modifies the shutdown protection for a Flink AI service.</p>
      * <blockquote>
-     * <p><strong>AI/Agent invocation guide</strong>: If you call this API in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage">official platform-encapsulated skill</a>. If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.</p>
+     * <p><strong>AI/Agent invocation guidelines</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage">official skill provided by the platform</a>. If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the shutdown protection for Flink AI services.</p>
+     * <p>Modifies the shutdown protection for a Flink AI service.</p>
      * 
      * @param request ModifyAiServiceProtectionRequest
      * @return ModifyAiServiceProtectionResponse
@@ -1330,6 +1589,68 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ModifyAiServiceProtectionResponse modifyAiServiceProtection(ModifyAiServiceProtectionRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.modifyAiServiceProtectionWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Adds or deletes DNS domain names configured in a specified workspace.</p>
+     * 
+     * @param tmpReq ModifyDnsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ModifyDnsResponse
+     */
+    public ModifyDnsResponse modifyDnsWithOptions(ModifyDnsRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        ModifyDnsShrinkRequest request = new ModifyDnsShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.hostAliases)) {
+            request.hostAliasesShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.hostAliases, "HostAliases", "json");
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.clusterId)) {
+            body.put("ClusterId", request.clusterId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.hostAliasesShrink)) {
+            body.put("HostAliases", request.hostAliasesShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
+            body.put("InstanceId", request.instanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            body.put("RegionId", request.regionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ModifyDns"),
+            new TeaPair("version", "2021-10-28"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ModifyDnsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Adds or deletes DNS domain names configured in a specified workspace.</p>
+     * 
+     * @param request ModifyDnsRequest
+     * @return ModifyDnsResponse
+     */
+    public ModifyDnsResponse modifyDns(ModifyDnsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.modifyDnsWithOptions(request, runtime);
     }
 
     /**
@@ -1398,7 +1719,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the resource specifications of a specified Apache Fluss instance and returns the order ID.</p>
+     * <p>Modifies the resource specifications of a specified Apache Fluss instance and returns the order ID for the specification change.</p>
      * 
      * @param tmpReq ModifyFlussInstanceSpecRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1452,7 +1773,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the resource specifications of a specified Apache Fluss instance and returns the order ID.</p>
+     * <p>Modifies the resource specifications of a specified Apache Fluss instance and returns the order ID for the specification change.</p>
      * 
      * @param request ModifyFlussInstanceSpecRequest
      * @return ModifyFlussInstanceSpecResponse
@@ -1460,6 +1781,114 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ModifyFlussInstanceSpecResponse modifyFlussInstanceSpec(ModifyFlussInstanceSpecRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.modifyFlussInstanceSpecWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Modifies the metadata of a Flink instance.</p>
+     * 
+     * @param request ModifyInstanceMetadataRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ModifyInstanceMetadataResponse
+     */
+    public ModifyInstanceMetadataResponse modifyInstanceMetadataWithOptions(ModifyInstanceMetadataRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
+            body.put("InstanceId", request.instanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceName)) {
+            body.put("InstanceName", request.instanceName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            body.put("RegionId", request.regionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ModifyInstanceMetadata"),
+            new TeaPair("version", "2021-10-28"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ModifyInstanceMetadataResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Modifies the metadata of a Flink instance.</p>
+     * 
+     * @param request ModifyInstanceMetadataRequest
+     * @return ModifyInstanceMetadataResponse
+     */
+    public ModifyInstanceMetadataResponse modifyInstanceMetadata(ModifyInstanceMetadataRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.modifyInstanceMetadataWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Updates the monitoring type.</p>
+     * 
+     * @param request ModifyInstanceMonitorTypeRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ModifyInstanceMonitorTypeResponse
+     */
+    public ModifyInstanceMonitorTypeResponse modifyInstanceMonitorTypeWithOptions(ModifyInstanceMonitorTypeRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
+            body.put("InstanceId", request.instanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.monitorType)) {
+            body.put("MonitorType", request.monitorType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            body.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.uid)) {
+            body.put("Uid", request.uid);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ModifyInstanceMonitorType"),
+            new TeaPair("version", "2021-10-28"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ModifyInstanceMonitorTypeResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Updates the monitoring type.</p>
+     * 
+     * @param request ModifyInstanceMonitorTypeRequest
+     * @return ModifyInstanceMonitorTypeResponse
+     */
+    public ModifyInstanceMonitorTypeResponse modifyInstanceMonitorType(ModifyInstanceMonitorTypeRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.modifyInstanceMonitorTypeWithOptions(request, runtime);
     }
 
     /**
@@ -1886,7 +2315,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>Activates the Flink AI service.</p>
      * <blockquote>
-     * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage">official skill encapsulated by the platform</a>. If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.</p>
+     * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage">official skill provided by the platform</a>. If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -1924,7 +2353,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>Activates the Flink AI service.</p>
      * <blockquote>
-     * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage">official skill encapsulated by the platform</a>. If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.</p>
+     * <p><strong>AI/Agent invocation guide</strong>: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the <a href="https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage">official skill provided by the platform</a>. If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -2464,7 +2893,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Disables the pay-as-you-go elastic compute resources for a hybrid billing instance of Realtime Compute for Apache Flink.</p>
+     * <p>Disables the pay-as-you-go elastic compute resources for a Realtime Compute for Apache Flink hybrid-billed instance.</p>
      * 
      * @param request TerminateHybridInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2500,7 +2929,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Disables the pay-as-you-go elastic compute resources for a hybrid billing instance of Realtime Compute for Apache Flink.</p>
+     * <p>Disables the pay-as-you-go elastic compute resources for a Realtime Compute for Apache Flink hybrid-billed instance.</p>
      * 
      * @param request TerminateHybridInstanceRequest
      * @return TerminateHybridInstanceResponse

@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class DescribeFlussInstancesResponseBody extends TeaModel {
     /**
-     * <p>The list of Fluss instances returned in this request.</p>
+     * <p>The list of Fluss instances returned in this query.</p>
      */
     @NameInMap("Instances")
     public java.util.List<FlussInstance> instances;
 
     /**
-     * <p>The page number returned in this request.</p>
+     * <p>The page number returned in this query.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -38,13 +38,13 @@ public class DescribeFlussInstancesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the query was successful. A value of <code>true</code> indicates success. A value of <code>false</code> indicates failure.</p>
+     * <p>Indicates whether the query was successful. A value of <code>true</code> indicates success, and a value of <code>false</code> indicates failure.</p>
      */
     @NameInMap("Success")
     public Boolean success;
 
     /**
-     * <p>The total number of records that meet the query conditions. This parameter is optional and is not returned by default.</p>
+     * <p>The total number of data records that meet the request conditions. This parameter is optional and is not returned by default.</p>
      * 
      * <strong>example:</strong>
      * <p>15</p>

@@ -24,7 +24,7 @@ public class CreateFlussInstanceRequest extends TeaModel {
     public Integer duration;
 
     /**
-     * <p>The resource specifications of the Fluss instance, including the specifications and quantity of TabletServers, the cloud disk capacity, and the fixed and elastic compute resources for lake-stream integration synchronization.</p>
+     * <p>The resource specifications of the Fluss instance, including the specifications and number of TabletServers, cloud disk capacity, and the fixed and elastic compute resources for lake-stream integration synchronization.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("FlussResourceSpec")
@@ -50,7 +50,7 @@ public class CreateFlussInstanceRequest extends TeaModel {
     public String instanceName;
 
     /**
-     * <p>The unit of the subscription duration. Only <code>Year</code> and <code>Month</code> are supported.</p>
+     * <p>The unit of the subscription duration. Valid values: <code>Year</code> and <code>Month</code>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

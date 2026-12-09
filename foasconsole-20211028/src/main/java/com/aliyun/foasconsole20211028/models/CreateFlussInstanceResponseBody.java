@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateFlussInstanceResponseBody extends TeaModel {
     /**
-     * <p>The order information returned after the instance is created, including the order ID and the instance ID.</p>
+     * <p>The order information returned after the instance is created, including the order ID and instance ID.</p>
      */
     @NameInMap("OrderInfo")
     public CreateFlussInstanceResponseBodyOrderInfo orderInfo;
