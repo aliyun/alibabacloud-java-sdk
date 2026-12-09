@@ -4,15 +4,39 @@ package com.aliyun.cloudauth_intl20220809.models;
 import com.aliyun.tea.*;
 
 public class FaceQualityCheckRequest extends TeaModel {
+    /**
+     * <p>The custom user ID or other identifier that can identify a specific user, such as a phone number or email address. Mask the value of this field in advance, such as by hashing the value.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>123456789</p>
+     */
     @NameInMap("MerchantUserId")
     public String merchantUserId;
 
+    /**
+     * <p>The Base64-encoded string of the image. If you use Base64 encoding to pass the face image, check the image size and do not upload oversized images.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>base64</p>
+     */
     @NameInMap("SourceFacePicture")
     public String sourceFacePicture;
 
+    /**
+     * <p>The file stream of the face image.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>InputStream</p>
+     */
     @NameInMap("SourceFacePictureFile")
     public String sourceFacePictureFile;
 
+    /**
+     * <p>The URL of the face image. The URL must be a publicly accessible HTTP or HTTPS link.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>https://***face1.jpeg</p>
+     */
     @NameInMap("SourceFacePictureUrl")
     public String sourceFacePictureUrl;
 

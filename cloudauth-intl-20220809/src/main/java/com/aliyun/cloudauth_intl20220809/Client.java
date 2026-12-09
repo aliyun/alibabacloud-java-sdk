@@ -451,6 +451,64 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>基于设备相关信息判断当前设备是否位于允许的国家</p>
+     * 
+     * <b>summary</b> : 
+     * <p>地址核验</p>
+     * 
+     * @param request AddressVerifyProRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return AddressVerifyProResponse
+     */
+    public AddressVerifyProResponse addressVerifyProWithOptions(AddressVerifyProRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.allowedCountry)) {
+            body.put("AllowedCountry", request.allowedCountry);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.deviceToken)) {
+            body.put("DeviceToken", request.deviceToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.productCode)) {
+            body.put("ProductCode", request.productCode);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "AddressVerifyPro"),
+            new TeaPair("version", "2022-08-09"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new AddressVerifyProResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>基于设备相关信息判断当前设备是否位于允许的国家</p>
+     * 
+     * <b>summary</b> : 
+     * <p>地址核验</p>
+     * 
+     * @param request AddressVerifyProRequest
+     * @return AddressVerifyProResponse
+     */
+    public AddressVerifyProResponse addressVerifyPro(AddressVerifyProRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.addressVerifyProWithOptions(request, runtime);
+    }
+
+    /**
      * <b>summary</b> : 
      * <p>Verifies an address.</p>
      * 
@@ -2923,8 +2981,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Accepts a face image and returns the attribute fields of the primary face, which is the closest to the camera, has the largest facial area, and is clear.</p>
+     * 
      * <b>summary</b> : 
-     * <p>人脸属性检查</p>
+     * <p>Checks face attributes.</p>
      * 
      * @param request FaceAttributeCheckRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2967,8 +3028,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Accepts a face image and returns the attribute fields of the primary face, which is the closest to the camera, has the largest facial area, and is clear.</p>
+     * 
      * <b>summary</b> : 
-     * <p>人脸属性检查</p>
+     * <p>Checks face attributes.</p>
      * 
      * @param request FaceAttributeCheckRequest
      * @return FaceAttributeCheckResponse
@@ -3841,8 +3905,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Submits a face image and returns the quality score and qualification result.</p>
+     * 
      * <b>summary</b> : 
-     * <p>人脸质量检查</p>
+     * <p>Checks the quality of a face.</p>
      * 
      * @param request FaceQualityCheckRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3885,8 +3952,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Submits a face image and returns the quality score and qualification result.</p>
+     * 
      * <b>summary</b> : 
-     * <p>人脸质量检查</p>
+     * <p>Checks the quality of a face.</p>
      * 
      * @param request FaceQualityCheckRequest
      * @return FaceQualityCheckResponse
@@ -3985,8 +4055,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Submits a face image to perform a 1:N search in specified face databases and determines whether the person already exists.</p>
+     * 
      * <b>summary</b> : 
-     * <p>人脸检索</p>
+     * <p>Searches for a face.</p>
      * 
      * @param request FaceSearchRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4041,8 +4114,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Submits a face image to perform a 1:N search in specified face databases and determines whether the person already exists.</p>
+     * 
      * <b>summary</b> : 
-     * <p>人脸检索</p>
+     * <p>Searches for a face.</p>
      * 
      * @param request FaceSearchRequest
      * @return FaceSearchResponse

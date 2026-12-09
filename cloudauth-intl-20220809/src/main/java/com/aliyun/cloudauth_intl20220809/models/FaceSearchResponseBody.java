@@ -4,15 +4,39 @@ package com.aliyun.cloudauth_intl20220809.models;
 import com.aliyun.tea.*;
 
 public class FaceSearchResponseBody extends TeaModel {
+    /**
+     * <p>The return code.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Success</p>
+     */
     @NameInMap("Code")
     public String code;
 
+    /**
+     * <p>The returned message.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>success</p>
+     */
     @NameInMap("Message")
     public String message;
 
+    /**
+     * <p>The request ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>01A2106E-8705-599A-8435-E2F11C18D96C</p>
+     */
     @NameInMap("RequestId")
     public String requestId;
 
+    /**
+     * <p>The returned result.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;SubCode&quot;: &quot;200&quot;, &quot;ExtFaceInfo&quot;: &quot;***&quot;, &quot;Passed&quot;: &quot;Y&quot;}</p>
+     */
     @NameInMap("Result")
     public FaceSearchResponseBodyResult result;
 
@@ -55,6 +79,8 @@ public class FaceSearchResponseBody extends TeaModel {
 
     public static class FaceSearchResponseBodyResultExtFaceInfo extends TeaModel {
         /**
+         * <p>The overall quality score.</p>
+         * 
          * <strong>example:</strong>
          * <p>39.04</p>
          */
@@ -62,6 +88,8 @@ public class FaceSearchResponseBody extends TeaModel {
         public Double faceQualityScore;
 
         /**
+         * <p>The illumination score.</p>
+         * 
          * <strong>example:</strong>
          * <p>0.02</p>
          */
@@ -69,6 +97,8 @@ public class FaceSearchResponseBody extends TeaModel {
         public Double illuminationScore;
 
         /**
+         * <p>The key area occlusion score.</p>
+         * 
          * <strong>example:</strong>
          * <p>20</p>
          */
@@ -76,6 +106,8 @@ public class FaceSearchResponseBody extends TeaModel {
         public Double kaOcclusionScore;
 
         /**
+         * <p>The occlusion score.</p>
+         * 
          * <strong>example:</strong>
          * <p>50.26</p>
          */
@@ -83,6 +115,8 @@ public class FaceSearchResponseBody extends TeaModel {
         public Double occlusionScore;
 
         /**
+         * <p>The sharpness score.</p>
+         * 
          * <strong>example:</strong>
          * <p>86.47</p>
          */
@@ -137,18 +171,71 @@ public class FaceSearchResponseBody extends TeaModel {
     }
 
     public static class FaceSearchResponseBodyResult extends TeaModel {
+        /**
+         * <p>The duplicate face search result. This parameter is returned when a similar face is retrieved.</p>
+         * <p>The following fields are returned:</p>
+         * <ul>
+         * <li>faceGroupCode: the code of the face database to which the similar face belongs.</li>
+         * <li>faceId: the ID of the similar face.</li>
+         * <li>merchantUserId: the unique user ID of the similar face.</li>
+         * <li>score: the similarity score of the similar face.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>[
+         *     {
+         *         &quot;faceGroupCode&quot;: &quot;sg7<strong><strong>uzt&quot;,
+         *         &quot;faceId&quot;: &quot;f5a921</strong></strong><em><strong>9e792ec84c8f0ca592a&quot;,
+         *         &quot;merchantUserId&quot;: &quot;fa</strong></em>*01&quot;
+         *     }
+         * ]</p>
+         */
         @NameInMap("DuplicateFace")
         public String duplicateFace;
 
+        /**
+         * <p>The related result information.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *   &quot;FaceQualityScore&quot;: 76.69,
+         *   &quot;SharpnessScore&quot;: 60.78,
+         *   &quot;KaOcclusionScore&quot;: 100,
+         *   &quot;OcclusionScore&quot;: 99.99,
+         *   &quot;IlluminationScore&quot;: 97.43
+         * }</p>
+         */
         @NameInMap("ExtFaceInfo")
         public FaceSearchResponseBodyResultExtFaceInfo extFaceInfo;
 
+        /**
+         * <p>Indicates whether the authentication is passed. Valid values:</p>
+         * <ul>
+         * <li>Y: passed</li>
+         * <li>N: failed</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>Y</p>
+         */
         @NameInMap("Passed")
         public String passed;
 
+        /**
+         * <p>The description of the authentication result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
+         */
         @NameInMap("SubCode")
         public String subCode;
 
+        /**
+         * <p>The unique identifier of the authentication request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>hksb7ba1b28130d24e015d694361****</p>
+         */
         @NameInMap("TransactionId")
         public String transactionId;
 
