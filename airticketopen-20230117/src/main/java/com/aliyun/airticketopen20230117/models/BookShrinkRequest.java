@@ -22,20 +22,20 @@ public class BookShrinkRequest extends TeaModel {
     public String outOrderNum;
 
     /**
-     * <p>The mapping between passengers and ancillary purchases.</p>
+     * <p>The passenger-ancillary purchase relationship.</p>
      */
     @NameInMap("passenger_ancillary_purchase_map_list")
     public String passengerAncillaryPurchaseMapListShrink;
 
     /**
-     * <p>The list of passengers.</p>
+     * <p>The passenger list.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("passenger_list")
     public String passengerListShrink;
 
     /**
-     * <p>solution_id.</p>
+     * <p>solution_id</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

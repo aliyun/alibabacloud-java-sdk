@@ -5,6 +5,7 @@ import com.aliyun.tea.*;
 
 public class TicketCreateOrderRequest extends TeaModel {
     /**
+     * <p>The distributor account.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -14,12 +15,14 @@ public class TicketCreateOrderRequest extends TeaModel {
     public Long accountNo;
 
     /**
+     * <p>The contact person.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Contact")
     public TicketCreateOrderRequestContact contact;
 
     /**
+     * <p>The distributor order ID. This value must be unique.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -29,12 +32,14 @@ public class TicketCreateOrderRequest extends TeaModel {
     public String distributorOrderId;
 
     /**
+     * <p>The ticket product.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("OrderProduct")
     public TicketCreateOrderRequestOrderProduct orderProduct;
 
     /**
+     * <p>The purchase quantity.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -44,11 +49,15 @@ public class TicketCreateOrderRequest extends TeaModel {
     public Integer quantity;
 
     /**
+     * <p>The total distribution price of the order.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("TotalDistributionPrice")
     public TicketCreateOrderRequestTotalDistributionPrice totalDistributionPrice;
 
+    /**
+     * <p>The list of travelers.</p>
+     */
     @NameInMap("Travelers")
     public java.util.List<TicketCreateOrderRequestTravelers> travelers;
 
@@ -115,6 +124,8 @@ public class TicketCreateOrderRequest extends TeaModel {
 
     public static class TicketCreateOrderRequestContact extends TeaModel {
         /**
+         * <p>The certificate number.</p>
+         * 
          * <strong>example:</strong>
          * <p>11010519900301001X</p>
          */
@@ -122,6 +133,29 @@ public class TicketCreateOrderRequest extends TeaModel {
         public String certificateNo;
 
         /**
+         * <p>The certificate type. Valid values:</p>
+         * <ul>
+         * <li>1: ID card.</li>
+         * <li>2: Passport.</li>
+         * <li>3: Student ID card.</li>
+         * <li>4: Military ID card.</li>
+         * <li>5: Home Return Permit.</li>
+         * <li>6: Mainland Travel Permit for Taiwan Residents.</li>
+         * <li>7: Exit-Entry Permit for Travelling to and from Hong Kong and Macao.</li>
+         * <li>8: International Seafarer Certificate.</li>
+         * <li>9: Permanent Residence Identity Card for Aliens.</li>
+         * <li>10: Police Officer Certificate.</li>
+         * <li>11: Soldier Certificate.</li>
+         * <li>12: Exit-Entry Permit for Travelling to and from Taiwan.</li>
+         * <li>13: Entry Permit for Taiwan.</li>
+         * <li>14: Household register.</li>
+         * <li>15: Birth certificate.</li>
+         * <li>16: Driver&quot;s license.</li>
+         * <li>17: Residence Permit for Hong Kong and Macao Residents.</li>
+         * <li>18: Residence Permit for Taiwan Residents.</li>
+         * <li>1000: Other.</li>
+         * </ul>
+         * 
          * <strong>example:</strong>
          * <p>1</p>
          */
@@ -129,6 +163,8 @@ public class TicketCreateOrderRequest extends TeaModel {
         public Integer certificateType;
 
         /**
+         * <p>The country calling code.</p>
+         * 
          * <strong>example:</strong>
          * <p>86</p>
          */
@@ -136,6 +172,8 @@ public class TicketCreateOrderRequest extends TeaModel {
         public String dialingCode;
 
         /**
+         * <p>The email address.</p>
+         * 
          * <strong>example:</strong>
          * <p><a href="mailto:test@example.com">test@example.com</a></p>
          */
@@ -143,6 +181,8 @@ public class TicketCreateOrderRequest extends TeaModel {
         public String email;
 
         /**
+         * <p>The last name in English.</p>
+         * 
          * <strong>example:</strong>
          * <p>ZHANG</p>
          */
@@ -150,6 +190,8 @@ public class TicketCreateOrderRequest extends TeaModel {
         public String firstName;
 
         /**
+         * <p>The first name in English.</p>
+         * 
          * <strong>example:</strong>
          * <p>SAN</p>
          */
@@ -157,6 +199,8 @@ public class TicketCreateOrderRequest extends TeaModel {
         public String lastName;
 
         /**
+         * <p>The mobile phone number.</p>
+         * 
          * <strong>example:</strong>
          * <p>13800000000</p>
          */
@@ -164,8 +208,10 @@ public class TicketCreateOrderRequest extends TeaModel {
         public String mobile;
 
         /**
+         * <p>The full name.</p>
+         * 
          * <strong>example:</strong>
-         * <p>张三</p>
+         * <p>John Doe</p>
          */
         @NameInMap("Name")
         public String name;
@@ -243,6 +289,7 @@ public class TicketCreateOrderRequest extends TeaModel {
 
     public static class TicketCreateOrderRequestOrderProductDistributionPrice extends TeaModel {
         /**
+         * <p>The amount in the smallest unit of the currency.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -252,6 +299,7 @@ public class TicketCreateOrderRequest extends TeaModel {
         public Long amount;
 
         /**
+         * <p>The currency code, such as USD or CNY.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -285,12 +333,14 @@ public class TicketCreateOrderRequest extends TeaModel {
 
     public static class TicketCreateOrderRequestOrderProduct extends TeaModel {
         /**
+         * <p>The distribution unit price.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("DistributionPrice")
         public TicketCreateOrderRequestOrderProductDistributionPrice distributionPrice;
 
         /**
+         * <p>The product ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -300,6 +350,7 @@ public class TicketCreateOrderRequest extends TeaModel {
         public String productId;
 
         /**
+         * <p>The travel date. Format: yyyy-MM-dd.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -341,6 +392,7 @@ public class TicketCreateOrderRequest extends TeaModel {
 
     public static class TicketCreateOrderRequestTotalDistributionPrice extends TeaModel {
         /**
+         * <p>The amount in the smallest unit of the currency.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -350,6 +402,7 @@ public class TicketCreateOrderRequest extends TeaModel {
         public Long amount;
 
         /**
+         * <p>The currency code, such as USD or CNY.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -383,6 +436,8 @@ public class TicketCreateOrderRequest extends TeaModel {
 
     public static class TicketCreateOrderRequestTravelers extends TeaModel {
         /**
+         * <p>The birthday. Format: yyyy-MM-dd.</p>
+         * 
          * <strong>example:</strong>
          * <p>1990-01-01</p>
          */
@@ -390,6 +445,8 @@ public class TicketCreateOrderRequest extends TeaModel {
         public String birthday;
 
         /**
+         * <p>The certificate number.</p>
+         * 
          * <strong>example:</strong>
          * <p>1234567890</p>
          */
@@ -397,6 +454,29 @@ public class TicketCreateOrderRequest extends TeaModel {
         public String certificateNo;
 
         /**
+         * <p>The certificate type. Valid values:</p>
+         * <ul>
+         * <li>1: ID card.</li>
+         * <li>2: Passport.</li>
+         * <li>3: Student ID card.</li>
+         * <li>4: Military ID card.</li>
+         * <li>5: Home Return Permit.</li>
+         * <li>6: Mainland Travel Permit for Taiwan Residents.</li>
+         * <li>7: Exit-Entry Permit for Travelling to and from Hong Kong and Macao.</li>
+         * <li>8: International Seafarer Certificate.</li>
+         * <li>9: Permanent Residence Identity Card for Aliens.</li>
+         * <li>10: Police Officer Certificate.</li>
+         * <li>11: Soldier Certificate.</li>
+         * <li>12: Exit-Entry Permit for Travelling to and from Taiwan.</li>
+         * <li>13: Entry Permit for Taiwan.</li>
+         * <li>14: Household register.</li>
+         * <li>15: Birth certificate.</li>
+         * <li>16: Driver&quot;s license.</li>
+         * <li>17: Residence Permit for Hong Kong and Macao Residents.</li>
+         * <li>18: Residence Permit for Taiwan Residents.</li>
+         * <li>1000: Other.</li>
+         * </ul>
+         * 
          * <strong>example:</strong>
          * <p>1</p>
          */
@@ -404,6 +484,8 @@ public class TicketCreateOrderRequest extends TeaModel {
         public Integer certificateType;
 
         /**
+         * <p>The country calling code.</p>
+         * 
          * <strong>example:</strong>
          * <p>86</p>
          */
@@ -411,6 +493,8 @@ public class TicketCreateOrderRequest extends TeaModel {
         public String dialingCode;
 
         /**
+         * <p>The email address.</p>
+         * 
          * <strong>example:</strong>
          * <p><a href="mailto:example@example.com">example@example.com</a></p>
          */
@@ -418,6 +502,8 @@ public class TicketCreateOrderRequest extends TeaModel {
         public String email;
 
         /**
+         * <p>The last name in English.</p>
+         * 
          * <strong>example:</strong>
          * <p>Zhang</p>
          */
@@ -425,6 +511,12 @@ public class TicketCreateOrderRequest extends TeaModel {
         public String firstName;
 
         /**
+         * <p>The gender. Valid values:</p>
+         * <ul>
+         * <li>1: Male.</li>
+         * <li>2: Female.</li>
+         * </ul>
+         * 
          * <strong>example:</strong>
          * <p>1</p>
          */
@@ -432,6 +524,8 @@ public class TicketCreateOrderRequest extends TeaModel {
         public Integer gender;
 
         /**
+         * <p>The first name in English.</p>
+         * 
          * <strong>example:</strong>
          * <p>San</p>
          */
@@ -439,6 +533,8 @@ public class TicketCreateOrderRequest extends TeaModel {
         public String lastName;
 
         /**
+         * <p>The mobile phone number.</p>
+         * 
          * <strong>example:</strong>
          * <p>13800000000</p>
          */
@@ -446,13 +542,17 @@ public class TicketCreateOrderRequest extends TeaModel {
         public String mobile;
 
         /**
+         * <p>The full name.</p>
+         * 
          * <strong>example:</strong>
-         * <p>张三</p>
+         * <p>John Doe</p>
          */
         @NameInMap("Name")
         public String name;
 
         /**
+         * <p>The nationality.</p>
+         * 
          * <strong>example:</strong>
          * <p>CN</p>
          */

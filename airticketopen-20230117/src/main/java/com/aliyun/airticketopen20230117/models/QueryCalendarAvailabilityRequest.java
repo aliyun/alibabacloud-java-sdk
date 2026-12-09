@@ -5,6 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueryCalendarAvailabilityRequest extends TeaModel {
     /**
+     * <p>The distributor account ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -14,6 +15,7 @@ public class QueryCalendarAvailabilityRequest extends TeaModel {
     public Long accountNo;
 
     /**
+     * <p>The number of adults.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -23,6 +25,7 @@ public class QueryCalendarAvailabilityRequest extends TeaModel {
     public Integer adultCount;
 
     /**
+     * <p>The end check-in date for the query (yyyy-MM-dd).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -32,6 +35,7 @@ public class QueryCalendarAvailabilityRequest extends TeaModel {
     public String checkInDateEnd;
 
     /**
+     * <p>The start check-in date for the query (yyyy-MM-dd).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -41,6 +45,8 @@ public class QueryCalendarAvailabilityRequest extends TeaModel {
     public String checkInDateStart;
 
     /**
+     * <p>The number of children.</p>
+     * 
      * <strong>example:</strong>
      * <p>0</p>
      */
@@ -48,6 +54,8 @@ public class QueryCalendarAvailabilityRequest extends TeaModel {
     public Integer childCount;
 
     /**
+     * <p>The ages of the children.</p>
+     * 
      * <strong>example:</strong>
      * <p>[]</p>
      */
@@ -55,6 +63,7 @@ public class QueryCalendarAvailabilityRequest extends TeaModel {
     public java.util.List<Integer> childrenAges;
 
     /**
+     * <p>The number of rooms.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -64,6 +73,7 @@ public class QueryCalendarAvailabilityRequest extends TeaModel {
     public Integer roomCount;
 
     /**
+     * <p>The standard hotel IDs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -73,6 +83,8 @@ public class QueryCalendarAvailabilityRequest extends TeaModel {
     public java.util.List<String> standardHotelIds;
 
     /**
+     * <p>TraceId</p>
+     * 
      * <strong>example:</strong>
      * <p>TraceId</p>
      */

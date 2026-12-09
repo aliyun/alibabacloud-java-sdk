@@ -5,6 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueryAvailabilityShrinkRequest extends TeaModel {
     /**
+     * <p>The ID of the distributor account.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -14,6 +15,8 @@ public class QueryAvailabilityShrinkRequest extends TeaModel {
     public Long accountNo;
 
     /**
+     * <p>The number of adults.</p>
+     * 
      * <strong>example:</strong>
      * <p>2</p>
      */
@@ -21,6 +24,7 @@ public class QueryAvailabilityShrinkRequest extends TeaModel {
     public Integer adultCount;
 
     /**
+     * <p>The check-in date in the yyyy-MM-dd format.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -30,6 +34,7 @@ public class QueryAvailabilityShrinkRequest extends TeaModel {
     public String checkInDate;
 
     /**
+     * <p>The check-out date in the yyyy-MM-dd format.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -39,6 +44,8 @@ public class QueryAvailabilityShrinkRequest extends TeaModel {
     public String checkOutDate;
 
     /**
+     * <p>The number of children.</p>
+     * 
      * <strong>example:</strong>
      * <p>1</p>
      */
@@ -46,6 +53,8 @@ public class QueryAvailabilityShrinkRequest extends TeaModel {
     public Integer childCount;
 
     /**
+     * <p>The list of children&quot;s ages.</p>
+     * 
      * <strong>example:</strong>
      * <p>[8]</p>
      */
@@ -53,6 +62,8 @@ public class QueryAvailabilityShrinkRequest extends TeaModel {
     public String childrenAgesShrink;
 
     /**
+     * <p>The number of rooms.</p>
+     * 
      * <strong>example:</strong>
      * <p>1</p>
      */
@@ -60,6 +71,7 @@ public class QueryAvailabilityShrinkRequest extends TeaModel {
     public Integer roomCount;
 
     /**
+     * <p>The list of standard hotel IDs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -69,6 +81,8 @@ public class QueryAvailabilityShrinkRequest extends TeaModel {
     public String standardHotelIdsShrink;
 
     /**
+     * <p>TraceId</p>
+     * 
      * <strong>example:</strong>
      * <p>string</p>
      */

@@ -4,10 +4,15 @@ package com.aliyun.airticketopen20230117.models;
 import com.aliyun.tea.*;
 
 public class TicketQueryOrderResponseBody extends TeaModel {
+    /**
+     * <p>The returned data.</p>
+     */
     @NameInMap("Data")
     public TicketQueryOrderResponseBodyData data;
 
     /**
+     * <p>The error code.</p>
+     * 
      * <strong>example:</strong>
      * <p>DistributorOrderIdInvalid</p>
      */
@@ -15,13 +20,17 @@ public class TicketQueryOrderResponseBody extends TeaModel {
     public String errorCode;
 
     /**
+     * <p>The error message.</p>
+     * 
      * <strong>example:</strong>
-     * <p>分销商订单号不合法</p>
+     * <p>Invalid distributor order ID</p>
      */
     @NameInMap("ErrorMsg")
     public String errorMsg;
 
     /**
+     * <p>The request ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>51593418-8C73-5E47-8BA8-3F1D4A00CC0B</p>
      */
@@ -29,6 +38,8 @@ public class TicketQueryOrderResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>Indicates whether the request was successful.</p>
+     * 
      * <strong>example:</strong>
      * <p>true</p>
      */
@@ -82,6 +93,14 @@ public class TicketQueryOrderResponseBody extends TeaModel {
 
     public static class TicketQueryOrderResponseBodyDataOrder extends TeaModel {
         /**
+         * <p>The fund status. Valid values:</p>
+         * <ul>
+         * <li>1: Unpaid.</li>
+         * <li>2: Payment in progress.</li>
+         * <li>3: Completed.</li>
+         * <li>4: Refunded.</li>
+         * </ul>
+         * 
          * <strong>example:</strong>
          * <p>1</p>
          */
@@ -89,6 +108,8 @@ public class TicketQueryOrderResponseBody extends TeaModel {
         public Integer fundStatus;
 
         /**
+         * <p>The Alibaba Travel order ID.</p>
+         * 
          * <strong>example:</strong>
          * <p>123456</p>
          */
@@ -96,6 +117,14 @@ public class TicketQueryOrderResponseBody extends TeaModel {
         public String orderId;
 
         /**
+         * <p>The order status. Valid values:</p>
+         * <ul>
+         * <li>1: Pending payment.</li>
+         * <li>2: Pending ticketing.</li>
+         * <li>3: Completed.</li>
+         * <li>4: Closed.</li>
+         * </ul>
+         * 
          * <strong>example:</strong>
          * <p>1</p>
          */
@@ -135,6 +164,8 @@ public class TicketQueryOrderResponseBody extends TeaModel {
 
     public static class TicketQueryOrderResponseBodyDataVouchers extends TeaModel {
         /**
+         * <p>The voucher code.</p>
+         * 
          * <strong>example:</strong>
          * <p>1234567890</p>
          */
@@ -142,6 +173,8 @@ public class TicketQueryOrderResponseBody extends TeaModel {
         public String code;
 
         /**
+         * <p>The total number of times the voucher can be redeemed.</p>
+         * 
          * <strong>example:</strong>
          * <p>10</p>
          */
@@ -149,6 +182,13 @@ public class TicketQueryOrderResponseBody extends TeaModel {
         public Integer totalTimes;
 
         /**
+         * <p>The voucher type. Valid values:</p>
+         * <ul>
+         * <li>1: Voucher code.</li>
+         * <li>2: Image.</li>
+         * <li>3: PDF.</li>
+         * </ul>
+         * 
          * <strong>example:</strong>
          * <p>1</p>
          */
@@ -156,6 +196,8 @@ public class TicketQueryOrderResponseBody extends TeaModel {
         public Integer type;
 
         /**
+         * <p>The URL of the QR code voucher image.</p>
+         * 
          * <strong>example:</strong>
          * <p><a href="https://www.alitrip.com/1234567890.png">https://www.alitrip.com/1234567890.png</a></p>
          */
@@ -202,9 +244,15 @@ public class TicketQueryOrderResponseBody extends TeaModel {
     }
 
     public static class TicketQueryOrderResponseBodyData extends TeaModel {
+        /**
+         * <p>The order information.</p>
+         */
         @NameInMap("Order")
         public TicketQueryOrderResponseBodyDataOrder order;
 
+        /**
+         * <p>The list of vouchers.</p>
+         */
         @NameInMap("Vouchers")
         public java.util.List<TicketQueryOrderResponseBodyDataVouchers> vouchers;
 

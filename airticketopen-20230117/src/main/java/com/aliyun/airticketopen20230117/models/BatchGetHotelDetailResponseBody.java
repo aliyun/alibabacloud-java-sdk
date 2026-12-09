@@ -4,10 +4,15 @@ package com.aliyun.airticketopen20230117.models;
 import com.aliyun.tea.*;
 
 public class BatchGetHotelDetailResponseBody extends TeaModel {
+    /**
+     * <p>The business data.</p>
+     */
     @NameInMap("Data")
     public BatchGetHotelDetailResponseBodyData data;
 
     /**
+     * <p>The error code.</p>
+     * 
      * <strong>example:</strong>
      * <p>CityCodeRequired</p>
      */
@@ -15,13 +20,17 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
     public String errorCode;
 
     /**
+     * <p>The error message.</p>
+     * 
      * <strong>example:</strong>
-     * <p>城市编码不能为空</p>
+     * <p>The city code cannot be empty</p>
      */
     @NameInMap("ErrorMsg")
     public String errorMsg;
 
     /**
+     * <p>The request ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>260E4F99-983D-1919-834C-5C42E98E5B2B</p>
      */
@@ -29,6 +38,8 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>Indicates whether the request is successful.</p>
+     * 
      * <strong>example:</strong>
      * <p>true</p>
      */
@@ -36,6 +47,8 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
     public Boolean success;
 
     /**
+     * <p>TraceId</p>
+     * 
      * <strong>example:</strong>
      * <p>TraceId</p>
      */
@@ -97,13 +110,17 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
 
     public static class BatchGetHotelDetailResponseBodyDataHotelsFacilities extends TeaModel {
         /**
+         * <p>The facility description.</p>
+         * 
          * <strong>example:</strong>
-         * <p>室外恒温泳池</p>
+         * <p>Outdoor heated swimming pool</p>
          */
         @NameInMap("Description")
         public String description;
 
         /**
+         * <p>The facility ID.</p>
+         * 
          * <strong>example:</strong>
          * <p>F001</p>
          */
@@ -111,8 +128,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
         public String facilityId;
 
         /**
+         * <p>The facility name.</p>
+         * 
          * <strong>example:</strong>
-         * <p>游泳池</p>
+         * <p>Swimming pool</p>
          */
         @NameInMap("Name")
         public String name;
@@ -150,13 +169,17 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
 
     public static class BatchGetHotelDetailResponseBodyDataHotelsPictures extends TeaModel {
         /**
+         * <p>The picture description.</p>
+         * 
          * <strong>example:</strong>
-         * <p>酒店大堂</p>
+         * <p>Hotel lobby</p>
          */
         @NameInMap("Description")
         public String description;
 
         /**
+         * <p>The level-1 category code.</p>
+         * 
          * <strong>example:</strong>
          * <p>HOTEL</p>
          */
@@ -164,16 +187,23 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
         public String firstCategoryCode;
 
         /**
+         * <p>The level-1 category name.</p>
+         * 
          * <strong>example:</strong>
-         * <p>酒店</p>
+         * <p>Hotel</p>
          */
         @NameInMap("FirstCategoryName")
         public String firstCategoryName;
 
+        /**
+         * <p>Indicates whether the picture is the cover image.</p>
+         */
         @NameInMap("IsHeadPic")
         public Boolean isHeadPic;
 
         /**
+         * <p>The picture ID (based on the URL).</p>
+         * 
          * <strong>example:</strong>
          * <p>PIC001</p>
          */
@@ -181,6 +211,8 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
         public String pictureId;
 
         /**
+         * <p>The level-2 category code.</p>
+         * 
          * <strong>example:</strong>
          * <p>LOBBY</p>
          */
@@ -188,13 +220,17 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
         public String secondCategoryCode;
 
         /**
+         * <p>The level-2 category name.</p>
+         * 
          * <strong>example:</strong>
-         * <p>大堂</p>
+         * <p>Lobby</p>
          */
         @NameInMap("SecondCategoryName")
         public String secondCategoryName;
 
         /**
+         * <p>The picture URL.</p>
+         * 
          * <strong>example:</strong>
          * <p><a href="https://img.example.com/1.jpg">https://img.example.com/1.jpg</a></p>
          */
@@ -273,17 +309,24 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
     }
 
     public static class BatchGetHotelDetailResponseBodyDataHotelsPoliciesItems extends TeaModel {
+        /**
+         * <p>The sub-item list.</p>
+         */
         @NameInMap("Children")
         public java.util.List<?> children;
 
         /**
+         * <p>The item name.</p>
+         * 
          * <strong>example:</strong>
-         * <p>入住时间</p>
+         * <p>Check-in time</p>
          */
         @NameInMap("ItemName")
         public String itemName;
 
         /**
+         * <p>The item type ID.</p>
+         * 
          * <strong>example:</strong>
          * <p>CHECK_IN_TIME</p>
          */
@@ -291,6 +334,8 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
         public String itemTypeId;
 
         /**
+         * <p>The text value.</p>
+         * 
          * <strong>example:</strong>
          * <p>14:00</p>
          */
@@ -338,19 +383,26 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
 
     public static class BatchGetHotelDetailResponseBodyDataHotelsPolicies extends TeaModel {
         /**
+         * <p>The group name.</p>
+         * 
          * <strong>example:</strong>
-         * <p>入住政策</p>
+         * <p>Check-in policy</p>
          */
         @NameInMap("GroupName")
         public String groupName;
 
         /**
+         * <p>The group type ID.</p>
+         * 
          * <strong>example:</strong>
          * <p>CHECK_IN</p>
          */
         @NameInMap("GroupTypeId")
         public String groupTypeId;
 
+        /**
+         * <p>The policy item list.</p>
+         */
         @NameInMap("Items")
         public java.util.List<BatchGetHotelDetailResponseBodyDataHotelsPoliciesItems> items;
 
@@ -387,6 +439,8 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
 
     public static class BatchGetHotelDetailResponseBodyDataHotelsRoomTypesBedType extends TeaModel {
         /**
+         * <p>The number of beds.</p>
+         * 
          * <strong>example:</strong>
          * <p>1</p>
          */
@@ -394,6 +448,8 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
         public Integer bedCount;
 
         /**
+         * <p>The bed width in meters.</p>
+         * 
          * <strong>example:</strong>
          * <p>1.9</p>
          */
@@ -401,8 +457,10 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
         public String bedSize;
 
         /**
+         * <p>The bed type name.</p>
+         * 
          * <strong>example:</strong>
-         * <p>大床</p>
+         * <p>King bed</p>
          */
         @NameInMap("BedType")
         public String bedType;
@@ -440,13 +498,17 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
 
     public static class BatchGetHotelDetailResponseBodyDataHotelsRoomTypesPictures extends TeaModel {
         /**
+         * <p>The picture description.</p>
+         * 
          * <strong>example:</strong>
-         * <p>酒店大堂</p>
+         * <p>Hotel lobby</p>
          */
         @NameInMap("Description")
         public String description;
 
         /**
+         * <p>The level-1 category code.</p>
+         * 
          * <strong>example:</strong>
          * <p>HOTEL</p>
          */
@@ -454,16 +516,23 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
         public String firstCategoryCode;
 
         /**
+         * <p>The level-1 category name.</p>
+         * 
          * <strong>example:</strong>
-         * <p>酒店</p>
+         * <p>Hotel</p>
          */
         @NameInMap("FirstCategoryName")
         public String firstCategoryName;
 
+        /**
+         * <p>Indicates whether the picture is the cover image.</p>
+         */
         @NameInMap("IsHeadPic")
         public Boolean isHeadPic;
 
         /**
+         * <p>The picture ID (based on the URL).</p>
+         * 
          * <strong>example:</strong>
          * <p>PIC001</p>
          */
@@ -471,6 +540,8 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
         public String pictureId;
 
         /**
+         * <p>The level-2 category code.</p>
+         * 
          * <strong>example:</strong>
          * <p>LOBBY</p>
          */
@@ -478,13 +549,17 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
         public String secondCategoryCode;
 
         /**
+         * <p>The level-2 category name.</p>
+         * 
          * <strong>example:</strong>
-         * <p>大堂</p>
+         * <p>Lobby</p>
          */
         @NameInMap("SecondCategoryName")
         public String secondCategoryName;
 
         /**
+         * <p>The picture URL.</p>
+         * 
          * <strong>example:</strong>
          * <p><a href="https://img.example.com/1.jpg">https://img.example.com/1.jpg</a></p>
          */
@@ -563,13 +638,21 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
     }
 
     public static class BatchGetHotelDetailResponseBodyDataHotelsRoomTypes extends TeaModel {
+        /**
+         * <p>The bed type list.</p>
+         */
         @NameInMap("BedType")
         public java.util.List<BatchGetHotelDetailResponseBodyDataHotelsRoomTypesBedType> bedType;
 
+        /**
+         * <p>The room type image list.</p>
+         */
         @NameInMap("Pictures")
         public java.util.List<BatchGetHotelDetailResponseBodyDataHotelsRoomTypesPictures> pictures;
 
         /**
+         * <p>The room type name.</p>
+         * 
          * <strong>example:</strong>
          * <p>Deluxe King Room</p>
          */
@@ -577,6 +660,8 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
         public String roomName;
 
         /**
+         * <p>The Chinese room type name.</p>
+         * 
          * <strong>example:</strong>
          * <p>豪华大床房</p>
          */
@@ -584,6 +669,8 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
         public String roomNameCn;
 
         /**
+         * <p>The room size.</p>
+         * 
          * <strong>example:</strong>
          * <p>35.0</p>
          */
@@ -591,6 +678,8 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
         public Double roomSize;
 
         /**
+         * <p>The area unit (SQM/SQFT).</p>
+         * 
          * <strong>example:</strong>
          * <p>SQM</p>
          */
@@ -598,6 +687,8 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
         public String roomSizeUnit;
 
         /**
+         * <p>The platform standard room type ID.</p>
+         * 
          * <strong>example:</strong>
          * <p>standardRoomId</p>
          */
@@ -605,6 +696,8 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
         public String standardRoomId;
 
         /**
+         * <p>The window type.</p>
+         * 
          * <strong>example:</strong>
          * <p>WINDOW</p>
          */
@@ -612,6 +705,8 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
         public String windowType;
 
         /**
+         * <p>The defect window type code.</p>
+         * 
          * <strong>example:</strong>
          * <p>SMALL_WINDOW</p>
          */
@@ -699,6 +794,8 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
 
     public static class BatchGetHotelDetailResponseBodyDataHotels extends TeaModel {
         /**
+         * <p>The address.</p>
+         * 
          * <strong>example:</strong>
          * <p>No.33 East Chang An Avenue</p>
          */
@@ -706,6 +803,8 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
         public String address;
 
         /**
+         * <p>The default check-in time.</p>
+         * 
          * <strong>example:</strong>
          * <p>14:00</p>
          */
@@ -713,6 +812,8 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
         public String checkInTime;
 
         /**
+         * <p>The default check-out time.</p>
+         * 
          * <strong>example:</strong>
          * <p>12:00</p>
          */
@@ -720,6 +821,8 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
         public String checkOutTime;
 
         /**
+         * <p>The city name.</p>
+         * 
          * <strong>example:</strong>
          * <p>Beijing</p>
          */
@@ -727,6 +830,8 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
         public String cityName;
 
         /**
+         * <p>The country name.</p>
+         * 
          * <strong>example:</strong>
          * <p>China</p>
          */
@@ -734,13 +839,17 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
         public String countryName;
 
         /**
+         * <p>The hotel description.</p>
+         * 
          * <strong>example:</strong>
-         * <p>五星级豪华酒店</p>
+         * <p>Five-star luxury hotel</p>
          */
         @NameInMap("Description")
         public String description;
 
         /**
+         * <p>The single hotel error code.</p>
+         * 
          * <strong>example:</strong>
          * <p>HOTEL_NOT_FOUND</p>
          */
@@ -748,16 +857,23 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
         public String errorCode;
 
         /**
+         * <p>The single hotel error description.</p>
+         * 
          * <strong>example:</strong>
-         * <p>酒店不存在</p>
+         * <p>Hotel does not exist</p>
          */
         @NameInMap("ErrorMessage")
         public String errorMessage;
 
+        /**
+         * <p>The list of facilities.</p>
+         */
         @NameInMap("Facilities")
         public java.util.List<BatchGetHotelDetailResponseBodyDataHotelsFacilities> facilities;
 
         /**
+         * <p>The hotel name.</p>
+         * 
          * <strong>example:</strong>
          * <p>Beijing Hotel</p>
          */
@@ -765,6 +881,8 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
         public String hotelName;
 
         /**
+         * <p>The Chinese hotel name.</p>
+         * 
          * <strong>example:</strong>
          * <p>北京饭店</p>
          */
@@ -772,6 +890,8 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
         public String hotelNameCn;
 
         /**
+         * <p>The hotel type (LUXURY/DELUXE/COMFORT).</p>
+         * 
          * <strong>example:</strong>
          * <p>LUXURY</p>
          */
@@ -779,6 +899,8 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
         public String hotelType;
 
         /**
+         * <p>The latitude.</p>
+         * 
          * <strong>example:</strong>
          * <p>39.9042</p>
          */
@@ -786,6 +908,8 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
         public String latitude;
 
         /**
+         * <p>The longitude.</p>
+         * 
          * <strong>example:</strong>
          * <p>116.4074</p>
          */
@@ -793,19 +917,29 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
         public String longitude;
 
         /**
+         * <p>The opening year.</p>
+         * 
          * <strong>example:</strong>
          * <p>2018</p>
          */
         @NameInMap("OpeningTime")
         public Integer openingTime;
 
+        /**
+         * <p>The list of pictures.</p>
+         */
         @NameInMap("Pictures")
         public java.util.List<BatchGetHotelDetailResponseBodyDataHotelsPictures> pictures;
 
+        /**
+         * <p>The hotel policy information.</p>
+         */
         @NameInMap("Policies")
         public java.util.List<BatchGetHotelDetailResponseBodyDataHotelsPolicies> policies;
 
         /**
+         * <p>The source of the coordinates.</p>
+         * 
          * <strong>example:</strong>
          * <p>GOOGLE</p>
          */
@@ -813,16 +947,23 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
         public String positionType;
 
         /**
+         * <p>The renovation year.</p>
+         * 
          * <strong>example:</strong>
          * <p>2021</p>
          */
         @NameInMap("RenovationTime")
         public Integer renovationTime;
 
+        /**
+         * <p>The room type list.</p>
+         */
         @NameInMap("RoomTypes")
         public java.util.List<BatchGetHotelDetailResponseBodyDataHotelsRoomTypes> roomTypes;
 
         /**
+         * <p>The standard hotel ID on the platform.</p>
+         * 
          * <strong>example:</strong>
          * <p>H001</p>
          */
@@ -830,6 +971,8 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
         public String standardHotelId;
 
         /**
+         * <p>The star rating.</p>
+         * 
          * <strong>example:</strong>
          * <p>5</p>
          */
@@ -837,6 +980,8 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
         public String star;
 
         /**
+         * <p>The hotel status (ONLINE/OFFLINE).</p>
+         * 
          * <strong>example:</strong>
          * <p>ONLINE</p>
          */
@@ -844,6 +989,8 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
         public String status;
 
         /**
+         * <p>The contact number.</p>
+         * 
          * <strong>example:</strong>
          * <p>+86-10-65137766</p>
          */
@@ -851,6 +998,8 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
         public String tel;
 
         /**
+         * <p>The hotel time zone (IANA ID).</p>
+         * 
          * <strong>example:</strong>
          * <p>Asia/Shanghai</p>
          */
@@ -1065,6 +1214,9 @@ public class BatchGetHotelDetailResponseBody extends TeaModel {
     }
 
     public static class BatchGetHotelDetailResponseBodyData extends TeaModel {
+        /**
+         * <p>The list of hotel details.</p>
+         */
         @NameInMap("Hotels")
         public java.util.List<BatchGetHotelDetailResponseBodyDataHotels> hotels;
 

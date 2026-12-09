@@ -4,10 +4,15 @@ package com.aliyun.airticketopen20230117.models;
 import com.aliyun.tea.*;
 
 public class TicketQueryScenicResponseBody extends TeaModel {
+    /**
+     * <p>The response data.</p>
+     */
     @NameInMap("Data")
     public TicketQueryScenicResponseBodyData data;
 
     /**
+     * <p>The error code.</p>
+     * 
      * <strong>example:</strong>
      * <p>ScenicIdInvalid</p>
      */
@@ -15,13 +20,17 @@ public class TicketQueryScenicResponseBody extends TeaModel {
     public String errorCode;
 
     /**
+     * <p>The error message.</p>
+     * 
      * <strong>example:</strong>
-     * <p>ScenicId不合法</p>
+     * <p>Invalid ScenicId</p>
      */
     @NameInMap("ErrorMsg")
     public String errorMsg;
 
     /**
+     * <p>The request ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>51593418-8C73-5E47-8BA8-3F1D4A00CC0B</p>
      */
@@ -29,6 +38,8 @@ public class TicketQueryScenicResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>Indicates whether the request is successful.</p>
+     * 
      * <strong>example:</strong>
      * <p>true</p>
      */
@@ -82,34 +93,44 @@ public class TicketQueryScenicResponseBody extends TeaModel {
 
     public static class TicketQueryScenicResponseBodyDataScenic extends TeaModel {
         /**
+         * <p>The address of the scenic spot.</p>
+         * 
          * <strong>example:</strong>
-         * <p>杭州市西湖区龙井路1号</p>
+         * <p>No. 1 Longjing Road, Xihu District, Hangzhou</p>
          */
         @NameInMap("Address")
         public String address;
 
         /**
+         * <p>The city where the scenic spot is located.</p>
+         * 
          * <strong>example:</strong>
-         * <p>杭州市</p>
+         * <p>Hangzhou</p>
          */
         @NameInMap("City")
         public String city;
 
         /**
+         * <p>The country where the scenic spot is located.</p>
+         * 
          * <strong>example:</strong>
-         * <p>中国</p>
+         * <p>China</p>
          */
         @NameInMap("Country")
         public String country;
 
         /**
+         * <p>The description of the scenic spot.</p>
+         * 
          * <strong>example:</strong>
-         * <p>国家5A级旅游景区</p>
+         * <p>National 5A-level tourist attraction</p>
          */
         @NameInMap("Description")
         public String description;
 
         /**
+         * <p>The list of image URLs for the scenic spot.</p>
+         * 
          * <strong>example:</strong>
          * <p>[&quot;<a href="https://example.com/img1.jpg%22%5D">https://example.com/img1.jpg&quot;]</a></p>
          */
@@ -117,6 +138,8 @@ public class TicketQueryScenicResponseBody extends TeaModel {
         public java.util.List<String> images;
 
         /**
+         * <p>The latitude. The number of decimal places is consistent with the upstream system.</p>
+         * 
          * <strong>example:</strong>
          * <p>31.138026</p>
          */
@@ -124,6 +147,8 @@ public class TicketQueryScenicResponseBody extends TeaModel {
         public Double latitude;
 
         /**
+         * <p>The level of the scenic spot.</p>
+         * 
          * <strong>example:</strong>
          * <p>AAAAA</p>
          */
@@ -131,6 +156,8 @@ public class TicketQueryScenicResponseBody extends TeaModel {
         public String level;
 
         /**
+         * <p>The longitude. The number of decimal places is consistent with the upstream system.</p>
+         * 
          * <strong>example:</strong>
          * <p>121.658793</p>
          */
@@ -138,13 +165,17 @@ public class TicketQueryScenicResponseBody extends TeaModel {
         public Double longitude;
 
         /**
+         * <p>The name of the scenic spot.</p>
+         * 
          * <strong>example:</strong>
-         * <p>西湖风景区</p>
+         * <p>West Lake Scenic Area</p>
          */
         @NameInMap("Name")
         public String name;
 
         /**
+         * <p>The opening hours of the scenic spot. The format is not fixed.</p>
+         * 
          * <strong>example:</strong>
          * <p>08:00-17:30</p>
          */
@@ -152,6 +183,8 @@ public class TicketQueryScenicResponseBody extends TeaModel {
         public String openingTime;
 
         /**
+         * <p>The contact phone number of the scenic spot.</p>
+         * 
          * <strong>example:</strong>
          * <p>0571-12345678</p>
          */
@@ -159,27 +192,35 @@ public class TicketQueryScenicResponseBody extends TeaModel {
         public String phone;
 
         /**
+         * <p>The preferential policies. The value is a JSON string.</p>
+         * 
          * <strong>example:</strong>
-         * <p>[{&quot;type&quot;:&quot;儿童&quot;,&quot;typeDesc&quot;:&quot;3周岁(含)至11周岁(含)享受优惠票&quot;},{&quot;type&quot;:&quot;老年人&quot;,&quot;typeDesc&quot;:&quot;65周岁(含)以上享受优惠票&quot;}]</p>
+         * <p>[{&quot;type&quot;:&quot;Children&quot;,&quot;typeDesc&quot;:&quot;Discounted tickets are available for children aged 3 (inclusive) to 11 (inclusive)&quot;},{&quot;type&quot;:&quot;Seniors&quot;,&quot;typeDesc&quot;:&quot;Discounted tickets are available for seniors aged 65 (inclusive) and above&quot;}]</p>
          */
         @NameInMap("PreferentialPolicy")
         public String preferentialPolicy;
 
         /**
+         * <p>The province where the scenic spot is located.</p>
+         * 
          * <strong>example:</strong>
-         * <p>浙江省</p>
+         * <p>Zhejiang</p>
          */
         @NameInMap("Province")
         public String province;
 
         /**
+         * <p>The recommended visit duration.</p>
+         * 
          * <strong>example:</strong>
-         * <p>1天</p>
+         * <p>1 day</p>
          */
         @NameInMap("ResidenceTime")
         public String residenceTime;
 
         /**
+         * <p>The ID of the scenic spot.</p>
+         * 
          * <strong>example:</strong>
          * <p>123456</p>
          */
@@ -187,6 +228,8 @@ public class TicketQueryScenicResponseBody extends TeaModel {
         public Long scenicId;
 
         /**
+         * <p>The time zone where the scenic spot is located.</p>
+         * 
          * <strong>example:</strong>
          * <p>Asia/Shanghai</p>
          */
@@ -329,6 +372,9 @@ public class TicketQueryScenicResponseBody extends TeaModel {
     }
 
     public static class TicketQueryScenicResponseBodyData extends TeaModel {
+        /**
+         * <p>The scenic spot information.</p>
+         */
         @NameInMap("Scenic")
         public TicketQueryScenicResponseBodyDataScenic scenic;
 

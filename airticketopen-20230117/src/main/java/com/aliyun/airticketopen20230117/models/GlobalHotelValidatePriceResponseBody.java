@@ -335,7 +335,7 @@ public class GlobalHotelValidatePriceResponseBody extends TeaModel {
 
     public static class GlobalHotelValidatePriceResponseBodyDataDailyPrices extends TeaModel {
         /**
-         * <p>The date in yyyy-MM-dd format, based on the hotel\&quot;s local time zone.</p>
+         * <p>The date in yyyy-MM-dd format, based on the hotel&quot;s local time zone.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-08-16</p>

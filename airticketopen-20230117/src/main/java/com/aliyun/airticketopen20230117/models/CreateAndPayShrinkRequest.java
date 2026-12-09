@@ -5,6 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateAndPayShrinkRequest extends TeaModel {
     /**
+     * <p>The reseller account ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -14,12 +15,15 @@ public class CreateAndPayShrinkRequest extends TeaModel {
     public Long accountNo;
 
     /**
+     * <p>The contact information.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Contact")
     public String contactShrink;
 
     /**
+     * <p>The external order number.</p>
+     * 
      * <strong>example:</strong>
      * <p>EXT_ORDER_001</p>
      */
@@ -27,12 +31,14 @@ public class CreateAndPayShrinkRequest extends TeaModel {
     public String externalOrderNo;
 
     /**
+     * <p>The guests, grouped by room.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Guests")
     public String guestsShrink;
 
     /**
+     * <p>The offer ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -42,6 +48,7 @@ public class CreateAndPayShrinkRequest extends TeaModel {
     public String itemOfferId;
 
     /**
+     * <p>The number of rooms.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -51,6 +58,8 @@ public class CreateAndPayShrinkRequest extends TeaModel {
     public Integer roomCount;
 
     /**
+     * <p>TracerId</p>
+     * 
      * <strong>example:</strong>
      * <p>TracerId</p>
      */

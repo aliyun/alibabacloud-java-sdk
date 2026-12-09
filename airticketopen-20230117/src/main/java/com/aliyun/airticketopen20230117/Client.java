@@ -8,6 +8,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "airticketOpen";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "regional";
         this.checkConfig(config);
         this._endpoint = this.getEndpoint("airticketopen", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -404,7 +407,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Cancel the change order.</p>
+     * <p>Cancels a change order.</p>
      * 
      * @param request ChangeCancelRequest
      * @param headers ChangeCancelHeaders
@@ -451,7 +454,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Cancel the change order.</p>
+     * <p>Cancels a change order.</p>
      * 
      * @param request ChangeCancelRequest
      * @return ChangeCancelResponse
@@ -464,7 +467,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Confirms a flight change order.</p>
+     * <p>Confirms a change order.</p>
      * 
      * @param request ChangeConfirmRequest
      * @param headers ChangeConfirmHeaders
@@ -511,7 +514,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Confirms a flight change order.</p>
+     * <p>Confirms a change order.</p>
      * 
      * @param request ChangeConfirmRequest
      * @return ChangeConfirmResponse
@@ -584,7 +587,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a paging list of change order summaries by buyer account.</p>
+     * <p>Performs a paged query with paging parameters to retrieve a list of brief change order information for a buyer account.</p>
      * 
      * @param request ChangeDetailListOfBuyerRequest
      * @param headers ChangeDetailListOfBuyerHeaders
@@ -643,7 +646,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a paging list of change order summaries by buyer account.</p>
+     * <p>Performs a paged query with paging parameters to retrieve a list of brief change order information for a buyer account.</p>
      * 
      * @param request ChangeDetailListOfBuyerRequest
      * @return ChangeDetailListOfBuyerResponse
@@ -1737,7 +1740,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>申请退款。</p>
+     * <p>Requests a refund.</p>
      * 
      * @param request TicketApplyRefundRequest
      * @param headers map
@@ -1783,7 +1786,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>申请退款。</p>
+     * <p>Requests a refund.</p>
      * 
      * @param request TicketApplyRefundRequest
      * @return TicketApplyRefundResponse
@@ -1796,7 +1799,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>取消订单。</p>
+     * <p>Cancels an order.</p>
      * 
      * @param request TicketCancelOrderRequest
      * @param headers map
@@ -1834,7 +1837,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>取消订单。</p>
+     * <p>Cancels an order.</p>
      * 
      * @param request TicketCancelOrderRequest
      * @return TicketCancelOrderResponse
@@ -1847,7 +1850,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>检查退款。</p>
+     * <p>Checks refund eligibility.</p>
      * 
      * @param request TicketCheckRefundRequest
      * @param headers map
@@ -1893,7 +1896,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>检查退款。</p>
+     * <p>Checks refund eligibility.</p>
      * 
      * @param request TicketCheckRefundRequest
      * @return TicketCheckRefundResponse
@@ -1906,7 +1909,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>创建订单。</p>
+     * <p>Creates an order.</p>
      * 
      * @param tmpReq TicketCreateOrderRequest
      * @param headers map
@@ -1982,7 +1985,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>创建订单。</p>
+     * <p>Creates an order.</p>
      * 
      * @param request TicketCreateOrderRequest
      * @return TicketCreateOrderResponse
@@ -1995,7 +1998,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>分页查询门票产品。</p>
+     * <p>Queries ticket products by paging.</p>
      * 
      * @param request TicketPageQueryProductRequest
      * @param headers map
@@ -2041,7 +2044,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>分页查询门票产品。</p>
+     * <p>Queries ticket products by paging.</p>
      * 
      * @param request TicketPageQueryProductRequest
      * @return TicketPageQueryProductResponse
@@ -2054,7 +2057,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>分页查询景区。</p>
+     * <p>Queries scenic spots with paging.</p>
      * 
      * @param request TicketPageQueryScenicRequest
      * @param headers map
@@ -2096,7 +2099,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>分页查询景区。</p>
+     * <p>Queries scenic spots with paging.</p>
      * 
      * @param request TicketPageQueryScenicRequest
      * @return TicketPageQueryScenicResponse
@@ -2109,7 +2112,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>支付订单。</p>
+     * <p>Pays an order.</p>
      * 
      * @param request TicketPayOrderRequest
      * @param headers map
@@ -2147,7 +2150,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>支付订单。</p>
+     * <p>Pays an order.</p>
      * 
      * @param request TicketPayOrderRequest
      * @return TicketPayOrderResponse
@@ -2160,7 +2163,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>查询订单。</p>
+     * <p>Queries an order.</p>
      * 
      * @param request TicketQueryOrderRequest
      * @param headers map
@@ -2198,7 +2201,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>查询订单。</p>
+     * <p>Queries an order.</p>
      * 
      * @param request TicketQueryOrderRequest
      * @return TicketQueryOrderResponse
@@ -2211,7 +2214,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>查询门票价库。</p>
+     * <p>Queries the ticket pricing inventory.</p>
      * 
      * @param request TicketQueryPriceStockRequest
      * @param headers map
@@ -2257,7 +2260,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>查询门票价库。</p>
+     * <p>Queries the ticket pricing inventory.</p>
      * 
      * @param request TicketQueryPriceStockRequest
      * @return TicketQueryPriceStockResponse
@@ -2270,7 +2273,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>查询门票产品。</p>
+     * <p>Queries ticket products.</p>
      * 
      * @param request TicketQueryProductRequest
      * @param headers map
@@ -2308,7 +2311,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>查询门票产品。</p>
+     * <p>Queries ticket products.</p>
      * 
      * @param request TicketQueryProductRequest
      * @return TicketQueryProductResponse
@@ -2321,7 +2324,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>查询退款单。</p>
+     * <p>Queries refund orders.</p>
      * 
      * @param request TicketQueryRefundOrderRequest
      * @param headers map
@@ -2359,7 +2362,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>查询退款单。</p>
+     * <p>Queries refund orders.</p>
      * 
      * @param request TicketQueryRefundOrderRequest
      * @return TicketQueryRefundOrderResponse
@@ -2372,7 +2375,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>查询门票景区。</p>
+     * <p>Queries scenic spots.</p>
      * 
      * @param request TicketQueryScenicRequest
      * @param headers map
@@ -2410,7 +2413,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>查询门票景区。</p>
+     * <p>Queries scenic spots.</p>
      * 
      * @param request TicketQueryScenicRequest
      * @return TicketQueryScenicResponse
@@ -2423,7 +2426,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>查询货架。</p>
+     * <p>Queries the shelves.</p>
      * 
      * @param request TicketQueryShelfRequest
      * @param headers map
@@ -2461,7 +2464,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>查询货架。</p>
+     * <p>Queries the shelves.</p>
      * 
      * @param request TicketQueryShelfRequest
      * @return TicketQueryShelfResponse
@@ -2474,7 +2477,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Pays for and issues a ticket.</p>
+     * <p>Processes payment and issues tickets.</p>
      * 
      * @param request TicketingRequest
      * @param headers TicketingHeaders
@@ -2521,7 +2524,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Pays for and issues a ticket.</p>
+     * <p>Processes payment and issues tickets.</p>
      * 
      * @param request TicketingRequest
      * @return TicketingResponse
@@ -2672,7 +2675,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>申请退款</p>
+     * <p>Applies for a refund.</p>
      * 
      * @param request ApplyRefundRequest
      * @param headers map
@@ -2718,7 +2721,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>申请退款</p>
+     * <p>Applies for a refund.</p>
      * 
      * @param request ApplyRefundRequest
      * @return ApplyRefundResponse
@@ -2731,7 +2734,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>批量查询酒店详情</p>
+     * <p>Queries the details of hotels in batches.</p>
      * 
      * @param tmpReq BatchGetHotelDetailRequest
      * @param headers map
@@ -2783,7 +2786,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>批量查询酒店详情</p>
+     * <p>Queries the details of hotels in batches.</p>
      * 
      * @param request BatchGetHotelDetailRequest
      * @return BatchGetHotelDetailResponse
@@ -2796,7 +2799,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>取消或退款</p>
+     * <p>Cancels or refunds an order.</p>
      * 
      * @param request CancelOrRefundRequest
      * @param headers map
@@ -2838,7 +2841,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>取消或退款</p>
+     * <p>Cancels or refunds an order.</p>
      * 
      * @param request CancelOrRefundRequest
      * @return CancelOrRefundResponse
@@ -2851,7 +2854,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>取消订单</p>
+     * <p>Cancels an order.</p>
      * 
      * @param request CancelOrderRequest
      * @param headers map
@@ -2893,7 +2896,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>取消订单</p>
+     * <p>Cancels an order.</p>
      * 
      * @param request CancelOrderRequest
      * @return CancelOrderResponse
@@ -2906,7 +2909,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>创单并支付</p>
+     * <p>Creates an order and processes payment.</p>
      * 
      * @param tmpReq CreateAndPayRequest
      * @param headers map
@@ -2974,7 +2977,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>创单并支付</p>
+     * <p>Creates an order and processes payment.</p>
      * 
      * @param request CreateAndPayRequest
      * @return CreateAndPayResponse
@@ -2987,7 +2990,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>创建订单</p>
+     * <p>Creates an order.</p>
      * 
      * @param tmpReq CreateOrderRequest
      * @param headers map
@@ -3055,7 +3058,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>创建订单</p>
+     * <p>Creates an order.</p>
      * 
      * @param request CreateOrderRequest
      * @return CreateOrderResponse
@@ -3959,7 +3962,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>分销支付</p>
+     * <p>Processes a distribution payment.</p>
      * 
      * @param request PayRequest
      * @param headers map
@@ -4001,7 +4004,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>分销支付</p>
+     * <p>Processes a distribution payment.</p>
      * 
      * @param request PayRequest
      * @return PayResponse
@@ -4014,7 +4017,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>查询酒店报价可用性</p>
+     * <p>Queries hotel rate availability.</p>
      * 
      * @param tmpReq QueryAvailabilityRequest
      * @param headers map
@@ -4090,7 +4093,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>查询酒店报价可用性</p>
+     * <p>Queries hotel rate availability.</p>
      * 
      * @param request QueryAvailabilityRequest
      * @return QueryAvailabilityResponse
@@ -4103,7 +4106,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>批量日历报价查询</p>
+     * <p>Queries calendar rates in batches.</p>
      * 
      * @param tmpReq QueryCalendarAvailabilityRequest
      * @param headers map
@@ -4179,7 +4182,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>批量日历报价查询</p>
+     * <p>Queries calendar rates in batches.</p>
      * 
      * @param request QueryCalendarAvailabilityRequest
      * @return QueryCalendarAvailabilityResponse
@@ -4192,7 +4195,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>查询订单</p>
+     * <p>Queries an order.</p>
      * 
      * @param request QueryOrderRequest
      * @param headers map
@@ -4238,7 +4241,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>查询订单</p>
+     * <p>Queries an order.</p>
      * 
      * @param request QueryOrderRequest
      * @return QueryOrderResponse
@@ -4251,7 +4254,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>分页查询城市行政区划（中英文）</p>
+     * <p>Queries city administrative divisions in Chinese and English by using paging.</p>
      * 
      * @param request SearchCityPageRequest
      * @param headers map
@@ -4301,7 +4304,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>分页查询城市行政区划（中英文）</p>
+     * <p>Queries city administrative divisions in Chinese and English by using paging.</p>
      * 
      * @param request SearchCityPageRequest
      * @return SearchCityPageResponse
@@ -4314,7 +4317,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>按城市分页查询酒店列表</p>
+     * <p>Queries a list of hotels by city using paging.</p>
      * 
      * @param request SearchHotelListRequest
      * @param headers map
@@ -4364,7 +4367,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>按城市分页查询酒店列表</p>
+     * <p>Queries a list of hotels by city using paging.</p>
      * 
      * @param request SearchHotelListRequest
      * @return SearchHotelListResponse
@@ -4377,7 +4380,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>验价</p>
+     * <p>Validates the price.</p>
      * 
      * @param tmpReq ValidatePriceRequest
      * @param headers map
@@ -4441,7 +4444,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>验价</p>
+     * <p>Validates the price.</p>
      * 
      * @param request ValidatePriceRequest
      * @return ValidatePriceResponse

@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class ChangeConfirmResponseBody extends TeaModel {
     /**
+     * <p>The request ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>51593418-8C73-5E47-8BA8-3F1D4A00CC0B</p>
      */
@@ -12,7 +14,7 @@ public class ChangeConfirmResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The data returned for a successful request.</p>
+     * <p>The data returned when the request is processed successfully.</p>
      */
     @NameInMap("data")
     public ChangeConfirmResponseBodyData data;
@@ -27,7 +29,7 @@ public class ChangeConfirmResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The data returned for a failed request.</p>
+     * <p>The data returned when an error occurs.</p>
      * 
      * <strong>example:</strong>
      * <p>null</p>
@@ -45,7 +47,7 @@ public class ChangeConfirmResponseBody extends TeaModel {
     public String errorMsg;
 
     /**
-     * <p>The HTTP status code. The value is always 200 for successful requests.</p>
+     * <p>The HTTP status code. A value of 200 indicates that the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -125,7 +127,7 @@ public class ChangeConfirmResponseBody extends TeaModel {
 
     public static class ChangeConfirmResponseBodyData extends TeaModel {
         /**
-         * <p>The payment amount for the flight change.</p>
+         * <p>The payment amount for the change order.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -134,6 +136,8 @@ public class ChangeConfirmResponseBody extends TeaModel {
         public Double payAmount;
 
         /**
+         * <p>The payment time for the change order. The value is a 13-digit timestamp.</p>
+         * 
          * <strong>example:</strong>
          * <p>1756797933000</p>
          */
@@ -141,7 +145,7 @@ public class ChangeConfirmResponseBody extends TeaModel {
         public Long payTime;
 
         /**
-         * <p>The payment transaction number for the flight change.</p>
+         * <p>The payment transaction number for the change order.</p>
          * 
          * <strong>example:</strong>
          * <p>hkduendkd-2023-dj0</p>

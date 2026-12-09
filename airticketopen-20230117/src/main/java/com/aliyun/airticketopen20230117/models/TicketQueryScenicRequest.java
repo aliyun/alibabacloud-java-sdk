@@ -5,6 +5,7 @@ import com.aliyun.tea.*;
 
 public class TicketQueryScenicRequest extends TeaModel {
     /**
+     * <p>The distributor account.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -14,6 +15,7 @@ public class TicketQueryScenicRequest extends TeaModel {
     public Long accountNo;
 
     /**
+     * <p>The ID of the scenic spot.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

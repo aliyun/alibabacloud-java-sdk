@@ -981,7 +981,7 @@ public class GlobalHotelBatchGetHotelDetailResponseBody extends TeaModel {
         public String address;
 
         /**
-         * <p>The default check-in time in HH:mm format, based on the hotel\&quot;s local time zone.</p>
+         * <p>The default check-in time in HH:mm format, based on the hotel&quot;s local time zone.</p>
          * 
          * <strong>example:</strong>
          * <p>14:00</p>
@@ -990,7 +990,7 @@ public class GlobalHotelBatchGetHotelDetailResponseBody extends TeaModel {
         public String checkInTime;
 
         /**
-         * <p>The default check-out time in HH:mm format, based on the hotel\&quot;s local time zone.</p>
+         * <p>The default check-out time in HH:mm format, based on the hotel&quot;s local time zone.</p>
          * 
          * <strong>example:</strong>
          * <p>12:00</p>

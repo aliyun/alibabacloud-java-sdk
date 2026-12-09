@@ -4,10 +4,15 @@ package com.aliyun.airticketopen20230117.models;
 import com.aliyun.tea.*;
 
 public class SearchHotelListResponseBody extends TeaModel {
+    /**
+     * <p>The business data.</p>
+     */
     @NameInMap("Data")
     public SearchHotelListResponseBodyData data;
 
     /**
+     * <p>The error code.</p>
+     * 
      * <strong>example:</strong>
      * <p>CityCodeRequired</p>
      */
@@ -15,13 +20,17 @@ public class SearchHotelListResponseBody extends TeaModel {
     public String errorCode;
 
     /**
+     * <p>The error message.</p>
+     * 
      * <strong>example:</strong>
-     * <p>城市编码不能为空</p>
+     * <p>The city code cannot be empty</p>
      */
     @NameInMap("ErrorMsg")
     public String errorMsg;
 
     /**
+     * <p>The unique ID of the request.</p>
+     * 
      * <strong>example:</strong>
      * <p>260E4F99-983D-1919-834C-5C42E98E5B2B</p>
      */
@@ -29,6 +38,8 @@ public class SearchHotelListResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>Indicates whether the request is successful.</p>
+     * 
      * <strong>example:</strong>
      * <p>true</p>
      */
@@ -36,6 +47,8 @@ public class SearchHotelListResponseBody extends TeaModel {
     public Boolean success;
 
     /**
+     * <p>traceId</p>
+     * 
      * <strong>example:</strong>
      * <p>traceId</p>
      */
@@ -97,27 +110,35 @@ public class SearchHotelListResponseBody extends TeaModel {
 
     public static class SearchHotelListResponseBodyDataHotels extends TeaModel {
         /**
+         * <p>The name of the city.</p>
+         * 
          * <strong>example:</strong>
-         * <p>北京市</p>
+         * <p>Beijing</p>
          */
         @NameInMap("CityName")
         public String cityName;
 
         /**
+         * <p>The name of the country.</p>
+         * 
          * <strong>example:</strong>
-         * <p>中国</p>
+         * <p>China</p>
          */
         @NameInMap("CountryName")
         public String countryName;
 
         /**
+         * <p>The name of the hotel.</p>
+         * 
          * <strong>example:</strong>
-         * <p>北京饭店</p>
+         * <p>Beijing Hotel</p>
          */
         @NameInMap("HotelName")
         public String hotelName;
 
         /**
+         * <p>The standard hotel ID on the platform.</p>
+         * 
          * <strong>example:</strong>
          * <p>H001</p>
          */
@@ -125,6 +146,8 @@ public class SearchHotelListResponseBody extends TeaModel {
         public String standardHotelId;
 
         /**
+         * <p>The status of the hotel. Valid values: ONLINE and OFFLINE.</p>
+         * 
          * <strong>example:</strong>
          * <p>ONLINE</p>
          */
@@ -179,10 +202,15 @@ public class SearchHotelListResponseBody extends TeaModel {
     }
 
     public static class SearchHotelListResponseBodyData extends TeaModel {
+        /**
+         * <p>The list of hotels.</p>
+         */
         @NameInMap("Hotels")
         public java.util.List<SearchHotelListResponseBodyDataHotels> hotels;
 
         /**
+         * <p>The total number of entries.</p>
+         * 
          * <strong>example:</strong>
          * <p>100</p>
          */

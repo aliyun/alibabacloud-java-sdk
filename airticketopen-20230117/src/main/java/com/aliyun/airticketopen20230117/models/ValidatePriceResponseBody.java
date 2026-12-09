@@ -4,10 +4,15 @@ package com.aliyun.airticketopen20230117.models;
 import com.aliyun.tea.*;
 
 public class ValidatePriceResponseBody extends TeaModel {
+    /**
+     * <p>The business data.</p>
+     */
     @NameInMap("Data")
     public ValidatePriceResponseBodyData data;
 
     /**
+     * <p>The error code.</p>
+     * 
      * <strong>example:</strong>
      * <p>CreateOrderFailed</p>
      */
@@ -15,13 +20,17 @@ public class ValidatePriceResponseBody extends TeaModel {
     public String errorCode;
 
     /**
+     * <p>The error message.</p>
+     * 
      * <strong>example:</strong>
-     * <p>创建订单失败</p>
+     * <p>Failed to create the order</p>
      */
     @NameInMap("ErrorMsg")
     public String errorMsg;
 
     /**
+     * <p>The unique identifier of the request.</p>
+     * 
      * <strong>example:</strong>
      * <p>260E4F99-983D-1919-834C-5C42E98E5B2B</p>
      */
@@ -29,6 +38,8 @@ public class ValidatePriceResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>Indicates whether the request was successful.</p>
+     * 
      * <strong>example:</strong>
      * <p>true</p>
      */
@@ -36,6 +47,8 @@ public class ValidatePriceResponseBody extends TeaModel {
     public Boolean success;
 
     /**
+     * <p>traceId</p>
+     * 
      * <strong>example:</strong>
      * <p>traceId</p>
      */
@@ -97,6 +110,8 @@ public class ValidatePriceResponseBody extends TeaModel {
 
     public static class ValidatePriceResponseBodyDataCancellationPoliciesPenalties extends TeaModel {
         /**
+         * <p>The currency. This field has a value only when the penalty type is AMOUNT.</p>
+         * 
          * <strong>example:</strong>
          * <p>USD</p>
          */
@@ -104,6 +119,8 @@ public class ValidatePriceResponseBody extends TeaModel {
         public String currency;
 
         /**
+         * <p>The effective end time, expressed as a UTC millisecond timestamp.</p>
+         * 
          * <strong>example:</strong>
          * <p>1672617600000</p>
          */
@@ -111,6 +128,8 @@ public class ValidatePriceResponseBody extends TeaModel {
         public Long end;
 
         /**
+         * <p>The penalty type.</p>
+         * 
          * <strong>example:</strong>
          * <p>PERCENTAGE</p>
          */
@@ -118,6 +137,8 @@ public class ValidatePriceResponseBody extends TeaModel {
         public String penaltyType;
 
         /**
+         * <p>The penalty value, expressed as a ratio, amount, or number of nights.</p>
+         * 
          * <strong>example:</strong>
          * <p>50</p>
          */
@@ -125,6 +146,8 @@ public class ValidatePriceResponseBody extends TeaModel {
         public String penaltyValue;
 
         /**
+         * <p>The effective start time, expressed as a UTC millisecond timestamp.</p>
+         * 
          * <strong>example:</strong>
          * <p>1672531200000</p>
          */
@@ -132,6 +155,8 @@ public class ValidatePriceResponseBody extends TeaModel {
         public Long start;
 
         /**
+         * <p>traceId</p>
+         * 
          * <strong>example:</strong>
          * <p>traceId</p>
          */
@@ -194,10 +219,15 @@ public class ValidatePriceResponseBody extends TeaModel {
     }
 
     public static class ValidatePriceResponseBodyDataCancellationPolicies extends TeaModel {
+        /**
+         * <p>The list of cancellation penalty details.</p>
+         */
         @NameInMap("Penalties")
         public java.util.List<ValidatePriceResponseBodyDataCancellationPoliciesPenalties> penalties;
 
         /**
+         * <p>The cancellation policy type.</p>
+         * 
          * <strong>example:</strong>
          * <p>FREE_CANCELLATION</p>
          */
@@ -205,6 +235,8 @@ public class ValidatePriceResponseBody extends TeaModel {
         public String policyType;
 
         /**
+         * <p>traceId</p>
+         * 
          * <strong>example:</strong>
          * <p>traceId</p>
          */
@@ -244,6 +276,8 @@ public class ValidatePriceResponseBody extends TeaModel {
 
     public static class ValidatePriceResponseBodyDataPricingNightlyPrices extends TeaModel {
         /**
+         * <p>The amount, expressed in the smallest currency unit.</p>
+         * 
          * <strong>example:</strong>
          * <p>5000</p>
          */
@@ -251,6 +285,8 @@ public class ValidatePriceResponseBody extends TeaModel {
         public String amount;
 
         /**
+         * <p>The date in yyyy-MM-dd format.</p>
+         * 
          * <strong>example:</strong>
          * <p>2026-07-01</p>
          */
@@ -258,6 +294,8 @@ public class ValidatePriceResponseBody extends TeaModel {
         public String date;
 
         /**
+         * <p>traceId</p>
+         * 
          * <strong>example:</strong>
          * <p>traceId</p>
          */
@@ -297,16 +335,23 @@ public class ValidatePriceResponseBody extends TeaModel {
 
     public static class ValidatePriceResponseBodyDataPricing extends TeaModel {
         /**
+         * <p>The currency.</p>
+         * 
          * <strong>example:</strong>
          * <p>USD</p>
          */
         @NameInMap("Currency")
         public String currency;
 
+        /**
+         * <p>The nightly price breakdown.</p>
+         */
         @NameInMap("NightlyPrices")
         public java.util.List<ValidatePriceResponseBodyDataPricingNightlyPrices> nightlyPrices;
 
         /**
+         * <p>The total amount, expressed in the smallest currency unit.</p>
+         * 
          * <strong>example:</strong>
          * <p>10000</p>
          */
@@ -314,6 +359,8 @@ public class ValidatePriceResponseBody extends TeaModel {
         public String totalAmount;
 
         /**
+         * <p>traceId</p>
+         * 
          * <strong>example:</strong>
          * <p>traceId</p>
          */
@@ -360,20 +407,30 @@ public class ValidatePriceResponseBody extends TeaModel {
     }
 
     public static class ValidatePriceResponseBodyData extends TeaModel {
+        /**
+         * <p>The cancellation policies.</p>
+         */
         @NameInMap("CancellationPolicies")
         public java.util.List<ValidatePriceResponseBodyDataCancellationPolicies> cancellationPolicies;
 
         /**
+         * <p>The price validation result ID, used for subsequent order creation.</p>
+         * 
          * <strong>example:</strong>
          * <p>itemOffer_123</p>
          */
         @NameInMap("ItemOfferId")
         public String itemOfferId;
 
+        /**
+         * <p>The pricing information.</p>
+         */
         @NameInMap("Pricing")
         public ValidatePriceResponseBodyDataPricing pricing;
 
         /**
+         * <p>traceId</p>
+         * 
          * <strong>example:</strong>
          * <p>traceId</p>
          */

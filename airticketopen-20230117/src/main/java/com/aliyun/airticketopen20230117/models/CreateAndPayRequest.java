@@ -5,6 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateAndPayRequest extends TeaModel {
     /**
+     * <p>The reseller account ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -14,12 +15,15 @@ public class CreateAndPayRequest extends TeaModel {
     public Long accountNo;
 
     /**
+     * <p>The contact information.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Contact")
     public CreateAndPayRequestContact contact;
 
     /**
+     * <p>The external order number.</p>
+     * 
      * <strong>example:</strong>
      * <p>EXT_ORDER_001</p>
      */
@@ -27,12 +31,14 @@ public class CreateAndPayRequest extends TeaModel {
     public String externalOrderNo;
 
     /**
+     * <p>The guests, grouped by room.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Guests")
     public java.util.List<java.util.List<CreateAndPayRequestGuests>> guests;
 
     /**
+     * <p>The offer ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -42,6 +48,7 @@ public class CreateAndPayRequest extends TeaModel {
     public String itemOfferId;
 
     /**
+     * <p>The number of rooms.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -51,6 +58,8 @@ public class CreateAndPayRequest extends TeaModel {
     public Integer roomCount;
 
     /**
+     * <p>TracerId</p>
+     * 
      * <strong>example:</strong>
      * <p>TracerId</p>
      */
@@ -120,6 +129,8 @@ public class CreateAndPayRequest extends TeaModel {
 
     public static class CreateAndPayRequestContact extends TeaModel {
         /**
+         * <p>The mailbox of the contact.</p>
+         * 
          * <strong>example:</strong>
          * <p><a href="mailto:john@example.com">john@example.com</a></p>
          */
@@ -127,6 +138,8 @@ public class CreateAndPayRequest extends TeaModel {
         public String email;
 
         /**
+         * <p>The first name of the contact.</p>
+         * 
          * <strong>example:</strong>
          * <p>John</p>
          */
@@ -134,6 +147,8 @@ public class CreateAndPayRequest extends TeaModel {
         public String firstName;
 
         /**
+         * <p>The last name of the contact.</p>
+         * 
          * <strong>example:</strong>
          * <p>Doe</p>
          */
@@ -141,6 +156,8 @@ public class CreateAndPayRequest extends TeaModel {
         public String lastName;
 
         /**
+         * <p>The phone number of the contact.</p>
+         * 
          * <strong>example:</strong>
          * <p>+86-13800138000</p>
          */
@@ -148,6 +165,8 @@ public class CreateAndPayRequest extends TeaModel {
         public String phone;
 
         /**
+         * <p>TraceId</p>
+         * 
          * <strong>example:</strong>
          * <p>TraceId</p>
          */
@@ -203,6 +222,8 @@ public class CreateAndPayRequest extends TeaModel {
 
     public static class CreateAndPayRequestGuests extends TeaModel {
         /**
+         * <p>The first name.</p>
+         * 
          * <strong>example:</strong>
          * <p>John</p>
          */
@@ -210,6 +231,8 @@ public class CreateAndPayRequest extends TeaModel {
         public String firstName;
 
         /**
+         * <p>The last name.</p>
+         * 
          * <strong>example:</strong>
          * <p>Doe</p>
          */
@@ -217,6 +240,8 @@ public class CreateAndPayRequest extends TeaModel {
         public String lastName;
 
         /**
+         * <p>TracerId</p>
+         * 
          * <strong>example:</strong>
          * <p>TracerId</p>
          */

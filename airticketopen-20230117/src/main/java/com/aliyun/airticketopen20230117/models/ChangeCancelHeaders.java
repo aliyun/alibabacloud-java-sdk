@@ -18,7 +18,7 @@ public class ChangeCancelHeaders extends TeaModel {
     public String xAcsAirticketAccessToken;
 
     /**
-     * <p>Language. Uses the buyer account configuration by default.</p>
+     * <p>The language. By default, the language configured for the buyer account is used.</p>
      * 
      * <strong>example:</strong>
      * <p>en_US</p>

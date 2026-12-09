@@ -4,10 +4,15 @@ package com.aliyun.airticketopen20230117.models;
 import com.aliyun.tea.*;
 
 public class TicketQueryRefundOrderResponseBody extends TeaModel {
+    /**
+     * <p>The data.</p>
+     */
     @NameInMap("Data")
     public TicketQueryRefundOrderResponseBodyData data;
 
     /**
+     * <p>The error code.</p>
+     * 
      * <strong>example:</strong>
      * <p>DistributorOrderIdInvalid</p>
      */
@@ -15,13 +20,17 @@ public class TicketQueryRefundOrderResponseBody extends TeaModel {
     public String errorCode;
 
     /**
+     * <p>The error message.</p>
+     * 
      * <strong>example:</strong>
-     * <p>分销商订单号不合法</p>
+     * <p>The distributor order ID is invalid</p>
      */
     @NameInMap("ErrorMsg")
     public String errorMsg;
 
     /**
+     * <p>The request ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>51593418-8C73-5E47-8BA8-3F1D4A00CC0B</p>
      */
@@ -29,6 +38,8 @@ public class TicketQueryRefundOrderResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>Indicates whether the request is successful.</p>
+     * 
      * <strong>example:</strong>
      * <p>true</p>
      */
@@ -82,6 +93,8 @@ public class TicketQueryRefundOrderResponseBody extends TeaModel {
 
     public static class TicketQueryRefundOrderResponseBodyDataRefundOrders extends TeaModel {
         /**
+         * <p>The fund status. Valid values: 1: Not refunded. 2: Refunding. 3: Refunded. 4: Refund failed.</p>
+         * 
          * <strong>example:</strong>
          * <p>1</p>
          */
@@ -89,6 +102,8 @@ public class TicketQueryRefundOrderResponseBody extends TeaModel {
         public Integer fundStatus;
 
         /**
+         * <p>The order status. Valid values: 1: Pending review. 2: Pending refund. 3: Completed. 4: Rejected. 5: Canceled.</p>
+         * 
          * <strong>example:</strong>
          * <p>1</p>
          */
@@ -119,6 +134,9 @@ public class TicketQueryRefundOrderResponseBody extends TeaModel {
     }
 
     public static class TicketQueryRefundOrderResponseBodyData extends TeaModel {
+        /**
+         * <p>The list of refund orders.</p>
+         */
         @NameInMap("RefundOrders")
         public java.util.List<TicketQueryRefundOrderResponseBodyDataRefundOrders> refundOrders;
 

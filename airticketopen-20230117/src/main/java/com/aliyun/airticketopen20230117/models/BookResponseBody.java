@@ -14,7 +14,7 @@ public class BookResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The data returned for a successful request.</p>
+     * <p>The data returned when the request is successfully processed.</p>
      */
     @NameInMap("data")
     public BookResponseBodyData data;
@@ -29,7 +29,7 @@ public class BookResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The data returned with the error.</p>
+     * <p>The data carried in the error response.</p>
      * 
      * <strong>example:</strong>
      * <p>null</p>
@@ -47,7 +47,7 @@ public class BookResponseBody extends TeaModel {
     public String errorMsg;
 
     /**
-     * <p>The HTTP status code. The value is always 200 for successful HTTP requests.</p>
+     * <p>The HTTP request status. The value is always 200.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -127,6 +127,8 @@ public class BookResponseBody extends TeaModel {
 
     public static class BookResponseBodyDataOrderListOrderAttributeAbaPayLockRateInfo extends TeaModel {
         /**
+         * <p>The intended payment amount, which is the deduction price converted from the quotation price.</p>
+         * 
          * <strong>example:</strong>
          * <p>14.2854</p>
          */
@@ -134,6 +136,8 @@ public class BookResponseBody extends TeaModel {
         public String payIntendedAmount;
 
         /**
+         * <p>The intended payment currency code, which is the deduction currency and the actual currency paid by the user.</p>
+         * 
          * <strong>example:</strong>
          * <p>CNY</p>
          */
@@ -141,6 +145,8 @@ public class BookResponseBody extends TeaModel {
         public String payIntendedCurrencyCode;
 
         /**
+         * <p>The quotation currency code.</p>
+         * 
          * <strong>example:</strong>
          * <p>USD</p>
          */
@@ -148,6 +154,8 @@ public class BookResponseBody extends TeaModel {
         public String quotationCurrencyCode;
 
         /**
+         * <p>The locked exchange rate, which is the exchange rate used to convert the quotation price to the actual payment price.</p>
+         * 
          * <strong>example:</strong>
          * <p>7.1427</p>
          */
@@ -194,6 +202,9 @@ public class BookResponseBody extends TeaModel {
     }
 
     public static class BookResponseBodyDataOrderListOrderAttribute extends TeaModel {
+        /**
+         * <p>The ABA locked exchange rate information. This parameter has a value only when the payment method is ABA payment and the quotation currency is different from the deduction currency.</p>
+         */
         @NameInMap("aba_pay_lock_rate_info")
         public BookResponseBodyDataOrderListOrderAttributeAbaPayLockRateInfo abaPayLockRateInfo;
 
@@ -213,6 +224,9 @@ public class BookResponseBody extends TeaModel {
     }
 
     public static class BookResponseBodyDataOrderList extends TeaModel {
+        /**
+         * <p>The order attributes.</p>
+         */
         @NameInMap("order_attribute")
         public BookResponseBodyDataOrderListOrderAttribute orderAttribute;
 
@@ -272,6 +286,8 @@ public class BookResponseBody extends TeaModel {
 
     public static class BookResponseBodyErrorDataOrderListOrderAttributeAbaPayLockRateInfo extends TeaModel {
         /**
+         * <p>The intended payment amount, which is the deduction price converted from the quotation price.</p>
+         * 
          * <strong>example:</strong>
          * <p>14.2854</p>
          */
@@ -279,6 +295,8 @@ public class BookResponseBody extends TeaModel {
         public String payIntendedAmount;
 
         /**
+         * <p>The intended payment currency code, which is the deduction currency and the actual currency paid by the user.</p>
+         * 
          * <strong>example:</strong>
          * <p>CNY</p>
          */
@@ -286,6 +304,8 @@ public class BookResponseBody extends TeaModel {
         public String payIntendedCurrencyCode;
 
         /**
+         * <p>The quotation currency code.</p>
+         * 
          * <strong>example:</strong>
          * <p>USD</p>
          */
@@ -293,6 +313,8 @@ public class BookResponseBody extends TeaModel {
         public String quotationCurrencyCode;
 
         /**
+         * <p>The locked exchange rate, which is the exchange rate used to convert the quotation price to the actual payment price.</p>
+         * 
          * <strong>example:</strong>
          * <p>7.1427</p>
          */
@@ -339,6 +361,9 @@ public class BookResponseBody extends TeaModel {
     }
 
     public static class BookResponseBodyErrorDataOrderListOrderAttribute extends TeaModel {
+        /**
+         * <p>The ABA locked exchange rate information. This parameter has a value only when the payment method is ABA payment and the quotation currency is different from the deduction currency.</p>
+         */
         @NameInMap("aba_pay_lock_rate_info")
         public BookResponseBodyErrorDataOrderListOrderAttributeAbaPayLockRateInfo abaPayLockRateInfo;
 
@@ -358,6 +383,9 @@ public class BookResponseBody extends TeaModel {
     }
 
     public static class BookResponseBodyErrorDataOrderList extends TeaModel {
+        /**
+         * <p>The order attributes.</p>
+         */
         @NameInMap("order_attribute")
         public BookResponseBodyErrorDataOrderListOrderAttribute orderAttribute;
 
@@ -395,7 +423,7 @@ public class BookResponseBody extends TeaModel {
 
     public static class BookResponseBodyErrorData extends TeaModel {
         /**
-         * <p>The list of order information. If you call the Book operation again with the same parameters after a successful booking, the order number is returned.</p>
+         * <p>The list of order information. If a booking request is repeatedly submitted with the same input parameters and the previous booking was successful, the order number is returned.</p>
          */
         @NameInMap("order_list")
         public java.util.List<BookResponseBodyErrorDataOrderList> orderList;

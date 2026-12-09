@@ -22,20 +22,20 @@ public class BookRequest extends TeaModel {
     public String outOrderNum;
 
     /**
-     * <p>The mapping between passengers and ancillary purchases.</p>
+     * <p>The passenger-ancillary purchase relationship.</p>
      */
     @NameInMap("passenger_ancillary_purchase_map_list")
     public java.util.List<BookRequestPassengerAncillaryPurchaseMapList> passengerAncillaryPurchaseMapList;
 
     /**
-     * <p>The list of passengers.</p>
+     * <p>The passenger list.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("passenger_list")
     public java.util.List<BookRequestPassengerList> passengerList;
 
     /**
-     * <p>solution_id.</p>
+     * <p>solution_id</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -184,7 +184,7 @@ public class BookRequest extends TeaModel {
 
     public static class BookRequestPassengerAncillaryPurchaseMapListBookAncillaryReqItem extends TeaModel {
         /**
-         * <p>The ancillary product ID.</p>
+         * <p>The ID of the ancillary product.</p>
          * 
          * <strong>example:</strong>
          * <p>MDY2NTAxLCJleHAiOjE2NxNzM3MDEsIm5ix</p>
@@ -193,7 +193,7 @@ public class BookRequest extends TeaModel {
         public String ancillaryId;
 
         /**
-         * <p>The ancillary product type. Currently supported value: 4 (paid baggage). More types will be supported in the future.</p>
+         * <p>The type of the ancillary product. Currently, only 4 (paid baggage) is supported. More types will be supported in the future.</p>
          * 
          * <strong>example:</strong>
          * <p>4</p>
@@ -226,7 +226,7 @@ public class BookRequest extends TeaModel {
 
     public static class BookRequestPassengerAncillaryPurchaseMapListPassengerListCredential extends TeaModel {
         /**
-         * <p>The place of issue. Use a two-letter country code.</p>
+         * <p>The two-letter code for the place of issue.</p>
          * 
          * <strong>example:</strong>
          * <p>CN</p>
@@ -235,7 +235,7 @@ public class BookRequest extends TeaModel {
         public String certIssuePlace;
 
         /**
-         * <p>The credential number.</p>
+         * <p>The document number.</p>
          * 
          * <strong>example:</strong>
          * <p>E1***5673</p>
@@ -247,23 +247,23 @@ public class BookRequest extends TeaModel {
          * <p>The credential type. Valid values:</p>
          * <ul>
          * <li>0: ID card</li>
-         * <li>1: passport</li>
-         * <li>2: student ID</li>
-         * <li>3: military ID</li>
+         * <li>1: Passport</li>
+         * <li>2: Student ID card</li>
+         * <li>3: Military ID card</li>
          * <li>4: Home Return Permit</li>
-         * <li>5: Taiwan Compatriot Permit</li>
-         * <li>6: Hong Kong and Macau Travel Permit</li>
-         * <li>7: international seafarer certificate</li>
-         * <li>8: foreigner permanent residence permit</li>
-         * <li>10: police officer certificate</li>
-         * <li>11: soldier certificate</li>
-         * <li>12: Taiwan Travel Permit</li>
-         * <li>13: Taiwan Entry Permit</li>
-         * <li>14: household register</li>
-         * <li>15: birth certificate</li>
-         * <li>16: driver license</li>
-         * <li>17: Hong Kong and Macau resident residence permit</li>
-         * <li>18: Taiwan resident residence permit.</li>
+         * <li>5: Mainland Travel Permit for Taiwan Residents</li>
+         * <li>6: Exit-Entry Permit for Hong Kong and Macao</li>
+         * <li>7: International seafarer</li>
+         * <li>8: Foreign permanent resident ID card</li>
+         * <li>10: Police officer ID card</li>
+         * <li>11: Soldier ID card</li>
+         * <li>12: Travel permit to Taiwan</li>
+         * <li>13: Entry permit for Taiwan</li>
+         * <li>14: Household register</li>
+         * <li>15: Birth certificate</li>
+         * <li>16: Driver&quot;s license</li>
+         * <li>17: Residence permit for Hong Kong and Macao residents</li>
+         * <li>18: Residence permit for Taiwan residents</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -273,7 +273,7 @@ public class BookRequest extends TeaModel {
         public Integer credentialType;
 
         /**
-         * <p>The expiration date of the credential.</p>
+         * <p>The document expiration date.</p>
          * 
          * <strong>example:</strong>
          * <p>20290102</p>
@@ -322,7 +322,7 @@ public class BookRequest extends TeaModel {
 
     public static class BookRequestPassengerAncillaryPurchaseMapListPassengerList extends TeaModel {
         /**
-         * <p>The date of birth in yyyyMMdd format.</p>
+         * <p>The birthday in yyyyMMdd format.</p>
          * 
          * <strong>example:</strong>
          * <p>20020320</p>
@@ -331,7 +331,7 @@ public class BookRequest extends TeaModel {
         public String birthday;
 
         /**
-         * <p>The credential information.</p>
+         * <p>The identity document.</p>
          */
         @NameInMap("credential")
         public BookRequestPassengerAncillaryPurchaseMapListPassengerListCredential credential;
@@ -347,11 +347,7 @@ public class BookRequest extends TeaModel {
         public String firstName;
 
         /**
-         * <p>The gender. Valid values:</p>
-         * <ul>
-         * <li>0: MALE</li>
-         * <li>1: FEMALE.</li>
-         * </ul>
+         * <p>The gender. Valid values: 0: male; 1: female.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -370,7 +366,7 @@ public class BookRequest extends TeaModel {
         public String lastName;
 
         /**
-         * <p>The country calling code for the mobile phone number.</p>
+         * <p>The country calling code for the mobile phone.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -399,12 +395,7 @@ public class BookRequest extends TeaModel {
         public String nationality;
 
         /**
-         * <p>The passenger type. Valid values:</p>
-         * <ul>
-         * <li>0: adult</li>
-         * <li>1: child</li>
-         * <li>8: infant.</li>
-         * </ul>
+         * <p>The passenger type. Valid values: 0: adult; 1: child; 8: infant.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -494,13 +485,13 @@ public class BookRequest extends TeaModel {
 
     public static class BookRequestPassengerAncillaryPurchaseMapList extends TeaModel {
         /**
-         * <p>The ancillary product object for the booking request.</p>
+         * <p>The ancillary service object in the order creation request parameters.</p>
          */
         @NameInMap("book_ancillary_req_item")
         public BookRequestPassengerAncillaryPurchaseMapListBookAncillaryReqItem bookAncillaryReqItem;
 
         /**
-         * <p>The list of passengers who purchase the same ancillary product.</p>
+         * <p>The list of passengers purchasing the same ancillary service.</p>
          */
         @NameInMap("passenger_list")
         public java.util.List<BookRequestPassengerAncillaryPurchaseMapListPassengerList> passengerList;
@@ -530,7 +521,7 @@ public class BookRequest extends TeaModel {
 
     public static class BookRequestPassengerListCredential extends TeaModel {
         /**
-         * <p>The place of issue. Use a two-letter country code.</p>
+         * <p>The two-letter code for the place of issue.</p>
          * 
          * <strong>example:</strong>
          * <p>CN</p>
@@ -539,7 +530,7 @@ public class BookRequest extends TeaModel {
         public String certIssuePlace;
 
         /**
-         * <p>The credential number.</p>
+         * <p>The document number.</p>
          * 
          * <strong>example:</strong>
          * <p>E1***5674</p>
@@ -548,16 +539,7 @@ public class BookRequest extends TeaModel {
         public String credentialNum;
 
         /**
-         * <p>The credential type. Valid values:</p>
-         * <ul>
-         * <li>0: ID card</li>
-         * <li>1: passport</li>
-         * <li>4: Home Return Permit</li>
-         * <li>5: Taiwan Compatriot Permit</li>
-         * <li>6: Hong Kong and Macau Travel Permit</li>
-         * <li>12: Taiwan Travel Permit</li>
-         * <li>19: no credential.</li>
-         * </ul>
+         * <p>The credential type. Valid values: 0: ID card; 1: passport; 4: Home Return Permit; 5: Mainland Travel Permit for Taiwan Residents; 6: Exit-Entry Permit for Travelling to and from Hong Kong and Macao; 12: Exit-Entry Permit for Travelling to and from Taiwan; 19: no document.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -566,7 +548,7 @@ public class BookRequest extends TeaModel {
         public Integer credentialType;
 
         /**
-         * <p>The expiration date of the credential.</p>
+         * <p>The document expiration date.</p>
          * 
          * <strong>example:</strong>
          * <p>20290101</p>
@@ -615,7 +597,7 @@ public class BookRequest extends TeaModel {
 
     public static class BookRequestPassengerList extends TeaModel {
         /**
-         * <p>The date of birth in yyyyMMdd format.</p>
+         * <p>The birthday in yyyyMMdd format.</p>
          * 
          * <strong>example:</strong>
          * <p>20200320</p>
@@ -624,7 +606,7 @@ public class BookRequest extends TeaModel {
         public String birthday;
 
         /**
-         * <p>The credential information.</p>
+         * <p>The identity document.</p>
          */
         @NameInMap("credential")
         public BookRequestPassengerListCredential credential;
@@ -640,11 +622,7 @@ public class BookRequest extends TeaModel {
         public String firstName;
 
         /**
-         * <p>The gender. Valid values:</p>
-         * <ul>
-         * <li>0: MALE</li>
-         * <li>1: FEMALE.</li>
-         * </ul>
+         * <p>The gender. Valid values: 0: male; 1: female.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -663,7 +641,7 @@ public class BookRequest extends TeaModel {
         public String lastName;
 
         /**
-         * <p>The country calling code for the mobile phone number.</p>
+         * <p>The country calling code for the mobile phone.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -683,7 +661,7 @@ public class BookRequest extends TeaModel {
         public String mobilePhoneNumber;
 
         /**
-         * <p>The nationality. Use a two-letter country code.</p>
+         * <p>The two-letter nationality code.</p>
          * 
          * <strong>example:</strong>
          * <p>CN</p>
@@ -692,12 +670,7 @@ public class BookRequest extends TeaModel {
         public String nationality;
 
         /**
-         * <p>The passenger type. Valid values:</p>
-         * <ul>
-         * <li>0: adult</li>
-         * <li>1: child</li>
-         * <li>8: infant.</li>
-         * </ul>
+         * <p>The passenger type. Valid values: 0: adult; 1: child; 8: infant.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -5,6 +5,7 @@ import com.aliyun.tea.*;
 
 public class TicketCreateOrderShrinkRequest extends TeaModel {
     /**
+     * <p>The distributor account.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -14,12 +15,14 @@ public class TicketCreateOrderShrinkRequest extends TeaModel {
     public Long accountNo;
 
     /**
+     * <p>The contact person.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Contact")
     public String contactShrink;
 
     /**
+     * <p>The distributor order ID. This value must be unique.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -29,12 +32,14 @@ public class TicketCreateOrderShrinkRequest extends TeaModel {
     public String distributorOrderId;
 
     /**
+     * <p>The ticket product.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("OrderProduct")
     public String orderProductShrink;
 
     /**
+     * <p>The purchase quantity.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -44,11 +49,15 @@ public class TicketCreateOrderShrinkRequest extends TeaModel {
     public Integer quantity;
 
     /**
+     * <p>The total distribution price of the order.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("TotalDistributionPrice")
     public String totalDistributionPriceShrink;
 
+    /**
+     * <p>The list of travelers.</p>
+     */
     @NameInMap("Travelers")
     public String travelersShrink;
 

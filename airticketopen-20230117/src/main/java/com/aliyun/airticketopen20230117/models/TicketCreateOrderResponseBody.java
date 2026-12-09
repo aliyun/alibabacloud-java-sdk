@@ -4,10 +4,15 @@ package com.aliyun.airticketopen20230117.models;
 import com.aliyun.tea.*;
 
 public class TicketCreateOrderResponseBody extends TeaModel {
+    /**
+     * <p>The data.</p>
+     */
     @NameInMap("Data")
     public TicketCreateOrderResponseBodyData data;
 
     /**
+     * <p>The error code.</p>
+     * 
      * <strong>example:</strong>
      * <p>DistributorOrderIdInvalid</p>
      */
@@ -15,13 +20,17 @@ public class TicketCreateOrderResponseBody extends TeaModel {
     public String errorCode;
 
     /**
+     * <p>The error message.</p>
+     * 
      * <strong>example:</strong>
-     * <p>分销商订单号不合法</p>
+     * <p>Invalid distributor order number</p>
      */
     @NameInMap("ErrorMsg")
     public String errorMsg;
 
     /**
+     * <p>The request ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>51593418-8C73-5E47-8BA8-3F1D4A00CC0B</p>
      */
@@ -29,6 +38,8 @@ public class TicketCreateOrderResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>Indicates whether the request is successful.</p>
+     * 
      * <strong>example:</strong>
      * <p>true</p>
      */
@@ -82,6 +93,8 @@ public class TicketCreateOrderResponseBody extends TeaModel {
 
     public static class TicketCreateOrderResponseBodyData extends TeaModel {
         /**
+         * <p>The Fliggy order ID.</p>
+         * 
          * <strong>example:</strong>
          * <p>123456</p>
          */

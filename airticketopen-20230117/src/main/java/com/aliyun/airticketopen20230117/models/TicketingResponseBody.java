@@ -29,7 +29,7 @@ public class TicketingResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The data returned for a failed request.</p>
+     * <p>The data returned when an error occurs.</p>
      * 
      * <strong>example:</strong>
      * <p>null</p>
@@ -47,7 +47,7 @@ public class TicketingResponseBody extends TeaModel {
     public String errorMsg;
 
     /**
-     * <p>The HTTP status code. The value is always 200 for successful requests.</p>
+     * <p>The HTTP status code. A value of 200 indicates that the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -136,6 +136,8 @@ public class TicketingResponseBody extends TeaModel {
         public Long orderNum;
 
         /**
+         * <p>The payment time. The value is a 13-digit timestamp.</p>
+         * 
          * <strong>example:</strong>
          * <p>1757404878000</p>
          */
@@ -143,7 +145,7 @@ public class TicketingResponseBody extends TeaModel {
         public Long payTime;
 
         /**
-         * <p>The transaction number.</p>
+         * <p>The transaction serial number.</p>
          * 
          * <strong>example:</strong>
          * <p>hkduendkd-2023-dj0</p>

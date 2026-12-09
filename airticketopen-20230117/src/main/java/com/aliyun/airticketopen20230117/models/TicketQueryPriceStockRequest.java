@@ -5,6 +5,7 @@ import com.aliyun.tea.*;
 
 public class TicketQueryPriceStockRequest extends TeaModel {
     /**
+     * <p>The distributor account.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -14,6 +15,8 @@ public class TicketQueryPriceStockRequest extends TeaModel {
     public Long accountNo;
 
     /**
+     * <p>The end date of the query. Format: yyyy-MM-dd.</p>
+     * 
      * <strong>example:</strong>
      * <p>2026-10-30</p>
      */
@@ -21,6 +24,7 @@ public class TicketQueryPriceStockRequest extends TeaModel {
     public String endDate;
 
     /**
+     * <p>The product ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -30,6 +34,8 @@ public class TicketQueryPriceStockRequest extends TeaModel {
     public String productId;
 
     /**
+     * <p>The start date of the query. Format: yyyy-MM-dd.</p>
+     * 
      * <strong>example:</strong>
      * <p>2026-10-01</p>
      */

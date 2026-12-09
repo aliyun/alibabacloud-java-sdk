@@ -5,6 +5,7 @@ import com.aliyun.tea.*;
 
 public class TicketCheckRefundRequest extends TeaModel {
     /**
+     * <p>The distributor account number.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -14,6 +15,7 @@ public class TicketCheckRefundRequest extends TeaModel {
     public Long accountNo;
 
     /**
+     * <p>The distributor order ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -23,17 +25,20 @@ public class TicketCheckRefundRequest extends TeaModel {
     public String distributorOrderId;
 
     /**
+     * <p>The reason for the refund.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>计划有变</p>
+     * <p>Change of plans</p>
      */
     @NameInMap("RefundReason")
     public String refundReason;
 
     /**
+     * <p>The remarks for the refund.</p>
+     * 
      * <strong>example:</strong>
-     * <p>档期冲突</p>
+     * <p>Schedule conflict</p>
      */
     @NameInMap("RefundRemark")
     public String refundRemark;

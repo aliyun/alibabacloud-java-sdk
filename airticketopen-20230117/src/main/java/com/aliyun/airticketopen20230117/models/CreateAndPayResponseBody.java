@@ -4,10 +4,15 @@ package com.aliyun.airticketopen20230117.models;
 import com.aliyun.tea.*;
 
 public class CreateAndPayResponseBody extends TeaModel {
+    /**
+     * <p>The business data.</p>
+     */
     @NameInMap("Data")
     public CreateAndPayResponseBodyData data;
 
     /**
+     * <p>The error code.</p>
+     * 
      * <strong>example:</strong>
      * <p>CreateOrderFailed</p>
      */
@@ -15,13 +20,17 @@ public class CreateAndPayResponseBody extends TeaModel {
     public String errorCode;
 
     /**
+     * <p>The error message.</p>
+     * 
      * <strong>example:</strong>
-     * <p>创建订单失败</p>
+     * <p>Failed to create the order</p>
      */
     @NameInMap("ErrorMsg")
     public String errorMsg;
 
     /**
+     * <p>The unique identifier of the request.</p>
+     * 
      * <strong>example:</strong>
      * <p>260E4F99-983D-1919-834C-5C42E98E5B2B</p>
      */
@@ -29,6 +38,8 @@ public class CreateAndPayResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>Indicates whether the request was successful.</p>
+     * 
      * <strong>example:</strong>
      * <p>true</p>
      */
@@ -36,6 +47,8 @@ public class CreateAndPayResponseBody extends TeaModel {
     public Boolean success;
 
     /**
+     * <p>TracerId</p>
+     * 
      * <strong>example:</strong>
      * <p>TracerId</p>
      */
@@ -97,6 +110,8 @@ public class CreateAndPayResponseBody extends TeaModel {
 
     public static class CreateAndPayResponseBodyData extends TeaModel {
         /**
+         * <p>The sales order number.</p>
+         * 
          * <strong>example:</strong>
          * <p>SO202606290001</p>
          */
@@ -104,6 +119,8 @@ public class CreateAndPayResponseBody extends TeaModel {
         public String orderNo;
 
         /**
+         * <p>TracerId</p>
+         * 
          * <strong>example:</strong>
          * <p>TracerId</p>
          */

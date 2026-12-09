@@ -4,10 +4,15 @@ package com.aliyun.airticketopen20230117.models;
 import com.aliyun.tea.*;
 
 public class TicketCheckRefundResponseBody extends TeaModel {
+    /**
+     * <p>The response data.</p>
+     */
     @NameInMap("Data")
     public TicketCheckRefundResponseBodyData data;
 
     /**
+     * <p>The error code.</p>
+     * 
      * <strong>example:</strong>
      * <p>DistributorOrderIdInvalid</p>
      */
@@ -15,13 +20,17 @@ public class TicketCheckRefundResponseBody extends TeaModel {
     public String errorCode;
 
     /**
+     * <p>The error message.</p>
+     * 
      * <strong>example:</strong>
-     * <p>分销商订单号不合法</p>
+     * <p>Invalid distributor order ID</p>
      */
     @NameInMap("ErrorMsg")
     public String errorMsg;
 
     /**
+     * <p>The request ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>51593418-8C73-5E47-8BA8-3F1D4A00CC0B</p>
      */
@@ -29,6 +38,8 @@ public class TicketCheckRefundResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>Indicates whether the request was successful.</p>
+     * 
      * <strong>example:</strong>
      * <p>true</p>
      */
@@ -82,6 +93,8 @@ public class TicketCheckRefundResponseBody extends TeaModel {
 
     public static class TicketCheckRefundResponseBodyDataRefundAmount extends TeaModel {
         /**
+         * <p>The amount in the smallest unit of the currency.</p>
+         * 
          * <strong>example:</strong>
          * <p>10000</p>
          */
@@ -89,6 +102,8 @@ public class TicketCheckRefundResponseBody extends TeaModel {
         public Long amount;
 
         /**
+         * <p>The currency code, such as USD or CNY.</p>
+         * 
          * <strong>example:</strong>
          * <p>USD</p>
          */
@@ -120,6 +135,8 @@ public class TicketCheckRefundResponseBody extends TeaModel {
 
     public static class TicketCheckRefundResponseBodyDataRefundRuleRefundStageRulesFrom extends TeaModel {
         /**
+         * <p>The anchor type. Valid values: 1: fixed time. 2: selected travel date. 3: ticket issuance time. 4: expiration date.</p>
+         * 
          * <strong>example:</strong>
          * <p>1</p>
          */
@@ -127,6 +144,8 @@ public class TicketCheckRefundResponseBody extends TeaModel {
         public Integer anchor;
 
         /**
+         * <p>The fixed time. Required when anchor is set to 1. Format: yyyy-MM-dd.</p>
+         * 
          * <strong>example:</strong>
          * <p>2026-01-01</p>
          */
@@ -134,6 +153,8 @@ public class TicketCheckRefundResponseBody extends TeaModel {
         public String fixedTime;
 
         /**
+         * <p>The time of day on the offset date, in HH:MM format.</p>
+         * 
          * <strong>example:</strong>
          * <p>18:00</p>
          */
@@ -141,6 +162,8 @@ public class TicketCheckRefundResponseBody extends TeaModel {
         public String offsetDayOfTime;
 
         /**
+         * <p>The offset unit. An empty value indicates no offset. Valid values: 1: days. 2: hours. 3: minutes.</p>
+         * 
          * <strong>example:</strong>
          * <p>1</p>
          */
@@ -148,6 +171,8 @@ public class TicketCheckRefundResponseBody extends TeaModel {
         public Integer offsetUnit;
 
         /**
+         * <p>The offset value.</p>
+         * 
          * <strong>example:</strong>
          * <p>1</p>
          */
@@ -203,6 +228,8 @@ public class TicketCheckRefundResponseBody extends TeaModel {
 
     public static class TicketCheckRefundResponseBodyDataRefundRuleRefundStageRulesTo extends TeaModel {
         /**
+         * <p>The anchor type. Valid values: 1: fixed time. 2: selected travel date. 3: ticket issuance time. 4: expiration date.</p>
+         * 
          * <strong>example:</strong>
          * <p>1</p>
          */
@@ -210,6 +237,8 @@ public class TicketCheckRefundResponseBody extends TeaModel {
         public Integer anchor;
 
         /**
+         * <p>The fixed time. Required when anchor is set to 1. Format: yyyy-MM-dd.</p>
+         * 
          * <strong>example:</strong>
          * <p>2026-01-01</p>
          */
@@ -217,6 +246,8 @@ public class TicketCheckRefundResponseBody extends TeaModel {
         public String fixedTime;
 
         /**
+         * <p>The time of day on the offset date, in HH:MM format.</p>
+         * 
          * <strong>example:</strong>
          * <p>18:00</p>
          */
@@ -224,6 +255,8 @@ public class TicketCheckRefundResponseBody extends TeaModel {
         public String offsetDayOfTime;
 
         /**
+         * <p>The offset unit. An empty value indicates no offset. Valid values: 1: days. 2: hours. 3: minutes.</p>
+         * 
          * <strong>example:</strong>
          * <p>1</p>
          */
@@ -231,6 +264,8 @@ public class TicketCheckRefundResponseBody extends TeaModel {
         public Integer offsetUnit;
 
         /**
+         * <p>The offset value.</p>
+         * 
          * <strong>example:</strong>
          * <p>1</p>
          */
@@ -286,6 +321,8 @@ public class TicketCheckRefundResponseBody extends TeaModel {
 
     public static class TicketCheckRefundResponseBodyDataRefundRuleRefundStageRules extends TeaModel {
         /**
+         * <p>The service fee value. The meaning of this field depends on the value of feeType.</p>
+         * 
          * <strong>example:</strong>
          * <p>10000</p>
          */
@@ -293,6 +330,8 @@ public class TicketCheckRefundResponseBody extends TeaModel {
         public Double fee;
 
         /**
+         * <p>The billing basis. Valid values: 1: per ticket. 2: per order.</p>
+         * 
          * <strong>example:</strong>
          * <p>1</p>
          */
@@ -300,15 +339,23 @@ public class TicketCheckRefundResponseBody extends TeaModel {
         public Integer feeBase;
 
         /**
+         * <p>The type of refund service fee. Valid values: 1: percentage. 2: fixed amount.</p>
+         * 
          * <strong>example:</strong>
          * <p>1</p>
          */
         @NameInMap("FeeType")
         public Integer feeType;
 
+        /**
+         * <p>The start time of the tier. A null value indicates no restriction.</p>
+         */
         @NameInMap("From")
         public TicketCheckRefundResponseBodyDataRefundRuleRefundStageRulesFrom from;
 
+        /**
+         * <p>The end time of the tier. A null value indicates no restriction.</p>
+         */
         @NameInMap("To")
         public TicketCheckRefundResponseBodyDataRefundRuleRefundStageRulesTo to;
 
@@ -360,10 +407,15 @@ public class TicketCheckRefundResponseBody extends TeaModel {
     }
 
     public static class TicketCheckRefundResponseBodyDataRefundRule extends TeaModel {
+        /**
+         * <p>The tiered refund rules.</p>
+         */
         @NameInMap("RefundStageRules")
         public java.util.List<TicketCheckRefundResponseBodyDataRefundRuleRefundStageRules> refundStageRules;
 
         /**
+         * <p>The refund type. Valid values: 1: refundable at any time. 2: conditionally refundable. 3: non-refundable.</p>
+         * 
          * <strong>example:</strong>
          * <p>2</p>
          */
@@ -395,15 +447,23 @@ public class TicketCheckRefundResponseBody extends TeaModel {
 
     public static class TicketCheckRefundResponseBodyData extends TeaModel {
         /**
+         * <p>Indicates whether the order is eligible for a refund.</p>
+         * 
          * <strong>example:</strong>
          * <p>true</p>
          */
         @NameInMap("CanRefund")
         public Boolean canRefund;
 
+        /**
+         * <p>The amount eligible for refund.</p>
+         */
         @NameInMap("RefundAmount")
         public TicketCheckRefundResponseBodyDataRefundAmount refundAmount;
 
+        /**
+         * <p>The refund rule.</p>
+         */
         @NameInMap("RefundRule")
         public TicketCheckRefundResponseBodyDataRefundRule refundRule;
 

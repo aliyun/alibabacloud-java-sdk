@@ -4,10 +4,15 @@ package com.aliyun.airticketopen20230117.models;
 import com.aliyun.tea.*;
 
 public class TicketQueryShelfResponseBody extends TeaModel {
+    /**
+     * <p>The data.</p>
+     */
     @NameInMap("Data")
     public TicketQueryShelfResponseBodyData data;
 
     /**
+     * <p>The error code.</p>
+     * 
      * <strong>example:</strong>
      * <p>ScenicIdInvalid</p>
      */
@@ -15,13 +20,17 @@ public class TicketQueryShelfResponseBody extends TeaModel {
     public String errorCode;
 
     /**
+     * <p>The error message.</p>
+     * 
      * <strong>example:</strong>
-     * <p>ScenicId不合法</p>
+     * <p>Invalid ScenicId</p>
      */
     @NameInMap("ErrorMsg")
     public String errorMsg;
 
     /**
+     * <p>The request ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>51593418-8C73-5E47-8BA8-3F1D4A00CC0B</p>
      */
@@ -29,6 +38,8 @@ public class TicketQueryShelfResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>Indicates whether the request is successful.</p>
+     * 
      * <strong>example:</strong>
      * <p>true</p>
      */
@@ -82,6 +93,8 @@ public class TicketQueryShelfResponseBody extends TeaModel {
 
     public static class TicketQueryShelfResponseBodyDataShelvesTabsCells extends TeaModel {
         /**
+         * <p>The standard product unit (SPU) ID of the charge item.</p>
+         * 
          * <strong>example:</strong>
          * <p>3507</p>
          */
@@ -89,6 +102,8 @@ public class TicketQueryShelfResponseBody extends TeaModel {
         public Long spuId;
 
         /**
+         * <p>The ticket type ID.</p>
+         * 
          * <strong>example:</strong>
          * <p>60484007</p>
          */
@@ -119,10 +134,15 @@ public class TicketQueryShelfResponseBody extends TeaModel {
     }
 
     public static class TicketQueryShelfResponseBodyDataShelvesTabs extends TeaModel {
+        /**
+         * <p>The shelf cells, which are combinations of SPUs and ticket types.</p>
+         */
         @NameInMap("Cells")
         public java.util.List<TicketQueryShelfResponseBodyDataShelvesTabsCells> cells;
 
         /**
+         * <p>The tab index.</p>
+         * 
          * <strong>example:</strong>
          * <p>1</p>
          */
@@ -130,8 +150,10 @@ public class TicketQueryShelfResponseBody extends TeaModel {
         public Integer tabIndex;
 
         /**
+         * <p>The tab name.</p>
+         * 
          * <strong>example:</strong>
-         * <p>景点门票</p>
+         * <p>Attraction ticket</p>
          */
         @NameInMap("TabName")
         public String tabName;
@@ -169,6 +191,8 @@ public class TicketQueryShelfResponseBody extends TeaModel {
 
     public static class TicketQueryShelfResponseBodyDataShelves extends TeaModel {
         /**
+         * <p>The shelf ID.</p>
+         * 
          * <strong>example:</strong>
          * <p>1951890</p>
          */
@@ -176,6 +200,8 @@ public class TicketQueryShelfResponseBody extends TeaModel {
         public Long shelfId;
 
         /**
+         * <p>The shelf index.</p>
+         * 
          * <strong>example:</strong>
          * <p>0</p>
          */
@@ -183,12 +209,17 @@ public class TicketQueryShelfResponseBody extends TeaModel {
         public Integer shelfIndex;
 
         /**
+         * <p>The shelf name.</p>
+         * 
          * <strong>example:</strong>
-         * <p>1日门票</p>
+         * <p>1-day ticket</p>
          */
         @NameInMap("ShelfName")
         public String shelfName;
 
+        /**
+         * <p>The shelf tabs.</p>
+         */
         @NameInMap("Tabs")
         public java.util.List<TicketQueryShelfResponseBodyDataShelvesTabs> tabs;
 
@@ -232,6 +263,9 @@ public class TicketQueryShelfResponseBody extends TeaModel {
     }
 
     public static class TicketQueryShelfResponseBodyData extends TeaModel {
+        /**
+         * <p>The shelves.</p>
+         */
         @NameInMap("Shelves")
         public java.util.List<TicketQueryShelfResponseBodyDataShelves> shelves;
 

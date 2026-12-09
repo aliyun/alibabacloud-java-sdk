@@ -4,10 +4,15 @@ package com.aliyun.airticketopen20230117.models;
 import com.aliyun.tea.*;
 
 public class TicketQueryPriceStockResponseBody extends TeaModel {
+    /**
+     * <p>The data.</p>
+     */
     @NameInMap("Data")
     public TicketQueryPriceStockResponseBodyData data;
 
     /**
+     * <p>The error code.</p>
+     * 
      * <strong>example:</strong>
      * <p>ScenicIdInvalid</p>
      */
@@ -15,13 +20,17 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
     public String errorCode;
 
     /**
+     * <p>The error message.</p>
+     * 
      * <strong>example:</strong>
-     * <p>ScenicId不合法</p>
+     * <p>Invalid ScenicId</p>
      */
     @NameInMap("ErrorMsg")
     public String errorMsg;
 
     /**
+     * <p>The request ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>51593418-8C73-5E47-8BA8-3F1D4A00CC0B</p>
      */
@@ -29,6 +38,8 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>Indicates whether the request is successful.</p>
+     * 
      * <strong>example:</strong>
      * <p>true</p>
      */
@@ -82,6 +93,8 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
 
     public static class TicketQueryPriceStockResponseBodyDataCalendarPriceStocksDistributionPrice extends TeaModel {
         /**
+         * <p>The amount in the smallest unit of the currency.</p>
+         * 
          * <strong>example:</strong>
          * <p>10000</p>
          */
@@ -89,6 +102,8 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
         public Long amount;
 
         /**
+         * <p>The currency code, such as USD or CNY.</p>
+         * 
          * <strong>example:</strong>
          * <p>USD</p>
          */
@@ -120,6 +135,8 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
 
     public static class TicketQueryPriceStockResponseBodyDataCalendarPriceStocksMarketPrice extends TeaModel {
         /**
+         * <p>The amount in the smallest unit of the currency.</p>
+         * 
          * <strong>example:</strong>
          * <p>10000</p>
          */
@@ -127,6 +144,8 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
         public Long amount;
 
         /**
+         * <p>The currency code, such as USD or CNY.</p>
+         * 
          * <strong>example:</strong>
          * <p>USD</p>
          */
@@ -158,6 +177,8 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
 
     public static class TicketQueryPriceStockResponseBodyDataCalendarPriceStocksSuggestedPrice extends TeaModel {
         /**
+         * <p>The amount in the smallest unit of the currency.</p>
+         * 
          * <strong>example:</strong>
          * <p>10000</p>
          */
@@ -165,6 +186,8 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
         public Long amount;
 
         /**
+         * <p>The currency code, such as USD or CNY.</p>
+         * 
          * <strong>example:</strong>
          * <p>USD</p>
          */
@@ -196,25 +219,38 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
 
     public static class TicketQueryPriceStockResponseBodyDataCalendarPriceStocks extends TeaModel {
         /**
+         * <p>The date. Format: yyyy-MM-dd.</p>
+         * 
          * <strong>example:</strong>
          * <p>2026-10-01</p>
          */
         @NameInMap("Date")
         public String date;
 
+        /**
+         * <p>The distribution price.</p>
+         */
         @NameInMap("DistributionPrice")
         public TicketQueryPriceStockResponseBodyDataCalendarPriceStocksDistributionPrice distributionPrice;
 
+        /**
+         * <p>The market price.</p>
+         */
         @NameInMap("MarketPrice")
         public TicketQueryPriceStockResponseBodyDataCalendarPriceStocksMarketPrice marketPrice;
 
         /**
+         * <p>The inventory quantity.</p>
+         * 
          * <strong>example:</strong>
          * <p>100</p>
          */
         @NameInMap("Stock")
         public Long stock;
 
+        /**
+         * <p>The suggested retail price.</p>
+         */
         @NameInMap("SuggestedPrice")
         public TicketQueryPriceStockResponseBodyDataCalendarPriceStocksSuggestedPrice suggestedPrice;
 
@@ -267,6 +303,8 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
 
     public static class TicketQueryPriceStockResponseBodyDataNormalPriceStockDistributionPrice extends TeaModel {
         /**
+         * <p>The amount in the smallest unit of the currency.</p>
+         * 
          * <strong>example:</strong>
          * <p>10000</p>
          */
@@ -274,6 +312,8 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
         public Long amount;
 
         /**
+         * <p>The currency code, such as USD or CNY.</p>
+         * 
          * <strong>example:</strong>
          * <p>USD</p>
          */
@@ -305,6 +345,8 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
 
     public static class TicketQueryPriceStockResponseBodyDataNormalPriceStockMarketPrice extends TeaModel {
         /**
+         * <p>The amount in the smallest unit of the currency.</p>
+         * 
          * <strong>example:</strong>
          * <p>10000</p>
          */
@@ -312,6 +354,8 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
         public Long amount;
 
         /**
+         * <p>The currency code, such as USD or CNY.</p>
+         * 
          * <strong>example:</strong>
          * <p>USD</p>
          */
@@ -343,6 +387,8 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
 
     public static class TicketQueryPriceStockResponseBodyDataNormalPriceStockSuggestedPrice extends TeaModel {
         /**
+         * <p>The amount in the smallest unit of the currency.</p>
+         * 
          * <strong>example:</strong>
          * <p>10000</p>
          */
@@ -350,6 +396,8 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
         public Long amount;
 
         /**
+         * <p>The currency code, such as USD or CNY.</p>
+         * 
          * <strong>example:</strong>
          * <p>USD</p>
          */
@@ -380,19 +428,30 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
     }
 
     public static class TicketQueryPriceStockResponseBodyDataNormalPriceStock extends TeaModel {
+        /**
+         * <p>The distribution price.</p>
+         */
         @NameInMap("DistributionPrice")
         public TicketQueryPriceStockResponseBodyDataNormalPriceStockDistributionPrice distributionPrice;
 
+        /**
+         * <p>The market price.</p>
+         */
         @NameInMap("MarketPrice")
         public TicketQueryPriceStockResponseBodyDataNormalPriceStockMarketPrice marketPrice;
 
         /**
+         * <p>The inventory quantity.</p>
+         * 
          * <strong>example:</strong>
          * <p>100</p>
          */
         @NameInMap("Stock")
         public Long stock;
 
+        /**
+         * <p>The suggested selling price.</p>
+         */
         @NameInMap("SuggestedPrice")
         public TicketQueryPriceStockResponseBodyDataNormalPriceStockSuggestedPrice suggestedPrice;
 
@@ -436,13 +495,21 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
     }
 
     public static class TicketQueryPriceStockResponseBodyData extends TeaModel {
+        /**
+         * <p>The calendar inventory pricing information.</p>
+         */
         @NameInMap("CalendarPriceStocks")
         public java.util.List<TicketQueryPriceStockResponseBodyDataCalendarPriceStocks> calendarPriceStocks;
 
+        /**
+         * <p>The regular inventory pricing information.</p>
+         */
         @NameInMap("NormalPriceStock")
         public TicketQueryPriceStockResponseBodyDataNormalPriceStock normalPriceStock;
 
         /**
+         * <p>The product ID.</p>
+         * 
          * <strong>example:</strong>
          * <p>123456</p>
          */
@@ -450,6 +517,8 @@ public class TicketQueryPriceStockResponseBody extends TeaModel {
         public String productId;
 
         /**
+         * <p>The inventory type.</p>
+         * 
          * <strong>example:</strong>
          * <p>1</p>
          */

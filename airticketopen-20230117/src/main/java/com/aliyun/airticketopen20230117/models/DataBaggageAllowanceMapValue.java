@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DataBaggageAllowanceMapValue extends TeaModel {
     /**
-     * <p>托运行李件数</p>
+     * <p>The number of checked baggage pieces.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class DataBaggageAllowanceMapValue extends TeaModel {
     public Integer baggageAmount;
 
     /**
-     * <p>托运行李重量</p>
+     * <p>The weight of checked baggage.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -23,7 +23,7 @@ public class DataBaggageAllowanceMapValue extends TeaModel {
     public Integer baggageWeight;
 
     /**
-     * <p>托运行李重量单位</p>
+     * <p>The unit of the weight of checked baggage.</p>
      * 
      * <strong>example:</strong>
      * <p>KG</p>
@@ -32,7 +32,7 @@ public class DataBaggageAllowanceMapValue extends TeaModel {
     public String baggageWeightUnit;
 
     /**
-     * <p>是否所有托运行李重量</p>
+     * <p>Indicates whether the weight applies to all checked baggage.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -41,7 +41,7 @@ public class DataBaggageAllowanceMapValue extends TeaModel {
     public Boolean isAllWeight;
 
     /**
-     * <p>手提行李件数</p>
+     * <p>The number of carry-on baggage pieces.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -50,7 +50,7 @@ public class DataBaggageAllowanceMapValue extends TeaModel {
     public Integer carryOnAmount;
 
     /**
-     * <p>手提行李重量</p>
+     * <p>The weight of carry-on baggage.</p>
      * 
      * <strong>example:</strong>
      * <p>5</p>
@@ -59,7 +59,7 @@ public class DataBaggageAllowanceMapValue extends TeaModel {
     public Integer carryOnWeight;
 
     /**
-     * <p>手提行李重量单位</p>
+     * <p>The unit of the weight of carry-on baggage.</p>
      * 
      * <strong>example:</strong>
      * <p>KG</p>
@@ -68,7 +68,7 @@ public class DataBaggageAllowanceMapValue extends TeaModel {
     public String carryOnWeightUnit;
 
     /**
-     * <p>是否所有手提行李重量</p>
+     * <p>Indicates whether the weight applies to all carry-on baggage.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

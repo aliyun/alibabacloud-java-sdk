@@ -5,6 +5,7 @@ import com.aliyun.tea.*;
 
 public class BatchGetHotelDetailRequest extends TeaModel {
     /**
+     * <p>The ID of the distributor account.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -14,6 +15,8 @@ public class BatchGetHotelDetailRequest extends TeaModel {
     public Long accountNo;
 
     /**
+     * <p>The language, such as en or zh.</p>
+     * 
      * <strong>example:</strong>
      * <p>en</p>
      */
@@ -21,6 +24,7 @@ public class BatchGetHotelDetailRequest extends TeaModel {
     public String language;
 
     /**
+     * <p>The list of standard hotel IDs. You can specify a maximum of 100 IDs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -30,6 +34,8 @@ public class BatchGetHotelDetailRequest extends TeaModel {
     public java.util.List<String> standardHotelIds;
 
     /**
+     * <p>TraceId</p>
+     * 
      * <strong>example:</strong>
      * <p>TraceId</p>
      */

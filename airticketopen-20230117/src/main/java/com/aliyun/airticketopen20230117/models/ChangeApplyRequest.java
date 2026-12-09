@@ -202,7 +202,7 @@ public class ChangeApplyRequest extends TeaModel {
         public String arriveTerminal;
 
         /**
-         * <p>(该属性废弃)航班到达日期时间，utc时间戳</p>
+         * <p>(Deprecated) The arrival date and time of the flight. The value is a UTC timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1677232999000</p>
@@ -211,7 +211,7 @@ public class ChangeApplyRequest extends TeaModel {
         public Long arriveTime;
 
         /**
-         * <p>(必填参数)航班到达日期时间，航班的旅行时间，格式：yyyy-MM-dd HH:mm:ss</p>
+         * <p>(Required) The arrival date and time of the flight. Format: yyyy-MM-dd HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-03-20 12:30:00</p>
@@ -271,7 +271,7 @@ public class ChangeApplyRequest extends TeaModel {
         public String departureTerminal;
 
         /**
-         * <p>(该属性废弃)航班起飞日期，utc时间戳</p>
+         * <p>(Deprecated) The departure date of the flight. The value is a UTC timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1677232998000</p>
@@ -280,7 +280,7 @@ public class ChangeApplyRequest extends TeaModel {
         public Long departureTime;
 
         /**
-         * <p>(必填参数)航班起飞日期时间，航班的旅行时间，格式：yyyy-MM-dd HH:mm:ss</p>
+         * <p>(Required) The departure date and time of the flight. Format: yyyy-MM-dd HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-03-20 09:30:00</p>

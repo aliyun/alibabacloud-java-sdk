@@ -5,6 +5,7 @@ import com.aliyun.tea.*;
 
 public class TicketPageQueryScenicRequest extends TeaModel {
     /**
+     * <p>The reseller account number.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -14,6 +15,8 @@ public class TicketPageQueryScenicRequest extends TeaModel {
     public Long accountNo;
 
     /**
+     * <p>The page number.</p>
+     * 
      * <strong>example:</strong>
      * <p>1</p>
      */
@@ -21,6 +24,8 @@ public class TicketPageQueryScenicRequest extends TeaModel {
     public Integer pageNo;
 
     /**
+     * <p>The number of entries per page.</p>
+     * 
      * <strong>example:</strong>
      * <p>10</p>
      */

@@ -4,10 +4,15 @@ package com.aliyun.airticketopen20230117.models;
 import com.aliyun.tea.*;
 
 public class QueryCalendarAvailabilityResponseBody extends TeaModel {
+    /**
+     * <p>The business data.</p>
+     */
     @NameInMap("Data")
     public QueryCalendarAvailabilityResponseBodyData data;
 
     /**
+     * <p>The error code.</p>
+     * 
      * <strong>example:</strong>
      * <p>CityCodeRequired</p>
      */
@@ -15,13 +20,17 @@ public class QueryCalendarAvailabilityResponseBody extends TeaModel {
     public String errorCode;
 
     /**
+     * <p>The error message.</p>
+     * 
      * <strong>example:</strong>
-     * <p>城市编码不能为空</p>
+     * <p>The city code cannot be empty</p>
      */
     @NameInMap("ErrorMsg")
     public String errorMsg;
 
     /**
+     * <p>The unique ID of the request.</p>
+     * 
      * <strong>example:</strong>
      * <p>260E4F99-983D-1919-834C-5C42E98E5B2B</p>
      */
@@ -29,6 +38,8 @@ public class QueryCalendarAvailabilityResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>Indicates whether the request is successful.</p>
+     * 
      * <strong>example:</strong>
      * <p>true</p>
      */
@@ -36,6 +47,8 @@ public class QueryCalendarAvailabilityResponseBody extends TeaModel {
     public Boolean success;
 
     /**
+     * <p>TraceId</p>
+     * 
      * <strong>example:</strong>
      * <p>TraceId</p>
      */
@@ -97,6 +110,8 @@ public class QueryCalendarAvailabilityResponseBody extends TeaModel {
 
     public static class QueryCalendarAvailabilityResponseBodyDataFailedHotels extends TeaModel {
         /**
+         * <p>The error code.</p>
+         * 
          * <strong>example:</strong>
          * <p>HOTEL_NOT_FOUND</p>
          */
@@ -104,13 +119,17 @@ public class QueryCalendarAvailabilityResponseBody extends TeaModel {
         public String errorCode;
 
         /**
+         * <p>The error description.</p>
+         * 
          * <strong>example:</strong>
-         * <p>酒店不存在</p>
+         * <p>The hotel does not exist</p>
          */
         @NameInMap("ErrorMessage")
         public String errorMessage;
 
         /**
+         * <p>The ID of the standard hotel.</p>
+         * 
          * <strong>example:</strong>
          * <p>H001</p>
          */
@@ -149,13 +168,21 @@ public class QueryCalendarAvailabilityResponseBody extends TeaModel {
     }
 
     public static class QueryCalendarAvailabilityResponseBodyData extends TeaModel {
+        /**
+         * <p>The list of failed hotels in partial success mode.</p>
+         */
         @NameInMap("FailedHotels")
         public java.util.List<QueryCalendarAvailabilityResponseBodyDataFailedHotels> failedHotels;
 
+        /**
+         * <p>The calendar rates grouped by standard hotel ID.</p>
+         */
         @NameInMap("Hotels")
         public java.util.Map<String, java.util.List<DataHotelsValue>> hotels;
 
         /**
+         * <p>TraceId</p>
+         * 
          * <strong>example:</strong>
          * <p>TraceId</p>
          */
