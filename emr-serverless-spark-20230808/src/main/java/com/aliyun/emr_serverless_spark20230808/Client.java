@@ -1287,6 +1287,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Creates a queue in a specified workspace. You can use resourceSpec.exclusive and resourceSpec.minCu to declare exclusivity and reserved capacity for a CPU sub-queue.</p>
+     * 
      * <b>summary</b> : 
      * <p>Creates a workspace queue.</p>
      * 
@@ -1359,6 +1362,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Creates a queue in a specified workspace. You can use resourceSpec.exclusive and resourceSpec.minCu to declare exclusivity and reserved capacity for a CPU sub-queue.</p>
+     * 
      * <b>summary</b> : 
      * <p>Creates a workspace queue.</p>
      * 
@@ -1675,6 +1681,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Modifies the queue of a specified workspace. Submit only the fields that need to be changed. Unsubmitted exclusive-related fields retain their original values.</p>
+     * 
      * <b>summary</b> : 
      * <p>Modifies a workspace queue.</p>
      * 
@@ -1739,6 +1748,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Modifies the queue of a specified workspace. Submit only the fields that need to be changed. Unsubmitted exclusive-related fields retain their original values.</p>
+     * 
      * <b>summary</b> : 
      * <p>Modifies a workspace queue.</p>
      * 
@@ -4036,8 +4048,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Queries the list of queues in a specified workspace and returns the exclusive flag and resource specifications of the queues.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Queries the queues in a workspace.</p>
+     * <p>Queries the list of queues in a workspace.</p>
      * 
      * @param request ListWorkspaceQueuesRequest
      * @param headers map
@@ -4074,8 +4089,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Queries the list of queues in a specified workspace and returns the exclusive flag and resource specifications of the queues.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Queries the queues in a workspace.</p>
+     * <p>Queries the list of queues in a workspace.</p>
      * 
      * @param request ListWorkspaceQueuesRequest
      * @return ListWorkspaceQueuesResponse

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListWorkspaceQueuesResponseBody extends TeaModel {
     /**
-     * <p>The maximum number of records to return per request.</p>
+     * <p>The maximum number of records returned per request.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -29,7 +29,7 @@ public class ListWorkspaceQueuesResponseBody extends TeaModel {
     public java.util.List<ListWorkspaceQueuesResponseBodyQueues> queues;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>DD6B1B2A-5837-5237-ABE4-FF0C8944****</p>
@@ -102,7 +102,7 @@ public class ListWorkspaceQueuesResponseBody extends TeaModel {
         public String actionArn;
 
         /**
-         * <p>The permission name.</p>
+         * <p>The name of the permission.</p>
          * 
          * <strong>example:</strong>
          * <p>view</p>
@@ -123,7 +123,7 @@ public class ListWorkspaceQueuesResponseBody extends TeaModel {
          * <p>The description of the action.</p>
          * 
          * <strong>example:</strong>
-         * <p>Directory traversal and file browsing</p>
+         * <p>File directory traversal and file browsing</p>
          */
         @NameInMap("description")
         public String description;
@@ -132,7 +132,7 @@ public class ListWorkspaceQueuesResponseBody extends TeaModel {
          * <p>The display name of the permission.</p>
          * 
          * <strong>example:</strong>
-         * <p>Directory traversal and file browsing</p>
+         * <p>File directory traversal and file browsing</p>
          */
         @NameInMap("displayName")
         public String displayName;
@@ -201,7 +201,7 @@ public class ListWorkspaceQueuesResponseBody extends TeaModel {
         public Long createTime;
 
         /**
-         * <p>The UID of the creator.</p>
+         * <p>The UID of the user who created the queue.</p>
          * 
          * <strong>example:</strong>
          * <p>237109</p>
@@ -223,6 +223,12 @@ public class ListWorkspaceQueuesResponseBody extends TeaModel {
          */
         @NameInMap("environments")
         public java.util.List<String> environments;
+
+        /**
+         * <p>Specifies whether the queue is exclusive. The value is true if the user has declared exclusivity and minResource.cpu is greater than or equal to 1. Otherwise, the value is false. Existing queues created before version 1.23.1 do not have exclusivity declarations and always return false. The actual reserved capacity is subject to minResource.cpu.</p>
+         */
+        @NameInMap("exclusive")
+        public Boolean exclusive;
 
         /**
          * <p>The number of GPU machines.</p>
@@ -289,7 +295,7 @@ public class ListWorkspaceQueuesResponseBody extends TeaModel {
         public Boolean preheat;
 
         /**
-         * <p>The queue label.</p>
+         * <p>The labels of the queue.</p>
          * 
          * <strong>example:</strong>
          * <p>dev_queue</p>
@@ -298,7 +304,7 @@ public class ListWorkspaceQueuesResponseBody extends TeaModel {
         public String properties;
 
         /**
-         * <p>The queue category, such as CPU or GPU.</p>
+         * <p>The category of the queue, such as CPU or GPU.</p>
          * 
          * <strong>example:</strong>
          * <p>CPU</p>
@@ -307,7 +313,7 @@ public class ListWorkspaceQueuesResponseBody extends TeaModel {
         public String queueCategory;
 
         /**
-         * <p>The queue name.</p>
+         * <p>The name of the queue.</p>
          * 
          * <strong>example:</strong>
          * <p>dev_queue</p>
@@ -316,7 +322,7 @@ public class ListWorkspaceQueuesResponseBody extends TeaModel {
         public String queueName;
 
         /**
-         * <p>The queue architecture.</p>
+         * <p>The architecture of the queue.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;arch&quot;: &quot;x86&quot;}</p>
@@ -325,7 +331,7 @@ public class ListWorkspaceQueuesResponseBody extends TeaModel {
         public String queueScope;
 
         /**
-         * <p>The queue status.</p>
+         * <p>The status of the queue.</p>
          * 
          * <strong>example:</strong>
          * <p>RUNNING</p>
@@ -334,7 +340,7 @@ public class ListWorkspaceQueuesResponseBody extends TeaModel {
         public String queueStatus;
 
         /**
-         * <p>The queue type. Valid values:</p>
+         * <p>The type of the queue. Valid values:</p>
          * <ul>
          * <li>instance: single task type</li>
          * <li>instanceChildren: parent task type</li>
@@ -416,6 +422,14 @@ public class ListWorkspaceQueuesResponseBody extends TeaModel {
         }
         public java.util.List<String> getEnvironments() {
             return this.environments;
+        }
+
+        public ListWorkspaceQueuesResponseBodyQueues setExclusive(Boolean exclusive) {
+            this.exclusive = exclusive;
+            return this;
+        }
+        public Boolean getExclusive() {
+            return this.exclusive;
         }
 
         public ListWorkspaceQueuesResponseBodyQueues setGpuMachineNum(Integer gpuMachineNum) {

@@ -4,12 +4,30 @@ package com.aliyun.emr_serverless_spark20230808.models;
 import com.aliyun.tea.*;
 
 public class StartProcessInstanceRequest extends TeaModel {
+    /**
+     * <p>The trigger method of the workflow.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>BACKFILL</p>
+     */
     @NameInMap("action")
     public String action;
 
+    /**
+     * <p>The remarks.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>back fill test</p>
+     */
     @NameInMap("comments")
     public String comments;
 
+    /**
+     * <p>The email address for receiving alert notifications.</p>
+     * 
+     * <strong>example:</strong>
+     * <p><a href="mailto:ops@example.com">ops@example.com</a></p>
+     */
     @NameInMap("email")
     public String email;
 
@@ -22,6 +40,12 @@ public class StartProcessInstanceRequest extends TeaModel {
     @NameInMap("expectedParallelismNumber")
     public Integer expectedParallelismNumber;
 
+    /**
+     * <p>The business time range for data backfill.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>2026-12-01 00:00:00,2026-12-03 23:59:59</p>
+     */
     @NameInMap("interval")
     public String interval;
 
@@ -64,7 +88,7 @@ public class StartProcessInstanceRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The execution policy.</p>
+     * <p>The execution strategy.</p>
      * 
      * <strong>example:</strong>
      * <p>RUN_MODE_PARALLEL</p>
