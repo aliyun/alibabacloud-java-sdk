@@ -205,6 +205,64 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Creates a firewall policy.</p>
+     * 
+     * @param tmpReq CreateFirewallPolicyRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateFirewallPolicyResponse
+     */
+    public CreateFirewallPolicyResponse createFirewallPolicyWithOptions(CreateFirewallPolicyRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        CreateFirewallPolicyShrinkRequest request = new CreateFirewallPolicyShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.firewallRules)) {
+            request.firewallRulesShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.firewallRules, "FirewallRules", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.description)) {
+            query.put("Description", request.description);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.firewallRulesShrink)) {
+            query.put("FirewallRules", request.firewallRulesShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.name)) {
+            query.put("Name", request.name);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateFirewallPolicy"),
+            new TeaPair("version", "2023-07-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateFirewallPolicyResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Creates a firewall policy.</p>
+     * 
+     * @param request CreateFirewallPolicyRequest
+     * @return CreateFirewallPolicyResponse
+     */
+    public CreateFirewallPolicyResponse createFirewallPolicy(CreateFirewallPolicyRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.createFirewallPolicyWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Creates an E-HPC Instant job.</p>
      * 
      * @param tmpReq CreateJobRequest
@@ -422,6 +480,110 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Creates a scheduling policy.</p>
+     * 
+     * @param request CreateSchedulingPolicyRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateSchedulingPolicyResponse
+     */
+    public CreateSchedulingPolicyResponse createSchedulingPolicyWithOptions(CreateSchedulingPolicyRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.allocationPolicy)) {
+            query.put("AllocationPolicy", request.allocationPolicy);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.name)) {
+            query.put("Name", request.name);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.timeOut)) {
+            query.put("TimeOut", request.timeOut);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateSchedulingPolicy"),
+            new TeaPair("version", "2023-07-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateSchedulingPolicyResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Creates a scheduling policy.</p>
+     * 
+     * @param request CreateSchedulingPolicyRequest
+     * @return CreateSchedulingPolicyResponse
+     */
+    public CreateSchedulingPolicyResponse createSchedulingPolicy(CreateSchedulingPolicyRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.createSchedulingPolicyWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Creates network connectivity.</p>
+     * 
+     * @param request CreateVpcConnectionRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateVpcConnectionResponse
+     */
+    public CreateVpcConnectionResponse createVpcConnectionWithOptions(CreateVpcConnectionRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.description)) {
+            query.put("Description", request.description);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.name)) {
+            query.put("Name", request.name);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.vpcId)) {
+            query.put("VpcId", request.vpcId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateVpcConnection"),
+            new TeaPair("version", "2023-07-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateVpcConnectionResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Creates network connectivity.</p>
+     * 
+     * @param request CreateVpcConnectionRequest
+     * @return CreateVpcConnectionResponse
+     */
+    public CreateVpcConnectionResponse createVpcConnection(CreateVpcConnectionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.createVpcConnectionWithOptions(request, runtime);
+    }
+
+    /**
      * <b>description</b> :
      * <p><em>Make sure that you fully understand E-HPC Instnat billing methods and <a href="https://help.aliyun.com/zh/e-hpc/e-hpc-instant/product-overview/billing-overview?spm=a2c4g.11186623.help-menu-57664.d_0_2_0.5fdd28422y6UvO">prices</a>.</em>*
      * This operation stops all Instant jobs that are managed by ActionPlanId.</p>
@@ -471,6 +633,50 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public DeleteActionPlanResponse deleteActionPlan(DeleteActionPlanRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.deleteActionPlanWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Deletes a firewall policy.</p>
+     * 
+     * @param request DeleteFirewallPolicyRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteFirewallPolicyResponse
+     */
+    public DeleteFirewallPolicyResponse deleteFirewallPolicyWithOptions(DeleteFirewallPolicyRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.firewallPolicyId)) {
+            query.put("FirewallPolicyId", request.firewallPolicyId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteFirewallPolicy"),
+            new TeaPair("version", "2023-07-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteFirewallPolicyResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Deletes a firewall policy.</p>
+     * 
+     * @param request DeleteFirewallPolicyRequest
+     * @return DeleteFirewallPolicyResponse
+     */
+    public DeleteFirewallPolicyResponse deleteFirewallPolicy(DeleteFirewallPolicyRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.deleteFirewallPolicyWithOptions(request, runtime);
     }
 
     /**
@@ -675,6 +881,138 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Deletes a scheduling policy.</p>
+     * 
+     * @param request DeleteSchedulingPolicyRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteSchedulingPolicyResponse
+     */
+    public DeleteSchedulingPolicyResponse deleteSchedulingPolicyWithOptions(DeleteSchedulingPolicyRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.schedulingPolicyId)) {
+            query.put("SchedulingPolicyId", request.schedulingPolicyId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteSchedulingPolicy"),
+            new TeaPair("version", "2023-07-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteSchedulingPolicyResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Deletes a scheduling policy.</p>
+     * 
+     * @param request DeleteSchedulingPolicyRequest
+     * @return DeleteSchedulingPolicyResponse
+     */
+    public DeleteSchedulingPolicyResponse deleteSchedulingPolicy(DeleteSchedulingPolicyRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.deleteSchedulingPolicyWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Deletes network connectivity.</p>
+     * 
+     * @param request DeleteVpcConnectionRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteVpcConnectionResponse
+     */
+    public DeleteVpcConnectionResponse deleteVpcConnectionWithOptions(DeleteVpcConnectionRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.vpcConnectionId)) {
+            query.put("VpcConnectionId", request.vpcConnectionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteVpcConnection"),
+            new TeaPair("version", "2023-07-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteVpcConnectionResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Deletes network connectivity.</p>
+     * 
+     * @param request DeleteVpcConnectionRequest
+     * @return DeleteVpcConnectionResponse
+     */
+    public DeleteVpcConnectionResponse deleteVpcConnection(DeleteVpcConnectionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.deleteVpcConnectionWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the details of a firewall policy.</p>
+     * 
+     * @param request DescribeFirewallPolicyRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DescribeFirewallPolicyResponse
+     */
+    public DescribeFirewallPolicyResponse describeFirewallPolicyWithOptions(DescribeFirewallPolicyRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.firewallPolicyId)) {
+            query.put("FirewallPolicyId", request.firewallPolicyId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DescribeFirewallPolicy"),
+            new TeaPair("version", "2023-07-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DescribeFirewallPolicyResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the details of a firewall policy.</p>
+     * 
+     * @param request DescribeFirewallPolicyRequest
+     * @return DescribeFirewallPolicyResponse
+     */
+    public DescribeFirewallPolicyResponse describeFirewallPolicy(DescribeFirewallPolicyRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.describeFirewallPolicyWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Queries the monitoring time series dataset of a job by specifying the job array index and monitoring metric parameters.</p>
      * 
      * @param tmpReq DescribeJobMetricDataRequest
@@ -855,6 +1193,50 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public DescribeJobResultsResponse describeJobResults(DescribeJobResultsRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.describeJobResultsWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the details of a scheduling policy.</p>
+     * 
+     * @param request DescribeSchedulingPolicyRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DescribeSchedulingPolicyResponse
+     */
+    public DescribeSchedulingPolicyResponse describeSchedulingPolicyWithOptions(DescribeSchedulingPolicyRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.schedulingPolicyId)) {
+            query.put("SchedulingPolicyId", request.schedulingPolicyId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DescribeSchedulingPolicy"),
+            new TeaPair("version", "2023-07-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DescribeSchedulingPolicyResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the details of a scheduling policy.</p>
+     * 
+     * @param request DescribeSchedulingPolicyRequest
+     * @return DescribeSchedulingPolicyResponse
+     */
+    public DescribeSchedulingPolicyResponse describeSchedulingPolicy(DescribeSchedulingPolicyRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.describeSchedulingPolicyWithOptions(request, runtime);
     }
 
     /**
@@ -1426,6 +1808,64 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Queries the firewall policy list.</p>
+     * 
+     * @param tmpReq ListFirewallPoliciesRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListFirewallPoliciesResponse
+     */
+    public ListFirewallPoliciesResponse listFirewallPoliciesWithOptions(ListFirewallPoliciesRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        ListFirewallPoliciesShrinkRequest request = new ListFirewallPoliciesShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.filter)) {
+            request.filterShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.filter, "Filter", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.filterShrink)) {
+            query.put("Filter", request.filterShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageNumber)) {
+            query.put("PageNumber", request.pageNumber);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("PageSize", request.pageSize);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListFirewallPolicies"),
+            new TeaPair("version", "2023-07-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListFirewallPoliciesResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the firewall policy list.</p>
+     * 
+     * @param request ListFirewallPoliciesRequest
+     * @return ListFirewallPoliciesResponse
+     */
+    public ListFirewallPoliciesResponse listFirewallPolicies(ListFirewallPoliciesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listFirewallPoliciesWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Queries the image list.</p>
      * 
      * @param tmpReq ListImagesRequest
@@ -1738,6 +2178,54 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Queries scheduling policies.</p>
+     * 
+     * @param request ListSchedulingPoliciesRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListSchedulingPoliciesResponse
+     */
+    public ListSchedulingPoliciesResponse listSchedulingPoliciesWithOptions(ListSchedulingPoliciesRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.pageNumber)) {
+            query.put("PageNumber", request.pageNumber);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("PageSize", request.pageSize);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListSchedulingPolicies"),
+            new TeaPair("version", "2023-07-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListSchedulingPoliciesResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries scheduling policies.</p>
+     * 
+     * @param request ListSchedulingPoliciesRequest
+     * @return ListSchedulingPoliciesResponse
+     */
+    public ListSchedulingPoliciesResponse listSchedulingPolicies(ListSchedulingPoliciesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listSchedulingPoliciesWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Queries the tags that are bound to one or more Instant resources.</p>
      * 
      * @param request ListTagResourcesRequest
@@ -1794,6 +2282,64 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ListTagResourcesResponse listTagResources(ListTagResourcesRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.listTagResourcesWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the list of network connections.</p>
+     * 
+     * @param tmpReq ListVpcConnectionsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListVpcConnectionsResponse
+     */
+    public ListVpcConnectionsResponse listVpcConnectionsWithOptions(ListVpcConnectionsRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        ListVpcConnectionsShrinkRequest request = new ListVpcConnectionsShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.filter)) {
+            request.filterShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.filter, "Filter", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.filterShrink)) {
+            query.put("Filter", request.filterShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageNumber)) {
+            query.put("PageNumber", request.pageNumber);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("PageSize", request.pageSize);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListVpcConnections"),
+            new TeaPair("version", "2023-07-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListVpcConnectionsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the list of network connections.</p>
+     * 
+     * @param request ListVpcConnectionsRequest
+     * @return ListVpcConnectionsResponse
+     */
+    public ListVpcConnectionsResponse listVpcConnections(ListVpcConnectionsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listVpcConnectionsWithOptions(request, runtime);
     }
 
     /**
@@ -2064,6 +2610,68 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Updates the firewall policy.</p>
+     * 
+     * @param tmpReq UpdateFirewallPolicyRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateFirewallPolicyResponse
+     */
+    public UpdateFirewallPolicyResponse updateFirewallPolicyWithOptions(UpdateFirewallPolicyRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        UpdateFirewallPolicyShrinkRequest request = new UpdateFirewallPolicyShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.firewallRules)) {
+            request.firewallRulesShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.firewallRules, "FirewallRules", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.description)) {
+            query.put("Description", request.description);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.firewallPolicyId)) {
+            query.put("FirewallPolicyId", request.firewallPolicyId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.firewallRulesShrink)) {
+            query.put("FirewallRules", request.firewallRulesShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.name)) {
+            query.put("Name", request.name);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateFirewallPolicy"),
+            new TeaPair("version", "2023-07-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateFirewallPolicyResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Updates the firewall policy.</p>
+     * 
+     * @param request UpdateFirewallPolicyRequest
+     * @return UpdateFirewallPolicyResponse
+     */
+    public UpdateFirewallPolicyResponse updateFirewallPolicy(UpdateFirewallPolicyRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.updateFirewallPolicyWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Updates the job retention period.</p>
      * 
      * @param request UpdateJobRecordDurationRequest
@@ -2228,5 +2836,57 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public UpdatePoolResponse updatePool(UpdatePoolRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.updatePoolWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Updates the scheduling policy.</p>
+     * 
+     * @param request UpdateSchedulingPolicyRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateSchedulingPolicyResponse
+     */
+    public UpdateSchedulingPolicyResponse updateSchedulingPolicyWithOptions(UpdateSchedulingPolicyRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.allocationPolicy)) {
+            query.put("AllocationPolicy", request.allocationPolicy);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.schedulingPolicyId)) {
+            query.put("SchedulingPolicyId", request.schedulingPolicyId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.timeOut)) {
+            query.put("TimeOut", request.timeOut);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateSchedulingPolicy"),
+            new TeaPair("version", "2023-07-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateSchedulingPolicyResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Updates the scheduling policy.</p>
+     * 
+     * @param request UpdateSchedulingPolicyRequest
+     * @return UpdateSchedulingPolicyResponse
+     */
+    public UpdateSchedulingPolicyResponse updateSchedulingPolicy(UpdateSchedulingPolicyRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.updateSchedulingPolicyWithOptions(request, runtime);
     }
 }

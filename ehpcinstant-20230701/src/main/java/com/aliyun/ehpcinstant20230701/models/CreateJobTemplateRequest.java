@@ -60,7 +60,7 @@ public class CreateJobTemplateRequest extends TeaModel {
 
     public static class CreateJobTemplateRequestJobTemplateConfigDeploymentPolicyNetwork extends TeaModel {
         /**
-         * <p>Specifies whether to assign a public IP address to the job. Default value: false.</p>
+         * <p>Specifies whether to create a public IP address for the job. Default value: false.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -81,7 +81,7 @@ public class CreateJobTemplateRequest extends TeaModel {
          * <p>The array of vSwitches.</p>
          * 
          * <strong>example:</strong>
-         * <p>vsw-xxxx</p>
+         * <p>[&quot;vsw-xxx&quot;]</p>
          */
         @NameInMap("Vswitch")
         public java.util.List<String> vswitch;
@@ -171,11 +171,7 @@ public class CreateJobTemplateRequest extends TeaModel {
         public String allocationSpec;
 
         /**
-         * <p>The computing power level. This parameter is valid only when the resource type is economy. Valid values:</p>
-         * <ul>
-         * <li>General: general-purpose.</li>
-         * <li>Performance: compute-optimized.</li>
-         * </ul>
+         * <p>The computing power level. This parameter takes effect only when the resource type is economy. Valid values: General (general-purpose) and Performance (compute-optimized).</p>
          * 
          * <strong>example:</strong>
          * <p>General</p>
@@ -199,7 +195,7 @@ public class CreateJobTemplateRequest extends TeaModel {
         public String pool;
 
         /**
-         * <p>The priority of the job. A larger value indicates a higher scheduling priority for the job.</p>
+         * <p>The priority of the job. A larger value indicates a higher scheduling priority.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -270,7 +266,7 @@ public class CreateJobTemplateRequest extends TeaModel {
 
     public static class CreateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy extends TeaModel {
         /**
-         * <p>The firewall policy array.</p>
+         * <p>The array of firewall policy IDs.</p>
          */
         @NameInMap("FirewallPolicyIds")
         public java.util.List<String> firewallPolicyIds;
@@ -295,7 +291,7 @@ public class CreateJobTemplateRequest extends TeaModel {
          * <p>The array of security group IDs.</p>
          * 
          * <strong>example:</strong>
-         * <p>sg-xxxx</p>
+         * <p>[&quot;sg-xxx&quot;]</p>
          */
         @NameInMap("SecurityGroupIds")
         public java.util.List<String> securityGroupIds;
@@ -353,7 +349,7 @@ public class CreateJobTemplateRequest extends TeaModel {
 
     public static class CreateJobTemplateRequestJobTemplateConfigTasksExecutorPolicyArraySpec extends TeaModel {
         /**
-         * <p>The end value of the array job index. Valid values: 0 to 4999. The value must be greater than or equal to the value of IndexStart.</p>
+         * <p>The end index of the array job. Valid values: 0 to 4999. The value must be greater than or equal to IndexStart.</p>
          * 
          * <strong>example:</strong>
          * <p>9</p>
@@ -362,7 +358,7 @@ public class CreateJobTemplateRequest extends TeaModel {
         public Integer indexEnd;
 
         /**
-         * <p>The start value of the array job index. Valid values: 0 to 4999.</p>
+         * <p>The start index of the array job. Valid values: 0 to 4999.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -493,7 +489,7 @@ public class CreateJobTemplateRequest extends TeaModel {
 
     public static class CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecResource extends TeaModel {
         /**
-         * <p>The number of CPUs in the runtime environment.</p>
+         * <p>The number of CPU cores in the runtime environment.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -526,10 +522,10 @@ public class CreateJobTemplateRequest extends TeaModel {
         public String hostNamePrefix;
 
         /**
-         * <p>The instance type of the runtime environment.</p>
+         * <p>The instance types of the runtime environment.</p>
          * 
          * <strong>example:</strong>
-         * <p>ecs.c7a.8xlarge</p>
+         * <p>[&quot;ecs.c7.2xlarge&quot;]</p>
          */
         @NameInMap("InstanceTypes")
         public java.util.List<String> instanceTypes;
@@ -600,11 +596,7 @@ public class CreateJobTemplateRequest extends TeaModel {
 
     public static class CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecRetryPolicyExitCodeActions extends TeaModel {
         /**
-         * <p>The next action for the task. Valid values:</p>
-         * <ul>
-         * <li>Retry: Retries the task.</li>
-         * <li>Exit: Exits the task.</li>
-         * </ul>
+         * <p>The next action for the task. Valid values: Retry: Retries the task. Exit: Exits the task.</p>
          * 
          * <strong>example:</strong>
          * <p>Retry</p>
@@ -613,7 +605,7 @@ public class CreateJobTemplateRequest extends TeaModel {
         public String action;
 
         /**
-         * <p>The exit code of the task. This parameter is used together with Action to form the retry rules for the job. Valid values: 0 to 255.</p>
+         * <p>The exit code of the task. This code is used with the Action parameter to define job retry rules. Valid values: 0 to 255.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -739,7 +731,7 @@ public class CreateJobTemplateRequest extends TeaModel {
          * <p>The arguments for the container startup command.</p>
          * 
          * <strong>example:</strong>
-         * <p>60s</p>
+         * <p>[&quot;60s&quot;]</p>
          */
         @NameInMap("Arg")
         public java.util.List<String> arg;
@@ -748,7 +740,7 @@ public class CreateJobTemplateRequest extends TeaModel {
          * <p>The list of container startup commands.</p>
          * 
          * <strong>example:</strong>
-         * <p>sleep</p>
+         * <p>[&quot;sleep&quot;]</p>
          */
         @NameInMap("Command")
         public java.util.List<String> command;
@@ -778,7 +770,7 @@ public class CreateJobTemplateRequest extends TeaModel {
         public String image;
 
         /**
-         * <p>The list of mount parameters for the self-managed image repository. The parameters are in key-value pair format and passed in JSON.</p>
+         * <p>The list of mount parameters for the custom image registry. The parameters are in key-value pair format and passed in JSON.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -1108,7 +1100,7 @@ public class CreateJobTemplateRequest extends TeaModel {
         public java.util.List<CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecTaskExecutor> taskExecutor;
 
         /**
-         * <p>The list of data volumes mounted to the task. A maximum of 10 data volumes are supported.</p>
+         * <p>The list of data volumes mounted to the task. Up to 10 data volumes are supported.</p>
          */
         @NameInMap("VolumeMount")
         public java.util.List<CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecVolumeMount> volumeMount;
@@ -1175,12 +1167,7 @@ public class CreateJobTemplateRequest extends TeaModel {
         public CreateJobTemplateRequestJobTemplateConfigTasksTaskSpec taskSpec;
 
         /**
-         * <p>Specifies whether the job is a long-running job. Valid values:</p>
-         * <ul>
-         * <li>true: The job is a background service job.</li>
-         * <li>false: The job is a batch job.
-         * Default value: false.</li>
-         * </ul>
+         * <p>Specifies whether the job is a long-running job. Valid values: true: The job is a background service job. false: The job is a batch job. Default value: false.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -1266,7 +1253,7 @@ public class CreateJobTemplateRequest extends TeaModel {
         public CreateJobTemplateRequestJobTemplateConfigSecurityPolicy securityPolicy;
 
         /**
-         * <p>The list of tasks. A maximum of 5 tasks are supported.</p>
+         * <p>The task list. Up to 5 tasks are supported.</p>
          */
         @NameInMap("Tasks")
         public java.util.List<CreateJobTemplateRequestJobTemplateConfigTasks> tasks;
