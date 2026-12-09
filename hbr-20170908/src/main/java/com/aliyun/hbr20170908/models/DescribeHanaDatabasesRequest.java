@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeHanaDatabasesRequest extends TeaModel {
     /**
-     * <p>The ID of the SAP HANA instance.</p>
+     * <p>The SAP HANA instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class DescribeHanaDatabasesRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The page number. Pages start from page 1. Default value: 1.</p>
+     * <p>The page number. Pages start from 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

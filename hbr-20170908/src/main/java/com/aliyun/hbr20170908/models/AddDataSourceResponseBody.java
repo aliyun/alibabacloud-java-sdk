@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AddDataSourceResponseBody extends TeaModel {
     /**
-     * <p>The HTTP status code.</p>
+     * <p>The error code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,7 +14,7 @@ public class AddDataSourceResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The data source ID.</p>
+     * <p>The ID of the data source.</p>
      * 
      * <strong>example:</strong>
      * <p>ds-000*******xzj</p>
@@ -23,7 +23,7 @@ public class AddDataSourceResponseBody extends TeaModel {
     public String dataSourceId;
 
     /**
-     * <p>The response message.</p>
+     * <p>The message returned when the data source is added.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateTempFileUploadUrlRequest extends TeaModel {
     /**
-     * <p>The name of the file to be uploaded.</p>
+     * <p>The name of the file to upload.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

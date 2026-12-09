@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DetachNasFileSystemRequest extends TeaModel {
     /**
-     * <p>The time when the file system was created. The value must be a UNIX timestamp. Unit: seconds.</p>
+     * <p>The time when the file system was created. The value is a UNIX timestamp in seconds.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class DetachNasFileSystemRequest extends TeaModel {
     public String createTime;
 
     /**
-     * <p>The name of the RAM role that is created within the source Alibaba Cloud account and assigned to the current Alibaba Cloud account to authorize the current Alibaba Cloud account to back up and restore data across Alibaba Cloud accounts.</p>
+     * <p>The name of the RAM role created in the source account for cross-account backup managed by the current account.</p>
      * 
      * <strong>example:</strong>
      * <p>BackupRole</p>
@@ -24,12 +24,10 @@ public class DetachNasFileSystemRequest extends TeaModel {
     public String crossAccountRoleName;
 
     /**
-     * <p>Specifies whether data is backed up and restored within the same Alibaba Cloud account or across Alibaba Cloud accounts. Valid values:</p>
+     * <p>The cross-account backup type. Valid values: </p>
      * <ul>
-     * <li><p>SELF_ACCOUNT: Data is backed up and restored within the same Alibaba Cloud account.</p>
-     * </li>
-     * <li><p>CROSS_ACCOUNT: Data is backed up and restored across Alibaba Cloud accounts.</p>
-     * </li>
+     * <li>SELF_ACCOUNT: current account backup. </li>
+     * <li>CROSS_ACCOUNT: cross-account backup.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -39,7 +37,7 @@ public class DetachNasFileSystemRequest extends TeaModel {
     public String crossAccountType;
 
     /**
-     * <p>The ID of the source Alibaba Cloud account that authorizes the current Alibaba Cloud account to back up and restore data across Alibaba Cloud accounts.</p>
+     * <p>The ID of the source account for cross-account backup managed by the current account.</p>
      * 
      * <strong>example:</strong>
      * <p>158975xxxxx4625</p>

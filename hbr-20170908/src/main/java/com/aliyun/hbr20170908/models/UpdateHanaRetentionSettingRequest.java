@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateHanaRetentionSettingRequest extends TeaModel {
     /**
-     * <p>The ID of the SAP HANA instance.</p>
+     * <p>The SAP HANA instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class UpdateHanaRetentionSettingRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The database name.</p>
+     * <p>The name of the database.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,10 +25,10 @@ public class UpdateHanaRetentionSettingRequest extends TeaModel {
     public String databaseName;
 
     /**
-     * <p>Specifies whether to permanently retain the backup. Valid values:</p>
+     * <p>Specifies whether backups are permanently retained.</p>
      * <ul>
-     * <li>true: The backup is permanently retained.</li>
-     * <li>false: The backup is retained for the specified number of days.</li>
+     * <li>true: Backups are permanently retained.</li>
+     * <li>false: Backups are not permanently retained and are retained for the number of days specified by RetentionDays.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -39,7 +39,7 @@ public class UpdateHanaRetentionSettingRequest extends TeaModel {
     public Boolean disabled;
 
     /**
-     * <p>The retention period of the backup data. Unit: days. If you set the Disabled parameter to false, the backup is retained for the number of days specified by this parameter.</p>
+     * <p>The number of days for which backups are retained. If Disabled is set to false, backups are retained for the number of days specified by this parameter.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -49,10 +49,10 @@ public class UpdateHanaRetentionSettingRequest extends TeaModel {
     public Long retentionDays;
 
     /**
-     * <p>The policy to update the retention period. Format: <code>I|{startTime}|{interval}</code>. The retention period is updated at an interval of {interval} starting from {startTime}.</p>
+     * <p>The policy for updating the retention period. Valid format: <code>I|{startTime}|{interval}</code>. This indicates that the retention period is updated at an interval of {interval} starting from {startTime}.</p>
      * <ul>
-     * <li>startTime: the time at which the system starts to run a backup job. The time follows the UNIX time format. Unit: seconds.</li>
-     * <li>interval: the interval at which the system runs a backup job. The interval follows the ISO 8601 standard. For example, PT1H indicates an interval of 1 hour, and P1D indicates an interval of one day.</li>
+     * <li>startTime: the start time of the backup, which is a UNIX timestamp in seconds.</li>
+     * <li>interval: the ISO 8601 time interval. For example, PT1H indicates an interval of one hour, and P1D indicates an interval of one day.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

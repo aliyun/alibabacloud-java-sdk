@@ -20,7 +20,7 @@ public class DescribeBackupPlansRequest extends TeaModel {
     public java.util.List<DescribeBackupPlansRequestFilters> filters;
 
     /**
-     * <p>The page number. Pages start from 1. Default value: 1.</p>
+     * <p>The number of the page to return. Pages start from 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -29,7 +29,7 @@ public class DescribeBackupPlansRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.</p>
+     * <p>The number of entries to return on each page. Minimum value: 1. Maximum value: 99. Default value: 10.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -38,7 +38,15 @@ public class DescribeBackupPlansRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The type of the data source. Valid values:</p>
+     * <p>The data source type. Valid values:</p>
+     * <ul>
+     * <li><strong>ECS_FILE</strong>: ECS files.</li>
+     * <li><strong>OSS</strong>: Alibaba Cloud OSS.</li>
+     * <li><strong>NAS</strong>: Alibaba Cloud NAS.</li>
+     * <li><strong>OTS</strong>: Alibaba Cloud Tablestore.</li>
+     * <li><strong>UDM_ECS</strong>: Alibaba Cloud ECS instances.</li>
+     * <li><strong>SYNC</strong>: Data synchronization.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>ECS_FILE</p>
@@ -94,6 +102,15 @@ public class DescribeBackupPlansRequest extends TeaModel {
     public static class DescribeBackupPlansRequestFilters extends TeaModel {
         /**
          * <p>The key of the query filter. Valid values:</p>
+         * <ul>
+         * <li><strong>regionId</strong>: The region ID.</li>
+         * <li><strong>planId</strong>: The plan ID.</li>
+         * <li><strong>sourceType</strong>: The backup source type.</li>
+         * <li><strong>vaultId</strong>: The vault ID.</li>
+         * <li><strong>instanceName</strong>: The instance name.</li>
+         * <li><strong>instanceId</strong>: The instance ID.</li>
+         * <li><strong>planName</strong>: The plan name.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>vaultId</p>

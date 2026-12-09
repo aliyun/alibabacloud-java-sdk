@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetBasicStatisticsResponseBody extends TeaModel {
     /**
-     * <p>The HTTP status code. A value of 200 indicates that the request was successful.</p>
+     * <p>The return code. A value of 200 indicates success.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,13 +14,13 @@ public class GetBasicStatisticsResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The Backup statistics for all regions.</p>
+     * <p>The backup statistics across all regions.</p>
      */
     @NameInMap("GlobalStatistics")
     public GetBasicStatisticsResponseBodyGlobalStatistics globalStatistics;
 
     /**
-     * <p>The response message. If the request is successful, <code>successful</code> is returned. If the request fails, an error message is returned.</p>
+     * <p>The return message. successful is returned if the request is successful. If an error occurs, the corresponding error message is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -29,13 +29,13 @@ public class GetBasicStatisticsResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The Backup statistics for each region.</p>
+     * <p>The backup statistics for each region.</p>
      */
     @NameInMap("RegionStatistics")
     public java.util.List<GetBasicStatisticsResponseBodyRegionStatistics> regionStatistics;
 
     /**
-     * <p>The Request ID.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>EB526A5D-1FE2-51C1-B790-1732C1DBA969</p>
@@ -44,9 +44,9 @@ public class GetBasicStatisticsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The data source type. The valid value is:</p>
+     * <p>The backup type. Valid values:</p>
      * <ul>
-     * <li><strong>ECS_FILE</strong>: ECS File Backup.</li>
+     * <li><strong>ECS_FILE</strong>: ECS file backup.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -56,12 +56,10 @@ public class GetBasicStatisticsResponseBody extends TeaModel {
     public String sourceType;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * <ul>
-     * <li><p>true: The request was successful.</p>
-     * </li>
-     * <li><p>false: The request failed.</p>
-     * </li>
+     * <li>true: The request is successful.</li>
+     * <li>false: The request failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -133,9 +131,9 @@ public class GetBasicStatisticsResponseBody extends TeaModel {
 
     public static class GetBasicStatisticsResponseBodyGlobalStatistics extends TeaModel {
         /**
-         * <p>The backed-up data size, in bytes.</p>
+         * <p>The size of backed-up data. Unit: bytes.</p>
          * <ul>
-         * <li>When <code>SourceType</code> is set to <code>ECS_FILE</code>, this parameter represents the total capacity of backed-up Cloud Disks.</li>
+         * <li>If SourceType is set to ECS_FILE, this parameter indicates the capacity of backed-up cloud disks.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -145,9 +143,9 @@ public class GetBasicStatisticsResponseBody extends TeaModel {
         public Long protectedDataSize;
 
         /**
-         * <p>The number of backed-up resources.</p>
+         * <p>The backup resource count.</p>
          * <ul>
-         * <li>When <code>SourceType</code> is set to <code>ECS_FILE</code>, this parameter represents the number of backed-up ECS instances.</li>
+         * <li>If SourceType is set to ECS_FILE, this parameter indicates the number of backup ECS instances.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -181,9 +179,9 @@ public class GetBasicStatisticsResponseBody extends TeaModel {
 
     public static class GetBasicStatisticsResponseBodyRegionStatistics extends TeaModel {
         /**
-         * <p>The backed-up data size, in bytes.</p>
+         * <p>The size of backed-up data. Unit: bytes.</p>
          * <ul>
-         * <li>When <code>SourceType</code> is set to <code>ECS_FILE</code>, this parameter represents the total capacity of backed-up Cloud Disks.</li>
+         * <li>If SourceType is set to ECS_FILE, this parameter indicates the capacity of backed-up cloud disks.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -193,9 +191,9 @@ public class GetBasicStatisticsResponseBody extends TeaModel {
         public Long protectedDataSize;
 
         /**
-         * <p>The number of backed-up resources.</p>
+         * <p>The backup resource count.</p>
          * <ul>
-         * <li>When <code>SourceType</code> is set to <code>ECS_FILE</code>, this parameter represents the number of backed-up ECS instances.</li>
+         * <li>If SourceType is set to ECS_FILE, this parameter indicates the number of backup ECS instances.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -205,7 +203,7 @@ public class GetBasicStatisticsResponseBody extends TeaModel {
         public Integer protectedResourceCount;
 
         /**
-         * <p>The Region ID.</p>
+         * <p>The region ID.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-shenzhen</p>

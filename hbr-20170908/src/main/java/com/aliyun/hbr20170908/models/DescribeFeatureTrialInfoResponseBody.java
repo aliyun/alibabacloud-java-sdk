@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeFeatureTrialInfoResponseBody extends TeaModel {
     /**
-     * <p>The return code. The value 200 indicates success.</p>
+     * <p>The return code. A value of 200 indicates success.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,19 +14,19 @@ public class DescribeFeatureTrialInfoResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>Indicates whether the feature is activated. The value false is returned if the feature is not activated. In this case, InTrialPeriod is false and TrialExpireTime is 0.</p>
+     * <p>Indicates whether the feature is activated. Returns false if the feature is not activated. In this case, InTrialPeriod is false and TrialExpireTime is 0.</p>
      */
     @NameInMap("FeatureEnabled")
     public Boolean featureEnabled;
 
     /**
-     * <p>Indicates whether the feature is within the free trial period. The value false is returned if the feature is not activated or the free trial has expired.</p>
+     * <p>Indicates whether the feature is in the free trial period. Returns false if the feature is not activated or the free trial has expired.</p>
      */
     @NameInMap("InTrialPeriod")
     public Boolean inTrialPeriod;
 
     /**
-     * <p>The returned message. The value &quot;successful&quot; is returned upon success. An error message is returned upon failure.</p>
+     * <p>The return message. Generally, successful is returned for a successful request, and the corresponding error message is returned when an error occurs.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -44,17 +44,17 @@ public class DescribeFeatureTrialInfoResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li>true: The request was successful.</li>
-     * <li>false: The request failed.</li>
+     * <li>true: Successful.</li>
+     * <li>false: Failed.</li>
      * </ul>
      */
     @NameInMap("Success")
     public Boolean success;
 
     /**
-     * <p>The expiration time of the free trial. The value is a UNIX timestamp, in seconds. The value 0 is returned if the feature is not activated.</p>
+     * <p>The expiration time of the free trial. The value is a UNIX timestamp in seconds. Returns 0 if the feature is not activated.</p>
      * 
      * <strong>example:</strong>
      * <p>1584597600</p>

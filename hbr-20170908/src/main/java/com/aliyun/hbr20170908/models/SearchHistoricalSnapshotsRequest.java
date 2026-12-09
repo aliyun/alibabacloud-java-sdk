@@ -14,8 +14,7 @@ public class SearchHistoricalSnapshotsRequest extends TeaModel {
     public String edition;
 
     /**
-     * <p>The maximum number of results to return for this query.
-     * If you only want to obtain the row count without actual data, set <code>limit=0</code> to return no rows.</p>
+     * <p>The maximum number of entries to return for this query. If you only want to obtain the total number of entries without retrieving specific data, set Limit to 0. In this case, no entries are returned.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -24,7 +23,7 @@ public class SearchHistoricalSnapshotsRequest extends TeaModel {
     public Integer limit;
 
     /**
-     * <p>The token required to retrieve the next page of snapshots.</p>
+     * <p>The token that is used to retrieve the next page of snapshots.</p>
      * 
      * <strong>example:</strong>
      * <p>caeba0bbb2be03f84eb48b699f0a****</p>
@@ -33,7 +32,7 @@ public class SearchHistoricalSnapshotsRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The sort order. Default value: ASC.</p>
+     * <p>The sort order. Default value: ASC. Valid values:</p>
      * <ul>
      * <li>ASC: ascending order.</li>
      * <li>DESC: descending order.</li>
@@ -46,7 +45,7 @@ public class SearchHistoricalSnapshotsRequest extends TeaModel {
     public String order;
 
     /**
-     * <p>The query conditions. Example of Query:</p>
+     * <p>The query conditions. The following code provides an example of the Query parameter:</p>
      * <pre><code>[
      *   {
      *     &quot;field&quot;: &quot;VaultId&quot;,
@@ -74,11 +73,11 @@ public class SearchHistoricalSnapshotsRequest extends TeaModel {
      * <li><p>Supported fields:</p>
      * <ul>
      * <li>VaultId: required. The vault ID.</li>
-     * <li>InstanceId: required only when SourceType=ECS_FILE. The ECS instance ID.</li>
-     * <li>Bucket: required only when SourceType=OSS. The OSS bucket name.</li>
-     * <li>FileSystemId: required only when SourceType=NAS. The NAS file system ID.</li>
-     * <li>CreateTime: required only when SourceType=NAS. The creation time of the NAS file system.</li>
-     * <li>CompleteTime: the time when the snapshot is completed.</li>
+     * <li>InstanceId: required only when SourceType is set to ECS_FILE. The ECS instance ID.</li>
+     * <li>Bucket: required only when SourceType is set to OSS. The OSS bucket name.</li>
+     * <li>FileSystemId: required only when SourceType is set to NAS. The NAS file system ID.</li>
+     * <li>CreateTime: required only when SourceType is set to NAS. The time when the NAS file system was created.</li>
+     * <li>CompleteTime: the time when the snapshot was completed.</li>
      * <li>PlanId: the backup plan ID.</li>
      * </ul>
      * </li>
@@ -89,9 +88,9 @@ public class SearchHistoricalSnapshotsRequest extends TeaModel {
      * <li>GREATER_THAN_OR_EQUAL: greater than or equal to.</li>
      * <li>LESS_THAN: less than.</li>
      * <li>LESS_THAN_OR_EQUAL: less than or equal to.</li>
-     * <li>BETWEEN: range. The value is a JSON array <code>[lower bound, upper bound]</code>.</li>
-     * <li>IN: in the set. The value is an array.</li>
-     * <li>NOT_IN: not in the set. The value is an array.</li>
+     * <li>BETWEEN: range. The value is a JSON array in the format of <code>[lower bound, upper bound]</code>.</li>
+     * <li>IN: in a set. The value is an array.</li>
+     * <li>NOT_IN: not in a set. The value is an array.</li>
      * </ul>
      * </li>
      * </ul>
@@ -112,11 +111,11 @@ public class SearchHistoricalSnapshotsRequest extends TeaModel {
     public String sortBy;
 
     /**
-     * <p>The type of the data source. Valid values:</p>
+     * <p>The data source type. Valid values:</p>
      * <ul>
-     * <li><strong>ECS_FILE</strong>: backup snapshots of ECS files.</li>
-     * <li><strong>OSS</strong>: backup snapshots of Alibaba Cloud OSS.</li>
-     * <li><strong>NAS</strong>: backup snapshots of Alibaba Cloud NAS.</li>
+     * <li><strong>ECS_FILE</strong>: ECS file backup snapshots.</li>
+     * <li><strong>OSS</strong>: Alibaba Cloud OSS backup snapshots.</li>
+     * <li><strong>NAS</strong>: Alibaba Cloud NAS backup snapshots.</li>
      * </ul>
      * 
      * <strong>example:</strong>

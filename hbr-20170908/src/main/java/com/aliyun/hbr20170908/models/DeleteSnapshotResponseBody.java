@@ -14,7 +14,7 @@ public class DeleteSnapshotResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The returned message. The value &quot;successful&quot; is returned for a success response. An error message is returned for a failure response.</p>
+     * <p>The returned message. Generally, successful is returned for a successful request, and a specific error message is returned for a failed request.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -23,7 +23,7 @@ public class DeleteSnapshotResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</p>
@@ -32,9 +32,9 @@ public class DeleteSnapshotResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li>true: The request was successful.</li>
+     * <li>true: The request is successful.</li>
      * <li>false: The request failed.</li>
      * </ul>
      * 

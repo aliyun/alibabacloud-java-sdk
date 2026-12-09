@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteHanaInstanceRequest extends TeaModel {
     /**
-     * <p>The ID of the SAP HANA instance.</p>
+     * <p>The SAP HANA instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class DeleteHanaInstanceRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The security identifier (SID) of the SAP HANA database. You must specify a valid SID. The SID must be three characters in length and start with a letter. For more information, see <a href="https://answers.sap.com/questions/555192/how-to-find-sid-user-and-instance-number-of-hana-d.html?">How to find sid user and instance number of HANA db?</a></p>
+     * <p>The SID of the SAP HANA database. The SID must match the HANA instance, start with a letter, and be exactly 3 characters in length. For more information, see <a href="https://answers.sap.com/questions/555192/how-to-find-sid-user-and-instance-number-of-hana-d.html?">How to find SID</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

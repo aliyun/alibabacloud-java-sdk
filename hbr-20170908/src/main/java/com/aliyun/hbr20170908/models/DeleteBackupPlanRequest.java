@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteBackupPlanRequest extends TeaModel {
     /**
-     * <p>The edition type. Valid values are BASIC and STANDARD. The default value is STANDARD.</p>
+     * <p>The edition type. Valid values: BASIC and STANDARD. Default value: STANDARD.</p>
      * 
      * <strong>example:</strong>
      * <p>STANDARD</p>
@@ -24,7 +24,7 @@ public class DeleteBackupPlanRequest extends TeaModel {
     public String planId;
 
     /**
-     * <p>Specifies whether to prevent the deletion of the backup plan if backup jobs are running.</p>
+     * <p>Specifies whether to require that no jobs are running.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -33,18 +33,13 @@ public class DeleteBackupPlanRequest extends TeaModel {
     public Boolean requireNoRunningJobs;
 
     /**
-     * <p>The type of the data source. Valid values:</p>
+     * <p>The data source type. Valid values:</p>
      * <ul>
-     * <li><p><strong>ECS_FILE</strong>: Backs up Elastic Compute Service (ECS) files.</p>
-     * </li>
-     * <li><p><strong>OSS</strong>: Backs up Object Storage Service (OSS) buckets.</p>
-     * </li>
-     * <li><p><strong>NAS</strong>: Backs up Network Attached Storage (NAS) file systems.</p>
-     * </li>
-     * <li><p><strong>UDM_ECS</strong>: Backs up entire ECS instances.</p>
-     * </li>
-     * <li><p><strong>OTS</strong>: Backs up Tablestore instances.</p>
-     * </li>
+     * <li><strong>ECS_FILE</strong>: ECS files.</li>
+     * <li><strong>OSS</strong>: Alibaba Cloud OSS.</li>
+     * <li><strong>NAS</strong>: Alibaba Cloud NAS.</li>
+     * <li><strong>UDM_ECS</strong>: ECS instances.</li>
+     * <li><strong>OTS</strong>: Alibaba Cloud Tablestore.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -54,7 +49,7 @@ public class DeleteBackupPlanRequest extends TeaModel {
     public String sourceType;
 
     /**
-     * <p>The ID of the backup vault. This parameter is required if the SourceType parameter is not set to UDM_ECS.</p>
+     * <p>The ID of the backup vault. This parameter is required when SourceType is not set to UDM_ECS.</p>
      * 
      * <strong>example:</strong>
      * <p>v-*********************</p>

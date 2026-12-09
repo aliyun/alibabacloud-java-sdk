@@ -8,7 +8,7 @@ public class CreatePolicyV2ShrinkRequest extends TeaModel {
      * <p>The policy description.</p>
      * 
      * <strong>example:</strong>
-     * <p>Backup once every day at 10:00 AM, with cross-region backup to Shanghai.</p>
+     * <p>Back up once every day at 10:00 AM, and perform cross-region backup to Shanghai.</p>
      */
     @NameInMap("PolicyDescription")
     public String policyDescription;
@@ -17,7 +17,7 @@ public class CreatePolicyV2ShrinkRequest extends TeaModel {
      * <p>The policy name.</p>
      * 
      * <strong>example:</strong>
-     * <p>Daily local backup + geo-redundancy</p>
+     * <p>Daily local backup + cross-region backup</p>
      */
     @NameInMap("PolicyName")
     public String policyName;
@@ -25,13 +25,13 @@ public class CreatePolicyV2ShrinkRequest extends TeaModel {
     /**
      * <p>The policy type. Valid values:</p>
      * <ul>
-     * <li><strong>STANDARD</strong>: general backup policy. Supports backing up data sources other than ECS instances.</li>
-     * <li><strong>UDM_ECS_ONLY</strong>: ECS instance backup policy. Supports backing up only ECS instances.</li>
+     * <li><strong>STANDARD</strong>: general backup policy that supports backing up data sources other than ECS instances.</li>
+     * <li><strong>UDM_ECS_ONLY</strong>: ECS instance backup policy that supports backing up only ECS instances.</li>
      * </ul>
      * <p>If you do not specify the policy type, Cloud Backup automatically sets the policy type based on whether a backup vault is specified in the policy rules:</p>
      * <ul>
-     * <li>A backup vault is specified in the policy rules: <strong>STANDARD</strong></li>
-     * <li>No backup vault is specified in the policy rules: <strong>UDM_ECS_ONLY</strong></li>
+     * <li>If a backup vault is specified in the policy rules: <strong>STANDARD</strong>.</li>
+     * <li>If no backup vault is specified in the policy rules: <strong>UDM_ECS_ONLY</strong>.</li>
      * </ul>
      * 
      * <strong>example:</strong>

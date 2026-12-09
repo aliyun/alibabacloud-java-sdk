@@ -14,7 +14,7 @@ public class DeleteAirEcsInstanceRequest extends TeaModel {
     public String ecsInstanceId;
 
     /**
-     * <p>The list of data sources for which the client needs to be uninstalled.</p>
+     * <p>The list of data sources from which to uninstall the client.</p>
      */
     @NameInMap("UninstallClientSourceTypes")
     public java.util.List<String> uninstallClientSourceTypes;

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteVaultReplicationResponseBody extends TeaModel {
     /**
-     * <p>The return code. A value of 200 indicates that the request is successful.</p>
+     * <p>The return code. A value of 200 indicates success.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,7 +14,7 @@ public class DeleteVaultReplicationResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The message returned. If the request is successful, <code>successful</code> is returned. If the request fails, an error message is returned.</p>
+     * <p>The returned message. Generally, successful is returned for a successful request, and the corresponding error message is returned for a failed request.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -32,12 +32,10 @@ public class DeleteVaultReplicationResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request is successful.</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><p>true: The request is successful.</p>
-     * </li>
-     * <li><p>false: The request fails.</p>
-     * </li>
+     * <li>true: Successful.</li>
+     * <li>false: Failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

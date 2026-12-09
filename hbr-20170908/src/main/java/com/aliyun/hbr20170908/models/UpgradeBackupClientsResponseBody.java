@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpgradeBackupClientsResponseBody extends TeaModel {
     /**
-     * <p>The HTTP status code. The status code 200 indicates that the call is successful.</p>
+     * <p>The return code. A value of 200 indicates success.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,13 +14,13 @@ public class UpgradeBackupClientsResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The status of the ECS instance. If the status of an ECS instance cannot meet the requirements to install an HBR client and the value of the InstanceIds parameter is greater than 1, an error message is returned based on the value of this parameter.</p>
+     * <p>Instance status of the ECS instances. If instance status of an ECS instance does not meet the requirements for installing the client and the request contains more than one InstanceId, this field returns the error message.</p>
      */
     @NameInMap("InstanceStatuses")
     public java.util.List<UpgradeBackupClientsResponseBodyInstanceStatuses> instanceStatuses;
 
     /**
-     * <p>The message that is returned. If the call is successful, &quot;successful&quot; is returned. If the call fails, an error message is returned.</p>
+     * <p>The return message. successful is returned for success, and the corresponding error message is returned if an error occurs.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -29,7 +29,7 @@ public class UpgradeBackupClientsResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</p>
@@ -38,10 +38,10 @@ public class UpgradeBackupClientsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call is successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li>true: The call is successful.</li>
-     * <li>false: The call fails.</li>
+     * <li>true: The request is successful.</li>
+     * <li>false: The request fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -51,7 +51,7 @@ public class UpgradeBackupClientsResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The ID of the asynchronous job. You can call the DescribeTask operation to query the execution result of an asynchronous job.</p>
+     * <p>The ID of the asynchronous task. You can call DescribeTask to obtain the task result.</p>
      * 
      * <strong>example:</strong>
      * <p>t-*********************</p>
@@ -114,12 +114,12 @@ public class UpgradeBackupClientsResponseBody extends TeaModel {
 
     public static class UpgradeBackupClientsResponseBodyInstanceStatuses extends TeaModel {
         /**
-         * <p>The error code that is returned. Valid values:</p>
+         * <p>The returned error code. Valid values:</p>
          * <ul>
-         * <li>If the value is empty, the call is successful.</li>
-         * <li><strong>InstanceNotExists</strong>: The ECS instance does not exist.</li>
-         * <li><strong>InstanceNotRunning</strong>: The ECS instance is not running.</li>
-         * <li><strong>CloudAssistNotRunningOnInstance</strong>: Cloud Assistant is unavailable.</li>
+         * <li>Empty: Indicates success.</li>
+         * <li><strong>InstanceNotExists</strong>: Indicates that the ECS instance does not exist.</li>
+         * <li><strong>InstanceNotRunning</strong>: Indicates that the ECS instance is not in the Running state.</li>
+         * <li><strong>CloudAssistNotRunningOnInstance</strong>: Indicates that Cloud Assistant is unavailable.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -129,7 +129,7 @@ public class UpgradeBackupClientsResponseBody extends TeaModel {
         public String errorCode;
 
         /**
-         * <p>The ID of the ECS instance.</p>
+         * <p>The ECS instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>i-0xi5w***v3j3bh2gj5</p>
@@ -138,10 +138,10 @@ public class UpgradeBackupClientsResponseBody extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>Indicates whether an HBR client can be installed on the ECS instance. Valid values:</p>
+         * <p>Indicates whether the backup client can be installed on the ECS instance. Valid values:</p>
          * <ul>
-         * <li>true: An HBR client can be installed on the ECS instance.</li>
-         * <li>false: An HBR client cannot be installed on the ECS instance.</li>
+         * <li>true: The backup client can be installed.</li>
+         * <li>false: The backup client cannot be installed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class OpenHbrServiceResponseBody extends TeaModel {
     /**
-     * <p>The ID of the order.</p>
+     * <p>The order ID.</p>
      * 
      * <strong>example:</strong>
      * <p>215463686160696</p>
@@ -14,7 +14,7 @@ public class OpenHbrServiceResponseBody extends TeaModel {
     public String orderId;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>F4A1D5F4-5055-549A-8B25-6DD23311E299</p>

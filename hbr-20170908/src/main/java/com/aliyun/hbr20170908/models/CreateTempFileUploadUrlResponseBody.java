@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateTempFileUploadUrlResponseBody extends TeaModel {
     /**
-     * <p>The name of the OSS bucket to which the file is uploaded.</p>
+     * <p>The name of the OSS bucket used to upload the file.</p>
      * 
      * <strong>example:</strong>
      * <p>hbr-temp-bucket</p>
@@ -14,7 +14,7 @@ public class CreateTempFileUploadUrlResponseBody extends TeaModel {
     public String bucketName;
 
     /**
-     * <p>The HTTP status code. The status code 200 indicates that the call is successful.</p>
+     * <p>The return code. A value of 200 indicates success.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -23,7 +23,7 @@ public class CreateTempFileUploadUrlResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The endpoint that is used to upload the file to OSS.</p>
+     * <p>The OSS endpoint used to upload the file to OSS.</p>
      * 
      * <strong>example:</strong>
      * <p>oss-cn-shenzhen.aliyuncs.com</p>
@@ -32,7 +32,7 @@ public class CreateTempFileUploadUrlResponseBody extends TeaModel {
     public String endpoint;
 
     /**
-     * <p>The expiration time of the signature that is used to upload the file to OSS. This value is a UNIX timestamp. Unit: seconds.</p>
+     * <p>The expiration time of the signature used to upload the file to OSS. The value is a UNIX timestamp in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1654326678</p>
@@ -41,7 +41,7 @@ public class CreateTempFileUploadUrlResponseBody extends TeaModel {
     public Long expireTime;
 
     /**
-     * <p>The message that is returned. If the call is successful, &quot;successful&quot; is returned. If the call fails, an error message is returned.</p>
+     * <p>The return message. A value of successful is returned for a successful request, and the corresponding error message is returned for a failed request.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -50,7 +50,7 @@ public class CreateTempFileUploadUrlResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The AccessKey ID that is used to upload the file to OSS.</p>
+     * <p>The AccessKey ID used to upload the file to OSS.</p>
      * 
      * <strong>example:</strong>
      * <p>LTAI****Up</p>
@@ -59,7 +59,7 @@ public class CreateTempFileUploadUrlResponseBody extends TeaModel {
     public String ossAccessKeyId;
 
     /**
-     * <p>The policy that is used to upload the file to OSS.</p>
+     * <p>The policy used to upload the file to OSS.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJleH****V19</p>
@@ -68,7 +68,7 @@ public class CreateTempFileUploadUrlResponseBody extends TeaModel {
     public String policy;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>F4EEB401-DD21-588D-AE3B-1E835C7655E1</p>
@@ -77,7 +77,7 @@ public class CreateTempFileUploadUrlResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The signature that is used to upload the file to OSS.</p>
+     * <p>The signature used to upload the file to OSS.</p>
      * 
      * <strong>example:</strong>
      * <p>RmhI****0A=</p>
@@ -86,10 +86,10 @@ public class CreateTempFileUploadUrlResponseBody extends TeaModel {
     public String signature;
 
     /**
-     * <p>Indicates whether the call is successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li>true: The call is successful.</li>
-     * <li>false: The call fails.</li>
+     * <li>true: Successful.</li>
+     * <li>false: Failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -99,7 +99,7 @@ public class CreateTempFileUploadUrlResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The key that is used to upload the file to OSS.</p>
+     * <p>The key used to upload the file to OSS.</p>
      * 
      * <strong>example:</strong>
      * <p>temp/1440155109798732/upload/2022-07-29/49bed34c-b430-4e7e-89b1-4be2b734f95c/iaclone.diff</p>

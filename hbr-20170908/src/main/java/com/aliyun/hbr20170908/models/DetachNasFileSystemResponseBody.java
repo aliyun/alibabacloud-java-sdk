@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DetachNasFileSystemResponseBody extends TeaModel {
     /**
-     * <p>The HTTP status code. The status code 200 indicates that the request is successful.</p>
+     * <p>The return code. A value of 200 indicates success.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,7 +14,7 @@ public class DetachNasFileSystemResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The message that is returned. If the request is successful, a value of successful is returned. If the request fails, an error message is returned.</p>
+     * <p>The returned message. successful indicates success. If an error occurs, the corresponding error message is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -32,12 +32,10 @@ public class DetachNasFileSystemResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request is successful.</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><p>true: The request is successful.</p>
-     * </li>
-     * <li><p>false: The request fails.</p>
-     * </li>
+     * <li>true: The request is successful.</li>
+     * <li>false: The request fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -47,7 +45,7 @@ public class DetachNasFileSystemResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The ID of the asynchronous job. You can call the DescribeTask operation to query the execution result of the asynchronous job.</p>
+     * <p>The ID of the asynchronous task. You can call the DescribeTask operation to obtain the task result.</p>
      * 
      * <strong>example:</strong>
      * <p>t-*********************</p>

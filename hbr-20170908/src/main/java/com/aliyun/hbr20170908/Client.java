@@ -8,6 +8,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "hbr";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "regional";
         this._endpointMap = TeaConverter.buildMap(
             new TeaPair("ap-northeast-2-pop", "hbr.aliyuncs.com"),
@@ -61,7 +64,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Registers a Container Service for Kubernetes (ACK) cluster.</p>
+     * <p>Registers a container cluster.</p>
      * 
      * @param request AddContainerClusterRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -109,7 +112,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Registers a Container Service for Kubernetes (ACK) cluster.</p>
+     * <p>Registers a container cluster.</p>
      * 
      * @param request AddContainerClusterRequest
      * @return AddContainerClusterResponse
@@ -121,7 +124,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Create a cross-account management relationship.</p>
+     * <p>Adds a cross-account management relationship.</p>
      * 
      * @param request AddCrossAccountRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -165,7 +168,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Create a cross-account management relationship.</p>
+     * <p>Adds a cross-account management relationship.</p>
      * 
      * @param request AddCrossAccountRequest
      * @return AddCrossAccountResponse
@@ -178,9 +181,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>The local NAS backup feature supports the local NAS (<code>COMMON_NAS</code>) data source type.</li>
-     * <li>The CPFS backup feature supports the following data source types: CPFS (<code>CPFS</code>), CPFS AI-Computing Edition (<code>BMCPFS</code>), and other large-scale file system (<code>COMMON_FILE_SYSTEM</code>).</li>
-     * <li>The archive feature supports the following data source types: local NAS (<code>COMMON_NAS</code>), HDFS (<code>HDFS</code>), and S3 (<code>S3</code>).</li>
+     * <li>For the on-premises NAS backup feature, the supported data source type is on-premises NAS (COMMON_NAS).</li>
+     * <li>For the CPFS backup feature, the supported data source types are Cloud Parallel File Storage (CPFS), CPFS for AI (BMCPFS), and other large-scale file systems (COMMON_FILE_SYSTEM).</li>
+     * <li>For the archiving feature, the supported data source types are on-premises NAS (COMMON_NAS), HDFS (HDFS), and S3 (S3).</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -261,9 +264,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>The local NAS backup feature supports the local NAS (<code>COMMON_NAS</code>) data source type.</li>
-     * <li>The CPFS backup feature supports the following data source types: CPFS (<code>CPFS</code>), CPFS AI-Computing Edition (<code>BMCPFS</code>), and other large-scale file system (<code>COMMON_FILE_SYSTEM</code>).</li>
-     * <li>The archive feature supports the following data source types: local NAS (<code>COMMON_NAS</code>), HDFS (<code>HDFS</code>), and S3 (<code>S3</code>).</li>
+     * <li>For the on-premises NAS backup feature, the supported data source type is on-premises NAS (COMMON_NAS).</li>
+     * <li>For the CPFS backup feature, the supported data source types are Cloud Parallel File Storage (CPFS), CPFS for AI (BMCPFS), and other large-scale file systems (COMMON_FILE_SYSTEM).</li>
+     * <li>For the archiving feature, the supported data source types are on-premises NAS (COMMON_NAS), HDFS (HDFS), and S3 (S3).</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -279,7 +282,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Browses the list of backup files in a specified backup snapshot.</p>
+     * <p>Browses the backup file list.</p>
      * 
      * @param request BrowseFilesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -363,7 +366,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Browses the list of backup files in a specified backup snapshot.</p>
+     * <p>Browses the backup file list.</p>
      * 
      * @param request BrowseFilesRequest
      * @return BrowseFilesResponse
@@ -479,14 +482,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  In the Cloud Backup console, you can use resource groups to manage resources such as backup vaults, Cloud Backup clients, and SAP HANA instances.</p>
      * <ul>
-     * <li>A resource is a cloud service entity that you create on Alibaba Cloud, such as an Elastic Compute Service (ECS) instance, a backup vault, or an SAP HANA instance.</li>
-     * <li>You can sort resources owned by your Alibaba Cloud account into various resource groups. Resource groups facilitate resource management among multiple projects or applications within your Alibaba Cloud account and simplify permission management.</li>
+     * <li>In Cloud Backup, you can use resource groups to conveniently manage resources such as backup vaults, backup clients, and SAP HANA instances.</li>
+     * <li>A resource is a cloud service entity that you create in Alibaba Cloud, such as an ECS instance, a backup vault, or an SAP HANA instance.</li>
+     * <li>A resource group is a mechanism for grouping and managing resources within an Alibaba Cloud account. Resource groups help you resolve the complexities of grouping resources for multiple projects or applications and managing user authorizations within a single cloud account.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Changes the resource group to which an instance belongs.</p>
+     * <p>Modifies the resource group of an instance.</p>
      * 
      * @param request ChangeResourceGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -526,14 +529,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  In the Cloud Backup console, you can use resource groups to manage resources such as backup vaults, Cloud Backup clients, and SAP HANA instances.</p>
      * <ul>
-     * <li>A resource is a cloud service entity that you create on Alibaba Cloud, such as an Elastic Compute Service (ECS) instance, a backup vault, or an SAP HANA instance.</li>
-     * <li>You can sort resources owned by your Alibaba Cloud account into various resource groups. Resource groups facilitate resource management among multiple projects or applications within your Alibaba Cloud account and simplify permission management.</li>
+     * <li>In Cloud Backup, you can use resource groups to conveniently manage resources such as backup vaults, backup clients, and SAP HANA instances.</li>
+     * <li>A resource is a cloud service entity that you create in Alibaba Cloud, such as an ECS instance, a backup vault, or an SAP HANA instance.</li>
+     * <li>A resource group is a mechanism for grouping and managing resources within an Alibaba Cloud account. Resource groups help you resolve the complexities of grouping resources for multiple projects or applications and managing user authorizations within a single cloud account.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Changes the resource group to which an instance belongs.</p>
+     * <p>Modifies the resource group of an instance.</p>
      * 
      * @param request ChangeResourceGroupRequest
      * @return ChangeResourceGroupResponse
@@ -545,7 +548,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Checks whether the current user has permissions to access a specific resource or page.</p>
+     * <p>Checks whether the user has permissions to access the current resource or page.</p>
      * 
      * @param request CheckRoleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -585,7 +588,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Checks whether the current user has permissions to access a specific resource or page.</p>
+     * <p>Checks whether the user has permissions to access the current resource or page.</p>
      * 
      * @param request CheckRoleRequest
      * @return CheckRoleResponse
@@ -597,7 +600,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a backup job.</p>
+     * <p>Creates a manual backup job.</p>
      * 
      * @param tmpReq CreateBackupJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -703,7 +706,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a backup job.</p>
+     * <p>Creates a manual backup job.</p>
      * 
      * @param request CreateBackupJobRequest
      * @return CreateBackupJobResponse
@@ -931,10 +934,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you fully understand the billing methods and pricing of Cloud Backup. For more information, see <a href="https://help.aliyun.com/document_detail/89062.html">Billing methods and billable items</a>.</p>
+     * <p>Before calling this operation, make sure that you fully understand the Billable methods and pricing of Cloud Backup. For more information, see <a href="https://help.aliyun.com/document_detail/89062.html">Billable methods and billable items</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Installs one or more Cloud Backup clients on specified instances.</p>
+     * <p>Installs one or more Cloud Backup clients on a specified instance.</p>
      * 
      * @param request CreateClientsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -994,10 +997,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you fully understand the billing methods and pricing of Cloud Backup. For more information, see <a href="https://help.aliyun.com/document_detail/89062.html">Billing methods and billable items</a>.</p>
+     * <p>Before calling this operation, make sure that you fully understand the Billable methods and pricing of Cloud Backup. For more information, see <a href="https://help.aliyun.com/document_detail/89062.html">Billable methods and billable items</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Installs one or more Cloud Backup clients on specified instances.</p>
+     * <p>Installs one or more Cloud Backup clients on a specified instance.</p>
      * 
      * @param request CreateClientsRequest
      * @return CreateClientsResponse
@@ -1009,15 +1012,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  A backup plan defines the data source, backup policy, and other configurations. After you execute a backup plan, a backup job is generated to record the backup progress and the backup result. If a backup job is completed, a backup snapshot is generated. You can use a backup snapshot to create a restore job.</p>
      * <ul>
-     * <li>You can specify only one type of data source in a backup plan.</li>
-     * <li>You can specify only one interval as a backup cycle in a backup plan.</li>
-     * <li>Each backup plan allows you to back up data to only one backup vault.</li>
+     * <li>A backup plan associates a data source with a backup policy and other information required for backups. After a backup plan is executed, a backup job is generated to record the backup progress and results. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job.</li>
+     * <li>A backup plan supports only one data source.</li>
+     * <li>A backup plan supports only a single backup cycle policy with a fixed time interval.</li>
+     * <li>A backup plan can back up data to only one backup vault.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a backup plan for an SAP HANA instance.</p>
+     * <p>Creates an SAP HANA backup plan.</p>
      * 
      * @param request CreateHanaBackupPlanRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1077,15 +1080,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  A backup plan defines the data source, backup policy, and other configurations. After you execute a backup plan, a backup job is generated to record the backup progress and the backup result. If a backup job is completed, a backup snapshot is generated. You can use a backup snapshot to create a restore job.</p>
      * <ul>
-     * <li>You can specify only one type of data source in a backup plan.</li>
-     * <li>You can specify only one interval as a backup cycle in a backup plan.</li>
-     * <li>Each backup plan allows you to back up data to only one backup vault.</li>
+     * <li>A backup plan associates a data source with a backup policy and other information required for backups. After a backup plan is executed, a backup job is generated to record the backup progress and results. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job.</li>
+     * <li>A backup plan supports only one data source.</li>
+     * <li>A backup plan supports only a single backup cycle policy with a fixed time interval.</li>
+     * <li>A backup plan can back up data to only one backup vault.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a backup plan for an SAP HANA instance.</p>
+     * <p>Creates an SAP HANA backup plan.</p>
      * 
      * @param request CreateHanaBackupPlanRequest
      * @return CreateHanaBackupPlanResponse
@@ -1097,7 +1100,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>To register an SAP HANA instance, you must configure the SAP HANA connection information. After the SAP HANA instance is registered, Cloud Backup installs a backup client on the node of the SAP HANA instance.</p>
+     * <p>Registering an SAP HANA instance requires configuring the SAP HANA connection information. After the instance is registered, Cloud Backup installs a backup client on the nodes of the SAP HANA instance.</p>
      * 
      * <b>summary</b> : 
      * <p>Registers an SAP HANA instance.</p>
@@ -1188,7 +1191,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>To register an SAP HANA instance, you must configure the SAP HANA connection information. After the SAP HANA instance is registered, Cloud Backup installs a backup client on the node of the SAP HANA instance.</p>
+     * <p>Registering an SAP HANA instance requires configuring the SAP HANA connection information. After the instance is registered, Cloud Backup installs a backup client on the nodes of the SAP HANA instance.</p>
      * 
      * <b>summary</b> : 
      * <p>Registers an SAP HANA instance.</p>
@@ -1203,7 +1206,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>If you call this operation to restore a database, the database is restored to a specified state. Proceed with caution. For more information, see <a href="https://help.aliyun.com/document_detail/101178.html">Restore databases to an SAP HANA instance</a>.</p>
+     * <p>Calls CreateHanaRestore to restore a specified database to a specified state. Proceed with caution. For more information, see <a href="https://help.aliyun.com/document_detail/101178.html">Restore SAP HANA</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a restore job for an SAP HANA database.</p>
@@ -1306,7 +1309,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>If you call this operation to restore a database, the database is restored to a specified state. Proceed with caution. For more information, see <a href="https://help.aliyun.com/document_detail/101178.html">Restore databases to an SAP HANA instance</a>.</p>
+     * <p>Calls CreateHanaRestore to restore a specified database to a specified state. Proceed with caution. For more information, see <a href="https://help.aliyun.com/document_detail/101178.html">Restore SAP HANA</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a restore job for an SAP HANA database.</p>
@@ -1322,8 +1325,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Each call supports binding only data sources of the same type to a single policy.</li>
-     * <li>ECS instances (full server backup) can be bound to only one policy.</li>
+     * <li>Each call supports binding only data sources of the same type to the same policy.</li>
+     * <li>An ECS instance can be bound to only one policy.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -1372,8 +1375,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Each call supports binding only data sources of the same type to a single policy.</li>
-     * <li>ECS instances (full server backup) can be bound to only one policy.</li>
+     * <li>Each call supports binding only data sources of the same type to the same policy.</li>
+     * <li>An ECS instance can be bound to only one policy.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -1389,9 +1392,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>A backup policy records the information required for backup. After a backup policy is executed, a backup job is generated to record the backup progress and result. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job.</p>
+     * <p>A backup policy records the information required for backups. After a backup policy is executed, a backup job is generated to record the backup progress and results. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job.</p>
      * <ul>
-     * <li>A backup policy supports multiple data source types, including NAS backup, OSS backup, ECS instance backup, ECS File Backup Essential Edition, local file backup, Tablestore backup, and CPFS backup.</li>
+     * <li>A backup policy supports multiple data sources, including NAS backup, OSS backup, ECS instance backup, ECS File Backup Standard Edition, local file backup, Tablestore backup, and CPFS backup.</li>
      * <li>A backup policy supports only a single backup cycle policy with a fixed interval.</li>
      * <li>A backup policy can back up data to only one backup vault.</li>
      * </ul>
@@ -1447,9 +1450,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>A backup policy records the information required for backup. After a backup policy is executed, a backup job is generated to record the backup progress and result. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job.</p>
+     * <p>A backup policy records the information required for backups. After a backup policy is executed, a backup job is generated to record the backup progress and results. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job.</p>
      * <ul>
-     * <li>A backup policy supports multiple data source types, including NAS backup, OSS backup, ECS instance backup, ECS File Backup Essential Edition, local file backup, Tablestore backup, and CPFS backup.</li>
+     * <li>A backup policy supports multiple data sources, including NAS backup, OSS backup, ECS instance backup, ECS File Backup Standard Edition, local file backup, Tablestore backup, and CPFS backup.</li>
      * <li>A backup policy supports only a single backup cycle policy with a fixed interval.</li>
      * <li>A backup policy can back up data to only one backup vault.</li>
      * </ul>
@@ -1468,10 +1471,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <p>After the backup vault is created, its status is INITIALIZING, and an initialization task is automatically initiated. After the task succeeds, the vault status changes to CREATED.
-     * Call this operation in the region where the replication target vault resides (VaultRegionId).</p>
+     * Call this operation in the region where the replication target vault is located (VaultRegionId).</p>
      * 
      * <b>summary</b> : 
-     * <p><em>[Deprecated]</em>* Creates a replication target vault and configures cross-region replication. This API operation does not support cross-account replication and is deprecated. Use CreateVault and CreateVaultReplication instead for full capabilities.</p>
+     * <p><em>[Deprecated]</em>* Creates a replication target vault and configures cross-region replication. This API operation does not support cross-account replication and is deprecated. Use CreateVault and CreateVaultReplication to access full capabilities.</p>
      * 
      * @param request CreateReplicationVaultRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1536,10 +1539,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <p>After the backup vault is created, its status is INITIALIZING, and an initialization task is automatically initiated. After the task succeeds, the vault status changes to CREATED.
-     * Call this operation in the region where the replication target vault resides (VaultRegionId).</p>
+     * Call this operation in the region where the replication target vault is located (VaultRegionId).</p>
      * 
      * <b>summary</b> : 
-     * <p><em>[Deprecated]</em>* Creates a replication target vault and configures cross-region replication. This API operation does not support cross-account replication and is deprecated. Use CreateVault and CreateVaultReplication instead for full capabilities.</p>
+     * <p><em>[Deprecated]</em>* Creates a replication target vault and configures cross-region replication. This API operation does not support cross-account replication and is deprecated. Use CreateVault and CreateVaultReplication to access full capabilities.</p>
      * 
      * @param request CreateReplicationVaultRequest
      * @return CreateReplicationVaultResponse
@@ -1553,7 +1556,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>Creates a restore job based on the selected snapshot and restore destination.</li>
-     * <li>The data source type and the restore destination data source type must be the same.</li>
+     * <li>The data source type must match the data source type of the restore destination.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -1715,7 +1718,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>Creates a restore job based on the selected snapshot and restore destination.</li>
-     * <li>The data source type and the restore destination data source type must be the same.</li>
+     * <li>The data source type must match the data source type of the restore destination.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -1732,9 +1735,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ol>
-     * <li>You can directly upload a file to Object Storage Service (OSS) by using a form based on the returned value of this operation.</li>
-     * <li>For more information about how to upload a file to OSS by using a form, see OSS documentation.</li>
-     * <li>The system periodically deletes files that are uploaded to OSS.</li>
+     * <li>You can use the return values of this operation to upload files directly to the Object Storage Service (OSS) bucket of the service by using a form. </li>
+     * <li>For more information about how to upload files to OSS by using a form, refer to the OSS documentation.</li>
+     * <li>The service periodically purges files uploaded to OSS.</li>
      * </ol>
      * 
      * <b>summary</b> : 
@@ -1771,9 +1774,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ol>
-     * <li>You can directly upload a file to Object Storage Service (OSS) by using a form based on the returned value of this operation.</li>
-     * <li>For more information about how to upload a file to OSS by using a form, see OSS documentation.</li>
-     * <li>The system periodically deletes files that are uploaded to OSS.</li>
+     * <li>You can use the return values of this operation to upload files directly to the Object Storage Service (OSS) bucket of the service by using a form. </li>
+     * <li>For more information about how to upload files to OSS by using a form, refer to the OSS documentation.</li>
+     * <li>The service periodically purges files uploaded to OSS.</li>
      * </ol>
      * 
      * <b>summary</b> : 
@@ -1790,10 +1793,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Each Alibaba Cloud account can create a maximum of 100 backup vaults.</li>
-     * <li>After a backup vault is created, its status is INITIALIZING and an initialization task automatically starts. After the task is successfully completed, the status changes to CREATED. The backup vault can be used for backup jobs only when its status is CREATED.<blockquote>
-     * <p>Notice: 
-     * Before you call this operation, make sure that you understand the billing methods and <a href="https://www.aliyun.com/price/detail/hbr?">pricing</a> of Cloud Backup.</p>
+     * <li>Each Alibaba Cloud account can create up to 100 backup vaults.</li>
+     * <li>After a backup vault is created, its status is INITIALIZING, and an initialization task is automatically initiated. After the task succeeds, the status of the backup vault changes to CREATED. Only then can the vault be used for backup jobs.<blockquote>
+     * <p>Notice: Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/detail/hbr?">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/hybrid-backup-recovery/pricing?">pricing</a> of Cloud Backup.</notice></p>
      * </blockquote>
      * </li>
      * </ul>
@@ -1864,10 +1866,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Each Alibaba Cloud account can create a maximum of 100 backup vaults.</li>
-     * <li>After a backup vault is created, its status is INITIALIZING and an initialization task automatically starts. After the task is successfully completed, the status changes to CREATED. The backup vault can be used for backup jobs only when its status is CREATED.<blockquote>
-     * <p>Notice: 
-     * Before you call this operation, make sure that you understand the billing methods and <a href="https://www.aliyun.com/price/detail/hbr?">pricing</a> of Cloud Backup.</p>
+     * <li>Each Alibaba Cloud account can create up to 100 backup vaults.</li>
+     * <li>After a backup vault is created, its status is INITIALIZING, and an initialization task is automatically initiated. After the task succeeds, the status of the backup vault changes to CREATED. Only then can the vault be used for backup jobs.<blockquote>
+     * <p>Notice: Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/detail/hbr?">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/hybrid-backup-recovery/pricing?">pricing</a> of Cloud Backup.</notice></p>
      * </blockquote>
      * </li>
      * </ul>
@@ -1885,7 +1886,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Call this method in the region where the destination backup vault is located. Before you use this API, review the billing methods and pricing of Cloud Backup.</p>
+     * <p>Call this operation in the region where the replication target vault is located.
+     * Make sure that you fully understand the billing methods and pricing of Cloud Backup before you call this operation.</p>
      * 
      * <b>summary</b> : 
      * <p>Configures backup vault replication.</p>
@@ -1928,7 +1930,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Call this method in the region where the destination backup vault is located. Before you use this API, review the billing methods and pricing of Cloud Backup.</p>
+     * <p>Call this operation in the region where the replication target vault is located.
+     * Make sure that you fully understand the billing methods and pricing of Cloud Backup before you call this operation.</p>
      * 
      * <b>summary</b> : 
      * <p>Configures backup vault replication.</p>
@@ -2006,8 +2009,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You cannot delete the active Cloud Backup clients that receive heartbeat packets within 1 hour. You can call the UninstallBackupClients operation to uninstall a Cloud Backup client. Then, the client becomes inactive.</li>
-     * <li>When you perform this operation, resources that are associated with the client are also deleted, including:<ul>
+     * <li>You cannot delete an active client that has received a heartbeat within the past hour. Use UninstallBackupClients to uninstall the client and change its state to inactive.</li>
+     * <li>This operation cascade deletes resources associated with the client, including:<ul>
      * <li>Backup plans</li>
      * <li>Backup jobs</li>
      * <li>Snapshots</li>
@@ -2016,7 +2019,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a Cloud Backup client.</p>
+     * <p>Deletes a backup client.</p>
      * 
      * @param request DeleteBackupClientRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2049,8 +2052,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You cannot delete the active Cloud Backup clients that receive heartbeat packets within 1 hour. You can call the UninstallBackupClients operation to uninstall a Cloud Backup client. Then, the client becomes inactive.</li>
-     * <li>When you perform this operation, resources that are associated with the client are also deleted, including:<ul>
+     * <li>You cannot delete an active client that has received a heartbeat within the past hour. Use UninstallBackupClients to uninstall the client and change its state to inactive.</li>
+     * <li>This operation cascade deletes resources associated with the client, including:<ul>
      * <li>Backup plans</li>
      * <li>Backup jobs</li>
      * <li>Snapshots</li>
@@ -2059,7 +2062,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a Cloud Backup client.</p>
+     * <p>Deletes a backup client.</p>
      * 
      * @param request DeleteBackupClientRequest
      * @return DeleteBackupClientResponse
@@ -2071,10 +2074,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation does not delete the backup client. It only deletes the resources of the backup client, such as backup plans, backup jobs, and snapshots.</p>
+     * <p>Deletes only the resources associated with a backup client, including backup plans, backup jobs, and snapshots, without deleting the backup client itself.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes the resources of a backup client.</p>
+     * <p>Deletes the resources associated with a backup client.</p>
      * 
      * @param tmpReq DeleteBackupClientResourceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2112,10 +2115,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation does not delete the backup client. It only deletes the resources of the backup client, such as backup plans, backup jobs, and snapshots.</p>
+     * <p>Deletes only the resources associated with a backup client, including backup plans, backup jobs, and snapshots, without deleting the backup client itself.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes the resources of a backup client.</p>
+     * <p>Deletes the resources associated with a backup client.</p>
      * 
      * @param request DeleteBackupClientResourceRequest
      * @return DeleteBackupClientResourceResponse
@@ -2128,8 +2131,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Deleting a backup plan also deletes the associated backup jobs.</li>
-     * <li>Deleting a backup plan does not delete existing snapshots.</li>
+     * <li>Deleting a backup plan performs a cascade delete on the associated backup jobs.</li>
+     * <li>Deleting a backup plan does not delete existing snapshot files.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -2182,8 +2185,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Deleting a backup plan also deletes the associated backup jobs.</li>
-     * <li>Deleting a backup plan does not delete existing snapshots.</li>
+     * <li>Deleting a backup plan performs a cascade delete on the associated backup jobs.</li>
+     * <li>Deleting a backup plan does not delete existing snapshot files.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -2251,7 +2254,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Unregisters a container cluster record in Cloud Backup. After you unregister the cluster, you cannot recover backups of the cluster.</p>
+     * <p>Unregisters a container cluster record in Cloud Backup container backup. After the cluster is unregistered, backups under this container cluster cannot be restored.</p>
      * 
      * @param request DeleteContainerClusterRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2287,7 +2290,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Unregisters a container cluster record in Cloud Backup. After you unregister the cluster, you cannot recover backups of the cluster.</p>
+     * <p>Unregisters a container cluster record in Cloud Backup container backup. After the cluster is unregistered, backups under this container cluster cannot be restored.</p>
      * 
      * @param request DeleteContainerClusterRequest
      * @return DeleteContainerClusterResponse
@@ -2350,6 +2353,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>备份计划关联了数据源与备份策略以及其他备份所需的信息。备份计划执行后会产生备份任务，记载备份进度与备份结果。如果备份任务成功，会产生一个备份快照。可以使用备份快照创建恢复任务。 一个备份计划仅支持一种数据源。 一个备份计划仅支持单个固定时间间隔的备份周期策略。 一个备份计划仅能向一个备份仓库进行备份。</p>
+     * 
      * <b>summary</b> : 
      * <p>Deletes an SAP HANA backup plan.</p>
      * 
@@ -2394,6 +2400,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>备份计划关联了数据源与备份策略以及其他备份所需的信息。备份计划执行后会产生备份任务，记载备份进度与备份结果。如果备份任务成功，会产生一个备份快照。可以使用备份快照创建恢复任务。 一个备份计划仅支持一种数据源。 一个备份计划仅支持单个固定时间间隔的备份周期策略。 一个备份计划仅能向一个备份仓库进行备份。</p>
+     * 
      * <b>summary</b> : 
      * <p>Deletes an SAP HANA backup plan.</p>
      * 
@@ -2407,7 +2416,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>If you delete an SAP HANA instance, the existing backup data is also deleted and the running backup and restore jobs fail to be completed. Before you delete the SAP HANA instance, make sure that you no longer need the backup data of the instance and no backup or restore jobs are running for the instance. To delete an SAP HANA instance, you must specify the security identifier (SID) of the instance. The SID is three characters in length and starts with a letter. For more information, see <a href="https://answers.sap.com/questions/555192/how-to-find-sid-user-and-instance-number-of-hana-d.html?">How to find sid user and instance number of HANA db?</a></p>
+     * <p>Deleting an instance deletes existing backup data and causes running backup and restore jobs to fail. Before you delete an instance, make sure that you no longer need the backup data of the instance and that no backup or restore jobs are running on the instance. In addition, you must enter the SID to confirm the deletion. The SID must match the HANA instance, start with a letter, and be exactly 3 characters in length. For more information, see <a href="https://answers.sap.com/questions/555192/how-to-find-sid-user-and-instance-number-of-hana-d.html?">How to find SID</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes an SAP HANA instance.</p>
@@ -2454,7 +2463,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>If you delete an SAP HANA instance, the existing backup data is also deleted and the running backup and restore jobs fail to be completed. Before you delete the SAP HANA instance, make sure that you no longer need the backup data of the instance and no backup or restore jobs are running for the instance. To delete an SAP HANA instance, you must specify the security identifier (SID) of the instance. The SID is three characters in length and starts with a letter. For more information, see <a href="https://answers.sap.com/questions/555192/how-to-find-sid-user-and-instance-number-of-hana-d.html?">How to find sid user and instance number of HANA db?</a></p>
+     * <p>Deleting an instance deletes existing backup data and causes running backup and restore jobs to fail. Before you delete an instance, make sure that you no longer need the backup data of the instance and that no backup or restore jobs are running on the instance. In addition, you must enter the SID to confirm the deletion. The SID must match the HANA instance, start with a letter, and be exactly 3 characters in length. For more information, see <a href="https://answers.sap.com/questions/555192/how-to-find-sid-user-and-instance-number-of-hana-d.html?">How to find SID</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes an SAP HANA instance.</p>
@@ -2529,7 +2538,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>When you delete a policy, it is detached from all associated data sources. Proceed with caution.</p>
+     * <p>Deletes a policy and disassociates it from all data sources bound to the policy. Proceed with caution.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes a policy.</p>
@@ -2564,7 +2573,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>When you delete a policy, it is detached from all associated data sources. Proceed with caution.</p>
+     * <p>Deletes a policy and disassociates it from all data sources bound to the policy. Proceed with caution.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes a policy.</p>
@@ -2691,7 +2700,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Stops protection for Elastic Compute Service (ECS) instance backup.</p>
+     * <p>Cancels protection for an ECS instance backup.</p>
      * 
      * @param request DeleteUdmEcsInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2723,7 +2732,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Stops protection for Elastic Compute Service (ECS) instance backup.</p>
+     * <p>Cancels protection for an ECS instance backup.</p>
      * 
      * @param request DeleteUdmEcsInstanceRequest
      * @return DeleteUdmEcsInstanceResponse
@@ -2735,9 +2744,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  You cannot delete a backup vault within 2 hours after the backup vault is created or a backup vault that is in the INITIALIZING state.</p>
      * <ul>
-     * <li>After you delete a backup vault, all resources that are associated with the backup vault are deleted. The resources include the Cloud Backup client of the old version, backup plans, backup jobs, snapshots, and restore jobs.</li>
+     * <li>You cannot delete a vault that was created within the last 2 hours and is in the INITIALIZING state.</li>
+     * <li>Resources associated with the backup vault are also deleted, including legacy file clients, backup plans, backup jobs, snapshots, and restore jobs.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -2781,9 +2790,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  You cannot delete a backup vault within 2 hours after the backup vault is created or a backup vault that is in the INITIALIZING state.</p>
      * <ul>
-     * <li>After you delete a backup vault, all resources that are associated with the backup vault are deleted. The resources include the Cloud Backup client of the old version, backup plans, backup jobs, snapshots, and restore jobs.</li>
+     * <li>You cannot delete a vault that was created within the last 2 hours and is in the INITIALIZING state.</li>
+     * <li>Resources associated with the backup vault are also deleted, including legacy file clients, backup plans, backup jobs, snapshots, and restore jobs.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -2799,7 +2808,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this method in the region of the destination backup vault.</p>
+     * <p>Call this operation in the region where the replication target vault is located.</p>
      * 
      * <b>summary</b> : 
      * <p>Stops backup vault replication.</p>
@@ -2842,7 +2851,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this method in the region of the destination backup vault.</p>
+     * <p>Call this operation in the region where the replication target vault is located.</p>
      * 
      * <b>summary</b> : 
      * <p>Stops backup vault replication.</p>
@@ -2857,7 +2866,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves information about one or more backup clients that meet the specified conditions.</p>
+     * <p>Queries the details of one or more backup clients that meet the specified conditions.</p>
      * 
      * @param tmpReq DescribeBackupClientsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2941,7 +2950,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves information about one or more backup clients that meet the specified conditions.</p>
+     * <p>Queries the details of one or more backup clients that meet the specified conditions.</p>
      * 
      * @param request DescribeBackupClientsRequest
      * @return DescribeBackupClientsResponse
@@ -2953,7 +2962,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries backup jobs that meet the specified criteria.</p>
+     * <p>Queries one or more backup jobs that meet the specified conditions.</p>
      * 
      * @param request DescribeBackupJobs2Request
      * @param runtime runtime options for this request RuntimeOptions
@@ -3005,7 +3014,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries backup jobs that meet the specified criteria.</p>
+     * <p>Queries one or more backup jobs that meet the specified conditions.</p>
      * 
      * @param request DescribeBackupJobs2Request
      * @return DescribeBackupJobs2Response
@@ -3017,7 +3026,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves one or more backup plans that meet the specified conditions.</p>
+     * <p>Queries one or more backup plans that meet the specified conditions.</p>
      * 
      * @param request DescribeBackupPlansRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3065,7 +3074,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves one or more backup plans that meet the specified conditions.</p>
+     * <p>Queries one or more backup plans that meet the specified conditions.</p>
      * 
      * @param request DescribeBackupPlansRequest
      * @return DescribeBackupPlansResponse
@@ -3155,7 +3164,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Supported only for Container Service for Kubernetes (ACK) integration.</p>
+     * <p>Used only for integration with Container Service for Kubernetes (ACK).</p>
      * 
      * <b>summary</b> : 
      * <p>Queries one or more container clusters that meet the specified conditions.</p>
@@ -3202,7 +3211,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Supported only for Container Service for Kubernetes (ACK) integration.</p>
+     * <p>Used only for integration with Container Service for Kubernetes (ACK).</p>
      * 
      * <b>summary</b> : 
      * <p>Queries one or more container clusters that meet the specified conditions.</p>
@@ -3217,7 +3226,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of container cluster resources.</p>
+     * <p>Queries the resources in a container cluster.</p>
      * 
      * @param request DescribeContainerResourceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3265,7 +3274,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of container cluster resources.</p>
+     * <p>Queries the resources in a container cluster.</p>
      * 
      * @param request DescribeContainerResourceRequest
      * @return DescribeContainerResourceResponse
@@ -3325,7 +3334,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of data sources. Filter results by data source type, data source ID, data source name, or client group ID.</p>
+     * <p>Queries the list of data sources.</p>
      * 
      * @param request DescribeDataSourcesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3377,7 +3386,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of data sources. Filter results by data source type, data source ID, data source name, or client group ID.</p>
+     * <p>Queries the list of data sources.</p>
      * 
      * @param request DescribeDataSourcesRequest
      * @return DescribeDataSourcesResponse
@@ -3389,7 +3398,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the free trial activation status and expiration time of a specified feature. Currently, only the free trial information of Tablestore backup can be queried.</p>
+     * <p>Queries the free trial activation status and expiration time of a specified feature. Currently, only free trial information for Tablestore backup is supported.</p>
      * 
      * @param request DescribeFeatureTrialInfoRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3421,7 +3430,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the free trial activation status and expiration time of a specified feature. Currently, only the free trial information of Tablestore backup can be queried.</p>
+     * <p>Queries the free trial activation status and expiration time of a specified feature. Currently, only free trial information for Tablestore backup is supported.</p>
      * 
      * @param request DescribeFeatureTrialInfoRequest
      * @return DescribeFeatureTrialInfoResponse
@@ -3497,7 +3506,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>If you want to query the backup retention period of a database, you can call the DescribeHanaRetentionSetting operation.</p>
+     * <p>To query the backup retention period of a database, call DescribeHanaRetentionSetting.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the backup parameters of an SAP HANA database.</p>
@@ -3540,7 +3549,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>If you want to query the backup retention period of a database, you can call the DescribeHanaRetentionSetting operation.</p>
+     * <p>To query the backup retention period of a database, call DescribeHanaRetentionSetting.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the backup parameters of an SAP HANA database.</p>
@@ -3555,7 +3564,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>After you call the DescribeHanaBackupsAsync operation to query the SAP HANA backups that meet the specified conditions, call the DescribeTask operation to query the final result.</p>
+     * <p>After you call DescribeHanaBackupsAsync to query SAP HANA backups that meet the specified conditions, call the DescribeTask operation to query the final result.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries one or more SAP HANA backups that meet the specified conditions.</p>
@@ -3654,7 +3663,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>After you call the DescribeHanaBackupsAsync operation to query the SAP HANA backups that meet the specified conditions, call the DescribeTask operation to query the final result.</p>
+     * <p>After you call DescribeHanaBackupsAsync to query SAP HANA backups that meet the specified conditions, call the DescribeTask operation to query the final result.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries one or more SAP HANA backups that meet the specified conditions.</p>
@@ -3669,10 +3678,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>After you register an SAP HANA instance and install a Cloud Backup client on the instance, you can call this operation to query the information about SAP HANA databases. You can call the StartHanaDatabaseAsync operation to start a database and call the StopHanaDatabaseAsync operation to stop a database.</p>
+     * <p>After you register an SAP HANA instance and install a backup client, you can call this operation to query SAP HANA database information. To start or stop a database, call the StartHanaDatabaseAsync or StopHanaDatabaseAsync operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the information about SAP HANA databases.</p>
+     * <p>Queries SAP HANA database information.</p>
      * 
      * @param request DescribeHanaDatabasesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3720,10 +3729,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>After you register an SAP HANA instance and install a Cloud Backup client on the instance, you can call this operation to query the information about SAP HANA databases. You can call the StartHanaDatabaseAsync operation to start a database and call the StopHanaDatabaseAsync operation to stop a database.</p>
+     * <p>After you register an SAP HANA instance and install a backup client, you can call this operation to query SAP HANA database information. To start or stop a database, call the StartHanaDatabaseAsync or StopHanaDatabaseAsync operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the information about SAP HANA databases.</p>
+     * <p>Queries SAP HANA database information.</p>
      * 
      * @param request DescribeHanaDatabasesRequest
      * @return DescribeHanaDatabasesResponse
@@ -3801,7 +3810,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries one or more SAP HANA restore jobs that meet the specified conditions.</p>
+     * <p>Queries SAP HANA restore jobs that meet the specified conditions.</p>
      * 
      * @param request DescribeHanaRestoresRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3865,7 +3874,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries one or more SAP HANA restore jobs that meet the specified conditions.</p>
+     * <p>Queries SAP HANA restore jobs that meet the specified conditions.</p>
      * 
      * @param request DescribeHanaRestoresRequest
      * @return DescribeHanaRestoresResponse
@@ -3877,13 +3886,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  If you want to query the backup parameters of a database, you can call the DescribeHanaBackupSetting operation.</p>
      * <ul>
-     * <li>Cloud Backup deletes the expired catalogs and data that are related to Backint and file backup. The deleted catalogs and data cannot be restored. We recommend that you set the retention period based on your business requirements.</li>
+     * <li>To query the backup parameters of a database, call DescribeHanaBackupSetting.</li>
+     * <li>After the backup retention period of SAP HANA expires, Cloud Backup automatically clears expired BACKINT backups, catalog records related to file backups, and data. The cleared data cannot be recovered. Configure the backup retention period based on your business requirements.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the backup retention period of an SAP HANA database.</p>
+     * <p>Queries the retention period of a database.</p>
      * 
      * @param request DescribeHanaRetentionSettingRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3923,13 +3932,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  If you want to query the backup parameters of a database, you can call the DescribeHanaBackupSetting operation.</p>
      * <ul>
-     * <li>Cloud Backup deletes the expired catalogs and data that are related to Backint and file backup. The deleted catalogs and data cannot be restored. We recommend that you set the retention period based on your business requirements.</li>
+     * <li>To query the backup parameters of a database, call DescribeHanaBackupSetting.</li>
+     * <li>After the backup retention period of SAP HANA expires, Cloud Backup automatically clears expired BACKINT backups, catalog records related to file backups, and data. The cleared data cannot be recovered. Configure the backup retention period based on your business requirements.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the backup retention period of an SAP HANA database.</p>
+     * <p>Queries the retention period of a database.</p>
      * 
      * @param request DescribeHanaRetentionSettingRequest
      * @return DescribeHanaRetentionSettingResponse
@@ -4166,7 +4175,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the tables of a restorable Tablestore instance.</p>
+     * <p>Queries the tables of recoverable Tablestore instances.</p>
      * 
      * @param request DescribeRecoverableOtsInstancesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4206,7 +4215,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the tables of a restorable Tablestore instance.</p>
+     * <p>Queries the tables of recoverable Tablestore instances.</p>
      * 
      * @param request DescribeRecoverableOtsInstancesRequest
      * @return DescribeRecoverableOtsInstancesResponse
@@ -4218,7 +4227,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries available regions.</p>
+     * <p>Queries the available regions.</p>
      * 
      * @param runtime runtime options for this request RuntimeOptions
      * @return DescribeRegionsResponse
@@ -4241,7 +4250,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries available regions.</p>
+     * <p>Queries the available regions.</p>
      * @return DescribeRegionsResponse
      */
     public DescribeRegionsResponse describeRegions() throws Exception {
@@ -4251,7 +4260,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries restore jobs that match specified criteria.</p>
+     * <p>Queries one or more restore jobs that match the specified conditions.</p>
      * 
      * @param request DescribeRestoreJobs2Request
      * @param runtime runtime options for this request RuntimeOptions
@@ -4299,7 +4308,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries restore jobs that match specified criteria.</p>
+     * <p>Queries one or more restore jobs that match the specified conditions.</p>
      * 
      * @param request DescribeRestoreJobs2Request
      * @return DescribeRestoreJobs2Response
@@ -4443,7 +4452,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the regions that support cross-region replication.</p>
+     * <p>Queries the regions available for cross-region replication of a backup vault.</p>
      * 
      * @param request DescribeVaultReplicationRegionsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4479,7 +4488,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the regions that support cross-region replication.</p>
+     * <p>Queries the regions available for cross-region replication of a backup vault.</p>
      * 
      * @param request DescribeVaultReplicationRegionsRequest
      * @return DescribeVaultReplicationRegionsResponse
@@ -4491,7 +4500,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information of one or more backup vaults that meet the specified conditions.</p>
+     * <p>Queries the details of one or more backup vaults that meet specific conditions.</p>
      * 
      * @param request DescribeVaultsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4565,7 +4574,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information of one or more backup vaults that meet the specified conditions.</p>
+     * <p>Queries the details of one or more backup vaults that meet specific conditions.</p>
      * 
      * @param request DescribeVaultsRequest
      * @return DescribeVaultsResponse
@@ -4578,17 +4587,21 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>If the request is successful, the mount target is deleted.</li>
-     * <li>After you create a backup plan for an Apsara File Storage NAS file system, HBR automatically creates a mount target for the file system. Call this operation to delete the mount target. In the <strong>Status</strong> column of the mount target of the NAS file system, the following information is displayed: <strong>This mount target is created by an Alibaba Cloud internal service and cannot be operated. Service name: HBR</strong>.</li>
+     * <li>A successful response indicates that the internal mount point has been deleted.</li>
+     * <li>After you create a backup plan for an Alibaba Cloud NAS file system, Cloud Backup automatically creates an internal mount point for the file system. You must call this operation to delete the mount point. In the NAS file system, the <strong>Status</strong> of this mount point is displayed as <strong>This mount point is created by an internal Alibaba Cloud service and cannot be managed at this time. Service name: Cloud Backup</strong>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes an internal mount target created by Cloud Backup.</p>
+     * <p>Deletes an internal mount target of an Apsara File Storage NAS file system created by Cloud Backup.</p>
+     * 
+     * @deprecated OpenAPI DetachNasFileSystem is deprecated
      * 
      * @param request DetachNasFileSystemRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return DetachNasFileSystemResponse
      */
+    @Deprecated
+    // Deprecated
     public DetachNasFileSystemResponse detachNasFileSystemWithOptions(DetachNasFileSystemRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
@@ -4632,16 +4645,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>If the request is successful, the mount target is deleted.</li>
-     * <li>After you create a backup plan for an Apsara File Storage NAS file system, HBR automatically creates a mount target for the file system. Call this operation to delete the mount target. In the <strong>Status</strong> column of the mount target of the NAS file system, the following information is displayed: <strong>This mount target is created by an Alibaba Cloud internal service and cannot be operated. Service name: HBR</strong>.</li>
+     * <li>A successful response indicates that the internal mount point has been deleted.</li>
+     * <li>After you create a backup plan for an Alibaba Cloud NAS file system, Cloud Backup automatically creates an internal mount point for the file system. You must call this operation to delete the mount point. In the NAS file system, the <strong>Status</strong> of this mount point is displayed as <strong>This mount point is created by an internal Alibaba Cloud service and cannot be managed at this time. Service name: Cloud Backup</strong>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes an internal mount target created by Cloud Backup.</p>
+     * <p>Deletes an internal mount target of an Apsara File Storage NAS file system created by Cloud Backup.</p>
+     * 
+     * @deprecated OpenAPI DetachNasFileSystem is deprecated
      * 
      * @param request DetachNasFileSystemRequest
      * @return DetachNasFileSystemResponse
      */
+    @Deprecated
+    // Deprecated
     public DetachNasFileSystemResponse detachNasFileSystem(DetachNasFileSystemRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.detachNasFileSystemWithOptions(request, runtime);
@@ -4835,10 +4852,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>To disable the backup plan again, call the DisableHanaBackupPlan operation.</p>
+     * <p>To pause a backup plan, call DisableHanaBackupPlan.</p>
      * 
      * <b>summary</b> : 
-     * <p>Enables an SAP HANA backup plan.</p>
+     * <p>Starts the specified SAP HANA backup plan.</p>
      * 
      * @param request EnableHanaBackupPlanRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4882,10 +4899,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>To disable the backup plan again, call the DisableHanaBackupPlan operation.</p>
+     * <p>To pause a backup plan, call DisableHanaBackupPlan.</p>
      * 
      * <b>summary</b> : 
-     * <p>Enables an SAP HANA backup plan.</p>
+     * <p>Starts the specified SAP HANA backup plan.</p>
      * 
      * @param request EnableHanaBackupPlanRequest
      * @return EnableHanaBackupPlanResponse
@@ -4957,7 +4974,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Execute a policy for one or all bound data sources.</p>
+     * <p>Executes a policy for one or all associated data sources.</p>
      * 
      * @param request ExecutePolicyV2Request
      * @param runtime runtime options for this request RuntimeOptions
@@ -4966,6 +4983,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ExecutePolicyV2Response executePolicyV2WithOptions(ExecutePolicyV2Request request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.all)) {
+            query.put("All", request.all);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.ruleId)) {
             query.put("RuleId", request.ruleId);
         }
@@ -5003,7 +5024,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Execute a policy for one or all bound data sources.</p>
+     * <p>Executes a policy for one or all associated data sources.</p>
      * 
      * @param request ExecutePolicyV2Request
      * @return ExecutePolicyV2Response
@@ -5015,7 +5036,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Generates a Resource Access Management (RAM) policy.</p>
+     * <p>Generates a RAM policy.</p>
      * 
      * @param request GenerateRamPolicyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5059,7 +5080,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Generates a Resource Access Management (RAM) policy.</p>
+     * <p>Generates a RAM policy.</p>
      * 
      * @param request GenerateRamPolicyRequest
      * @return GenerateRamPolicyResponse
@@ -5071,7 +5092,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves basic statistics for Backup.</p>
+     * <p>Retrieves statistics for Backup Essential Edition.</p>
      * 
      * @param request GetBasicStatisticsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5103,7 +5124,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves basic statistics for Backup.</p>
+     * <p>Retrieves statistics for Backup Essential Edition.</p>
      * 
      * @param request GetBasicStatisticsRequest
      * @return GetBasicStatisticsResponse
@@ -5115,7 +5136,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains download links of files such as job reports.</p>
+     * <p>Retrieves the download links for files such as task reports.</p>
      * 
      * @param request GetTempFileDownloadLinkRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5147,7 +5168,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains download links of files such as job reports.</p>
+     * <p>Retrieves the download links for files such as task reports.</p>
      * 
      * @param request GetTempFileDownloadLinkRequest
      * @return GetTempFileDownloadLinkResponse
@@ -5216,13 +5237,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>This operation creates a background asynchronous task. The task uses Cloud Assistant to install backup clients on ECS instances.</li>
-     * <li>Call the <a href="https://help.aliyun.com/document_detail/431265.html">DescribeTask</a> operation to get the task result.</li>
-     * <li>The task timeout is 15 minutes. After the task is created, wait 60 seconds before making the first query. Then, query the result every 30 seconds.</li>
+     * <li>This operation creates a background asynchronous task that calls Cloud Assistant to install the backup client on the ECS instances.</li>
+     * <li>You can call <a href="https://help.aliyun.com/document_detail/431265.html">DescribeTask</a> to obtain the task result.</li>
+     * <li>The task timeout period is 15 minutes. Query the task result for the first time 60 seconds after the task is created, and then query the result every 30 seconds.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Installs backup clients on one or more ECS instances.</p>
+     * <p>Installs the backup client on one or more ECS instances.</p>
      * 
      * @param tmpReq InstallBackupClientsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5273,13 +5294,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>This operation creates a background asynchronous task. The task uses Cloud Assistant to install backup clients on ECS instances.</li>
-     * <li>Call the <a href="https://help.aliyun.com/document_detail/431265.html">DescribeTask</a> operation to get the task result.</li>
-     * <li>The task timeout is 15 minutes. After the task is created, wait 60 seconds before making the first query. Then, query the result every 30 seconds.</li>
+     * <li>This operation creates a background asynchronous task that calls Cloud Assistant to install the backup client on the ECS instances.</li>
+     * <li>You can call <a href="https://help.aliyun.com/document_detail/431265.html">DescribeTask</a> to obtain the task result.</li>
+     * <li>The task timeout period is 15 minutes. Query the task result for the first time 60 seconds after the task is created, and then query the result every 30 seconds.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Installs backup clients on one or more ECS instances.</p>
+     * <p>Installs the backup client on one or more ECS instances.</p>
      * 
      * @param request InstallBackupClientsRequest
      * @return InstallBackupClientsResponse
@@ -5469,8 +5490,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Warning: 
-     * Deleting a data source can cause data loss or render related data unqueryable. Before you delete the data source, ensure that you have removed all associated backup data and backup plans.</p>
+     * <p>Warning: Deleting a data source may result in data loss or make the data unqueryable. Make sure that all backup data and backup plans associated with the data source are completely cleaned up before you delete the data source.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -5507,8 +5527,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Warning: 
-     * Deleting a data source can cause data loss or render related data unqueryable. Before you delete the data source, ensure that you have removed all associated backup data and backup plans.</p>
+     * <p>Warning: Deleting a data source may result in data loss or make the data unqueryable. Make sure that all backup data and backup plans associated with the data source are completely cleaned up before you delete the data source.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -5598,10 +5617,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>To stop the database again, call the StopHanaDatabaseAsync operation.</p>
+     * <p>To stop the database, call StopHanaDatabaseAsync.</p>
      * 
      * <b>summary</b> : 
-     * <p>Starts an SAP HANA database.</p>
+     * <p>Starts the database.</p>
      * 
      * @param request StartHanaDatabaseAsyncRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5641,10 +5660,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>To stop the database again, call the StopHanaDatabaseAsync operation.</p>
+     * <p>To stop the database, call StopHanaDatabaseAsync.</p>
      * 
      * <b>summary</b> : 
-     * <p>Starts an SAP HANA database.</p>
+     * <p>Starts the database.</p>
      * 
      * @param request StartHanaDatabaseAsyncRequest
      * @return StartHanaDatabaseAsyncResponse
@@ -5656,7 +5675,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>To start the database again, call the StartHanaDatabaseAsync operation.</p>
+     * <p>To start the database, call StartHanaDatabaseAsync.</p>
      * 
      * <b>summary</b> : 
      * <p>Stops an SAP HANA database.</p>
@@ -5699,7 +5718,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>To start the database again, call the StartHanaDatabaseAsync operation.</p>
+     * <p>To start the database, call StartHanaDatabaseAsync.</p>
      * 
      * <b>summary</b> : 
      * <p>Stops an SAP HANA database.</p>
@@ -5714,14 +5733,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  This operation creates an asynchronous job at the backend and calls Cloud Assistant to uninstall a backup client from an ECS instance.</p>
      * <ul>
-     * <li>You can call the DescribeTask operation to query the execution result of an asynchronous job.</li>
-     * <li>The timeout period of an asynchronous job is 15 minutes. We recommend that you call the DescribeTask operation to run the first query 30 seconds after you call the UninstallBackupClients operation to uninstall backup clients. Then, run the next queries at an interval of 30 seconds.</li>
+     * <li>This operation creates a background asynchronous task that calls Cloud Assistant to uninstall the backup client from the ECS instances.</li>
+     * <li>You can call the DescribeTask operation to obtain the task result.</li>
+     * <li>The task timeout period is 15 minutes. Query the task result for the first time 30 seconds after the task is created, and then query the result every 30 seconds.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Uninstalls a Cloud Backup client from one or more Elastic Compute Service (ECS) instance.</p>
+     * <p>Uninstalls the backup client from one or more ECS instances.</p>
      * 
      * @param tmpReq UninstallBackupClientsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5779,14 +5798,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  This operation creates an asynchronous job at the backend and calls Cloud Assistant to uninstall a backup client from an ECS instance.</p>
      * <ul>
-     * <li>You can call the DescribeTask operation to query the execution result of an asynchronous job.</li>
-     * <li>The timeout period of an asynchronous job is 15 minutes. We recommend that you call the DescribeTask operation to run the first query 30 seconds after you call the UninstallBackupClients operation to uninstall backup clients. Then, run the next queries at an interval of 30 seconds.</li>
+     * <li>This operation creates a background asynchronous task that calls Cloud Assistant to uninstall the backup client from the ECS instances.</li>
+     * <li>You can call the DescribeTask operation to obtain the task result.</li>
+     * <li>The task timeout period is 15 minutes. Query the task result for the first time 30 seconds after the task is created, and then query the result every 30 seconds.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Uninstalls a Cloud Backup client from one or more Elastic Compute Service (ECS) instance.</p>
+     * <p>Uninstalls the backup client from one or more ECS instances.</p>
      * 
      * @param request UninstallBackupClientsRequest
      * @return UninstallBackupClientsResponse
@@ -5798,10 +5817,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>If you call this operation, the specified HBR client is uninstalled. To reinstall the HBR client, call the CreateClients operation.</p>
+     * <p>Uninstalls a specified HBR backup client. To reinstall the client, call the CreateClients operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Uninstalls an HBR client.</p>
+     * <p>Uninstalls an HBR backup client.</p>
      * 
      * @param request UninstallClientRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5841,10 +5860,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>If you call this operation, the specified HBR client is uninstalled. To reinstall the HBR client, call the CreateClients operation.</p>
+     * <p>Uninstalls a specified HBR backup client. To reinstall the client, call the CreateClients operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Uninstalls an HBR client.</p>
+     * <p>Uninstalls an HBR backup client.</p>
      * 
      * @param request UninstallClientRequest
      * @return UninstallClientResponse
@@ -5984,7 +6003,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Applies to updating both legacy and new clients.</p>
+     * <p>Applies to both legacy and new clients.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates the configuration of a backup client.</p>
@@ -6071,7 +6090,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Applies to updating both legacy and new clients.</p>
+     * <p>Applies to both legacy and new clients.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates the configuration of a backup client.</p>
@@ -6234,11 +6253,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  A backup plan defines the data source, backup policy, and other configurations. After you execute a backup plan, a backup job is generated to record the backup progress and the backup result. If a backup job is completed, a backup snapshot is generated. You can use a backup snapshot to create a restore job.</p>
      * <ul>
-     * <li>You can specify only one type of data source in a backup plan.</li>
-     * <li>You can specify only one interval as a backup cycle in a backup plan.</li>
-     * <li>Each backup plan allows you to back up data to only one backup vault.</li>
+     * <li>A backup plan associates a data source with a backup policy and other information required for backups. After a backup plan is executed, a backup job is generated to record the backup progress and results. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job. </li>
+     * <li>A backup plan supports only one data source. </li>
+     * <li>A backup plan supports only a single backup cycle policy with a fixed interval.</li>
+     * <li>A backup plan can back up data to only one backup vault.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -6298,11 +6317,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  A backup plan defines the data source, backup policy, and other configurations. After you execute a backup plan, a backup job is generated to record the backup progress and the backup result. If a backup job is completed, a backup snapshot is generated. You can use a backup snapshot to create a restore job.</p>
      * <ul>
-     * <li>You can specify only one type of data source in a backup plan.</li>
-     * <li>You can specify only one interval as a backup cycle in a backup plan.</li>
-     * <li>Each backup plan allows you to back up data to only one backup vault.</li>
+     * <li>A backup plan associates a data source with a backup policy and other information required for backups. After a backup plan is executed, a backup job is generated to record the backup progress and results. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job. </li>
+     * <li>A backup plan supports only one data source. </li>
+     * <li>A backup plan supports only a single backup cycle policy with a fixed interval.</li>
+     * <li>A backup plan can back up data to only one backup vault.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -6318,7 +6337,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call the UpdateHanaRetentionSetting operation to update the backup retention period of a database.</p>
+     * <p>To update the retention period for database backups, call UpdateHanaRetentionSetting.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates the backup parameters of an SAP HANA database.</p>
@@ -6389,7 +6408,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call the UpdateHanaRetentionSetting operation to update the backup retention period of a database.</p>
+     * <p>To update the retention period for database backups, call UpdateHanaRetentionSetting.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates the backup parameters of an SAP HANA database.</p>
@@ -6488,9 +6507,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  If you want to update the backup parameters of a database, you can call the UpdateHanaBackupSetting operation.</p>
      * <ul>
-     * <li>Cloud Backup deletes the expired catalogs and data that are related to Backint and file backup. The deleted catalogs and data cannot be restored. We recommend that you set the retention period based on your business requirements.</li>
+     * <li>To update the backup parameters of a database, call UpdateHanaBackupSetting.</li>
+     * <li>After the backup retention period of SAP HANA expires, Cloud Backup automatically clears expired BACKINT backups, catalog records related to file backups, and data. The cleared data cannot be recovered. Carefully configure the backup retention period based on your business requirements.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -6546,9 +6565,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  If you want to update the backup parameters of a database, you can call the UpdateHanaBackupSetting operation.</p>
      * <ul>
-     * <li>Cloud Backup deletes the expired catalogs and data that are related to Backint and file backup. The deleted catalogs and data cannot be restored. We recommend that you set the retention period based on your business requirements.</li>
+     * <li>To update the backup parameters of a database, call UpdateHanaBackupSetting.</li>
+     * <li>After the backup retention period of SAP HANA expires, Cloud Backup automatically clears expired BACKINT backups, catalog records related to file backups, and data. The cleared data cannot be recovered. Carefully configure the backup retention period based on your business requirements.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -6720,7 +6739,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the configuration information about the backup vault.</p>
+     * <p>Updates the configurations of a backup vault.</p>
      * 
      * @param request UpdateVaultRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6768,7 +6787,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the configuration information about the backup vault.</p>
+     * <p>Updates the configurations of a backup vault.</p>
      * 
      * @param request UpdateVaultRequest
      * @return UpdateVaultResponse
@@ -6780,14 +6799,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  This operation creates an asynchronous job at the backend and calls Cloud Assistant to upgrade an HBR client that is installed on an ECS instance.</p>
      * <ul>
-     * <li>You can call the DescribeTask operation to query the execution result of an asynchronous job.</li>
-     * <li>The timeout period of an asynchronous job is 15 minutes.</li>
+     * <li>This operation creates a background asynchronous task that calls Cloud Assistant to upgrade the backup client on the ECS instances.</li>
+     * <li>You can call DescribeTask to obtain the task result.</li>
+     * <li>The task timeout period is 15 minutes.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Upgrades an HBR client on one or more Elastic Compute Service (ECS) instances.</p>
+     * <p>Upgrades the backup client for one or more ECS instances.</p>
      * 
      * @param tmpReq UpgradeBackupClientsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6845,14 +6864,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  This operation creates an asynchronous job at the backend and calls Cloud Assistant to upgrade an HBR client that is installed on an ECS instance.</p>
      * <ul>
-     * <li>You can call the DescribeTask operation to query the execution result of an asynchronous job.</li>
-     * <li>The timeout period of an asynchronous job is 15 minutes.</li>
+     * <li>This operation creates a background asynchronous task that calls Cloud Assistant to upgrade the backup client on the ECS instances.</li>
+     * <li>You can call DescribeTask to obtain the task result.</li>
+     * <li>The task timeout period is 15 minutes.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Upgrades an HBR client on one or more Elastic Compute Service (ECS) instances.</p>
+     * <p>Upgrades the backup client for one or more ECS instances.</p>
      * 
      * @param request UpgradeBackupClientsRequest
      * @return UpgradeBackupClientsResponse
@@ -6864,10 +6883,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Upgrades a Cloud Backup client to the latest version. After the upgrade succeeds, the client version cannot be rolled back.</p>
+     * <p>This operation upgrades the backup client to the latest version. Once the upgrade succeeds, you cannot roll back the version of the backup client.</p>
      * 
      * <b>summary</b> : 
-     * <p>Upgrades the Cloud Backup client.</p>
+     * <p>Upgrades an HBR backup client.</p>
      * 
      * @param request UpgradeClientRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6907,10 +6926,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Upgrades a Cloud Backup client to the latest version. After the upgrade succeeds, the client version cannot be rolled back.</p>
+     * <p>This operation upgrades the backup client to the latest version. Once the upgrade succeeds, you cannot roll back the version of the backup client.</p>
      * 
      * <b>summary</b> : 
-     * <p>Upgrades the Cloud Backup client.</p>
+     * <p>Upgrades an HBR backup client.</p>
      * 
      * @param request UpgradeClientRequest
      * @return UpgradeClientResponse

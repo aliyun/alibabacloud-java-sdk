@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SearchHistoricalSnapshotsResponseBody extends TeaModel {
     /**
-     * <p>The response code. A value of 200 indicates success.</p>
+     * <p>The return code. 200 indicates success.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -23,7 +23,7 @@ public class SearchHistoricalSnapshotsResponseBody extends TeaModel {
     public Integer limit;
 
     /**
-     * <p>The returned message. The value &quot;successful&quot; is returned for successful requests. An error message is returned for failed requests.</p>
+     * <p>The return message. successful is returned for successful requests, and an error message is returned for failed requests.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -32,7 +32,7 @@ public class SearchHistoricalSnapshotsResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The token required to retrieve the next page of snapshots.</p>
+     * <p>The token that is used to retrieve the next page of snapshots.</p>
      * 
      * <strong>example:</strong>
      * <p>BE</p>
@@ -53,7 +53,7 @@ public class SearchHistoricalSnapshotsResponseBody extends TeaModel {
     public SearchHistoricalSnapshotsResponseBodySnapshots snapshots;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request was successful. Valid values:</p>
      * <ul>
      * <li>true: The request was successful.</li>
      * <li>false: The request failed.</li>

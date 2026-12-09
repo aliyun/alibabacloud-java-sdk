@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteVaultReplicationRequest extends TeaModel {
     /**
-     * <p>The ID of the source region. If you leave this parameter empty, the region where you call the API is used.</p>
+     * <p>The region ID of the replication source. If this parameter is not specified, the default value is the region where the API operation is called.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -14,7 +14,7 @@ public class DeleteVaultReplicationRequest extends TeaModel {
     public String replicationSourceRegionId;
 
     /**
-     * <p>The ID of the source backup vault.</p>
+     * <p>The ID of the replication source vault.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class DeleteVaultReplicationRequest extends TeaModel {
     public String replicationSourceVaultId;
 
     /**
-     * <p>The ID of the destination backup vault.</p>
+     * <p>The ID of the replication target vault.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

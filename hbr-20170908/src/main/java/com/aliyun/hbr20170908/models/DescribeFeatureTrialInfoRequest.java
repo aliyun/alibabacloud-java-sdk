@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeFeatureTrialInfoRequest extends TeaModel {
     /**
-     * <p>The feature type. Currently, only the free trial information of Tablestore backup can be queried.</p>
+     * <p>The feature type. Currently, only free trial information for Tablestore backup is supported.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

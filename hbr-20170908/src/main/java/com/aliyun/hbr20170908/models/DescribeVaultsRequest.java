@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeVaultsRequest extends TeaModel {
     /**
-     * <p>The page number. Pages start from page 1. Default value: 1.</p>
+     * <p>The page number. Pages start from 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class DescribeVaultsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.</p>
+     * <p>The number of entries per page. Valid values: 1 to 99. Default value: 10.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -43,10 +43,10 @@ public class DescribeVaultsRequest extends TeaModel {
     /**
      * <p>The status of the backup vault. Valid values:</p>
      * <ul>
-     * <li><strong>UNKNOWN</strong>: unknown</li>
-     * <li><strong>INITIALIZING</strong>: initializing</li>
-     * <li><strong>CREATED</strong>: created</li>
-     * <li><strong>ERROR</strong>: error</li>
+     * <li><strong>UNKNOWN</strong>: Unknown.</li>
+     * <li><strong>INITIALIZING</strong>: Initializing.</li>
+     * <li><strong>CREATED</strong>: Created.</li>
+     * <li><strong>ERROR</strong>: Error.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -56,7 +56,7 @@ public class DescribeVaultsRequest extends TeaModel {
     public String status;
 
     /**
-     * <p>The tag information. A maximum of 20 tags are supported.</p>
+     * <p>The tags. You can specify up to 20 tags.</p>
      * 
      * <strong>example:</strong>
      * <p>6a745bceffb042959b3b5206d6f12ad1</p>
@@ -83,7 +83,7 @@ public class DescribeVaultsRequest extends TeaModel {
     public String vaultName;
 
     /**
-     * <p>The ID of the account to which the backup vault belongs.</p>
+     * <p>The ID of the Alibaba Cloud account to which the backup vault belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>144******732</p>
@@ -92,7 +92,7 @@ public class DescribeVaultsRequest extends TeaModel {
     public Long vaultOwnerId;
 
     /**
-     * <p>The ID of the region to which the backup vault belongs.</p>
+     * <p>The ID of the region where the backup vault resides.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-shanghai</p>
@@ -103,8 +103,8 @@ public class DescribeVaultsRequest extends TeaModel {
     /**
      * <p>The type of the backup vault. Valid values:</p>
      * <ul>
-     * <li><strong>STANDARD</strong>: A standard vault. It can be used for ECS File Backup Standard Edition, OSS backup, and NAS backup.</li>
-     * <li><strong>OTS_BACKUP</strong>: A Tablestore vault. It can only be used for Tablestore backup. Tablestore requires this type of vault.</li>
+     * <li><strong>STANDARD</strong>: standard vault, which can be used for ECS File Backup Standard Edition, OSS backup, and NAS backup.</li>
+     * <li><strong>OTS_BACKUP</strong>: Tablestore vault, which can only be used for Tablestore backup. Tablestore requires this type of vault.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -208,7 +208,7 @@ public class DescribeVaultsRequest extends TeaModel {
 
     public static class DescribeVaultsRequestTag extends TeaModel {
         /**
-         * <p>The key of the tag.</p>
+         * <p>The tag key.</p>
          * 
          * <strong>example:</strong>
          * <p>key1</p>
@@ -217,7 +217,7 @@ public class DescribeVaultsRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The value of the tag.</p>
+         * <p>The tag value.</p>
          * 
          * <strong>example:</strong>
          * <p>value1</p>

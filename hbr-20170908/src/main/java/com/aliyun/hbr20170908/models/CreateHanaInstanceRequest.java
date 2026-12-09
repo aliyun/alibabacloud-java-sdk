@@ -5,7 +5,10 @@ import com.aliyun.tea.*;
 
 public class CreateHanaInstanceRequest extends TeaModel {
     /**
-     * <p>The alert settings. Valid value: INHERITED, which indicates that the Cloud Backup client sends alert notifications by using the same method configured for the backup vault.</p>
+     * <p>The alert settings. Valid values:</p>
+     * <ul>
+     * <li>INHERITED: Uses the same alert method as the backup vault.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>INHERITED</p>
@@ -14,7 +17,7 @@ public class CreateHanaInstanceRequest extends TeaModel {
     public String alertSetting;
 
     /**
-     * <p>The name of the Resource Access Management (RAM) role that is created within the source Alibaba Cloud account and assigned to the current Alibaba Cloud account to authorize the current Alibaba Cloud account to back up data across Alibaba Cloud accounts.</p>
+     * <p>The name of the RAM role created in the source account for cross-account backup managed by the current account.</p>
      * 
      * <strong>example:</strong>
      * <p>hbrcrossrole</p>
@@ -23,10 +26,10 @@ public class CreateHanaInstanceRequest extends TeaModel {
     public String crossAccountRoleName;
 
     /**
-     * <p>The backup type. Valid values:</p>
+     * <p>The cross-account backup type. Valid values:</p>
      * <ul>
-     * <li><strong>SELF_ACCOUNT</strong>: Data is backed up within the same Alibaba Cloud account.</li>
-     * <li><strong>CROSS_ACCOUNT</strong>: Data is backed up across Alibaba Cloud accounts.</li>
+     * <li><strong>SELF_ACCOUNT</strong>: Backs up resources within the current account.</li>
+     * <li><strong>CROSS_ACCOUNT</strong>: Backs up resources across accounts.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -36,7 +39,7 @@ public class CreateHanaInstanceRequest extends TeaModel {
     public String crossAccountType;
 
     /**
-     * <p>The ID of the source Alibaba Cloud account that authorizes the current Alibaba Cloud account to back up data across Alibaba Cloud accounts.</p>
+     * <p>The ID of the source account for cross-account backup managed by the current account.</p>
      * 
      * <strong>example:</strong>
      * <p>158975xxxxx4625</p>
@@ -45,10 +48,10 @@ public class CreateHanaInstanceRequest extends TeaModel {
     public Long crossAccountUserId;
 
     /**
-     * <p>The IDs of the ECS instances that host the SAP HANA instance to be registered. Cloud Backup installs backup clients on the specified ECS instances.</p>
+     * <p>The instance IDs of all nodes of the HANA system to be registered. Cloud Backup installs backup clients on these nodes.</p>
      * 
      * <strong>example:</strong>
-     * <p>[\&quot;i-uf6ir9y******hvisj\&quot;]</p>
+     * <p>[&quot;i-uf6ir9y******hvisj&quot;]</p>
      */
     @NameInMap("EcsInstanceId")
     public String ecsInstanceId;
@@ -63,7 +66,7 @@ public class CreateHanaInstanceRequest extends TeaModel {
     public String hanaName;
 
     /**
-     * <p>The private or internal IP address of the host where the primary node of the SAP HANA instance resides.</p>
+     * <p>The private or internal IP address of the primary node of the SAP HANA instance.</p>
      * 
      * <strong>example:</strong>
      * <p>47.100.XX.XX</p>
@@ -72,7 +75,7 @@ public class CreateHanaInstanceRequest extends TeaModel {
     public String host;
 
     /**
-     * <p>The instance number of the SAP HANA system.</p>
+     * <p>The instance number specified when SAP HANA is installed.</p>
      * 
      * <strong>example:</strong>
      * <p>00</p>
@@ -81,7 +84,7 @@ public class CreateHanaInstanceRequest extends TeaModel {
     public Integer instanceNumber;
 
     /**
-     * <p>The password that is used to connect with the SAP HANA database.</p>
+     * <p>The password used to connect to the SAP HANA instance.</p>
      * 
      * <strong>example:</strong>
      * <hr>
@@ -99,7 +102,7 @@ public class CreateHanaInstanceRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The security identifier (SID) of the SAP HANA database. For more information, see <a href="https://answers.sap.com/questions/555192/how-to-find-sid-user-and-instance-number-of-hana-d.html?spm=a2c4g.11186623.0.0.55c34b4ftZeXNK">How to find sid user and instance number of HANA db?</a>.</p>
+     * <p>The system ID (SID) of the SAP HANA database. For more information, see <a href="https://answers.sap.com/questions/555192/how-to-find-sid-user-and-instance-number-of-hana-d.html?spm=a2c4g.11186623.0.0.55c34b4ftZeXNK">How to find SID</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>HXE</p>
@@ -108,7 +111,7 @@ public class CreateHanaInstanceRequest extends TeaModel {
     public String sid;
 
     /**
-     * <p>Specifies whether to connect with the SAP HANA database over Secure Sockets Layer (SSL).</p>
+     * <p>Specifies whether to enable SSL connections to securely connect to the database.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -126,7 +129,7 @@ public class CreateHanaInstanceRequest extends TeaModel {
     public String userName;
 
     /**
-     * <p>Specifies whether to verify the SSL certificate of the SAP HANA database.</p>
+     * <p>Specifies whether to validate the SSL certificate of the database server.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>

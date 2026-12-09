@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UninstallBackupClientsResponseBody extends TeaModel {
     /**
-     * <p>The HTTP status code. The status code 200 indicates that the request is successful.</p>
+     * <p>The return code. A value of 200 indicates success.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,13 +14,13 @@ public class UninstallBackupClientsResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The status of the ECS instance.</p>
+     * <p>The ECS instance statuses.</p>
      */
     @NameInMap("InstanceStatuses")
     public java.util.List<UninstallBackupClientsResponseBodyInstanceStatuses> instanceStatuses;
 
     /**
-     * <p>The message that is returned. If the request is successful, a value of successful is returned. If the request fails, an error message is returned.</p>
+     * <p>The returned message. successful is returned if the request is successful. If an error occurs, the corresponding error message is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -29,7 +29,7 @@ public class UninstallBackupClientsResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</p>
@@ -38,7 +38,7 @@ public class UninstallBackupClientsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request is successful.</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
      * <li>true: The request is successful.</li>
      * <li>false: The request fails.</li>
@@ -51,7 +51,7 @@ public class UninstallBackupClientsResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The ID of the asynchronous job. You can call the DescribeTask operation to query the execution result of the asynchronous job.</p>
+     * <p>The ID of the asynchronous task. You can call the DescribeTask operation to obtain the task result.</p>
      * 
      * <strong>example:</strong>
      * <p>t-*********************</p>
@@ -114,11 +114,11 @@ public class UninstallBackupClientsResponseBody extends TeaModel {
 
     public static class UninstallBackupClientsResponseBodyInstanceStatuses extends TeaModel {
         /**
-         * <p>The error code. Valid values:</p>
+         * <p>The returned error code. Valid values:</p>
          * <ul>
-         * <li>If the value is empty, the request is successful.</li>
+         * <li>Empty: The request is successful.</li>
          * <li><strong>InstanceNotExists</strong>: The ECS instance does not exist.</li>
-         * <li><strong>InstanceNotRunning</strong>: The ECS instance is not running.</li>
+         * <li><strong>InstanceNotRunning</strong>: The ECS instance is not in the Running state.</li>
          * <li><strong>CloudAssistNotRunningOnInstance</strong>: Cloud Assistant is unavailable.</li>
          * </ul>
          * 
@@ -129,7 +129,7 @@ public class UninstallBackupClientsResponseBody extends TeaModel {
         public String errorCode;
 
         /**
-         * <p>The ID of the ECS instance.</p>
+         * <p>The ECS instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>i-0xi5w***v3j3bh2gj5</p>
@@ -138,10 +138,10 @@ public class UninstallBackupClientsResponseBody extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>Indicates whether a backup client can be installed on the ECS instance.</p>
+         * <p>Indicates whether the backup client can be installed on the ECS instance. Valid values:</p>
          * <ul>
-         * <li>true: A backup client can be installed on the ECS instance.</li>
-         * <li>false: A backup client cannot be installed on the ECS instance.</li>
+         * <li>true: The backup client can be installed.</li>
+         * <li>false: The backup client cannot be installed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

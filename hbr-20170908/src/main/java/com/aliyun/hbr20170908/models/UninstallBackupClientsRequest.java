@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UninstallBackupClientsRequest extends TeaModel {
     /**
-     * <p>The IDs of Cloud Backup clients. The sum of the number of Cloud Backup client IDs and the number of ECS instance IDs cannot exceed 20. Otherwise, an error occurs.</p>
+     * <p>The IDs of the backup clients. The total number of client IDs and ECS instance IDs cannot exceed 20. Otherwise, an error is reported.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;c-*********************&quot;]</p>
@@ -14,7 +14,7 @@ public class UninstallBackupClientsRequest extends TeaModel {
     public java.util.Map<String, ?> clientIds;
 
     /**
-     * <p>The name of the RAM role that is created within the source Alibaba Cloud account and assigned to the current Alibaba Cloud account to authorize the current Alibaba Cloud account to back up and restore data across Alibaba Cloud accounts.</p>
+     * <p>The name of the role created in Resource Access Management (RAM) of the source account for cross-account backup.</p>
      * 
      * <strong>example:</strong>
      * <p>BackupRole</p>
@@ -23,10 +23,10 @@ public class UninstallBackupClientsRequest extends TeaModel {
     public String crossAccountRoleName;
 
     /**
-     * <p>Specifies whether data is backed up and restored within the same Alibaba Cloud account or across Alibaba Cloud accounts. Valid values:</p>
+     * <p>The cross-account backup type. Valid values: </p>
      * <ul>
-     * <li>SELF_ACCOUNT: Data is backed up and restored within the same Alibaba Cloud account.</li>
-     * <li>CROSS_ACCOUNT: Data is backed up and restored across Alibaba Cloud accounts.</li>
+     * <li>SELF_ACCOUNT: backup within the current account</li>
+     * <li>CROSS_ACCOUNT: cross-account backup</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -36,7 +36,7 @@ public class UninstallBackupClientsRequest extends TeaModel {
     public String crossAccountType;
 
     /**
-     * <p>The ID of the source Alibaba Cloud account that authorizes the current Alibaba Cloud account to back up and restore data across Alibaba Cloud accounts.</p>
+     * <p>The ID of the source account used for the cross-account backup feature.</p>
      * 
      * <strong>example:</strong>
      * <p>129349237xxxxx</p>
@@ -45,7 +45,7 @@ public class UninstallBackupClientsRequest extends TeaModel {
     public Long crossAccountUserId;
 
     /**
-     * <p>The IDs of Elastic Compute Service (ECS) instances. You can specify a maximum of 20 ECS instances.</p>
+     * <p>The ECS instance IDs. You can specify up to 20 instance IDs.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;i-0xi5wj5*****v3j3bh2gj5&quot;]</p>

@@ -14,7 +14,7 @@ public class GetTrialInfoRequest extends TeaModel {
     public String bucket;
 
     /**
-     * <p>This parameter is required only when <strong>SourceType</strong> is set to <strong>NAS</strong>. The time when the file system was created. UNIX timestamp, in seconds.</p>
+     * <p>This parameter is required only when <strong>SourceType</strong> is set to <strong>NAS</strong>. The creation time of the file system. The time is a UNIX timestamp in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1607436917</p>
@@ -32,7 +32,7 @@ public class GetTrialInfoRequest extends TeaModel {
     public String fileSystemId;
 
     /**
-     * <p>The data source type. Only free trial information of OSS backup and NAS backup can be queried.</p>
+     * <p>The data source type. Only free trial information for OSS backups and NAS backups is supported.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

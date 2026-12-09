@@ -14,7 +14,7 @@ public class DeleteAirEcsInstanceResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The returned message. The value &quot;successful&quot; is returned for a successful request. An error message is returned for a failed request.</p>
+     * <p>The return message. successful is returned for a successful request, and an error message is returned for a failed request.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -32,10 +32,10 @@ public class DeleteAirEcsInstanceResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li>true: The request was successful.</li>
-     * <li>false: The request failed.</li>
+     * <li>true: The request is successful.</li>
+     * <li>false: The request fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -45,7 +45,7 @@ public class DeleteAirEcsInstanceResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The asynchronous task ID. You can call DescribeTask to obtain the task result.</p>
+     * <p>The ID of the asynchronous task. You can call the DescribeTask operation to query the task result.</p>
      * 
      * <strong>example:</strong>
      * <p>t-*********************</p>

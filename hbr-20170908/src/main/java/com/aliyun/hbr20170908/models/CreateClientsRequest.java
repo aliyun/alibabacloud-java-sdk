@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateClientsRequest extends TeaModel {
     /**
-     * <p>The alert settings. Valid value: INHERITED, which indicates that the HBR client sends alert notifications by using the same method configured for the backup vault.</p>
+     * <p>The alert settings. A value of INHERITED specifies that the alerting method is the same as that of the backup vault.</p>
      * 
      * <strong>example:</strong>
      * <p>INHERITED</p>
@@ -14,7 +14,7 @@ public class CreateClientsRequest extends TeaModel {
     public String alertSetting;
 
     /**
-     * <p>The installation information of the HBR clients.</p>
+     * <p>The client installation information.</p>
      * 
      * <strong>example:</strong>
      * <p>[  {    &quot;instanceId&quot;: &quot;i-bp116lr<strong><strong><strong>te9q2&quot;,    &quot;accessKeyId&quot;: &quot;&quot;,    &quot;accessKeySecret&quot;: &quot;&quot;,    &quot;clusterId&quot;: &quot;cl-000csy09q</strong></strong></strong>9rfz9&quot;,    &quot;sourceTypes&quot;: [      &quot;HANA&quot;    ]  },  {    &quot;instanceId&quot;: &quot;i-bp116lrux******hte9q4&quot;,    &quot;accessKeyId&quot;: &quot;&quot;,    &quot;accessKeySecret&quot;: &quot;&quot;,    &quot;clusterId&quot;: &quot;cl-000csy09q5094vw9rfz9&quot;,    &quot;sourceTypes&quot;: [      &quot;HANA&quot;    ]  }]</p>
@@ -23,7 +23,7 @@ public class CreateClientsRequest extends TeaModel {
     public String clientInfo;
 
     /**
-     * <p>The name of the Resource Access Management (RAM) role that is created within the source Alibaba Cloud account and assigned to the current Alibaba Cloud account to authorize the current Alibaba Cloud account to back up data across Alibaba Cloud accounts.</p>
+     * <p>The name of the RAM role created in the source account for cross-account backup managed by the current account.</p>
      * 
      * <strong>example:</strong>
      * <p>hbrcrossrole</p>
@@ -32,10 +32,10 @@ public class CreateClientsRequest extends TeaModel {
     public String crossAccountRoleName;
 
     /**
-     * <p>The backup type. Valid values:</p>
+     * <p>The cross-account backup type. Valid values:</p>
      * <ul>
-     * <li><strong>SELF_ACCOUNT</strong>: Data is backed up within the same Alibaba Cloud account.</li>
-     * <li><strong>CROSS_ACCOUNT</strong>: Data is backed up across Alibaba Cloud accounts.</li>
+     * <li><strong>SELF_ACCOUNT</strong>: Backs up data within the current account.</li>
+     * <li><strong>CROSS_ACCOUNT</strong>: Backs up data across accounts.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -45,7 +45,7 @@ public class CreateClientsRequest extends TeaModel {
     public String crossAccountType;
 
     /**
-     * <p>The ID of the source Alibaba Cloud account that authorizes the current Alibaba Cloud account to back up data across Alibaba Cloud accounts.</p>
+     * <p>The ID of the source account for cross-account backup managed by the current account.</p>
      * 
      * <strong>example:</strong>
      * <p>158975xxxxx4625</p>
@@ -63,10 +63,10 @@ public class CreateClientsRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>Specifies whether to transmit data over HTTPS. Valid values:</p>
+     * <p>Specifies whether to use HTTPS to transmit data. Valid values:</p>
      * <ul>
-     * <li>true: transmits data over HTTPS.</li>
-     * <li>false: transmits data over HTTP.</li>
+     * <li>true: Uses HTTPS.</li>
+     * <li>false: Uses HTTP.</li>
      * </ul>
      * 
      * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GenerateRamPolicyResponseBody extends TeaModel {
     /**
-     * <p>The response code. The status code 200 indicates that the request was successful.</p>
+     * <p>The return code. 200 indicates success.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,7 +14,7 @@ public class GenerateRamPolicyResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The returned message. If the request was successful, &quot;successful&quot; is returned. If the request failed, an error message is returned.</p>
+     * <p>The returned message. If the request is successful, successful is returned. If an error occurs, the corresponding error message is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -23,7 +23,7 @@ public class GenerateRamPolicyResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The content of the policy.</p>
+     * <p>The content of the access policy.</p>
      * 
      * <strong>example:</strong>
      * <p>{     &quot;Version&quot;: &quot;1&quot;,     &quot;Statement&quot;: [         {             &quot;Effect&quot;: &quot;Deny&quot;,             &quot;Action&quot;: [                 &quot;hbr:CreateRestore&quot;,                 &quot;hbr:CreateRestoreJob&quot;,                 &quot;hbr:CreateHanaRestore&quot;,                 &quot;hbr:CreateUniRestorePlan&quot;,                 &quot;hbr:CreateSqlServerRestore&quot;             ],             &quot;Resource&quot;: [                 &quot;acs:hbr:<em>:1178</em><em><strong><strong>531:vault/v-000</strong></strong></em><em>blx06&quot;,                 &quot;acs:hbr:</em>:1178<strong><strong><strong>531:vault/v-000</strong></strong></strong>blx06/client/*&quot;             ]         }     ] }</p>
@@ -32,7 +32,7 @@ public class GenerateRamPolicyResponseBody extends TeaModel {
     public String policyDocument;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</p>
@@ -43,8 +43,8 @@ public class GenerateRamPolicyResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the request was successful. Valid values:</p>
      * <ul>
-     * <li>true</li>
-     * <li>false</li>
+     * <li>true: The request was successful.</li>
+     * <li>false: The request failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateVaultResponseBody extends TeaModel {
     /**
-     * <p>The return code. A value of 200 indicates that the request was successful.</p>
+     * <p>The return code. A value of 200 indicates success.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,7 +14,7 @@ public class CreateVaultResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The returned message. If the request was successful, \<code>successful\\</code> is returned. If the request failed, an error message is returned.</p>
+     * <p>The return message. A value of successful indicates success. If an error occurs, the corresponding error message is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -32,12 +32,10 @@ public class CreateVaultResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><p>true: The request was successful.</p>
-     * </li>
-     * <li><p>false: The request failed.</p>
-     * </li>
+     * <li>true: The request is successful.</li>
+     * <li>false: The request fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -47,7 +45,7 @@ public class CreateVaultResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The ID of the backup vault initialization task. Use the DescribeTask operation to query the task status.</p>
+     * <p>The ID of the backup vault initialization task. You can call the DescribeTask operation to query the task status.</p>
      * 
      * <strong>example:</strong>
      * <p>t-*********************</p>

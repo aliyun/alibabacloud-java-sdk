@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateClientSettingsResponseBody extends TeaModel {
     /**
-     * <p>The response code. 200 indicates success.</p>
+     * <p>The return code. A value of 200 indicates success.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,7 +14,7 @@ public class UpdateClientSettingsResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The response message. &quot;successful&quot; is returned for success. An error message is returned for failure.</p>
+     * <p>The return message. The value successful is returned for successful requests, and an error message is returned for failed requests.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -23,7 +23,7 @@ public class UpdateClientSettingsResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</p>
@@ -32,10 +32,10 @@ public class UpdateClientSettingsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li>true: The request was successful.</li>
-     * <li>false: The request failed.</li>
+     * <li>true: The request is successful.</li>
+     * <li>false: The request fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>

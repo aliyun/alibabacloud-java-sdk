@@ -21,7 +21,7 @@ public class UpdatePolicyBindingRequest extends TeaModel {
     public String dataSourceId;
 
     /**
-     * <p>Specifies whether the policy is suspended for the data source.</p>
+     * <p>Specifies whether the policy is suspended for the data source. Valid values:</p>
      * <ul>
      * <li>true: Suspended.</li>
      * <li>false: Not suspended.</li>
@@ -34,19 +34,19 @@ public class UpdatePolicyBindingRequest extends TeaModel {
     public Boolean disabled;
 
     /**
-     * <p>This parameter is valid only when <strong>SourceType</strong> is set to <strong>ECS_FILE</strong>, <strong>File</strong>, <strong>NAS</strong>, <strong>COMMON_NAS</strong>, or <strong>COMMON_FILE_SYSTEM</strong>. Specifies the file types to back up. All files of these types are backed up. The value can be up to 255 characters in length.</p>
+     * <p>The file types to back up. This parameter is available when <strong>SourceType</strong> is set to <strong>ECS_FILE</strong>, <strong>File</strong>, <strong>NAS</strong>, <strong>COMMON_NAS</strong>, <strong>COMMON_FILE_SYSTEM</strong>, or <strong>CPFS</strong>. All files of the specified types are backed up. The value can be up to 255 characters in length.</p>
      * 
      * <strong>example:</strong>
-     * <p>[\&quot;<em>.doc\&quot;,\&quot;</em>.xltm\&quot;]</p>
+     * <p>[&quot;<em>.doc&quot;,&quot;</em>.xltm&quot;]</p>
      */
     @NameInMap("Exclude")
     public String exclude;
 
     /**
-     * <p>This parameter is valid only when <strong>SourceType</strong> is set to <strong>ECS_FILE</strong>, <strong>File</strong>, <strong>NAS</strong>, <strong>COMMON_NAS</strong>, or <strong>COMMON_FILE_SYSTEM</strong>. Specifies the file types to back up. All files of these types are backed up. The value can be up to 255 characters in length.</p>
+     * <p>The file types to back up. This parameter is available when <strong>SourceType</strong> is set to <strong>ECS_FILE</strong>, <strong>File</strong>, <strong>NAS</strong>, <strong>COMMON_NAS</strong>, <strong>COMMON_FILE_SYSTEM</strong>, or <strong>CPFS</strong>. All files of the specified types are backed up. The value can be up to 255 characters in length.</p>
      * 
      * <strong>example:</strong>
-     * <p>[\&quot;<em>.doc\&quot;,\&quot;</em>.xltm\&quot;]</p>
+     * <p>[&quot;<em>.doc&quot;,&quot;</em>.xltm&quot;]</p>
      */
     @NameInMap("Include")
     public String include;
@@ -71,18 +71,20 @@ public class UpdatePolicyBindingRequest extends TeaModel {
     public String policyId;
 
     /**
-     * <p>The meaning varies depending on the SourceType value:</p>
+     * <p>The source path or object to back up. The meaning varies based on the value of SourceType.</p>
      * <ul>
-     * <li><strong>OSS</strong>: The prefix to back up. If not specified, the entire root directory of the bucket is backed up. Only a single prefix is supported. To back up /backup, set this parameter to /backup.</li>
-     * <li><strong>ECS_FILE</strong>: The file directories to back up. If not specified, all directories are backed up. Multiple directories are supported. To back up files in /a and /b, set this parameter to [&quot;/a&quot;, &quot;/b&quot;].</li>
-     * <li><strong>File</strong>: The file directories to back up. If not specified, all directories are backed up. Multiple directories are supported. To back up files in /a and /b, set this parameter to [&quot;/a&quot;, &quot;/b&quot;].</li>
-     * <li><strong>COMMON_FILE_SYSTEM</strong>: Required. The source paths to back up. Multiple paths are supported. To back up /a and /b, set this parameter to [&quot;/a&quot;, &quot;/b&quot;]. To back up the root path, set this parameter to [&quot;/&quot;].</li>
-     * <li><strong>COMMON_NAS</strong>: Required. The source path to back up. Only a single path is supported. To back up /a, set this parameter to [&quot;/a&quot;]. To back up the root path, set this parameter to [&quot;/&quot;].</li>
-     * <li><strong>OTS</strong>: The list of data tables to back up. If not specified, all data tables are backed up. Multiple data tables are supported. To back up data tables a and b, set this parameter to [&quot;a&quot;, &quot;b&quot;].</li>
+     * <li><strong>OSS</strong>: The prefix to back up. If not specified, the entire root directory of the bucket is backed up. Only a single prefix is supported. To back up objects with the data prefix, enter data instead of /data.</li>
+     * <li><strong>ECS_FILE</strong>: The file directories to back up. If not specified, all directories are backed up. Multiple directories can be specified at the same time. To back up files in the /a and /b directories, enter [&quot;/a&quot;, &quot;/b&quot;].</li>
+     * <li><strong>File</strong>: The file directories to back up. If not specified, all directories are backed up. Multiple directories can be specified at the same time. To back up files in the /a and /b directories, enter [&quot;/a&quot;, &quot;/b&quot;].</li>
+     * <li><strong>COMMON_FILE_SYSTEM</strong>: Required. The backup paths. Multiple paths can be specified at the same time. To back up the /a and /b paths, enter [&quot;/a&quot;, &quot;/b&quot;]. To back up the root path, enter [&quot;/&quot;].</li>
+     * <li><strong>COMMON_NAS</strong>: Required. The backup path. Only a single path is supported. To back up the /a path, enter [&quot;/a&quot;]. To back up the root path, enter [&quot;/&quot;].</li>
+     * <li><strong>NAS</strong>: Required. The backup path. Only a single path is supported. To back up the /a path, enter /a. To back up the root path, enter /.</li>
+     * <li><strong>OTS</strong>: The data tables to back up. If not specified, all data tables are backed up. Multiple data tables can be specified at the same time. To back up data table a and data table b, enter [&quot;a&quot;, &quot;b&quot;].</li>
+     * <li><strong>CPFS</strong>: Required. The backup paths. Multiple paths can be specified at the same time. To back up the /a and /b paths, enter [&quot;/a&quot;, &quot;/b&quot;]. To back up the root path, enter [&quot;/&quot;].</li>
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>backup/</p>
+     * <p>/src</p>
      */
     @NameInMap("Source")
     public String source;
@@ -94,10 +96,11 @@ public class UpdatePolicyBindingRequest extends TeaModel {
      * <li><strong>OSS</strong>: OSS backup.</li>
      * <li><strong>NAS</strong>: Alibaba Cloud NAS backup.</li>
      * <li><strong>COMMON_NAS</strong>: On-premises NAS backup.</li>
-     * <li><strong>ECS_FILE</strong>: ECS File Backup Essential Edition.</li>
+     * <li><strong>ECS_FILE</strong>: ECS File Backup Standard Edition.</li>
      * <li><strong>File</strong>: On-premises file backup.</li>
-     * <li><strong>COMMON_FILE_SYSTEM</strong>: CPFS backup.</li>
+     * <li><strong>COMMON_FILE_SYSTEM</strong>: CPFS agent-based backup.</li>
      * <li><strong>OTS</strong>: Tablestore backup.</li>
+     * <li><strong>CPFS</strong>: CPFS agentless backup.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -108,11 +111,11 @@ public class UpdatePolicyBindingRequest extends TeaModel {
     public String sourceType;
 
     /**
-     * <p>This parameter is required only when <strong>SourceType</strong> is set to <strong>ECS_FILE</strong> or <strong>File</strong>. Specifies the backup traffic control. The format is <code>{start}{end}{bandwidth}</code>. Multiple traffic control configurations are separated by delimiters, and the time ranges cannot overlap.</p>
+     * <p>The backup traffic throttling. This parameter is required when <strong>SourceType</strong> is set to <strong>ECS_FILE</strong> or <strong>File</strong>. The format is <code>{start}{end}{bandwidth}</code>. Multiple traffic throttling configurations are separated by commas, and the configured time periods cannot overlap.</p>
      * <ul>
      * <li><strong>start</strong>: The start hour.</li>
      * <li><strong>end</strong>: The end hour.</li>
-     * <li><strong>bandwidth</strong>: The rate limit, in KB/s.</li>
+     * <li><strong>bandwidth</strong>: The bandwidth limit. Unit: KB/s.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -208,7 +211,7 @@ public class UpdatePolicyBindingRequest extends TeaModel {
 
     public static class UpdatePolicyBindingRequestAdvancedOptionsCommonFileSystemDetail extends TeaModel {
         /**
-         * <p>The sub-task slice size (number of files).</p>
+         * <p>The sub-task slice size. Unit: number of files.</p>
          * 
          * <strong>example:</strong>
          * <p>100000</p>
@@ -254,7 +257,7 @@ public class UpdatePolicyBindingRequest extends TeaModel {
 
     public static class UpdatePolicyBindingRequestAdvancedOptionsOssDetail extends TeaModel {
         /**
-         * <p>Specifies whether to exclude archive objects from job statistics and failed file lists.</p>
+         * <p>Specifies whether to exclude archive objects from task statistics and failed file lists.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -263,11 +266,11 @@ public class UpdatePolicyBindingRequest extends TeaModel {
         public Boolean ignoreArchiveObject;
 
         /**
-         * <p>Specifies whether to delete inventory files after backup. This parameter is valid only when OSS inventory is used. Valid values:</p>
+         * <p>Specifies whether to delete the inventory file after the backup. This parameter is valid only when an OSS inventory is used. Valid values:</p>
          * <ul>
-         * <li><strong>NO_CLEANUP</strong>: Do not delete.</li>
-         * <li><strong>DELETE_CURRENT</strong>: Delete the current file.</li>
-         * <li><strong>DELETE_CURRENT_AND_PREVIOUS</strong>: Delete all files.</li>
+         * <li><strong>NO_CLEANUP</strong>: Does not delete the file.</li>
+         * <li><strong>DELETE_CURRENT</strong>: Deletes the current file.</li>
+         * <li><strong>DELETE_CURRENT_AND_PREVIOUS</strong>: Deletes all files.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -277,10 +280,10 @@ public class UpdatePolicyBindingRequest extends TeaModel {
         public String inventoryCleanupPolicy;
 
         /**
-         * <p>The OSS inventory name. When this value is not empty, the OSS inventory is used for performance optimization.</p>
+         * <p>The name of the OSS inventory. If this value is not empty, the OSS inventory is used for performance tuning.</p>
          * <ul>
-         * <li>For more than 100 million OSS objects, use an inventory to improve incremental performance. Storage fees generated by inventory files are charged separately by OSS.</li>
-         * <li>OSS inventory files take time to generate. Backup jobs may fail before the inventory files are generated. Wait for the next cycle to execute.</li>
+         * <li>Use an inventory to improve incremental backup performance when backing up more than 100 million OSS objects. Storage fees generated by inventory files are charged separately by OSS.</li>
+         * <li>Generating an OSS inventory file takes time. Backups may fail before the inventory file is generated. Wait for the next backup cycle.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -322,7 +325,7 @@ public class UpdatePolicyBindingRequest extends TeaModel {
 
     public static class UpdatePolicyBindingRequestAdvancedOptionsUdmDetail extends TeaModel {
         /**
-         * <p>Specifies whether to create an application-consistent snapshot. Application-consistent snapshots are supported only when all cloud disk types are ESSD.</p>
+         * <p>Specifies whether to enable application consistency. Application-consistent snapshots are supported only when all cloud disks are ESSDs.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -331,13 +334,13 @@ public class UpdatePolicyBindingRequest extends TeaModel {
         public Boolean appConsistent;
 
         /**
-         * <p>The list of cloud disk IDs that need to be protected. This value is empty when all cloud disks are protected.</p>
+         * <p>The IDs of the cloud disks to be protected. This value is empty when all cloud disks are protected.</p>
          */
         @NameInMap("DiskIdList")
         public java.util.List<String> diskIdList;
 
         /**
-         * <p>This parameter is required only when <strong>AppConsistent</strong> is set to <strong>true</strong>. Specifies whether to use the Linux FsFreeze mechanism to ensure the file system is in read consistency before creating an application-consistent snapshot. Default value: true.</p>
+         * <p>Specifies whether to use the Linux FsFreeze mechanism to ensure read consistency of the file system before creating an application-consistent snapshot. This parameter is required when <strong>AppConsistent</strong> is set to <strong>true</strong>. Default value: true.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -346,10 +349,10 @@ public class UpdatePolicyBindingRequest extends TeaModel {
         public Boolean enableFsFreeze;
 
         /**
-         * <p>This parameter is required only when <strong>AppConsistent</strong> is set to <strong>true</strong>. Specifies whether to create an application-consistent snapshot:</p>
+         * <p>Specifies whether to configure application-consistent snapshots. This parameter is required when <strong>AppConsistent</strong> is set to <strong>true</strong>. Valid values:</p>
          * <ul>
-         * <li>true: Creates an application-consistent snapshot.</li>
-         * <li>false: Creates a file system-consistent snapshot.</li>
+         * <li>true: Creates application-consistent snapshots.</li>
+         * <li>false: Creates file system-consistent snapshots.</li>
          * </ul>
          * <p>Default value: true.</p>
          * 
@@ -360,13 +363,13 @@ public class UpdatePolicyBindingRequest extends TeaModel {
         public Boolean enableWriters;
 
         /**
-         * <p>The list of cloud disk IDs that do not need to be protected. This parameter is ignored when DiskIdList is not empty.</p>
+         * <p>The IDs of the cloud disks that do not need to be protected. This parameter is ignored if DiskIdList is not empty.</p>
          */
         @NameInMap("ExcludeDiskIdList")
         public java.util.List<String> excludeDiskIdList;
 
         /**
-         * <p>This parameter is required only when <strong>AppConsistent</strong> is set to <strong>true</strong>. The path of the post-thaw script to run after creating an application-consistent snapshot.</p>
+         * <p>The path of the post-thaw script to execute after creating an application-consistent snapshot. This parameter is required when <strong>AppConsistent</strong> is set to <strong>true</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>/tmp/postscript.sh</p>
@@ -375,7 +378,7 @@ public class UpdatePolicyBindingRequest extends TeaModel {
         public String postScriptPath;
 
         /**
-         * <p>This parameter is required only when <strong>AppConsistent</strong> is set to <strong>true</strong>. The path of the pre-freeze script to run before creating an application-consistent snapshot.</p>
+         * <p>The path of the pre-freeze script to execute before creating an application-consistent snapshot. This parameter is required when <strong>AppConsistent</strong> is set to <strong>true</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>/tmp/prescript.sh</p>
@@ -384,7 +387,7 @@ public class UpdatePolicyBindingRequest extends TeaModel {
         public String preScriptPath;
 
         /**
-         * <p>This parameter is required only when <strong>AppConsistent</strong> is set to <strong>true</strong>. The RAM role name required for creating application-consistent snapshots.</p>
+         * <p>The name of the RAM role configured for creating application-consistent snapshots. This parameter is required when <strong>AppConsistent</strong> is set to <strong>true</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>AliyunECSInstanceForHbrRole</p>
@@ -393,7 +396,7 @@ public class UpdatePolicyBindingRequest extends TeaModel {
         public String ramRoleName;
 
         /**
-         * <p>Specifies whether to create a snapshot-consistent group. Snapshot-consistent groups are supported only when all cloud disk types are ESSD.</p>
+         * <p>Specifies whether to create a snapshot-consistent group. Snapshot-consistent groups are supported only when all cloud disks are ESSDs.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -402,7 +405,7 @@ public class UpdatePolicyBindingRequest extends TeaModel {
         public Boolean snapshotGroup;
 
         /**
-         * <p>This parameter is required only when <strong>AppConsistent</strong> is set to <strong>true</strong>. The I/O freeze timeout period. Unit: seconds. Default value: 30.</p>
+         * <p>The I/O freeze timeout period. Unit: seconds. This parameter is required when <strong>AppConsistent</strong> is set to <strong>true</strong>. Default value: 30.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -499,19 +502,19 @@ public class UpdatePolicyBindingRequest extends TeaModel {
 
     public static class UpdatePolicyBindingRequestAdvancedOptions extends TeaModel {
         /**
-         * <p>The large-scale file system backup details.</p>
+         * <p>The details of the large-scale file system backup.</p>
          */
         @NameInMap("CommonFileSystemDetail")
         public UpdatePolicyBindingRequestAdvancedOptionsCommonFileSystemDetail commonFileSystemDetail;
 
         /**
-         * <p>The OSS backup details.</p>
+         * <p>The details of the OSS backup.</p>
          */
         @NameInMap("OssDetail")
         public UpdatePolicyBindingRequestAdvancedOptionsOssDetail ossDetail;
 
         /**
-         * <p>The ECS instance backup details.</p>
+         * <p>The details of the ECS instance backup.</p>
          */
         @NameInMap("UdmDetail")
         public UpdatePolicyBindingRequestAdvancedOptionsUdmDetail udmDetail;

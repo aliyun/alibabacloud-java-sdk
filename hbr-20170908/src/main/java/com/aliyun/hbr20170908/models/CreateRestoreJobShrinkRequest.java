@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateRestoreJobShrinkRequest extends TeaModel {
     /**
-     * <p>The name of the RAM role created in the source account for cross-account backup managed by the current account.</p>
+     * <p>The name of the RAM role created in the original account for the cross-account backup managed by the current account.</p>
      * 
      * <strong>example:</strong>
      * <p>BackupRole</p>
@@ -16,8 +16,8 @@ public class CreateRestoreJobShrinkRequest extends TeaModel {
     /**
      * <p>The cross-account backup type. Valid values: </p>
      * <ul>
-     * <li>SELF_ACCOUNT: backup within the current account.</li>
-     * <li>CROSS_ACCOUNT: cross-account backup.</li>
+     * <li>SELF_ACCOUNT: current account backup</li>
+     * <li>CROSS_ACCOUNT: cross-account backup</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -27,7 +27,7 @@ public class CreateRestoreJobShrinkRequest extends TeaModel {
     public String crossAccountType;
 
     /**
-     * <p>The ID of the source account for cross-account backup managed by the current account.</p>
+     * <p>The ID of the original account for the cross-account backup managed by the current account.</p>
      * 
      * <strong>example:</strong>
      * <p>158975xxxxx4625</p>
@@ -36,10 +36,10 @@ public class CreateRestoreJobShrinkRequest extends TeaModel {
     public Long crossAccountUserId;
 
     /**
-     * <p>The Cloud Backup feature edition. Valid values:</p>
+     * <p>The edition of Cloud Backup. Valid values:</p>
      * <ul>
      * <li><strong>STANDARD</strong>: Standard Edition. This is the default value.</li>
-     * <li><strong>BASIC</strong>: Essential Edition. Currently, only ECS File Backup Essential Edition is supported.</li>
+     * <li><strong>BASIC</strong>: Basic Edition. Only ECS File Backup Essential Edition is supported.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -49,7 +49,7 @@ public class CreateRestoreJobShrinkRequest extends TeaModel {
     public String edition;
 
     /**
-     * <p>The path to exclude from restoration. All files under this path are not restored. Maximum length: 255 characters.</p>
+     * <p>The paths to exclude from the restoration. All files in the specified paths are not restored. The value can be up to 255 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;/var&quot;, &quot;/proc&quot;]</p>
@@ -58,13 +58,13 @@ public class CreateRestoreJobShrinkRequest extends TeaModel {
     public String exclude;
 
     /**
-     * <p>The details of the restoration to the local host.</p>
+     * <p>The details of the restoration to the on-premises environment.</p>
      */
     @NameInMap("FailbackDetail")
     public String failbackDetailShrink;
 
     /**
-     * <p>The path to restore. All files under this path are restored. Maximum length: 255 characters.</p>
+     * <p>The paths to restore. All files in the specified paths are restored. The value can be up to 255 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;/home/alice/<em>.pdf&quot;, &quot;/home/bob/</em>.txt&quot;]</p>
@@ -73,7 +73,7 @@ public class CreateRestoreJobShrinkRequest extends TeaModel {
     public String include;
 
     /**
-     * <p>Specifies whether the operation is invoked by Container Service. Default value: false.</p>
+     * <p>Specifies whether the service invocation is invoked by Container Service. Default value: false.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -82,10 +82,10 @@ public class CreateRestoreJobShrinkRequest extends TeaModel {
     public Boolean initiatedByAck;
 
     /**
-     * <p>The restore job parameters.</p>
+     * <p>The parameters of the restore job.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;includes\&quot;:[],\&quot;excludes\&quot;:[],\&quot;conflictPolicy\&quot;:\&quot;OVERWRITE_EXISTING\&quot;}</p>
+     * <p>{&quot;includes&quot;:[],&quot;excludes&quot;:[],&quot;conflictPolicy&quot;:&quot;OVERWRITE_EXISTING&quot;}</p>
      */
     @NameInMap("Options")
     public String options;
@@ -99,12 +99,13 @@ public class CreateRestoreJobShrinkRequest extends TeaModel {
     /**
      * <p>The data source type of the restore destination. Valid values:</p>
      * <ul>
-     * <li><strong>ECS_FILE</strong>: restores to an ECS file.</li>
-     * <li><strong>OSS</strong>: restores to Alibaba Cloud OSS.</li>
-     * <li><strong>NAS</strong>: restores to Alibaba Cloud NAS.</li>
-     * <li><strong>COMMON_FILE_SYSTEM</strong>: restores to CPFS.</li>
-     * <li><strong>OTS_TABLE</strong>: restores to Alibaba Cloud OTS.</li>
-     * <li><strong>UDM_ECS_ROLLBACK</strong>: restores to an Alibaba Cloud ECS instance (full-copy migration).</li>
+     * <li><strong>ECS_FILE</strong>: Restores data to ECS files.</li>
+     * <li><strong>OSS</strong>: Restores data to Alibaba Cloud OSS.</li>
+     * <li><strong>NAS</strong>: Restores data to Alibaba Cloud NAS.</li>
+     * <li><strong>COMMON_FILE_SYSTEM</strong>: Restores data to CPFS.</li>
+     * <li><strong>OTS_TABLE</strong>: Restores data to Alibaba Cloud Tablestore.</li>
+     * <li><strong>UDM_ECS_ROLLBACK</strong>: Restores data to an entire Alibaba Cloud ECS instance.</li>
+     * <li><strong>CPFS</strong>: Restores data to CPFS (agentless).</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -135,12 +136,13 @@ public class CreateRestoreJobShrinkRequest extends TeaModel {
     /**
      * <p>The data source type. Valid values:</p>
      * <ul>
-     * <li><strong>ECS_FILE</strong>: restores ECS files.</li>
-     * <li><strong>OSS</strong>: restores Alibaba Cloud OSS.</li>
-     * <li><strong>NAS</strong>: restores Alibaba Cloud NAS.</li>
-     * <li><strong>COMMON_FILE_SYSTEM</strong>: restores to CPFS.</li>
-     * <li><strong>OTS_TABLE</strong>: restores to Alibaba Cloud OTS.</li>
-     * <li><strong>UDM_ECS</strong>: restores to an Alibaba Cloud ECS instance (full-copy migration).</li>
+     * <li><strong>ECS_FILE</strong>: Restores ECS files.</li>
+     * <li><strong>OSS</strong>: Restores data from Alibaba Cloud OSS.</li>
+     * <li><strong>NAS</strong>: Restores data from Alibaba Cloud NAS.</li>
+     * <li><strong>COMMON_FILE_SYSTEM</strong>: Restores data from CPFS with agent-based backup.</li>
+     * <li><strong>OTS_TABLE</strong>: Restores data from Alibaba Cloud Tablestore.</li>
+     * <li><strong>UDM_ECS</strong>: Restores data from an entire Alibaba Cloud ECS instance.</li>
+     * <li><strong>CPFS</strong>: Restores data from CPFS with agentless backup.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -151,7 +153,7 @@ public class CreateRestoreJobShrinkRequest extends TeaModel {
     public String sourceType;
 
     /**
-     * <p>This parameter is valid only when <strong>RestoreType</strong> is set to <strong>OSS</strong>. The name of the destination OSS bucket.</p>
+     * <p>The name of the OSS bucket at the restore destination. This parameter is valid only when <strong>RestoreType</strong> is set to <strong>OSS</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>hbr-backup-oss</p>
@@ -160,16 +162,16 @@ public class CreateRestoreJobShrinkRequest extends TeaModel {
     public String targetBucket;
 
     /**
-     * <p>The details of the target container for restoration.</p>
+     * <p>The details of the destination container for the restoration.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;host\&quot;:\&quot;k8s-node1\&quot;,\&quot;hostPrefix\&quot;:\&quot;/var/lib/kubelet/pods/4acb31fe-8577-40ff-bc8c-eccabd835f73/volumes/kubernetes.io~csi/pvc-b050b00e-ef17-4792-aab1-1642355cf1f4/mount\&quot;,\&quot;pvPath\&quot;:\&quot;/\&quot;}</p>
+     * <p>{&quot;host&quot;:&quot;k8s-node1&quot;,&quot;hostPrefix&quot;:&quot;/var/lib/kubelet/pods/4acb31fe-8577-40ff-bc8c-eccabd835f73/volumes/kubernetes.io~csi/pvc-b050b00e-ef17-4792-aab1-1642355cf1f4/mount&quot;,&quot;pvPath&quot;:&quot;/&quot;}</p>
      */
     @NameInMap("TargetContainer")
     public String targetContainer;
 
     /**
-     * <p>The ID of the target container cluster for restoration.</p>
+     * <p>The ID of the destination container cluster for the restoration.</p>
      * 
      * <strong>example:</strong>
      * <p>cc-000amjsc7o1h9506oob7</p>
@@ -178,7 +180,7 @@ public class CreateRestoreJobShrinkRequest extends TeaModel {
     public String targetContainerClusterId;
 
     /**
-     * <p>This parameter is valid only when <strong>RestoreType</strong> is set to <strong>NAS</strong>. The creation time of the destination file system. This value is a UNIX timestamp. Unit: seconds.</p>
+     * <p>The creation time of the file system at the restore destination. This parameter is valid only when <strong>RestoreType</strong> is set to <strong>NAS</strong>. The value is a UNIX timestamp in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1554347313</p>
@@ -187,7 +189,7 @@ public class CreateRestoreJobShrinkRequest extends TeaModel {
     public Long targetCreateTime;
 
     /**
-     * <p>This parameter is valid only when <strong>RestoreType</strong> is set to <strong>NAS</strong>. The file system ID of the restore destination.</p>
+     * <p>The ID of the file system at the restore destination. This parameter is valid only when <strong>RestoreType</strong> is set to <strong>NAS</strong> or <strong>CPFS</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>005494</p>
@@ -196,7 +198,7 @@ public class CreateRestoreJobShrinkRequest extends TeaModel {
     public String targetFileSystemId;
 
     /**
-     * <p>This parameter is valid only when <strong>RestoreType</strong> is set to <strong>ECS_FILE</strong>. The ECS instance ID of the restore destination.</p>
+     * <p>The instance ID of the ECS instance at the recover destination. This parameter is valid only when <strong>RestoreType</strong> is set to <strong>ECS_FILE</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>i-*********************</p>
@@ -205,7 +207,7 @@ public class CreateRestoreJobShrinkRequest extends TeaModel {
     public String targetInstanceId;
 
     /**
-     * <p>The name of the target Tablestore instance for restoration.</p>
+     * <p>The name of the destination Tablestore instance for the restoration.</p>
      * 
      * <strong>example:</strong>
      * <p>instancename</p>
@@ -214,7 +216,7 @@ public class CreateRestoreJobShrinkRequest extends TeaModel {
     public String targetInstanceName;
 
     /**
-     * <p>This parameter is valid only when <strong>RestoreType</strong> is set to <strong>ECS_FILE</strong>. The file path of the restore destination.</p>
+     * <p>The file path at the restore destination. This parameter is valid only when <strong>RestoreType</strong> is set to <strong>ECS_FILE</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>C:\</p>
@@ -223,7 +225,7 @@ public class CreateRestoreJobShrinkRequest extends TeaModel {
     public String targetPath;
 
     /**
-     * <p>This parameter is valid only when <strong>RestoreType</strong> is set to <strong>OSS</strong>. The object prefix of the restore destination.</p>
+     * <p>The object prefix at the restore destination. This parameter is valid only when <strong>RestoreType</strong> is set to <strong>OSS</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>hbr</p>
@@ -232,7 +234,7 @@ public class CreateRestoreJobShrinkRequest extends TeaModel {
     public String targetPrefix;
 
     /**
-     * <p>The name of the target data table in Tablestore for restoration.</p>
+     * <p>The name of the destination Tablestore table for the restoration.</p>
      * 
      * <strong>example:</strong>
      * <p>tablename</p>
@@ -241,7 +243,7 @@ public class CreateRestoreJobShrinkRequest extends TeaModel {
     public String targetTableName;
 
     /**
-     * <p>The point in time to which the Tablestore data is restored. This value is a UNIX timestamp. Unit: seconds.</p>
+     * <p>The point in time to which Tablestore data is restored. The value is a UNIX timestamp in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1642496881</p>
@@ -250,49 +252,49 @@ public class CreateRestoreJobShrinkRequest extends TeaModel {
     public Long targetTime;
 
     /**
-     * <p>This parameter is valid only when SourceType is set to UDM_ECS. The details of the full-copy migration backup. This parameter is a JSON string. The details vary depending on the value of RestoreType:</p>
+     * <p>The details of the full-copy backup. This parameter is valid only when SourceType is set to UDM_ECS. The value is a JSON string. The details to be passed vary based on the value of RestoreType:</p>
      * <ul>
-     * <li><strong>UDM_ECS_DISK</strong>: ECS cloud disk clone.<ul>
-     * <li><strong>targetInstanceId</strong>: string type, required. Instance ID of the target ECS instance to which the cloned cloud disk is attached.</li>
-     * <li><strong>diskCategory</strong>: string type, required. The type of the target cloud disk.</li>
-     * <li><strong>diskPerformanceLevel</strong>: string type. If diskCategory is set to essd, this parameter specifies the performance level (PL) of the cloud disk. Valid values: PL0, PL1, PL2, and PL3. Default value: PL1.</li>
+     * <li><strong>UDM_ECS_DISK</strong>: ECS cloud disk cloning.<ul>
+     * <li><strong>targetInstanceId</strong>: string. Required. Instance ID of the destination ECS instance to which the cloned cloud disk is to be mounted.</li>
+     * <li><strong>diskCategory</strong>: string. Required. The type of the destination cloud disk.</li>
+     * <li><strong>diskPerformanceLevel</strong>: string. The performance level of the cloud disk. This parameter is valid when diskCategory is set to essd. Valid values: PL0, PL1, PL2, and PL3. Default value: PL1.</li>
      * </ul>
      * </li>
      * <li><strong>UDM_ECS_DISK_ROLLBACK</strong>: ECS cloud disk restoration.<ul>
-     * <li><strong>sourceInstanceId</strong>: string type, required. Instance ID of the source ECS instance.</li>
-     * <li><strong>foreceRestore</strong>: bool type. Default value: false. Specifies whether to forcibly restore. If foreceRestore is set to true, the restore job still restores the cloud disk even if the backed-up cloud disk has been unmounted from the original ECS instance or attached to a new ECS instance. Proceed with caution.</li>
-     * <li><strong>bootAfterRestore</strong>: bool type. Default value: false. Specifies whether to start the ECS instance after restoration.</li>
+     * <li><strong>sourceInstanceId</strong>: string. Required. Instance ID of the source ECS instance.</li>
+     * <li><strong>foreceRestore</strong>: bool. Default value: false. Specifies whether to force the restoration. If foreceRestore is set to true and the backed-up cloud disk has been unmounted from the original ECS instance or mounted to a new ECS instance, the restore job still restores the cloud disk. Proceed with caution.</li>
+     * <li><strong>bootAfterRestore</strong>: bool. Default value: false. Specifies whether to start the ECS instance after the restoration.</li>
      * </ul>
      * </li>
-     * <li><strong>UDM_ECS</strong>: ECS full-copy clone.<ul>
-     * <li><strong>bootAfterRestore</strong>: bool type. Default value: false. Specifies whether to start the ECS instance after restoration.</li>
-     * <li><strong>diskCategory</strong>: string type, required. The type of the target cloud disk.</li>
-     * <li><strong>diskPerformanceLevel</strong>: string type. If diskCategory is set to essd, this parameter specifies the performance level (PL) of the cloud disk. Valid values: PL0, PL1, PL2, and PL3. Default value: PL1.</li>
-     * <li><strong>instanceType</strong>: string type, required. The instance type of the target ECS instance.</li>
-     * <li><strong>restoredNetwork</strong>: string type, required. The vSwitch ID of the target ECS instance.</li>
-     * <li><strong>securityGroup</strong>: string type, required. The security group ID of the target ECS instance.</li>
-     * <li><strong>restoredName</strong>: string type, required. The instance name of the target ECS instance.</li>
-     * <li><strong>restoredHostName</strong>: string type, required. The hostname of the target ECS instance.</li>
-     * <li><strong>allocatePublicIp</strong>: bool type. Default value: false. Specifies whether to assign a public IP address to the target ECS instance.</li>
-     * <li><strong>privateIpAddress</strong>: string type. The internal IP address of the target ECS instance. If this parameter is not specified, DHCP is used to randomly assign an IP address.</li>
+     * <li><strong>UDM_ECS</strong>: Entire ECS instance cloning.<ul>
+     * <li><strong>bootAfterRestore</strong>: bool. Default value: false. Specifies whether to start the ECS instance after the restoration.</li>
+     * <li><strong>diskCategory</strong>: string. Required. The type of the destination cloud disk.</li>
+     * <li><strong>diskPerformanceLevel</strong>: string. The performance level of the cloud disk. This parameter is valid when diskCategory is set to essd. Valid values: PL0, PL1, PL2, and PL3. Default value: PL1.</li>
+     * <li><strong>instanceType</strong>: string. Required. The instance type of the destination ECS instance.</li>
+     * <li><strong>restoredNetwork</strong>: string. Required. The vSwitch ID of the destination ECS instance.</li>
+     * <li><strong>securityGroup</strong>: string. Required. The security group ID of the destination ECS instance.</li>
+     * <li><strong>restoredName</strong>: string. Required. The name of the destination ECS instance.</li>
+     * <li><strong>restoredHostName</strong>: string. Required. The hostname of the destination ECS instance.</li>
+     * <li><strong>allocatePublicIp</strong>: bool. Default value: false. Specifies whether to assign a public IP address to the destination ECS instance.</li>
+     * <li><strong>privateIpAddress</strong>: string. The internal IP address of the destination ECS instance. If this parameter is not specified, an IP address is randomly assigned by using DHCP.</li>
      * </ul>
      * </li>
-     * <li><strong>UDM_ECS_ROLLBACK</strong>: ECS full-copy restoration.<ul>
-     * <li><strong>sourceInstanceId</strong>: string type, required. Instance ID of the source ECS instance.</li>
-     * <li><strong>forceRestore</strong>: bool type. Default value: false. Specifies whether to forcibly restore. If foreceRestore is set to true, the restore job still restores the cloud disk even if the backed-up cloud disk has been unmounted from the original ECS instance or attached to a new ECS instance. Proceed with caution.</li>
-     * <li><strong>bootAfterRestore</strong>: bool type. Default value: false. Specifies whether to start the ECS instance after restoration.</li>
+     * <li><strong>UDM_ECS_ROLLBACK</strong>: Entire ECS instance restoration.<ul>
+     * <li><strong>sourceInstanceId</strong>: string. Required. Instance ID of the source ECS instance.</li>
+     * <li><strong>forceRestore</strong>: bool. Default value: false. Specifies whether to force the restoration. If forceRestore is set to true and the backed-up cloud disk has been unmounted from the original ECS instance or mounted to a new ECS instance, the restore job still restores the cloud disk. Proceed with caution.</li>
+     * <li><strong>bootAfterRestore</strong>: bool. Default value: false. Specifies whether to start the ECS instance after the restoration.</li>
      * </ul>
      * </li>
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;sourceInstanceId\&quot;:\&quot;i-uf62te6pm3iwsyxyz66q\&quot;,\&quot;bootAfterRestore\&quot;:false}</p>
+     * <p>{&quot;sourceInstanceId&quot;:&quot;i-uf62te6pm3iwsyxyz66q&quot;,&quot;bootAfterRestore&quot;:false}</p>
      */
     @NameInMap("UdmDetail")
     public String udmDetailShrink;
 
     /**
-     * <p>This parameter is valid only when <strong>SourceType</strong> is set to <strong>UDM_ECS</strong>. The destination region for restoration.</p>
+     * <p>The destination region for the restoration. This parameter is valid only when <strong>SourceType</strong> is set to <strong>UDM_ECS</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-shanghai</p>

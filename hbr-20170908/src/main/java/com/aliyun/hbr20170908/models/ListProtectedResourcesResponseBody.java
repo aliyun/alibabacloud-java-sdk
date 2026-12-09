@@ -24,7 +24,7 @@ public class ListProtectedResourcesResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The return message. A value of successful indicates success. If an error occurs, the corresponding error message is returned.</p>
+     * <p>The response message. successful is returned for a successful request. If an error occurs, the corresponding error message is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -33,7 +33,7 @@ public class ListProtectedResourcesResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The pagination token for the next page. If NextToken is empty, no next page exists.</p>
+     * <p>The pagination token for the next page. If NextToken is empty, no more pages are available.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJJ************MX0=</p>
@@ -173,7 +173,7 @@ public class ListProtectedResourcesResponseBody extends TeaModel {
         /**
          * <p>The protected data volume, in bytes. This parameter is supported only for ECS File Backup Essential Edition.</p>
          * <ul>
-         * <li><strong>SourceType=ECS_FILE</strong>: the storage capacity of the backed-up block storage.</li>
+         * <li><strong>SourceType=ECS_FILE</strong>: the backed-up block storage capacity.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -192,7 +192,7 @@ public class ListProtectedResourcesResponseBody extends TeaModel {
         public String protectedResourceId;
 
         /**
-         * <p>The resource ID. The meaning of this parameter varies based on the value of SourceType:</p>
+         * <p>The resource ID.</p>
          * <ul>
          * <li><strong>SourceType=ECS_FILE</strong>: the ECS instance ID.</li>
          * <li><strong>SourceType=COMMON_FILE_SYSTEM</strong>: the CPFS data source ID.</li>
@@ -200,6 +200,7 @@ public class ListProtectedResourcesResponseBody extends TeaModel {
          * <li><strong>SourceType=File</strong>: the on-premises server client ID.</li>
          * <li><strong>SourceType=NAS</strong>: the Alibaba Cloud NAS file system ID.</li>
          * <li><strong>SourceType=OSS</strong>: the OSS bucket.</li>
+         * <li><strong>SourceType=CPFS</strong>: the CPFS file system ID.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -239,11 +240,12 @@ public class ListProtectedResourcesResponseBody extends TeaModel {
          * <p>The type of backup feature. Valid values:</p>
          * <ul>
          * <li><strong>ECS_FILE</strong>: ECS file backup.</li>
-         * <li><strong>COMMON_FILE_SYSTEM</strong>: CPFS backup.</li>
+         * <li><strong>COMMON_FILE_SYSTEM</strong>: CPFS backup with agent.</li>
          * <li><strong>COMMON_NAS</strong>: On-premises NAS backup.</li>
          * <li><strong>File</strong>: On-premises file backup.</li>
          * <li><strong>NAS</strong>: Alibaba Cloud NAS backup.</li>
          * <li><strong>OSS</strong>: OSS backup.</li>
+         * <li><strong>CPFS</strong>: CPFS agentless backup.</li>
          * </ul>
          * 
          * <strong>example:</strong>

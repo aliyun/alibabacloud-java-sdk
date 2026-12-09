@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeHanaRestoresRequest extends TeaModel {
     /**
-     * <p>The backup ID.</p>
+     * <p>The ID of the backup.</p>
      * 
      * <strong>example:</strong>
      * <p>1632754800158</p>
@@ -14,7 +14,7 @@ public class DescribeHanaRestoresRequest extends TeaModel {
     public Long backupId;
 
     /**
-     * <p>The ID of the SAP HANA instance.</p>
+     * <p>The instance ID of the SAP HANA instance.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class DescribeHanaRestoresRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The database name.</p>
+     * <p>The name of the database.</p>
      * 
      * <strong>example:</strong>
      * <p>SYSTEMDB</p>
@@ -33,7 +33,7 @@ public class DescribeHanaRestoresRequest extends TeaModel {
     public String databaseName;
 
     /**
-     * <p>The page number. Pages start from page 1. Default value: 1.</p>
+     * <p>The page number. Pages start from 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -42,7 +42,7 @@ public class DescribeHanaRestoresRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page. Valid values: 1 to 99. Default value: 10.\`</p>
+     * <p>The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -71,12 +71,12 @@ public class DescribeHanaRestoresRequest extends TeaModel {
     /**
      * <p>The status of the restore job. Valid values:</p>
      * <ul>
-     * <li><strong>RUNNING</strong>: The job is running.</li>
-     * <li><strong>COMPLETE</strong>: The job is completed.</li>
-     * <li><strong>PARTIAL_COMPLETE</strong>: The job is partially completed.</li>
-     * <li><strong>FAILED</strong>: The job failed.</li>
-     * <li><strong>CANCELED</strong>: The job is canceled.</li>
-     * <li><strong>EXPIRED</strong>: The job timed out.</li>
+     * <li><strong>RUNNING</strong>: The restore job is running.</li>
+     * <li><strong>COMPLETE</strong>: The restore job is successful.</li>
+     * <li><strong>PARTIAL_COMPLETE</strong>: The restore job is partially successful.</li>
+     * <li><strong>FAILED</strong>: The restore job failed.</li>
+     * <li><strong>CANCELED</strong>: The restore job is canceled.</li>
+     * <li><strong>EXPIRED</strong>: The restore job has expired.</li>
      * </ul>
      * 
      * <strong>example:</strong>

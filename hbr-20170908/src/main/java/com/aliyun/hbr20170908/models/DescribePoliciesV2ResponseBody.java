@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribePoliciesV2ResponseBody extends TeaModel {
     /**
-     * <p>The response code. 200 indicates success.</p>
+     * <p>The return code. A value of 200 indicates success.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,7 +14,7 @@ public class DescribePoliciesV2ResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The number of results per query.</p>
+     * <p>The maximum number of entries to return for a single request.</p>
      * <p>Valid values: 10 to 100. Default value: 10.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class DescribePoliciesV2ResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The returned message. The value &quot;successful&quot; is returned for a successful request. An error message is returned for a failed request.</p>
+     * <p>The return message. If the request is successful, &quot;successful&quot; is returned. If an error occurs, the corresponding error message is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -33,7 +33,7 @@ public class DescribePoliciesV2ResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The token required to retrieve the next page of policies.</p>
+     * <p>The token used to retrieve the next page of policies.</p>
      * 
      * <strong>example:</strong>
      * <p>caeba0bbb2be03f84eb48b699f0a</p>
@@ -48,7 +48,7 @@ public class DescribePoliciesV2ResponseBody extends TeaModel {
     public java.util.List<DescribePoliciesV2ResponseBodyPolicies> policies;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</p>
@@ -57,10 +57,10 @@ public class DescribePoliciesV2ResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li>true: Successful.</li>
-     * <li>false: Failed.</li>
+     * <li>true: successful</li>
+     * <li>false: failed</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -70,7 +70,7 @@ public class DescribePoliciesV2ResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The total number of records.</p>
+     * <p>The total number of entries.</p>
      * 
      * <strong>example:</strong>
      * <p>12</p>
@@ -148,12 +148,30 @@ public class DescribePoliciesV2ResponseBody extends TeaModel {
     }
 
     public static class DescribePoliciesV2ResponseBodyPoliciesRulesDataSourceFiltersAccounts extends TeaModel {
+        /**
+         * <p>The name of the RAM role created in the account whose resources need to be backed up.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>hbrcrossrole</p>
+         */
         @NameInMap("CrossAccountRoleName")
         public String crossAccountRoleName;
 
+        /**
+         * <p>The account association type, which is used to distinguish between the current account and cross-account scenarios.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CROSS_ACCOUNT_BY_RD</p>
+         */
         @NameInMap("CrossAccountType")
         public String crossAccountType;
 
+        /**
+         * <p>The Alibaba Cloud account ID of the account whose resources need to be backed up.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1234567890123456</p>
+         */
         @NameInMap("CrossAccountUserId")
         public Long crossAccountUserId;
 
@@ -189,14 +207,23 @@ public class DescribePoliciesV2ResponseBody extends TeaModel {
     }
 
     public static class DescribePoliciesV2ResponseBodyPoliciesRulesDataSourceFilters extends TeaModel {
+        /**
+         * <p>The scope of accounts to which the policy applies.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SPECIFIED_ACCOUNT</p>
+         */
         @NameInMap("AccountScope")
         public String accountScope;
 
+        /**
+         * <p>The list of account information in the data source filtering conditions.</p>
+         */
         @NameInMap("Accounts")
         public java.util.List<DescribePoliciesV2ResponseBodyPoliciesRulesDataSourceFiltersAccounts> accounts;
 
         /**
-         * <p>Deprecated.</p>
+         * <p><strong>[Deprecated]</strong></p>
          */
         @NameInMap("DataSourceIds")
         @Deprecated
@@ -205,11 +232,12 @@ public class DescribePoliciesV2ResponseBody extends TeaModel {
         /**
          * <p>The data source type. Valid values:</p>
          * <ul>
-         * <li><strong>UDM_ECS</strong>: ECS instance backup.</li>
-         * <li><strong>OSS</strong>: OSS backup.</li>
-         * <li><strong>NAS</strong>: Alibaba Cloud NAS backup.</li>
-         * <li><strong>ECS_FILE</strong>: ECS File Backup Essential Edition.</li>
-         * <li><strong>OTS</strong>: Tablestore backup.</li>
+         * <li><strong>UDM_ECS</strong>: ECS instance backup</li>
+         * <li><strong>OSS</strong>: OSS backup</li>
+         * <li><strong>NAS</strong>: NAS backup</li>
+         * <li><strong>ECS_FILE</strong>: ECS File Backup Standard Edition</li>
+         * <li><strong>OTS</strong>: Tablestore backup</li>
+         * <li><strong>CPFS</strong>: agentless CPFS backup</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -262,9 +290,9 @@ public class DescribePoliciesV2ResponseBody extends TeaModel {
         /**
          * <p>The type of the special retention rule. Valid values:</p>
          * <ul>
-         * <li><strong>WEEKLY</strong>: weekly backup.</li>
-         * <li><strong>MONTHLY</strong>: monthly backup.</li>
-         * <li><strong>YEARLY</strong>: yearly backup.</li>
+         * <li><strong>WEEKLY</strong>: weekly backup</li>
+         * <li><strong>MONTHLY</strong>: monthly backup</li>
+         * <li><strong>YEARLY</strong>: yearly backup</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -274,7 +302,7 @@ public class DescribePoliciesV2ResponseBody extends TeaModel {
         public String advancedRetentionType;
 
         /**
-         * <p>The special retention period of the backup. Minimum value: 1. Unit: days.</p>
+         * <p>The special retention period for the backup. The minimum value is 1, in days.</p>
          * 
          * <strong>example:</strong>
          * <p>730</p>
@@ -283,7 +311,7 @@ public class DescribePoliciesV2ResponseBody extends TeaModel {
         public Long retention;
 
         /**
-         * <p>The backup to which the rule applies. Currently, only the first backup is supported. The value is 1.</p>
+         * <p>The sequence number of the backup to which the rule applies. Currently, only the first backup is supported. Set the value to 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -335,8 +363,8 @@ public class DescribePoliciesV2ResponseBody extends TeaModel {
         /**
          * <p>The tag matching rule. Valid values:</p>
          * <ul>
-         * <li><strong>EQUAL</strong>: matches both the tag key and the tag value.</li>
-         * <li><strong>NOT</strong>: matches the tag key but not the tag value.</li>
+         * <li><strong>EQUAL</strong>: matches both the tag key and the tag value</li>
+         * <li><strong>NOT</strong>: matches the tag key but not the tag value</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -387,7 +415,7 @@ public class DescribePoliciesV2ResponseBody extends TeaModel {
 
     public static class DescribePoliciesV2ResponseBodyPoliciesRules extends TeaModel {
         /**
-         * <p>This parameter is required only when <strong>RuleType</strong> is set to <strong>TRANSITION</strong>. The number of days after which the backup is converted to archive storage. Unit: days.</p>
+         * <p>The period after which backups are archived. This parameter is required only when <strong>RuleType</strong> is set to <strong>TRANSITION</strong>. Unit: days.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -396,7 +424,7 @@ public class DescribePoliciesV2ResponseBody extends TeaModel {
         public Long archiveDays;
 
         /**
-         * <p>This parameter is required only when <strong>RuleType</strong> is set to <strong>BACKUP</strong>. The backup type. The value is <strong>COMPLETE</strong>, which indicates a full backup.</p>
+         * <p>The backup type. This parameter is required only when <strong>RuleType</strong> is set to <strong>BACKUP</strong>. Set the value to <strong>COMPLETE</strong>, which indicates full backup.</p>
          * 
          * <strong>example:</strong>
          * <p>COMPLETE</p>
@@ -405,13 +433,13 @@ public class DescribePoliciesV2ResponseBody extends TeaModel {
         public String backupType;
 
         /**
-         * <p>This parameter is required only when <strong>RuleType</strong> is set to <strong>TAG</strong>. The data source filter rules.</p>
+         * <p>The data source filtering rules. This parameter is required only when <strong>RuleType</strong> is set to <strong>TAG</strong>.</p>
          */
         @NameInMap("DataSourceFilters")
         public java.util.List<DescribePoliciesV2ResponseBodyPoliciesRulesDataSourceFilters> dataSourceFilters;
 
         /**
-         * <p>This parameter is valid only when <strong>PolicyType</strong> is set to <strong>UDM_ECS_ONLY</strong>. Specifies whether to enable backup locking.</p>
+         * <p>Specifies whether to enable backup locking. This field is valid only when <strong>PolicyType</strong> is set to <strong>UDM_ECS_ONLY</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -422,8 +450,8 @@ public class DescribePoliciesV2ResponseBody extends TeaModel {
         /**
          * <p>Specifies whether to retain at least one backup version. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: Do not retain.</li>
-         * <li><strong>1</strong>: Retain.</li>
+         * <li><strong>0</strong>: no</li>
+         * <li><strong>1</strong>: yes</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -433,7 +461,7 @@ public class DescribePoliciesV2ResponseBody extends TeaModel {
         public Long keepLatestSnapshots;
 
         /**
-         * <p>This parameter is required only when <strong>RuleType</strong> is set to <strong>REPLICATION</strong>. The destination region ID for replication.</p>
+         * <p>The ID of the destination region for replication. This parameter is required only when <strong>RuleType</strong> is set to <strong>REPLICATION</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-shanghai</p>
@@ -442,10 +470,10 @@ public class DescribePoliciesV2ResponseBody extends TeaModel {
         public String replicationRegionId;
 
         /**
-         * <p>This parameter is required only when <strong>RuleType</strong> is set to <strong>TRANSITION</strong> or <strong>REPLICATION</strong>.</p>
+         * <p>The retention period. This parameter is required only when <strong>RuleType</strong> is set to <strong>TRANSITION</strong> or <strong>REPLICATION</strong>.</p>
          * <ul>
-         * <li><strong>RuleType</strong> is set to <strong>TRANSITION</strong>: the retention period of the backup. Minimum value: 1. Unit: days.</li>
-         * <li><strong>RuleType</strong> is set to <strong>REPLICATION</strong>: the retention period of the geo-redundancy backup. Minimum value: 1. Unit: days.</li>
+         * <li>If <strong>RuleType</strong> is set to <strong>TRANSITION</strong>, this parameter specifies the backup retention period. The minimum value is 1, in days.</li>
+         * <li>If <strong>RuleType</strong> is set to <strong>REPLICATION</strong>, this parameter specifies the geo-redundancy retention period. The minimum value is 1, in days.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -455,13 +483,13 @@ public class DescribePoliciesV2ResponseBody extends TeaModel {
         public Long retention;
 
         /**
-         * <p>This parameter is required only when <strong>RuleType</strong> is set to <strong>TRANSITION</strong>. The list of special retention rules.</p>
+         * <p>The list of special retention rules. This parameter is required only when <strong>RuleType</strong> is set to <strong>TRANSITION</strong>.</p>
          */
         @NameInMap("RetentionRules")
         public java.util.List<DescribePoliciesV2ResponseBodyPoliciesRulesRetentionRules> retentionRules;
 
         /**
-         * <p>The rule ID.</p>
+         * <p>The ID of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>rule-000************f1e</p>
@@ -470,11 +498,11 @@ public class DescribePoliciesV2ResponseBody extends TeaModel {
         public String ruleId;
 
         /**
-         * <p>The rule type. Each policy must have at least one <strong>BACKUP</strong> rule and exactly one <strong>TRANSITION</strong> rule. Valid values:</p>
+         * <p>The type of the rule. Each policy must have at least one <strong>BACKUP</strong> rule and exactly one <strong>TRANSITION</strong> rule. Valid values:</p>
          * <ul>
-         * <li><strong>BACKUP</strong>: backup rule.</li>
-         * <li><strong>TRANSITION</strong>: lifecycle rule.</li>
-         * <li><strong>REPLICATION</strong>: replication rule.</li>
+         * <li><strong>BACKUP</strong>: backup rule</li>
+         * <li><strong>TRANSITION</strong>: lifecycle rule</li>
+         * <li><strong>REPLICATION</strong>: replication rule</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -484,10 +512,10 @@ public class DescribePoliciesV2ResponseBody extends TeaModel {
         public String ruleType;
 
         /**
-         * <p>This parameter is required only when <strong>RuleType</strong> is set to <strong>BACKUP</strong>. The backup schedule. Optional format: <code>I|{startTime}|{interval}</code>. This indicates that a backup job is executed at every {interval} starting from {startTime}. Backup jobs for past time periods are not compensated. If the previous backup job is not completed, the next backup job is not triggered. For example, <code>I|1631685600|P1D</code> indicates that a backup is performed once a day starting from 2021-09-15 14:00:00.</p>
+         * <p>The backup schedule. This parameter is required only when <strong>RuleType</strong> is set to <strong>BACKUP</strong>. Format: <code>I|{startTime}|{interval}</code>. This indicates that a backup job is executed at an interval of {interval} starting from {startTime}. Missed backup jobs are not compensated. If the previous backup job is not completed, the next backup job is not triggered. For example, <code>I|1631685600|P1D</code> indicates that a backup is performed every day starting from 14:00:00 on September 15, 2021.</p>
          * <ul>
-         * <li>startTime: the start time of the backup. UNIX timestamp, in seconds.</li>
-         * <li>interval: the ISO 8601 time interval. For example, PT1H indicates an interval of one hour. P1D indicates an interval of one day.</li>
+         * <li>startTime: the start time of the backup. The value is a UNIX timestamp in seconds.</li>
+         * <li>interval: the ISO 8601 time interval. For example, PT1H indicates an interval of one hour, and P1D indicates an interval of one day.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -497,13 +525,13 @@ public class DescribePoliciesV2ResponseBody extends TeaModel {
         public String schedule;
 
         /**
-         * <p>This parameter is required only when <strong>RuleType</strong> is set to <strong>TAG</strong>. The resource tag filter rules.</p>
+         * <p>The resource tag filtering rules. This parameter is required only when <strong>RuleType</strong> is set to <strong>TAG</strong>.</p>
          */
         @NameInMap("TagFilters")
         public java.util.List<DescribePoliciesV2ResponseBodyPoliciesRulesTagFilters> tagFilters;
 
         /**
-         * <p>This parameter is required only when RuleType is set to BACKUP. The backup vault ID.</p>
+         * <p>The ID of the backup vault. This parameter is required only when RuleType is set to BACKUP.</p>
          * 
          * <strong>example:</strong>
          * <p>v-000**************kgm</p>
@@ -633,7 +661,7 @@ public class DescribePoliciesV2ResponseBody extends TeaModel {
         public String businessStatus;
 
         /**
-         * <p>The creation time. UNIX timestamp, in seconds.</p>
+         * <p>The creation time. The value is a UNIX timestamp in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1650248136</p>
@@ -651,16 +679,16 @@ public class DescribePoliciesV2ResponseBody extends TeaModel {
         public Long policyBindingCount;
 
         /**
-         * <p>The policy description.</p>
+         * <p>The description of the policy.</p>
          * 
          * <strong>example:</strong>
-         * <p>Back up every day at 10:00 AM and replicate to Shanghai</p>
+         * <p>Back up data at 10:00 AM every day and replicate it to Shanghai</p>
          */
         @NameInMap("PolicyDescription")
         public String policyDescription;
 
         /**
-         * <p>The policy ID.</p>
+         * <p>The ID of the policy.</p>
          * 
          * <strong>example:</strong>
          * <p>po-000************bkz</p>
@@ -669,10 +697,10 @@ public class DescribePoliciesV2ResponseBody extends TeaModel {
         public String policyId;
 
         /**
-         * <p>The policy name.</p>
+         * <p>The Policy Name.</p>
          * 
          * <strong>example:</strong>
-         * <p>Daily backup + geo-redundancy backup</p>
+         * <p>Daily backup + geo-redundancy</p>
          */
         @NameInMap("PolicyName")
         public String policyName;
@@ -680,8 +708,8 @@ public class DescribePoliciesV2ResponseBody extends TeaModel {
         /**
          * <p>The policy type. Valid values:</p>
          * <ul>
-         * <li><strong>STANDARD</strong>: general backup policy. Supports backing up data sources other than ECS instance backup.</li>
-         * <li><strong>UDM_ECS_ONLY</strong>: ECS instance backup policy. Supports backing up only ECS instances.</li>
+         * <li><strong>STANDARD</strong>: general backup policy, which supports backing up data sources other than ECS instances</li>
+         * <li><strong>UDM_ECS_ONLY</strong>: ECS instance backup policy, which supports backing up only ECS instances</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -697,7 +725,7 @@ public class DescribePoliciesV2ResponseBody extends TeaModel {
         public java.util.List<DescribePoliciesV2ResponseBodyPoliciesRules> rules;
 
         /**
-         * <p>The update time. UNIX timestamp, in seconds.</p>
+         * <p>The update time. The value is a UNIX timestamp in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1662080404</p>

@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class GetBasicStatisticsRequest extends TeaModel {
     /**
-     * <p>The data source type. The valid value is:</p>
+     * <p>The backup type. Valid values:</p>
      * <ul>
-     * <li><strong>ECS_FILE</strong>: ECS File Backup.</li>
+     * <li><strong>ECS_FILE</strong>: ECS file backup.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

@@ -14,27 +14,24 @@ public class AddDataSourceRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The connection information for the data source. Examples:</p>
+     * <p>The connection information of the data source, which describes how to access the data source. Examples:</p>
      * <ul>
-     * <li><p>Local NAS data source:
+     * <li>On-premises NAS data source:
      * {
-     * &quot;dataServerAddresses&quot;: [
-     * {
-     * &quot;host&quot;: &quot;123.123.123.123&quot;,
-     * &quot;port&quot;: &quot;8080&quot;
-     * }
-     * ],
-     * &quot;sharePath&quot;: &quot;/share&quot;,
-     * &quot;mountOptions&quot;: &quot;vers=3&quot;,
-     * &quot;fileSystemType&quot;: &quot;nfs&quot;
-     * }</p>
-     * </li>
-     * <li><p>CPFS AI-Computing Edition data source:
-     * {&quot;vpcMountTarget&quot;:&quot;cpfs-010wn\<em>\</em>\<em>wy-vpc-ta\</em>\*\*8.cn-shanghai.cpfs.aliyuncs.com&quot;,&quot;sharePath&quot;:&quot;/&quot;}</p>
-     * </li>
-     * <li><p>Other large-scale file system data source:
-     * {&quot;path&quot;:&quot;/mnt&quot;}</p>
-     * </li>
+     *   &quot;dataServerAddresses&quot;: [
+     *   {
+     *       &quot;host&quot;: &quot;123.123.123.123&quot;,
+     *       &quot;port&quot;: &quot;8080&quot;
+     *   }
+     *   ],
+     *   &quot;sharePath&quot;: &quot;/share&quot;,
+     *   &quot;mountOptions&quot;: &quot;vers=3&quot;,
+     *   &quot;fileSystemType&quot;: &quot;nfs&quot;
+     * }</li>
+     * <li>CPFS for AI data source:
+     * {&quot;vpcMountTarget&quot;:&quot;cpfs-010wn***wy-vpc-ta***8.cn-shanghai.cpfs.aliyuncs.com&quot;,&quot;sharePath&quot;:&quot;/&quot;}</li>
+     * <li>Other large-scale file system data source:
+     * {&quot;path&quot;:&quot;/mnt&quot;}</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -54,20 +51,18 @@ public class AddDataSourceRequest extends TeaModel {
     public String connectionInfo;
 
     /**
-     * <p>The access credential for the data source. This parameter is required for local NAS (SMB) data sources and for OSS- or S3-compatible data sources. Examples:</p>
+     * <p>The access credential for the data source. This parameter is required for on-premises NAS data sources that use the SMB protocol, OSS protocol-compatible data sources, and S3 protocol-compatible data sources. Examples:</p>
      * <ul>
-     * <li><p>Local NAS data source (SMB protocol):
+     * <li>On-premises NAS data source (SMB protocol):
      * {
-     * &quot;mountUsername&quot;: &quot;\<em>\</em>\<em>\</em>\<em>&quot;,
-     * &quot;mountPassword&quot;: &quot;\</em>\<em>\</em>\<em>\</em>&quot;
-     * }</p>
-     * </li>
-     * <li><p>OSS-compatible or S3-compatible data source:
+     *   &quot;mountUsername&quot;: &quot;*****&quot;,
+     *   &quot;mountPassword&quot;: &quot;*****&quot;
+     * }</li>
+     * <li>OSS protocol-compatible data source or S3 protocol-compatible data source:
      * {
-     * &quot;accessKeyId&quot;: &quot;\<em>\</em>\<em>\</em>\<em>&quot;,
-     * &quot;accessKeySecret&quot;: &quot;\</em>\<em>\</em>\<em>\</em>&quot;
-     * }</p>
-     * </li>
+     *   &quot;accessKeyId&quot;: &quot;*****&quot;,
+     *   &quot;accessKeySecret&quot;: &quot;*****&quot;
+     * }</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -100,7 +95,7 @@ public class AddDataSourceRequest extends TeaModel {
     public String dataSourceType;
 
     /**
-     * <p>A filter that specifies the files to exclude. This parameter applies only to data source analysis with the archive feature.</p>
+     * <p>The filter that specifies the files to be excluded. This parameter is used only for data source analysis in the archiving feature. Do not use this parameter in other scenarios.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;/home/alice/log&quot;]</p>
@@ -109,7 +104,7 @@ public class AddDataSourceRequest extends TeaModel {
     public String exclude;
 
     /**
-     * <p>A filter that specifies the files to include. This parameter applies only to data source analysis with the archive feature.</p>
+     * <p>The filter that specifies the files to be included. This parameter is used only for data source analysis in the archiving feature. Do not use this parameter in other scenarios.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;/home/alice&quot;, &quot;/home/bob&quot;]</p>
@@ -118,14 +113,11 @@ public class AddDataSourceRequest extends TeaModel {
     public String include;
 
     /**
-     * <p>The index level. This parameter applies only to data source analysis with the archive feature.</p>
+     * <p>The index level. This parameter is used only for data source analysis in the archiving feature. Do not use this parameter in other scenarios. Valid values:</p>
      * <ul>
-     * <li><p><code>OFF</code>: No index is created.</p>
-     * </li>
-     * <li><p><code>META</code>: A metadata index is created.</p>
-     * </li>
-     * <li><p><code>ALL</code>: A full-text index is created. (Deprecated)</p>
-     * </li>
+     * <li>OFF: No index is created.</li>
+     * <li>META: metadata index</li>
+     * <li>ALL: full-text index (deprecated)</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -135,7 +127,7 @@ public class AddDataSourceRequest extends TeaModel {
     public String indexLevel;
 
     /**
-     * <p>The options for data source analysis. This parameter applies only to data source analysis with the archive feature.</p>
+     * <p>The data source analysis options. This parameter is used only for data source analysis in the archiving feature. Do not use this parameter in other scenarios.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -144,13 +136,13 @@ public class AddDataSourceRequest extends TeaModel {
     public String options;
 
     /**
-     * <p>A list of paths for data source analysis. This parameter applies only to data source analysis with the archive feature.</p>
+     * <p>The list of paths for data source analysis. This parameter is used only for data source analysis in the archiving feature. Do not use this parameter in other scenarios.</p>
      */
     @NameInMap("Path")
     public java.util.List<String> path;
 
     /**
-     * <p>The execution schedule. This parameter applies only to data source analysis with the archive feature. The format <code>I|{startTime}|{interval}</code> specifies a task that runs at a defined interval starting from <code>{startTime}</code>. <code>{interval}</code> is an ISO 8601 duration. For example, <code>PT1H</code> specifies a one-hour interval, and <code>P1D</code> specifies a one-day interval.</p>
+     * <p>The execution cycle. This parameter is used only for data source analysis in the archiving feature. Do not use this parameter in other scenarios. Format: I{startTime}{interval}. This indicates that a task is executed at an interval of {interval} starting from {startTime}. startTime: the start time, which is a UNIX timestamp in seconds. interval: an ISO 8601 time interval. For example, PT1H indicates an interval of one hour, and P1D indicates an interval of one day.</p>
      * 
      * <strong>example:</strong>
      * <p>I|1729493847|P1D</p>
@@ -159,7 +151,7 @@ public class AddDataSourceRequest extends TeaModel {
     public String schedule;
 
     /**
-     * <p>The rate limiting settings. This parameter applies only to data source analysis with the archive feature.</p>
+     * <p>The throttling limit. This parameter is used only for data source analysis in the archiving feature. Do not use this parameter in other scenarios.</p>
      * 
      * <strong>example:</strong>
      * <p>6:21:10240</p>

@@ -14,7 +14,7 @@ public class AddCrossAccountResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The message returned. If the call is successful, \<code>successful\\</code> is returned. If the call fails, an error message is returned.</p>
+     * <p>The response message. successful is returned for successful requests, and the corresponding error message is returned for failed requests.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -32,12 +32,10 @@ public class AddCrossAccountResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><p>true: The request was successful.</p>
-     * </li>
-     * <li><p>false: The request failed.</p>
-     * </li>
+     * <li>true: Successful.</li>
+     * <li>false: Failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

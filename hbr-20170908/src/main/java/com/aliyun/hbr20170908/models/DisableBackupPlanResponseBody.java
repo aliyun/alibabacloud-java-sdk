@@ -14,7 +14,7 @@ public class DisableBackupPlanResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The returned message. \<code>successful\\</code> is returned if the request is successful. An error message is returned if the request fails.</p>
+     * <p>The returned message. `successful` is returned if the request is successful. An error message is returned if the request fails.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>

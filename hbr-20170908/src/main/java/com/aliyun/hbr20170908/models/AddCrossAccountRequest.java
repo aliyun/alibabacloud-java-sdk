@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AddCrossAccountRequest extends TeaModel {
     /**
-     * <p>The alias. The maximum length is 32 characters. This parameter is not required for cross-account backups that are configured based on a resource directory.</p>
+     * <p>The alias, which can be up to 32 characters in length. This parameter is not required when cross-account backup is configured based on a resource directory.</p>
      * 
      * <strong>example:</strong>
      * <p>Source account 1</p>
@@ -14,7 +14,7 @@ public class AddCrossAccountRequest extends TeaModel {
     public String alias;
 
     /**
-     * <p>The name of the RAM role for the account to back up. This parameter is used when you configure a cross-account backup by assuming a RAM role.</p>
+     * <p>The name of the RAM role of the account to be backed up when cross-account backup is configured based on RAM role assumption.</p>
      * 
      * <strong>example:</strong>
      * <p>hbrcrossrole</p>
@@ -23,12 +23,10 @@ public class AddCrossAccountRequest extends TeaModel {
     public String crossAccountRoleName;
 
     /**
-     * <p>The type of cross-account backup. Valid values:</p>
+     * <p>The cross-account backup type. Valid values:</p>
      * <ul>
-     * <li><p><strong>CROSS_ACCOUNT</strong>: Configures a cross-account backup by assuming a RAM role.</p>
-     * </li>
-     * <li><p><strong>CROSS_ACCOUNT_BY_RD</strong>: Configures a cross-account backup based on a resource directory.</p>
-     * </li>
+     * <li><strong>CROSS_ACCOUNT</strong>: Cross-account backup based on RAM role assumption.</li>
+     * <li><strong>CROSS_ACCOUNT_BY_RD</strong>: Cross-account backup based on a resource directory.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -38,7 +36,7 @@ public class AddCrossAccountRequest extends TeaModel {
     public String crossAccountType;
 
     /**
-     * <p>The UID of the account to back up.</p>
+     * <p>The UID of the account to be backed up.</p>
      * 
      * <strong>example:</strong>
      * <p>1589753xxxxxx625</p>

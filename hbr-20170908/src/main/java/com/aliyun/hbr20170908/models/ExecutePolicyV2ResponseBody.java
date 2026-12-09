@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ExecutePolicyV2ResponseBody extends TeaModel {
     /**
-     * <p>Return code, 200 indicates success.</p>
+     * <p>The return code. A value of 200 indicates success.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,7 +14,7 @@ public class ExecutePolicyV2ResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>Backup job ID.</p>
+     * <p>The backup job ID.</p>
      * 
      * <strong>example:</strong>
      * <p>job-*********************</p>
@@ -23,7 +23,7 @@ public class ExecutePolicyV2ResponseBody extends TeaModel {
     public String jobId;
 
     /**
-     * <p>Description of the return message, usually returns \&quot;successful\&quot; on success, and corresponding error messages on failure.</p>
+     * <p>The return message. A value of successful indicates success. If an error occurs, the corresponding error message is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -32,7 +32,7 @@ public class ExecutePolicyV2ResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>Request ID.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>F4EEB401-DD21-588D-AE3B-1E835C7655E1</p>
@@ -41,10 +41,10 @@ public class ExecutePolicyV2ResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li>true: Success</li>
-     * <li>false: Failure</li>
+     * <li>true: Successful.</li>
+     * <li>false: Failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeRecoverableOtsInstancesRequest extends TeaModel {
     /**
-     * <p>The name of the Resource Access Management (RAM) role that is created within the source Alibaba Cloud account and assigned to the current Alibaba Cloud account to authorize the current Alibaba Cloud account to back up data across Alibaba Cloud accounts.</p>
+     * <p>The name of the RAM role created for the source account for cross-account backup.</p>
      * 
      * <strong>example:</strong>
      * <p>hbrcrossrole</p>
@@ -14,10 +14,10 @@ public class DescribeRecoverableOtsInstancesRequest extends TeaModel {
     public String crossAccountRoleName;
 
     /**
-     * <p>Specifies whether data is backed up within the same Alibaba Cloud account or across Alibaba Cloud accounts. Valid values:</p>
+     * <p>The cross-account backup type. Valid values: </p>
      * <ul>
-     * <li>SELF_ACCOUNT: Data is backed up within the same Alibaba Cloud account.</li>
-     * <li>CROSS_ACCOUNT: Data is backed up across Alibaba Cloud accounts.</li>
+     * <li>SELF_ACCOUNT: Same-account backup. </li>
+     * <li>CROSS_ACCOUNT: Cross-account backup.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -27,7 +27,7 @@ public class DescribeRecoverableOtsInstancesRequest extends TeaModel {
     public String crossAccountType;
 
     /**
-     * <p>The ID of the source Alibaba Cloud account that authorizes the current Alibaba Cloud account to back up data across Alibaba Cloud accounts.</p>
+     * <p>The Alibaba Cloud UID of the source account used for cross-account backup.</p>
      * 
      * <strong>example:</strong>
      * <p>1440155109798732</p>

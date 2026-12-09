@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteContainerClusterRequest extends TeaModel {
     /**
-     * <p>The cluster ID.</p>
+     * <p>The ID of the cluster.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class DeleteContainerClusterRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>Specifies whether to forcibly delete active container backup clients.</p>
+     * <p>Specifies whether active container backup clients are forcibly deleted.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>

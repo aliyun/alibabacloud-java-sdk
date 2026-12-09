@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpgradeBackupClientsRequest extends TeaModel {
     /**
-     * <p>The IDs of Cloud Backup clients. The total number of Cloud Backup client IDs and ECS instance IDs cannot exceed 100.</p>
+     * <p>The IDs of the backup clients. The sum of the number of backup client IDs and ECS instance IDs cannot exceed 100.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;i-0xi5wj******3j3bh2gj5&quot;]</p>
@@ -14,7 +14,7 @@ public class UpgradeBackupClientsRequest extends TeaModel {
     public java.util.Map<String, ?> clientIds;
 
     /**
-     * <p>The name of the RAM role that is created within the source Alibaba Cloud account and assigned to the current Alibaba Cloud account to authorize the current Alibaba Cloud account to back up data across Alibaba Cloud accounts.</p>
+     * <p>The name of the role created in the RAM of the source account for cross-account backup.</p>
      * 
      * <strong>example:</strong>
      * <p>hbrcrossrole</p>
@@ -23,10 +23,10 @@ public class UpgradeBackupClientsRequest extends TeaModel {
     public String crossAccountRoleName;
 
     /**
-     * <p>Specifies whether data is backed up within the same Alibaba Cloud account or across Alibaba Cloud accounts. Valid values:</p>
+     * <p>The cross-account backup type. Valid values: </p>
      * <ul>
-     * <li>SELF_ACCOUNT: Data is backed up within the same Alibaba Cloud account.</li>
-     * <li>CROSS_ACCOUNT: Data is backed up across Alibaba Cloud accounts.</li>
+     * <li>SELF_ACCOUNT: backup within the current account</li>
+     * <li>CROSS_ACCOUNT: cross-account backup</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -36,7 +36,7 @@ public class UpgradeBackupClientsRequest extends TeaModel {
     public String crossAccountType;
 
     /**
-     * <p>The ID of the source Alibaba Cloud account that authorizes the current Alibaba Cloud account to back up data across Alibaba Cloud accounts.</p>
+     * <p>The ID of the source account used for the cross-account backup feature.</p>
      * 
      * <strong>example:</strong>
      * <p>1283948272xxxxx</p>
@@ -45,7 +45,7 @@ public class UpgradeBackupClientsRequest extends TeaModel {
     public Long crossAccountUserId;
 
     /**
-     * <p>The IDs of Elastic Compute Service (ECS) instances. The total number of ECS instance IDs and Cloud Backup client IDs cannot exceed 100.</p>
+     * <p>The IDs of the ECS instances. The sum of the number of ECS instance IDs and backup client IDs cannot exceed 100.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;c-*********************&quot;]</p>

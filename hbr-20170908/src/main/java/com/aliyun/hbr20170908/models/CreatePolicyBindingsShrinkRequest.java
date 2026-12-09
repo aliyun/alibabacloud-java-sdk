@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreatePolicyBindingsShrinkRequest extends TeaModel {
     /**
-     * <p>The list of policy bindings.</p>
+     * <p>The policy binding list.</p>
      */
     @NameInMap("PolicyBindingList")
     public String policyBindingListShrink;

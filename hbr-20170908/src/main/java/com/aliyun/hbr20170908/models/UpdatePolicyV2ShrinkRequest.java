@@ -8,7 +8,7 @@ public class UpdatePolicyV2ShrinkRequest extends TeaModel {
      * <p>The policy description.</p>
      * 
      * <strong>example:</strong>
-     * <p>Back up once every day at 10:00 AM, with cross-region backup to Shanghai.</p>
+     * <p>Perform a backup once every day at 10:00 AM, and configure a cross-region backup to Shanghai.</p>
      */
     @NameInMap("PolicyDescription")
     public String policyDescription;
@@ -26,7 +26,7 @@ public class UpdatePolicyV2ShrinkRequest extends TeaModel {
      * <p>The policy name.</p>
      * 
      * <strong>example:</strong>
-     * <p>Daily backup + geo-redundancy</p>
+     * <p>Daily backup + cross-region backup</p>
      */
     @NameInMap("PolicyName")
     public String policyName;

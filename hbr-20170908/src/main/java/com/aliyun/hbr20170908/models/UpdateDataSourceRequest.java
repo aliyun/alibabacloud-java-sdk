@@ -30,7 +30,7 @@ public class UpdateDataSourceRequest extends TeaModel {
      * }</p>
      * </li>
      * <li><p>Intelligent Computing CPFS data source:
-     * {&quot;vpcMountTarget&quot;:&quot;cpfs-010wn\<em>\</em>\<em>wy-vpc-ta\</em>\*\*8.cn-shanghai.cpfs.aliyuncs.com&quot;,&quot;sharePath&quot;:&quot;/&quot;}</p>
+     * {&quot;vpcMountTarget&quot;:&quot;cpfs-010wn***wy-vpc-ta***8.cn-shanghai.cpfs.aliyuncs.com&quot;,&quot;sharePath&quot;:&quot;/&quot;}</p>
      * </li>
      * <li><p>Other large-scale file system data sources:
      * {&quot;path&quot;:&quot;/mnt&quot;}</p>
@@ -58,14 +58,14 @@ public class UpdateDataSourceRequest extends TeaModel {
      * <ul>
      * <li><p>On-premises NAS data source (SMB protocol):
      * {
-     * &quot;mountUsername&quot;: &quot;\<em>\</em>\<em>\</em>\<em>&quot;,
-     * &quot;mountPassword&quot;: &quot;\</em>\<em>\</em>\<em>\</em>&quot;
+     * &quot;mountUsername&quot;: &quot;*****&quot;,
+     * &quot;mountPassword&quot;: &quot;*****&quot;
      * }</p>
      * </li>
      * <li><p>OSS protocol-compatible data source/S3 protocol-compatible data source:
      * {
-     * &quot;accessKeyId&quot;: &quot;\<em>\</em>\<em>\</em>\<em>&quot;,
-     * &quot;accessKeySecret&quot;: &quot;\</em>\<em>\</em>\<em>\</em>&quot;
+     * &quot;accessKeyId&quot;: &quot;*****&quot;,
+     * &quot;accessKeySecret&quot;: &quot;*****&quot;
      * }</p>
      * </li>
      * </ul>

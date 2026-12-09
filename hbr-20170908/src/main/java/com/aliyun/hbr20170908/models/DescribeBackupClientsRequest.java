@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeBackupClientsRequest extends TeaModel {
     /**
-     * <p>The list of backup client IDs.</p>
+     * <p>The IDs of the backup clients.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;c-*********************&quot;]</p>
@@ -16,9 +16,9 @@ public class DescribeBackupClientsRequest extends TeaModel {
     /**
      * <p>The type of the backup client. Valid values:</p>
      * <ul>
-     * <li><strong>ECS_CLIENT</strong>: ECS File Backup client.</li>
+     * <li><strong>ECS_CLIENT</strong>: ECS file backup client.</li>
      * <li><strong>CONTAINER_CLIENT</strong>: container backup client.</li>
-     * <li><strong>LOCAL_CLIENT</strong>: local NAS backup, CPFS backup, archive, or data synchronization client.</li>
+     * <li><strong>LOCAL_CLIENT</strong>: local NAS backup, CPFS backup, archiving, or data synchronization client.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -47,9 +47,9 @@ public class DescribeBackupClientsRequest extends TeaModel {
     public String crossAccountRoleName;
 
     /**
-     * <p>The type of cross-account backup. Valid values: </p>
+     * <p>The cross-account backup type. Valid values: </p>
      * <ul>
-     * <li>SELF_ACCOUNT: backup within the current account. </li>
+     * <li>SELF_ACCOUNT: same-account backup. </li>
      * <li>CROSS_ACCOUNT: cross-account backup.</li>
      * </ul>
      * 
@@ -75,7 +75,7 @@ public class DescribeBackupClientsRequest extends TeaModel {
     public java.util.List<DescribeBackupClientsRequestFilters> filters;
 
     /**
-     * <p>The list of ECS instance IDs.</p>
+     * <p>The ECS instance IDs.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;i-*********************&quot;]</p>
@@ -93,7 +93,7 @@ public class DescribeBackupClientsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.</p>
+     * <p>The number of entries per page. Valid values: 1 to 99. Default value: 10.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -102,7 +102,7 @@ public class DescribeBackupClientsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The tag information to return.</p>
+     * <p>The tag information.</p>
      * 
      * <strong>example:</strong>
      * <p>33738719#</p>
@@ -205,7 +205,7 @@ public class DescribeBackupClientsRequest extends TeaModel {
 
     public static class DescribeBackupClientsRequestFilters extends TeaModel {
         /**
-         * <p>The key of the query filter.</p>
+         * <p>The key in the query filter.</p>
          * 
          * <strong>example:</strong>
          * <p>InstanceId</p>
@@ -244,7 +244,7 @@ public class DescribeBackupClientsRequest extends TeaModel {
 
     public static class DescribeBackupClientsRequestTag extends TeaModel {
         /**
-         * <p>The tag key of the backup vault. Valid values of N: 1 to 20.</p>
+         * <p>The tag key of the vault. Valid values of N: 1 to 20.</p>
          * <ul>
          * <li>The tag key cannot start with <code>aliyun</code> or <code>acs:</code>. </li>
          * <li>The tag key cannot contain <code>http://</code> or <code>https://</code>.</li>
@@ -258,7 +258,7 @@ public class DescribeBackupClientsRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value of the backup vault. Valid values of N: 1 to 20.</p>
+         * <p>The tag value of the vault. Valid values of N: 1 to 20.</p>
          * <ul>
          * <li>The tag value cannot start with <code>aliyun</code> or <code>acs:</code>. </li>
          * <li>The tag value cannot contain <code>http://</code> or <code>https://</code>.</li>

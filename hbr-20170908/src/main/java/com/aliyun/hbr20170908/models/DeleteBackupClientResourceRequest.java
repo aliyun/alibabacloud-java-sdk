@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class DeleteBackupClientResourceRequest extends TeaModel {
     /**
-     * <p>A list of client IDs. The list can contain up to 100 client IDs.</p>
+     * <p>The list of client IDs. You can specify up to 100 client IDs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>[&quot;c-*********************&quot;]</p>
+     * <p>[&quot;c-********&quot;]</p>
      */
     @NameInMap("ClientIds")
     public java.util.Map<String, ?> clientIds;

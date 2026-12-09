@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteBackupClientRequest extends TeaModel {
     /**
-     * <p>The ID of the Cloud Backup client.</p>
+     * <p>The client ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

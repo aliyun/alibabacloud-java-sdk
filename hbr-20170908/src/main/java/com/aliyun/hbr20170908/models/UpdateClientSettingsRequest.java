@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateClientSettingsRequest extends TeaModel {
     /**
-     * <p>Specifies whether to trigger an alert for partially completed jobs. This parameter takes effect only for local File Backup and ECS File Backup Essential Edition.</p>
+     * <p>Specifies whether to send alerts for partially completed jobs. This parameter takes effect only for local file backup and ECS File Backup Standard Edition.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -14,7 +14,7 @@ public class UpdateClientSettingsRequest extends TeaModel {
     public Boolean alertOnPartialComplete;
 
     /**
-     * <p>The backup client ID.</p>
+     * <p>The ID of the backup client.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,10 +24,10 @@ public class UpdateClientSettingsRequest extends TeaModel {
     public String clientId;
 
     /**
-     * <p>The data plane access point type. Valid values:</p>
+     * <p>The type of the data plane access point. Valid values:</p>
      * <ul>
      * <li><strong>PUBLIC</strong>: public network</li>
-     * <li><strong>VPC</strong>: VPC network</li>
+     * <li><strong>VPC</strong>: VPC</li>
      * <li><strong>CLASSIC</strong>: classic network</li>
      * </ul>
      * 
@@ -38,11 +38,11 @@ public class UpdateClientSettingsRequest extends TeaModel {
     public String dataNetworkType;
 
     /**
-     * <p>The data plane proxy setting. Valid values:</p>
+     * <p>The data plane proxy settings. Valid values:</p>
      * <ul>
-     * <li><strong>DISABLE</strong>: does not use a proxy.</li>
-     * <li><strong>USE_CONTROL_PROXY</strong> (default): uses the same configuration as the control plane.</li>
-     * <li><strong>CUSTOM</strong>: uses a custom configuration (HTTP protocol).</li>
+     * <li><strong>DISABLE</strong>: Disables the proxy.</li>
+     * <li><strong>USE_CONTROL_PROXY</strong> (default): Uses the same configuration as the control plane.</li>
+     * <li><strong>CUSTOM</strong>: Uses a custom configuration (HTTP protocol).</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -61,7 +61,7 @@ public class UpdateClientSettingsRequest extends TeaModel {
     public Integer maxCpuCore;
 
     /**
-     * <p>The maximum memory that the client can use, in bytes. Only version 2.13.0 and later are supported.</p>
+     * <p>The maximum memory that the client can use, in bytes. This parameter is supported only in version 2.13.0 and later.</p>
      * 
      * <strong>example:</strong>
      * <p>4096</p>
@@ -79,7 +79,7 @@ public class UpdateClientSettingsRequest extends TeaModel {
     public Integer maxWorker;
 
     /**
-     * <p>The IP address of the custom data plane proxy server host.</p>
+     * <p>The IP address of the custom data plane proxy server.</p>
      * 
      * <strong>example:</strong>
      * <p>192.168.11.100</p>
@@ -91,13 +91,13 @@ public class UpdateClientSettingsRequest extends TeaModel {
      * <p>The password of the custom data plane proxy server.</p>
      * 
      * <strong>example:</strong>
-     * <hr>
+     * <p>Abc******xyz</p>
      */
     @NameInMap("ProxyPassword")
     public String proxyPassword;
 
     /**
-     * <p>The port of the custom data plane proxy server host.</p>
+     * <p>The port of the custom data plane proxy server.</p>
      * 
      * <strong>example:</strong>
      * <p>3128</p>
@@ -115,7 +115,7 @@ public class UpdateClientSettingsRequest extends TeaModel {
     public String proxyUser;
 
     /**
-     * <p>The resource group ID.</p>
+     * <p>The ID of the resource group.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-*********************</p>
@@ -124,7 +124,7 @@ public class UpdateClientSettingsRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>Specifies whether to use HTTPS to transmit data plane data.</p>
+     * <p>Specifies whether to use HTTPS to transmit data plane data. Valid values:</p>
      * <ul>
      * <li>true: Uses HTTPS for transmission.</li>
      * <li>false: Uses HTTP for transmission.</li>
@@ -137,7 +137,7 @@ public class UpdateClientSettingsRequest extends TeaModel {
     public Boolean useHttps;
 
     /**
-     * <p>The backup vault ID. This parameter is required for legacy clients.</p>
+     * <p>The ID of the backup vault. This parameter is required for legacy clients.</p>
      * 
      * <strong>example:</strong>
      * <p>v-*********************</p>

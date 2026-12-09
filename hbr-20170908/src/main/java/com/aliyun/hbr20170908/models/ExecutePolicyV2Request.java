@@ -5,7 +5,16 @@ import com.aliyun.tea.*;
 
 public class ExecutePolicyV2Request extends TeaModel {
     /**
-     * <p>Data source ID.</p>
+     * <p>Specifies whether to execute the backup for all data sources associated with the policy. This parameter is valid only when DataSourceId is empty.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
+    @NameInMap("All")
+    public Boolean all;
+
+    /**
+     * <p>The data source ID.</p>
      * 
      * <strong>example:</strong>
      * <p>i-bp1************dtv</p>
@@ -14,7 +23,7 @@ public class ExecutePolicyV2Request extends TeaModel {
     public String dataSourceId;
 
     /**
-     * <p>Policy ID.</p>
+     * <p>The policy ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +33,7 @@ public class ExecutePolicyV2Request extends TeaModel {
     public String policyId;
 
     /**
-     * <p>Rule ID, limited to executing rules of <strong>RuleType</strong> <strong>BACKUP</strong>.</p>
+     * <p>The rule ID. Only rules with a <strong>RuleType</strong> of <strong>BACKUP</strong> can be executed.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -34,9 +43,10 @@ public class ExecutePolicyV2Request extends TeaModel {
     public String ruleId;
 
     /**
-     * <p>Data source type, with the value range as follows:</p>
+     * <p>The data source type. Valid values:</p>
      * <ul>
-     * <li><strong>UDM_ECS</strong>: Represents ECS full machine backup.</li>
+     * <li><strong>UDM_ECS</strong>: ECS full backup.</li>
+     * <li><strong>CPFS</strong>: CPFS agentless backup.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -48,6 +58,14 @@ public class ExecutePolicyV2Request extends TeaModel {
     public static ExecutePolicyV2Request build(java.util.Map<String, ?> map) throws Exception {
         ExecutePolicyV2Request self = new ExecutePolicyV2Request();
         return TeaModel.build(map, self);
+    }
+
+    public ExecutePolicyV2Request setAll(Boolean all) {
+        this.all = all;
+        return this;
+    }
+    public Boolean getAll() {
+        return this.all;
     }
 
     public ExecutePolicyV2Request setDataSourceId(String dataSourceId) {

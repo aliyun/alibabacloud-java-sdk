@@ -4,14 +4,23 @@ package com.aliyun.hbr20170908.models;
 import com.aliyun.tea.*;
 
 public class DescribePoliciesV2ShrinkRequest extends TeaModel {
+    /**
+     * <p>The scope of accounts to which the policy applies.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>SPECIFIED_ACCOUNT</p>
+     */
     @NameInMap("AccountScope")
     public String accountScope;
 
+    /**
+     * <p>The list of account information specified when querying policies.</p>
+     */
     @NameInMap("Accounts")
     public String accountsShrink;
 
     /**
-     * <p>The number of results per query.</p>
+     * <p>The maximum number of entries to return for a single request.</p>
      * <p>Valid values: 10 to 100. Default value: 10.</p>
      * 
      * <strong>example:</strong>
@@ -21,7 +30,7 @@ public class DescribePoliciesV2ShrinkRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token required to retrieve the next page of policies.</p>
+     * <p>The token used to retrieve the next page of policies.</p>
      * 
      * <strong>example:</strong>
      * <p>caeba0bbb2be03f84eb48b699f0a</p>
@@ -30,7 +39,7 @@ public class DescribePoliciesV2ShrinkRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The policy ID.</p>
+     * <p>The ID of the policy.</p>
      * 
      * <strong>example:</strong>
      * <p>po-000************2l6</p>
@@ -38,6 +47,12 @@ public class DescribePoliciesV2ShrinkRequest extends TeaModel {
     @NameInMap("PolicyId")
     public String policyId;
 
+    /**
+     * <p>The scope used to filter rules when querying policies.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>BACKUP</p>
+     */
     @NameInMap("RuleScope")
     public String ruleScope;
 

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeHanaRetentionSettingResponseBody extends TeaModel {
     /**
-     * <p>The ID of the SAP HANA instance.</p>
+     * <p>The SAP HANA instance ID.</p>
      * 
      * <strong>example:</strong>
      * <p>cl-0003jyv******fsku5m</p>
@@ -14,7 +14,7 @@ public class DescribeHanaRetentionSettingResponseBody extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The response code. The status code 200 indicates that the request was successful.</p>
+     * <p>The return code. A value of 200 indicates that the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -23,7 +23,7 @@ public class DescribeHanaRetentionSettingResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The database name.</p>
+     * <p>The name of the database.</p>
      * 
      * <strong>example:</strong>
      * <p>Q01</p>
@@ -32,10 +32,10 @@ public class DescribeHanaRetentionSettingResponseBody extends TeaModel {
     public String databaseName;
 
     /**
-     * <p>Indicates whether the backup is permanently retained. Valid values:</p>
+     * <p>Indicates whether backups are permanently retained. Valid values:</p>
      * <ul>
-     * <li>true: The backup is permanently retained.</li>
-     * <li>false: The backup is retained for the specified number of days.</li>
+     * <li>true: Backups are permanently retained.</li>
+     * <li>false: Backups are not permanently retained and are retained for the number of days specified by RetentionDays.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -45,7 +45,7 @@ public class DescribeHanaRetentionSettingResponseBody extends TeaModel {
     public Boolean disabled;
 
     /**
-     * <p>The returned message. If the request was successful, &quot;successful&quot; is returned. If the request failed, an error message is returned.</p>
+     * <p>The returned message. If the request is successful, successful is returned. If the request fails, an error message is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -63,7 +63,7 @@ public class DescribeHanaRetentionSettingResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The number of days for which the backup is retained. If the value of the Disabled parameter is false, the backup is retained for the number of days specified by this parameter.</p>
+     * <p>The number of days for which backups are retained. If Disabled is set to false, backups are retained for the number of days specified by this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>3650</p>
@@ -72,10 +72,10 @@ public class DescribeHanaRetentionSettingResponseBody extends TeaModel {
     public Long retentionDays;
 
     /**
-     * <p>The policy to update the retention period. Format: <code>I|{startTime}|{interval}</code>, which indicates that the retention period is updated at an interval of {interval} starting from {startTime}.</p>
+     * <p>The policy for updating the retention period. Valid format: <code>I|{startTime}|{interval}</code>, which indicates that the retention period is updated at an interval of {interval} starting from {startTime}.</p>
      * <ul>
-     * <li>startTime: the time at which the system starts to run a backup job. The time follows the UNIX time format. Unit: seconds.</li>
-     * <li>interval: the interval at which the system runs a backup job. The interval follows the ISO 8601 standard. For example, PT1H indicates an interval of 1 hour. P1D indicates an interval of one day.</li>
+     * <li>startTime: the start time of the backup. The value is a UNIX timestamp. Unit: seconds.</li>
+     * <li>interval: the ISO 8601 time interval. For example, PT1H indicates an interval of one hour, and P1D indicates an interval of one day.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -85,10 +85,10 @@ public class DescribeHanaRetentionSettingResponseBody extends TeaModel {
     public String schedule;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li>true</li>
-     * <li>false</li>
+     * <li>true: The request is successful.</li>
+     * <li>false: The request fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>

@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class DescribeContainerClusterResponseBody extends TeaModel {
     /**
-     * <p>The information of clusters.</p>
+     * <p>The list of clusters.</p>
      */
     @NameInMap("Clusters")
     public java.util.List<DescribeContainerClusterResponseBodyClusters> clusters;
 
     /**
-     * <p>The HTTP status code. The status code 200 indicates that the call is successful.</p>
+     * <p>The return code. A value of 200 indicates success.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -20,7 +20,7 @@ public class DescribeContainerClusterResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The message that is returned. If the call is successful, &quot;successful&quot; is returned. If the call fails, an error message is returned.</p>
+     * <p>The return message. If the request is successful, &quot;successful&quot; is returned. If an error occurs, the corresponding error message is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -29,7 +29,7 @@ public class DescribeContainerClusterResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The page number of the returned page. Pages start from page 1. Default value: 1.</p>
+     * <p>The page number. Pages start from 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -38,7 +38,7 @@ public class DescribeContainerClusterResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries returned on each page. Valid values: 1 to 99. Default value: 10.</p>
+     * <p>The number of entries per page. Valid values: 1 to 99. Default value: 10.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -47,7 +47,7 @@ public class DescribeContainerClusterResponseBody extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>CC94B755-C3C2-5B9D-BD77-E0FE819A4DB2</p>
@@ -56,12 +56,10 @@ public class DescribeContainerClusterResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call is successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><p>true: The call is successful.</p>
-     * </li>
-     * <li><p>false: The call fails.</p>
-     * </li>
+     * <li>true: The request is successful.</li>
+     * <li>false: The request fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -71,7 +69,7 @@ public class DescribeContainerClusterResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The total number of returned entries.</p>
+     * <p>The total number of entries.</p>
      * 
      * <strong>example:</strong>
      * <p>8</p>
@@ -150,14 +148,11 @@ public class DescribeContainerClusterResponseBody extends TeaModel {
 
     public static class DescribeContainerClusterResponseBodyClusters extends TeaModel {
         /**
-         * <p>The status of the client. Valid values:</p>
+         * <p>The client status. Valid values:</p>
          * <ul>
-         * <li><p><strong>MISS</strong>: The client is disconnected.</p>
-         * </li>
-         * <li><p><strong>UNKNOWN</strong>: The client is in an unknown state.</p>
-         * </li>
-         * <li><p><strong>READY</strong>: The client is ready.</p>
-         * </li>
+         * <li><strong>MISS</strong>: Disconnected.</li>
+         * <li><strong>UNKNOWN</strong>: Unknown.</li>
+         * <li><strong>READY</strong>: Ready.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -167,7 +162,7 @@ public class DescribeContainerClusterResponseBody extends TeaModel {
         public String agentStatus;
 
         /**
-         * <p>The ID of the cluster.</p>
+         * <p>The cluster ID.</p>
          * 
          * <strong>example:</strong>
          * <p>cl-0006gwppd0jtttpmb0ri</p>
@@ -176,7 +171,7 @@ public class DescribeContainerClusterResponseBody extends TeaModel {
         public String clusterId;
 
         /**
-         * <p>The type of the cluster. Valid value: ACK, which indicates ACK clusters.</p>
+         * <p>The cluster type. Only ACK is supported, which indicates a container cluster in Container Service for Kubernetes.</p>
          * 
          * <strong>example:</strong>
          * <p>ACK</p>
@@ -194,7 +189,7 @@ public class DescribeContainerClusterResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The identifier of the cluster.</p>
+         * <p>The cluster identifier.</p>
          * 
          * <strong>example:</strong>
          * <p>c5bbd0931a30947f4ab85efd19380a72d</p>
@@ -212,12 +207,10 @@ public class DescribeContainerClusterResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The network type of the cluster. Valid values:</p>
+         * <p>The network type. Valid values:</p>
          * <ul>
-         * <li><p><strong>CLASSIC</strong>: the classic network</p>
-         * </li>
-         * <li><p><strong>VPC</strong>: virtual private cloud (VPC)</p>
-         * </li>
+         * <li><strong>CLASSIC</strong>: Classic network.</li>
+         * <li><strong>VPC</strong>: VPC.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -227,7 +220,7 @@ public class DescribeContainerClusterResponseBody extends TeaModel {
         public String networkType;
 
         /**
-         * <p>The token that is used to register the Hybrid Backup Recovery (HBR) client in the cluster.</p>
+         * <p>The cluster token, which is used to register the Hybrid Backup Recovery (HBR) client in the cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>eyJhY2Nvd******A/VnZpgXQC5A==</p>

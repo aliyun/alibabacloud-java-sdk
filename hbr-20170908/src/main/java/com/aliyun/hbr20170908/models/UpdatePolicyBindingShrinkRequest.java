@@ -21,7 +21,7 @@ public class UpdatePolicyBindingShrinkRequest extends TeaModel {
     public String dataSourceId;
 
     /**
-     * <p>Specifies whether the policy is suspended for the data source.</p>
+     * <p>Specifies whether the policy is suspended for the data source. Valid values:</p>
      * <ul>
      * <li>true: Suspended.</li>
      * <li>false: Not suspended.</li>
@@ -34,19 +34,19 @@ public class UpdatePolicyBindingShrinkRequest extends TeaModel {
     public Boolean disabled;
 
     /**
-     * <p>This parameter is valid only when <strong>SourceType</strong> is set to <strong>ECS_FILE</strong>, <strong>File</strong>, <strong>NAS</strong>, <strong>COMMON_NAS</strong>, or <strong>COMMON_FILE_SYSTEM</strong>. Specifies the file types to back up. All files of these types are backed up. The value can be up to 255 characters in length.</p>
+     * <p>The file types to back up. This parameter is available when <strong>SourceType</strong> is set to <strong>ECS_FILE</strong>, <strong>File</strong>, <strong>NAS</strong>, <strong>COMMON_NAS</strong>, <strong>COMMON_FILE_SYSTEM</strong>, or <strong>CPFS</strong>. All files of the specified types are backed up. The value can be up to 255 characters in length.</p>
      * 
      * <strong>example:</strong>
-     * <p>[\&quot;<em>.doc\&quot;,\&quot;</em>.xltm\&quot;]</p>
+     * <p>[&quot;<em>.doc&quot;,&quot;</em>.xltm&quot;]</p>
      */
     @NameInMap("Exclude")
     public String exclude;
 
     /**
-     * <p>This parameter is valid only when <strong>SourceType</strong> is set to <strong>ECS_FILE</strong>, <strong>File</strong>, <strong>NAS</strong>, <strong>COMMON_NAS</strong>, or <strong>COMMON_FILE_SYSTEM</strong>. Specifies the file types to back up. All files of these types are backed up. The value can be up to 255 characters in length.</p>
+     * <p>The file types to back up. This parameter is available when <strong>SourceType</strong> is set to <strong>ECS_FILE</strong>, <strong>File</strong>, <strong>NAS</strong>, <strong>COMMON_NAS</strong>, <strong>COMMON_FILE_SYSTEM</strong>, or <strong>CPFS</strong>. All files of the specified types are backed up. The value can be up to 255 characters in length.</p>
      * 
      * <strong>example:</strong>
-     * <p>[\&quot;<em>.doc\&quot;,\&quot;</em>.xltm\&quot;]</p>
+     * <p>[&quot;<em>.doc&quot;,&quot;</em>.xltm&quot;]</p>
      */
     @NameInMap("Include")
     public String include;
@@ -71,18 +71,20 @@ public class UpdatePolicyBindingShrinkRequest extends TeaModel {
     public String policyId;
 
     /**
-     * <p>The meaning varies depending on the SourceType value:</p>
+     * <p>The source path or object to back up. The meaning varies based on the value of SourceType.</p>
      * <ul>
-     * <li><strong>OSS</strong>: The prefix to back up. If not specified, the entire root directory of the bucket is backed up. Only a single prefix is supported. To back up /backup, set this parameter to /backup.</li>
-     * <li><strong>ECS_FILE</strong>: The file directories to back up. If not specified, all directories are backed up. Multiple directories are supported. To back up files in /a and /b, set this parameter to [&quot;/a&quot;, &quot;/b&quot;].</li>
-     * <li><strong>File</strong>: The file directories to back up. If not specified, all directories are backed up. Multiple directories are supported. To back up files in /a and /b, set this parameter to [&quot;/a&quot;, &quot;/b&quot;].</li>
-     * <li><strong>COMMON_FILE_SYSTEM</strong>: Required. The source paths to back up. Multiple paths are supported. To back up /a and /b, set this parameter to [&quot;/a&quot;, &quot;/b&quot;]. To back up the root path, set this parameter to [&quot;/&quot;].</li>
-     * <li><strong>COMMON_NAS</strong>: Required. The source path to back up. Only a single path is supported. To back up /a, set this parameter to [&quot;/a&quot;]. To back up the root path, set this parameter to [&quot;/&quot;].</li>
-     * <li><strong>OTS</strong>: The list of data tables to back up. If not specified, all data tables are backed up. Multiple data tables are supported. To back up data tables a and b, set this parameter to [&quot;a&quot;, &quot;b&quot;].</li>
+     * <li><strong>OSS</strong>: The prefix to back up. If not specified, the entire root directory of the bucket is backed up. Only a single prefix is supported. To back up objects with the data prefix, enter data instead of /data.</li>
+     * <li><strong>ECS_FILE</strong>: The file directories to back up. If not specified, all directories are backed up. Multiple directories can be specified at the same time. To back up files in the /a and /b directories, enter [&quot;/a&quot;, &quot;/b&quot;].</li>
+     * <li><strong>File</strong>: The file directories to back up. If not specified, all directories are backed up. Multiple directories can be specified at the same time. To back up files in the /a and /b directories, enter [&quot;/a&quot;, &quot;/b&quot;].</li>
+     * <li><strong>COMMON_FILE_SYSTEM</strong>: Required. The backup paths. Multiple paths can be specified at the same time. To back up the /a and /b paths, enter [&quot;/a&quot;, &quot;/b&quot;]. To back up the root path, enter [&quot;/&quot;].</li>
+     * <li><strong>COMMON_NAS</strong>: Required. The backup path. Only a single path is supported. To back up the /a path, enter [&quot;/a&quot;]. To back up the root path, enter [&quot;/&quot;].</li>
+     * <li><strong>NAS</strong>: Required. The backup path. Only a single path is supported. To back up the /a path, enter /a. To back up the root path, enter /.</li>
+     * <li><strong>OTS</strong>: The data tables to back up. If not specified, all data tables are backed up. Multiple data tables can be specified at the same time. To back up data table a and data table b, enter [&quot;a&quot;, &quot;b&quot;].</li>
+     * <li><strong>CPFS</strong>: Required. The backup paths. Multiple paths can be specified at the same time. To back up the /a and /b paths, enter [&quot;/a&quot;, &quot;/b&quot;]. To back up the root path, enter [&quot;/&quot;].</li>
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>backup/</p>
+     * <p>/src</p>
      */
     @NameInMap("Source")
     public String source;
@@ -94,10 +96,11 @@ public class UpdatePolicyBindingShrinkRequest extends TeaModel {
      * <li><strong>OSS</strong>: OSS backup.</li>
      * <li><strong>NAS</strong>: Alibaba Cloud NAS backup.</li>
      * <li><strong>COMMON_NAS</strong>: On-premises NAS backup.</li>
-     * <li><strong>ECS_FILE</strong>: ECS File Backup Essential Edition.</li>
+     * <li><strong>ECS_FILE</strong>: ECS File Backup Standard Edition.</li>
      * <li><strong>File</strong>: On-premises file backup.</li>
-     * <li><strong>COMMON_FILE_SYSTEM</strong>: CPFS backup.</li>
+     * <li><strong>COMMON_FILE_SYSTEM</strong>: CPFS agent-based backup.</li>
      * <li><strong>OTS</strong>: Tablestore backup.</li>
+     * <li><strong>CPFS</strong>: CPFS agentless backup.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -108,11 +111,11 @@ public class UpdatePolicyBindingShrinkRequest extends TeaModel {
     public String sourceType;
 
     /**
-     * <p>This parameter is required only when <strong>SourceType</strong> is set to <strong>ECS_FILE</strong> or <strong>File</strong>. Specifies the backup traffic control. The format is <code>{start}{end}{bandwidth}</code>. Multiple traffic control configurations are separated by delimiters, and the time ranges cannot overlap.</p>
+     * <p>The backup traffic throttling. This parameter is required when <strong>SourceType</strong> is set to <strong>ECS_FILE</strong> or <strong>File</strong>. The format is <code>{start}{end}{bandwidth}</code>. Multiple traffic throttling configurations are separated by commas, and the configured time periods cannot overlap.</p>
      * <ul>
      * <li><strong>start</strong>: The start hour.</li>
      * <li><strong>end</strong>: The end hour.</li>
-     * <li><strong>bandwidth</strong>: The rate limit, in KB/s.</li>
+     * <li><strong>bandwidth</strong>: The bandwidth limit. Unit: KB/s.</li>
      * </ul>
      * 
      * <strong>example:</strong>

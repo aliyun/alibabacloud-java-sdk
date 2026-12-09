@@ -93,7 +93,7 @@ public class CreateBackupPlanRequest extends TeaModel {
      * <p>The details of the destination data source. This parameter is required only for data synchronization.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;prefix\&quot;:\&quot;/\&quot;}</p>
+     * <p>{&quot;prefix&quot;:&quot;/&quot;}</p>
      */
     @NameInMap("DestDataSourceDetail")
     public java.util.Map<String, ?> destDataSourceDetail;
@@ -126,7 +126,7 @@ public class CreateBackupPlanRequest extends TeaModel {
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;EnableFsFreeze\&quot;:true,\&quot;appConsistent\&quot;:false,\&quot;postScriptPath\&quot;:\&quot;\&quot;,\&quot;preScriptPath\&quot;:\&quot;\&quot;,\&quot;snapshotGroup\&quot;:true,\&quot;timeoutInSeconds\&quot;:60}</p>
+     * <p>{&quot;EnableFsFreeze&quot;:true,&quot;appConsistent&quot;:false,&quot;postScriptPath&quot;:&quot;&quot;,&quot;preScriptPath&quot;:&quot;&quot;,&quot;snapshotGroup&quot;:true,&quot;timeoutInSeconds&quot;:60}</p>
      */
     @NameInMap("Detail")
     public java.util.Map<String, ?> detail;

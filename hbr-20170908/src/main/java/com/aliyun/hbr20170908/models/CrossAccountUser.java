@@ -4,12 +4,30 @@ package com.aliyun.hbr20170908.models;
 import com.aliyun.tea.*;
 
 public class CrossAccountUser extends TeaModel {
+    /**
+     * <p>The name of the RAM role created in the resource account to be backed up.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>hbrcrossrole</p>
+     */
     @NameInMap("CrossAccountRoleName")
     public String crossAccountRoleName;
 
+    /**
+     * <p>The account association type used to distinguish between the current account and the cross-account.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>CROSS_ACCOUNT_BY_RD</p>
+     */
     @NameInMap("CrossAccountType")
     public String crossAccountType;
 
+    /**
+     * <p>The Alibaba Cloud account ID of the resource account to be backed up.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1234567890123456</p>
+     */
     @NameInMap("CrossAccountUserId")
     public Long crossAccountUserId;
 

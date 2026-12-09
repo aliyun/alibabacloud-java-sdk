@@ -14,7 +14,7 @@ public class UpdatePolicyBindingResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The returned message. The value &quot;successful&quot; is returned for successful requests. An error message is returned for failed requests.</p>
+     * <p>The return message. &quot;successful&quot; is returned for successful requests, and specific error messages are returned for failed requests.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -32,10 +32,10 @@ public class UpdatePolicyBindingResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li>true: Successful.</li>
-     * <li>false: Failed.</li>
+     * <li>true: The request is successful.</li>
+     * <li>false: The request fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>

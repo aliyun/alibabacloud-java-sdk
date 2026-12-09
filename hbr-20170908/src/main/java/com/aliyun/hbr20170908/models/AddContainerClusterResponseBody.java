@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AddContainerClusterResponseBody extends TeaModel {
     /**
-     * <p>The ID of the cluster.</p>
+     * <p>The cluster ID.</p>
      * 
      * <strong>example:</strong>
      * <p>cc-00049slr9iuvvv6pp134</p>
@@ -14,7 +14,7 @@ public class AddContainerClusterResponseBody extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The HTTP status code. The status code 200 indicates that the request is successful.</p>
+     * <p>The return code. A value of 200 indicates success.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -23,7 +23,7 @@ public class AddContainerClusterResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The message that is returned. If the request is successful, a value of successful is returned. If the request fails, an error message is returned.</p>
+     * <p>The returned message. If the request is successful, successful is returned. If an error occurs, the corresponding error message is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -32,7 +32,7 @@ public class AddContainerClusterResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>1FCBC078-FFCB-542A-8555-566477679720</p>
@@ -41,10 +41,10 @@ public class AddContainerClusterResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request is successful.</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li>true: The request is successful.</li>
-     * <li>false: The request fails.</li>
+     * <li>true: Successful.</li>
+     * <li>false: Failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -54,7 +54,7 @@ public class AddContainerClusterResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The token that is used to register the Hybrid Backup Recovery (HBR) client in the cluster.</p>
+     * <p>The cluster token, which is used to register the HBR client in the cluster.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJhY2NvdW*****VnZpgXQC5A==</p>

@@ -14,7 +14,7 @@ public class DescribeContainerResourceRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The page number for paged queries. Pages start from 1. Default value: 1.</p>
+     * <p>The page number. Pages start from 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -34,7 +34,7 @@ public class DescribeContainerResourceRequest extends TeaModel {
     /**
      * <p>The resource ID.</p>
      * <ul>
-     * <li><strong>ResourceType=PV</strong>: The persistent volume ID.</li>
+     * <li>If <strong>ResourceType</strong> is set to <strong>PV</strong>, the value indicates the persistent volume ID.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -44,9 +44,9 @@ public class DescribeContainerResourceRequest extends TeaModel {
     public String resourceId;
 
     /**
-     * <p>The resource type. Valid value:</p>
+     * <p>The resource type. Valid values:</p>
      * <ul>
-     * <li><strong>PV</strong>: persistent volume (PV).</li>
+     * <li><strong>PV</strong>: persistent volume.</li>
      * </ul>
      * 
      * <strong>example:</strong>

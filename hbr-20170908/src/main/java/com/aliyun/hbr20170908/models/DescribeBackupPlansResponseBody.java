@@ -8,7 +8,7 @@ public class DescribeBackupPlansResponseBody extends TeaModel {
     public DescribeBackupPlansResponseBodyBackupPlans backupPlans;
 
     /**
-     * <p>The return code. A value of 200 indicates success.</p>
+     * <p>The response code. A value of 200 indicates success.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -17,7 +17,7 @@ public class DescribeBackupPlansResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The returned message. If the request was successful, &quot;successful&quot; is returned. If the request failed, the corresponding error message is returned.</p>
+     * <p>The response message. If the request is successful, &quot;successful&quot; is returned. If an error occurs, the corresponding error message is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -26,7 +26,7 @@ public class DescribeBackupPlansResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The page number. Pages start from 1. Default value: 1.</p>
+     * <p>The number of the page to return. Pages start from 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -35,7 +35,7 @@ public class DescribeBackupPlansResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.</p>
+     * <p>The number of entries to return on each page. Minimum value: 1. Maximum value: 99. Default value: 10.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -53,7 +53,11 @@ public class DescribeBackupPlansResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
+     * <ul>
+     * <li>true: The request is successful.</li>
+     * <li>false: The request failed.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -62,7 +66,7 @@ public class DescribeBackupPlansResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The total number of backup plans that meet the specified conditions.</p>
+     * <p>The total number of backup plans that meet the query conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>8</p>

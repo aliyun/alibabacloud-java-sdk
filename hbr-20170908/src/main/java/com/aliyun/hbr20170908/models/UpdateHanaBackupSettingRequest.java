@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateHanaBackupSettingRequest extends TeaModel {
     /**
-     * <p>The configuration file for catalog backup.</p>
+     * <p>The catalog backup configuration file.</p>
      * 
      * <strong>example:</strong>
      * <p>/usr/sap/SID/SYS/global/hdb/opt/hdbconfig/param</p>
@@ -14,10 +14,10 @@ public class UpdateHanaBackupSettingRequest extends TeaModel {
     public String catalogBackupParameterFile;
 
     /**
-     * <p>Specifies whether to use Backint to back up catalogs. Valid values:</p>
+     * <p>Specifies whether to use Backint for catalog backup.</p>
      * <ul>
-     * <li>true: Backint is used to back up catalogs.</li>
-     * <li>false: Backint is not used to back up catalogs.</li>
+     * <li>true: uses Backint for catalog backup.</li>
+     * <li>false: does not use Backint for catalog backup.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -28,7 +28,7 @@ public class UpdateHanaBackupSettingRequest extends TeaModel {
     public Boolean catalogBackupUsingBackint;
 
     /**
-     * <p>The ID of the SAP HANA instance.</p>
+     * <p>The SAP HANA instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -38,7 +38,7 @@ public class UpdateHanaBackupSettingRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The configuration file for data backup.</p>
+     * <p>The data backup configuration file.</p>
      * 
      * <strong>example:</strong>
      * <p>/usr/sap/SID/SYS/global/hdb/opt/hdbconfig/param</p>
@@ -57,7 +57,7 @@ public class UpdateHanaBackupSettingRequest extends TeaModel {
     public String databaseName;
 
     /**
-     * <p>Specifies whether to enable automatic log backup. Valid values:</p>
+     * <p>Specifies whether to enable automatic log backup.</p>
      * <ul>
      * <li><strong>true</strong>: enables automatic log backup.</li>
      * <li><strong>false</strong>: disables automatic log backup.</li>
@@ -71,7 +71,7 @@ public class UpdateHanaBackupSettingRequest extends TeaModel {
     public Boolean enableAutoLogBackup;
 
     /**
-     * <p>The configuration file for log backup.</p>
+     * <p>The log backup configuration file.</p>
      * 
      * <strong>example:</strong>
      * <p>/usr/sap/SID/SYS/global/hdb/opt/hdbconfig/param</p>
@@ -80,7 +80,7 @@ public class UpdateHanaBackupSettingRequest extends TeaModel {
     public String logBackupParameterFile;
 
     /**
-     * <p>The interval at which logs are backed up. Unit: seconds.</p>
+     * <p>The log backup interval, in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>900</p>
@@ -89,10 +89,10 @@ public class UpdateHanaBackupSettingRequest extends TeaModel {
     public Long logBackupTimeout;
 
     /**
-     * <p>Specifies whether to use Backint to back up logs. Valid values:</p>
+     * <p>Specifies whether to back up logs to Backint.</p>
      * <ul>
-     * <li>true: Backint is used to back up logs.</li>
-     * <li>false: Backint is not used to back up logs.</li>
+     * <li>true: backs up logs to Backint.</li>
+     * <li>false: does not back up logs to Backint.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

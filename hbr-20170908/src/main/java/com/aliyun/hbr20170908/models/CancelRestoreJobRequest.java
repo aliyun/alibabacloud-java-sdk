@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CancelRestoreJobRequest extends TeaModel {
     /**
-     * <p>The edition. Valid values: BASIC and STANDARD. The default value is STANDARD.</p>
+     * <p>The edition type. Valid values: BASIC and STANDARD. Default value: STANDARD.</p>
      * 
      * <strong>example:</strong>
      * <p>STANDARD</p>
@@ -24,7 +24,7 @@ public class CancelRestoreJobRequest extends TeaModel {
     public String restoreId;
 
     /**
-     * <p>The ID of the backup repository.</p>
+     * <p>The ID of the backup vault.</p>
      * 
      * <strong>example:</strong>
      * <p>v-*********************</p>

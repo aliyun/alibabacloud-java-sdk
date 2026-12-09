@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ChangeResourceGroupRequest extends TeaModel {
     /**
-     * <p>The ID of the new resource group. You can view the available resource groups in the Resource Management console.</p>
+     * <p>The ID of the new resource group. You can view available resource groups in the Resource Group console.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class ChangeResourceGroupRequest extends TeaModel {
     public String newResourceGroupId;
 
     /**
-     * <p>The ID of the resource. The value of this parameter varies with the resource type. For example, if the ResourceType parameter is set to vault, the ResourceId parameter specifies the ID of the backup vault.</p>
+     * <p>The ID of the resource. For example, if ResourceType is set to vault, ResourceId refers to the ID of the backup vault.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

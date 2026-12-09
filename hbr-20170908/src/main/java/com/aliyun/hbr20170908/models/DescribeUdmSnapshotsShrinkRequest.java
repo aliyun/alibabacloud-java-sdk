@@ -43,9 +43,6 @@ public class DescribeUdmSnapshotsShrinkRequest extends TeaModel {
 
     /**
      * <p>The list of snapshot IDs.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>[\&quot;s-000e3vhhu62xsm6v92r0\&quot;]</p>
      */
     @NameInMap("SnapshotIds")
     public String snapshotIdsShrink;
