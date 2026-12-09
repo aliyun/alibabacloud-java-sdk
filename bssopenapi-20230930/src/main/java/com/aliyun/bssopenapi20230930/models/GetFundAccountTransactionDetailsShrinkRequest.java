@@ -14,7 +14,7 @@ public class GetFundAccountTransactionDetailsShrinkRequest extends TeaModel {
     public String billNumber;
 
     /**
-     * <p>The payment reference No.</p>
+     * <p>The transaction channel serial number.</p>
      * 
      * <strong>example:</strong>
      * <p>20250312334312322</p>
@@ -32,7 +32,7 @@ public class GetFundAccountTransactionDetailsShrinkRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The end timestamp for the query. Unit: milliseconds.</p>
+     * <p>The end time of the query. The value is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1735664561000</p>
@@ -41,7 +41,7 @@ public class GetFundAccountTransactionDetailsShrinkRequest extends TeaModel {
     public Long endTime;
 
     /**
-     * <p>The ID of the fund account. If you do not specify this parameter, the ID of the account owned by the current user is used by default.</p>
+     * <p>The ID of the fund account. If this parameter is not specified, the ID of the fund account owned by the current account is used by default.</p>
      * 
      * <strong>example:</strong>
      * <p>123221232</p>
@@ -59,7 +59,7 @@ public class GetFundAccountTransactionDetailsShrinkRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The start timestamp for the query. Unit: milliseconds.</p>
+     * <p>The start time of the query. The value is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1735664461000</p>
@@ -68,23 +68,27 @@ public class GetFundAccountTransactionDetailsShrinkRequest extends TeaModel {
     public Long startTime;
 
     /**
-     * <p>The list of transaction channels. If you specify this parameter, transactions are queried by channel. If you do not specify this parameter, all channels are queried by default. Valid values:</p>
+     * <p>The list of transaction channels. If you specify transaction channels, the query returns results of the specified channels. If this parameter is not specified, all transaction channels are queried by default. Valid values:</p>
      * <ul>
-     * <li>ACCT_CASH: User balance.</li>
+     * <li>ACCT_CASH: Account balance.</li>
      * <li>ALIPAY: Alipay.</li>
      * <li>ALIPAY_ZHIFUTONG: Alipay Zhifutong.</li>
-     * <li>OFFLINE_REMIT: Corporate remittance.</li>
+     * <li>OFFLINE_REMIT: Offline remittance.</li>
      * <li>REFUND: Credit limit refund.</li>
      * <li>UNION_PAY_BANK: Online banking.</li>
-     * <li>CREDIT_CARD: Credit card. Available only on the international site.</li>
-     * <li>AYPAL: PayPal. Available only on the international site.</li>
+     * <li>CREDIT_CARD: Credit card. (Available only on the international site.)</li>
+     * <li>PAYPAL: PayPal. (Available only on the international site.)</li>
      * </ul>
      */
     @NameInMap("TransactionChannelList")
     public String transactionChannelListShrink;
 
     /**
-     * <p>The direction of the transaction.</p>
+     * <p>The direction of the transaction. Valid values:</p>
+     * <ul>
+     * <li>IN: Fund inflow.</li>
+     * <li>OUT: Fund outflow.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>IN</p>
@@ -102,7 +106,7 @@ public class GetFundAccountTransactionDetailsShrinkRequest extends TeaModel {
     public Long transactionNumber;
 
     /**
-     * <p>The transaction type. If you specify a transaction type, the query returns results of the corresponding type. If no results exist, an empty result is returned. If you do not specify this parameter, all types are returned by default. Valid values:</p>
+     * <p>The transaction type. If you specify a transaction type, the query returns results of the specified type. If no results exist, an empty result is returned. If this parameter is not specified, all transaction types are returned by default. Valid values:</p>
      * <ul>
      * <li>CHARGE: Top-up.</li>
      * <li>WITHDRAW: Withdrawal.</li>
@@ -110,7 +114,7 @@ public class GetFundAccountTransactionDetailsShrinkRequest extends TeaModel {
      * <li>PAY: Payment.</li>
      * <li>TRANSFER: Transfer.</li>
      * <li>ADJUST: Adjustment.</li>
-     * <li>PAY_FAILED: Refund for failed order.</li>
+     * <li>PAY_FAILED: Refund for an invalid order.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -120,7 +124,7 @@ public class GetFundAccountTransactionDetailsShrinkRequest extends TeaModel {
     public String transactionType;
 
     /**
-     * <p>The list of transaction types. You can specify multiple parameters for a parameter query.</p>
+     * <p>The list of transaction types. Supports multiple parameter query.</p>
      */
     @NameInMap("TransactionTypeList")
     public String transactionTypeListShrink;

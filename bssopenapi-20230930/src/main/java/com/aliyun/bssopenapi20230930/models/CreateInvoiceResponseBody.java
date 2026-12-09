@@ -11,7 +11,7 @@ public class CreateInvoiceResponseBody extends TeaModel {
     public java.util.List<CreateInvoiceResponseBodyData> data;
 
     /**
-     * <p>The metadata of the response structure.</p>
+     * <p>The response structure metadata.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -86,7 +86,7 @@ public class CreateInvoiceResponseBody extends TeaModel {
         public String errorCode;
 
         /**
-         * <p>The invoicing entity.</p>
+         * <p>The invoice issuer.</p>
          * 
          * <strong>example:</strong>
          * <p>ALIYUN_SERVICE</p>
@@ -98,7 +98,7 @@ public class CreateInvoiceResponseBody extends TeaModel {
          * <p>The error message.</p>
          * 
          * <strong>example:</strong>
-         * <p>Not invoiceable</p>
+         * <p>Cannot be invoiced</p>
          */
         @NameInMap("Message")
         public String message;

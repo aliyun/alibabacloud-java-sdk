@@ -20,7 +20,7 @@ public class QueryCostCenterRuleRequest extends TeaModel {
     public java.util.List<QueryCostCenterRuleRequestEcIdAccountIds> ecIdAccountIds;
 
     /**
-     * <p>The ID of the primary marketplace. If this parameter is left empty, the marketplace ID of the current user is used by default.</p>
+     * <p>The ID of the level-1 marketplace. If this parameter is left empty, the ID of the marketplace to which the current user belongs is used by default.</p>
      * 
      * <strong>example:</strong>
      * <p>2684201000001</p>
@@ -65,7 +65,7 @@ public class QueryCostCenterRuleRequest extends TeaModel {
         public java.util.List<Long> accountIds;
 
         /**
-         * <p>The enterprise entity ID.</p>
+         * <p>The ID of the enterprise entity.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

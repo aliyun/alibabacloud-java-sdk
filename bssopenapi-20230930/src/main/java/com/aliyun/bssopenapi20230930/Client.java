@@ -8,6 +8,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "BssOpenApi";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "regional";
         this._endpointMap = TeaConverter.buildMap(
             new TeaPair("cn-hangzhou", "business.aliyuncs.com"),
@@ -586,7 +589,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Create payment relationships for a fund account</p>
+     * <p>Creates the payment relationship for a fund account.</p>
      * 
      * @param tmpReq CreateFundAccountPayRelationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -634,7 +637,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Create payment relationships for a fund account</p>
+     * <p>Creates the payment relationship for a fund account.</p>
      * 
      * @param request CreateFundAccountPayRelationRequest
      * @return CreateFundAccountPayRelationResponse
@@ -807,26 +810,26 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>When you call this operation, note the following items:</p>
      * <ul>
      * <li>You can subscribe to only one type of billing file at a time.</li>
-     * <li>Except for monthly billing PDFs, starting from the day after the subscription is created, a billing file containing all detailed data from the beginning of the current month to the current day is pushed daily. A full billing file for the entire previous billing cycle is pushed before the 4th day of each month.</li>
-     * <li>Monthly billing PDFs for the previous month are pushed before the 4th day of each month.</li>
-     * <li>Billing files generated on a daily basis may be delayed. Delayed bills are pushed on the day after they are generated and may include bills that were delayed and generated on the previous day. Pull the full files for the previous month at the beginning of each month.<blockquote>
-     * <p>Apply for the billing subscription permissions as described in the documentation: <a href="https://www.alibabacloud.com/help/en/user-center/user-guide/billing-subscription">Billing subscription</a>.</p>
+     * <li>Except for monthly billing PDF files, starting from the day after the subscription is created, a billing file that contains all detailed data from the beginning of the current month to the current day is pushed every day. A full billing file for the entire previous billing cycle is pushed before the 4th day of each month.</li>
+     * <li>Monthly billing PDF files for the previous month are pushed before the 4th day of each month.</li>
+     * <li>Billing files generated on a daily basis may be delayed. Delayed billing files are pushed on the day after they are generated, and may also include billing files that were delayed and generated on the previous day. Pull the full files for the previous month at the beginning of each month.<blockquote>
+     * <p>Apply for permissions by following the instructions in <a href="https://www.alibabacloud.com/help/en/user-center/user-guide/billing-subscription">Billing subscription</a>.</p>
      * </blockquote>
      * </li>
-     * <li>This subscription and the billing subscription in the Expenses and Costs console are the same feature, and subscriptions are interoperable.</li>
+     * <li>This subscription and the billing subscription feature in Expenses and Costs are the same feature, and subscriptions are interoperable.</li>
      * <li>When you subscribe to a directory under a bucket, make sure that the directory naming conventions are met:<ul>
-     * <li>Emojis are not allowed. Use valid UTF-8 characters.</li>
-     * <li>The forward slash (/) is used to separate paths and create subdirectories. Do not start the path with a forward slash (/) or a backslash (\), and do not use consecutive forward slashes.</li>
-     * <li>Subdirectories named .. are not allowed.</li>
-     * <li>The total length must be 1 to 254 characters.</li>
+     * <li>Do not use emojis. Use valid UTF-8 characters.</li>
+     * <li>Use forward slashes (/) to separate paths and quickly create subdirectories. Do not start a path with a forward slash (/) or a backslash (\), and do not use consecutive forward slashes.</li>
+     * <li>Do not use subdirectories named <code>..</code>.</li>
+     * <li>Limit the total length to 1 to 254 characters.</li>
      * </ul>
      * </li>
      * <li>File names:<ul>
      * <li><p>Example: <strong>consumeDetailBillV2</strong> (billing item details)</p>
      * <ul>
-     * <li><p>Format of the file name pushed daily: <code>{Account UID}_{Site ID}_{Bill type}_{YYYYMM|YYYYMMDD}</code>. Example: <code>169**_2688801000001_consumeDetailBillV2_20190312</code>.</p>
+     * <li><p>Format of the file name pushed every day: <code>{Account UID}_{Site ID}_{Billing type}_{YYYYMM|YYYYMMDD}</code>. Example: <code>169**_2688801000001_consumeDetailBillV2_20190312</code>.</p>
      * </li>
-     * <li><p>Format of the complete file name pushed at the beginning of the next month: <code>{Account UID}_{Site ID}_{Bill type}_{YYYYMM|YYYYMM}</code>. Example: <code>169**_2688801000001_consumeDetailBillV2_201903</code>.</p>
+     * <li><p>Format of the complete file name pushed at the beginning of the next month: <code>{Account UID}_{Site ID}_{Billing type}_{YYYYMM|YYYYMM}</code>. Example: <code>169**_2688801000001_consumeDetailBillV2_201903</code>.</p>
      * </li>
      * </ul>
      * </li>
@@ -838,18 +841,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>Creates a billing report subscription.</p>
      * 
-     * @param tmpReq CreateReportDefinitionRequest
+     * @param request CreateReportDefinitionRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return CreateReportDefinitionResponse
      */
-    public CreateReportDefinitionResponse createReportDefinitionWithOptions(CreateReportDefinitionRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(tmpReq);
-        CreateReportDefinitionShrinkRequest request = new CreateReportDefinitionShrinkRequest();
-        com.aliyun.openapiutil.Client.convert(tmpReq, request);
-        if (!com.aliyun.teautil.Common.isUnset(tmpReq.selectedFields)) {
-            request.selectedFieldsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.selectedFields, "SelectedFields", "json");
-        }
-
+    public CreateReportDefinitionResponse createReportDefinitionWithOptions(CreateReportDefinitionRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.beginBillingCycle)) {
             query.put("BeginBillingCycle", request.beginBillingCycle);
@@ -881,10 +878,6 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.reportType)) {
             query.put("ReportType", request.reportType);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.selectedFieldsShrink)) {
-            query.put("SelectedFields", request.selectedFieldsShrink);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.sendWithAttach)) {
@@ -931,26 +924,26 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>When you call this operation, note the following items:</p>
      * <ul>
      * <li>You can subscribe to only one type of billing file at a time.</li>
-     * <li>Except for monthly billing PDFs, starting from the day after the subscription is created, a billing file containing all detailed data from the beginning of the current month to the current day is pushed daily. A full billing file for the entire previous billing cycle is pushed before the 4th day of each month.</li>
-     * <li>Monthly billing PDFs for the previous month are pushed before the 4th day of each month.</li>
-     * <li>Billing files generated on a daily basis may be delayed. Delayed bills are pushed on the day after they are generated and may include bills that were delayed and generated on the previous day. Pull the full files for the previous month at the beginning of each month.<blockquote>
-     * <p>Apply for the billing subscription permissions as described in the documentation: <a href="https://www.alibabacloud.com/help/en/user-center/user-guide/billing-subscription">Billing subscription</a>.</p>
+     * <li>Except for monthly billing PDF files, starting from the day after the subscription is created, a billing file that contains all detailed data from the beginning of the current month to the current day is pushed every day. A full billing file for the entire previous billing cycle is pushed before the 4th day of each month.</li>
+     * <li>Monthly billing PDF files for the previous month are pushed before the 4th day of each month.</li>
+     * <li>Billing files generated on a daily basis may be delayed. Delayed billing files are pushed on the day after they are generated, and may also include billing files that were delayed and generated on the previous day. Pull the full files for the previous month at the beginning of each month.<blockquote>
+     * <p>Apply for permissions by following the instructions in <a href="https://www.alibabacloud.com/help/en/user-center/user-guide/billing-subscription">Billing subscription</a>.</p>
      * </blockquote>
      * </li>
-     * <li>This subscription and the billing subscription in the Expenses and Costs console are the same feature, and subscriptions are interoperable.</li>
+     * <li>This subscription and the billing subscription feature in Expenses and Costs are the same feature, and subscriptions are interoperable.</li>
      * <li>When you subscribe to a directory under a bucket, make sure that the directory naming conventions are met:<ul>
-     * <li>Emojis are not allowed. Use valid UTF-8 characters.</li>
-     * <li>The forward slash (/) is used to separate paths and create subdirectories. Do not start the path with a forward slash (/) or a backslash (\), and do not use consecutive forward slashes.</li>
-     * <li>Subdirectories named .. are not allowed.</li>
-     * <li>The total length must be 1 to 254 characters.</li>
+     * <li>Do not use emojis. Use valid UTF-8 characters.</li>
+     * <li>Use forward slashes (/) to separate paths and quickly create subdirectories. Do not start a path with a forward slash (/) or a backslash (\), and do not use consecutive forward slashes.</li>
+     * <li>Do not use subdirectories named <code>..</code>.</li>
+     * <li>Limit the total length to 1 to 254 characters.</li>
      * </ul>
      * </li>
      * <li>File names:<ul>
      * <li><p>Example: <strong>consumeDetailBillV2</strong> (billing item details)</p>
      * <ul>
-     * <li><p>Format of the file name pushed daily: <code>{Account UID}_{Site ID}_{Bill type}_{YYYYMM|YYYYMMDD}</code>. Example: <code>169**_2688801000001_consumeDetailBillV2_20190312</code>.</p>
+     * <li><p>Format of the file name pushed every day: <code>{Account UID}_{Site ID}_{Billing type}_{YYYYMM|YYYYMMDD}</code>. Example: <code>169**_2688801000001_consumeDetailBillV2_20190312</code>.</p>
      * </li>
-     * <li><p>Format of the complete file name pushed at the beginning of the next month: <code>{Account UID}_{Site ID}_{Bill type}_{YYYYMM|YYYYMM}</code>. Example: <code>169**_2688801000001_consumeDetailBillV2_201903</code>.</p>
+     * <li><p>Format of the complete file name pushed at the beginning of the next month: <code>{Account UID}_{Site ID}_{Billing type}_{YYYYMM|YYYYMM}</code>. Example: <code>169**_2688801000001_consumeDetailBillV2_201903</code>.</p>
      * </li>
      * </ul>
      * </li>
@@ -1210,7 +1203,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of coupons.</p>
+     * <p>Queries the list of coupons.</p>
      * 
      * @param tmpReq DescribeCouponRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1316,7 +1309,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of coupons.</p>
+     * <p>Queries the list of coupons.</p>
      * 
      * @param request DescribeCouponRequest
      * @return DescribeCouponResponse
@@ -1328,7 +1321,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of products available for a coupon.</p>
+     * <p>Queries the products available for a coupon.</p>
      * 
      * @param tmpReq DescribeCouponItemListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1386,7 +1379,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of products available for a coupon.</p>
+     * <p>Queries the products available for a coupon.</p>
      * 
      * @param request DescribeCouponItemListRequest
      * @return DescribeCouponItemListResponse
@@ -1398,7 +1391,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries resource plan deduction records.</p>
+     * <p>Queries the deduction records of resource plans.</p>
      * 
      * @param tmpReq DescribeDeductLogsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1486,7 +1479,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries resource plan deduction records.</p>
+     * <p>Queries the deduction records of resource plans.</p>
      * 
      * @param request DescribeDeductLogsRequest
      * @return DescribeDeductLogsResponse
@@ -1808,7 +1801,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Query the transferable amount of a fund account</p>
+     * <p>Queries the transferable amount of a fund account.</p>
      * 
      * @param request GetFundAccountCanTransferAmountRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1844,7 +1837,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Query the transferable amount of a fund account</p>
+     * <p>Queries the transferable amount of a fund account.</p>
      * 
      * @param request GetFundAccountCanTransferAmountRequest
      * @return GetFundAccountCanTransferAmountResponse
@@ -1900,7 +1893,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Query Fund Account Low Balance Alert</p>
+     * <p>Queries the low balance alert for a fund account.</p>
      * 
      * @param request GetFundAccountLowAvailableAmountAlarmRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1932,7 +1925,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Query Fund Account Low Balance Alert</p>
+     * <p>Queries the low balance alert for a fund account.</p>
      * 
      * @param request GetFundAccountLowAvailableAmountAlarmRequest
      * @return GetFundAccountLowAvailableAmountAlarmResponse
@@ -2096,7 +2089,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the order list of a user or a distribution customer. By default, this operation queries orders created within the last hour. To query orders within a longer time range, specify the CreateTimeStart and CreateTimeEnd parameters.</p>
+     * <p>Queries the orders of users or reseller customers. By default, this operation queries orders created within the last hour. To query orders over a longer period, specify the CreateTimeStart and CreateTimeEnd parameters.</p>
      * 
      * @param request GetOrdersRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2168,7 +2161,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the order list of a user or a distribution customer. By default, this operation queries orders created within the last hour. To query orders within a longer time range, specify the CreateTimeStart and CreateTimeEnd parameters.</p>
+     * <p>Queries the orders of users or reseller customers. By default, this operation queries orders created within the last hour. To query orders over a longer period, specify the CreateTimeStart and CreateTimeEnd parameters.</p>
      * 
      * @param request GetOrdersRequest
      * @return GetOrdersResponse
@@ -2362,6 +2355,210 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public GetSavingPlanUserDeductRuleResponse getSavingPlanUserDeductRule(GetSavingPlanUserDeductRuleRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.getSavingPlanUserDeductRuleWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <ol>
+     * <li>The final bill detail data for the current month is generated at 12:00 on the 3rd day of the following month. Query results before this time are for reference only and must not be used as the basis for reconciliation. Minor scenarios that may occur during the month include but are not limited to delayed billing, refunds, adjustments, and overdue payment write-offs.</li>
+     * <li>Bill detail data is updated with a 24-hour delay compared to actual expense consumption. Information related to instance IDs, such as resource names, is updated with a 48-hour delay.</li>
+     * <li>Bill data does not support providing the specific expenses for each attached resource, such as domain names, buckets, and EIPs, of cloud products with attached resources, such as CDN, OSS, and Internet Shared Bandwidth. To view statistics that include attached resource data, go to the split bill details.</li>
+     * <li>Data for the last 18 months is supported.</li>
+     * <li>Amounts, usage, and duration are returned as strings. Use decimal numeric types to process amounts to avoid precision loss caused by binary floating-point numbers.</li>
+     * <li>Whether a field has a value depends on the summary dimension, product billable methods, and bill data. A null value or an unreturned field does not indicate that the value is zero.</li>
+     * <li>This operation uses the field glossary of the new version of bills. For related concepts, refer to <a href="https://www.alibabacloud.com/help/en/user-center/v2-version-bill-field-description">Differences and field descriptions of the new version of bills</a>. The English path in the help documentation refers to OSS subscribe fields. The parameter names, field names, and return structure of this operation are subject to this topic.</li>
+     * </ol>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the consumption summary for a specified billing month or billing date, and supports viewing expenses by dimensions such as billing item, resource, product, and account.</p>
+     * 
+     * @param tmpReq ListConsumeDetailSummaryRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListConsumeDetailSummaryResponse
+     */
+    public ListConsumeDetailSummaryResponse listConsumeDetailSummaryWithOptions(ListConsumeDetailSummaryRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        ListConsumeDetailSummaryShrinkRequest request = new ListConsumeDetailSummaryShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.commonFilters)) {
+            request.commonFiltersShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.commonFilters, "CommonFilters", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.ecIdAccountIds)) {
+            request.ecIdAccountIdsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.ecIdAccountIds, "EcIdAccountIds", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.period)) {
+            request.periodShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.period, "Period", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.commonFiltersShrink)) {
+            query.put("CommonFilters", request.commonFiltersShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dimensionType)) {
+            query.put("DimensionType", request.dimensionType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.ecIdAccountIdsShrink)) {
+            query.put("EcIdAccountIds", request.ecIdAccountIdsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("MaxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nbid)) {
+            query.put("Nbid", request.nbid);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("NextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.periodShrink)) {
+            query.put("Period", request.periodShrink);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListConsumeDetailSummary"),
+            new TeaPair("version", "2023-09-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListConsumeDetailSummaryResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <ol>
+     * <li>The final bill detail data for the current month is generated at 12:00 on the 3rd day of the following month. Query results before this time are for reference only and must not be used as the basis for reconciliation. Minor scenarios that may occur during the month include but are not limited to delayed billing, refunds, adjustments, and overdue payment write-offs.</li>
+     * <li>Bill detail data is updated with a 24-hour delay compared to actual expense consumption. Information related to instance IDs, such as resource names, is updated with a 48-hour delay.</li>
+     * <li>Bill data does not support providing the specific expenses for each attached resource, such as domain names, buckets, and EIPs, of cloud products with attached resources, such as CDN, OSS, and Internet Shared Bandwidth. To view statistics that include attached resource data, go to the split bill details.</li>
+     * <li>Data for the last 18 months is supported.</li>
+     * <li>Amounts, usage, and duration are returned as strings. Use decimal numeric types to process amounts to avoid precision loss caused by binary floating-point numbers.</li>
+     * <li>Whether a field has a value depends on the summary dimension, product billable methods, and bill data. A null value or an unreturned field does not indicate that the value is zero.</li>
+     * <li>This operation uses the field glossary of the new version of bills. For related concepts, refer to <a href="https://www.alibabacloud.com/help/en/user-center/v2-version-bill-field-description">Differences and field descriptions of the new version of bills</a>. The English path in the help documentation refers to OSS subscribe fields. The parameter names, field names, and return structure of this operation are subject to this topic.</li>
+     * </ol>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the consumption summary for a specified billing month or billing date, and supports viewing expenses by dimensions such as billing item, resource, product, and account.</p>
+     * 
+     * @param request ListConsumeDetailSummaryRequest
+     * @return ListConsumeDetailSummaryResponse
+     */
+    public ListConsumeDetailSummaryResponse listConsumeDetailSummary(ListConsumeDetailSummaryRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listConsumeDetailSummaryWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <ol>
+     * <li>The final billing detail data for the current month is generated at 12:00 on the 3rd day of the next month. Query results before this time are for reference only and cannot be used as the basis for reconciliation. Minor scenarios may occur during the month, including but not limited to delayed billing, refunds, adjustments, and overdue payment write-offs.</li>
+     * <li>Billing detail data is updated with a 24-hour delay compared to actual expense consumption. Information related to instance IDs, such as resource names, is updated with a 48-hour delay.</li>
+     * <li>Billing data does not provide specific expenses for each attached resource, such as domain names, buckets, and EIPs, of split cloud products, such as CDN, OSS, and Internet Shared Bandwidth. To view data that includes attached resources, go to the split billing details.</li>
+     * <li>Data for the last 18 months is supported.</li>
+     * <li>Amounts, usage, and durations are returned as character strings. Use decimal numeric types to process amounts to avoid precision loss caused by binary floating-point numbers.</li>
+     * <li>Whether a field has a value depends on the summary dimension, product billable methods, and billing data. Null values or unreturned fields do not indicate that the value is zero.</li>
+     * <li>This operation uses the field glossary of the new billing version. For related concepts, see <a href="https://www.alibabacloud.com/help/en/user-center/v2-version-bill-field-description">Differences and field descriptions of the new billing version</a>. The English path in the help documentation refers to OSS subscribe fields. For the parameter names, field names, and return structure of this operation, refer to this topic.</li>
+     * </ol>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the consumption summary for a specified billing month or date by dimensions such as billing item, resource, product, and account. This operation is scheduled for deprecation. Use the ListConsumeDetailSummary operation instead.</p>
+     * 
+     * @param tmpReq ListConsumeSummaryRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListConsumeSummaryResponse
+     */
+    public ListConsumeSummaryResponse listConsumeSummaryWithOptions(ListConsumeSummaryRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        ListConsumeSummaryShrinkRequest request = new ListConsumeSummaryShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.commonFilters)) {
+            request.commonFiltersShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.commonFilters, "CommonFilters", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.ecIdAccountIds)) {
+            request.ecIdAccountIdsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.ecIdAccountIds, "EcIdAccountIds", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.period)) {
+            request.periodShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.period, "Period", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.commonFiltersShrink)) {
+            query.put("CommonFilters", request.commonFiltersShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dimensionType)) {
+            query.put("DimensionType", request.dimensionType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.ecIdAccountIdsShrink)) {
+            query.put("EcIdAccountIds", request.ecIdAccountIdsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("MaxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("NextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.periodShrink)) {
+            query.put("Period", request.periodShrink);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListConsumeSummary"),
+            new TeaPair("version", "2023-09-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListConsumeSummaryResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <ol>
+     * <li>The final billing detail data for the current month is generated at 12:00 on the 3rd day of the next month. Query results before this time are for reference only and cannot be used as the basis for reconciliation. Minor scenarios may occur during the month, including but not limited to delayed billing, refunds, adjustments, and overdue payment write-offs.</li>
+     * <li>Billing detail data is updated with a 24-hour delay compared to actual expense consumption. Information related to instance IDs, such as resource names, is updated with a 48-hour delay.</li>
+     * <li>Billing data does not provide specific expenses for each attached resource, such as domain names, buckets, and EIPs, of split cloud products, such as CDN, OSS, and Internet Shared Bandwidth. To view data that includes attached resources, go to the split billing details.</li>
+     * <li>Data for the last 18 months is supported.</li>
+     * <li>Amounts, usage, and durations are returned as character strings. Use decimal numeric types to process amounts to avoid precision loss caused by binary floating-point numbers.</li>
+     * <li>Whether a field has a value depends on the summary dimension, product billable methods, and billing data. Null values or unreturned fields do not indicate that the value is zero.</li>
+     * <li>This operation uses the field glossary of the new billing version. For related concepts, see <a href="https://www.alibabacloud.com/help/en/user-center/v2-version-bill-field-description">Differences and field descriptions of the new billing version</a>. The English path in the help documentation refers to OSS subscribe fields. For the parameter names, field names, and return structure of this operation, refer to this topic.</li>
+     * </ol>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the consumption summary for a specified billing month or date by dimensions such as billing item, resource, product, and account. This operation is scheduled for deprecation. Use the ListConsumeDetailSummary operation instead.</p>
+     * 
+     * @param request ListConsumeSummaryRequest
+     * @return ListConsumeSummaryResponse
+     */
+    public ListConsumeSummaryResponse listConsumeSummary(ListConsumeSummaryRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listConsumeSummaryWithOptions(request, runtime);
     }
 
     /**
@@ -2683,7 +2880,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>View subscribed report list</p>
+     * <p>Queries the list of subscribed reports.</p>
      * 
      * @param request ListReportDefinitionsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2715,7 +2912,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>View subscribed report list</p>
+     * <p>Queries the list of subscribed reports.</p>
      * 
      * @param request ListReportDefinitionsRequest
      * @return ListReportDefinitionsResponse
@@ -2723,6 +2920,226 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ListReportDefinitionsResponse listReportDefinitions(ListReportDefinitionsRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.listReportDefinitionsWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <ol>
+     * <li>This operation aggregates split bill records by day or by month. You can actively use it to view the cost attribution of split resources. For products that support automatic splitting, you can view costs by attached resource, such as OSS buckets, CDN domain names, and EIPs of Internet Shared Bandwidth. For the supported scope, refer to <a href="https://www.alibabacloud.com/help/en/user-center/splitting-bill">Split bill details</a>.</li>
+     * <li>The final split bill data for the current month is generated at 12:00 on the 4th day of the following month. Query results before this time are for reference only and must not be used as the final basis for reconciliation. The generation of attached resource costs is delayed. If the data is incomplete, query again after the data is updated.</li>
+     * <li>Amounts, usage, and durations are returned as character strings. Use decimal numeric types to process amounts to avoid precision loss caused by binary floating-point numbers.</li>
+     * <li>Whether a field has a value depends on the billing method of the product, splitting rules, and bill data. A null value or an unreturned field does not mean the value is zero. Information such as public IP addresses, private IP addresses, and resource names also depends on the resource information query capability of the product.</li>
+     * <li>This operation uses the field glossary of the new version of bills. For related concepts, refer to <a href="https://www.alibabacloud.com/help/en/user-center/v2-version-bill-field-description">Differences and field descriptions of the new version of bills</a>. The parameter names and response structure of this operation are subject to this topic.</li>
+     * </ol>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the split bill summary for a specified billing month or billing date, allowing you to view the costs of resources and split items and filter the results by product, account, financial unit, resource group, and tag.</p>
+     * 
+     * @param tmpReq ListSplitDetailSummaryRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListSplitDetailSummaryResponse
+     */
+    public ListSplitDetailSummaryResponse listSplitDetailSummaryWithOptions(ListSplitDetailSummaryRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        ListSplitDetailSummaryShrinkRequest request = new ListSplitDetailSummaryShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.commonFilters)) {
+            request.commonFiltersShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.commonFilters, "CommonFilters", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.costCategoriesFilters)) {
+            request.costCategoriesFiltersShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.costCategoriesFilters, "CostCategoriesFilters", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.ecIdAccountIds)) {
+            request.ecIdAccountIdsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.ecIdAccountIds, "EcIdAccountIds", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.period)) {
+            request.periodShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.period, "Period", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.tagFilters)) {
+            request.tagFiltersShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.tagFilters, "TagFilters", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.commonFiltersShrink)) {
+            query.put("CommonFilters", request.commonFiltersShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.costCategoriesFiltersShrink)) {
+            query.put("CostCategoriesFilters", request.costCategoriesFiltersShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.ecIdAccountIdsShrink)) {
+            query.put("EcIdAccountIds", request.ecIdAccountIdsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("MaxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nbid)) {
+            query.put("Nbid", request.nbid);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("NextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.periodShrink)) {
+            query.put("Period", request.periodShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tagFiltersShrink)) {
+            query.put("TagFilters", request.tagFiltersShrink);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListSplitDetailSummary"),
+            new TeaPair("version", "2023-09-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListSplitDetailSummaryResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <ol>
+     * <li>This operation aggregates split bill records by day or by month. You can actively use it to view the cost attribution of split resources. For products that support automatic splitting, you can view costs by attached resource, such as OSS buckets, CDN domain names, and EIPs of Internet Shared Bandwidth. For the supported scope, refer to <a href="https://www.alibabacloud.com/help/en/user-center/splitting-bill">Split bill details</a>.</li>
+     * <li>The final split bill data for the current month is generated at 12:00 on the 4th day of the following month. Query results before this time are for reference only and must not be used as the final basis for reconciliation. The generation of attached resource costs is delayed. If the data is incomplete, query again after the data is updated.</li>
+     * <li>Amounts, usage, and durations are returned as character strings. Use decimal numeric types to process amounts to avoid precision loss caused by binary floating-point numbers.</li>
+     * <li>Whether a field has a value depends on the billing method of the product, splitting rules, and bill data. A null value or an unreturned field does not mean the value is zero. Information such as public IP addresses, private IP addresses, and resource names also depends on the resource information query capability of the product.</li>
+     * <li>This operation uses the field glossary of the new version of bills. For related concepts, refer to <a href="https://www.alibabacloud.com/help/en/user-center/v2-version-bill-field-description">Differences and field descriptions of the new version of bills</a>. The parameter names and response structure of this operation are subject to this topic.</li>
+     * </ol>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the split bill summary for a specified billing month or billing date, allowing you to view the costs of resources and split items and filter the results by product, account, financial unit, resource group, and tag.</p>
+     * 
+     * @param request ListSplitDetailSummaryRequest
+     * @return ListSplitDetailSummaryResponse
+     */
+    public ListSplitDetailSummaryResponse listSplitDetailSummary(ListSplitDetailSummaryRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listSplitDetailSummaryWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <ol>
+     * <li>This operation aggregates split bill records by day or month and is active in showing the cost attribution of split resources. For products that support automatic splitting, you can view costs by attached resource, such as OSS buckets, CDN domain names, and EIPs of Internet Shared Bandwidth. The supported scope is subject to the instructions in <a href="https://www.alibabacloud.com/help/en/user-center/splitting-bill">Split bill details</a>.</li>
+     * <li>The final split bill data for the current month is generated at 12:00 on the 4th day of the following month. Query results before this time are for reference only and cannot be used as the final basis for reconciliation. The generation of attached resource costs is delayed. If the data is incomplete, query again after the data is updated.</li>
+     * <li>Amounts, usage, and durations are returned as character strings. Use decimal numeric types to process amounts to avoid precision loss caused by binary floating-point numbers.</li>
+     * <li>Whether a field has a value depends on the billing methods, splitting rules, and bill data of the product. Null values or unreturned fields do not indicate that the value is zero. Information such as public IP addresses, private IP addresses, and resource names also depends on the resource information query capability of the product.</li>
+     * <li>This operation uses the field glossary of the new version of bills. For related concepts, see <a href="https://www.alibabacloud.com/help/en/user-center/v2-version-bill-field-description">Differences and field descriptions of the new version of bills</a>. The parameter names and response structure of this operation are subject to this topic.</li>
+     * </ol>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the split bill summary for a specified billing month or billing date. This operation is scheduled for deprecation. Use the ListSplitDetailSummary operation instead. This operation supports viewing the costs of resources and split items, and filtering by product, account, financial unit, resource group, and tag.</p>
+     * 
+     * @param tmpReq ListSplitSummaryRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListSplitSummaryResponse
+     */
+    public ListSplitSummaryResponse listSplitSummaryWithOptions(ListSplitSummaryRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        ListSplitSummaryShrinkRequest request = new ListSplitSummaryShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.commonFilters)) {
+            request.commonFiltersShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.commonFilters, "CommonFilters", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.costCategoriesFilters)) {
+            request.costCategoriesFiltersShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.costCategoriesFilters, "CostCategoriesFilters", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.ecIdAccountIds)) {
+            request.ecIdAccountIdsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.ecIdAccountIds, "EcIdAccountIds", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.period)) {
+            request.periodShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.period, "Period", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.tagFilters)) {
+            request.tagFiltersShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.tagFilters, "TagFilters", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.commonFiltersShrink)) {
+            query.put("CommonFilters", request.commonFiltersShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.costCategoriesFiltersShrink)) {
+            query.put("CostCategoriesFilters", request.costCategoriesFiltersShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.ecIdAccountIdsShrink)) {
+            query.put("EcIdAccountIds", request.ecIdAccountIdsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("MaxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("NextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.periodShrink)) {
+            query.put("Period", request.periodShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tagFiltersShrink)) {
+            query.put("TagFilters", request.tagFiltersShrink);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListSplitSummary"),
+            new TeaPair("version", "2023-09-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListSplitSummaryResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <ol>
+     * <li>This operation aggregates split bill records by day or month and is active in showing the cost attribution of split resources. For products that support automatic splitting, you can view costs by attached resource, such as OSS buckets, CDN domain names, and EIPs of Internet Shared Bandwidth. The supported scope is subject to the instructions in <a href="https://www.alibabacloud.com/help/en/user-center/splitting-bill">Split bill details</a>.</li>
+     * <li>The final split bill data for the current month is generated at 12:00 on the 4th day of the following month. Query results before this time are for reference only and cannot be used as the final basis for reconciliation. The generation of attached resource costs is delayed. If the data is incomplete, query again after the data is updated.</li>
+     * <li>Amounts, usage, and durations are returned as character strings. Use decimal numeric types to process amounts to avoid precision loss caused by binary floating-point numbers.</li>
+     * <li>Whether a field has a value depends on the billing methods, splitting rules, and bill data of the product. Null values or unreturned fields do not indicate that the value is zero. Information such as public IP addresses, private IP addresses, and resource names also depends on the resource information query capability of the product.</li>
+     * <li>This operation uses the field glossary of the new version of bills. For related concepts, see <a href="https://www.alibabacloud.com/help/en/user-center/v2-version-bill-field-description">Differences and field descriptions of the new version of bills</a>. The parameter names and response structure of this operation are subject to this topic.</li>
+     * </ol>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the split bill summary for a specified billing month or billing date. This operation is scheduled for deprecation. Use the ListSplitDetailSummary operation instead. This operation supports viewing the costs of resources and split items, and filtering by product, account, financial unit, resource group, and tag.</p>
+     * 
+     * @param request ListSplitSummaryRequest
+     * @return ListSplitSummaryResponse
+     */
+    public ListSplitSummaryResponse listSplitSummary(ListSplitSummaryRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listSplitSummaryWithOptions(request, runtime);
     }
 
     /**
@@ -3133,10 +3550,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries a parent cost center and its child cost centers.</p>
+     * <p>Queries the parent cost center and its child cost centers.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the automatic allocation rules of a cost center.</p>
+     * <p>Queries cost center rules.</p>
      * 
      * @param request QueryCostCenterRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3178,10 +3595,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries a parent cost center and its child cost centers.</p>
+     * <p>Queries the parent cost center and its child cost centers.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the automatic allocation rules of a cost center.</p>
+     * <p>Queries cost center rules.</p>
      * 
      * @param request QueryCostCenterRuleRequest
      * @return QueryCostCenterRuleResponse
@@ -3259,10 +3676,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the SLA compensation details list for a user. Only data from the last two months is available.</p>
+     * <p>Provides the list of SLA compensation details for users, including only data from the last two months.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the SLA compensation list for a user.</p>
+     * <p>Queries the SLA compensation list for users.</p>
      * 
      * @param request QueryMonthlySlaListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3324,10 +3741,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the SLA compensation details list for a user. Only data from the last two months is available.</p>
+     * <p>Provides the list of SLA compensation details for users, including only data from the last two months.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the SLA compensation list for a user.</p>
+     * <p>Queries the SLA compensation list for users.</p>
      * 
      * @param request QueryMonthlySlaListRequest
      * @return QueryMonthlySlaListResponse

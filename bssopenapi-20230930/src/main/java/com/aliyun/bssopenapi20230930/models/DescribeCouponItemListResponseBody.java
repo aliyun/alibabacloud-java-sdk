@@ -20,7 +20,7 @@ public class DescribeCouponItemListResponseBody extends TeaModel {
     public java.util.List<DescribeCouponItemListResponseBodyData> data;
 
     /**
-     * <p>The number of entries per page.</p>
+     * <p>The number of items per page.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -93,7 +93,7 @@ public class DescribeCouponItemListResponseBody extends TeaModel {
 
     public static class DescribeCouponItemListResponseBodyData extends TeaModel {
         /**
-         * <p>The product code.</p>
+         * <p>The commodity code.</p>
          * 
          * <strong>example:</strong>
          * <p>vm</p>
@@ -105,7 +105,7 @@ public class DescribeCouponItemListResponseBody extends TeaModel {
          * <p>The product name.</p>
          * 
          * <strong>example:</strong>
-         * <p>云服务器ECS</p>
+         * <p>Elastic Compute Service</p>
          */
         @NameInMap("Name")
         public String name;

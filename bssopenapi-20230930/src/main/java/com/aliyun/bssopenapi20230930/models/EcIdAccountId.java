@@ -4,9 +4,18 @@ package com.aliyun.bssopenapi20230930.models;
 import com.aliyun.tea.*;
 
 public class EcIdAccountId extends TeaModel {
+    /**
+     * <p>The list of accessed accounts. An empty value indicates that all accounts under the current entity ID are selected.</p>
+     */
     @NameInMap("AccountIds")
     public java.util.List<Long> accountIds;
 
+    /**
+     * <p>The enterprise entity ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1004064243473974</p>
+     */
     @NameInMap("EcId")
     public String ecId;
 

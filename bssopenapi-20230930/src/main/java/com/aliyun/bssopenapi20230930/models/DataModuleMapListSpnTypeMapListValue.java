@@ -32,11 +32,11 @@ public class DataModuleMapListSpnTypeMapListValue extends TeaModel {
     }
 
     public static class DataModuleMapListSpnTypeMapListValueFilterModules extends TeaModel {
-        @NameInMap("ModuleId")
-        public Long moduleId;
-
         @NameInMap("ModuleCode")
         public String moduleCode;
+
+        @NameInMap("ModuleId")
+        public Long moduleId;
 
         @NameInMap("ModuleName")
         public String moduleName;
@@ -46,20 +46,20 @@ public class DataModuleMapListSpnTypeMapListValue extends TeaModel {
             return TeaModel.build(map, self);
         }
 
-        public DataModuleMapListSpnTypeMapListValueFilterModules setModuleId(Long moduleId) {
-            this.moduleId = moduleId;
-            return this;
-        }
-        public Long getModuleId() {
-            return this.moduleId;
-        }
-
         public DataModuleMapListSpnTypeMapListValueFilterModules setModuleCode(String moduleCode) {
             this.moduleCode = moduleCode;
             return this;
         }
         public String getModuleCode() {
             return this.moduleCode;
+        }
+
+        public DataModuleMapListSpnTypeMapListValueFilterModules setModuleId(Long moduleId) {
+            this.moduleId = moduleId;
+            return this;
+        }
+        public Long getModuleId() {
+            return this.moduleId;
         }
 
         public DataModuleMapListSpnTypeMapListValueFilterModules setModuleName(String moduleName) {
@@ -73,11 +73,11 @@ public class DataModuleMapListSpnTypeMapListValue extends TeaModel {
     }
 
     public static class DataModuleMapListSpnTypeMapListValueShowModules extends TeaModel {
-        @NameInMap("ModuleId")
-        public Long moduleId;
-
         @NameInMap("ModuleCode")
         public String moduleCode;
+
+        @NameInMap("ModuleId")
+        public Long moduleId;
 
         @NameInMap("ModuleName")
         public String moduleName;
@@ -87,20 +87,20 @@ public class DataModuleMapListSpnTypeMapListValue extends TeaModel {
             return TeaModel.build(map, self);
         }
 
-        public DataModuleMapListSpnTypeMapListValueShowModules setModuleId(Long moduleId) {
-            this.moduleId = moduleId;
-            return this;
-        }
-        public Long getModuleId() {
-            return this.moduleId;
-        }
-
         public DataModuleMapListSpnTypeMapListValueShowModules setModuleCode(String moduleCode) {
             this.moduleCode = moduleCode;
             return this;
         }
         public String getModuleCode() {
             return this.moduleCode;
+        }
+
+        public DataModuleMapListSpnTypeMapListValueShowModules setModuleId(Long moduleId) {
+            this.moduleId = moduleId;
+            return this;
+        }
+        public Long getModuleId() {
+            return this.moduleId;
         }
 
         public DataModuleMapListSpnTypeMapListValueShowModules setModuleName(String moduleName) {

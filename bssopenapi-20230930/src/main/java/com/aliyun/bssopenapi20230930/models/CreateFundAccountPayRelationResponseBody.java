@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class CreateFundAccountPayRelationResponseBody extends TeaModel {
     /**
-     * <p>Data list.</p>
+     * <p>The data list.</p>
      */
     @NameInMap("Data")
     public java.util.List<CreateFundAccountPayRelationResponseBodyData> data;
 
     /**
-     * <p>Response metadata.</p>
+     * <p>The metadata of the response structure.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -20,7 +20,7 @@ public class CreateFundAccountPayRelationResponseBody extends TeaModel {
     public Object metadata;
 
     /**
-     * <p>Request ID.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>6000EE23-274B-4E07-A697-FF2E999</p>
@@ -59,7 +59,7 @@ public class CreateFundAccountPayRelationResponseBody extends TeaModel {
 
     public static class CreateFundAccountPayRelationResponseBodyData extends TeaModel {
         /**
-         * <p>AccountId of the user who pays with the account.</p>
+         * <p>The account ID of the user who uses the account for payment.</p>
          * 
          * <strong>example:</strong>
          * <p>1501603440974415</p>
@@ -68,7 +68,7 @@ public class CreateFundAccountPayRelationResponseBody extends TeaModel {
         public String accountId;
 
         /**
-         * <p>Name of the user who pays with the account.</p>
+         * <p>The name of the user who uses the account for payment.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="mailto:test@test.aliyunid.com">test@test.aliyunid.com</a></p>
@@ -77,7 +77,7 @@ public class CreateFundAccountPayRelationResponseBody extends TeaModel {
         public String accountName;
 
         /**
-         * <p>Account ID.</p>
+         * <p>The fund account ID.</p>
          * 
          * <strong>example:</strong>
          * <p>12332112</p>
@@ -86,7 +86,7 @@ public class CreateFundAccountPayRelationResponseBody extends TeaModel {
         public String fundAccountId;
 
         /**
-         * <p>Result code.</p>
+         * <p>The result code.</p>
          * 
          * <strong>example:</strong>
          * <p>Success</p>
@@ -95,7 +95,7 @@ public class CreateFundAccountPayRelationResponseBody extends TeaModel {
         public String resultCode;
 
         /**
-         * <p>Result message.</p>
+         * <p>The result message.</p>
          * 
          * <strong>example:</strong>
          * <p>Successful</p>

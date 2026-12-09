@@ -5,19 +5,19 @@ import com.aliyun.tea.*;
 
 public class ListReportDefinitionsResponseBody extends TeaModel {
     /**
-     * <p>Response structure metadata</p>
+     * <p>The metadata of the response structure.</p>
      */
     @NameInMap("Metadata")
     public Object metadata;
 
     /**
-     * <p>Report definition list</p>
+     * <p>The data list.</p>
      */
     @NameInMap("ReportDefinitions")
     public java.util.List<ListReportDefinitionsResponseBodyReportDefinitions> reportDefinitions;
 
     /**
-     * <p>Request ID.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>79EE7556-0CFD-44EB-9CD6-B3B526E3A85F</p>
@@ -56,13 +56,7 @@ public class ListReportDefinitionsResponseBody extends TeaModel {
 
     public static class ListReportDefinitionsResponseBodyReportDefinitions extends TeaModel {
         /**
-         * <p>Whether to enable tag fields</p>
-         */
-        @NameInMap("AutoTagFields")
-        public Boolean autoTagFields;
-
-        /**
-         * <p>Push start billing cycle. After the subscription is successfully created, the system automatically pushes data from the start billing cycle to the current time. This parameter is invalid for monthly billing PDF subscriptions and does not re-push historical data. A maximum of data from the last 1 year can be pushed.</p>
+         * <p>The start billing cycle for data push. After a successful subscription, the system automatically pushes data from the start billing cycle to the current time. This parameter is invalid for monthly bill PDF subscriptions and historical data is not pushed again. Data for up to the last year can be pushed.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-05</p>
@@ -71,7 +65,7 @@ public class ListReportDefinitionsResponseBody extends TeaModel {
         public String beginBillingCycle;
 
         /**
-         * <p>Name of the OSS bucket where files are stored.</p>
+         * <p>The name of the OSS bucket where files are stored.</p>
          * 
          * <strong>example:</strong>
          * <p>oss-bill</p>
@@ -80,7 +74,7 @@ public class ListReportDefinitionsResponseBody extends TeaModel {
         public String ossBucketName;
 
         /**
-         * <p>UID of the OSS owner that stores the files. Specify this parameter if you subscribe as a BID/ReSeller and want to push data to the OSS of a sub-account. The specified account must be a sub-account of the calling account and must be granted the AliyunConsumeDump2OSSRole permission. Regular users do not need to specify this parameter. The default value is the calling account.</p>
+         * <p>The UID of the OSS bucket owner. Specify this parameter if the subscription is made by a bidder or reseller and data needs to be pushed to the OSS bucket of a RAM user. The target account must be a RAM user of the calling account and must be granted the AliyunConsumeDump2OSSRole permission. Regular users do not need to specify this parameter. By default, the calling account is used.</p>
          * 
          * <strong>example:</strong>
          * <p>1234567812345678</p>
@@ -89,7 +83,7 @@ public class ListReportDefinitionsResponseBody extends TeaModel {
         public Long ossBucketOwnerAccountId;
 
         /**
-         * <p>OSS bucket storage path.</p>
+         * <p>The storage path in the OSS bucket.</p>
          * 
          * <strong>example:</strong>
          * <p>bill/</p>
@@ -98,7 +92,7 @@ public class ListReportDefinitionsResponseBody extends TeaModel {
         public String ossBucketPath;
 
         /**
-         * <p>Name of the subscription source.</p>
+         * <p>The name of the subscription source.</p>
          * 
          * <strong>example:</strong>
          * <p>OSS</p>
@@ -107,7 +101,7 @@ public class ListReportDefinitionsResponseBody extends TeaModel {
         public String reportSourceName;
 
         /**
-         * <p>Type of the subscription source. Valid values: OSS and MC.</p>
+         * <p>The type of the subscription source, such as OSS or MC.</p>
          * 
          * <strong>example:</strong>
          * <p>OSS</p>
@@ -116,7 +110,7 @@ public class ListReportDefinitionsResponseBody extends TeaModel {
         public String reportSourceType;
 
         /**
-         * <p>Billing subscription task ID.</p>
+         * <p>The ID of the bill subscription task.</p>
          * 
          * <strong>example:</strong>
          * <p>123321</p>
@@ -125,11 +119,11 @@ public class ListReportDefinitionsResponseBody extends TeaModel {
         public Long reportTaskId;
 
         /**
-         * <p>Subscription type. Valid values:</p>
+         * <p>The subscription type. Valid values:</p>
          * <ul>
-         * <li>BillingItemDetailForBillingPeriod: billing item consumption details.</li>
-         * <li>InstanceDetailForBillingPeriod: instance consumption details.</li>
-         * <li>BillingItemDetailMonthly: billing item consumption summary by billing cycle.</li>
+         * <li>BillingItemDetailForBillingPeriod: billing item consumption details</li>
+         * <li>InstanceDetailForBillingPeriod: instance consumption details</li>
+         * <li>BillingItemDetailMonthly: billing item consumption summary by billing cycle</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -139,13 +133,7 @@ public class ListReportDefinitionsResponseBody extends TeaModel {
         public String reportType;
 
         /**
-         * <p>Specified subscribed fields</p>
-         */
-        @NameInMap("SelectedFields")
-        public java.util.List<String> selectedFields;
-
-        /**
-         * <p>Time when the subscription was created.</p>
+         * <p>The time when the subscription was created.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-05-21 10:36:31</p>
@@ -156,14 +144,6 @@ public class ListReportDefinitionsResponseBody extends TeaModel {
         public static ListReportDefinitionsResponseBodyReportDefinitions build(java.util.Map<String, ?> map) throws Exception {
             ListReportDefinitionsResponseBodyReportDefinitions self = new ListReportDefinitionsResponseBodyReportDefinitions();
             return TeaModel.build(map, self);
-        }
-
-        public ListReportDefinitionsResponseBodyReportDefinitions setAutoTagFields(Boolean autoTagFields) {
-            this.autoTagFields = autoTagFields;
-            return this;
-        }
-        public Boolean getAutoTagFields() {
-            return this.autoTagFields;
         }
 
         public ListReportDefinitionsResponseBodyReportDefinitions setBeginBillingCycle(String beginBillingCycle) {
@@ -228,14 +208,6 @@ public class ListReportDefinitionsResponseBody extends TeaModel {
         }
         public String getReportType() {
             return this.reportType;
-        }
-
-        public ListReportDefinitionsResponseBodyReportDefinitions setSelectedFields(java.util.List<String> selectedFields) {
-            this.selectedFields = selectedFields;
-            return this;
-        }
-        public java.util.List<String> getSelectedFields() {
-            return this.selectedFields;
         }
 
         public ListReportDefinitionsResponseBodyReportDefinitions setSubscribeCreateTime(String subscribeCreateTime) {

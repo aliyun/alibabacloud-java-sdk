@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SubmitSlaCouponApplyRequest extends TeaModel {
     /**
-     * <p>Optional. The IDs of the damaged records.</p>
+     * <p>The damaged record IDs.</p>
      */
     @NameInMap("DamagedIds")
     public java.util.List<String> damagedIds;
@@ -27,7 +27,7 @@ public class SubmitSlaCouponApplyRequest extends TeaModel {
     public Integer month;
 
     /**
-     * <p>The ID of the primary marketplace. If this parameter is left empty, the marketplace ID of the current user is used by default.</p>
+     * <p>The level-1 marketplace ID. If this parameter is left empty, the marketplace ID of the current user is used by default.</p>
      * 
      * <strong>example:</strong>
      * <p>2084210001</p>
@@ -74,13 +74,13 @@ public class SubmitSlaCouponApplyRequest extends TeaModel {
 
     public static class SubmitSlaCouponApplyRequestEcIdAccountIds extends TeaModel {
         /**
-         * <p>The list of accounts to access. If this parameter is left empty, all accounts under the current entity ID are selected.</p>
+         * <p>The list of accessed accounts. If this parameter is left empty, all accounts under the current entity ID are selected.</p>
          */
         @NameInMap("AccountIds")
         public java.util.List<Long> accountIds;
 
         /**
-         * <p>The ID of the enterprise entity.</p>
+         * <p>The enterprise entity ID.</p>
          * 
          * <strong>example:</strong>
          * <p>1501603440974415</p>

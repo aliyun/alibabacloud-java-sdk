@@ -38,7 +38,7 @@ public class DescribeFrInstancesShrinkRequest extends TeaModel {
     public String ecIdAccountIdsShrink;
 
     /**
-     * <p>The end time, specified as a UNIX timestamp in milliseconds.</p>
+     * <p>The end time. The value is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1710604800000</p>
@@ -47,7 +47,7 @@ public class DescribeFrInstancesShrinkRequest extends TeaModel {
     public Long endTime;
 
     /**
-     * <p>The resource dimension.</p>
+     * <p>The resource dimension to query.</p>
      * 
      * <strong>example:</strong>
      * <p>cu</p>
@@ -65,7 +65,7 @@ public class DescribeFrInstancesShrinkRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The label value of the resource plan instance tag.</p>
+     * <p>The tag value of the resource plan instance.</p>
      * 
      * <strong>example:</strong>
      * <p>FR-***</p>
@@ -119,7 +119,7 @@ public class DescribeFrInstancesShrinkRequest extends TeaModel {
     public String sortField;
 
     /**
-     * <p>The sorting collation.</p>
+     * <p>The sorting rule.</p>
      * 
      * <strong>example:</strong>
      * <p>asc</p>
@@ -128,7 +128,7 @@ public class DescribeFrInstancesShrinkRequest extends TeaModel {
     public String sortRule;
 
     /**
-     * <p>The specifications.</p>
+     * <p>The specification.</p>
      * 
      * <strong>example:</strong>
      * <ul>
@@ -139,7 +139,7 @@ public class DescribeFrInstancesShrinkRequest extends TeaModel {
     public String spec;
 
     /**
-     * <p>The start time, specified as a UNIX timestamp in milliseconds.</p>
+     * <p>The start time. The value is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1678939035000</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateFundAccountTransferResponseBody extends TeaModel {
     /**
-     * <p>The metadata of the response struct.</p>
+     * <p>The metadata of the response structure.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>

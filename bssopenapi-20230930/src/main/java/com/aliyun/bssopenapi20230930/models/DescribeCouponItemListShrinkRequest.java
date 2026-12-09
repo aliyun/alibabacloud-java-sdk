@@ -23,22 +23,22 @@ public class DescribeCouponItemListShrinkRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The list of enterprise entities and accounts. If this parameter is left empty, the current account is queried.</p>
+     * <p>The list of enterprises and accounts. If this parameter is left empty, the current account is queried.</p>
      */
     @NameInMap("EcIdAccountIds")
     public String ecIdAccountIdsShrink;
 
     /**
-     * <p>The product name. Fuzzy matching is supported.</p>
+     * <p>The product name. Fuzzy match is supported.</p>
      * 
      * <strong>example:</strong>
-     * <p>云服务器ECS</p>
+     * <p>Elastic Compute Service</p>
      */
     @NameInMap("Name")
     public String name;
 
     /**
-     * <p>The level-1 sales channel ID. If this parameter is left empty, the channel ID of the current user is used by default.</p>
+     * <p>The primary marketplace ID. If this parameter is left empty, the marketplace ID of the current user is used by default.</p>
      * 
      * <strong>example:</strong>
      * <p>2684201000001</p>
@@ -47,7 +47,7 @@ public class DescribeCouponItemListShrinkRequest extends TeaModel {
     public String nbid;
 
     /**
-     * <p>The number of entries per page.</p>
+     * <p>The number of items per page.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>

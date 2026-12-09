@@ -96,13 +96,16 @@ public class DescribeCouponRequest extends TeaModel {
     public Boolean includeShare;
 
     /**
-     * <p>The maximum number of entries to return for a single request.</p>
+     * <p>The maximum number of entries to return for a single query.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>20</p>
      */
     @NameInMap("MaxResults")
     public Integer maxResults;
 
     /**
-     * <p>The first-level site information.</p>
+     * <p>The level-1 site information.</p>
      * 
      * <strong>example:</strong>
      * <p>2684201000001</p>
@@ -111,13 +114,16 @@ public class DescribeCouponRequest extends TeaModel {
     public String nbid;
 
     /**
-     * <p>The token for the next query. If this parameter is empty, no more pages are available.</p>
+     * <p>The token used to start the next query. If this parameter is left empty, no more pages exist.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1</p>
      */
     @NameInMap("NextToken")
     public String nextToken;
 
     /**
-     * <p>The page size.</p>
+     * <p>The number of items per page.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -128,6 +134,9 @@ public class DescribeCouponRequest extends TeaModel {
 
     /**
      * <p>The product code.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>sfm</p>
      */
     @NameInMap("ProductCode")
     public String productCode;
@@ -284,7 +293,7 @@ public class DescribeCouponRequest extends TeaModel {
 
     public static class DescribeCouponRequestEcIdAccountIds extends TeaModel {
         /**
-         * <p>The list of accounts to access. If this parameter is left empty, all accounts under the current entity ID are selected.</p>
+         * <p>The list of accessed accounts. If this parameter is left empty, all accounts under the current entity ID are selected.</p>
          */
         @NameInMap("AccountIds")
         public java.util.List<Long> accountIds;

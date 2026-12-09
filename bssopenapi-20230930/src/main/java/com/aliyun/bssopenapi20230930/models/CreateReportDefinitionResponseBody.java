@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateReportDefinitionResponseBody extends TeaModel {
     /**
-     * <p>The start billing cycle for data push. After the subscription is created, the system automatically pushes data from the start billing cycle to the current time. This parameter is invalid for monthly billing PDF subscriptions, and historical data is not pushed again. Data within the most recent year can be pushed.</p>
+     * <p>The start billing cycle for data push. After the subscription is created, the system automatically pushes data from the start billing cycle to the current time. This parameter is invalid for monthly billing PDF subscriptions, and historical data is not pushed again. Data within the recent year can be pushed at most.</p>
      * 
      * <strong>example:</strong>
      * <p>2025-05</p>
@@ -32,7 +32,7 @@ public class CreateReportDefinitionResponseBody extends TeaModel {
     public String ossBucketName;
 
     /**
-     * <p>The UID of the OSS owner that stores the files. Specify this parameter if the subscription is made by a bidder or reseller and the files need to be pushed to the OSS bucket of a RAM user. The RAM user must be a subordinate account of the calling account and must be granted the AliyunConsumeDump2OSSRole permission. Regular users do not need to specify this parameter. The default value is the calling account.</p>
+     * <p>The UID of the OSS owner that stores the files. Specify this parameter when a BID or reseller subscription needs to push files to the OSS bucket of a RAM user. The RAM user must be a subordinate account of the calling account and must be granted the AliyunConsumeDump2OSSRole permission. Regular users do not need to specify this parameter. The default value is the calling account.</p>
      * 
      * <strong>example:</strong>
      * <p>1234567812345678</p>
@@ -79,11 +79,11 @@ public class CreateReportDefinitionResponseBody extends TeaModel {
     /**
      * <p>The subscription type. Valid values:</p>
      * <ul>
-     * <li>consumeDetailBillV2: consumption details. Supported only for OSS and MC subscriptions.</li>
-     * <li>splitDetailBillV2: split details. Supported only for OSS and MC subscriptions.</li>
-     * <li>costDetailBillV2: cost details. Supported only for OSS and MC subscriptions.</li>
-     * <li>monthBillOverview: monthly bill overview. Supported only for OSS and MSC_EMAIL subscriptions.</li>
-     * <li>focus: focus bills. Supported only for OSS and MC subscriptions.</li>
+     * <li>consumeDetailBillV2: consumption details (supported only by OSS and MC subscriptions).</li>
+     * <li>splitDetailBillV2: split details (supported only by OSS and MC subscriptions).</li>
+     * <li>costDetailBillV2: cost details (supported only by OSS and MC subscriptions).</li>
+     * <li>monthBillOverview: monthly bill summary (supported only by OSS and MSC_EMAIL subscriptions).</li>
+     * <li>focus: focus bills (supported only by OSS and MC subscriptions).</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -93,7 +93,7 @@ public class CreateReportDefinitionResponseBody extends TeaModel {
     public String reportType;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>340CAB45-0637-5875-9BE4-EFD5750F6BA5</p>
@@ -102,7 +102,7 @@ public class CreateReportDefinitionResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The time when the subscription was created. The format is YYYY-MM-DD HH:mm:ss.</p>
+     * <p>The time when the subscription was created. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
      * 
      * <strong>example:</strong>
      * <p>2025-05-21 10:36:31</p>

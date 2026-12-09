@@ -15,13 +15,13 @@ public class QueryCostCenterShrinkRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The list of enterprises and accounts. If this parameter is left empty, the current account is queried.</p>
+     * <p>The list of enterprise entities and accounts. If this parameter is left empty, the current account is queried.</p>
      */
     @NameInMap("EcIdAccountIds")
     public String ecIdAccountIdsShrink;
 
     /**
-     * <p>The ID of the level-1 sales site. If this parameter is left empty, the ID of the sales site to which the current user belongs is used by default.</p>
+     * <p>The ID of the level-1 marketplace. If this parameter is left empty, the ID of the marketplace to which the current user belongs is used by default.</p>
      * 
      * <strong>example:</strong>
      * <p>2684201000001</p>
@@ -30,7 +30,7 @@ public class QueryCostCenterShrinkRequest extends TeaModel {
     public String nbid;
 
     /**
-     * <p>The ID of the owner account for the cost center.</p>
+     * <p>The ID of the owner account of the cost center.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

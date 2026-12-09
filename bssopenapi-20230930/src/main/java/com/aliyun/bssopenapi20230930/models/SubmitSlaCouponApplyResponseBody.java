@@ -14,7 +14,7 @@ public class SubmitSlaCouponApplyResponseBody extends TeaModel {
     public Object metadata;
 
     /**
-     * <p>The unique identifier of the request, which is used to mark the request and facilitate troubleshooting.</p>
+     * <p>The unique identifier of the request, which is used to mark a request and facilitate troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>79EE7556-0CFD-44EB-9CD6-B3B526E3A85F</p>
