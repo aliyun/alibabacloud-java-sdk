@@ -14,7 +14,7 @@ public class CreateRayHistoryServerResponseBody extends TeaModel {
     public String rayHistoryServerId;
 
     /**
-     * <p>The request ID of the call. This ID is used for troubleshooting and support.</p>
+     * <p>The ID of the request. You can use this ID for troubleshooting and support.</p>
      * 
      * <strong>example:</strong>
      * <p>473469C7-AA6F-4DC5-B3DB-xxxxxxx</p>

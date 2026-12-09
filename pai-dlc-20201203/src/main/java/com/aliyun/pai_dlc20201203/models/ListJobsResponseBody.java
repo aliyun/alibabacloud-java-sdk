@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListJobsResponseBody extends TeaModel {
     /**
-     * <p>The list of jobs.</p>
+     * <p>The job list.</p>
      */
     @NameInMap("Jobs")
     public java.util.List<JobItem> jobs;
 
     /**
-     * <p>The request ID. Used for troubleshooting and technical support.</p>
+     * <p>The request ID, which is used for diagnostics and troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</p>
@@ -20,7 +20,7 @@ public class ListJobsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of jobs that meet the filter conditions.</p>
+     * <p>The total number of jobs that meet the filtering conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

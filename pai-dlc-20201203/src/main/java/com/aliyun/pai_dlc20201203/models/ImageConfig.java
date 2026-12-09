@@ -5,13 +5,16 @@ import com.aliyun.tea.*;
 
 public class ImageConfig extends TeaModel {
     /**
-     * <p>Image repository authentication information</p>
+     * <p>The image repository authentication information.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>YWxpeXVuMUBhbGl5dW4uY29tOnBhJnNzOndvci5k==</p>
      */
     @NameInMap("Auth")
     public String auth;
 
     /**
-     * <p>Image repository address</p>
+     * <p>The image repository address.</p>
      * 
      * <strong>example:</strong>
      * <p>docker****registry.com</p>
@@ -20,7 +23,16 @@ public class ImageConfig extends TeaModel {
     public String dockerRegistry;
 
     /**
-     * <p>Image repository password</p>
+     * <p>The image pull policy for the main container. If not specified, the system default policy (usually Always) is used. Valid values: Always, Never, IfNotPresent.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Always</p>
+     */
+    @NameInMap("ImagePullPolicy")
+    public String imagePullPolicy;
+
+    /**
+     * <p>The image repository password.</p>
      * 
      * <strong>example:</strong>
      * <p>password</p>
@@ -29,7 +41,7 @@ public class ImageConfig extends TeaModel {
     public String password;
 
     /**
-     * <p>Image repository username</p>
+     * <p>The image repository username.</p>
      * 
      * <strong>example:</strong>
      * <p>username</p>
@@ -56,6 +68,14 @@ public class ImageConfig extends TeaModel {
     }
     public String getDockerRegistry() {
         return this.dockerRegistry;
+    }
+
+    public ImageConfig setImagePullPolicy(String imagePullPolicy) {
+        this.imagePullPolicy = imagePullPolicy;
+        return this;
+    }
+    public String getImagePullPolicy() {
+        return this.imagePullPolicy;
     }
 
     public ImageConfig setPassword(String password) {

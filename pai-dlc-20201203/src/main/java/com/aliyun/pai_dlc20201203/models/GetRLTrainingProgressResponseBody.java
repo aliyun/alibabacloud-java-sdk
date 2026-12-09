@@ -35,7 +35,7 @@ public class GetRLTrainingProgressResponseBody extends TeaModel {
     public RLProgressEval eval;
 
     /**
-     * <p>The fatal errors. A maximum of 5 errors are included, and sandbox business noise is excluded.</p>
+     * <p>The fatal errors. Up to 5 errors are included, and sandbox business noise is excluded.</p>
      */
     @NameInMap("Fatal")
     public java.util.List<RLProgressFatal> fatal;
@@ -50,7 +50,7 @@ public class GetRLTrainingProgressResponseBody extends TeaModel {
     public Boolean found;
 
     /**
-     * <p>Indicates whether no fatal errors are found. The value is true if Fatal is empty.</p>
+     * <p>Indicates whether no fatal errors are found. If Fatal is empty, the value is true.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -122,7 +122,7 @@ public class GetRLTrainingProgressResponseBody extends TeaModel {
     public Long serverNow;
 
     /**
-     * <p>The soft alerts for slow inference. A maximum of 20 details are included.</p>
+     * <p>The soft alerts for slow inference. Up to 20 details are included.</p>
      * 
      * <strong>if can be null:</strong>
      * <p>true</p>
@@ -143,7 +143,7 @@ public class GetRLTrainingProgressResponseBody extends TeaModel {
     public RLProgressStages stages;
 
     /**
-     * <p>The step progress. Pace is calculated based on the difference between two adjacent Step markers. ETA = (Total - Current) × Pace.</p>
+     * <p>The step progress. Pace is calculated based on the difference between two adjacent step markers. ETA = (Total - Current) × Pace.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -164,7 +164,7 @@ public class GetRLTrainingProgressResponseBody extends TeaModel {
     public Double throughput;
 
     /**
-     * <p>The training mode. Valid values: disagg (decoupled training and inference), colocate (integrated training and inference), or an empty string (unrecognized).</p>
+     * <p>The training mode. Valid values: disagg (decoupled training and inference), colocate (co-located training and inference), or an empty string (unrecognized).</p>
      * 
      * <strong>example:</strong>
      * <p>disagg</p>

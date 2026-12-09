@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetJobPagedLogsResponseBody extends TeaModel {
     /**
-     * <p>The information about the containers that may be associated with the node.</p>
+     * <p>The information about the containers that may be involved in the node.</p>
      */
     @NameInMap("ContainerInfo")
     public ContainerInfo containerInfo;
@@ -20,7 +20,7 @@ public class GetJobPagedLogsResponseBody extends TeaModel {
     public String containers;
 
     /**
-     * <p>The end time of the log query. The time is in UTC.</p>
+     * <p>The end time of the current log query. The time is in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2023-08-29T6:20:27Z</p>
@@ -29,7 +29,7 @@ public class GetJobPagedLogsResponseBody extends TeaModel {
     public String endTime;
 
     /**
-     * <p>The ID of the job.</p>
+     * <p>The job ID.</p>
      * 
      * <strong>example:</strong>
      * <p>dlcxxxxxx</p>
@@ -38,7 +38,7 @@ public class GetJobPagedLogsResponseBody extends TeaModel {
     public String jobId;
 
     /**
-     * <p>The offset of the last log entry in this query.</p>
+     * <p>The offset of the last log entry in the current query.</p>
      * 
      * <strong>example:</strong>
      * <p>109</p>
@@ -47,13 +47,13 @@ public class GetJobPagedLogsResponseBody extends TeaModel {
     public Integer latestLogOffset;
 
     /**
-     * <p>The list of DLC job logs returned for this query.</p>
+     * <p>The list of DLC job logs returned in this query.</p>
      */
     @NameInMap("Logs")
     public java.util.List<LogInfo> logs;
 
     /**
-     * <p>The number of logs returned for this query.</p>
+     * <p>The number of log entries returned in the current query.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -68,7 +68,7 @@ public class GetJobPagedLogsResponseBody extends TeaModel {
     public java.util.List<String> pods;
 
     /**
-     * <p>The ID of the request, which is used for diagnostics and troubleshooting.</p>
+     * <p>The request ID, which is used for diagnostics and troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</p>
@@ -99,7 +99,7 @@ public class GetJobPagedLogsResponseBody extends TeaModel {
     public String startTime;
 
     /**
-     * <p>The total number of aggregated logs that match this query.</p>
+     * <p>The total number of aggregated log entries that match the current query.</p>
      * 
      * <strong>example:</strong>
      * <p>1000</p>

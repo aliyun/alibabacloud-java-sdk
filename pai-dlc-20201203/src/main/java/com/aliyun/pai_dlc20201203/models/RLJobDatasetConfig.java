@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RLJobDatasetConfig extends TeaModel {
     /**
-     * <p>数据集名称，在 Datasets 列表内唯一</p>
+     * <p>The name of the dataset, which must be unique within the Datasets list.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class RLJobDatasetConfig extends TeaModel {
     public String name;
 
     /**
-     * <p>工作容器内的数据集绝对路径；可指向目录或文件，可位于 DataSources 挂载目录内，也可由镜像预置</p>
+     * <p>The absolute path of the dataset in the worker container. The path can point to a directory or a file, and can be located in a DataSources mount directory or preset in the image.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

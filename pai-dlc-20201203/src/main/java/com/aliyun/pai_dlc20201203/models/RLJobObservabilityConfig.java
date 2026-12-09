@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RLJobObservabilityConfig extends TeaModel {
     /**
-     * <p>是否开启 Ray Dashboard 入口。Ray 后端缺省 true，Monarch 后端缺省 false；Monarch 不接受 true</p>
+     * <p>Specifies whether to enable the Ray Dashboard entry point. The default value is true for the Ray backend and false for the Monarch backend. Monarch does not accept true.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -14,7 +14,7 @@ public class RLJobObservabilityConfig extends TeaModel {
     public Boolean rayDashboardEnabled;
 
     /**
-     * <p>是否启用训练观测数据采集，默认 true。</p>
+     * <p>Specifies whether training observability data collection is enabled. Default value: true.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

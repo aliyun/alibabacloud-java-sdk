@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetPodPagedEventsResponseBody extends TeaModel {
     /**
-     * <p>The end time of the event query. The time is in UTC.</p>
+     * <p>The end time of this event query. The time is in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2020-11-08T18:00:00Z</p>
@@ -14,7 +14,7 @@ public class GetPodPagedEventsResponseBody extends TeaModel {
     public String endTime;
 
     /**
-     * <p>The list of job events returned in this query.</p>
+     * <p>The job events returned in this query.</p>
      */
     @NameInMap("Events")
     public java.util.List<EventInfo> events;
@@ -56,7 +56,7 @@ public class GetPodPagedEventsResponseBody extends TeaModel {
     public String podId;
 
     /**
-     * <p>The list of pod UIDs in the request.</p>
+     * <p>The UIDs of the requested pods.</p>
      */
     @NameInMap("PodUids")
     public java.util.List<String> podUids;
@@ -81,7 +81,7 @@ public class GetPodPagedEventsResponseBody extends TeaModel {
     public Boolean reverse;
 
     /**
-     * <p>The start time of the event query. The time is in UTC.</p>
+     * <p>The start time of this event query. The time is in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2020-11-08T16:00:00Z</p>

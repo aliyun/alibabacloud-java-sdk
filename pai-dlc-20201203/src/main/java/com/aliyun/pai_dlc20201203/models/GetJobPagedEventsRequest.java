@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetJobPagedEventsRequest extends TeaModel {
     /**
-     * <p>The end time of the query range. Events within the [StartTime, EndTime) range are queried. The time is in UTC. If the task is running, the default value is the current time. If the task has finished or stopped, the default value is the end time of the task.</p>
+     * <p>The end time of the time range for the query. Events within the [StartTime, EndTime) interval are queried. The time is in UTC. If the job is running, the default value is the current time. If the job has finished or stopped, the default value is the end time of the job.</p>
      * 
      * <strong>example:</strong>
      * <p>2020-11-08T18:00:00Z</p>
@@ -14,7 +14,7 @@ public class GetJobPagedEventsRequest extends TeaModel {
     public String endTime;
 
     /**
-     * <p>The search keyword. If you specify this parameter, the filtered events are returned. If this parameter is left empty, all events are returned.</p>
+     * <p>The search keyword. If this parameter is not empty, the searched events are returned. If this parameter is left empty, all events are returned.</p>
      * 
      * <strong>example:</strong>
      * <p>Error</p>
@@ -32,7 +32,7 @@ public class GetJobPagedEventsRequest extends TeaModel {
     public Integer maxLines;
 
     /**
-     * <p>The bias for paging in the paged query of events. Starting value: 0. Default value: 0.</p>
+     * <p>The offset for paging events. The starting value is 0. Default value: 0.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -41,7 +41,7 @@ public class GetJobPagedEventsRequest extends TeaModel {
     public Integer offset;
 
     /**
-     * <p>The IDs of the task pods to query. Separate multiple pod IDs with commas (,). If this parameter is left empty, the events of all nodes are returned.</p>
+     * <p>The IDs of the job pods to query. Separate multiple pod IDs with commas (,). If this parameter is left empty, events of all nodes are returned.</p>
      * 
      * <strong>example:</strong>
      * <p>dlcxxxxxxx-master-0,dlcxxxxxxx-worker-0</p>
@@ -50,13 +50,13 @@ public class GetJobPagedEventsRequest extends TeaModel {
     public String pods;
 
     /**
-     * <p>Specifies whether to search logs in reverse order. If this parameter is set to true, logs with an offset less than the specified value are searched, and the returned logs are sorted in reverse chronological order. If this parameter is set to false, logs are returned in chronological order.</p>
+     * <p>Specifies whether to search logs in reverse order. If this parameter is set to true, logs with an offset less than the specified offset are searched, and the returned logs are sorted in reverse chronological order. If this parameter is set to false, logs are returned in normal order.</p>
      */
     @NameInMap("Reverse")
     public Boolean reverse;
 
     /**
-     * <p>The start time of the query range. Events within the [StartTime, EndTime) range are queried. If this parameter is left empty, the start time of the task is used.</p>
+     * <p>The start time of the time range for the query. Events within the [StartTime, EndTime) interval are queried. If this parameter is left empty, the start time of the job is used by default.</p>
      * 
      * <strong>example:</strong>
      * <p>2020-11-08T16:00:00Z</p>

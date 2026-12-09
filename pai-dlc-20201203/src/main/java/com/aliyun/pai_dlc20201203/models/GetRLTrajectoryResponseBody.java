@@ -50,7 +50,7 @@ public class GetRLTrajectoryResponseBody extends TeaModel {
     public Integer totalCount;
 
     /**
-     * <p>The raw rows of sgl-metric for each turn. The schema is dynamic and retains the Logstore column names. JSON strings are parsed back into objects, and system fields with the __ prefix are excluded.</p>
+     * <p>The raw sgl-metric rows for each turn. The schema is dynamic and retains Logstore column names. JSON strings are parsed back into objects, and system fields with the __ prefix are excluded.</p>
      */
     @NameInMap("Turns")
     public java.util.List<java.util.Map<String, ?>> turns;

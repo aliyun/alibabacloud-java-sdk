@@ -14,13 +14,13 @@ public class GetPodContextLogsResponseBody extends TeaModel {
     public String jobId;
 
     /**
-     * <p>The list of DLC job logs returned by the query.</p>
+     * <p>The list of DLC job logs returned in this query.</p>
      */
     @NameInMap("Logs")
     public java.util.List<LogInfo> logs;
 
     /**
-     * <p>The ID of the task node to which the log entry belongs.</p>
+     * <p>The ID of the task node to which the log to be queried belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>dlcxxxxxx-master-0</p>

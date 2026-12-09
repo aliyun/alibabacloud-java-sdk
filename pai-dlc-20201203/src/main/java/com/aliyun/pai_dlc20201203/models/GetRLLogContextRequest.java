@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetRLLogContextRequest extends TeaModel {
     /**
-     * <p>The text of the anchor log. The fallback path locates the log by prefix matching. This value is derived from Fatal[].RawMessage.</p>
+     * <p>The text of the anchor log. The fallback path locates the log by prefix matching. This value is from Fatal[].RawMessage.</p>
      * 
      * <strong>example:</strong>
      * <p>[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.00 GiB</p>
@@ -14,7 +14,7 @@ public class GetRLLogContextRequest extends TeaModel {
     public String anchorMessage;
 
     /**
-     * <p>The timestamp of the anchor log line in UTC RFC 3339 format with second precision.</p>
+     * <p>The timestamp of the anchor log line in UTC RFC3339 format with second precision.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class GetRLLogContextRequest extends TeaModel {
     public String anchorTime;
 
     /**
-     * <p>The agent_collect_time of the anchor line as a nanosecond string. This value is derived from Fatal[].CollectNs. If provided, the exact path is used.</p>
+     * <p>The agent_collect_time of the anchor line as a nanosecond string. This value is from Fatal[].CollectNs. If this parameter is provided, the exact path is used.</p>
      * 
      * <strong>example:</strong>
      * <p>1785947815190122847</p>

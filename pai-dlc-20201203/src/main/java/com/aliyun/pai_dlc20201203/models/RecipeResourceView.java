@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RecipeResourceView extends TeaModel {
     /**
-     * <p>资源池行 ID</p>
+     * <p>The resource pool row ID.</p>
      * 
      * <strong>example:</strong>
      * <p>1001</p>
@@ -14,7 +14,7 @@ public class RecipeResourceView extends TeaModel {
     public Long resourceId;
 
     /**
-     * <p>资源池类型，取值：train / eval</p>
+     * <p>The resource pool type. Valid values: train and eval.</p>
      * 
      * <strong>example:</strong>
      * <p>train</p>
@@ -23,7 +23,7 @@ public class RecipeResourceView extends TeaModel {
     public String resourceType;
 
     /**
-     * <p>资源规格列表，采用 CustomJob 资源形状（与入参 open_struct_RecipeSpec 同构），回显存储值</p>
+     * <p>The list of resource specifications. It uses the CustomJob resource shape (isomorphic to the open_struct_RecipeSpec input parameter) and returns the stored values.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;PodCount&quot;:1,&quot;CPU&quot;:&quot;4&quot;,&quot;Memory&quot;:&quot;8Gi&quot;,&quot;GPU&quot;:&quot;1&quot;,&quot;GPUType&quot;:&quot;A100&quot;,&quot;QuotaId&quot;:&quot;quotag2uo09dyp40&quot;}]</p>

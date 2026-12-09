@@ -43,7 +43,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
     public String gmtModifyTime;
 
     /**
-     * <p>The last time a task was successfully created by using this template. This field is not returned if the template has not been used.</p>
+     * <p>The time when the template was last used.</p>
      * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
      * 
      * <strong>example:</strong>
@@ -53,7 +53,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
     public String lastUsedTime;
 
     /**
-     * <p>The user-defined key-value pair metadata.</p>
+     * <p>The custom key-value pair metadata defined by the user.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -71,7 +71,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
     public String modifiedBy;
 
     /**
-     * <p>The ID of the request, which is used for troubleshooting and diagnostics.</p>
+     * <p>The ID of the request, which is used for diagnostics and troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>473469C7-AA6F-4DC5-B3DB-A3DC0DE3****</p>
@@ -107,7 +107,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
     public String tenantId;
 
     /**
-     * <p>The total number of versions. If you query a single version, 1 is returned. If you query all versions, the actual total number is returned.</p>
+     * <p>The total number of versions. If a single version is queried, 1 is returned. If all versions are queried, the actual total number is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -125,7 +125,7 @@ public class GetJobTemplateResponseBody extends TeaModel {
     public String userId;
 
     /**
-     * <p>The list of template version details. If you query a single version, one element is returned. If you query all versions, all elements are returned.</p>
+     * <p>The list of template version details. When a single version is queried, one element is returned. When all versions are queried, all elements are returned.</p>
      */
     @NameInMap("Versions")
     public java.util.List<GetJobTemplateResponseBodyVersions> versions;

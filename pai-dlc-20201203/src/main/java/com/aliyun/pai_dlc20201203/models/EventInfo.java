@@ -14,7 +14,7 @@ public class EventInfo extends TeaModel {
     public String content;
 
     /**
-     * <p>The ID of the event, which is used to obtain the related context.</p>
+     * <p>The ID of the event, which is used to retrieve the related context.</p>
      * 
      * <strong>example:</strong>
      * <p>event-example-001</p>

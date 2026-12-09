@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetPodContextEventsResponseBody extends TeaModel {
     /**
-     * <p>The list of context events retrieved in this query.</p>
+     * <p>The list of context events returned by this query.</p>
      */
     @NameInMap("Events")
     public java.util.List<EventInfo> events;

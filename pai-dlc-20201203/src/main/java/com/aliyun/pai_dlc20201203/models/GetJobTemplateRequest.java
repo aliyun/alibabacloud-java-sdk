@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetJobTemplateRequest extends TeaModel {
     /**
-     * <p>The version number. If you leave this parameter empty, the default version is returned. If you specify a number, the specified version is returned. If you specify all, all versions are returned.</p>
+     * <p>The version number. If you do not specify this parameter, the default version is returned. If you specify a number, the specified version is returned. If you specify all, all versions are returned.</p>
      * 
      * <strong>example:</strong>
      * <p>all</p>

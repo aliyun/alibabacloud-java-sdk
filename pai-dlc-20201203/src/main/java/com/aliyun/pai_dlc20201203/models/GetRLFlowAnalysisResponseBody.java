@@ -20,7 +20,7 @@ public class GetRLFlowAnalysisResponseBody extends TeaModel {
     public java.util.List<RLFlowFunnelStage> funnel;
 
     /**
-     * <p>The count of in-flight trajectories by milestone, sorted in descending order of Count.</p>
+     * <p>The count of in-flight trajectories by milestone, sorted by Count in descending order.</p>
      */
     @NameInMap("InflightByMilestone")
     public java.util.List<RLFlowMilestoneCount> inflightByMilestone;
@@ -44,7 +44,7 @@ public class GetRLFlowAnalysisResponseBody extends TeaModel {
     public Long megaStepOffset;
 
     /**
-     * <p>The server observation time in milliseconds, calculated as min(EndTime, now). This value serves as the baseline for calculating in-flight idle time.</p>
+     * <p>The server observation time in milliseconds, calculated as min(EndTime, now). This is the baseline for calculating in-flight idle time.</p>
      * 
      * <strong>example:</strong>
      * <p>1787475397000</p>
@@ -71,7 +71,7 @@ public class GetRLFlowAnalysisResponseBody extends TeaModel {
     public RLFlowSankey sankey;
 
     /**
-     * <p>The time source for steps. A value of progress indicates that the time is extracted from the step markers in the task logs. A value of trace indicates that the time is grouped by global_step in the trace. An empty value indicates that no step data is available.</p>
+     * <p>The time source of steps. A value of progress indicates that the time is extracted from the step markers in the task logs. A value of trace indicates that the time is grouped by global_step in the trace. An empty value indicates that no step data is available.</p>
      * 
      * <strong>example:</strong>
      * <p>progress</p>
@@ -86,7 +86,7 @@ public class GetRLFlowAnalysisResponseBody extends TeaModel {
     public java.util.List<RLFlowStep> steps;
 
     /**
-     * <p>The top 100 in-flight stuck points, sorted in descending order of IdleSec.</p>
+     * <p>The top 100 in-flight stuck points, sorted by IdleSec in descending order.</p>
      */
     @NameInMap("Stuck")
     public java.util.List<RLFlowStuckItem> stuck;

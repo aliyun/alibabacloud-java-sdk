@@ -14,7 +14,7 @@ public class ListRLTrajectoriesResponseBody extends TeaModel {
     public String jobId;
 
     /**
-     * <p>The effective page number. If pagination parameters are not provided, the default value 1 is used.</p>
+     * <p>The effective page number. If pagination parameters are not specified, the default value 1 is used.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -23,7 +23,7 @@ public class ListRLTrajectoriesResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The effective number of entries per page. If pagination parameters are not provided, the default value 10 is used.</p>
+     * <p>The effective number of entries per page. If pagination parameters are not specified, the default value 10 is used.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -50,7 +50,7 @@ public class ListRLTrajectoriesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of trajectories under this UID before pagination. This is an exact value, and represents a lower bound only when Truncated is true.</p>
+     * <p>The total number of trajectories under the UID before pagination. This is an exact value, unless Truncated is true, in which case it represents a lower bound.</p>
      * 
      * <strong>example:</strong>
      * <p>16</p>

@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class AgentSandboxInfo extends TeaModel {
     /**
+     * <p>The number of CPU cores. This value is null if not collected.</p>
+     * 
      * <strong>example:</strong>
      * <p>2</p>
      * 
@@ -15,6 +17,8 @@ public class AgentSandboxInfo extends TeaModel {
     public Long CPUCount;
 
     /**
+     * <p>The collection time in UTC RFC3339 format.</p>
+     * 
      * <strong>example:</strong>
      * <p>2026-10-30T06:00:00.500Z</p>
      */
@@ -22,6 +26,8 @@ public class AgentSandboxInfo extends TeaModel {
     public String collectedAt;
 
     /**
+     * <p>The total disk capacity in bytes. This value is null if not collected.</p>
+     * 
      * <strong>example:</strong>
      * <p>21474836480</p>
      * 
@@ -32,6 +38,8 @@ public class AgentSandboxInfo extends TeaModel {
     public Long diskTotal;
 
     /**
+     * <p>The memory size in MB. This value is null if not collected.</p>
+     * 
      * <strong>example:</strong>
      * <p>4096</p>
      * 

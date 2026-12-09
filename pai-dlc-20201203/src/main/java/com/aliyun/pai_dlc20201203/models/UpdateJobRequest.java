@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateJobRequest extends TeaModel {
     /**
-     * <p>The visibility of the job. The visibility can only be expanded, not reduced. Valid values:</p>
+     * <p>The visibility of the job. You can only increase the visibility scope, but cannot decrease it. Valid values:</p>
      * <ul>
      * <li>PUBLIC: The job is visible to all users in the workspace.</li>
      * </ul>
@@ -26,6 +26,12 @@ public class UpdateJobRequest extends TeaModel {
     public String description;
 
     /**
+     * <p>The hot replacement configuration.</p>
+     */
+    @NameInMap("HotReplaceSpec")
+    public HotReplaceSpec hotReplaceSpec;
+
+    /**
      * <p>The job specifications.</p>
      */
     @NameInMap("JobSpecs")
@@ -34,8 +40,8 @@ public class UpdateJobRequest extends TeaModel {
     /**
      * <p>The priority of the job. Valid values: 1 to 9.</p>
      * <ul>
-     * <li>1: The lowest priority.</li>
-     * <li>9: The highest priority.</li>
+     * <li>1: lowest priority.</li>
+     * <li>9: highest priority.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -72,6 +78,14 @@ public class UpdateJobRequest extends TeaModel {
     }
     public String getDescription() {
         return this.description;
+    }
+
+    public UpdateJobRequest setHotReplaceSpec(HotReplaceSpec hotReplaceSpec) {
+        this.hotReplaceSpec = hotReplaceSpec;
+        return this;
+    }
+    public HotReplaceSpec getHotReplaceSpec() {
+        return this.hotReplaceSpec;
     }
 
     public UpdateJobRequest setJobSpecs(java.util.List<JobSpec> jobSpecs) {

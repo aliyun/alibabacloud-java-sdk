@@ -47,7 +47,7 @@ public class ListRLSamplesResponseBody extends TeaModel {
     public java.util.List<RLSample> samples;
 
     /**
-     * <p>The total number of trajectories within the window before pagination. If Truncated is set to true, this value represents a lower bound rather than the exact total count.</p>
+     * <p>The total number of trajectories within the query window before pagination. If Truncated is true, this value is a lower bound rather than the exact total count.</p>
      * 
      * <strong>example:</strong>
      * <p>21596</p>

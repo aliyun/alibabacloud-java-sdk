@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RLMetricScalar extends TeaModel {
     /**
-     * <p>该标量的源事件时间，UTC RFC3339，秒精度</p>
+     * <p>The source event time of this scalar in UTC RFC3339 format with second precision.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-09-10T06:00:00Z</p>
@@ -14,7 +14,7 @@ public class RLMetricScalar extends TeaModel {
     public String gmtTime;
 
     /**
-     * <p>精确且区分大小写的原生指标键</p>
+     * <p>The exact and case-sensitive native metric key.</p>
      * 
      * <strong>example:</strong>
      * <p>actor/ppo_kl</p>
@@ -23,7 +23,7 @@ public class RLMetricScalar extends TeaModel {
     public String metricName;
 
     /**
-     * <p>该指标在生效日志窗口内最高已观测步数，0 有效；稀疏指标的步数可以不同</p>
+     * <p>The highest observed step for this metric within the effective log window, where 0 is valid. Steps for sparse metrics may vary.</p>
      * 
      * <strong>example:</strong>
      * <p>5</p>
@@ -32,7 +32,7 @@ public class RLMetricScalar extends TeaModel {
     public Long step;
 
     /**
-     * <p>最新已观测值；空值或非有限值为 null，不回退到较早有限值，也不填 0。完整读取时为 Available，空值本身不产生原因码；查询受限或记录损坏时仍为 Partial</p>
+     * <p>The latest observed value. Null or non-finite values are null, without falling back to earlier finite values or defaulting to 0. The status is Available for complete reads, and a null value itself does not generate a reason code. The status remains Partial when the query is restricted or the record is corrupted.</p>
      * 
      * <strong>example:</strong>
      * <p>0.012</p>
