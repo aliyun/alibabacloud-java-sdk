@@ -59,7 +59,7 @@ public class DescribeProtectionEntitiesRequest extends TeaModel {
     public String protectionInstanceId;
 
     /**
-     * <p>The instance status of the protected instance. Refer to the output.</p>
+     * <p>The instance status of the protected instances. Refer to the output.</p>
      * 
      * <strong>example:</strong>
      * <p>replicating</p>

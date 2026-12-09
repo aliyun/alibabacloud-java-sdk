@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeZoneMappingsRequest extends TeaModel {
     /**
-     * <p>The site pair ID.</p>
+     * <p>The ID of the site pair.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -13,6 +13,24 @@ public class DescribeZoneMappingsRequest extends TeaModel {
      */
     @NameInMap("SitePairId")
     public String sitePairId;
+
+    /**
+     * <p>The resource mapping type. Valid values: DR: production to disaster recovery. DRILL: production to drill. PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>DR</p>
+     */
+    @NameInMap("SiteScopeType")
+    public String siteScopeType;
+
+    /**
+     * <p>The ID of the zone mapping.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>zm-00000000001</p>
+     */
+    @NameInMap("ZoneMappingId")
+    public String zoneMappingId;
 
     public static DescribeZoneMappingsRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeZoneMappingsRequest self = new DescribeZoneMappingsRequest();
@@ -25,6 +43,22 @@ public class DescribeZoneMappingsRequest extends TeaModel {
     }
     public String getSitePairId() {
         return this.sitePairId;
+    }
+
+    public DescribeZoneMappingsRequest setSiteScopeType(String siteScopeType) {
+        this.siteScopeType = siteScopeType;
+        return this;
+    }
+    public String getSiteScopeType() {
+        return this.siteScopeType;
+    }
+
+    public DescribeZoneMappingsRequest setZoneMappingId(String zoneMappingId) {
+        this.zoneMappingId = zoneMappingId;
+        return this;
+    }
+    public String getZoneMappingId() {
+        return this.zoneMappingId;
     }
 
 }

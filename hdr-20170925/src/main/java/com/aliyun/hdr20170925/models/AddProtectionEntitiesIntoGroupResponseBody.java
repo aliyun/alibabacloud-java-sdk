@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AddProtectionEntitiesIntoGroupResponseBody extends TeaModel {
     /**
-     * <p>The return code. The value is 200 if the call is successful, or a numeric string representing the error code if the call fails.</p>
+     * <p>The return code. The value is 200 if the call is successful, or a numeric string corresponding to the error code if the call fails.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,7 +14,16 @@ public class AddProtectionEntitiesIntoGroupResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The return message. The value is successful if the call is successful, or an error description if the call fails.</p>
+     * <p>Instance IDs of the created protected instances. Separate multiple IDs with commas. The order of instance IDs is the same as that of the InstanceIds request parameter. The protected instances are in the preparing state. You can call the DescribeProtectionEntities operation to query the status convergence.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>pi-0000000000000000001,pi-0000000000000000002</p>
+     */
+    @NameInMap("EntityIds")
+    public String entityIds;
+
+    /**
+     * <p>The return message. The value is successful if the call is successful, or the error description if the call fails.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -23,7 +32,7 @@ public class AddProtectionEntitiesIntoGroupResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID. The ID is generated and passed through by the POP gateway for troubleshooting.</p>
+     * <p>The request ID. It is generated and passed through by the POP gateway for troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>01A20C92-85F8-8883-9741-74FFCEA51C9B</p>
@@ -32,13 +41,13 @@ public class AddProtectionEntitiesIntoGroupResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call is successful. If the value is false, the gateway maps the response to an API error based on the Code and Message parameters.</p>
+     * <p>Indicates whether the call was successful. If the value is false, the gateway maps the error to an API error based on the Code and Message parameters.</p>
      */
     @NameInMap("Success")
     public Boolean success;
 
     /**
-     * <p>The ID of the asynchronous task created by this operation. Adding protected instances is an asynchronous process. You can call the DescribeDrTasks operation to query the task execution progress.</p>
+     * <p>The ID of the asynchronous task created by this operation. Adding protected instances is an asynchronous process. You can call the DescribeDrTasks operation to query the task progress.</p>
      * 
      * <strong>example:</strong>
      * <p>t-000kyewg2qg82ywwy28g</p>
@@ -47,7 +56,7 @@ public class AddProtectionEntitiesIntoGroupResponseBody extends TeaModel {
     public String taskId;
 
     /**
-     * <p>The task type. The value is consistent with the asynchronous task created by this operation. Examples: BatchAddInstancesIntoEbsGroupTask (asynchronous cloud disk replication) and BatchAddInstancesIntoCdrGroupTask (continuous replication).</p>
+     * <p>The task type, which is consistent with the asynchronous task created by this operation. Examples: BatchAddInstancesIntoEbsGroupTask (asynchronous replication for cloud disks) and BatchAddInstancesIntoCdrGroupTask (continuous replication).</p>
      * 
      * <strong>example:</strong>
      * <p>BatchAddInstancesIntoEbsGroupTask</p>
@@ -66,6 +75,14 @@ public class AddProtectionEntitiesIntoGroupResponseBody extends TeaModel {
     }
     public String getCode() {
         return this.code;
+    }
+
+    public AddProtectionEntitiesIntoGroupResponseBody setEntityIds(String entityIds) {
+        this.entityIds = entityIds;
+        return this;
+    }
+    public String getEntityIds() {
+        return this.entityIds;
     }
 
     public AddProtectionEntitiesIntoGroupResponseBody setMessage(String message) {

@@ -11,7 +11,7 @@ public class RemoveProtectionEntitiesFromGroupRequest extends TeaModel {
     public Boolean deletionProtection;
 
     /**
-     * <p>The protected instance IDs. Separate multiple IDs with commas. You can specify a maximum of 10 IDs.</p>
+     * <p>The protected instance IDs. Separate multiple IDs with commas. You can specify up to 10 IDs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

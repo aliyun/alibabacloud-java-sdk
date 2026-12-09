@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RemoveProtectionEntitiesFromGroupResponseBody extends TeaModel {
     /**
-     * <p>The return code. The value is 200 if the call is successful, or a numeric string representing the error code if the call fails.</p>
+     * <p>The return code. The value is 200 if the call is successful, or a numeric string corresponding to the error code if the call fails.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,7 +14,7 @@ public class RemoveProtectionEntitiesFromGroupResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The return message. The value is successful if the call is successful, or the error description if the call fails.</p>
+     * <p>The return message. The value is successful if the call is successful, or an error description if the call fails.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -23,7 +23,7 @@ public class RemoveProtectionEntitiesFromGroupResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID. This ID is generated and passed through by the POP gateway for troubleshooting.</p>
+     * <p>The request ID. The ID is generated and passed through by the POP gateway for troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>01A20C92-85F8-8883-9741-74FFCEA51C9B</p>
@@ -32,7 +32,7 @@ public class RemoveProtectionEntitiesFromGroupResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call is successful. If the value is false, the gateway maps the response to an API error based on the Code and Message parameters.</p>
+     * <p>Indicates whether the call was successful. If the value is false, the gateway maps the response to an API error based on the Code and Message values.</p>
      */
     @NameInMap("Success")
     public Boolean success;
@@ -47,7 +47,7 @@ public class RemoveProtectionEntitiesFromGroupResponseBody extends TeaModel {
     public String taskId;
 
     /**
-     * <p>The task type. The value is consistent with the asynchronous task created by this operation. Examples: BatchRemoveInstancesFromEbsGroupTask (asynchronous cloud disk replication) and BatchRemoveInstancesFromCdrGroupTask (continuous replication).</p>
+     * <p>The task type, which is consistent with the asynchronous task created by this operation. Examples: BatchRemoveInstancesFromEbsGroupTask (asynchronous cloud disk replication) and BatchRemoveInstancesFromCdrGroupTask (continuous replication).</p>
      * 
      * <strong>example:</strong>
      * <p>BatchRemoveInstancesFromEbsGroupTask</p>

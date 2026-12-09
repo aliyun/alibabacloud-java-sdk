@@ -888,6 +888,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             body.put("GroupId", request.groupId);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.sitePairId)) {
+            body.put("SitePairId", request.sitePairId);
+        }
+
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
         ));
@@ -1203,7 +1207,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of disaster recovery site pairs.</p>
+     * <p>Queries the disaster recovery site pairs.</p>
      * 
      * @param request DescribeDrSitePairsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1251,7 +1255,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of disaster recovery site pairs.</p>
+     * <p>Queries the disaster recovery site pairs.</p>
      * 
      * @param request DescribeDrSitePairsRequest
      * @return DescribeDrSitePairsResponse
@@ -1319,7 +1323,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries network mappings.</p>
+     * <p>Queries the network mappings.</p>
      * 
      * @param request DescribeNetworkMappingsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1328,6 +1332,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public DescribeNetworkMappingsResponse describeNetworkMappingsWithOptions(DescribeNetworkMappingsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.networkMappingId)) {
+            body.put("NetworkMappingId", request.networkMappingId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.sitePairId)) {
             body.put("SitePairId", request.sitePairId);
         }
@@ -1359,7 +1367,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries network mappings.</p>
+     * <p>Queries the network mappings.</p>
      * 
      * @param request DescribeNetworkMappingsRequest
      * @return DescribeNetworkMappingsResponse
@@ -1447,7 +1455,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries protection groups.</p>
+     * <p>Queries a list of protection groups.</p>
      * 
      * @param request DescribeProtectionGroupsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1515,7 +1523,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries protection groups.</p>
+     * <p>Queries a list of protection groups.</p>
      * 
      * @param request DescribeProtectionGroupsRequest
      * @return DescribeProtectionGroupsResponse
@@ -1871,7 +1879,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of security group mappings for a site pair.</p>
+     * <p>Queries the security group mappings of a site pair.</p>
      * 
      * @param request DescribeSitePairSecurityGroupMappingsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1880,6 +1888,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public DescribeSitePairSecurityGroupMappingsResponse describeSitePairSecurityGroupMappingsWithOptions(DescribeSitePairSecurityGroupMappingsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.securityGroupMappingId)) {
+            body.put("SecurityGroupMappingId", request.securityGroupMappingId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.sitePairId)) {
             body.put("SitePairId", request.sitePairId);
         }
@@ -1907,7 +1919,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of security group mappings for a site pair.</p>
+     * <p>Queries the security group mappings of a site pair.</p>
      * 
      * @param request DescribeSitePairSecurityGroupMappingsRequest
      * @return DescribeSitePairSecurityGroupMappingsResponse
@@ -2167,7 +2179,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the zone mapping list.</p>
+     * <p>Queries the list of zone mappings.</p>
      * 
      * @param request DescribeZoneMappingsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2178,6 +2190,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> body = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.sitePairId)) {
             body.put("SitePairId", request.sitePairId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.siteScopeType)) {
+            body.put("SiteScopeType", request.siteScopeType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.zoneMappingId)) {
+            body.put("ZoneMappingId", request.zoneMappingId);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
@@ -2199,7 +2219,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the zone mapping list.</p>
+     * <p>Queries the list of zone mappings.</p>
      * 
      * @param request DescribeZoneMappingsRequest
      * @return DescribeZoneMappingsResponse
@@ -2787,7 +2807,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Reverses the registration of a protected instance.</p>
+     * <p>Reverse-registers a protected instance. This operation registers a protected instance that has completed a failover from the destination site back to the source site to prepare for reverse replication and failback.</p>
      * 
      * @param request ReversedRegisterServerRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2871,7 +2891,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Reverses the registration of a protected instance.</p>
+     * <p>Reverse-registers a protected instance. This operation registers a protected instance that has completed a failover from the destination site back to the source site to prepare for reverse replication and failback.</p>
      * 
      * @param request ReversedRegisterServerRequest
      * @return ReversedRegisterServerResponse

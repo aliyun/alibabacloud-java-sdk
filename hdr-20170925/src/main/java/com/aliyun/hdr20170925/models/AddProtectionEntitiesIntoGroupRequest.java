@@ -14,7 +14,11 @@ public class AddProtectionEntitiesIntoGroupRequest extends TeaModel {
     public Integer agentPort;
 
     /**
-     * <p>Specifies whether to enable deletion protection.</p>
+     * <p>Specifies whether to enable deletion protection. Valid values:</p>
+     * <ul>
+     * <li>true: Enabled.</li>
+     * <li>false: Disabled.</li>
+     * </ul>
      */
     @NameInMap("DeletionProtection")
     public Boolean deletionProtection;
@@ -39,7 +43,7 @@ public class AddProtectionEntitiesIntoGroupRequest extends TeaModel {
     public String instanceIds;
 
     /**
-     * <p>The ID of the storage set. Specify this parameter to use a storage set for the drill cloud disks.</p>
+     * <p>The ID of the storage set. Specify the storage set to be used by drill cloud disks.</p>
      * 
      * <strong>example:</strong>
      * <p>ss-0000000000001</p>

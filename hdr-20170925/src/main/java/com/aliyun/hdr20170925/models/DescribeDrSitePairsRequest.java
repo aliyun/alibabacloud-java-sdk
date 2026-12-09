@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDrSitePairsRequest extends TeaModel {
     /**
-     * <p>The page number of the current page in a paged query. Default value: 1.</p>
+     * <p>The current page number for a paging query. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class DescribeDrSitePairsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries to return on each page in a paged query. Default value: 10.</p>
+     * <p>The number of entries per page for a paging query. Default value: 10.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -23,7 +23,7 @@ public class DescribeDrSitePairsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The list of site pair IDs. Separate multiple IDs with commas (,). JSON array strings enclosed in square brackets are also supported.</p>
+     * <p>The list of site pair IDs. Separate multiple IDs with commas. JSON array strings starting with a bracket are also supported.</p>
      * 
      * <strong>example:</strong>
      * <p>s-0007l1j3pd3vpljjlpv3,s-000es8qawka2wsqqsw2a</p>
@@ -32,12 +32,12 @@ public class DescribeDrSitePairsRequest extends TeaModel {
     public String sitePairIds;
 
     /**
-     * <p>Filters site pairs by disaster recovery type. Separate multiple values with commas (,). JSON array strings are also supported. Valid values:</p>
+     * <p>Filters site pairs by disaster recovery type. Separate multiple values with commas. JSON array strings are also supported. Valid values:</p>
      * <ul>
-     * <li>zone2zone: cross-zone disaster recovery</li>
-     * <li>cloud2cloud: cross-region disaster recovery</li>
-     * <li>cross2cloud: cross-cloud disaster recovery</li>
-     * <li>onpremise2cloud: on-premises to Alibaba Cloud</li>
+     * <li>zone2zone: Cross-zone disaster recovery.</li>
+     * <li>cloud2cloud: Cross-region disaster recovery.</li>
+     * <li>cross2cloud: Cross-cloud disaster recovery.</li>
+     * <li>onpremise2cloud: On-premises to Alibaba Cloud.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -49,8 +49,8 @@ public class DescribeDrSitePairsRequest extends TeaModel {
     /**
      * <p>Specifies whether to return statistics information. Valid values:</p>
      * <ul>
-     * <li>true: returns statistics information such as the number of protection groups</li>
-     * <li>false: does not return statistics information</li>
+     * <li>true: Returns statistics information such as the number of protection groups.</li>
+     * <li>false: Does not return statistics information.</li>
      * </ul>
      */
     @NameInMap("Statistics")

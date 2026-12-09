@@ -17,9 +17,7 @@ public class ReversedRegisterServerRequest extends TeaModel {
      * <p>The boot mode.</p>
      * 
      * <strong>example:</strong>
-     * <ul>
-     * <li></li>
-     * </ul>
+     * <p>bios</p>
      */
     @NameInMap("BootMode")
     public String bootMode;
@@ -37,9 +35,7 @@ public class ReversedRegisterServerRequest extends TeaModel {
      * <p>The disk information.</p>
      * 
      * <strong>example:</strong>
-     * <ul>
-     * <li></li>
-     * </ul>
+     * <p>[{&quot;id&quot;:&quot;/dev/vda&quot;,&quot;boot&quot;:true,&quot;size&quot;:21474836480}]</p>
      */
     @NameInMap("Disks")
     public String disks;
@@ -111,14 +107,10 @@ public class ReversedRegisterServerRequest extends TeaModel {
     public String serverId;
 
     /**
-     * <ul>
-     * <li></li>
-     * </ul>
+     * <p>The UID of the Alibaba Cloud account to which the protected instance belongs.</p>
      * 
      * <strong>example:</strong>
-     * <ul>
-     * <li></li>
-     * </ul>
+     * <p>1234567890123456</p>
      */
     @NameInMap("UserUid")
     public Long userUid;
@@ -127,9 +119,7 @@ public class ReversedRegisterServerRequest extends TeaModel {
      * <p>The data volume information.</p>
      * 
      * <strong>example:</strong>
-     * <ul>
-     * <li></li>
-     * </ul>
+     * <p>[{&quot;capacity&quot;:21473787904,&quot;fsType&quot;:&quot;ext4&quot;,&quot;label&quot;:&quot;&quot;,&quot;used&quot;:-1}]</p>
      */
     @NameInMap("Volumes")
     public String volumes;

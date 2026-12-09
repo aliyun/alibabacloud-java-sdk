@@ -5,6 +5,15 @@ import com.aliyun.tea.*;
 
 public class DescribeNetworkMappingsRequest extends TeaModel {
     /**
+     * <p>The vSwitch mapping ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>nm-000000000001</p>
+     */
+    @NameInMap("NetworkMappingId")
+    public String networkMappingId;
+
+    /**
      * <p>The site pair ID.</p>
      * <p>This parameter is required.</p>
      * 
@@ -41,6 +50,14 @@ public class DescribeNetworkMappingsRequest extends TeaModel {
     public static DescribeNetworkMappingsRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeNetworkMappingsRequest self = new DescribeNetworkMappingsRequest();
         return TeaModel.build(map, self);
+    }
+
+    public DescribeNetworkMappingsRequest setNetworkMappingId(String networkMappingId) {
+        this.networkMappingId = networkMappingId;
+        return this;
+    }
+    public String getNetworkMappingId() {
+        return this.networkMappingId;
     }
 
     public DescribeNetworkMappingsRequest setSitePairId(String sitePairId) {

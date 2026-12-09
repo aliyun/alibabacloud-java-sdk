@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeNetworkMappingsResponseBody extends TeaModel {
     /**
-     * <p>The return code. The value is 200 for a successful call, or a numeric string corresponding to the error code for a failed call.</p>
+     * <p>The return code. The value is 200 if the call is successful, or a numeric string corresponding to the error code if the call fails.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,7 +14,7 @@ public class DescribeNetworkMappingsResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The return message. The value is successful for a successful call, or the error description for a failed call.</p>
+     * <p>The return message. The value is successful if the call is successful, or the error description if the call fails.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -90,7 +90,16 @@ public class DescribeNetworkMappingsResponseBody extends TeaModel {
 
     public static class DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping extends TeaModel {
         /**
-         * <p>The error code for inconsistent mappings, in the form of an i18n error code key. This field is not returned by the current query operation.</p>
+         * <p>The creation time in ISO 8601 format.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-10-15T03:37:11Z</p>
+         */
+        @NameInMap("CreateTime")
+        public String createTime;
+
+        /**
+         * <p>The error code returned when the mapping is inconsistent, in the format of an i18n error code key. This field is not returned by the current query operation.</p>
          * 
          * <strong>example:</strong>
          * <p>hdr.networkMapping.primaryNetworkNotExist</p>
@@ -99,7 +108,7 @@ public class DescribeNetworkMappingsResponseBody extends TeaModel {
         public String errorCode;
 
         /**
-         * <p>The parameters associated with the error code, in JSON string format, used to populate placeholders in the error message. This field is not returned by the current query operation.</p>
+         * <p>The parameters attached to the error code, in JSON string format, used to fill placeholders in the error message. This field is not returned by the current query operation.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;primaryNetworkName&quot;:&quot;vsw-A&quot;}</p>
@@ -198,6 +207,19 @@ public class DescribeNetworkMappingsResponseBody extends TeaModel {
         public String sitePairId;
 
         /**
+         * <p>The resource mapping type. Valid values:</p>
+         * <ul>
+         * <li>DR: Production to disaster recovery.</li>
+         * <li>DRILL: Production to drill.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>DR</p>
+         */
+        @NameInMap("SiteScopeType")
+        public String siteScopeType;
+
+        /**
          * <p>The mapping consistency status. Valid values:</p>
          * <ul>
          * <li>compliant: Consistent.</li>
@@ -211,9 +233,26 @@ public class DescribeNetworkMappingsResponseBody extends TeaModel {
         @NameInMap("Status")
         public String status;
 
+        /**
+         * <p>The associated zone mapping ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>zm-000000000001</p>
+         */
+        @NameInMap("ZoneMappingId")
+        public String zoneMappingId;
+
         public static DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping build(java.util.Map<String, ?> map) throws Exception {
             DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping self = new DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping();
             return TeaModel.build(map, self);
+        }
+
+        public DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping setCreateTime(String createTime) {
+            this.createTime = createTime;
+            return this;
+        }
+        public String getCreateTime() {
+            return this.createTime;
         }
 
         public DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping setErrorCode(String errorCode) {
@@ -312,12 +351,28 @@ public class DescribeNetworkMappingsResponseBody extends TeaModel {
             return this.sitePairId;
         }
 
+        public DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping setSiteScopeType(String siteScopeType) {
+            this.siteScopeType = siteScopeType;
+            return this;
+        }
+        public String getSiteScopeType() {
+            return this.siteScopeType;
+        }
+
         public DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping setStatus(String status) {
             this.status = status;
             return this;
         }
         public String getStatus() {
             return this.status;
+        }
+
+        public DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping setZoneMappingId(String zoneMappingId) {
+            this.zoneMappingId = zoneMappingId;
+            return this;
+        }
+        public String getZoneMappingId() {
+            return this.zoneMappingId;
         }
 
     }

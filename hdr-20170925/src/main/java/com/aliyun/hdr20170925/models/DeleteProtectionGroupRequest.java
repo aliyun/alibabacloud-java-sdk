@@ -14,6 +14,15 @@ public class DeleteProtectionGroupRequest extends TeaModel {
     @NameInMap("GroupId")
     public String groupId;
 
+    /**
+     * <p>The ID of the site pair.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>s-0000000000001</p>
+     */
+    @NameInMap("SitePairId")
+    public String sitePairId;
+
     public static DeleteProtectionGroupRequest build(java.util.Map<String, ?> map) throws Exception {
         DeleteProtectionGroupRequest self = new DeleteProtectionGroupRequest();
         return TeaModel.build(map, self);
@@ -25,6 +34,14 @@ public class DeleteProtectionGroupRequest extends TeaModel {
     }
     public String getGroupId() {
         return this.groupId;
+    }
+
+    public DeleteProtectionGroupRequest setSitePairId(String sitePairId) {
+        this.sitePairId = sitePairId;
+        return this;
+    }
+    public String getSitePairId() {
+        return this.sitePairId;
     }
 
 }
