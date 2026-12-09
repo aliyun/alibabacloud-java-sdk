@@ -57,7 +57,7 @@ public class GetClusterDataInformationResponseBody extends TeaModel {
          * <p>The mapping configuration of the cluster.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;_doc\&quot;:{\&quot;properties\&quot;:{\&quot;user\&quot;:{\&quot;properties\&quot;:{\&quot;last\&quot;:{\&quot;type\&quot;:\&quot;text\&quot;,...}}}}}}</p>
+         * <p>{&quot;_doc&quot;:{&quot;properties&quot;:{&quot;user&quot;:{&quot;properties&quot;:{&quot;last&quot;:{&quot;type&quot;:&quot;text&quot;,...}}}}}}</p>
          */
         @NameInMap("mapping")
         public String mapping;
@@ -66,7 +66,7 @@ public class GetClusterDataInformationResponseBody extends TeaModel {
          * <p>The settings configuration of the cluster.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\n  \&quot;index\&quot;: {\n    \&quot;replication\&quot;: {\n}.....}}</p>
+         * <p>{\n  &quot;index&quot;: {\n    &quot;replication&quot;: {\n}.....}}</p>
          */
         @NameInMap("settings")
         public String settings;

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetEmonMonitorDataResponseBody extends TeaModel {
     /**
-     * <p>The status code of the request.</p>
+     * <p>The request status code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -115,7 +115,7 @@ public class GetEmonMonitorDataResponseBody extends TeaModel {
         public Float integrity;
 
         /**
-         * <p>The timestamp when the request reaches the server. This parameter is used for troubleshooting.</p>
+         * <p>The timestamp when the request reaches the server. This is used for troubleshooting.</p>
          * 
          * <strong>example:</strong>
          * <p>1522127381471</p>
@@ -133,7 +133,7 @@ public class GetEmonMonitorDataResponseBody extends TeaModel {
         public String metric;
 
         /**
-         * <p>If the queries contain wildcards, the result includes multiple matched time series data records. The summary is the aggregation of the value sets of these time series at each time point based on the aggregator type provided in the query. Currently, only the avg aggregation method is supported.</p>
+         * <p>If the queries contain wildcards, the result includes multiple matched time series data records. The summary is the aggregation of the value sets of these time series at each time point based on the aggregator type provided in the query. Currently, only avg is supported for the aggregation method.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

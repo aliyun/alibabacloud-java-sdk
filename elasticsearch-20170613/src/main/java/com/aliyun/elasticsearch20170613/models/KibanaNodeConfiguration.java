@@ -8,13 +8,13 @@ public class KibanaNodeConfiguration extends TeaModel {
      * <p>The number of Kibana nodes.</p>
      * 
      * <strong>example:</strong>
-     * <p>2</p>
+     * <p>1</p>
      */
     @NameInMap("amount")
     public Long amount;
 
     /**
-     * <p>The storage space of the Kibana node. Unit: GB.</p>
+     * <p>The storage capacity of the Kibana node. Unit: GB.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>

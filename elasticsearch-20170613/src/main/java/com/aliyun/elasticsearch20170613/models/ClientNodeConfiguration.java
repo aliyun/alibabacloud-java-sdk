@@ -25,7 +25,7 @@ public class ClientNodeConfiguration extends TeaModel {
     public Long disk;
 
     /**
-     * <p>The storage type of the client node. Only cloud_efficiency (ultra cloud disk) is supported.</p>
+     * <p>The storage type of the client node. Only cloud_efficiency (ultra disk) is supported.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

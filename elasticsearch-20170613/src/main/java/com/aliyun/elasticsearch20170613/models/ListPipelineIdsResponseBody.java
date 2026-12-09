@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListPipelineIdsResponseBody extends TeaModel {
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>5FFD9ED4-C2EC-4E89-B22B-1ACB6FE1D***</p>
@@ -14,7 +14,7 @@ public class ListPipelineIdsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The list of results.</p>
+     * <p>The list of returned results.</p>
      */
     @NameInMap("Result")
     public java.util.List<ListPipelineIdsResponseBodyResult> result;

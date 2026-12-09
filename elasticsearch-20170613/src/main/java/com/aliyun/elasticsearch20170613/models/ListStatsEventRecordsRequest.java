@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListStatsEventRecordsRequest extends TeaModel {
     /**
-     * <p>The end time of the statistical window. The value is a UNIX timestamp in seconds. This parameter must be specified together with startTime and must be later than the start time.</p>
+     * <p>The end time of the statistical window. The value is a UNIX timestamp in seconds. This parameter must be used together with startTime and must be later than the start time.</p>
      * 
      * <strong>example:</strong>
      * <p>4600</p>
@@ -32,7 +32,7 @@ public class ListStatsEventRecordsRequest extends TeaModel {
     public String level;
 
     /**
-     * <p>The start time of the statistical window. The value is a UNIX timestamp in seconds. This parameter must be specified together with endTime.</p>
+     * <p>The start time of the statistical window. The value is a UNIX timestamp in seconds. This parameter must be used together with endTime.</p>
      * 
      * <strong>example:</strong>
      * <p>1000</p>

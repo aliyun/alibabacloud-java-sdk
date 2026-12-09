@@ -42,13 +42,13 @@ public class ListEventRecordsResponseBody extends TeaModel {
 
     public static class ListEventRecordsResponseBodyResultResultShowContentActionSuggest extends TeaModel {
         /**
-         * <p>The recommended actions.</p>
+         * <p>The operation suggestions.</p>
          */
         @NameInMap("suggestActions")
         public java.util.List<String> suggestActions;
 
         /**
-         * <p>The text of the recommended action.</p>
+         * <p>The text of the operation suggestion.</p>
          * 
          * <strong>example:</strong>
          * <p>“”</p>
@@ -57,7 +57,7 @@ public class ListEventRecordsResponseBody extends TeaModel {
         public String suggestText;
 
         /**
-         * <p>The type of the recommended action.</p>
+         * <p>The type of the operation suggestion.</p>
          * 
          * <strong>example:</strong>
          * <p>promptText</p>
@@ -98,7 +98,7 @@ public class ListEventRecordsResponseBody extends TeaModel {
 
     public static class ListEventRecordsResponseBodyResultResultShowContent extends TeaModel {
         /**
-         * <p>The recommended actions.</p>
+         * <p>The operation suggestions.</p>
          */
         @NameInMap("actionSuggest")
         public ListEventRecordsResponseBodyResultResultShowContentActionSuggest actionSuggest;
@@ -131,7 +131,7 @@ public class ListEventRecordsResponseBody extends TeaModel {
         public String eventTime;
 
         /**
-         * <p>The end time of the O&amp;M execution for the event. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The end time of the event O&amp;M execution. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-05-08 18:41:01</p>
@@ -140,7 +140,7 @@ public class ListEventRecordsResponseBody extends TeaModel {
         public String executeFinishTime;
 
         /**
-         * <p>The start time of the O&amp;M execution for the event. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The start time of the event O&amp;M execution. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-05-08 18:31:00</p>
@@ -239,7 +239,7 @@ public class ListEventRecordsResponseBody extends TeaModel {
 
     public static class ListEventRecordsResponseBodyResultResult extends TeaModel {
         /**
-         * <p>Indicates whether automatic alerting is triggered.</p>
+         * <p>Indicates whether automatic alerting is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -302,7 +302,7 @@ public class ListEventRecordsResponseBody extends TeaModel {
         public String scheduleExecuteTime;
 
         /**
-         * <p>The scheduled end time of the execution. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The scheduled end time. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-05-08 18:41:01</p>
@@ -448,7 +448,7 @@ public class ListEventRecordsResponseBody extends TeaModel {
 
     public static class ListEventRecordsResponseBodyResult extends TeaModel {
         /**
-         * <p>The response content.</p>
+         * <p>The returned content.</p>
          */
         @NameInMap("result")
         public java.util.List<ListEventRecordsResponseBodyResultResult> result;

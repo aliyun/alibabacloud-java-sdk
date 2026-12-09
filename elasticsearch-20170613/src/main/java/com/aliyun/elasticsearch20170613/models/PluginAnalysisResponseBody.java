@@ -14,7 +14,7 @@ public class PluginAnalysisResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The returned result.</p>
+     * <p>The result.</p>
      */
     @NameInMap("Result")
     public java.util.List<PluginAnalysisResponseBodyResult> result;

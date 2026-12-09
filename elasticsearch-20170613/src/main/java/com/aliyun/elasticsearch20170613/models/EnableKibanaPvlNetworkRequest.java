@@ -14,7 +14,7 @@ public class EnableKibanaPvlNetworkRequest extends TeaModel {
     public String endpointName;
 
     /**
-     * <p>Specifies whether to use a managed security group. If you use a managed security group, you do not need to specify the securityGroups parameter, and the system automatically creates a managed security group for you.</p>
+     * <p>Specifies whether to use a managed security group. If you use a managed security group, you do not need to configure the securityGroups parameter, and the system automatically creates a managed security group for you.</p>
      */
     @NameInMap("managedSecurityGroup")
     public Boolean managedSecurityGroup;
@@ -32,7 +32,7 @@ public class EnableKibanaPvlNetworkRequest extends TeaModel {
     public java.util.List<EnableKibanaPvlNetworkRequestVSwitchIdsZone> vSwitchIdsZone;
 
     /**
-     * <p>The VPC instance ID.</p>
+     * <p>The VPC-connected instance ID.</p>
      * 
      * <strong>example:</strong>
      * <p>vpc-bp19ip2ocyv24w0e2****</p>
@@ -44,7 +44,7 @@ public class EnableKibanaPvlNetworkRequest extends TeaModel {
      * <p>The client token that is used to ensure the idempotence of the request.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxxxx</p>
+     * <p>12345678-1234-4321-8765-123456789abc</p>
      */
     @NameInMap("clientToken")
     public String clientToken;
@@ -104,7 +104,7 @@ public class EnableKibanaPvlNetworkRequest extends TeaModel {
 
     public static class EnableKibanaPvlNetworkRequestVSwitchIdsZone extends TeaModel {
         /**
-         * <p>The vSwitch ID.</p>
+         * <p>The ID of the vSwitch.</p>
          * 
          * <strong>example:</strong>
          * <p>vsw-bp194pz9iezj6h1n5****</p>
@@ -113,7 +113,7 @@ public class EnableKibanaPvlNetworkRequest extends TeaModel {
         public String vswitchId;
 
         /**
-         * <p>The zone ID.</p>
+         * <p>The ID of the zone.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou-h</p>

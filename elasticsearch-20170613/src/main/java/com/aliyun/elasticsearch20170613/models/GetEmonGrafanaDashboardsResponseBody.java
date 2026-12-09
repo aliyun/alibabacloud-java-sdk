@@ -34,8 +34,8 @@ public class GetEmonGrafanaDashboardsResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the list of Grafana dashboards is successfully retrieved. Valid values:</p>
      * <ul>
-     * <li>true: The retrieval succeeded.</li>
-     * <li>false: The retrieval failed.</li>
+     * <li>true: Succeeded.</li>
+     * <li>false: Failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

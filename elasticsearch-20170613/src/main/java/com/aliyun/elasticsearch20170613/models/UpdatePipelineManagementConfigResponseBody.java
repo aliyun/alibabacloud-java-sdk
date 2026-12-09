@@ -16,8 +16,8 @@ public class UpdatePipelineManagementConfigResponseBody extends TeaModel {
     /**
      * <p>The return result. Valid values:</p>
      * <ul>
-     * <li>true: The update succeeded.</li>
-     * <li>false: The update failed.</li>
+     * <li>true: Update succeeded.</li>
+     * <li>false: Update failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

@@ -14,10 +14,10 @@ public class InvokeEsRequestResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The response content returned as-is from ES. The structure is determined by the ES API being called.</p>
+     * <p>The response content returned as-is by Elasticsearch. The structure is determined by the called Elasticsearch API operation.</p>
      * 
      * <strong>example:</strong>
-     * <p>{&quot;esResult&quot;:{&quot;took&quot;:5,&quot;timed_out&quot;:false,&quot;hits&quot;:{&quot;total&quot;:{&quot;value&quot;:1,&quot;relation&quot;:&quot;eq&quot;},&quot;max_score&quot;:1.0,&quot;hits&quot;:[{&quot;_index&quot;:&quot;my-index&quot;,&quot;_id&quot;:&quot;1&quot;,&quot;_score&quot;:1.0,&quot;_source&quot;:{&quot;title&quot;:&quot;Wireless Bluetooth Headphones&quot;}}]}}}</p>
+     * <p>{&quot;esResult&quot;:{&quot;took&quot;:5,&quot;timed_out&quot;:false,&quot;hits&quot;:{&quot;total&quot;:{&quot;value&quot;:1,&quot;relation&quot;:&quot;eq&quot;},&quot;max_score&quot;:1.0,&quot;hits&quot;:[{&quot;_index&quot;:&quot;my-index&quot;,&quot;_id&quot;:&quot;1&quot;,&quot;_score&quot;:1.0,&quot;_source&quot;:{&quot;title&quot;:&quot;Wireless Bluetooth headphones&quot;}}]}}}</p>
      */
     @NameInMap("Result")
     public Object result;

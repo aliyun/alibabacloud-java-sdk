@@ -14,7 +14,7 @@ public class InstallUserPluginsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The list of custom user plugins submitted for installation.</p>
+     * <p>The list of user-defined custom plugins submitted for installation.</p>
      */
     @NameInMap("Result")
     public java.util.List<String> result;

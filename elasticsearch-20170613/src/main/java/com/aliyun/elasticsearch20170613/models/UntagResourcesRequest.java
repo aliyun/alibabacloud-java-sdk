@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UntagResourcesRequest extends TeaModel {
     /**
-     * <p>Specifies whether to delete all tags. Default value: <strong>false</strong>. This parameter is valid only when <strong>TagKeys</strong> is empty.</p>
+     * <p>Specifies whether to delete all tags. Default value: <strong>false</strong>. This parameter takes effect only when <strong>TagKeys</strong> is empty.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -14,7 +14,7 @@ public class UntagResourcesRequest extends TeaModel {
     public Boolean all;
 
     /**
-     * <p>The list of resources from which you want to delete tags.</p>
+     * <p>The list of resources to delete.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;es-cn-09k1rocex0006****&quot;,&quot;es-cn-oew1rgiev0009****&quot;]</p>
@@ -32,7 +32,7 @@ public class UntagResourcesRequest extends TeaModel {
     public String resourceType;
 
     /**
-     * <p>The list of tag keys to delete. A maximum of 20 items can be specified.</p>
+     * <p>The list of tags to delete. You can specify up to 20 tags.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;tagKey1&quot;,&quot;tagKey2&quot;]</p>
@@ -40,6 +40,12 @@ public class UntagResourcesRequest extends TeaModel {
     @NameInMap("TagKeys")
     public String tagKeys;
 
+    /**
+     * <p>This operation uses the ResourceIds, ResourceType, TagKeys, and All query parameters to delete tags. You do not need to specify the body parameter.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>test-body-1202a</p>
+     */
     @NameInMap("body")
     public String body;
 

@@ -78,7 +78,7 @@ public class ListLogstashPluginsResponseBody extends TeaModel {
         public String specificationUrl;
 
         /**
-         * <p>Creation status of the plugin. Valid values:</p>
+         * <p>The plugin status. Valid values:</p>
          * <ul>
          * <li>INSTALLED: Installed.</li>
          * <li>UNINSTALLED: Not installed.</li>

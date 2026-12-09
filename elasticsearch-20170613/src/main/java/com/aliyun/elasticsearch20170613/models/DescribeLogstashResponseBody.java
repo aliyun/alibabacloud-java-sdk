@@ -86,8 +86,8 @@ public class DescribeLogstashResponseBody extends TeaModel {
         /**
          * <p>The status of the zone. Valid values:</p>
          * <ul>
-         * <li>ISOLATION: Offline.</li>
-         * <li>NORMAL: Normal.</li>
+         * <li>ISOLATION: The zone is offline.</li>
+         * <li>NORMAL: The zone is running normally.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -189,7 +189,7 @@ public class DescribeLogstashResponseBody extends TeaModel {
 
     public static class DescribeLogstashResponseBodyResultNetworkConfig extends TeaModel {
         /**
-         * <p>The network type. Only VPC is supported.</p>
+         * <p>The network type. Currently, only VPC is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>vpc</p>
@@ -274,10 +274,10 @@ public class DescribeLogstashResponseBody extends TeaModel {
         public Integer disk;
 
         /**
-         * <p>Specifies whether cloud disk encryption is used. Valid values:</p>
+         * <p>Specifies whether cloud disk encryption is enabled. Valid values:</p>
          * <ul>
-         * <li>true: Yes.</li>
-         * <li>false: No.</li>
+         * <li>true: Enabled.</li>
+         * <li>false: Disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -345,7 +345,7 @@ public class DescribeLogstashResponseBody extends TeaModel {
 
     public static class DescribeLogstashResponseBodyResult extends TeaModel {
         /**
-         * <p>The extended configurations of the Logstash instance.</p>
+         * <p>The list of extended configurations for the Logstash instance.</p>
          */
         @NameInMap("ExtendConfigs")
         public java.util.List<java.util.Map<String, ?>> extendConfigs;
@@ -446,8 +446,8 @@ public class DescribeLogstashResponseBody extends TeaModel {
         /**
          * <p>The billing method of the instance. Valid values:</p>
          * <ul>
-         * <li>prepaid: Subscription.</li>
-         * <li>postpaid: Pay-as-you-go.</li>
+         * <li>prepaid: subscription</li>
+         * <li>postpaid: pay-as-you-go</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -459,10 +459,10 @@ public class DescribeLogstashResponseBody extends TeaModel {
         /**
          * <p>The status of the instance. Valid values:</p>
          * <ul>
-         * <li>active: Normal.</li>
-         * <li>activating: Activating.</li>
-         * <li>inactive: Frozen.</li>
-         * <li>invalid: Invalid.</li>
+         * <li>active: The instance is running normally.</li>
+         * <li>activating: The instance is being activated.</li>
+         * <li>inactive: The instance is frozen.</li>
+         * <li>invalid: The instance is invalid.</li>
          * </ul>
          * 
          * <strong>example:</strong>

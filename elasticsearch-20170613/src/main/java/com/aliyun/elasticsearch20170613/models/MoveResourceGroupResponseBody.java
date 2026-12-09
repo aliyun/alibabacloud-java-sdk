@@ -14,7 +14,7 @@ public class MoveResourceGroupResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The result.</p>
+     * <p>The returned result.</p>
      */
     @NameInMap("Result")
     public MoveResourceGroupResponseBodyResult result;
@@ -75,9 +75,9 @@ public class MoveResourceGroupResponseBody extends TeaModel {
         /**
          * <p>The dictionary type. Valid values:</p>
          * <ul>
-         * <li>STOP: Stopword dictionary.</li>
-         * <li>MAIN: Main dictionary.</li>
-         * <li>SYNONYMS: Synonym dictionary.</li>
+         * <li>STOP: stopword dictionary.</li>
+         * <li>MAIN: main dictionary.</li>
+         * <li>SYNONYMS: synonym dictionary.</li>
          * <li>ALI_WS: Alibaba Cloud dictionary.</li>
          * </ul>
          * 
@@ -448,9 +448,9 @@ public class MoveResourceGroupResponseBody extends TeaModel {
         /**
          * <p>The dictionary type. Valid values:</p>
          * <ul>
-         * <li>STOP: Stopword dictionary.</li>
-         * <li>MAIN: Main dictionary.</li>
-         * <li>SYNONYMS: Synonym dictionary.</li>
+         * <li>STOP: stopword dictionary.</li>
+         * <li>MAIN: main dictionary.</li>
+         * <li>SYNONYMS: synonym dictionary.</li>
          * <li>ALI_WS: Alibaba Cloud dictionary.</li>
          * </ul>
          * 
@@ -501,7 +501,7 @@ public class MoveResourceGroupResponseBody extends TeaModel {
 
     public static class MoveResourceGroupResponseBodyResult extends TeaModel {
         /**
-         * <p>The time when the instance was created. The time follows the YYYY-MM-DDTHH:mm:ss.SSSZ format, where Z indicates UTC.</p>
+         * <p>The time when the instance was created. The time follows the YYYY-MM-DDTHH:mm:ss.SSSZ format. The trailing Z indicates UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-07-06T10:18:48.662Z</p>
@@ -597,7 +597,7 @@ public class MoveResourceGroupResponseBody extends TeaModel {
         public Integer nodeAmount;
 
         /**
-         * <p>The data node configurations.</p>
+         * <p>The configurations of data nodes.</p>
          */
         @NameInMap("nodeSpec")
         public MoveResourceGroupResponseBodyResultNodeSpec nodeSpec;
@@ -605,8 +605,8 @@ public class MoveResourceGroupResponseBody extends TeaModel {
         /**
          * <p>The billing method of the instance. Valid values:</p>
          * <ul>
-         * <li>prepaid: Subscription.</li>
-         * <li>postpaid: Pay-as-you-go.</li>
+         * <li>prepaid: subscription.</li>
+         * <li>postpaid: pay-as-you-go.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -655,7 +655,7 @@ public class MoveResourceGroupResponseBody extends TeaModel {
         public java.util.List<MoveResourceGroupResponseBodyResultSynonymsDicts> synonymsDicts;
 
         /**
-         * <p>The time when the instance was last updated. The time follows the YYYY-MM-DDTHH:mm:ss.SSSZ format, where Z indicates UTC.</p>
+         * <p>The time when the instance was last updated. The time follows the YYYY-MM-DDTHH:mm:ss.SSSZ format. The trailing Z indicates UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2018-07-18T10:10:04.484Z</p>

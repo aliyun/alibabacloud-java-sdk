@@ -230,7 +230,7 @@ public class ListLogstashResponseBody extends TeaModel {
         public String diskType;
 
         /**
-         * <p>The instance type.</p>
+         * <p>The node specifications.</p>
          * 
          * <strong>example:</strong>
          * <p>logstash.n4.small</p>

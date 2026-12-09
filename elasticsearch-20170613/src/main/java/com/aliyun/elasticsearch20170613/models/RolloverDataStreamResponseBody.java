@@ -16,9 +16,9 @@ public class RolloverDataStreamResponseBody extends TeaModel {
     /**
      * <p>The returned result. Valid values:</p>
      * <ul>
-     * <li><p>true: The rollover was successful.</p>
+     * <li><p>true: The roll-over succeeded.</p>
      * </li>
-     * <li><p>false: The rollover failed.</p>
+     * <li><p>false: The roll-over failed.</p>
      * </li>
      * </ul>
      * 

@@ -14,7 +14,7 @@ public class GetTransferableNodesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The returned results.</p>
+     * <p>The returned result.</p>
      */
     @NameInMap("Result")
     public java.util.List<GetTransferableNodesResponseBodyResult> result;

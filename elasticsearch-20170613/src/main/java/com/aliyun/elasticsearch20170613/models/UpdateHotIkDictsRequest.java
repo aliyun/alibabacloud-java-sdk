@@ -8,7 +8,7 @@ public class UpdateHotIkDictsRequest extends TeaModel {
      * <p>RequestBody</p>
      * 
      * <strong>example:</strong>
-     * <p>请参见RequestBody中的示例</p>
+     * <p>Refer to the example in RequestBody.</p>
      */
     @NameInMap("body")
     public String body;

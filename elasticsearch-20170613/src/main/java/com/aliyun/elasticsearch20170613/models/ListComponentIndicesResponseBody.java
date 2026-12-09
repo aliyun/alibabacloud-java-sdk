@@ -81,7 +81,7 @@ public class ListComponentIndicesResponseBody extends TeaModel {
 
     public static class ListComponentIndicesResponseBodyResultContentTemplateSettingsIndexLifecycle extends TeaModel {
         /**
-         * <p>The Policy Name of the lifecycle epoch.</p>
+         * <p>The name of the lifecycle policy.</p>
          * 
          * <strong>example:</strong>
          * <p>synthetics</p>

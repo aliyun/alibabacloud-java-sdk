@@ -5,7 +5,10 @@ import com.aliyun.tea.*;
 
 public class UninstallLogstashPluginResponseBody extends TeaModel {
     /**
-     * <p>The response headers returned by this call.</p>
+     * <p>The response headers for this call.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{}</p>
      */
     @NameInMap("Headers")
     public java.util.Map<String, ?> headers;
@@ -20,7 +23,7 @@ public class UninstallLogstashPluginResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The names of the Logstash plugins uninstalled by this request.</p>
+     * <p>The list of names of the Logstash plugins uninstalled in this request.</p>
      */
     @NameInMap("Result")
     public java.util.List<String> result;

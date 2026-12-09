@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class InstallUserPluginsRequest extends TeaModel {
     /**
-     * <p>The list of custom plugins.</p>
+     * <p>The list of custom plugins to install.</p>
      * 
      * <strong>example:</strong>
      * <p>[
@@ -23,7 +23,7 @@ public class InstallUserPluginsRequest extends TeaModel {
     public String body;
 
     /**
-     * <p>Specifies whether to forcibly install custom user plugins. Default value: false. Instances with the legacy architecture do not support forced installation.</p>
+     * <p>Specifies whether to forcibly install the user-defined custom plugin. Default value: false. Instances with the legacy architecture do not support forced installation.</p>
      */
     @NameInMap("force")
     public Boolean force;

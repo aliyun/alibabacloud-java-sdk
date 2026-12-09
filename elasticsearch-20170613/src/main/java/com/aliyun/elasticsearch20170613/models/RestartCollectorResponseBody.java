@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RestartCollectorResponseBody extends TeaModel {
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>84B4038A-AF38-4BF4-9FAD-EA92A4FFF00A</p>
@@ -14,9 +14,9 @@ public class RestartCollectorResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The returned result. Valid values:</p>
+     * <p>The return result. Valid values:</p>
      * <ul>
-     * <li>true: The restart was successful.</li>
+     * <li>true: The restart succeeded.</li>
      * <li>false: The restart failed.</li>
      * </ul>
      * 

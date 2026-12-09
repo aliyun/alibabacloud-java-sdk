@@ -62,7 +62,7 @@ public class UpdateHotIkDictsResponseBody extends TeaModel {
         /**
          * <p>The source type of the dictionary file. Valid values:</p>
          * <ul>
-         * <li>OSS: uses OSS open storage.</li>
+         * <li>OSS: uses OSS object storage.</li>
          * <li>ORIGIN: retains the previously uploaded dictionary.</li>
          * </ul>
          * 

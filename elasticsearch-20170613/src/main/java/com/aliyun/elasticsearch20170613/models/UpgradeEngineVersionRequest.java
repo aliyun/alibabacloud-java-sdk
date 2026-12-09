@@ -5,16 +5,25 @@ import com.aliyun.tea.*;
 
 public class UpgradeEngineVersionRequest extends TeaModel {
     /**
-     * <p>The list of plug-in configurations to install or uninstall during the version upgrade.</p>
+     * <p>The list of plug-in configurations to be installed or uninstalled during the version upgrade.</p>
      */
     @NameInMap("plugins")
     public java.util.List<UpgradeEngineVersionRequestPlugins> plugins;
 
     /**
+     * <p>Specifies whether to skip the snapshot backup check. This parameter takes effect only for the current upgrade.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
+    @NameInMap("skipSnapshotCheck")
+    public Boolean skipSnapshotCheck;
+
+    /**
      * <p>The upgrade type. Valid values:</p>
      * <ul>
-     * <li>engineVersion: Major engine version upgrade. This is the default value.</li>
-     * <li>aliVersion: Kernel version upgrade.</li>
+     * <li>engineVersion: major engine version upgrade. This is the default value.</li>
+     * <li>aliVersion: kernel version upgrade.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -33,7 +42,7 @@ public class UpgradeEngineVersionRequest extends TeaModel {
     public String version;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can generate the token on the client side. The token must be unique across different requests and can be up to 64 ASCII characters in length.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>5A2CFF0E-5718-45B5-9D4D-70B3FF****</p>
@@ -44,11 +53,11 @@ public class UpgradeEngineVersionRequest extends TeaModel {
     /**
      * <p>Specifies whether to perform a pre-upgrade check. Valid values:</p>
      * <ul>
-     * <li>true: Performs the check.</li>
-     * <li>false: Does not perform the check. This is the default value.</li>
+     * <li>true: performs a check.</li>
+     * <li>false: does not perform a check. This is the default value.</li>
      * </ul>
      * <blockquote>
-     * <p>Warning:  The version upgrade check includes checks on the cluster YML file, plug-in configurations, cluster status, indexes, and resources. Perform a pre-upgrade check before the upgrade to prevent upgrade issues.</p>
+     * <p>Warning:  A version upgrade check involves the cluster YML file, plug-in configurations, cluster status, indexes, and resources. Perform a pre-upgrade check before the upgrade to avoid upgrade issues.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -60,9 +69,9 @@ public class UpgradeEngineVersionRequest extends TeaModel {
     /**
      * <p>The update strategy. Valid values:</p>
      * <ul>
-     * <li>blue_green: Blue-green deployment.</li>
-     * <li>normal: In-place update.</li>
-     * <li>intelligent: Intelligent update.</li>
+     * <li>blue_green: blue-green deployment.</li>
+     * <li>normal: in-place update.</li>
+     * <li>intelligent: intelligent update.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -82,6 +91,14 @@ public class UpgradeEngineVersionRequest extends TeaModel {
     }
     public java.util.List<UpgradeEngineVersionRequestPlugins> getPlugins() {
         return this.plugins;
+    }
+
+    public UpgradeEngineVersionRequest setSkipSnapshotCheck(Boolean skipSnapshotCheck) {
+        this.skipSnapshotCheck = skipSnapshotCheck;
+        return this;
+    }
+    public Boolean getSkipSnapshotCheck() {
+        return this.skipSnapshotCheck;
     }
 
     public UpgradeEngineVersionRequest setType(String type) {
@@ -126,10 +143,10 @@ public class UpgradeEngineVersionRequest extends TeaModel {
 
     public static class UpgradeEngineVersionRequestPlugins extends TeaModel {
         /**
-         * <p>Specifies whether to install or uninstall the plug-in. Valid values:</p>
+         * <p>Specifies whether to install the plug-in. Valid values:</p>
          * <ul>
-         * <li>true: Installs the plug-in.</li>
-         * <li>false: Uninstalls the plug-in.</li>
+         * <li>true: installs the plug-in.</li>
+         * <li>false: uninstalls the plug-in.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -140,12 +157,18 @@ public class UpgradeEngineVersionRequest extends TeaModel {
 
         /**
          * <p>The file version of the plug-in. For more information, see the response of ListUserPlugin.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CAEQaRiBgIDI2tie6hkiIGIwM2I3MjZmNjk3YzR***</p>
          */
         @NameInMap("fileVersion")
         public String fileVersion;
 
         /**
          * <p>The name of the plug-in.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>dynamic-name</p>
          */
         @NameInMap("name")
         public String name;

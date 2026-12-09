@@ -14,7 +14,7 @@ public class UpdateLogstashChargeTypeResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The return result. Valid values:</p>
+     * <p>The result. Valid values:</p>
      * <ul>
      * <li>true: The conversion succeeded.</li>
      * <li>false: The conversion failed.</li>

@@ -934,7 +934,7 @@ public class Elasticsearch extends TeaModel {
 
     public static class ElasticsearchAdvancedSetting extends TeaModel {
         /**
-         * <p>GC垃圾回收器名称。支持CMS和G1。</p>
+         * <p>The name of the garbage collector (GC). Valid values: CMS and G1.</p>
          * 
          * <strong>example:</strong>
          * <p>CMS</p>

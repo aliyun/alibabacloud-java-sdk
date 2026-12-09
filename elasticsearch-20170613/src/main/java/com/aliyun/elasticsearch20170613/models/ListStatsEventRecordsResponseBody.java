@@ -14,7 +14,7 @@ public class ListStatsEventRecordsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The returned result.</p>
+     * <p>The returned results.</p>
      */
     @NameInMap("Result")
     public ListStatsEventRecordsResponseBodyResult result;
@@ -118,7 +118,7 @@ public class ListStatsEventRecordsResponseBody extends TeaModel {
 
     public static class ListStatsEventRecordsResponseBodyResult extends TeaModel {
         /**
-         * <p>The returned result.</p>
+         * <p>The returned results.</p>
          */
         @NameInMap("result")
         public java.util.List<ListStatsEventRecordsResponseBodyResultResult> result;

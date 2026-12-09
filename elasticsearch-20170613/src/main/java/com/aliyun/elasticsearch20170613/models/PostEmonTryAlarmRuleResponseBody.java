@@ -32,7 +32,11 @@ public class PostEmonTryAlarmRuleResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the alert message was sent successfully. Valid values: true (sent successfully) and false (failed to send).</p>
+     * <p>Indicates whether the alert message was sent successfully. Valid values:</p>
+     * <ul>
+     * <li>true: The message was sent successfully.</li>
+     * <li>false: The message failed to be sent.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>true</p>

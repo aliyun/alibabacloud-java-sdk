@@ -29,7 +29,7 @@ public class ListInstanceHistoryEventsShrinkRequest extends TeaModel {
     public String eventCreateStartTime;
 
     /**
-     * <p>The lifecycle status object of the event.</p>
+     * <p>The lifecycle status of the event.</p>
      */
     @NameInMap("eventCycleStatus")
     public String eventCycleStatusShrink;
@@ -237,10 +237,10 @@ public class ListInstanceHistoryEventsShrinkRequest extends TeaModel {
 
     public static class ListInstanceHistoryEventsShrinkRequestBody extends TeaModel {
         /**
-         * <p>Specifies whether to sort the results in descending order. Valid values:</p>
+         * <p>Specifies whether to sort in descending order. Valid values:</p>
          * <ul>
-         * <li>true: Sorts the results in descending order. This is the default value.</li>
-         * <li>false: Sorts the results in ascending order.</li>
+         * <li>true (default): yes</li>
+         * <li>false: no</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -250,15 +250,15 @@ public class ListInstanceHistoryEventsShrinkRequest extends TeaModel {
         public Boolean desc;
 
         /**
-         * <p>The field by which to sort the returned results. Valid values:</p>
+         * <p>The sort field for the returned results. Valid values:</p>
          * <ul>
-         * <li>event_time: the creation time of the event</li>
-         * <li>event_execute_start_time: the execution time of the event</li>
-         * <li>event_execute_finish_time: the completion time of the event</li>
+         * <li>eventCreateTime: the event creation time</li>
+         * <li>eventExecuteTime: the event execution time</li>
+         * <li>eventFinishTime: the event completion time</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>event_time</p>
+         * <p>eventCreateTime</p>
          */
         @NameInMap("sortField")
         public String sortField;

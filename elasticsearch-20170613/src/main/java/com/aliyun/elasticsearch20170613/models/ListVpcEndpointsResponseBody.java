@@ -14,7 +14,7 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The endpoint information.</p>
+     * <p>The endpoint details.</p>
      */
     @NameInMap("Result")
     public java.util.List<ListVpcEndpointsResponseBodyResult> result;
@@ -56,7 +56,7 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
          * </li>
          * <li><p>Deleting: Deleting.</p>
          * </li>
-         * <li><p>ServiceDeleted: The service corresponding to the endpoint is deleted.</p>
+         * <li><p>ServiceDeleted: The endpoint service associated with the endpoint is deleted.</p>
          * </li>
          * </ul>
          * 
@@ -67,7 +67,7 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
         public String connectionStatus;
 
         /**
-         * <p>The time when the endpoint was created. The time is in UTC and follows the ISO 8601 standard.</p>
+         * <p>The time when the endpoint was created. The time is displayed in UTC and follows the ISO 8601 standard.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-07-22T01:19:24Z</p>
@@ -120,13 +120,13 @@ public class ListVpcEndpointsResponseBody extends TeaModel {
         /**
          * <p>The status of the endpoint. Valid values:</p>
          * <ul>
-         * <li><p>Creating: The endpoint is being created.</p>
+         * <li><p>Creating: Creating.</p>
          * </li>
-         * <li><p>Active: The endpoint is available.</p>
+         * <li><p>Active: Active.</p>
          * </li>
-         * <li><p>Pending: The endpoint is being modified.</p>
+         * <li><p>Pending: Modifying.</p>
          * </li>
-         * <li><p>Deleting: The endpoint is being deleted.</p>
+         * <li><p>Deleting: Deleting.</p>
          * </li>
          * </ul>
          * 

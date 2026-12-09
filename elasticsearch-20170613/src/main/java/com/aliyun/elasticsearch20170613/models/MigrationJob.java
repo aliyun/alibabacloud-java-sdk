@@ -6,6 +6,9 @@ import com.aliyun.tea.*;
 public class MigrationJob extends TeaModel {
     /**
      * <p>currentState</p>
+     * 
+     * <strong>example:</strong>
+     * <p>FINAL</p>
      */
     @NameInMap("currentState")
     public String currentState;
@@ -24,18 +27,27 @@ public class MigrationJob extends TeaModel {
 
     /**
      * <p>endTime</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1767229200000</p>
      */
     @NameInMap("endTime")
     public Long endTime;
 
     /**
      * <p>migrationJobId</p>
+     * 
+     * <strong>example:</strong>
+     * <p>mj-cn-1234567890abc****</p>
      */
     @NameInMap("migrationJobId")
     public String migrationJobId;
 
     /**
      * <p>phase</p>
+     * 
+     * <strong>example:</strong>
+     * <p>FINISH</p>
      */
     @NameInMap("phase")
     public String phase;
@@ -48,6 +60,9 @@ public class MigrationJob extends TeaModel {
 
     /**
      * <p>startTime</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1767225600000</p>
      */
     @NameInMap("startTime")
     public Long startTime;
@@ -66,6 +81,9 @@ public class MigrationJob extends TeaModel {
 
     /**
      * <p>updateTime</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1767229200000</p>
      */
     @NameInMap("updateTime")
     public Long updateTime;
@@ -166,12 +184,18 @@ public class MigrationJob extends TeaModel {
     public static class MigrationJobSourceCluster extends TeaModel {
         /**
          * <p>instanceId</p>
+         * 
+         * <strong>example:</strong>
+         * <p>es-cn-1234567890abc****</p>
          */
         @NameInMap("instanceId")
         public String instanceId;
 
         /**
          * <p>type</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CloudInstance</p>
          */
         @NameInMap("type")
         public String type;
@@ -202,6 +226,9 @@ public class MigrationJob extends TeaModel {
     public static class MigrationJobStatusResult extends TeaModel {
         /**
          * <p>code</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SOURCE_XPACK_CHECK</p>
          */
         @NameInMap("code")
         public String code;
@@ -238,12 +265,18 @@ public class MigrationJob extends TeaModel {
     public static class MigrationJobTargetCluster extends TeaModel {
         /**
          * <p>type</p>
+         * 
+         * <strong>example:</strong>
+         * <p>es-cn-2345678901bcd****</p>
          */
         @NameInMap("instanceId")
         public String instanceId;
 
         /**
          * <p>type</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CloudInstance</p>
          */
         @NameInMap("type")
         public String type;

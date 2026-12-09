@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListInstanceRequest extends TeaModel {
     /**
-     * <p>The instance name. Fuzzy search is supported. For example, if you search for <strong>abc</strong>, instances such as <strong>abc</strong>, <strong>abcde</strong>, <strong>xyabc</strong>, and <strong>xabcy</strong> may be returned.</p>
+     * <p>The instance name. Fuzzy match is supported. For example, if you search for <strong>abc</strong>, instances named <strong>abc</strong>, <strong>abcde</strong>, <strong>xyabc</strong>, and <strong>xabcy</strong> may be returned.</p>
      * 
      * <strong>example:</strong>
      * <p>aliyunes_test1</p>
@@ -49,7 +49,7 @@ public class ListInstanceRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The page number of the instance list. Minimum value: <strong>1</strong>. Default value: <strong>1</strong>.</p>
+     * <p>The page number. Starting value: <strong>1</strong>. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -82,7 +82,7 @@ public class ListInstanceRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The paging Settings for the number of entries per page in a paged query. Maximum value: <strong>100</strong>. Default value: <strong>10</strong>.</p>
+     * <p>The number of entries per page. Maximum value: <strong>100</strong>. Default value: <strong>10</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -91,7 +91,7 @@ public class ListInstanceRequest extends TeaModel {
     public Integer size;
 
     /**
-     * <p>The instance status used for filtering. Valid values: active, activating, inactive, invalid, and unknown.</p>
+     * <p>The instance status. Valid values: active, activating, inactive, invalid, and unknown.</p>
      * 
      * <strong>example:</strong>
      * <p>active</p>
@@ -100,7 +100,7 @@ public class ListInstanceRequest extends TeaModel {
     public String status;
 
     /**
-     * <p>The instance tags.</p>
+     * <p>The instance labels.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;tagKey&quot;:&quot;key1&quot;,&quot;tagValue&quot;:&quot;value1&quot;}]</p>
@@ -118,7 +118,7 @@ public class ListInstanceRequest extends TeaModel {
     public String vpcId;
 
     /**
-     * <p>The ID of the zone to which the instance belongs.</p>
+     * <p>The ID of the zone where the instance resides.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou-i</p>

@@ -8,7 +8,7 @@ public class ListUserPluginResponseBody extends TeaModel {
      * <p>The response headers.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;totalCount\&quot;: 1, \&quot;X-Total-Count\&quot;: 1}</p>
+     * <p>{&quot;totalCount&quot;:1,&quot;X-Total-Count&quot;:1}</p>
      */
     @NameInMap("Headers")
     public java.util.Map<String, ?> headers;
@@ -59,7 +59,7 @@ public class ListUserPluginResponseBody extends TeaModel {
 
     public static class ListUserPluginResponseBodyResultBingoPlugins extends TeaModel {
         /**
-         * <p>The plug-in description.</p>
+         * <p>The plugin description.</p>
          * 
          * <strong>example:</strong>
          * <p>The plugin***</p>
@@ -68,7 +68,7 @@ public class ListUserPluginResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The Elasticsearch version of the plug-in.</p>
+         * <p>The Elasticsearch version of the plugin.</p>
          * 
          * <strong>example:</strong>
          * <p>8.17.0</p>
@@ -77,7 +77,7 @@ public class ListUserPluginResponseBody extends TeaModel {
         public String elasticsearchVersion;
 
         /**
-         * <p>The unique identifier of the plug-in.</p>
+         * <p>The unique identifier of the plugin.</p>
          * 
          * <strong>example:</strong>
          * <p>CAEQaRiBgIDI2tie6hkiIGIwM2I3MjZmNjk3YzR***</p>
@@ -86,7 +86,7 @@ public class ListUserPluginResponseBody extends TeaModel {
         public String fileVersion;
 
         /**
-         * <p>The plug-in name.</p>
+         * <p>The plugin name.</p>
          * 
          * <strong>example:</strong>
          * <p>dynamic-name</p>
@@ -95,10 +95,10 @@ public class ListUserPluginResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The plug-in source. Valid values:</p>
+         * <p>The source of the plugin. Valid values:</p>
          * <ul>
-         * <li>USER: custom plug-in.</li>
-         * <li>SYSTEM: system preset plug-in.</li>
+         * <li>USER: custom plugin</li>
+         * <li>SYSTEM: system preset plugin</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -108,7 +108,7 @@ public class ListUserPluginResponseBody extends TeaModel {
         public String source;
 
         /**
-         * <p>The plug-in status. Valid values: </p>
+         * <p>The state of the plugin. Valid values: </p>
          * <ul>
          * <li>INSTALLED</li>
          * <li>UNINSTALLED</li>
@@ -127,7 +127,7 @@ public class ListUserPluginResponseBody extends TeaModel {
         public String state;
 
         /**
-         * <p>The plug-in version.</p>
+         * <p>The plugin version.</p>
          * 
          * <strong>example:</strong>
          * <p>8.17.0</p>
@@ -200,13 +200,13 @@ public class ListUserPluginResponseBody extends TeaModel {
 
     public static class ListUserPluginResponseBodyResult extends TeaModel {
         /**
-         * <p>The list of plug-ins with the same name.</p>
+         * <p>The list of plugins with the same name.</p>
          */
         @NameInMap("bingoPlugins")
         public java.util.List<ListUserPluginResponseBodyResultBingoPlugins> bingoPlugins;
 
         /**
-         * <p>The plug-in name.</p>
+         * <p>The plugin name.</p>
          * 
          * <strong>example:</strong>
          * <p>ct-test</p>
@@ -215,7 +215,7 @@ public class ListUserPluginResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The plug-in source.</p>
+         * <p>The source of the plugin.</p>
          * 
          * <strong>example:</strong>
          * <p>USER</p>
@@ -224,7 +224,7 @@ public class ListUserPluginResponseBody extends TeaModel {
         public String source;
 
         /**
-         * <p>The plug-in status.</p>
+         * <p>The state of the plugin.</p>
          * 
          * <strong>example:</strong>
          * <p>UNINSTALLED</p>
@@ -233,7 +233,7 @@ public class ListUserPluginResponseBody extends TeaModel {
         public String state;
 
         /**
-         * <p>The plug-in version.</p>
+         * <p>The plugin version.</p>
          * 
          * <strong>example:</strong>
          * <p>8.17.0</p>

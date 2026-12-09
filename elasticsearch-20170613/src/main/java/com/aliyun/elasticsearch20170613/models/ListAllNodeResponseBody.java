@@ -14,7 +14,7 @@ public class ListAllNodeResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The returned results.</p>
+     * <p>The returned result.</p>
      */
     @NameInMap("Result")
     public java.util.List<ListAllNodeResponseBodyResult> result;
@@ -44,7 +44,7 @@ public class ListAllNodeResponseBody extends TeaModel {
         /**
          * <p>The CPU usage.</p>
          * <blockquote>
-         * <p>When <strong>extended</strong> is set to <strong>true</strong> and the monitoring information of the node is being synchronized, the parameter value returns null. In this case, wait 10 seconds and resend the request to obtain the value.</p>
+         * <p>If <strong>extended</strong> is set to <strong>true</strong> and the monitoring information of the node is being synchronized, this parameter returns null. In this case, wait for 10 seconds and resend the request to obtain the value.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -90,7 +90,7 @@ public class ListAllNodeResponseBody extends TeaModel {
         public String host;
 
         /**
-         * <p>The one-minute load average.</p>
+         * <p>The 1-minute load.</p>
          * 
          * <strong>example:</strong>
          * <p>0.12</p>
@@ -124,7 +124,16 @@ public class ListAllNodeResponseBody extends TeaModel {
         public Integer port;
 
         /**
-         * <p>The zone where the node resides.</p>
+         * <p>The node spread state. Valid values: spread (the node is spread), notSpread (the node is not spread), and notInvolved (spreading is not supported). This parameter is not returned when no data is available. The absence of this parameter does not indicate that spreading is not supported.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>spread</p>
+         */
+        @NameInMap("spreadState")
+        public String spreadState;
+
+        /**
+         * <p>The zone where the node is located.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou-i</p>
@@ -199,6 +208,14 @@ public class ListAllNodeResponseBody extends TeaModel {
         }
         public Integer getPort() {
             return this.port;
+        }
+
+        public ListAllNodeResponseBodyResult setSpreadState(String spreadState) {
+            this.spreadState = spreadState;
+            return this;
+        }
+        public String getSpreadState() {
+            return this.spreadState;
         }
 
         public ListAllNodeResponseBodyResult setZoneId(String zoneId) {

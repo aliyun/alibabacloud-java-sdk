@@ -8,6 +8,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "elasticsearch";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "regional";
         this.checkConfig(config);
         this._endpoint = this.getEndpoint("elasticsearch", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -835,7 +838,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Before you call this operation, note the following items:</p>
      * <ul>
      * <li>Make sure that you fully understand the billing methods and pricing of Logstash. &lt;props=&quot;china&quot;&gt;<ph>For more information, see <a href="https://help.aliyun.com/document_detail/260882.html">Billing</a>.</ph></li>
-     * <li>You must complete real-name verification before creating an instance. &lt;props=&quot;china&quot;&gt;<ph>For more information, see <a href="https://help.aliyun.com/document_detail/37175.html">Real-name verification</a>.</ph></li>
+     * <li>You must pass real-name verification before you create an instance. &lt;props=&quot;china&quot;&gt;<ph>For more information, see <a href="https://help.aliyun.com/document_detail/37175.html">Real-name verification</a>.</ph></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -910,7 +913,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Before you call this operation, note the following items:</p>
      * <ul>
      * <li>Make sure that you fully understand the billing methods and pricing of Logstash. &lt;props=&quot;china&quot;&gt;<ph>For more information, see <a href="https://help.aliyun.com/document_detail/260882.html">Billing</a>.</ph></li>
-     * <li>You must complete real-name verification before creating an instance. &lt;props=&quot;china&quot;&gt;<ph>For more information, see <a href="https://help.aliyun.com/document_detail/37175.html">Real-name verification</a>.</ph></li>
+     * <li>You must pass real-name verification before you create an instance. &lt;props=&quot;china&quot;&gt;<ph>For more information, see <a href="https://help.aliyun.com/document_detail/37175.html">Real-name verification</a>.</ph></li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -1192,7 +1195,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Store massive amounts of data by using OpenStore</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a composite index template for Elasticsearch.</p>
+     * <p>Deletes a composable index template for Elasticsearch.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -1221,7 +1224,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Store massive amounts of data by using OpenStore</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a composite index template for Elasticsearch.</p>
+     * <p>Deletes a composable index template for Elasticsearch.</p>
      * @return DeleteComponentIndexResponse
      */
     public DeleteComponentIndexResponse deleteComponentIndex(String InstanceId, String name) throws Exception {
@@ -1701,7 +1704,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a cross-cluster OSS reference repository from an instance.</p>
+     * <p>Deletes a cross-cluster OSS reference repository for an instance.</p>
      * 
      * @param request DeleteSnapshotRepoRequest
      * @param headers map
@@ -1739,7 +1742,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a cross-cluster OSS reference repository from an instance.</p>
+     * <p>Deletes a cross-cluster OSS reference repository for an instance.</p>
      * 
      * @param request DeleteSnapshotRepoRequest
      * @return DeleteSnapshotRepoResponse
@@ -1800,11 +1803,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Before installing a collector on an ACK cluster, call this operation to check the installation status of the Elasticsearch Operator on the target cluster.</p>
+     * <p>Before installing a collector on an ACK cluster, you can call this operation to check the installation status of the Elasticsearch Operator on the target cluster.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Calls the DescribeAckOperator operation to query the Elasticsearch Operator information installed on a specified Container Service for Kubernetes (ACK) cluster.</p>
+     * <p>Queries the information about the Elasticsearch Operator installed on a specified Container Service for Kubernetes (ACK) cluster.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -1831,11 +1834,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Before installing a collector on an ACK cluster, call this operation to check the installation status of the Elasticsearch Operator on the target cluster.</p>
+     * <p>Before installing a collector on an ACK cluster, you can call this operation to check the installation status of the Elasticsearch Operator on the target cluster.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Calls the DescribeAckOperator operation to query the Elasticsearch Operator information installed on a specified Container Service for Kubernetes (ACK) cluster.</p>
+     * <p>Queries the information about the Elasticsearch Operator installed on a specified Container Service for Kubernetes (ACK) cluster.</p>
      * @return DescribeAckOperatorResponse
      */
     public DescribeAckOperatorResponse describeAckOperator(String ClusterId) throws Exception {
@@ -1883,10 +1886,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Use OpenStore to store massive amounts of data</a>.</p>
+     * <p>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Store massive amounts of data by using OpenStore</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of a composable index template in Elasticsearch.</p>
+     * <p>Queries the details of an Elasticsearch composable template.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -1912,10 +1915,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Use OpenStore to store massive amounts of data</a>.</p>
+     * <p>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Store massive amounts of data by using OpenStore</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of a composable index template in Elasticsearch.</p>
+     * <p>Queries the details of an Elasticsearch composable template.</p>
      * @return DescribeComponentIndexResponse
      */
     public DescribeComponentIndexResponse describeComponentIndex(String InstanceId, String name) throws Exception {
@@ -2104,7 +2107,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the dynamic metrics of a cluster.</p>
+     * <p>Retrieves dynamic cluster metrics.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -2130,7 +2133,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the dynamic metrics of a cluster.</p>
+     * <p>Retrieves dynamic cluster metrics.</p>
      * @return DescribeDynamicSettingsResponse
      */
     public DescribeDynamicSettingsResponse describeDynamicSettings(String InstanceId) throws Exception {
@@ -2720,12 +2723,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ol>
-     * <li>This API is supported only for cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork method.</li>
-     * <li>The Kibana node specifications must be greater than 1 vCPU and 2 GB.</li>
+     * <li>This API is supported only by cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork method. 2. The Kibana specifications must be greater than 1 vCPU and 2 GiB.</li>
      * </ol>
      * 
      * <b>summary</b> : 
-     * <p>Invokes EnableKibanaPvlNetwork to enable private network access to Kibana.</p>
+     * <p>Invokes EnableKibanaPvlNetwork to enable private network access for Kibana.</p>
      * 
      * @param request EnableKibanaPvlNetworkRequest
      * @param headers map
@@ -2782,12 +2784,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ol>
-     * <li>This API is supported only for cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork method.</li>
-     * <li>The Kibana node specifications must be greater than 1 vCPU and 2 GB.</li>
+     * <li>This API is supported only by cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork method. 2. The Kibana specifications must be greater than 1 vCPU and 2 GiB.</li>
      * </ol>
      * 
      * <b>summary</b> : 
-     * <p>Invokes EnableKibanaPvlNetwork to enable private network access to Kibana.</p>
+     * <p>Invokes EnableKibanaPvlNetwork to enable private network access for Kibana.</p>
      * 
      * @param request EnableKibanaPvlNetworkRequest
      * @return EnableKibanaPvlNetworkResponse
@@ -3034,7 +3035,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the list of Grafana alerts.</p>
+     * <p>Retrieves a list of Grafana alerts.</p>
      * 
      * @param request GetEmonGrafanaAlertsRequest
      * @param headers map
@@ -3068,7 +3069,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the list of Grafana alerts.</p>
+     * <p>Retrieves a list of Grafana alerts.</p>
      * 
      * @param request GetEmonGrafanaAlertsRequest
      * @return GetEmonGrafanaAlertsResponse
@@ -3388,7 +3389,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the nodes that are available for data migration based on the specified node type and count.</p>
+     * <p>Retrieves the nodes available for data migration based on the specified node type and count.</p>
      * 
      * @param request GetTransferableNodesRequest
      * @param headers map
@@ -3426,7 +3427,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the nodes that are available for data migration based on the specified node type and count.</p>
+     * <p>Retrieves the nodes available for data migration based on the specified node type and count.</p>
      * 
      * @param request GetTransferableNodesRequest
      * @return GetTransferableNodesResponse
@@ -3439,7 +3440,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Continues the canary release by restarting the remaining nodes of an Elasticsearch instance after the canary release is complete.</p>
+     * <p>Resumes the restart of the remaining nodes of an Elasticsearch instance after a canary restart is completed.</p>
      * 
      * @param request GrayPublishRequest
      * @param headers map
@@ -3473,7 +3474,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Continues the canary release by restarting the remaining nodes of an Elasticsearch instance after the canary release is complete.</p>
+     * <p>Resumes the restart of the remaining nodes of an Elasticsearch instance after a canary restart is completed.</p>
      * 
      * @param request GrayPublishRequest
      * @return GrayPublishResponse
@@ -3608,7 +3609,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Before installing a collector on an ACK cluster, you must call this operation to install the Elasticsearch Operator on the destination cluster.</p>
+     * <p>Before you install a collector on an ACK cluster, you must call this operation to install the Elasticsearch Operator on the target cluster.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -3648,7 +3649,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Before installing a collector on an ACK cluster, you must call this operation to install the Elasticsearch Operator on the destination cluster.</p>
+     * <p>Before you install a collector on an ACK cluster, you must call this operation to install the Elasticsearch Operator on the target cluster.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -3818,17 +3819,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>For instances with the basic management and control (v2) architecture, the custom plugin installation feature is suspended. Instances with the V3 architecture are not affected. If you urgently need to use this feature, submit a ticket.
-     * To install custom plugins, follow these steps:</p>
+     * <p>For instances with the basic management and control (v2) architecture, the custom plugin installation feature is suspended. V3 architecture instances are not affected. If you urgently need to use this feature, submit a ticket to contact us.
+     * To install a custom plugin, follow these steps:</p>
      * </blockquote>
      * <ul>
      * <li>Step 1: Call the PluginAnalysis operation to upload the plugin stored in OSS to the custom plugin repository. The plugin is then in the pending installation state.</li>
      * <li>Step 2: Call the ListUserPlugin operation to view the information about the plugins pending installation.</li>
-     * <li>Step 3: Call the InstallUserPlugins operation to install the custom plugins. For the required input parameters of this operation, refer to the response of the ListUserPlugin operation.</li>
+     * <li>Step 3: Call the InstallUserPlugins operation to install the custom plugin. For the required input parameters of this operation, refer to the response of the ListUserPlugin operation.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Installs custom user plugins that have been uploaded to the Elasticsearch console.</p>
+     * <p>Installs user-defined custom plugins that have been uploaded to the Elasticsearch console.</p>
      * 
      * @param request InstallUserPluginsRequest
      * @param headers map
@@ -3864,17 +3865,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>For instances with the basic management and control (v2) architecture, the custom plugin installation feature is suspended. Instances with the V3 architecture are not affected. If you urgently need to use this feature, submit a ticket.
-     * To install custom plugins, follow these steps:</p>
+     * <p>For instances with the basic management and control (v2) architecture, the custom plugin installation feature is suspended. V3 architecture instances are not affected. If you urgently need to use this feature, submit a ticket to contact us.
+     * To install a custom plugin, follow these steps:</p>
      * </blockquote>
      * <ul>
      * <li>Step 1: Call the PluginAnalysis operation to upload the plugin stored in OSS to the custom plugin repository. The plugin is then in the pending installation state.</li>
      * <li>Step 2: Call the ListUserPlugin operation to view the information about the plugins pending installation.</li>
-     * <li>Step 3: Call the InstallUserPlugins operation to install the custom plugins. For the required input parameters of this operation, refer to the response of the ListUserPlugin operation.</li>
+     * <li>Step 3: Call the InstallUserPlugins operation to install the custom plugin. For the required input parameters of this operation, refer to the response of the ListUserPlugin operation.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Installs custom user plugins that have been uploaded to the Elasticsearch console.</p>
+     * <p>Installs user-defined custom plugins that have been uploaded to the Elasticsearch console.</p>
      * 
      * @param request InstallUserPluginsRequest
      * @return InstallUserPluginsResponse
@@ -4028,7 +4029,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Refer to the following example for RAM user authorization. Replace the region, account, and other information as needed.</p>
+     * <p>For RAM user authorization, refer to the following example and replace the region and account information as needed.</p>
      * <pre><code>{
      *     &quot;Version&quot;: &quot;1&quot;,
      *     &quot;Statement&quot;: [
@@ -4047,7 +4048,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </code></pre>
      * 
      * <b>summary</b> : 
-     * <p>Uses a registered managed credential to proxy access to the native ES API. The accessible scope is determined by the permissions of the credential on the ES side. When calling this operation through a RAM user with a managed credential, the caller must have both the permission for this operation and the elasticsearch:UseCredential permission for the credential being used.</p>
+     * <p>Proxies access to native Elasticsearch APIs by using registered managed credentials. The accessible scope is determined by the permissions of the credential in Elasticsearch. Additionally, when a RAM user calls this API operation by using a managed credential, the caller must have the permissions on this API operation and the elasticsearch:UseCredential permission on the credential.</p>
      * 
      * @param request InvokeEsRequestRequest
      * @param headers map
@@ -4094,7 +4095,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Refer to the following example for RAM user authorization. Replace the region, account, and other information as needed.</p>
+     * <p>For RAM user authorization, refer to the following example and replace the region and account information as needed.</p>
      * <pre><code>{
      *     &quot;Version&quot;: &quot;1&quot;,
      *     &quot;Statement&quot;: [
@@ -4113,7 +4114,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </code></pre>
      * 
      * <b>summary</b> : 
-     * <p>Uses a registered managed credential to proxy access to the native ES API. The accessible scope is determined by the permissions of the credential on the ES side. When calling this operation through a RAM user with a managed credential, the caller must have both the permission for this operation and the elasticsearch:UseCredential permission for the credential being used.</p>
+     * <p>Proxies access to native Elasticsearch APIs by using registered managed credentials. The accessible scope is determined by the permissions of the credential in Elasticsearch. Additionally, when a RAM user calls this API operation by using a managed credential, the caller must have the permissions on this API operation and the elasticsearch:UseCredential permission on the credential.</p>
      * 
      * @param request InvokeEsRequestRequest
      * @return InvokeEsRequestResponse
@@ -4181,10 +4182,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is not recommended and will be taken offline soon.</p>
+     * <p>This operation is deprecated and will be retired soon.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries all namespaces of a specified Container Service for Kubernetes (ACK) cluster.</p>
+     * <p>Queries all namespaces in a specified Container Service for Kubernetes (ACK) cluster.</p>
      * 
      * @param request ListAckNamespacesRequest
      * @param headers map
@@ -4222,10 +4223,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is not recommended and will be taken offline soon.</p>
+     * <p>This operation is deprecated and will be retired soon.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries all namespaces of a specified Container Service for Kubernetes (ACK) cluster.</p>
+     * <p>Queries all namespaces in a specified Container Service for Kubernetes (ACK) cluster.</p>
      * 
      * @param request ListAckNamespacesRequest
      * @return ListAckNamespacesResponse
@@ -4860,7 +4861,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves historical reports of intelligent O&amp;M.</p>
+     * <p>Retrieves the historical reports of intelligent O&amp;M.</p>
      * 
      * @param request ListDiagnoseReportRequest
      * @param headers map
@@ -4918,7 +4919,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves historical reports of intelligent O&amp;M.</p>
+     * <p>Retrieves the historical reports of intelligent O&amp;M.</p>
      * 
      * @param request ListDiagnoseReportRequest
      * @return ListDiagnoseReportResponse
@@ -5442,7 +5443,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of Elasticsearch instances.</p>
+     * <p>Retrieves a list of Elasticsearch instances.</p>
      * 
      * @param request ListInstanceRequest
      * @param headers map
@@ -5520,7 +5521,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of Elasticsearch instances.</p>
+     * <p>Retrieves a list of Elasticsearch instances.</p>
      * 
      * @param request ListInstanceRequest
      * @return ListInstanceResponse
@@ -5533,7 +5534,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of hardware O&amp;M events triggered for an Elasticsearch cluster.</p>
+     * <p>Queries the hardware O&amp;M events triggered by an Elasticsearch cluster.</p>
      * 
      * @param tmpReq ListInstanceHistoryEventsRequest
      * @param headers map
@@ -5630,7 +5631,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of hardware O&amp;M events triggered for an Elasticsearch cluster.</p>
+     * <p>Queries the hardware O&amp;M events triggered by an Elasticsearch cluster.</p>
      * 
      * @param request ListInstanceHistoryEventsRequest
      * @return ListInstanceHistoryEventsResponse
@@ -5643,10 +5644,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The ListInstanceIndices operation applies only to Elasticsearch instances with the indexing service enabled. Query index information by using the Elasticsearch API. For more information, see <a href="https://www.elastic.co/guide/en/elasticsearch/reference/current/cat-indices.html">cat indices API</a>.</p>
+     * <p>The ListInstanceIndices operation applies only to Elasticsearch instances that have the indexing service enabled. Query index information by using the Elasticsearch API. For more information, see <a href="https://www.elastic.co/guide/en/elasticsearch/reference/current/cat-indices.html">cat indices API
+     * </a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the list of indices in a cluster.</p>
+     * <p>Retrieves the list of indexes in a cluster.</p>
      * 
      * @param request ListInstanceIndicesRequest
      * @param headers map
@@ -5700,10 +5702,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The ListInstanceIndices operation applies only to Elasticsearch instances with the indexing service enabled. Query index information by using the Elasticsearch API. For more information, see <a href="https://www.elastic.co/guide/en/elasticsearch/reference/current/cat-indices.html">cat indices API</a>.</p>
+     * <p>The ListInstanceIndices operation applies only to Elasticsearch instances that have the indexing service enabled. Query index information by using the Elasticsearch API. For more information, see <a href="https://www.elastic.co/guide/en/elasticsearch/reference/current/cat-indices.html">cat indices API
+     * </a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the list of indices in a cluster.</p>
+     * <p>Retrieves the list of indexes in a cluster.</p>
      * 
      * @param request ListInstanceIndicesRequest
      * @return ListInstanceIndicesResponse
@@ -5770,7 +5773,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>This API operation supports only cloud-native instances.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invokes ListKibanaPvlNetwork to query the details of Kibana private network access.</p>
+     * <p>Queries the details of Kibana private network access.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -5799,7 +5802,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>This API operation supports only cloud-native instances.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invokes ListKibanaPvlNetwork to query the details of Kibana private network access.</p>
+     * <p>Queries the details of Kibana private network access.</p>
      * @return ListKibanaPvlNetworkResponse
      */
     public ListKibanaPvlNetworkResponse listKibanaPvlNetwork(String InstanceId) throws Exception {
@@ -6126,7 +6129,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Pipeline management is divided into configuration file management and Kibana pipeline management. Kibana pipeline management is not available in the console of some regions.</p>
+     * <p>Pipeline management includes configuration file management and Kibana pipeline management. Kibana pipeline management is not available in the consoles of some regions.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -6160,7 +6163,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Pipeline management is divided into configuration file management and Kibana pipeline management. Kibana pipeline management is not available in the console of some regions.</p>
+     * <p>Pipeline management includes configuration file management and Kibana pipeline management. Kibana pipeline management is not available in the consoles of some regions.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -6397,7 +6400,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Aggregates event records.</p>
+     * <p>Retrieves event statistics.</p>
      * 
      * @param request ListStatsEventRecordsRequest
      * @param headers map
@@ -6447,7 +6450,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Aggregates event records.</p>
+     * <p>Retrieves event statistics.</p>
      * 
      * @param request ListStatsEventRecordsRequest
      * @return ListStatsEventRecordsResponse
@@ -6527,7 +6530,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries all labels created by the user in the current region.</p>
+     * <p>Queries all tags created by the user in the current region.</p>
      * 
      * @param request ListTagsRequest
      * @param headers map
@@ -6565,7 +6568,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries all labels created by the user in the current region.</p>
+     * <p>Queries all tags created by the user in the current region.</p>
      * 
      * @param request ListTagsRequest
      * @return ListTagsResponse
@@ -6578,7 +6581,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of user-defined plug-ins.</p>
+     * <p>Lists user-defined plugins.</p>
      * 
      * @param request ListUserPluginRequest
      * @param headers map
@@ -6620,7 +6623,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of user-defined plug-ins.</p>
+     * <p>Lists user-defined plugins.</p>
      * 
      * @param request ListUserPluginRequest
      * @return ListUserPluginResponse
@@ -6633,7 +6636,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the status of endpoints in the VPC of the service account.</p>
+     * <p>Queries the status of VPC endpoints in the VPC of the service account.</p>
      * 
      * @param request ListVpcEndpointsRequest
      * @param headers map
@@ -6671,7 +6674,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the status of endpoints in the VPC of the service account.</p>
+     * <p>Queries the status of VPC endpoints in the VPC of the service account.</p>
      * 
      * @param request ListVpcEndpointsRequest
      * @return ListVpcEndpointsResponse
@@ -6750,7 +6753,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates an ECS instance on which a collector is installed.</p>
+     * <p>Updates an ECS instance where a collector is installed.</p>
      * 
      * @param request ModifyDeployMachineRequest
      * @param headers map
@@ -6785,7 +6788,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates an ECS instance on which a collector is installed.</p>
+     * <p>Updates an ECS instance where a collector is installed.</p>
      * 
      * @param request ModifyDeployMachineRequest
      * @return ModifyDeployMachineResponse
@@ -6840,15 +6843,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before calling this operation, note the following information:</p>
+     * <p>Before you call this operation, take note of the following items:</p>
      * <ul>
-     * <li>Before formal maintenance begins, Alibaba Cloud sends SMS messages and emails to the contacts configured in your Alibaba Cloud account. Check your messages promptly.</li>
-     * <li>On the day of instance maintenance, to ensure stability throughout the maintenance process, the instance enters an active state before the maintenance window. When the instance is in this state, access to the cluster and query operations (such as performance monitoring) are not affected, but cluster change operations (such as cluster upgrades and restarts) are temporarily unavailable.</li>
-     * <li>During the maintenance window, transient disconnections may occur on the instance. Ensure that your application has a reconnection mechanism.</li>
+     * <li>Before the maintenance, Alibaba Cloud sends SMS messages and emails to the contacts configured in your Alibaba Cloud account. Check your messages and emails.</li>
+     * <li>On the day of maintenance, to ensure the stability of the maintenance process, the instance enters the effective state before the maintenance window starts. When the instance is in this state, access to the cluster and query operations such as performance monitoring are not affected. However, cluster modification operations such as cluster upgrades and restarts are temporarily unavailable.</li>
+     * <li>During the maintenance window, transient disconnections may occur. Make sure that your applications support a reconnection mechanism.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modifies and enables the maintenance window for an instance.</p>
+     * <p>Modifies the maintenance window of an instance and enables the maintenance window feature.</p>
      * 
      * @param request ModifyInstanceMaintainTimeRequest
      * @param headers map
@@ -6883,15 +6886,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before calling this operation, note the following information:</p>
+     * <p>Before you call this operation, take note of the following items:</p>
      * <ul>
-     * <li>Before formal maintenance begins, Alibaba Cloud sends SMS messages and emails to the contacts configured in your Alibaba Cloud account. Check your messages promptly.</li>
-     * <li>On the day of instance maintenance, to ensure stability throughout the maintenance process, the instance enters an active state before the maintenance window. When the instance is in this state, access to the cluster and query operations (such as performance monitoring) are not affected, but cluster change operations (such as cluster upgrades and restarts) are temporarily unavailable.</li>
-     * <li>During the maintenance window, transient disconnections may occur on the instance. Ensure that your application has a reconnection mechanism.</li>
+     * <li>Before the maintenance, Alibaba Cloud sends SMS messages and emails to the contacts configured in your Alibaba Cloud account. Check your messages and emails.</li>
+     * <li>On the day of maintenance, to ensure the stability of the maintenance process, the instance enters the effective state before the maintenance window starts. When the instance is in this state, access to the cluster and query operations such as performance monitoring are not affected. However, cluster modification operations such as cluster upgrades and restarts are temporarily unavailable.</li>
+     * <li>During the maintenance window, transient disconnections may occur. Make sure that your applications support a reconnection mechanism.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modifies and enables the maintenance window for an instance.</p>
+     * <p>Modifies the maintenance window of an instance and enables the maintenance window feature.</p>
      * 
      * @param request ModifyInstanceMaintainTimeRequest
      * @return ModifyInstanceMaintainTimeResponse
@@ -6904,7 +6907,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the scheduled execution time for a restart event in the Event Center. The system restarts the specified node of the associated instance at the scheduled time.</p>
+     * <p>Modifies the scheduled execution time for O&amp;M events in the Event Center. For restart events, the system restarts the specified nodes of the related instances at the scheduled time.</p>
      * 
      * @param request ModifyScheduleExecuteTimeRequest
      * @param headers map
@@ -6942,7 +6945,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the scheduled execution time for a restart event in the Event Center. The system restarts the specified node of the associated instance at the scheduled time.</p>
+     * <p>Modifies the scheduled execution time for O&amp;M events in the Event Center. For restart events, the system restarts the specified nodes of the related instances at the scheduled time.</p>
      * 
      * @param request ModifyScheduleExecuteTimeRequest
      * @return ModifyScheduleExecuteTimeResponse
@@ -7366,7 +7369,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retries the installation of a collector that failed to install during creation.</p>
+     * <p>Retries the installation of collectors that failed to install during creation.</p>
      * 
      * @param request ReinstallCollectorRequest
      * @param headers map
@@ -7401,7 +7404,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retries the installation of a collector that failed to install during creation.</p>
+     * <p>Retries the installation of collectors that failed to install during creation.</p>
      * 
      * @param request ReinstallCollectorRequest
      * @return ReinstallCollectorResponse
@@ -7414,7 +7417,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Removes an uploaded but uninstalled plugin from the plugin repository.</p>
+     * <p>Removes uploaded but uninstalled plugins from the plugin repository.</p>
      * 
      * @param request RemovePluginRequest
      * @param headers map
@@ -7443,7 +7446,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Removes an uploaded but uninstalled plugin from the plugin repository.</p>
+     * <p>Removes uploaded but uninstalled plugins from the plugin repository.</p>
      * 
      * @param request RemovePluginRequest
      * @return RemovePluginResponse
@@ -7552,7 +7555,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Restarts a collector to perform data collection.</p>
+     * <p>Restarts the collector to perform data collection.</p>
      * 
      * @param request RestartCollectorRequest
      * @param headers map
@@ -7586,7 +7589,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Restarts a collector to perform data collection.</p>
+     * <p>Restarts the collector to perform data collection.</p>
      * 
      * @param request RestartCollectorRequest
      * @return RestartCollectorResponse
@@ -7828,7 +7831,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a new index for a data stream or index alias.</p>
+     * <p>Creates a new index for a data stream or an index alias.</p>
      * 
      * @param request RolloverDataStreamRequest
      * @param headers map
@@ -7862,7 +7865,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a new index for a data stream or index alias.</p>
+     * <p>Creates a new index for a data stream or an index alias.</p>
      * 
      * @param request RolloverDataStreamRequest
      * @return RolloverDataStreamResponse
@@ -7991,7 +7994,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Starts the collector to collect data.</p>
+     * <p>Starts a collector to collect data.</p>
      * 
      * @param request StartCollectorRequest
      * @param headers map
@@ -8025,7 +8028,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Starts the collector to collect data.</p>
+     * <p>Starts a collector to collect data.</p>
      * 
      * @param request StartCollectorRequest
      * @return StartCollectorResponse
@@ -8511,7 +8514,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Uninstalls system plug-ins from an Elasticsearch instance.</p>
+     * <p>Uninstalls a system plugin from an Elasticsearch instance.</p>
      * 
      * @param request UninstallPluginRequest
      * @param headers map
@@ -8550,7 +8553,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Uninstalls system plug-ins from an Elasticsearch instance.</p>
+     * <p>Uninstalls a system plugin from an Elasticsearch instance.</p>
      * 
      * @param request UninstallPluginRequest
      * @return UninstallPluginResponse
@@ -8563,19 +8566,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>When calling this operation, note the following:</p>
+     * <p>When you call this operation, note the following items:</p>
      * <ul>
-     * <li><p>Only user tags can be deleted.</p>
+     * <li><p>You can delete only user-defined tags.</p>
      * <blockquote>
-     * <p>User tags are tags that users manually add to instances. System tags are tags that Alibaba Cloud services add to user instances. System tags are classified into visible tags and invisible tags.</p>
+     * <p>User-defined tags are tags that are manually added to instances by users. System tags are tags that are added to user instances by cloud services (Alibaba Cloud services). System tags are divided into visible tags and invisible tags.</p>
      * </blockquote>
      * </li>
-     * <li><p>If a tag is not associated with any resource after the tag relationship is deleted, the tag is also deleted.</p>
+     * <li><p>If a tag is not associated with any resources, the tag is also deleted when the resource tag associations are deleted.</p>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes the tag relationships of specified resources for a given instance.</p>
+     * <p>Deletes the user resource tag associations for a specified instance.</p>
      * 
      * @param request UntagResourcesRequest
      * @param headers map
@@ -8625,19 +8628,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>When calling this operation, note the following:</p>
+     * <p>When you call this operation, note the following items:</p>
      * <ul>
-     * <li><p>Only user tags can be deleted.</p>
+     * <li><p>You can delete only user-defined tags.</p>
      * <blockquote>
-     * <p>User tags are tags that users manually add to instances. System tags are tags that Alibaba Cloud services add to user instances. System tags are classified into visible tags and invisible tags.</p>
+     * <p>User-defined tags are tags that are manually added to instances by users. System tags are tags that are added to user instances by cloud services (Alibaba Cloud services). System tags are divided into visible tags and invisible tags.</p>
      * </blockquote>
      * </li>
-     * <li><p>If a tag is not associated with any resource after the tag relationship is deleted, the tag is also deleted.</p>
+     * <li><p>If a tag is not associated with any resources, the tag is also deleted when the resource tag associations are deleted.</p>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes the tag relationships of specified resources for a given instance.</p>
+     * <p>Deletes the user resource tag associations for a specified instance.</p>
      * 
      * @param request UntagResourcesRequest
      * @return UntagResourcesResponse
@@ -8981,7 +8984,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Store massive amounts of data by using OpenStore</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates a composite template for Elasticsearch.</p>
+     * <p>Updates a composable template for Elasticsearch.</p>
      * 
      * @param request UpdateComponentIndexRequest
      * @param headers map
@@ -9022,7 +9025,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Store massive amounts of data by using OpenStore</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates a composite template for Elasticsearch.</p>
+     * <p>Updates a composable template for Elasticsearch.</p>
      * 
      * @param request UpdateComponentIndexRequest
      * @return UpdateComponentIndexResponse
@@ -9569,19 +9572,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>When you call this operation, take note of the following items:</p>
      * <ul>
-     * <li>You cannot change the configuration when the instance status is activating, invalid, or freeze (inactive).</li>
-     * <li>If the cluster load is excessively high, indexes do not have replicas, and a large number of write or query operations are performed during the procedure of an upgrade or when you decrease the quota, intermittent access timeouts may occur. Configure a retry mechanism in the client access logic before you change the cluster configuration to minimize the impact on your business.</li>
-     * <li>You can change the configuration of only one type of node at a time. The node types include data nodes, dedicated master nodes, warm nodes, client nodes, Kibana nodes, and elastic nodes.</li>
-     * <li>To ensure the health and stability of your cluster, Alibaba Cloud Elasticsearch no longer supports the purchase of 1-core 2 GB specifications, 2-core 2 GB specifications for dedicated master nodes, and version 7.4 instances since May 2021. If you confirm that your purchased specifications are no longer available for sale, you must complete the following operations first:<ul>
-     * <li>For 1-core 2 GB and 2-core 2 GB specifications, upgrade to the stable specifications available on the buy page in advance. For the specifications available on the buy page, see &lt;props=&quot;china&quot;&gt;<ph><a href="https://help.aliyun.com/document_detail/97672.html">Parameters on the buy page (Commercial Edition)</a> or <a href="https://help.aliyun.com/document_detail/143091.html">Parameters on the buy page (Advanced Edition)</a></ph>&lt;props=&quot;intl&quot;&gt;<a href="https://help.aliyun.com/document_detail/163243.html">Parameters on the buy page</a>.</li>
-     * <li>For version 7.4, purchase a version 7.10 instance and then migrate data. &lt;props=&quot;china&quot;&gt;<ph>For more information about data migration, see <a href="https://help.aliyun.com/document_detail/96650.html">Migration solution selection guide</a>.</ph>
-     * For more precautions, see <a href="https://help.aliyun.com/document_detail/96650.html">Upgrade a cluster</a> and <a href="https://help.aliyun.com/document_detail/198887.html">Downgrade a cluster</a>.</li>
+     * <li>You cannot change the configuration when the instance status is activating, invalid, or frozen (inactive).</li>
+     * <li>If the cluster load is high, indexes have no replicas, and a large number of write or query operations are performed during the procedure to upgrade or decrease the quota, intermittent access timeouts may occur. Configure a retry mechanism on the client side before you change the cluster configuration to minimize the impact on your business.</li>
+     * <li>You can change the configuration of only one type of node at a time. The node types include data nodes, dedicated master nodes, warm data nodes, client nodes, Kibana nodes, and elastic nodes.</li>
+     * <li>To ensure the health and stability of your cluster, Alibaba Cloud Elasticsearch has stopped selling 1-core 2 GB instances, 2-core 2 GB dedicated master nodes, and version 7.4 instances since May 2021. If you confirm that your purchased specifications are no longer available, you must perform the following operations:<ul>
+     * <li>For 1-core 2 GB and 2-core 2 GB specifications, upgrade them to stable specifications available on the buy page. For more information about the available specifications, see &lt;props=&quot;china&quot;&gt;<ph><a href="https://help.aliyun.com/document_detail/97672.html">Parameters on the buy page (Commercial Edition)</a> or <a href="https://help.aliyun.com/document_detail/143091.html">Parameters on the buy page (Advanced Edition)</a></ph>&lt;props=&quot;intl&quot;&gt;<a href="https://help.aliyun.com/document_detail/163243.html">Parameters on the buy page</a>.</li>
+     * <li>For version 7.4, purchase a version 7.10 instance and then migrate data. &lt;props=&quot;china&quot;&gt;<ph>For more information about data migration, see <a href="https://help.aliyun.com/document_detail/96650.html">Select a migration solution</a>.</ph>
+     * For more information, see <a href="https://help.aliyun.com/document_detail/96650.html">Upgrade a cluster</a> and <a href="https://help.aliyun.com/document_detail/198887.html">Downgrade a cluster</a>.</li>
      * </ul>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Upgrades an Elasticsearch cluster by increasing the number of nodes and modifying roles, specifications, and disk configurations.</p>
+     * <p>Upgrades the configuration of an Elasticsearch cluster by increasing the number of nodes, roles, specifications, and disk configurations.</p>
      * 
      * @param request UpdateInstanceRequest
      * @param headers map
@@ -9671,19 +9674,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>When you call this operation, take note of the following items:</p>
      * <ul>
-     * <li>You cannot change the configuration when the instance status is activating, invalid, or freeze (inactive).</li>
-     * <li>If the cluster load is excessively high, indexes do not have replicas, and a large number of write or query operations are performed during the procedure of an upgrade or when you decrease the quota, intermittent access timeouts may occur. Configure a retry mechanism in the client access logic before you change the cluster configuration to minimize the impact on your business.</li>
-     * <li>You can change the configuration of only one type of node at a time. The node types include data nodes, dedicated master nodes, warm nodes, client nodes, Kibana nodes, and elastic nodes.</li>
-     * <li>To ensure the health and stability of your cluster, Alibaba Cloud Elasticsearch no longer supports the purchase of 1-core 2 GB specifications, 2-core 2 GB specifications for dedicated master nodes, and version 7.4 instances since May 2021. If you confirm that your purchased specifications are no longer available for sale, you must complete the following operations first:<ul>
-     * <li>For 1-core 2 GB and 2-core 2 GB specifications, upgrade to the stable specifications available on the buy page in advance. For the specifications available on the buy page, see &lt;props=&quot;china&quot;&gt;<ph><a href="https://help.aliyun.com/document_detail/97672.html">Parameters on the buy page (Commercial Edition)</a> or <a href="https://help.aliyun.com/document_detail/143091.html">Parameters on the buy page (Advanced Edition)</a></ph>&lt;props=&quot;intl&quot;&gt;<a href="https://help.aliyun.com/document_detail/163243.html">Parameters on the buy page</a>.</li>
-     * <li>For version 7.4, purchase a version 7.10 instance and then migrate data. &lt;props=&quot;china&quot;&gt;<ph>For more information about data migration, see <a href="https://help.aliyun.com/document_detail/96650.html">Migration solution selection guide</a>.</ph>
-     * For more precautions, see <a href="https://help.aliyun.com/document_detail/96650.html">Upgrade a cluster</a> and <a href="https://help.aliyun.com/document_detail/198887.html">Downgrade a cluster</a>.</li>
+     * <li>You cannot change the configuration when the instance status is activating, invalid, or frozen (inactive).</li>
+     * <li>If the cluster load is high, indexes have no replicas, and a large number of write or query operations are performed during the procedure to upgrade or decrease the quota, intermittent access timeouts may occur. Configure a retry mechanism on the client side before you change the cluster configuration to minimize the impact on your business.</li>
+     * <li>You can change the configuration of only one type of node at a time. The node types include data nodes, dedicated master nodes, warm data nodes, client nodes, Kibana nodes, and elastic nodes.</li>
+     * <li>To ensure the health and stability of your cluster, Alibaba Cloud Elasticsearch has stopped selling 1-core 2 GB instances, 2-core 2 GB dedicated master nodes, and version 7.4 instances since May 2021. If you confirm that your purchased specifications are no longer available, you must perform the following operations:<ul>
+     * <li>For 1-core 2 GB and 2-core 2 GB specifications, upgrade them to stable specifications available on the buy page. For more information about the available specifications, see &lt;props=&quot;china&quot;&gt;<ph><a href="https://help.aliyun.com/document_detail/97672.html">Parameters on the buy page (Commercial Edition)</a> or <a href="https://help.aliyun.com/document_detail/143091.html">Parameters on the buy page (Advanced Edition)</a></ph>&lt;props=&quot;intl&quot;&gt;<a href="https://help.aliyun.com/document_detail/163243.html">Parameters on the buy page</a>.</li>
+     * <li>For version 7.4, purchase a version 7.10 instance and then migrate data. &lt;props=&quot;china&quot;&gt;<ph>For more information about data migration, see <a href="https://help.aliyun.com/document_detail/96650.html">Select a migration solution</a>.</ph>
+     * For more information, see <a href="https://help.aliyun.com/document_detail/96650.html">Upgrade a cluster</a> and <a href="https://help.aliyun.com/document_detail/198887.html">Downgrade a cluster</a>.</li>
      * </ul>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Upgrades an Elasticsearch cluster by increasing the number of nodes and modifying roles, specifications, and disk configurations.</p>
+     * <p>Upgrades the configuration of an Elasticsearch cluster by increasing the number of nodes, roles, specifications, and disk configurations.</p>
      * 
      * @param request UpdateInstanceRequest
      * @return UpdateInstanceResponse
@@ -9696,7 +9699,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Changes the billing method of an Elasticsearch instance by converting a pay-as-you-go instance to a subscription instance.</p>
+     * <p>Changes the billing method of an Elasticsearch instance. You can transform a pay-as-you-go instance to a subscription instance, or an upfront instance to pay-as-you-go.</p>
      * 
      * @param request UpdateInstanceChargeTypeRequest
      * @param headers map
@@ -9740,7 +9743,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Changes the billing method of an Elasticsearch instance by converting a pay-as-you-go instance to a subscription instance.</p>
+     * <p>Changes the billing method of an Elasticsearch instance. You can transform a pay-as-you-go instance to a subscription instance, or an upfront instance to pay-as-you-go.</p>
      * 
      * @param request UpdateInstanceChargeTypeRequest
      * @return UpdateInstanceChargeTypeResponse
@@ -9880,12 +9883,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ol>
-     * <li>This API supports only cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork operation.</li>
-     * <li>The Kibana node specifications must be 1 vCPU and 2 GiB of memory or higher.</li>
+     * <li>This API is supported only by cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork method.</li>
+     * <li>The Kibana node specifications must be greater than 1 vCPU and 2 GiB of memory.</li>
      * </ol>
      * 
      * <b>summary</b> : 
-     * <p>Updates Kibana private network access.</p>
+     * <p>Invokes UpdateKibanaPvlNetwork to update the private network access information for Kibana.</p>
      * 
      * @param request UpdateKibanaPvlNetworkRequest
      * @param headers map
@@ -9934,12 +9937,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ol>
-     * <li>This API supports only cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork operation.</li>
-     * <li>The Kibana node specifications must be 1 vCPU and 2 GiB of memory or higher.</li>
+     * <li>This API is supported only by cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork method.</li>
+     * <li>The Kibana node specifications must be greater than 1 vCPU and 2 GiB of memory.</li>
      * </ol>
      * 
      * <b>summary</b> : 
-     * <p>Updates Kibana private network access.</p>
+     * <p>Invokes UpdateKibanaPvlNetwork to update the private network access information for Kibana.</p>
      * 
      * @param request UpdateKibanaPvlNetworkRequest
      * @return UpdateKibanaPvlNetworkResponse
@@ -10310,8 +10313,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>When you invoke this operation, note the following:
-     * You cannot update the information when the instance status is activating, invalid, or freeze (inactive).</p>
+     * <p>When you call this operation, note the following:
+     * You cannot update information when the instance is in the activating, invalid, or inactive state.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates the configuration of a specified Logstash instance.</p>
@@ -10349,8 +10352,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>When you invoke this operation, note the following:
-     * You cannot update the information when the instance status is activating, invalid, or freeze (inactive).</p>
+     * <p>When you call this operation, note the following:
+     * You cannot update information when the instance is in the activating, invalid, or inactive state.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates the configuration of a specified Logstash instance.</p>
@@ -10709,7 +10712,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Enables or disables the write high-availability feature for a cluster. This feature is currently supported only for instances in the China (Beijing) region.</p>
+     * <p>Enables or disables the write high availability feature for a cluster. Currently, only instances in the China (Beijing) region are supported.</p>
      * 
      * @param request UpdateReadWritePolicyRequest
      * @param headers map
@@ -10744,7 +10747,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Enables or disables the write high-availability feature for a cluster. This feature is currently supported only for instances in the China (Beijing) region.</p>
+     * <p>Enables or disables the write high availability feature for a cluster. Currently, only instances in the China (Beijing) region are supported.</p>
      * 
      * @param request UpdateReadWritePolicyRequest
      * @return UpdateReadWritePolicyResponse
@@ -11060,11 +11063,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>The instance version upgrade feature currently only supports upgrades from version 5.5.3 to 5.6.16, from 5.6.16 to 6.3.2, and from 6.3.2 to 6.7.0. Upgrades between other versions are not supported. For more information, see <a href="https://help.aliyun.com/document_detail/148786.html">Upgrade versions</a>.</p>
+     * <p>The instance version upgrade feature currently only supports upgrades from version 5.5.3 to 5.6.16, from 5.6.16 to 6.3.2, and from 6.3.2 to 6.7.0. Upgrades between other versions are not supported. For more information, see <a href="https://help.aliyun.com/document_detail/148786.html">Upgrade the version</a>.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Upgrades the version of an Elasticsearch instance, supporting version upgrades and kernel version upgrades.</p>
+     * <p>Upgrades the version of an Elasticsearch instance, supporting both version upgrades and kernel version upgrades.</p>
      * 
      * @param request UpgradeEngineVersionRequest
      * @param headers map
@@ -11089,6 +11092,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> body = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.plugins)) {
             body.put("plugins", request.plugins);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.skipSnapshotCheck)) {
+            body.put("skipSnapshotCheck", request.skipSnapshotCheck);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.type)) {
@@ -11121,11 +11128,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>The instance version upgrade feature currently only supports upgrades from version 5.5.3 to 5.6.16, from 5.6.16 to 6.3.2, and from 6.3.2 to 6.7.0. Upgrades between other versions are not supported. For more information, see <a href="https://help.aliyun.com/document_detail/148786.html">Upgrade versions</a>.</p>
+     * <p>The instance version upgrade feature currently only supports upgrades from version 5.5.3 to 5.6.16, from 5.6.16 to 6.3.2, and from 6.3.2 to 6.7.0. Upgrades between other versions are not supported. For more information, see <a href="https://help.aliyun.com/document_detail/148786.html">Upgrade the version</a>.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Upgrades the version of an Elasticsearch instance, supporting version upgrades and kernel version upgrades.</p>
+     * <p>Upgrades the version of an Elasticsearch instance, supporting both version upgrades and kernel version upgrades.</p>
      * 
      * @param request UpgradeEngineVersionRequest
      * @return UpgradeEngineVersionResponse
@@ -11400,9 +11407,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Precautions</h3>
      * <ul>
-     * <li>Make sure that you fully understand the billing methods and pricing of Elasticsearch before you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/260947.html">Billing rules of Alibaba Cloud Elasticsearch</a>.</li>
-     * <li>You must pass real-name verification before you create an instance. &lt;props=&quot;china&quot;&gt;<ph>For more information, see <a href="https://help.aliyun.com/document_detail/37175.html">Real-name verification</a>.</ph></li>
-     * <li>You do not need to specify a zone when you create an instance. By default, the instance is deployed in the same zone as the selected VPC.</li>
+     * <li>Before calling this operation, ensure that you fully understand the billing methods and pricing of Elasticsearch. For more information, see <a href="https://help.aliyun.com/document_detail/260947.html">Billing rules of Alibaba Cloud Elasticsearch</a>.</li>
+     * <li>To create an instance, you must pass real-name verification. &lt;props=&quot;china&quot;&gt;<ph>For more information, see <a href="https://help.aliyun.com/document_detail/37175.html">Real-name verification</a>.</ph></li>
+     * <li>You do not need to specify a zone when creating an instance. By default, the instance is deployed in the same zone as the selected VPC.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -11520,9 +11527,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Precautions</h3>
      * <ul>
-     * <li>Make sure that you fully understand the billing methods and pricing of Elasticsearch before you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/260947.html">Billing rules of Alibaba Cloud Elasticsearch</a>.</li>
-     * <li>You must pass real-name verification before you create an instance. &lt;props=&quot;china&quot;&gt;<ph>For more information, see <a href="https://help.aliyun.com/document_detail/37175.html">Real-name verification</a>.</ph></li>
-     * <li>You do not need to specify a zone when you create an instance. By default, the instance is deployed in the same zone as the selected VPC.</li>
+     * <li>Before calling this operation, ensure that you fully understand the billing methods and pricing of Elasticsearch. For more information, see <a href="https://help.aliyun.com/document_detail/260947.html">Billing rules of Alibaba Cloud Elasticsearch</a>.</li>
+     * <li>To create an instance, you must pass real-name verification. &lt;props=&quot;china&quot;&gt;<ph>For more information, see <a href="https://help.aliyun.com/document_detail/37175.html">Real-name verification</a>.</ph></li>
+     * <li>You do not need to specify a zone when creating an instance. By default, the instance is deployed in the same zone as the selected VPC.</li>
      * </ul>
      * 
      * <b>summary</b> : 

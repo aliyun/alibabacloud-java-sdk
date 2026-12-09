@@ -14,10 +14,10 @@ public class UpdateTemplateResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the scenario-specific template configuration is updated:</p>
+     * <p>Indicates whether the scenario-specific template configuration is updated. Valid values:</p>
      * <ul>
-     * <li>true: The update succeeded.</li>
-     * <li>false: The update failed.</li>
+     * <li>true: The configuration is updated.</li>
+     * <li>false: The configuration fails to be updated.</li>
      * </ul>
      * 
      * <strong>example:</strong>

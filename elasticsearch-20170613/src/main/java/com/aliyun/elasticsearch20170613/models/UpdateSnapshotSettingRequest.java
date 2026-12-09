@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateSnapshotSettingRequest extends TeaModel {
     /**
-     * <p>The data backup configuration, including the automatic backup start time and the scheduled backup switch.</p>
+     * <p>The data backup configuration, including the start time for automatic backups and the scheduled backup toggle.</p>
      * 
      * <strong>example:</strong>
      * <p>{

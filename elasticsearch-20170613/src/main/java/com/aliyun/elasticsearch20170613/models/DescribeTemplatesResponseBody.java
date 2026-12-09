@@ -45,7 +45,7 @@ public class DescribeTemplatesResponseBody extends TeaModel {
          * <p>The template content.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\n\t\&quot;persistent\&quot;:{\n\t\t\&quot;search\&quot;:{\n\t\t\t\&quot;max_buckets\&quot;:\&quot;10000\&quot;\n\t\t}\n\t}\n}</p>
+         * <p>{\n\t&quot;persistent&quot;:{\n\t\t&quot;search&quot;:{\n\t\t\t&quot;max_buckets&quot;:&quot;10000&quot;\n\t\t}\n\t}\n}</p>
          */
         @NameInMap("content")
         public String content;

@@ -28,7 +28,7 @@ public class CreateIndexTemplateRequest extends TeaModel {
     public Boolean dataStream;
 
     /**
-     * <p>The life epoch Policy Name.</p>
+     * <p>The name of the lifecycle policy.</p>
      * 
      * <strong>example:</strong>
      * <p>policy-1</p>
@@ -134,7 +134,7 @@ public class CreateIndexTemplateRequest extends TeaModel {
          * <p>The aliases.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;mydata\&quot;:{}}</p>
+         * <p>{&quot;mydata&quot;:{}}</p>
          */
         @NameInMap("aliases")
         public String aliases;
@@ -143,7 +143,7 @@ public class CreateIndexTemplateRequest extends TeaModel {
          * <p>The mappings.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;properties\&quot;:{\&quot;created_at\&quot;:{\&quot;format\&quot;:\&quot;EEE MMM dd HH:mm:ss Z yyyy\&quot;,\&quot;type\&quot;:\&quot;date\&quot;},\&quot;host_name\&quot;:{\&quot;type\&quot;:\&quot;keyword\&quot;}}}</p>
+         * <p>{&quot;properties&quot;:{&quot;created_at&quot;:{&quot;format&quot;:&quot;EEE MMM dd HH:mm:ss Z yyyy&quot;,&quot;type&quot;:&quot;date&quot;},&quot;host_name&quot;:{&quot;type&quot;:&quot;keyword&quot;}}}</p>
          */
         @NameInMap("mappings")
         public String mappings;
@@ -152,7 +152,7 @@ public class CreateIndexTemplateRequest extends TeaModel {
          * <p>The settings.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;index.number_of_shards\&quot;:\&quot;1\&quot;}</p>
+         * <p>{&quot;index.number_of_shards&quot;:&quot;1&quot;}</p>
          */
         @NameInMap("settings")
         public String settings;

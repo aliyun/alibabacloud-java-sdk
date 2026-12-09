@@ -87,7 +87,7 @@ public class DescribeInstanceResponseBody extends TeaModel {
         /**
          * <p>The source type of the dictionary file. Valid values:</p>
          * <ul>
-         * <li>OSS: Object Storage Service (OSS). Make sure that the OSS bucket is publicly readable.</li>
+         * <li>OSS: OSS. Make sure the OSS bucket is publicly readable.</li>
          * <li>ORIGIN: Open-source Elasticsearch.</li>
          * <li>UPLOAD: Uploaded file.</li>
          * </ul>
@@ -101,10 +101,10 @@ public class DescribeInstanceResponseBody extends TeaModel {
         /**
          * <p>The type of the dictionary file. Valid values:</p>
          * <ul>
-         * <li>STOP: Stopword dictionary.</li>
+         * <li>STOP: Stopwords.</li>
          * <li>MAIN: Main dictionary.</li>
          * <li>SYNONYMS: Synonym dictionary.</li>
-         * <li>ALI_WS: AliWS dictionary.</li>
+         * <li>ALI_WS: Alibaba Cloud dictionary.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -172,7 +172,7 @@ public class DescribeInstanceResponseBody extends TeaModel {
         public Integer disk;
 
         /**
-         * <p>The storage type of the node. Only ultra disks (cloud_efficiency) are supported.</p>
+         * <p>The node storage type. Only cloud_efficiency (ultra disk) is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>cloud_efficiency</p>
@@ -181,7 +181,7 @@ public class DescribeInstanceResponseBody extends TeaModel {
         public String diskType;
 
         /**
-         * <p>The node specifications. For more information, see <a href="https://help.aliyun.com/document_detail/271718.html">Instance specifications</a>.</p>
+         * <p>The node specifications. For more information, see <a href="https://help.aliyun.com/document_detail/271718.html">Product specifications</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>elasticsearch.n4.small</p>
@@ -267,7 +267,7 @@ public class DescribeInstanceResponseBody extends TeaModel {
         /**
          * <p>The source type of the dictionary file. Valid values:</p>
          * <ul>
-         * <li>OSS: Object Storage Service (OSS). Make sure that the OSS bucket is publicly readable.</li>
+         * <li>OSS: OSS. Make sure the OSS bucket is publicly readable.</li>
          * <li>ORIGIN: Open-source Elasticsearch.</li>
          * <li>UPLOAD: Uploaded file.</li>
          * </ul>
@@ -281,10 +281,10 @@ public class DescribeInstanceResponseBody extends TeaModel {
         /**
          * <p>The type of the dictionary file. Valid values:</p>
          * <ul>
-         * <li>STOP: Stopword dictionary.</li>
+         * <li>STOP: Stopwords.</li>
          * <li>MAIN: Main dictionary.</li>
          * <li>SYNONYMS: Synonym dictionary.</li>
-         * <li>ALI_WS: AliWS dictionary.</li>
+         * <li>ALI_WS: Alibaba Cloud dictionary.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -352,10 +352,12 @@ public class DescribeInstanceResponseBody extends TeaModel {
         public Integer disk;
 
         /**
-         * <p>Indicates whether cloud disk encryption is enabled for the node. Valid values:</p>
+         * <p>Specifies whether to enable cloud disk encryption for the node. Valid values:</p>
          * <ul>
-         * <li>true: Enabled.</li>
-         * <li>false: Disabled.</li>
+         * <li><p>true: Enabled.</p>
+         * </li>
+         * <li><p>false: Disabled.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -365,11 +367,11 @@ public class DescribeInstanceResponseBody extends TeaModel {
         public Boolean diskEncryption;
 
         /**
-         * <p>The storage type of the node. Valid values:</p>
+         * <p>The node storage type. Valid values:</p>
          * <ul>
-         * <li>cloud_ssd: Standard SSD.</li>
+         * <li>cloud_ssd: standard SSD.</li>
          * <li>cloud_essd: ESSD.</li>
-         * <li>cloud_efficiency: Ultra disk.</li>
+         * <li>cloud_efficiency: ultra disk.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -379,7 +381,7 @@ public class DescribeInstanceResponseBody extends TeaModel {
         public String diskType;
 
         /**
-         * <p>The node specifications. For more information, see <a href="https://help.aliyun.com/document_detail/271718.html">Instance specifications</a>.</p>
+         * <p>The node specifications. For more information, see <a href="https://help.aliyun.com/document_detail/271718.html">Product specifications</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>elasticsearch.sn2ne.large</p>
@@ -462,7 +464,7 @@ public class DescribeInstanceResponseBody extends TeaModel {
         public String endpoint;
 
         /**
-         * <p>vswitchId</p>
+         * <p>The vSwitch ID.</p>
          * 
          * <strong>example:</strong>
          * <p>vsw-xxx</p>
@@ -521,7 +523,7 @@ public class DescribeInstanceResponseBody extends TeaModel {
         public Integer fileSize;
 
         /**
-         * <p>The name of the dictionary file.</p>
+         * <p>The dictionary file name.</p>
          * 
          * <strong>example:</strong>
          * <p>deploy_0.dic</p>
@@ -532,8 +534,8 @@ public class DescribeInstanceResponseBody extends TeaModel {
         /**
          * <p>The source type of the dictionary file. Valid values:</p>
          * <ul>
-         * <li>OSS: OSS.</li>
-         * <li>ORIGIN: Previously uploaded dictionary.</li>
+         * <li>OSS: Object Storage Service (OSS).</li>
+         * <li>ORIGIN: Previously uploaded dictionaries.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -546,7 +548,7 @@ public class DescribeInstanceResponseBody extends TeaModel {
          * <p>The type of the dictionary to be updated. Valid values:</p>
          * <ul>
          * <li>MAIN: IK main dictionary.</li>
-         * <li>STOP: IK stopword dictionary.</li>
+         * <li>STOP: IK stop word dictionary.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -605,7 +607,7 @@ public class DescribeInstanceResponseBody extends TeaModel {
         public Integer amount;
 
         /**
-         * <p>The storage space of a single node. Unit: GB.</p>
+         * <p>The storage space per node. Unit: GB.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -614,7 +616,7 @@ public class DescribeInstanceResponseBody extends TeaModel {
         public Integer disk;
 
         /**
-         * <p>The node specifications. For more information, see <a href="https://help.aliyun.com/document_detail/271718.html">Instance specifications</a>.</p>
+         * <p>The node specifications. For more information, see <a href="https://help.aliyun.com/document_detail/271718.html">Product specifications</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>elasticsearch.n4.small</p>
@@ -690,7 +692,7 @@ public class DescribeInstanceResponseBody extends TeaModel {
         public Integer disk;
 
         /**
-         * <p>The storage type of the dedicated master node. Only cloud_ssd (standard SSD) is supported.</p>
+         * <p>The node storage type. Only cloud_ssd (standard SSD) is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>cloud_ssd</p>
@@ -699,7 +701,7 @@ public class DescribeInstanceResponseBody extends TeaModel {
         public String diskType;
 
         /**
-         * <p>The node specifications. For more information, see <a href="https://help.aliyun.com/document_detail/271718.html">Instance specifications</a>.</p>
+         * <p>The node specifications. For more information, see <a href="https://help.aliyun.com/document_detail/271718.html">Product specifications</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>elasticsearch.n4.small</p>
@@ -782,10 +784,14 @@ public class DescribeInstanceResponseBody extends TeaModel {
         /**
          * <p>The whitelist type. Valid values:</p>
          * <ul>
-         * <li>PRIVATE_ES: Private network of Elasticsearch.</li>
-         * <li>PUBLIC_ES: Public network of Elasticsearch.</li>
-         * <li>PRIVATE_KIBANA: Private network of Kibana.</li>
-         * <li>PUBLIC_KIBANA: Public network of Kibana.</li>
+         * <li><p>PRIVATE_ES: Elasticsearch private network.</p>
+         * </li>
+         * <li><p>PUBLIC_ES: Elasticsearch public network.</p>
+         * </li>
+         * <li><p>PRIVATE_KIBANA: Kibana private network.</p>
+         * </li>
+         * <li><p>PUBLIC_KIBANA: Kibana public network.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -827,7 +833,7 @@ public class DescribeInstanceResponseBody extends TeaModel {
 
     public static class DescribeInstanceResponseBodyResultNetworkConfig extends TeaModel {
         /**
-         * <p>The network type. Only VPC (Virtual Private Cloud) is supported.</p>
+         * <p>The network type. Only VPC is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>vpc</p>
@@ -863,7 +869,7 @@ public class DescribeInstanceResponseBody extends TeaModel {
         public String vswitchId;
 
         /**
-         * <p>The list of whitelist groups.</p>
+         * <p>The whitelist groups.</p>
          */
         @NameInMap("whiteIpGroupList")
         public java.util.List<DescribeInstanceResponseBodyResultNetworkConfigWhiteIpGroupList> whiteIpGroupList;
@@ -926,7 +932,7 @@ public class DescribeInstanceResponseBody extends TeaModel {
         public Integer disk;
 
         /**
-         * <p>Specifies whether cloud disk encryption is enabled. Valid values:</p>
+         * <p>Indicates whether cloud disk encryption is enabled. Valid values:</p>
          * <ul>
          * <li>true: Enabled.</li>
          * <li>false: Disabled.</li>
@@ -939,11 +945,9 @@ public class DescribeInstanceResponseBody extends TeaModel {
         public Boolean diskEncryption;
 
         /**
-         * <p>The storage preference. Default value: high_availability. Valid values:</p>
-         * <ul>
-         * <li>high_availability: High availability.</li>
-         * <li>high_cost_performance: High cost-effectiveness.</li>
-         * </ul>
+         * <p>The storage preference. Default value: high_availability
+         * high_availability (High availability)
+         * high_cost_performance (High cost-performance)</p>
          * 
          * <strong>example:</strong>
          * <p>high_availability</p>
@@ -974,7 +978,7 @@ public class DescribeInstanceResponseBody extends TeaModel {
         public String performanceLevel;
 
         /**
-         * <p>The node specifications. For more information, see <a href="https://help.aliyun.com/document_detail/271718.html">Instance specifications</a>.</p>
+         * <p>The node specifications. For more information, see <a href="https://help.aliyun.com/document_detail/271718.html">Product specifications</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>elasticsearch.n4.small</p>
@@ -1054,6 +1058,88 @@ public class DescribeInstanceResponseBody extends TeaModel {
 
     }
 
+    public static class DescribeInstanceResponseBodyResultNodeSpread extends TeaModel {
+        /**
+         * <p>The number of nodes for the role.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3</p>
+         */
+        @NameInMap("nodeCount")
+        public Integer nodeCount;
+
+        /**
+         * <p>The node role. The value is in lowercase, such as master, worker, worker_warm, or coordinating. This is different from the uppercase nodeType values returned by ListAllNode.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>worker</p>
+         */
+        @NameInMap("role")
+        public String role;
+
+        /**
+         * <p>The number of spread nodes for the role. The value can be 0.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3</p>
+         */
+        @NameInMap("spreadCount")
+        public Integer spreadCount;
+
+        /**
+         * <p>The spread status. Valid values:</p>
+         * <ul>
+         * <li>spread: Spread.</li>
+         * <li>notSpread: Not fully spread (including not configured for spread).</li>
+         * <li>notInvolved: Spread not supported.
+         * This parameter is not returned when the status is unknown.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>spread</p>
+         */
+        @NameInMap("state")
+        public String state;
+
+        public static DescribeInstanceResponseBodyResultNodeSpread build(java.util.Map<String, ?> map) throws Exception {
+            DescribeInstanceResponseBodyResultNodeSpread self = new DescribeInstanceResponseBodyResultNodeSpread();
+            return TeaModel.build(map, self);
+        }
+
+        public DescribeInstanceResponseBodyResultNodeSpread setNodeCount(Integer nodeCount) {
+            this.nodeCount = nodeCount;
+            return this;
+        }
+        public Integer getNodeCount() {
+            return this.nodeCount;
+        }
+
+        public DescribeInstanceResponseBodyResultNodeSpread setRole(String role) {
+            this.role = role;
+            return this;
+        }
+        public String getRole() {
+            return this.role;
+        }
+
+        public DescribeInstanceResponseBodyResultNodeSpread setSpreadCount(Integer spreadCount) {
+            this.spreadCount = spreadCount;
+            return this;
+        }
+        public Integer getSpreadCount() {
+            return this.spreadCount;
+        }
+
+        public DescribeInstanceResponseBodyResultNodeSpread setState(String state) {
+            this.state = state;
+            return this;
+        }
+        public String getState() {
+            return this.state;
+        }
+
+    }
+
     public static class DescribeInstanceResponseBodyResultSynonymsDicts extends TeaModel {
         /**
          * <p>The size of the dictionary file. Unit: bytes.</p>
@@ -1085,10 +1171,14 @@ public class DescribeInstanceResponseBody extends TeaModel {
         /**
          * <p>The dictionary type. Valid values:</p>
          * <ul>
-         * <li>STOP: Stopword dictionary.</li>
-         * <li>MAIN: Main dictionary.</li>
-         * <li>SYNONYMS: Synonym dictionary.</li>
-         * <li>ALI_WS: Alibaba Cloud dictionary.</li>
+         * <li><p>STOP: Stopwords.</p>
+         * </li>
+         * <li><p>MAIN: Main dictionary.</p>
+         * </li>
+         * <li><p>SYNONYMS: Synonym dictionary.</p>
+         * </li>
+         * <li><p>ALI_WS: Alibaba Cloud dictionary.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1198,10 +1288,12 @@ public class DescribeInstanceResponseBody extends TeaModel {
         public Integer disk;
 
         /**
-         * <p>Specifies whether cloud disk encryption is enabled. Valid values:</p>
+         * <p>Specifies whether to enable cloud disk encryption. Valid values:</p>
          * <ul>
-         * <li>true: Enabled.</li>
-         * <li>false: Disabled.</li>
+         * <li><p>true: Enabled.</p>
+         * </li>
+         * <li><p>false: Disabled.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1211,7 +1303,18 @@ public class DescribeInstanceResponseBody extends TeaModel {
         public Boolean diskEncryption;
 
         /**
-         * <p>The storage type of the node. Only cloud_efficiency (ultra disk) is supported.</p>
+         * <p>The storage preference. Default value: high_availability
+         * high_availability (High availability)
+         * high_cost_performance (High cost-performance)</p>
+         * 
+         * <strong>example:</strong>
+         * <p>high_availability</p>
+         */
+        @NameInMap("diskPreference")
+        public String diskPreference;
+
+        /**
+         * <p>The node storage type. Only cloud_efficiency (ultra disk) is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>cloud_efficiency</p>
@@ -1220,7 +1323,16 @@ public class DescribeInstanceResponseBody extends TeaModel {
         public String diskType;
 
         /**
-         * <p>The node specifications. For more information, see <a href="https://help.aliyun.com/document_detail/271718.html">Instance specifications</a>.</p>
+         * <p>The performance level (PL) of the ESSD.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PL0</p>
+         */
+        @NameInMap("performanceLevel")
+        public String performanceLevel;
+
+        /**
+         * <p>The node specifications. For more information, see <a href="https://help.aliyun.com/document_detail/271718.html">Product specifications</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>elasticsearch.n4.small</p>
@@ -1266,12 +1378,28 @@ public class DescribeInstanceResponseBody extends TeaModel {
             return this.diskEncryption;
         }
 
+        public DescribeInstanceResponseBodyResultWarmNodeConfiguration setDiskPreference(String diskPreference) {
+            this.diskPreference = diskPreference;
+            return this;
+        }
+        public String getDiskPreference() {
+            return this.diskPreference;
+        }
+
         public DescribeInstanceResponseBodyResultWarmNodeConfiguration setDiskType(String diskType) {
             this.diskType = diskType;
             return this;
         }
         public String getDiskType() {
             return this.diskType;
+        }
+
+        public DescribeInstanceResponseBodyResultWarmNodeConfiguration setPerformanceLevel(String performanceLevel) {
+            this.performanceLevel = performanceLevel;
+            return this;
+        }
+        public String getPerformanceLevel() {
+            return this.performanceLevel;
         }
 
         public DescribeInstanceResponseBodyResultWarmNodeConfiguration setSpec(String spec) {
@@ -1342,8 +1470,10 @@ public class DescribeInstanceResponseBody extends TeaModel {
         /**
          * <p>Indicates whether dedicated master nodes are included. Valid values:</p>
          * <ul>
-         * <li>true: Included.</li>
-         * <li>false: Not included.</li>
+         * <li><p>true: Included.</p>
+         * </li>
+         * <li><p>false: Not included.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1359,7 +1489,7 @@ public class DescribeInstanceResponseBody extends TeaModel {
         public DescribeInstanceResponseBodyResultAdvancedSetting advancedSetting;
 
         /**
-         * <p>The AliWS dictionary configurations.</p>
+         * <p>The Alibaba Cloud tokenizer dictionary configurations.</p>
          */
         @NameInMap("aliwsDicts")
         public java.util.List<DescribeInstanceResponseBodyResultAliwsDicts> aliwsDicts;
@@ -1434,8 +1564,10 @@ public class DescribeInstanceResponseBody extends TeaModel {
         /**
          * <p>Indicates whether private network access to Kibana is enabled. Valid values:</p>
          * <ul>
-         * <li>true: Enabled.</li>
-         * <li>false: Disabled.</li>
+         * <li><p>true: Enabled.</p>
+         * </li>
+         * <li><p>false: Disabled.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1447,8 +1579,10 @@ public class DescribeInstanceResponseBody extends TeaModel {
         /**
          * <p>Indicates whether public network access to Kibana is enabled. Valid values:</p>
          * <ul>
-         * <li>true: Enabled.</li>
-         * <li>false: Disabled.</li>
+         * <li><p>true: Enabled.</p>
+         * </li>
+         * <li><p>false: Disabled.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1460,8 +1594,10 @@ public class DescribeInstanceResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the public endpoint of the instance is enabled. Valid values:</p>
          * <ul>
-         * <li>true: Enabled.</li>
-         * <li>false: Disabled.</li>
+         * <li><p>true: Enabled.</p>
+         * </li>
+         * <li><p>false: Disabled.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1480,13 +1616,13 @@ public class DescribeInstanceResponseBody extends TeaModel {
         public Long endTime;
 
         /**
-         * <p>The private domain names for each zone of an HP_ALILB multi-zone instance.</p>
+         * <p>The private domain names for each zone in a multi-zone HP_ALILB instance.</p>
          */
         @NameInMap("endpoints")
         public java.util.List<DescribeInstanceResponseBodyResultEndpoints> endpoints;
 
         /**
-         * <p>The YML file configuration of the instance.</p>
+         * <p>The YML file configuration information of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;http.cors.allow-credentials&quot;:&quot;false&quot;}</p>
@@ -1524,8 +1660,10 @@ public class DescribeInstanceResponseBody extends TeaModel {
         /**
          * <p>Indicates whether client nodes are included. Valid values:</p>
          * <ul>
-         * <li>true: Included.</li>
-         * <li>false: Not included.</li>
+         * <li><p>true: Included.</p>
+         * </li>
+         * <li><p>false: Not included.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1537,8 +1675,10 @@ public class DescribeInstanceResponseBody extends TeaModel {
         /**
          * <p>Indicates whether Kibana nodes are included. Valid values:</p>
          * <ul>
-         * <li>true: Included.</li>
-         * <li>false: Not included.</li>
+         * <li><p>true: Included.</p>
+         * </li>
+         * <li><p>false: Not included.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1548,13 +1688,13 @@ public class DescribeInstanceResponseBody extends TeaModel {
         public Boolean haveKibana;
 
         /**
-         * <p>The IK dictionary hot update configurations.</p>
+         * <p>The IK dictionary hot update configuration.</p>
          */
         @NameInMap("ikHotDicts")
         public java.util.List<DescribeInstanceResponseBodyResultIkHotDicts> ikHotDicts;
 
         /**
-         * <p>The index node information. This parameter is supported only by AI engine instances.</p>
+         * <p>The index node information. This parameter is only supported by AI engine instances.</p>
          */
         @NameInMap("indexNodeConfiguration")
         public IndexNodeConfiguration indexNodeConfiguration;
@@ -1566,7 +1706,7 @@ public class DescribeInstanceResponseBody extends TeaModel {
         public Boolean inited;
 
         /**
-         * <p>The edition type of the instance. Valid values:</p>
+         * <p>The instance edition. Valid values:</p>
          * <ul>
          * <li>x-pack: Commercial Edition.</li>
          * <li>advanced/IS: Advanced Edition.</li>
@@ -1613,13 +1753,13 @@ public class DescribeInstanceResponseBody extends TeaModel {
         public String kibanaDomain;
 
         /**
-         * <p>The public network access whitelist for Kibana.</p>
+         * <p>The Kibana public endpoint access whitelist.</p>
          */
         @NameInMap("kibanaIPWhitelist")
         public java.util.List<String> kibanaIPWhitelist;
 
         /**
-         * <p>The access port for Kibana.</p>
+         * <p>The access port of Kibana.</p>
          * 
          * <strong>example:</strong>
          * <p>5601</p>
@@ -1628,7 +1768,7 @@ public class DescribeInstanceResponseBody extends TeaModel {
         public Integer kibanaPort;
 
         /**
-         * <p>The private endpoint for Kibana.</p>
+         * <p>The private endpoint of Kibana.</p>
          * 
          * <strong>example:</strong>
          * <p>es-cn-x0r3*********.elasticsearch.aliyuncs.com</p>
@@ -1637,13 +1777,13 @@ public class DescribeInstanceResponseBody extends TeaModel {
         public String kibanaPrivateDomain;
 
         /**
-         * <p>The private network access whitelist for Kibana.</p>
+         * <p>The Kibana private endpoint access whitelist.</p>
          */
         @NameInMap("kibanaPrivateIPWhitelist")
         public java.util.List<String> kibanaPrivateIPWhitelist;
 
         /**
-         * <p>The private network port for Kibana.</p>
+         * <p>The private port of Kibana.</p>
          * 
          * <strong>example:</strong>
          * <p>5601</p>
@@ -1658,7 +1798,7 @@ public class DescribeInstanceResponseBody extends TeaModel {
         public DescribeInstanceResponseBodyResultMasterConfiguration masterConfiguration;
 
         /**
-         * <p>The network configuration.</p>
+         * <p>The network configurations.</p>
          */
         @NameInMap("networkConfig")
         public DescribeInstanceResponseBodyResultNetworkConfig networkConfig;
@@ -1673,16 +1813,24 @@ public class DescribeInstanceResponseBody extends TeaModel {
         public Integer nodeAmount;
 
         /**
-         * <p>The configuration of the data nodes.</p>
+         * <p>The data node configurations.</p>
          */
         @NameInMap("nodeSpec")
         public DescribeInstanceResponseBodyResultNodeSpec nodeSpec;
 
         /**
+         * <p>The node spread status information.</p>
+         */
+        @NameInMap("nodeSpread")
+        public java.util.List<DescribeInstanceResponseBodyResultNodeSpread> nodeSpread;
+
+        /**
          * <p>The billing method of the instance. Valid values:</p>
          * <ul>
-         * <li>prepaid: Subscription.</li>
-         * <li>postpaid: Pay-as-you-go.</li>
+         * <li><p>prepaid: Subscription.</p>
+         * </li>
+         * <li><p>postpaid: Pay-as-you-go.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1703,9 +1851,12 @@ public class DescribeInstanceResponseBody extends TeaModel {
         /**
          * <p>The status of the pay-as-you-go service added to a subscription instance. Valid values:</p>
          * <ul>
-         * <li>active: Normal.</li>
-         * <li>closed: Disabled.</li>
-         * <li>indebt: Frozen due to an overdue payment.</li>
+         * <li><p>active: Normal.</p>
+         * </li>
+         * <li><p>closed: Disabled.</p>
+         * </li>
+         * <li><p>indebt: Frozen due to an overdue payment.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1715,7 +1866,7 @@ public class DescribeInstanceResponseBody extends TeaModel {
         public String postpaidServiceStatus;
 
         /**
-         * <p>The private network IP address whitelist of the instance.</p>
+         * <p>The private endpoint access whitelist of the instance.</p>
          */
         @NameInMap("privateNetworkIpWhiteList")
         public java.util.List<String> privateNetworkIpWhiteList;
@@ -1739,7 +1890,7 @@ public class DescribeInstanceResponseBody extends TeaModel {
         public String publicDomain;
 
         /**
-         * <p>The public network IP address whitelist of the instance.</p>
+         * <p>The public endpoint access whitelist of the instance.</p>
          */
         @NameInMap("publicIpWhitelist")
         public java.util.List<String> publicIpWhitelist;
@@ -1763,13 +1914,13 @@ public class DescribeInstanceResponseBody extends TeaModel {
         public String resourceGroupId;
 
         /**
-         * <p>The search node configuration. This feature is only supported by instances with the AI engine.</p>
+         * <p>The search node information. This parameter is only supported by AI engine instances.</p>
          */
         @NameInMap("searchNodeConfiguration")
         public SearchNodeConfiguration searchNodeConfiguration;
 
         /**
-         * <p>Specifies whether the VPC is a service VPC.</p>
+         * <p>Indicates whether the VPC is a service VPC.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -1780,11 +1931,16 @@ public class DescribeInstanceResponseBody extends TeaModel {
         /**
          * <p>The status of the instance. Valid values:</p>
          * <ul>
-         * <li>active: Normal.</li>
-         * <li>activating: Activating.</li>
-         * <li>inactive: Frozen.</li>
-         * <li>invalid: Invalid. The cluster does not exist or is inaccessible. In this case, some fields such as domain and kibanaDomain may be missing in the response.</li>
-         * <li>unknown: Unknown. The cluster does not exist or is inaccessible. In this case, some fields such as domain and kibanaDomain may be missing in the response.</li>
+         * <li><p>active: Normal.</p>
+         * </li>
+         * <li><p>activating: Activating.</p>
+         * </li>
+         * <li><p>inactive: Frozen.</p>
+         * </li>
+         * <li><p>invalid: Invalid. The cluster does not exist or is inaccessible. In this case, some fields such as domain and kibanaDomain may be missing from the response.</p>
+         * </li>
+         * <li><p>unknown: Unknown. The cluster does not exist or is inaccessible. In this case, some fields such as domain and kibanaDomain may be missing from the response.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1794,7 +1950,7 @@ public class DescribeInstanceResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The synonym dictionary configuration.</p>
+         * <p>The synonym dictionary configurations.</p>
          */
         @NameInMap("synonymsDicts")
         public java.util.List<DescribeInstanceResponseBodyResultSynonymsDicts> synonymsDicts;
@@ -1824,10 +1980,12 @@ public class DescribeInstanceResponseBody extends TeaModel {
         public String vpcInstanceId;
 
         /**
-         * <p>Specifies whether warm data nodes are enabled. Valid values:</p>
+         * <p>Indicates whether warm data nodes are enabled. Valid values:</p>
          * <ul>
-         * <li>true: Enabled.</li>
-         * <li>false: Disabled.</li>
+         * <li><p>true: Enabled.</p>
+         * </li>
+         * <li><p>false: Disabled.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1837,7 +1995,7 @@ public class DescribeInstanceResponseBody extends TeaModel {
         public Boolean warmNode;
 
         /**
-         * <p>The configuration of the warm data nodes.</p>
+         * <p>The warm data node configuration.</p>
          */
         @NameInMap("warmNodeConfiguration")
         public DescribeInstanceResponseBodyResultWarmNodeConfiguration warmNodeConfiguration;
@@ -2180,6 +2338,14 @@ public class DescribeInstanceResponseBody extends TeaModel {
         }
         public DescribeInstanceResponseBodyResultNodeSpec getNodeSpec() {
             return this.nodeSpec;
+        }
+
+        public DescribeInstanceResponseBodyResult setNodeSpread(java.util.List<DescribeInstanceResponseBodyResultNodeSpread> nodeSpread) {
+            this.nodeSpread = nodeSpread;
+            return this;
+        }
+        public java.util.List<DescribeInstanceResponseBodyResultNodeSpread> getNodeSpread() {
+            return this.nodeSpread;
         }
 
         public DescribeInstanceResponseBodyResult setPaymentType(String paymentType) {

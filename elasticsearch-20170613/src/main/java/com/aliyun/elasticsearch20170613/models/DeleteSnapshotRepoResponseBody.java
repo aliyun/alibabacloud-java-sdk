@@ -17,7 +17,7 @@ public class DeleteSnapshotRepoResponseBody extends TeaModel {
      * <p>The returned result. Valid values:</p>
      * <ul>
      * <li>true: The reference repository is deleted.</li>
-     * <li>false: The reference repository failed to be deleted.</li>
+     * <li>false: The reference repository fails to be deleted.</li>
      * </ul>
      * 
      * <strong>example:</strong>

@@ -11,8 +11,7 @@ public class ReadWritePolicy extends TeaModel {
      * <li>false: does not automatically generate a primary key.</li>
      * </ul>
      * <blockquote>
-     * <p>Notice:  autoGeneratePk cannot be modified independently. The autoGeneratePk setting takes effect only when writeHa is changed from false to true.
-     * .</p>
+     * <p>Notice:  autoGeneratePk cannot be modified independently. The autoGeneratePk setting takes effect only when writeHa is changed from false to true.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

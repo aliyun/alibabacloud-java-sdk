@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RecommendTemplatesRequest extends TeaModel {
     /**
-     * <p>The scenario-specific templatetype used by the cluster. Valid values:</p>
+     * <p>The scenario-specific template type used by the cluster. Valid values:</p>
      * <ul>
      * <li>general: general-purpose scenario</li>
      * <li>analysisVisualization: data analytics scenario</li>

@@ -42,7 +42,7 @@ public class ListTagsResponseBody extends TeaModel {
 
     public static class ListTagsResponseBodyResult extends TeaModel {
         /**
-         * <p>The label key.</p>
+         * <p>The tag key.</p>
          * 
          * <strong>example:</strong>
          * <p>env</p>
@@ -51,7 +51,7 @@ public class ListTagsResponseBody extends TeaModel {
         public String tagKey;
 
         /**
-         * <p>The label value.</p>
+         * <p>The tag value.</p>
          * 
          * <strong>example:</strong>
          * <p>dev</p>

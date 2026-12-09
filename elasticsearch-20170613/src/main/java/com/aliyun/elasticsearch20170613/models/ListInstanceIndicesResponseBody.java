@@ -56,7 +56,7 @@ public class ListInstanceIndicesResponseBody extends TeaModel {
 
     public static class ListInstanceIndicesResponseBodyHeaders extends TeaModel {
         /**
-         * <p>The total number of indices in cloud-managed storage.</p>
+         * <p>The total number of indexes in cloud-managed storage.</p>
          * 
          * <strong>example:</strong>
          * <p>15</p>
@@ -65,7 +65,7 @@ public class ListInstanceIndicesResponseBody extends TeaModel {
         public Integer xManagedCount;
 
         /**
-         * <p>The total size of indices in cloud-managed storage. Unit: bytes.</p>
+         * <p>The total size of indexes in cloud-managed storage. Unit: bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>18093942932</p>
@@ -74,7 +74,7 @@ public class ListInstanceIndicesResponseBody extends TeaModel {
         public Long xManagedStorageSize;
 
         /**
-         * <p>The total number of OpenStore cold-phase indices.</p>
+         * <p>The total number of OpenStore cold-phase indexes.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -83,7 +83,7 @@ public class ListInstanceIndicesResponseBody extends TeaModel {
         public Integer xOSSCount;
 
         /**
-         * <p>The total size of OpenStore cold-phase indices for the instance. Unit: bytes.</p>
+         * <p>The total size of OpenStore cold-phase indexes for the instance. Unit: bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>9093942932</p>
@@ -132,7 +132,7 @@ public class ListInstanceIndicesResponseBody extends TeaModel {
 
     public static class ListInstanceIndicesResponseBodyResult extends TeaModel {
         /**
-         * <p>The creation time of the index, in ISO 8601 format and UTC time.</p>
+         * <p>The time when the index list was queried. The time is in UTC and follows the ISO 8601 standard.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-01-11T05:49:41.114Z</p>
@@ -141,13 +141,13 @@ public class ListInstanceIndicesResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The health status of the index. Valid values:</p>
+         * <p>The running status of the index. Valid values:</p>
          * <ul>
-         * <li><p>green: healthy.</p>
+         * <li><p>green: Healthy.</p>
          * </li>
-         * <li><p>yellow: warning.</p>
+         * <li><p>yellow: Warning.</p>
          * </li>
-         * <li><p>red: unhealthy.</p>
+         * <li><p>red: Abnormal.</p>
          * </li>
          * </ul>
          * 
@@ -158,7 +158,7 @@ public class ListInstanceIndicesResponseBody extends TeaModel {
         public String health;
 
         /**
-         * <p>The full lifecycle status of the index.</p>
+         * <p>The full lifecycle state of the current index.</p>
          * 
          * <strong>example:</strong>
          * <p>{    &quot;indices&quot;: {         &quot;.ds-console-2021.08.18-000002&quot;: {             &quot;index&quot;: &quot;.ds-console-2021.08.18-000002&quot;,             &quot;managed&quot;: true,             &quot;policy&quot;: &quot;console&quot;,             &quot;lifecycle_date_millis&quot;: 1629277498775,             &quot;age&quot;: &quot;2.64h&quot;,             &quot;phase&quot;: &quot;hot&quot;,             &quot;phase_time_millis&quot;: 1629277450334,             &quot;action&quot;: &quot;complete&quot;,             &quot;action_time_millis&quot;: 1629278605586,             &quot;step&quot;: &quot;complete&quot;,             &quot;step_time_millis&quot;: 1629278605586,             &quot;phase_execution&quot;: {                 &quot;policy&quot;: &quot;console&quot;,                 &quot;phase_definition&quot;: {                     &quot;min_age&quot;: &quot;0s&quot;,                     &quot;actions&quot;: {                         &quot;rollover&quot;: {                             &quot;max_size&quot;: &quot;1gb&quot;,                             &quot;max_age&quot;: &quot;1d&quot;,                             &quot;max_docs&quot;: 10000                         },                         &quot;set_priority&quot;: {                             &quot;priority&quot;: 1000                         }                     }                 },                 &quot;version&quot;: 1,                 &quot;modified_date_in_millis&quot;: 1629277370953             }         }     } }</p>
@@ -176,13 +176,13 @@ public class ListInstanceIndicesResponseBody extends TeaModel {
         public String isManaged;
 
         /**
-         * <p>The management status of the index. Valid values:</p>
+         * <p>The managed status of the index. Valid values:</p>
          * <ul>
-         * <li><p>following: managed.</p>
+         * <li><p>following: The index is managed.</p>
          * </li>
-         * <li><p>closing: unmanaging.</p>
+         * <li><p>closing: The index is being unmanaged.</p>
          * </li>
-         * <li><p>closed: unmanaged.</p>
+         * <li><p>closed: The index is not managed.</p>
          * </li>
          * </ul>
          * 
@@ -193,7 +193,7 @@ public class ListInstanceIndicesResponseBody extends TeaModel {
         public String managedStatus;
 
         /**
-         * <p>The index name.</p>
+         * <p>The name of the index.</p>
          * 
          * <strong>example:</strong>
          * <p>.kibana_task_manager_1</p>
@@ -204,16 +204,18 @@ public class ListInstanceIndicesResponseBody extends TeaModel {
         /**
          * <p>The current storage lifecycle phase. Valid values:</p>
          * <ul>
-         * <li><p>warm: the warm phase.</p>
+         * <li><p>warm: The warm phase.</p>
          * </li>
-         * <li><p>cold: the cold phase.</p>
+         * <li><p>cold: The cold phase.</p>
          * </li>
-         * <li><p>hot: the hot phase.</p>
+         * <li><p>hot: The hot phase.</p>
          * </li>
-         * <li><p>delete: the delete phase.</p>
+         * <li><p>delete: The delete phase.</p>
          * </li>
          * </ul>
-         * <p>An empty value indicates that the index is not managed by a lifecycle policy.</p>
+         * <blockquote>
+         * <p>If this parameter is empty, the current index is not managed by a lifecycle policy.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>warm</p>
@@ -222,7 +224,7 @@ public class ListInstanceIndicesResponseBody extends TeaModel {
         public String phase;
 
         /**
-         * <p>The total storage space occupied by the index. Unit: bytes.</p>
+         * <p>The total storage space occupied by the current index. Unit: bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>49298589</p>

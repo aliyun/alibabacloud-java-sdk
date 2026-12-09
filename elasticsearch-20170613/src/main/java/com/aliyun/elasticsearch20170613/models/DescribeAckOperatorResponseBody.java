@@ -42,7 +42,7 @@ public class DescribeAckOperatorResponseBody extends TeaModel {
 
     public static class DescribeAckOperatorResponseBodyResult extends TeaModel {
         /**
-         * <p>The Operator installation status. Valid values:</p>
+         * <p>The installation status of the Operator. Valid values:</p>
          * <ul>
          * <li>deployed: Installed.</li>
          * <li>not-deploy: Not installed.</li>
@@ -57,7 +57,7 @@ public class DescribeAckOperatorResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The Operator version.</p>
+         * <p>The version of the Operator.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

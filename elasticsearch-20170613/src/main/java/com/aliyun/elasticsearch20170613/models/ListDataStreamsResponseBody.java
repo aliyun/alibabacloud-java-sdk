@@ -241,7 +241,7 @@ public class ListDataStreamsResponseBody extends TeaModel {
         public String health;
 
         /**
-         * <p>The life epoch Policy Name.</p>
+         * <p>The name of the lifecycle policy.</p>
          * 
          * <strong>example:</strong>
          * <p>rollver1</p>

@@ -14,10 +14,10 @@ public class UpdateKibanaPvlNetworkResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The returned result. Valid values:</p>
+     * <p>The execution result. Valid values:</p>
      * <ul>
-     * <li>true: The operation is successful.</li>
-     * <li>false: The operation fails.</li>
+     * <li>true: The execution was successful.</li>
+     * <li>false: The execution failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

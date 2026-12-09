@@ -12,6 +12,9 @@ public class UpdateKeystoresRequest extends TeaModel {
 
     /**
      * <p>Adds or updates the keystore.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;xpack.security.authc.realms.ldap.ldap2.secure_bind_password&quot;:&quot;ab3!51****!23D5ab&quot;}</p>
      */
     @NameInMap("update")
     public java.util.Map<String, String> update;

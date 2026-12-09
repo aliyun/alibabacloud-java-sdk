@@ -15,6 +15,9 @@ public class UpdateILMPolicyRequest extends TeaModel {
 
     /**
      * <p>The name and phase configurations of the index lifecycle policy to be updated.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;name&quot;:&quot;my-policy&quot;,&quot;phases&quot;:{&quot;delete&quot;:{&quot;minAge&quot;:&quot;30d&quot;,&quot;actions&quot;:{&quot;delete&quot;:{}}}}}</p>
      */
     @NameInMap("body")
     public String body;

@@ -42,7 +42,7 @@ public class DescribeRegionsResponseBody extends TeaModel {
 
     public static class DescribeRegionsResponseBodyResult extends TeaModel {
         /**
-         * <p>The endpoint of the region exposed in the console.</p>
+         * <p>The endpoint exposed in the console for the region.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://elasticsearch-cn-hangzhou.console.aliyun.com">https://elasticsearch-cn-hangzhou.console.aliyun.com</a></p>

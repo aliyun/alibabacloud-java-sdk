@@ -26,7 +26,7 @@ public class CreateInstanceRequest extends TeaModel {
     public ElasticDataNodeConfiguration elasticDataNodeConfiguration;
 
     /**
-     * <p>The access password of the instance. The password must be 8 to 32 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include !@#$%^&amp;*()_+-=.</p>
+     * <p>The access password of the instance. The password must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include !@#$%^&amp;*()_+-=.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -48,7 +48,7 @@ public class CreateInstanceRequest extends TeaModel {
      * <li>5.5.3_with_X-Pack</li>
      * </ul>
      * <blockquote>
-     * <p>The preceding versions may not include all versions supported by Elasticsearch instances. To view the actual supported versions, call the <a href="https://help.aliyun.com/document_detail/254099.html">GetRegionConfiguration</a> operation.</p>
+     * <p>The preceding versions may not include all versions supported by Elasticsearch instances. To view the actually supported versions, call the <a href="https://help.aliyun.com/document_detail/254099.html">GetRegionConfiguration</a> operation.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -59,7 +59,7 @@ public class CreateInstanceRequest extends TeaModel {
     public String esVersion;
 
     /**
-     * <p>Only instances that use the AI engine support the configuration of index nodes.</p>
+     * <p>The configuration of the index node. This parameter is supported only for instances that use the AI engine.</p>
      */
     @NameInMap("indexNodeConfiguration")
     public IndexNodeConfiguration indexNodeConfiguration;
@@ -67,8 +67,8 @@ public class CreateInstanceRequest extends TeaModel {
     /**
      * <p>The edition type. Valid values:</p>
      * <ul>
-     * <li>x-pack: Creates a Commercial Edition instance or an Advanced Edition instance with Indexing Service and OpenStore disabled.</li>
-     * <li>IS: Creates an Advanced Edition instance with Indexing Service or OpenStore enabled.</li>
+     * <li>x-pack: creates a Commercial Edition instance or an Advanced Edition instance with Indexing Service and OpenStore disabled.</li>
+     * <li>IS: creates an Advanced Edition instance with Indexing Service or OpenStore enabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -80,7 +80,7 @@ public class CreateInstanceRequest extends TeaModel {
     /**
      * <p>The configuration of the Kibana node.</p>
      * <blockquote>
-     * <p>You are strongly advised to enable the Kibana node.</p>
+     * <p>We strongly recommend that you enable the Kibana node.</p>
      * </blockquote>
      */
     @NameInMap("kibanaConfiguration")
@@ -89,7 +89,7 @@ public class CreateInstanceRequest extends TeaModel {
     /**
      * <p>The configuration of the dedicated master node.</p>
      * <blockquote>
-     * <p>In the Beijing, Shanghai, Hangzhou, and Shenzhen regions, when you call the createInstance operation to create an instance with a new-generation cloud disk-based dedicated master node, you must specify the instance family with the <code>.new</code> suffix, such as elasticsearch.sn1ne.large.new.</p>
+     * <p>In the China (Beijing), China (Shanghai), China (Hangzhou), and China (Shenzhen) regions, when you call the createInstance operation to create an instance with a next-generation cloud disk-based dedicated master node, you must specify the instance family with the <code>.new</code> suffix, such as elasticsearch.sn1ne.large.new.</p>
      * </blockquote>
      */
     @NameInMap("masterConfiguration")
@@ -98,7 +98,7 @@ public class CreateInstanceRequest extends TeaModel {
     /**
      * <p>The network configuration.</p>
      * <blockquote>
-     * <p>You cannot specify an IP address whitelist when you create an instance.</p>
+     * <p>You cannot specify an IP address whitelist when creating an instance.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      */
@@ -118,7 +118,7 @@ public class CreateInstanceRequest extends TeaModel {
     /**
      * <p>The configuration of the data node.</p>
      * <blockquote>
-     * <p>In the Beijing, Shanghai, Hangzhou, and Shenzhen regions, when you call the createInstance operation to create an instance with a new-generation cloud disk-based data node, you must specify the instance family with the <code>.new</code> suffix, such as elasticsearch.sn1ne.large.new.</p>
+     * <p>In the China (Beijing), China (Shanghai), China (Hangzhou), and China (Shenzhen) regions, when you call the createInstance operation to create an instance with a next-generation cloud disk-based data node, you must specify the instance family with the <code>.new</code> suffix, such as elasticsearch.sn1ne.large.new.</p>
      * </blockquote>
      */
     @NameInMap("nodeSpec")
@@ -153,13 +153,13 @@ public class CreateInstanceRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>Only instances that use the AI engine support the configuration of query nodes.</p>
+     * <p>The configuration of the search node. This parameter is supported only for instances that use the AI engine.</p>
      */
     @NameInMap("searchNodeConfiguration")
     public SearchNodeConfiguration searchNodeConfiguration;
 
     /**
-     * <p>The instance tag labels.</p>
+     * <p>The instance label group.</p>
      */
     @NameInMap("tags")
     public java.util.List<CreateInstanceRequestTags> tags;
@@ -180,7 +180,7 @@ public class CreateInstanceRequest extends TeaModel {
     public Integer zoneCount;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+     * <p>Ensures the idempotence of the request. The value is generated by the client and must be unique across different requests. The value can be up to 64 ASCII characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>5A2CFF0E-5718-45B5-9D4D-70B3FF****</p>
@@ -355,7 +355,7 @@ public class CreateInstanceRequest extends TeaModel {
 
     public static class CreateInstanceRequestTags extends TeaModel {
         /**
-         * <p>The key of the instance tag.</p>
+         * <p>The key of the tag.</p>
          * 
          * <strong>example:</strong>
          * <p>KeyTest</p>
@@ -364,7 +364,7 @@ public class CreateInstanceRequest extends TeaModel {
         public String tagKey;
 
         /**
-         * <p>The value of the instance tag.</p>
+         * <p>The value of the tag.</p>
          * 
          * <strong>example:</strong>
          * <p>KeyValue</p>

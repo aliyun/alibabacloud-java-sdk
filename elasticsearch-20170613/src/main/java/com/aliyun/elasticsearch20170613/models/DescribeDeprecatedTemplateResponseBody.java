@@ -54,7 +54,7 @@ public class DescribeDeprecatedTemplateResponseBody extends TeaModel {
          * <p>The mappings configuration of the index template.</p>
          * 
          * <strong>example:</strong>
-         * <p>&quot;{\&quot;properties\&quot;:{\&quot;created_at\&quot;:{\&quot;format\&quot;:\&quot;EEE MMM dd HH:mm:ss Z yyyy\&quot;,\&quot;type\&quot;:\&quot;date\&quot;},\&quot;host_name\&quot;:{\&quot;type\&quot;:\&quot;keyword\&quot;}}}&quot;</p>
+         * <p>&quot;{&quot;properties&quot;:{&quot;created_at&quot;:{&quot;format&quot;:&quot;EEE MMM dd HH:mm:ss Z yyyy&quot;,&quot;type&quot;:&quot;date&quot;},&quot;host_name&quot;:{&quot;type&quot;:&quot;keyword&quot;}}}&quot;</p>
          */
         @NameInMap("mappings")
         public String mappings;
@@ -63,7 +63,7 @@ public class DescribeDeprecatedTemplateResponseBody extends TeaModel {
          * <p>The settings configuration of the index template.</p>
          * 
          * <strong>example:</strong>
-         * <p>&quot;{\&quot;index.number_of_shards\&quot;:\&quot;1\&quot;}&quot;</p>
+         * <p>&quot;{&quot;index.number_of_shards&quot;:&quot;1&quot;}&quot;</p>
          */
         @NameInMap("settings")
         public String settings;

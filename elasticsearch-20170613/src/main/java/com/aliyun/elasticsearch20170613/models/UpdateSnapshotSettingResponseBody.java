@@ -57,7 +57,7 @@ public class UpdateSnapshotSettingResponseBody extends TeaModel {
         public java.util.List<String> indices;
 
         /**
-         * <p>The automatic backup start time.</p>
+         * <p>The start time for automatic backups.</p>
          * 
          * <strong>example:</strong>
          * <p>0 0 01 ? * * *</p>

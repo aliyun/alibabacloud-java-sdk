@@ -23,13 +23,13 @@ public class UpdateKibanaPvlNetworkRequest extends TeaModel {
      * <p>The client token that is used to ensure the idempotence of the request.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxxx</p>
+     * <p>12345678-1234-4321-8765-123456789abc</p>
      */
     @NameInMap("clientToken")
     public String clientToken;
 
     /**
-     * <p>The ID of the Kibana private network connection.</p>
+     * <p>The Kibana private link ID.</p>
      * 
      * <strong>example:</strong>
      * <p>es-cn-vo93ngti8000a****-kibana-internal-internal</p>

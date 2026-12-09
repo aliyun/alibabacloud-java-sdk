@@ -52,6 +52,9 @@ public class DiagnoseInstanceResponseBody extends TeaModel {
 
         /**
          * <p>The diagnostic details. This parameter is empty if details are not required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;cluster_name&quot;:&quot;es-cn-n6w1o1x0w001c****&quot;,&quot;status&quot;:&quot;green&quot;}</p>
          */
         @NameInMap("detail")
         public java.util.Map<String, ?> detail;
@@ -167,7 +170,7 @@ public class DiagnoseInstanceResponseBody extends TeaModel {
         public String diagnosisMode;
 
         /**
-         * <p>The instance ID of the diagnosed instance.</p>
+         * <p>The instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>es-cn-n6w1o1x0w001c****</p>

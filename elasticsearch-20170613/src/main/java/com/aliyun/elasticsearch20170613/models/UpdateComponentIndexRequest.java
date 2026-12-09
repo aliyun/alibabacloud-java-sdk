@@ -14,7 +14,7 @@ public class UpdateComponentIndexRequest extends TeaModel {
     public java.util.Map<String, ?> meta;
 
     /**
-     * <p>The composite template information.</p>
+     * <p>The composable template information.</p>
      */
     @NameInMap("template")
     public UpdateComponentIndexRequestTemplate template;

@@ -31,7 +31,7 @@ public class CreateLogstashRequest extends TeaModel {
     public Integer nodeAmount;
 
     /**
-     * <p>The configuration of data nodes.</p>
+     * <p>The configuration of the data node.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("nodeSpec")
@@ -167,7 +167,7 @@ public class CreateLogstashRequest extends TeaModel {
 
     public static class CreateLogstashRequestNetworkConfig extends TeaModel {
         /**
-         * <p>The network type. Only virtual private clouds (VPCs) are supported.</p>
+         * <p>The network type. Only virtual private cloud (VPC) is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>vpc</p>
@@ -186,7 +186,7 @@ public class CreateLogstashRequest extends TeaModel {
         public String vpcId;
 
         /**
-         * <p>The zone where the instance resides.</p>
+         * <p>The zone where the instance is deployed.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -246,7 +246,7 @@ public class CreateLogstashRequest extends TeaModel {
 
     public static class CreateLogstashRequestNodeSpec extends TeaModel {
         /**
-         * <p>The disk size of each node. Unit: GB.</p>
+         * <p>The disk size of the node. Unit: GB.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -255,7 +255,7 @@ public class CreateLogstashRequest extends TeaModel {
         public Long disk;
 
         /**
-         * <p>The disk type of each node. Valid values:</p>
+         * <p>The disk type of the node. Valid values:</p>
          * <ul>
          * <li>cloud_ssd</li>
          * <li>cloud_efficiency</li>
@@ -268,7 +268,7 @@ public class CreateLogstashRequest extends TeaModel {
         public String diskType;
 
         /**
-         * <p>The node specifications. For more information, see <a href="https://help.aliyun.com/document_detail/271718.html">Product specifications</a>.</p>
+         * <p>The specifications of the node. For more information, see <a href="https://help.aliyun.com/document_detail/271718.html">Instance specifications</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -310,7 +310,7 @@ public class CreateLogstashRequest extends TeaModel {
 
     public static class CreateLogstashRequestPaymentInfo extends TeaModel {
         /**
-         * <p>The auto-renewal epoch. Unit: months. This parameter is required when <strong>isAutoRenew</strong> is set to <strong>true</strong>. The valid values are the same as those on the buy page.</p>
+         * <p>The auto-renewal duration. Unit: months. This parameter is required when <strong>isAutoRenew</strong> is set to <strong>true</strong>. The valid values are the same as those on the buy page.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -319,7 +319,7 @@ public class CreateLogstashRequest extends TeaModel {
         public Long autoRenewDuration;
 
         /**
-         * <p>The subscription duration. You can subscribe to the instance on a monthly or yearly basis. Valid values: 1 to 9 for months, and 1 to 3 for years.</p>
+         * <p>The subscription duration. You can specify the duration in months or years. Valid values: 1 to 9 months and 1 to 3 years.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -330,8 +330,8 @@ public class CreateLogstashRequest extends TeaModel {
         /**
          * <p>Specifies whether to enable auto-renewal. Valid values:</p>
          * <ul>
-         * <li>true: yes</li>
-         * <li>false: no</li>
+         * <li>true: Yes.</li>
+         * <li>false: No.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -343,8 +343,8 @@ public class CreateLogstashRequest extends TeaModel {
         /**
          * <p>The unit of the subscription duration. Valid values:</p>
          * <ul>
-         * <li>Year: year</li>
-         * <li>Month: month</li>
+         * <li>Year</li>
+         * <li>Month</li>
          * </ul>
          * 
          * <strong>example:</strong>

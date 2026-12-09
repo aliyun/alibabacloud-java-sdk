@@ -7,7 +7,7 @@ public class ZoneInfo extends TeaModel {
     /**
      * <p>The zone status. Valid values:</p>
      * <ul>
-     * <li>ISOLATION: offline</li>
+     * <li>ISOLATION: Offline.</li>
      * <li>NORMAL: Normal.</li>
      * </ul>
      * 

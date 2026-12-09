@@ -119,9 +119,9 @@ public class ListDiagnoseReportResponseBody extends TeaModel {
         /**
          * <p>The type of the diagnostic result. Valid values:</p>
          * <ul>
-         * <li>TEXT: text description</li>
-         * <li>CONSOLE_API: triggered by the console</li>
-         * <li>ES_API: triggered by the API</li>
+         * <li>TEXT: Text description.</li>
+         * <li>CONSOLE_API: Triggered by the console.</li>
+         * <li>ES_API: Triggered by the API.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -245,6 +245,9 @@ public class ListDiagnoseReportResponseBody extends TeaModel {
 
         /**
          * <p>The diagnostic details. This field is empty if details are not requested.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;result&quot;:&quot;Everything is normal&quot;,&quot;name&quot;:&quot;Cluster health&quot;,&quot;suggest&quot;:&quot;&quot;,&quot;type&quot;:&quot;TEXT&quot;,&quot;desc&quot;:&quot;Check the cluster health status.&quot;,&quot;score&quot;:100,&quot;state&quot;:&quot;GREEN&quot;}</p>
          */
         @NameInMap("detail")
         public java.util.Map<String, ?> detail;
@@ -408,11 +411,11 @@ public class ListDiagnoseReportResponseBody extends TeaModel {
         public String state;
 
         /**
-         * <p>The trigger method for health diagnostics. Valid values:</p>
+         * <p>The trigger method for the health diagnosis. Valid values:</p>
          * <ul>
-         * <li>SYSTEM: automatically triggered by the system</li>
-         * <li>INNER: internally triggered</li>
-         * <li>USER: manually triggered by the user</li>
+         * <li>SYSTEM: Automatically triggered by the system.</li>
+         * <li>INNER: Internally triggered.</li>
+         * <li>USER: Manually triggered by the user.</li>
          * </ul>
          * 
          * <strong>example:</strong>
