@@ -1,3 +1,7 @@
+2026-12-09 Version: 4.16.1
+- Update API DescribeContext0Info: add response parameters Body.Data.Instance.SSLEnabled.
+
+
 2026-12-08 Version: 4.16.0
 - Support API QueryShow.
 
