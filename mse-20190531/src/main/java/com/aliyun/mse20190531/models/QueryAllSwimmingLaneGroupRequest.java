@@ -7,10 +7,8 @@ public class QueryAllSwimmingLaneGroupRequest extends TeaModel {
     /**
      * <p>The language of the response. Valid values:</p>
      * <ul>
-     * <li><p>zh: Chinese</p>
-     * </li>
-     * <li><p>en: English</p>
-     * </li>
+     * <li>zh: Chinese.</li>
+     * <li>en: English.</li>
      * </ul>
      * 
      * <strong>example:</strong>

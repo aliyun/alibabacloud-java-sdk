@@ -75,6 +75,9 @@ public class ApplyTagPoliciesRequest extends TeaModel {
 
     /**
      * <p>The routing rules.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;gray&quot;:{&quot;Enable&quot;:true,&quot;Name&quot;:&quot;gray&quot;,&quot;Rate&quot;:10}}</p>
      */
     @NameInMap("Rules")
     public java.util.Map<String, RulesValue> rules;

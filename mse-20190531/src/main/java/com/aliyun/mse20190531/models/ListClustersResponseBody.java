@@ -367,6 +367,9 @@ public class ListClustersResponseBody extends TeaModel {
 
         /**
          * <p>The tags bound to the instance.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;env&quot;:&quot;test&quot;}</p>
          */
         @NameInMap("Tags")
         public java.util.Map<String, ?> tags;

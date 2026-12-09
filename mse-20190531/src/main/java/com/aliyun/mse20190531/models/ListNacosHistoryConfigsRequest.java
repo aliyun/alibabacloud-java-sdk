@@ -89,7 +89,7 @@ public class ListNacosHistoryConfigsRequest extends TeaModel {
      * <p>The extended request parameter in the JSON format.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;appGroup\&quot;:\&quot;aliyun-phecda-service-staging\&quot;,\&quot;appName\&quot;:\&quot;aliyun-phecda-service\&quot;,\&quot;appStage\&quot;:\&quot;DAILY\&quot;,\&quot;appUnit\&quot;:\&quot;center\&quot;,\&quot;bucId\&quot;:\&quot;250858\&quot;,\&quot;bucName\&quot;:\&quot; Alibaba Cloud\&quot;,\&quot;provider\&quot;:\&quot;aliyun\&quot;}</p>
+     * <p>{&quot;appGroup&quot;:&quot;aliyun-phecda-service-staging&quot;,&quot;appName&quot;:&quot;aliyun-phecda-service&quot;,&quot;appStage&quot;:&quot;DAILY&quot;,&quot;appUnit&quot;:&quot;center&quot;,&quot;bucId&quot;:&quot;250858&quot;,&quot;bucName&quot;:&quot;阿里云&quot;,&quot;provider&quot;:&quot;aliyun&quot;}</p>
      */
     @NameInMap("RequestPars")
     public String requestPars;

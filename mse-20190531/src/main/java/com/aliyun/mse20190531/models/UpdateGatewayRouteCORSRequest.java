@@ -140,9 +140,7 @@ public class UpdateGatewayRouteCORSRequest extends TeaModel {
          * <p>The response headers allowed.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>ioecr</p>
          */
         @NameInMap("ExposeHeaders")
         public String exposeHeaders;

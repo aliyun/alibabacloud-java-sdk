@@ -5,7 +5,11 @@ import com.aliyun.tea.*;
 
 public class DeleteBlackWhiteListRequest extends TeaModel {
     /**
-     * <p>The language of the response. Valid values: zh (default): Chinese, en: English.</p>
+     * <p>The language of the response. Valid values:</p>
+     * <ul>
+     * <li>zh: Chinese. This is the default value.</li>
+     * <li>en: English.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>zh</p>
@@ -32,7 +36,7 @@ public class DeleteBlackWhiteListRequest extends TeaModel {
     public String gatewayUniqueId;
 
     /**
-     * <p>The ID of the blacklists and whitelists entry.</p>
+     * <p>The ID of the blacklists and whitelists.</p>
      * 
      * <strong>example:</strong>
      * <p>120</p>

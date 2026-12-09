@@ -653,7 +653,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds an associated domain to a gateway.</p>
+     * <p>Adds an associated domain name to a gateway.</p>
      * 
      * @param tmpReq AddGatewayDomainRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -735,7 +735,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds an associated domain to a gateway.</p>
+     * <p>Adds an associated domain name to a gateway.</p>
      * 
      * @param request AddGatewayDomainRequest
      * @return AddGatewayDomainResponse
@@ -3142,6 +3142,80 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Creates a skill draft in the specified Nacos instance and namespace. You can create the draft based on an existing version. Returns the draft version number.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates a draft version of a skill.</p>
+     * 
+     * @param request CreateNacosSkillDraftRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateNacosSkillDraftResponse
+     */
+    public CreateNacosSkillDraftResponse createNacosSkillDraftWithOptions(CreateNacosSkillDraftRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.basedOnVersion)) {
+            query.put("BasedOnVersion", request.basedOnVersion);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.commitMsg)) {
+            query.put("CommitMsg", request.commitMsg);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
+            query.put("InstanceId", request.instanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.namespaceId)) {
+            query.put("NamespaceId", request.namespaceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.skillCard)) {
+            query.put("SkillCard", request.skillCard);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.skillName)) {
+            query.put("SkillName", request.skillName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.targetVersion)) {
+            query.put("TargetVersion", request.targetVersion);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateNacosSkillDraft"),
+            new TeaPair("version", "2019-05-31"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateNacosSkillDraftResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Creates a skill draft in the specified Nacos instance and namespace. You can create the draft based on an existing version. Returns the draft version number.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates a draft version of a skill.</p>
+     * 
+     * @param request CreateNacosSkillDraftRequest
+     * @return CreateNacosSkillDraftResponse
+     */
+    public CreateNacosSkillDraftResponse createNacosSkillDraft(CreateNacosSkillDraftRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.createNacosSkillDraftWithOptions(request, runtime);
+    }
+
+    /**
      * <b>summary</b> : 
      * <p>Creates a namespace for Microservices Governance.</p>
      * 
@@ -3791,7 +3865,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a blacklists and whitelists entry.</p>
+     * <p>Deletes blacklists and whitelists.</p>
      * 
      * @param request DeleteBlackWhiteListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3835,7 +3909,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a blacklists and whitelists entry.</p>
+     * <p>Deletes blacklists and whitelists.</p>
      * 
      * @param request DeleteBlackWhiteListRequest
      * @return DeleteBlackWhiteListResponse
@@ -5070,6 +5144,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>删除 Nacos MCP Server。</p>
+     * <h2>前提条件</h2>
+     * <p>所依赖的 Nacos 集群须已初始化完成：通过 QueryClusterDetail 确认 InitStatus=INIT_SUCCESS；若为 INIT_ING 可调用 RetryCluster 加速，并轮询 QueryClusterDetail 直至 INIT_SUCCESS。集群未就绪时本接口返回 500 InternalError。</p>
+     * 
      * <b>summary</b> : 
      * <p>Deletes an MCP Server.</p>
      * 
@@ -5114,6 +5193,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>删除 Nacos MCP Server。</p>
+     * <h2>前提条件</h2>
+     * <p>所依赖的 Nacos 集群须已初始化完成：通过 QueryClusterDetail 确认 InitStatus=INIT_SUCCESS；若为 INIT_ING 可调用 RetryCluster 加速，并轮询 QueryClusterDetail 直至 INIT_SUCCESS。集群未就绪时本接口返回 500 InternalError。</p>
+     * 
      * <b>summary</b> : 
      * <p>Deletes an MCP Server.</p>
      * 
@@ -5196,6 +5280,64 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Deletes a specified skill in the target Nacos instance and namespace.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes a skill.</p>
+     * 
+     * @param request DeleteNacosSkillRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteNacosSkillResponse
+     */
+    public DeleteNacosSkillResponse deleteNacosSkillWithOptions(DeleteNacosSkillRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
+            query.put("InstanceId", request.instanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.namespaceId)) {
+            query.put("NamespaceId", request.namespaceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.skillName)) {
+            query.put("SkillName", request.skillName);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteNacosSkill"),
+            new TeaPair("version", "2019-05-31"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteNacosSkillResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Deletes a specified skill in the target Nacos instance and namespace.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes a skill.</p>
+     * 
+     * @param request DeleteNacosSkillRequest
+     * @return DeleteNacosSkillResponse
+     */
+    public DeleteNacosSkillResponse deleteNacosSkill(DeleteNacosSkillRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.deleteNacosSkillWithOptions(request, runtime);
+    }
+
+    /**
      * <b>summary</b> : 
      * <p>Deletes an MSE namespace.</p>
      * 
@@ -5248,6 +5390,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>删除网关插件配置。</p>
+     * <h2>适用范围</h2>
+     * <p>仅适用于 mse_pro / mse_premium 传统网关；Serverless 网关（mse_serverless）不支持插件配置操作，调用会返回 IllegalRequest。</p>
+     * 
      * <b>summary</b> : 
      * <p>Deletes a plug-in configuration.</p>
      * 
@@ -5288,6 +5435,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>删除网关插件配置。</p>
+     * <h2>适用范围</h2>
+     * <p>仅适用于 mse_pro / mse_premium 传统网关；Serverless 网关（mse_serverless）不支持插件配置操作，调用会返回 IllegalRequest。</p>
+     * 
      * <b>summary</b> : 
      * <p>Deletes a plug-in configuration.</p>
      * 
@@ -5516,6 +5668,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>删除热点参数防护规则（HTTP 请求）。</p>
+     * <h2>前提条件</h2>
+     * <p>调用前需先在 MSE 控制台开通 Sentinel 流量防护服务；未开通时接口返回 IllegalRequest（message 含内部术语）。</p>
+     * 
      * <b>summary</b> : 
      * <p>Deletes hot spot parameter protection rules for HTTP requests.</p>
      * 
@@ -5560,6 +5717,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>删除热点参数防护规则（HTTP 请求）。</p>
+     * <h2>前提条件</h2>
+     * <p>调用前需先在 MSE 控制台开通 Sentinel 流量防护服务；未开通时接口返回 IllegalRequest（message 含内部术语）。</p>
+     * 
      * <b>summary</b> : 
      * <p>Deletes hot spot parameter protection rules for HTTP requests.</p>
      * 
@@ -5572,6 +5734,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>释放 ZooKeeper 数据节点。</p>
+     * <h2>前提条件</h2>
+     * <p>调用前须先通过 CreateCluster 创建 ZooKeeper 类型集群（ClusterType=ZooKeeper），并等待集群 InitStatus 变为 INIT_SUCCESS；Nacos-Ans / Eureka 类型集群不支持该操作。</p>
+     * 
      * <b>summary</b> : 
      * <p>Deletes a ZooKeeper data node.</p>
      * 
@@ -5616,6 +5783,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>释放 ZooKeeper 数据节点。</p>
+     * <h2>前提条件</h2>
+     * <p>调用前须先通过 CreateCluster 创建 ZooKeeper 类型集群（ClusterType=ZooKeeper），并等待集群 InitStatus 变为 INIT_SUCCESS；Nacos-Ans / Eureka 类型集群不支持该操作。</p>
+     * 
      * <b>summary</b> : 
      * <p>Deletes a ZooKeeper data node.</p>
      * 
@@ -5628,6 +5800,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>开启或关闭 HTTP/2。
+     * <strong>响应说明</strong>：本接口在 HTTP 传输层固定返回状态码 400，不反映业务结果。请解析响应体判断：<code>Success=true</code> 表示请求成功，<code>Data=true</code> 表示已开启 HTTP/2（<code>Data=false</code> 表示已关闭）。不要依赖 HTTP 状态码。</p>
+     * 
      * <b>summary</b> : 
      * <p>Enables HTTP/2 for negotiation between the server and client. The modification takes effect in one to two minutes.</p>
      * 
@@ -5668,6 +5844,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>开启或关闭 HTTP/2。
+     * <strong>响应说明</strong>：本接口在 HTTP 传输层固定返回状态码 400，不反映业务结果。请解析响应体判断：<code>Success=true</code> 表示请求成功，<code>Data=true</code> 表示已开启 HTTP/2（<code>Data=false</code> 表示已关闭）。不要依赖 HTTP 状态码。</p>
+     * 
      * <b>summary</b> : 
      * <p>Enables HTTP/2 for negotiation between the server and client. The modification takes effect in one to two minutes.</p>
      * 
@@ -5951,6 +6131,72 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public FetchLosslessRuleListResponse fetchLosslessRuleList(FetchLosslessRuleListRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.fetchLosslessRuleListWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Forcibly publishes a specified skill version in the target Nacos instance and namespace. You can use UpdateLatestLabel to control whether to update the latest label.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Forcibly publishes a version.</p>
+     * 
+     * @param request ForcePublishNacosSkillVersionRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ForcePublishNacosSkillVersionResponse
+     */
+    public ForcePublishNacosSkillVersionResponse forcePublishNacosSkillVersionWithOptions(ForcePublishNacosSkillVersionRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
+            query.put("InstanceId", request.instanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.namespaceId)) {
+            query.put("NamespaceId", request.namespaceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.skillName)) {
+            query.put("SkillName", request.skillName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.skillVersion)) {
+            query.put("SkillVersion", request.skillVersion);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.updateLatestLabel)) {
+            query.put("UpdateLatestLabel", request.updateLatestLabel);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ForcePublishNacosSkillVersion"),
+            new TeaPair("version", "2019-05-31"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ForcePublishNacosSkillVersionResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Forcibly publishes a specified skill version in the target Nacos instance and namespace. You can use UpdateLatestLabel to control whether to update the latest label.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Forcibly publishes a version.</p>
+     * 
+     * @param request ForcePublishNacosSkillVersionRequest
+     * @return ForcePublishNacosSkillVersionResponse
+     */
+    public ForcePublishNacosSkillVersionResponse forcePublishNacosSkillVersion(ForcePublishNacosSkillVersionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.forcePublishNacosSkillVersionWithOptions(request, runtime);
     }
 
     /**
@@ -6530,6 +6776,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>获取网关配置。
+     * <strong>响应说明</strong>：本接口在业务成功时 HTTP 传输层可能返回 400 而不是 200，请以响应体 <code>Success</code> 字段和 <code>ErrorCode</code>（成功为 <code>Success</code>）判断请求结果，不要仅依赖 HTTP 状态码。</p>
+     * 
      * <b>summary</b> : 
      * <p>Retrieves the parameter settings of a gateway.</p>
      * 
@@ -6566,6 +6816,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>获取网关配置。
+     * <strong>响应说明</strong>：本接口在业务成功时 HTTP 传输层可能返回 400 而不是 200，请以响应体 <code>Success</code> 字段和 <code>ErrorCode</code>（成功为 <code>Success</code>）判断请求结果，不要仅依赖 HTTP 状态码。</p>
+     * 
      * <b>summary</b> : 
      * <p>Retrieves the parameter settings of a gateway.</p>
      * 
@@ -7447,6 +7701,64 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>Queries skill information in a specified Nacos instance and namespace, including version summaries, tags, and enabled status.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves the details of a skill.</p>
+     * 
+     * @param request GetNacosSkillDetailRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetNacosSkillDetailResponse
+     */
+    public GetNacosSkillDetailResponse getNacosSkillDetailWithOptions(GetNacosSkillDetailRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
+            query.put("InstanceId", request.instanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.namespaceId)) {
+            query.put("NamespaceId", request.namespaceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.skillName)) {
+            query.put("SkillName", request.skillName);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetNacosSkillDetail"),
+            new TeaPair("version", "2019-05-31"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetNacosSkillDetailResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries skill information in a specified Nacos instance and namespace, including version summaries, tags, and enabled status.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves the details of a skill.</p>
+     * 
+     * @param request GetNacosSkillDetailRequest
+     * @return GetNacosSkillDetailResponse
+     */
+    public GetNacosSkillDetailResponse getNacosSkillDetail(GetNacosSkillDetailRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getNacosSkillDetailWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Queries the service governance overview information.</p>
      * 
      * <b>summary</b> : 
@@ -8123,7 +8435,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Subscribes to the services imported to the gateway.</p>
+     * <p>Subscribes to and imports services for a gateway.</p>
      * 
      * @param tmpReq ImportServicesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8193,7 +8505,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Subscribes to the services imported to the gateway.</p>
+     * <p>Subscribes to and imports services for a gateway.</p>
      * 
      * @param request ImportServicesRequest
      * @return ImportServicesResponse
@@ -8731,7 +9043,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the routing rules of an application.</p>
+     * <p>Retrieves the routing rules of an application.</p>
      * 
      * @param request ListApplicationsWithTagRulesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8759,7 +9071,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the routing rules of an application.</p>
+     * <p>Retrieves the routing rules of an application.</p>
      * 
      * @param request ListApplicationsWithTagRulesRequest
      * @return ListApplicationsWithTagRulesResponse
@@ -9350,6 +9662,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>查询 Eureka 实例列表。</p>
+     * <h2>前提条件</h2>
+     * <p>需已存在 Eureka 类型的 MSE 集群；注意 Eureka 引擎已停止新建支持，新集群请使用 Nacos-Ans 或 ZooKeeper。</p>
+     * 
      * <b>summary</b> : 
      * <p>Queries Eureka instances.</p>
      * 
@@ -9378,6 +9695,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>查询 Eureka 实例列表。</p>
+     * <h2>前提条件</h2>
+     * <p>需已存在 Eureka 类型的 MSE 集群；注意 Eureka 引擎已停止新建支持，新集群请使用 Nacos-Ans 或 ZooKeeper。</p>
+     * 
      * <b>summary</b> : 
      * <p>Queries Eureka instances.</p>
      * 
@@ -9629,7 +9951,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of gateway authentication rules.</p>
+     * <p>Retrieves the list of gateway authentication rules.</p>
      * 
      * @param tmpReq ListGatewayAuthRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9687,7 +10009,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of gateway authentication rules.</p>
+     * <p>Retrieves the list of gateway authentication rules.</p>
      * 
      * @param request ListGatewayAuthRequest
      * @return ListGatewayAuthResponse
@@ -10378,6 +10700,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>查询隔离规则列表。</p>
+     * <h2>前提条件</h2>
+     * <p>调用前需先在 MSE 控制台开通流量防护（Sentinel）服务，未开通时 API 返回 IllegalRequest。</p>
+     * 
      * <b>summary</b> : 
      * <p>Query isolation rules.</p>
      * 
@@ -10438,6 +10765,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>查询隔离规则列表。</p>
+     * <h2>前提条件</h2>
+     * <p>调用前需先在 MSE 控制台开通流量防护（Sentinel）服务，未开通时 API 返回 IllegalRequest。</p>
+     * 
      * <b>summary</b> : 
      * <p>Query isolation rules.</p>
      * 
@@ -10666,7 +10998,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>The current OpenAPI is not the Nacos SDK API. For information about the Nacos SDK API, refer to the <a href="https://nacos.io/zh-cn/docs/sdk.html">official documentation</a>.</p>
+     * <p>The current OpenAPI is not the Nacos-SDK API. For information about the Nacos-SDK API, see the <a href="https://nacos.io/zh-cn/docs/sdk.html">official documentation</a>.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -10743,7 +11075,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>The current OpenAPI is not the Nacos SDK API. For information about the Nacos SDK API, refer to the <a href="https://nacos.io/zh-cn/docs/sdk.html">official documentation</a>.</p>
+     * <p>The current OpenAPI is not the Nacos-SDK API. For information about the Nacos-SDK API, see the <a href="https://nacos.io/zh-cn/docs/sdk.html">official documentation</a>.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -10844,6 +11176,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>查询 Nacos MCP Server 列表。</p>
+     * <h2>前提条件</h2>
+     * <p>该功能依赖 Nacos 3.x 后端，当前 MSE 托管实例（Nacos 2.x 系列）暂不支持，调用会返回 InternalError。</p>
+     * 
      * <b>summary</b> : 
      * <p>Retrieves a list of MCP servers.</p>
      * 
@@ -10900,6 +11237,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>查询 Nacos MCP Server 列表。</p>
+     * <h2>前提条件</h2>
+     * <p>该功能依赖 Nacos 3.x 后端，当前 MSE 托管实例（Nacos 2.x 系列）暂不支持，调用会返回 InternalError。</p>
+     * 
      * <b>summary</b> : 
      * <p>Retrieves a list of MCP servers.</p>
      * 
@@ -10909,6 +11251,96 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ListNacosMcpServersResponse listNacosMcpServers(ListNacosMcpServersRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.listNacosMcpServersWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries a list of skills in a specified Nacos instance and namespace, with support for filtering by name, owner, and visibility, as well as pagination.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Lists skills.</p>
+     * 
+     * @param request ListNacosSkillsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListNacosSkillsResponse
+     */
+    public ListNacosSkillsResponse listNacosSkillsWithOptions(ListNacosSkillsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
+            query.put("InstanceId", request.instanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("MaxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.namespaceId)) {
+            query.put("NamespaceId", request.namespaceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("NextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.orderBy)) {
+            query.put("OrderBy", request.orderBy);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.owner)) {
+            query.put("Owner", request.owner);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageNo)) {
+            query.put("PageNo", request.pageNo);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("PageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.scope)) {
+            query.put("Scope", request.scope);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.search)) {
+            query.put("Search", request.search);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.skillName)) {
+            query.put("SkillName", request.skillName);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListNacosSkills"),
+            new TeaPair("version", "2019-05-31"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListNacosSkillsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries a list of skills in a specified Nacos instance and namespace, with support for filtering by name, owner, and visibility, as well as pagination.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Lists skills.</p>
+     * 
+     * @param request ListNacosSkillsRequest
+     * @return ListNacosSkillsResponse
+     */
+    public ListNacosSkillsResponse listNacosSkills(ListNacosSkillsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listNacosSkillsWithOptions(request, runtime);
     }
 
     /**
@@ -11170,6 +11602,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>查询流量防护行为列表。</p>
+     * <h2>前提条件</h2>
+     * <p>调用前需已在账户级开通 AHAS Sentinel（流量防护）服务（可通过 AHAS 控制台或 OpenAhasCommercial/OnAhas 等接口开通）；未开通时返回 IllegalRequest，可通过 QueryAhasUserStatus 查询开通状态。</p>
+     * 
      * <b>summary</b> : 
      * <p>Obtains the custom behavior of traffic protection.</p>
      * 
@@ -11220,6 +11657,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>查询流量防护行为列表。</p>
+     * <h2>前提条件</h2>
+     * <p>调用前需已在账户级开通 AHAS Sentinel（流量防护）服务（可通过 AHAS 控制台或 OpenAhasCommercial/OnAhas 等接口开通）；未开通时返回 IllegalRequest，可通过 QueryAhasUserStatus 查询开通状态。</p>
+     * 
      * <b>summary</b> : 
      * <p>Obtains the custom behavior of traffic protection.</p>
      * 
@@ -11348,6 +11790,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>查询热点参数防护规则（HTTP 请求）。</p>
+     * <h2>前提条件</h2>
+     * <p>调用前须先激活 AHAS Sentinel（流量防护）服务：可在 MSE/AHAS 控制台开通或调用 OnAhas 接口；可通过 QueryAhasUserStatus 验证激活状态；未激活时返回 IllegalRequest。</p>
+     * 
      * <b>summary</b> : 
      * <p>Queries hot parameter protection rules for HTTP requests.</p>
      * 
@@ -11408,6 +11855,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>查询热点参数防护规则（HTTP 请求）。</p>
+     * <h2>前提条件</h2>
+     * <p>调用前须先激活 AHAS Sentinel（流量防护）服务：可在 MSE/AHAS 控制台开通或调用 OnAhas 接口；可通过 QueryAhasUserStatus 验证激活状态；未激活时返回 IllegalRequest。</p>
+     * 
      * <b>summary</b> : 
      * <p>Queries hot parameter protection rules for HTTP requests.</p>
      * 
@@ -11600,6 +12052,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>修改接入 MSE 治理中心的 Kubernetes 集群。</p>
+     * <h2>前提条件</h2>
+     * <p>目标集群须已通过 CreateGovernanceKubernetesCluster 注册到 MSE 治理中心，否则调用返回 InvalidParameter。</p>
+     * 
      * <b>summary</b> : 
      * <p>Modifies the information about a cluster for which Microservice Governance is enabled.</p>
      * 
@@ -11652,6 +12109,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>修改接入 MSE 治理中心的 Kubernetes 集群。</p>
+     * <h2>前提条件</h2>
+     * <p>目标集群须已通过 CreateGovernanceKubernetesCluster 注册到 MSE 治理中心，否则调用返回 InvalidParameter。</p>
+     * 
      * <b>summary</b> : 
      * <p>Modifies the information about a cluster for which Microservice Governance is enabled.</p>
      * 
@@ -11808,6 +12270,138 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Disables an entire skill or takes a specified version offline in the target Nacos instance and namespace. If the scope is set to version, SkillVersion must be provided.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Takes a specified version offline.</p>
+     * 
+     * @param request OfflineNacosSkillRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return OfflineNacosSkillResponse
+     */
+    public OfflineNacosSkillResponse offlineNacosSkillWithOptions(OfflineNacosSkillRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
+            query.put("InstanceId", request.instanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.namespaceId)) {
+            query.put("NamespaceId", request.namespaceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.scope)) {
+            query.put("Scope", request.scope);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.skillName)) {
+            query.put("SkillName", request.skillName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.skillVersion)) {
+            query.put("SkillVersion", request.skillVersion);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "OfflineNacosSkill"),
+            new TeaPair("version", "2019-05-31"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new OfflineNacosSkillResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Disables an entire skill or takes a specified version offline in the target Nacos instance and namespace. If the scope is set to version, SkillVersion must be provided.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Takes a specified version offline.</p>
+     * 
+     * @param request OfflineNacosSkillRequest
+     * @return OfflineNacosSkillResponse
+     */
+    public OfflineNacosSkillResponse offlineNacosSkill(OfflineNacosSkillRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.offlineNacosSkillWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Enables an entire skill or publishes a specified version in the target Nacos instance and namespace. If the scope is set to version, SkillVersion must be provided.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Publishes a skill.</p>
+     * 
+     * @param request OnlineNacosSkillRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return OnlineNacosSkillResponse
+     */
+    public OnlineNacosSkillResponse onlineNacosSkillWithOptions(OnlineNacosSkillRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
+            query.put("InstanceId", request.instanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.namespaceId)) {
+            query.put("NamespaceId", request.namespaceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.scope)) {
+            query.put("Scope", request.scope);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.skillName)) {
+            query.put("SkillName", request.skillName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.skillVersion)) {
+            query.put("SkillVersion", request.skillVersion);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "OnlineNacosSkill"),
+            new TeaPair("version", "2019-05-31"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new OnlineNacosSkillResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Enables an entire skill or publishes a specified version in the target Nacos instance and namespace. If the scope is set to version, SkillVersion must be provided.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Publishes a skill.</p>
+     * 
+     * @param request OnlineNacosSkillRequest
+     * @return OnlineNacosSkillResponse
+     */
+    public OnlineNacosSkillResponse onlineNacosSkill(OnlineNacosSkillRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.onlineNacosSkillWithOptions(request, runtime);
+    }
+
+    /**
      * <b>summary</b> : 
      * <p>Subscribes to the notification feature if a risk is detected during a health check.</p>
      * 
@@ -11925,6 +12519,72 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public PreserveHeaderFormatResponse preserveHeaderFormat(PreserveHeaderFormatRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.preserveHeaderFormatWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Publishes a specified skill version in the target Nacos instance and namespace. You can use UpdateLatestLabel to specify whether to update the latest label.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Publishes a skill version.</p>
+     * 
+     * @param request PublishNacosSkillVersionRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return PublishNacosSkillVersionResponse
+     */
+    public PublishNacosSkillVersionResponse publishNacosSkillVersionWithOptions(PublishNacosSkillVersionRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
+            query.put("InstanceId", request.instanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.namespaceId)) {
+            query.put("NamespaceId", request.namespaceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.skillName)) {
+            query.put("SkillName", request.skillName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.skillVersion)) {
+            query.put("SkillVersion", request.skillVersion);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.updateLatestLabel)) {
+            query.put("UpdateLatestLabel", request.updateLatestLabel);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "PublishNacosSkillVersion"),
+            new TeaPair("version", "2019-05-31"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new PublishNacosSkillVersionResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Publishes a specified skill version in the target Nacos instance and namespace. You can use UpdateLatestLabel to specify whether to update the latest label.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Publishes a skill version.</p>
+     * 
+     * @param request PublishNacosSkillVersionRequest
+     * @return PublishNacosSkillVersionResponse
+     */
+    public PublishNacosSkillVersionResponse publishNacosSkillVersion(PublishNacosSkillVersionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.publishNacosSkillVersionWithOptions(request, runtime);
     }
 
     /**
@@ -12089,7 +12749,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries all lane groups.</p>
+     * <p>Queries all swimlane groups.</p>
      * 
      * @param request QueryAllSwimmingLaneGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12125,7 +12785,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries all lane groups.</p>
+     * <p>Queries all swimlane groups.</p>
      * 
      * @param request QueryAllSwimmingLaneGroupRequest
      * @return QueryAllSwimmingLaneGroupResponse
@@ -12401,7 +13061,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the configuration of a cluster.</p>
+     * <p>Queries the cluster configuration information.</p>
      * 
      * @param request QueryConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12453,7 +13113,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the configuration of a cluster.</p>
+     * <p>Queries the cluster configuration information.</p>
      * 
      * @param request QueryConfigRequest
      * @return QueryConfigResponse
@@ -12744,8 +13404,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>查询 Nacos 灰度配置。</p>
+     * <h2>前提条件</h2>
+     * <p>InstanceId 必须指向处于运行中（InitStatus=Running/INIT_SUCCESS）且未过期（VersionLifecycle 非 EXPIRED）的 Nacos 实例，否则查询灰度配置会失败。</p>
+     * 
      * <b>summary</b> : 
-     * <p>Queries the grayscale configuration of a Nacos canary release environment.</p>
+     * <p>Queries the Nacos grayscale configuration.</p>
      * 
      * @param request QueryNacosGrayConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12804,8 +13469,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>查询 Nacos 灰度配置。</p>
+     * <h2>前提条件</h2>
+     * <p>InstanceId 必须指向处于运行中（InitStatus=Running/INIT_SUCCESS）且未过期（VersionLifecycle 非 EXPIRED）的 Nacos 实例，否则查询灰度配置会失败。</p>
+     * 
      * <b>summary</b> : 
-     * <p>Queries the grayscale configuration of a Nacos canary release environment.</p>
+     * <p>Queries the Nacos grayscale configuration.</p>
      * 
      * @param request QueryNacosGrayConfigRequest
      * @return QueryNacosGrayConfigResponse
@@ -13020,6 +13690,68 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Restores a specified skill version in the destination Nacos instance and namespace to an editable draft for further modification.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Re-edits a version.</p>
+     * 
+     * @param request RedraftNacosSkillVersionRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return RedraftNacosSkillVersionResponse
+     */
+    public RedraftNacosSkillVersionResponse redraftNacosSkillVersionWithOptions(RedraftNacosSkillVersionRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
+            query.put("InstanceId", request.instanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.namespaceId)) {
+            query.put("NamespaceId", request.namespaceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.skillName)) {
+            query.put("SkillName", request.skillName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.skillVersion)) {
+            query.put("SkillVersion", request.skillVersion);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "RedraftNacosSkillVersion"),
+            new TeaPair("version", "2019-05-31"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new RedraftNacosSkillVersionResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Restores a specified skill version in the destination Nacos instance and namespace to an editable draft for further modification.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Re-edits a version.</p>
+     * 
+     * @param request RedraftNacosSkillVersionRequest
+     * @return RedraftNacosSkillVersionResponse
+     */
+    public RedraftNacosSkillVersionResponse redraftNacosSkillVersion(RedraftNacosSkillVersionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.redraftNacosSkillVersionWithOptions(request, runtime);
+    }
+
+    /**
      * <b>summary</b> : 
      * <p>Deletes a single application.</p>
      * 
@@ -13190,6 +13922,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>重启注册配置中心集群。
+     * <strong>响应说明</strong>：MSE 产品接口（含本接口）在 HTTP 传输层统一返回 400，请以响应体 <code>Success</code> 和 <code>ErrorCode</code>（成功为 <code>Success</code>）判断请求是否成功，不要依赖 HTTP 状态码。</p>
+     * 
      * <b>summary</b> : 
      * <p>Restarts a registry.</p>
      * 
@@ -13238,6 +13974,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>重启注册配置中心集群。
+     * <strong>响应说明</strong>：MSE 产品接口（含本接口）在 HTTP 传输层统一返回 400，请以响应体 <code>Success</code> 和 <code>ErrorCode</code>（成功为 <code>Success</code>）判断请求是否成功，不要依赖 HTTP 状态码。</p>
+     * 
      * <b>summary</b> : 
      * <p>Restarts a registry.</p>
      * 
@@ -13355,6 +14095,68 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public SelectGatewaySlbResponse selectGatewaySlb(SelectGatewaySlbRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.selectGatewaySlbWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Submits a draft version of a skill in a specified Nacos instance and namespace for review.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Submits a skill draft for review.</p>
+     * 
+     * @param request SubmitNacosSkillVersionRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return SubmitNacosSkillVersionResponse
+     */
+    public SubmitNacosSkillVersionResponse submitNacosSkillVersionWithOptions(SubmitNacosSkillVersionRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
+            query.put("InstanceId", request.instanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.namespaceId)) {
+            query.put("NamespaceId", request.namespaceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.skillName)) {
+            query.put("SkillName", request.skillName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.skillVersion)) {
+            query.put("SkillVersion", request.skillVersion);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "SubmitNacosSkillVersion"),
+            new TeaPair("version", "2019-05-31"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new SubmitNacosSkillVersionResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Submits a draft version of a skill in a specified Nacos instance and namespace for review.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Submits a skill draft for review.</p>
+     * 
+     * @param request SubmitNacosSkillVersionRequest
+     * @return SubmitNacosSkillVersionResponse
+     */
+    public SubmitNacosSkillVersionResponse submitNacosSkillVersion(SubmitNacosSkillVersionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.submitNacosSkillVersionWithOptions(request, runtime);
     }
 
     /**
@@ -13618,6 +14420,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>更新网关黑白名单。
+     * <strong>注意：全量替换语义</strong>。每次调用必须重新提交所有核心字段（ResourceType、Type、Content、Status 等），不支持仅传需变更字段的部分更新；未提交的字段会被覆盖。</p>
+     * 
      * <b>summary</b> : 
      * <p>Updates the blacklists and whitelists of a gateway.</p>
      * 
@@ -13690,6 +14496,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>更新网关黑白名单。
+     * <strong>注意：全量替换语义</strong>。每次调用必须重新提交所有核心字段（ResourceType、Type、Content、Status 等），不支持仅传需变更字段的部分更新；未提交的字段会被覆盖。</p>
+     * 
      * <b>summary</b> : 
      * <p>Updates the blacklists and whitelists of a gateway.</p>
      * 
@@ -13940,6 +14750,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>更新 Nacos 配置。
+     * <strong>异步生效说明</strong>：配置变更异步应用，引擎应用变更期间不接受新的配置变更请求（会返回 InvalidParameter/400，提示 Engine 正在变更）。建议调用后轮询 QueryConfig（关注 RestartFlag 等状态字段）确认引擎就绪后再发起下一次变更。</p>
+     * 
      * <b>summary</b> : 
      * <p>Updates the configurations of an instance.</p>
      * 
@@ -14082,6 +14896,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>更新 Nacos 配置。
+     * <strong>异步生效说明</strong>：配置变更异步应用，引擎应用变更期间不接受新的配置变更请求（会返回 InvalidParameter/400，提示 Engine 正在变更）。建议调用后轮询 QueryConfig（关注 RestartFlag 等状态字段）确认引擎就绪后再发起下一次变更。</p>
+     * 
      * <b>summary</b> : 
      * <p>Updates the configurations of an instance.</p>
      * 
@@ -14162,6 +14980,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>更新流控规则。</p>
+     * <h2>前提条件</h2>
+     * <p>需先开通 AHAS/Sentinel 流量防护服务，未开通时返回 IllegalRequest；可通过 QueryAhasUserStatus 查询开通状态（CreateFlowRule、ListFlowRules、DeleteFlowRules 同样适用）。</p>
+     * 
      * <b>summary</b> : 
      * <p>Updates a throttling rule.</p>
      * 
@@ -14230,6 +15053,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>更新流控规则。</p>
+     * <h2>前提条件</h2>
+     * <p>需先开通 AHAS/Sentinel 流量防护服务，未开通时返回 IllegalRequest；可通过 QueryAhasUserStatus 查询开通状态（CreateFlowRule、ListFlowRules、DeleteFlowRules 同样适用）。</p>
+     * 
      * <b>summary</b> : 
      * <p>Updates a throttling rule.</p>
      * 
@@ -14243,7 +15071,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates gateway authentication.</p>
+     * <p>Updates the gateway authentication.</p>
      * 
      * @param tmpReq UpdateGatewayAuthRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -14389,7 +15217,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates gateway authentication.</p>
+     * <p>Updates the gateway authentication.</p>
      * 
      * @param request UpdateGatewayAuthRequest
      * @return UpdateGatewayAuthResponse
@@ -15169,7 +15997,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the configurations of a gateway.</p>
+     * <p>Updates gateway parameters.</p>
      * 
      * @param tmpReq UpdateGatewayOptionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15219,7 +16047,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the configurations of a gateway.</p>
+     * <p>Updates gateway parameters.</p>
      * 
      * @param request UpdateGatewayOptionRequest
      * @return UpdateGatewayOptionResponse
@@ -16216,6 +17044,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>更新隔离规则。</p>
+     * <h2>前提条件</h2>
+     * <p>调用前需先在 MSE 控制台开通 AHAS/Sentinel 流量防护服务，未开通时返回 IllegalRequest(400)。</p>
+     * 
      * <b>summary</b> : 
      * <p>Updates an isolation rule.</p>
      * 
@@ -16276,6 +17109,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>更新隔离规则。</p>
+     * <h2>前提条件</h2>
+     * <p>调用前需先在 MSE 控制台开通 AHAS/Sentinel 流量防护服务，未开通时返回 IllegalRequest(400)。</p>
+     * 
      * <b>summary</b> : 
      * <p>Updates an isolation rule.</p>
      * 
@@ -16996,6 +17834,258 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Updates the business tags of a specified skill in the destination Nacos instance and namespace. The tags are passed as a JSON array string.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Updates the business tags.</p>
+     * 
+     * @param request UpdateNacosSkillBizTagsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateNacosSkillBizTagsResponse
+     */
+    public UpdateNacosSkillBizTagsResponse updateNacosSkillBizTagsWithOptions(UpdateNacosSkillBizTagsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.bizTags)) {
+            query.put("BizTags", request.bizTags);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
+            query.put("InstanceId", request.instanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.namespaceId)) {
+            query.put("NamespaceId", request.namespaceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.skillName)) {
+            query.put("SkillName", request.skillName);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateNacosSkillBizTags"),
+            new TeaPair("version", "2019-05-31"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateNacosSkillBizTagsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Updates the business tags of a specified skill in the destination Nacos instance and namespace. The tags are passed as a JSON array string.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Updates the business tags.</p>
+     * 
+     * @param request UpdateNacosSkillBizTagsRequest
+     * @return UpdateNacosSkillBizTagsResponse
+     */
+    public UpdateNacosSkillBizTagsResponse updateNacosSkillBizTags(UpdateNacosSkillBizTagsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.updateNacosSkillBizTagsWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Updates the draft card information of a specified skill in the target Nacos instance and namespace. You can also specify a commit message.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Updates a draft.</p>
+     * 
+     * @param request UpdateNacosSkillDraftRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateNacosSkillDraftResponse
+     */
+    public UpdateNacosSkillDraftResponse updateNacosSkillDraftWithOptions(UpdateNacosSkillDraftRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.commitMsg)) {
+            query.put("CommitMsg", request.commitMsg);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
+            query.put("InstanceId", request.instanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.namespaceId)) {
+            query.put("NamespaceId", request.namespaceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.skillCard)) {
+            query.put("SkillCard", request.skillCard);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.skillName)) {
+            query.put("SkillName", request.skillName);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateNacosSkillDraft"),
+            new TeaPair("version", "2019-05-31"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateNacosSkillDraftResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Updates the draft card information of a specified skill in the target Nacos instance and namespace. You can also specify a commit message.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Updates a draft.</p>
+     * 
+     * @param request UpdateNacosSkillDraftRequest
+     * @return UpdateNacosSkillDraftResponse
+     */
+    public UpdateNacosSkillDraftResponse updateNacosSkillDraft(UpdateNacosSkillDraftRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.updateNacosSkillDraftWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Updates the version label mapping of a specified Skill in the destination Nacos instance and namespace. The mapping is passed as a JSON string.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Updates the version labels.</p>
+     * 
+     * @param request UpdateNacosSkillLabelsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateNacosSkillLabelsResponse
+     */
+    public UpdateNacosSkillLabelsResponse updateNacosSkillLabelsWithOptions(UpdateNacosSkillLabelsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
+            query.put("InstanceId", request.instanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.labels)) {
+            query.put("Labels", request.labels);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.namespaceId)) {
+            query.put("NamespaceId", request.namespaceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.skillName)) {
+            query.put("SkillName", request.skillName);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateNacosSkillLabels"),
+            new TeaPair("version", "2019-05-31"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateNacosSkillLabelsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Updates the version label mapping of a specified Skill in the destination Nacos instance and namespace. The mapping is passed as a JSON string.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Updates the version labels.</p>
+     * 
+     * @param request UpdateNacosSkillLabelsRequest
+     * @return UpdateNacosSkillLabelsResponse
+     */
+    public UpdateNacosSkillLabelsResponse updateNacosSkillLabels(UpdateNacosSkillLabelsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.updateNacosSkillLabelsWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Updates the visibility scope of a specified skill in the destination Nacos instance and namespace.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Updates the visibility.</p>
+     * 
+     * @param request UpdateNacosSkillScopeRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateNacosSkillScopeResponse
+     */
+    public UpdateNacosSkillScopeResponse updateNacosSkillScopeWithOptions(UpdateNacosSkillScopeRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
+            query.put("InstanceId", request.instanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.namespaceId)) {
+            query.put("NamespaceId", request.namespaceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.scope)) {
+            query.put("Scope", request.scope);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.skillName)) {
+            query.put("SkillName", request.skillName);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateNacosSkillScope"),
+            new TeaPair("version", "2019-05-31"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateNacosSkillScopeResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Updates the visibility scope of a specified skill in the destination Nacos instance and namespace.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Updates the visibility.</p>
+     * 
+     * @param request UpdateNacosSkillScopeRequest
+     * @return UpdateNacosSkillScopeResponse
+     */
+    public UpdateNacosSkillScopeResponse updateNacosSkillScope(UpdateNacosSkillScopeRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.updateNacosSkillScopeWithOptions(request, runtime);
+    }
+
+    /**
      * <b>summary</b> : 
      * <p>Updates the configuration of a plug-in.</p>
      * 
@@ -17088,6 +18178,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>更新域名证书。</p>
+     * <h2>前提条件</h2>
+     * <p>目标域名必须已通过 AddGatewayDomain 以 HTTPS 协议创建并绑定初始证书（Protocol=HTTPS 且配置 CertIdentifier）；DomainId 即该域名 ID。</p>
+     * 
      * <b>summary</b> : 
      * <p>Updates a certificate.</p>
      * 
@@ -17132,6 +18227,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>更新域名证书。</p>
+     * <h2>前提条件</h2>
+     * <p>目标域名必须已通过 AddGatewayDomain 以 HTTPS 协议创建并绑定初始证书（Protocol=HTTPS 且配置 CertIdentifier）；DomainId 即该域名 ID。</p>
+     * 
      * <b>summary</b> : 
      * <p>Updates a certificate.</p>
      * 
@@ -17145,7 +18245,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies service sources of a cloud-native gateway. You can modify only Container Service for Kubernetes (ACK) service sources that contain configurations related to Ingress resource monitoring.</p>
+     * <p>Updates the service source of a cloud-native gateway. Currently, this operation supports only ACK container services with Ingress listener configurations.</p>
      * 
      * @param tmpReq UpdateServiceSourceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17223,7 +18323,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies service sources of a cloud-native gateway. You can modify only Container Service for Kubernetes (ACK) service sources that contain configurations related to Ingress resource monitoring.</p>
+     * <p>Updates the service source of a cloud-native gateway. Currently, this operation supports only ACK container services with Ingress listener configurations.</p>
      * 
      * @param request UpdateServiceSourceRequest
      * @return UpdateServiceSourceResponse
@@ -17509,5 +18609,75 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public UpgradeClusterResponse upgradeCluster(UpgradeClusterRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.upgradeClusterWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Reads a skill ZIP file from a specified OSS object and uploads it to the destination Nacos instance and namespace, and returns the name of the uploaded skill.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Uploads a skill (ZIP) to Nacos by pulling the file content from OSS.</p>
+     * 
+     * @param request UploadNacosSkillViaOssRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UploadNacosSkillViaOssResponse
+     */
+    public UploadNacosSkillViaOssResponse uploadNacosSkillViaOssWithOptions(UploadNacosSkillViaOssRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.commitMsg)) {
+            query.put("CommitMsg", request.commitMsg);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
+            query.put("InstanceId", request.instanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.namespaceId)) {
+            query.put("NamespaceId", request.namespaceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.ossObjectName)) {
+            query.put("OssObjectName", request.ossObjectName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.overwrite)) {
+            query.put("Overwrite", request.overwrite);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.targetVersion)) {
+            query.put("TargetVersion", request.targetVersion);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UploadNacosSkillViaOss"),
+            new TeaPair("version", "2019-05-31"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UploadNacosSkillViaOssResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Reads a skill ZIP file from a specified OSS object and uploads it to the destination Nacos instance and namespace, and returns the name of the uploaded skill.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Uploads a skill (ZIP) to Nacos by pulling the file content from OSS.</p>
+     * 
+     * @param request UploadNacosSkillViaOssRequest
+     * @return UploadNacosSkillViaOssResponse
+     */
+    public UploadNacosSkillViaOssResponse uploadNacosSkillViaOss(UploadNacosSkillViaOssRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.uploadNacosSkillViaOssWithOptions(request, runtime);
     }
 }

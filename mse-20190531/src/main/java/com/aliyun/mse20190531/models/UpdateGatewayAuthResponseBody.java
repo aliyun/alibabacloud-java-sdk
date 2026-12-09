@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateGatewayAuthResponseBody extends TeaModel {
     /**
-     * <p>The response code. The value is synchronized with the success parameter.</p>
+     * <p>The code. This field is used only to synchronize with the success field.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,7 +14,7 @@ public class UpdateGatewayAuthResponseBody extends TeaModel {
     public Integer code;
 
     /**
-     * <p>The authentication rule ID.</p>
+     * <p>The ID of the authentication rule.</p>
      * 
      * <strong>example:</strong>
      * <p>719</p>
@@ -50,10 +50,10 @@ public class UpdateGatewayAuthResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>The request result. Valid values:</p>
      * <ul>
-     * <li><code>true</code>: The request was successful.                                </li>
-     * <li><code>false</code>: The request failed.</li>
+     * <li><code>true</code>: The request is successful.</li>
+     * <li><code>false</code>: The request fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>

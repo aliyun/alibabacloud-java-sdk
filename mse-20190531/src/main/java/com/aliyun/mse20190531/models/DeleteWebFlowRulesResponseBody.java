@@ -15,6 +15,9 @@ public class DeleteWebFlowRulesResponseBody extends TeaModel {
 
     /**
      * <p>The returned data.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>[1,2,3]</p>
      */
     @NameInMap("Data")
     public java.util.List<Long> data;

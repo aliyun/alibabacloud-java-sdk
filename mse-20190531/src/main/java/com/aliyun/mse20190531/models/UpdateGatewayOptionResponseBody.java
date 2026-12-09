@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateGatewayOptionResponseBody extends TeaModel {
     /**
-     * <p>The status code returned.</p>
+     * <p>The return value.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,16 +14,16 @@ public class UpdateGatewayOptionResponseBody extends TeaModel {
     public Integer code;
 
     /**
-     * <p>The data returned.</p>
+     * <p>The returned data.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;LogConfigDetails\&quot;: {\&quot;LogEnabled\&quot;: True}, \&quot;TraceDetails\&quot;: {\&quot;Sample\&quot;: 17, \&quot;TraceEnabled\&quot;: True}}</p>
+     * <p>{&quot;LogConfigDetails&quot;: {&quot;LogEnabled&quot;: True}, &quot;TraceDetails&quot;: {&quot;Sample&quot;: 17, &quot;TraceEnabled&quot;: True}}</p>
      */
     @NameInMap("Data")
     public GatewayOption data;
 
     /**
-     * <p>The HTTP status code returned.</p>
+     * <p>The HTTP status code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -32,20 +32,20 @@ public class UpdateGatewayOptionResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The message returned.</p>
+     * <p>The returned message.</p>
      * <ul>
      * <li>If the request is successful, a success message is returned.</li>
-     * <li>If the request fails, an error message is returned.</li>
+     * <li>If the request fails, the cause of the failure is returned.</li>
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>The request is processed successfully.</p>
+     * <p>The request is processed successfully</p>
      */
     @NameInMap("Message")
     public String message;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>124D02EB-DBDD-534D-A701-B4A95D3D****</p>
@@ -54,10 +54,10 @@ public class UpdateGatewayOptionResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>The request result. Valid values:</p>
      * <ul>
-     * <li><code>true</code>: The request was successful.</li>
-     * <li><code>false</code>: The request failed.</li>
+     * <li><code>true</code>: The request is successful.</li>
+     * <li><code>false</code>: The request fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>

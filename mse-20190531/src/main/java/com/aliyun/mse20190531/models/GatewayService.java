@@ -41,7 +41,7 @@ public class GatewayService extends TeaModel {
      * <p>The metadata of the service.</p>
      * 
      * <strong>example:</strong>
-     * <p>[\&quot;192.168.0.xxx:80\&quot;]</p>
+     * <p>[&quot;192.168.0.xxx:80&quot;]</p>
      */
     @NameInMap("MetaInfo")
     public String metaInfo;

@@ -32,7 +32,7 @@ public class QuerySlbSpecResponseBody extends TeaModel {
      * <p>The message returned. If the request is successful, a success message is returned. If the request fails, an error message is returned.</p>
      * 
      * <strong>example:</strong>
-     * <p>The request is processed successfully.</p>
+     * <p>请求处理成功</p>
      */
     @NameInMap("Message")
     public String message;
@@ -137,7 +137,7 @@ public class QuerySlbSpecResponseBody extends TeaModel {
          * <p>The name of the instance.</p>
          * 
          * <strong>example:</strong>
-         * <p>Standard I</p>
+         * <p>标准型I</p>
          */
         @NameInMap("Name")
         public String name;

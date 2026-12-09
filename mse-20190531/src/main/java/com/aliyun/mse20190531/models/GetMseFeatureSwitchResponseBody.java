@@ -35,7 +35,7 @@ public class GetMseFeatureSwitchResponseBody extends TeaModel {
      * <p>The response result.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;nacos_config_encrypt\&quot;: False}</p>
+     * <p>{&quot;nacos_config_encrypt&quot;: False}</p>
      */
     @NameInMap("Result")
     public java.util.Map<String, ?> result;

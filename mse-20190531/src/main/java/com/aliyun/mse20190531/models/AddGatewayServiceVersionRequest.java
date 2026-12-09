@@ -39,7 +39,7 @@ public class AddGatewayServiceVersionRequest extends TeaModel {
      * <p>The service version.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;name\&quot;:\&quot;v1\&quot;,\&quot;labels\&quot;:[{\&quot;key\&quot;:\&quot;version\&quot;,\&quot;value\&quot;:\&quot;v1\&quot;}]}</p>
+     * <p>{&quot;name&quot;:&quot;v1&quot;,&quot;labels&quot;:[{&quot;key&quot;:&quot;version&quot;,&quot;value&quot;:&quot;v1&quot;}]}</p>
      */
     @NameInMap("ServiceVersion")
     public String serviceVersion;

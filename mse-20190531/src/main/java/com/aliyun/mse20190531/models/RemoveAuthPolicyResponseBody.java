@@ -35,7 +35,7 @@ public class RemoveAuthPolicyResponseBody extends TeaModel {
      * <p>Return message.</p>
      * 
      * <strong>example:</strong>
-     * <p>The request is processed successfully.</p>
+     * <p>请求处理成功</p>
      */
     @NameInMap("Message")
     public String message;

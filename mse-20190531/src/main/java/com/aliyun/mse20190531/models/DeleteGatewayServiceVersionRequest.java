@@ -39,7 +39,7 @@ public class DeleteGatewayServiceVersionRequest extends TeaModel {
      * <p>The version of the service.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;name\&quot;:\&quot;app\&quot;,\&quot;labels\&quot;:[{\&quot;key\&quot;:\&quot;app\&quot;,\&quot;value\&quot;:\&quot;demo-server\&quot;}]}</p>
+     * <p>{&quot;name&quot;:&quot;app&quot;,&quot;labels&quot;:[{&quot;key&quot;:&quot;app&quot;,&quot;value&quot;:&quot;demo-server&quot;}]}</p>
      */
     @NameInMap("ServiceVersion")
     public String serviceVersion;

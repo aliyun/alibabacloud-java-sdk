@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateGatewayRouteWafStatusResponseBody extends TeaModel {
     /**
-     * <p>The status code returned. A value of 200 indicates that the request is successful.</p>
+     * <p>The status code. A value of 200 indicates success.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -20,7 +20,7 @@ public class UpdateGatewayRouteWafStatusResponseBody extends TeaModel {
     public UpdateGatewayRouteWafStatusResponseBodyData data;
 
     /**
-     * <p>The HTTP status code returned.</p>
+     * <p>The HTTP status code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -29,7 +29,7 @@ public class UpdateGatewayRouteWafStatusResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The message returned.</p>
+     * <p>The response message.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -47,9 +47,9 @@ public class UpdateGatewayRouteWafStatusResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>The request result. Valid values:</p>
      * <ul>
-     * <li><code>true</code>: The request was successful.</li>
+     * <li><code>true</code>: The request is successful.</li>
      * <li><code>false</code>: The request failed.</li>
      * </ul>
      * 
@@ -114,7 +114,7 @@ public class UpdateGatewayRouteWafStatusResponseBody extends TeaModel {
 
     public static class UpdateGatewayRouteWafStatusResponseBodyDataCors extends TeaModel {
         /**
-         * <p>The credentials allowed.</p>
+         * <p>Specifies whether to allow credentials.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -123,18 +123,16 @@ public class UpdateGatewayRouteWafStatusResponseBody extends TeaModel {
         public Boolean allowCredentials;
 
         /**
-         * <p>The headers allowed.</p>
+         * <p>The allowed headers.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>content-type</p>
          */
         @NameInMap("AllowHeaders")
         public String allowHeaders;
 
         /**
-         * <p>The methods allowed.</p>
+         * <p>The allowed methods.</p>
          * 
          * <strong>example:</strong>
          * <p>GET,POST,PUT,DELETE,HEAD,OPTIONS,PATCH</p>
@@ -143,18 +141,16 @@ public class UpdateGatewayRouteWafStatusResponseBody extends TeaModel {
         public String allowMethods;
 
         /**
-         * <p>The origins allowed.</p>
+         * <p>The allowed origins.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p><a href="https://example.com">https://example.com</a></p>
          */
         @NameInMap("AllowOrigins")
         public String allowOrigins;
 
         /**
-         * <p>The response headers.</p>
+         * <p>The exposed headers.</p>
          * 
          * <strong>example:</strong>
          * <ul>
@@ -183,7 +179,7 @@ public class UpdateGatewayRouteWafStatusResponseBody extends TeaModel {
         public String timeUnit;
 
         /**
-         * <p>The unit number.</p>
+         * <p>The time value.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -267,7 +263,7 @@ public class UpdateGatewayRouteWafStatusResponseBody extends TeaModel {
          * <p>The mock return value.</p>
          * 
          * <strong>example:</strong>
-         * <p>[{\&quot;key\&quot;:\&quot;h68d13466.sqa.eu95\&quot;,\&quot;dims\&quot;:\&quot;groupName=All}]</p>
+         * <p>[{&quot;key&quot;:&quot;h68d13466.sqa.eu95&quot;,&quot;dims&quot;:&quot;groupName=All}]</p>
          */
         @NameInMap("Body")
         public String body;
@@ -315,7 +311,7 @@ public class UpdateGatewayRouteWafStatusResponseBody extends TeaModel {
         public String host;
 
         /**
-         * <p>The HTTP request path.</p>
+         * <p>The path of the HTTP request.</p>
          * 
          * <strong>example:</strong>
          * <p>/test/client</p>
@@ -324,7 +320,7 @@ public class UpdateGatewayRouteWafStatusResponseBody extends TeaModel {
         public String path;
 
         /**
-         * <p>The path type of the HTTP request.</p>
+         * <p>The type of the HTTP request path.</p>
          * 
          * <strong>example:</strong>
          * <p>PRE</p>
@@ -351,7 +347,7 @@ public class UpdateGatewayRouteWafStatusResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The replacement.</p>
+         * <p>The substitution.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -416,7 +412,7 @@ public class UpdateGatewayRouteWafStatusResponseBody extends TeaModel {
 
     public static class UpdateGatewayRouteWafStatusResponseBodyDataHeaderOpHeaderOpItems extends TeaModel {
         /**
-         * <p>The request or response.</p>
+         * <p>The direction type.</p>
          * 
          * <strong>example:</strong>
          * <p>Response</p>
@@ -443,7 +439,7 @@ public class UpdateGatewayRouteWafStatusResponseBody extends TeaModel {
         public String opType;
 
         /**
-         * <p>The header value.</p>
+         * <p>The configured value.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -492,7 +488,7 @@ public class UpdateGatewayRouteWafStatusResponseBody extends TeaModel {
 
     public static class UpdateGatewayRouteWafStatusResponseBodyDataHeaderOp extends TeaModel {
         /**
-         * <p>The policy.</p>
+         * <p>The operation policies.</p>
          */
         @NameInMap("HeaderOpItems")
         public java.util.List<UpdateGatewayRouteWafStatusResponseBodyDataHeaderOpHeaderOpItems> headerOpItems;
@@ -531,7 +527,7 @@ public class UpdateGatewayRouteWafStatusResponseBody extends TeaModel {
 
     public static class UpdateGatewayRouteWafStatusResponseBodyDataRedirect extends TeaModel {
         /**
-         * <p>The response code returned.</p>
+         * <p>The response code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -540,7 +536,7 @@ public class UpdateGatewayRouteWafStatusResponseBody extends TeaModel {
         public Integer code;
 
         /**
-         * <p>The hostname.</p>
+         * <p>The host.</p>
          * 
          * <strong>example:</strong>
          * <p>ww.al.c</p>
@@ -590,7 +586,7 @@ public class UpdateGatewayRouteWafStatusResponseBody extends TeaModel {
 
     public static class UpdateGatewayRouteWafStatusResponseBodyDataRetry extends TeaModel {
         /**
-         * <p>The number of retries allowed for a request.</p>
+         * <p>The maximum number of retries allowed for a given request.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -605,7 +601,7 @@ public class UpdateGatewayRouteWafStatusResponseBody extends TeaModel {
         public java.util.List<String> httpCodes;
 
         /**
-         * <p>The retry condition.</p>
+         * <p>The retry conditions.</p>
          */
         @NameInMap("RetryOn")
         public java.util.List<String> retryOn;
@@ -660,7 +656,7 @@ public class UpdateGatewayRouteWafStatusResponseBody extends TeaModel {
 
     public static class UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicatesHeaderPredicates extends TeaModel {
         /**
-         * <p>The key of the request header.</p>
+         * <p>The request header key.</p>
          * 
          * <strong>example:</strong>
          * <p>alibo</p>
@@ -669,7 +665,7 @@ public class UpdateGatewayRouteWafStatusResponseBody extends TeaModel {
         public String key;
 
         /**
-         * <p>The matching type.</p>
+         * <p>The match type.</p>
          * 
          * <strong>example:</strong>
          * <p>PRE</p>
@@ -678,7 +674,7 @@ public class UpdateGatewayRouteWafStatusResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>The value of the request header.</p>
+         * <p>The value.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -719,7 +715,7 @@ public class UpdateGatewayRouteWafStatusResponseBody extends TeaModel {
 
     public static class UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicatesPathPredicates extends TeaModel {
         /**
-         * <p>Indicates whether case sensitivity is ignored.</p>
+         * <p>Specifies whether to ignore case.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -737,7 +733,7 @@ public class UpdateGatewayRouteWafStatusResponseBody extends TeaModel {
         public String path;
 
         /**
-         * <p>The matching type.</p>
+         * <p>The match type.</p>
          * 
          * <strong>example:</strong>
          * <p>PRE</p>
@@ -778,7 +774,7 @@ public class UpdateGatewayRouteWafStatusResponseBody extends TeaModel {
 
     public static class UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicatesQueryPredicates extends TeaModel {
         /**
-         * <p>The name of the parameter.</p>
+         * <p>The parameter name.</p>
          * 
          * <strong>example:</strong>
          * <p>instanceId</p>
@@ -796,7 +792,7 @@ public class UpdateGatewayRouteWafStatusResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>The value of the parameter.</p>
+         * <p>The match value.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -837,19 +833,19 @@ public class UpdateGatewayRouteWafStatusResponseBody extends TeaModel {
 
     public static class UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicates extends TeaModel {
         /**
-         * <p>The information about matching based on request headers.</p>
+         * <p>The request header matching rules.</p>
          */
         @NameInMap("HeaderPredicates")
         public java.util.List<UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicatesHeaderPredicates> headerPredicates;
 
         /**
-         * <p>The information about method matching.</p>
+         * <p>The matching methods.</p>
          */
         @NameInMap("MethodPredicates")
         public java.util.List<String> methodPredicates;
 
         /**
-         * <p>The information about route matching.</p>
+         * <p>The route predicates.</p>
          */
         @NameInMap("PathPredicates")
         public UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicatesPathPredicates pathPredicates;
@@ -901,7 +897,7 @@ public class UpdateGatewayRouteWafStatusResponseBody extends TeaModel {
 
     public static class UpdateGatewayRouteWafStatusResponseBodyDataRouteServices extends TeaModel {
         /**
-         * <p>The name of the group to which the service belongs.</p>
+         * <p>The service group name.</p>
          * 
          * <strong>example:</strong>
          * <p>DEFAULT_GROUP</p>
@@ -910,7 +906,7 @@ public class UpdateGatewayRouteWafStatusResponseBody extends TeaModel {
         public String groupName;
 
         /**
-         * <p>The name of the service.</p>
+         * <p>The service name.</p>
          * 
          * <strong>example:</strong>
          * <p>test-aixue-gray</p>
@@ -937,7 +933,7 @@ public class UpdateGatewayRouteWafStatusResponseBody extends TeaModel {
         public Integer percent;
 
         /**
-         * <p>The ID of the service.</p>
+         * <p>The service ID.</p>
          * 
          * <strong>example:</strong>
          * <p>547</p>
@@ -946,7 +942,7 @@ public class UpdateGatewayRouteWafStatusResponseBody extends TeaModel {
         public Long serviceId;
 
         /**
-         * <p>The name of the service.</p>
+         * <p>The service name.</p>
          * 
          * <strong>example:</strong>
          * <p>b-service</p>
@@ -955,7 +951,7 @@ public class UpdateGatewayRouteWafStatusResponseBody extends TeaModel {
         public String serviceName;
 
         /**
-         * <p>The source type of the service.</p>
+         * <p>The service source.</p>
          * 
          * <strong>example:</strong>
          * <p>K8s</p>
@@ -964,7 +960,7 @@ public class UpdateGatewayRouteWafStatusResponseBody extends TeaModel {
         public String sourceType;
 
         /**
-         * <p>The version of the service.</p>
+         * <p>The service version.</p>
          * 
          * <strong>example:</strong>
          * <p>v1</p>
@@ -1063,7 +1059,7 @@ public class UpdateGatewayRouteWafStatusResponseBody extends TeaModel {
         public String timeUnit;
 
         /**
-         * <p>The unit number.</p>
+         * <p>The time value.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -1104,7 +1100,7 @@ public class UpdateGatewayRouteWafStatusResponseBody extends TeaModel {
 
     public static class UpdateGatewayRouteWafStatusResponseBodyData extends TeaModel {
         /**
-         * <p>The configuration for cross-origin resource sharing (CORS).</p>
+         * <p>The CORS configuration.</p>
          */
         @NameInMap("Cors")
         public UpdateGatewayRouteWafStatusResponseBodyDataCors cors;
@@ -1137,13 +1133,13 @@ public class UpdateGatewayRouteWafStatusResponseBody extends TeaModel {
         public String destinationType;
 
         /**
-         * <p>The information about service mocking.</p>
+         * <p>The mock information.</p>
          */
         @NameInMap("DirectResponse")
         public UpdateGatewayRouteWafStatusResponseBodyDataDirectResponse directResponse;
 
         /**
-         * <p>The domain ID.</p>
+         * <p>The domain name ID.</p>
          * 
          * <strong>example:</strong>
          * <p>235</p>
@@ -1152,7 +1148,7 @@ public class UpdateGatewayRouteWafStatusResponseBody extends TeaModel {
         public Long domainId;
 
         /**
-         * <p>The list of domain IDs.</p>
+         * <p>The list of domain name IDs.</p>
          */
         @NameInMap("DomainIdList")
         public java.util.List<Long> domainIdList;
@@ -1167,22 +1163,22 @@ public class UpdateGatewayRouteWafStatusResponseBody extends TeaModel {
         public String domainName;
 
         /**
-         * <p>The domain names.</p>
+         * <p>The list of domain names.</p>
          */
         @NameInMap("DomainNameList")
         public java.util.List<String> domainNameList;
 
         /**
-         * <p>Indicates whether WAF is activated.</p>
+         * <p>Specifies whether to enable WAF.</p>
          * 
          * <strong>example:</strong>
-         * <p>0</p>
+         * <p>false</p>
          */
         @NameInMap("EnableWaf")
         public Boolean enableWaf;
 
         /**
-         * <p>The ID of the gateway.</p>
+         * <p>The gateway ID.</p>
          * 
          * <strong>example:</strong>
          * <p>102</p>
@@ -1218,19 +1214,19 @@ public class UpdateGatewayRouteWafStatusResponseBody extends TeaModel {
         public String gmtModified;
 
         /**
-         * <p>The information about the rewrite policy.</p>
+         * <p>The rewrite policy information.</p>
          */
         @NameInMap("HTTPRewrite")
         public UpdateGatewayRouteWafStatusResponseBodyDataHTTPRewrite HTTPRewrite;
 
         /**
-         * <p>The header settings.</p>
+         * <p>The header operation information.</p>
          */
         @NameInMap("HeaderOp")
         public UpdateGatewayRouteWafStatusResponseBodyDataHeaderOp headerOp;
 
         /**
-         * <p>The ID of the route.</p>
+         * <p>The route ID.</p>
          * 
          * <strong>example:</strong>
          * <p>12</p>
@@ -1239,7 +1235,7 @@ public class UpdateGatewayRouteWafStatusResponseBody extends TeaModel {
         public Long id;
 
         /**
-         * <p>The name of the route.</p>
+         * <p>The message route name.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -1248,16 +1244,16 @@ public class UpdateGatewayRouteWafStatusResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The matching rule.</p>
+         * <p>The matching rules.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;PathPredicates\&quot;:{\&quot;Path\&quot;:\&quot;/metas\&quot;,\&quot;Type\&quot;:\&quot;PRE\&quot;,\&quot;IgnoreCase\&quot;:false}}</p>
+         * <p>{&quot;PathPredicates&quot;:{&quot;Path&quot;:&quot;/metas&quot;,&quot;Type&quot;:&quot;PRE&quot;,&quot;IgnoreCase&quot;:false}}</p>
          */
         @NameInMap("Predicates")
         public String predicates;
 
         /**
-         * <p>The configuration of the redirection.</p>
+         * <p>The redirect configuration.</p>
          */
         @NameInMap("Redirect")
         public UpdateGatewayRouteWafStatusResponseBodyDataRedirect redirect;
@@ -1269,7 +1265,7 @@ public class UpdateGatewayRouteWafStatusResponseBody extends TeaModel {
         public UpdateGatewayRouteWafStatusResponseBodyDataRetry retry;
 
         /**
-         * <p>The sequence number of the route.</p>
+         * <p>The route order.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1278,28 +1274,28 @@ public class UpdateGatewayRouteWafStatusResponseBody extends TeaModel {
         public Integer routeOrder;
 
         /**
-         * <p>The information about route matching.</p>
+         * <p>The route predicates.</p>
          */
         @NameInMap("RoutePredicates")
         public UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicates routePredicates;
 
         /**
-         * <p>The information about services.</p>
+         * <p>The services.</p>
          */
         @NameInMap("RouteServices")
         public java.util.List<UpdateGatewayRouteWafStatusResponseBodyDataRouteServices> routeServices;
 
         /**
-         * <p>The information about services.</p>
+         * <p>The services.</p>
          * 
          * <strong>example:</strong>
-         * <p>[{\&quot;Percent\&quot;:100,\&quot;ServiceId\&quot;:126}]</p>
+         * <p>[{&quot;Percent&quot;:100,&quot;ServiceId&quot;:126}]</p>
          */
         @NameInMap("Services")
         public String services;
 
         /**
-         * <p>The status of the route.</p>
+         * <p>The route status.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

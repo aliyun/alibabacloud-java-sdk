@@ -139,6 +139,9 @@ public class ExportZookeeperDataResponseBody extends TeaModel {
     public static class ExportZookeeperDataResponseBodyData extends TeaModel {
         /**
          * <p>The task content.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;oss&quot;:&quot;zookeeperData/export/example/backup.tar.gz&quot;}</p>
          */
         @NameInMap("ContentMap")
         public java.util.Map<String, ?> contentMap;

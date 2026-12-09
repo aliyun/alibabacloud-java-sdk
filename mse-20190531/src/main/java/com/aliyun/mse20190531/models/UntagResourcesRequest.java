@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UntagResourcesRequest extends TeaModel {
     /**
-     * <p>The language of the response information:</p>
+     * <p>The language of the response. Valid values:</p>
      * <ul>
      * <li>zh: Chinese</li>
      * <li>en: English</li>
@@ -18,7 +18,7 @@ public class UntagResourcesRequest extends TeaModel {
     public String acceptLanguage;
 
     /**
-     * <p>Specifies whether to delete all tags. This parameter takes effect only when TagKey.N is empty. Valid values: </p>
+     * <p>Specifies whether to delete all tags. This parameter takes effect only when TagKey.N is left empty. Valid values:</p>
      * <ul>
      * <li>true</li>
      * <li>false</li>
@@ -51,9 +51,9 @@ public class UntagResourcesRequest extends TeaModel {
     /**
      * <p>The resource type. Valid values:</p>
      * <ul>
-     * <li><p>CLUSTER: registration and configuration center.</p>
+     * <li><p>CLUSTER: Registration configuration center.</p>
      * </li>
-     * <li><p>GATEWAY: cloud-native gateway.</p>
+     * <li><p>GATEWAY: Cloud-native gateway.</p>
      * </li>
      * </ul>
      * <p>This parameter is required.</p>

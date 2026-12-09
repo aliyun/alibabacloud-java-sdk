@@ -17,7 +17,7 @@ public class UntagResourcesResponseBody extends TeaModel {
      * <p>The returned message.</p>
      * 
      * <strong>example:</strong>
-     * <p>The request is processed successfully.</p>
+     * <p>Request processed successfully</p>
      */
     @NameInMap("Message")
     public String message;
@@ -32,9 +32,9 @@ public class UntagResourcesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The request result. Valid values:</p>
+     * <p>Indicates whether the request was successful. Valid values:</p>
      * <ul>
-     * <li><code>true</code>: The request succeeded.</li>
+     * <li><code>true</code>: The request was successful.</li>
      * <li><code>false</code>: The request failed.</li>
      * </ul>
      * 

@@ -17,7 +17,7 @@ public class CreateNamespaceShrinkRequest extends TeaModel {
      * <p>The description of the namespace that you want to create for Microservices Governance.</p>
      * 
      * <strong>example:</strong>
-     * <p>Test namespace 1.</p>
+     * <p>测试命名空间1。</p>
      */
     @NameInMap("Describe")
     public String describe;

@@ -5,7 +5,11 @@ import com.aliyun.tea.*;
 
 public class GetNacosMcpServerRequest extends TeaModel {
     /**
-     * <p>The language of the response. Valid values: zh (default): Chinese. en: English.</p>
+     * <p>The language in which the response is displayed. Valid values:</p>
+     * <ul>
+     * <li>zh: Chinese. This is the default value.</li>
+     * <li>en: English.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>zh</p>

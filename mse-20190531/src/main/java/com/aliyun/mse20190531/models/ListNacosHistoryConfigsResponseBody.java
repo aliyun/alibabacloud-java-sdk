@@ -32,7 +32,7 @@ public class ListNacosHistoryConfigsResponseBody extends TeaModel {
      * <p>The message that is returned for the request.</p>
      * 
      * <strong>example:</strong>
-     * <p>The request is processed successfully.</p>
+     * <p>请求处理成功</p>
      */
     @NameInMap("Message")
     public String message;
@@ -197,7 +197,7 @@ public class ListNacosHistoryConfigsResponseBody extends TeaModel {
          * <p>The configuration ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>23fdsf</p>
+         * <p>123</p>
          */
         @NameInMap("Id")
         public Long id;

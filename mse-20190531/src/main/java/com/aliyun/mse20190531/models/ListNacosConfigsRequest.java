@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListNacosConfigsRequest extends TeaModel {
     /**
-     * <p>The language of the response. Valid values:</p>
+     * <p>The language of the returned information. Valid values:</p>
      * <ul>
      * <li>zh: Chinese</li>
      * <li>en: English</li>
@@ -84,7 +84,7 @@ public class ListNacosConfigsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The region where the cluster is located. Only regions supported by Microservices Engine (MSE) are valid.</p>
+     * <p>The region where the cluster is deployed. This region must be supported by Microservices Engine (MSE).</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -96,7 +96,7 @@ public class ListNacosConfigsRequest extends TeaModel {
      * <p>The extended request parameters. JSON format is supported.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;appGroup\&quot;:\&quot;sm_zk_asi_na610\&quot;,\&quot;appName\&quot;:\&quot;sm-zk\&quot;,\&quot;appStage\&quot;:\&quot;PUBLISH\&quot;,\&quot;appUnit\&quot;:\&quot;center\&quot;,\&quot;bucId\&quot;:\&quot;193554\&quot;,\&quot;bucName\&quot;:\&quot;Alibaba Mobile Business Group-UC\&quot;,\&quot;provider\&quot;:\&quot;aliyun\&quot;}</p>
+     * <p>{&quot;appGroup&quot;:&quot;sm_zk_asi_na610&quot;,&quot;appName&quot;:&quot;sm-zk&quot;,&quot;appStage&quot;:&quot;PUBLISH&quot;,&quot;appUnit&quot;:&quot;center&quot;,&quot;bucId&quot;:&quot;193554&quot;,&quot;bucName&quot;:&quot;Alibaba Mobile Business Group-UC&quot;,&quot;provider&quot;:&quot;aliyun&quot;}</p>
      */
     @NameInMap("RequestPars")
     public String requestPars;

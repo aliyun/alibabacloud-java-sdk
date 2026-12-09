@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetNacosMcpServerResponseBody extends TeaModel {
     /**
-     * <p>The response data.</p>
+     * <p>The returned data.</p>
      */
     @NameInMap("Data")
     public GetNacosMcpServerResponseBodyData data;
@@ -268,6 +268,9 @@ public class GetNacosMcpServerResponseBody extends TeaModel {
 
         /**
          * <p>The input schema of the tool.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;type&quot;:&quot;object&quot;,&quot;properties&quot;:{&quot;name&quot;:{&quot;type&quot;:&quot;string&quot;,&quot;description&quot;:&quot;name&quot;}}}</p>
          */
         @NameInMap("InputSchema")
         public java.util.Map<String, ?> inputSchema;
@@ -315,6 +318,9 @@ public class GetNacosMcpServerResponseBody extends TeaModel {
     public static class GetNacosMcpServerResponseBodyDataToolSpec extends TeaModel {
         /**
          * <p>The list of security authentication schemes in the MCP tool definition.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[]</p>
          */
         @NameInMap("SecuritySchemes")
         public Object securitySchemes;
@@ -344,7 +350,10 @@ public class GetNacosMcpServerResponseBody extends TeaModel {
         public java.util.List<GetNacosMcpServerResponseBodyDataToolSpecTools> tools;
 
         /**
-         * <p>The tool metadata map.</p>
+         * <p>The metadata map of the tool.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;example-tool&quot;: {&quot;Enabled&quot;: true, &quot;Templates&quot;: {&quot;http&quot;: {&quot;requestTemplate&quot;: {&quot;url&quot;: &quot;<a href="https://api.example.com/endpoint/%7B%7B.args.NewArg1%7D%7D">https://api.example.com/endpoint/{{.args.NewArg1}}</a>&quot;, &quot;method&quot;: &quot;GET&quot;, &quot;headers&quot;: [{&quot;key&quot;: &quot;Authorization&quot;, &quot;value&quot;: &quot;Bearer {{.security.token}}&quot;}]}, &quot;responseTemplate&quot;: {&quot;body&quot;: &quot;{{.}}&quot;}, &quot;argsPosition&quot;: {&quot;NewArg1&quot;: &quot;path&quot;}}}}}</p>
          */
         @NameInMap("ToolsMeta")
         public java.util.Map<String, DataToolSpecToolsMetaValue> toolsMeta;
@@ -484,7 +493,7 @@ public class GetNacosMcpServerResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>Indicates whether the gateway is enabled.</p>
+         * <p>Specifies whether the gateway is enabled.</p>
          * <ul>
          * <li><p>true: Enabled.</p>
          * </li>
@@ -499,7 +508,7 @@ public class GetNacosMcpServerResponseBody extends TeaModel {
         public Boolean enabled;
 
         /**
-         * <p>The exposed protocol type.</p>
+         * <p>The externally exposed protocol type.</p>
          * 
          * <strong>example:</strong>
          * <p>mcp-sse</p>
@@ -518,6 +527,27 @@ public class GetNacosMcpServerResponseBody extends TeaModel {
 
         /**
          * <p>The local MCP server configuration.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *     &quot;mcpServers&quot;:
+         *     {
+         *         &quot;amap-mcp-server&quot;:
+         *         {
+         *             &quot;description&quot;: &quot;Amap map service&quot;,
+         *             &quot;command&quot;: &quot;npx&quot;,
+         *             &quot;args&quot;:
+         *             [
+         *                 &quot;-y&quot;,
+         *                 &quot;@amap/amap-maps-mcp-server&quot;
+         *             ],
+         *             &quot;env&quot;:
+         *             {
+         *                 &quot;AMAP_MAPS_API_KEY&quot;: &quot;<API_KEY>&quot;
+         *             }
+         *         }
+         *     }
+         * }</p>
          */
         @NameInMap("LocalServerConfig")
         public java.util.Map<String, ?> localServerConfig;

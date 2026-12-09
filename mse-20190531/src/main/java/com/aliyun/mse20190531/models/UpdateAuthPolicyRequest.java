@@ -26,7 +26,7 @@ public class UpdateAuthPolicyRequest extends TeaModel {
      * <p>The content of the service authentication rule.</p>
      * 
      * <strong>example:</strong>
-     * <p>[{\&quot;all\&quot;:true,\&quot;appIds\&quot;:[\&quot;f6xqzbao96@4adfaf3c92c947a\&quot;],\&quot;black\&quot;:false}]</p>
+     * <p>[{&quot;all&quot;:true,&quot;appIds&quot;:[&quot;f6xqzbao96@4adfaf3c92c947a&quot;],&quot;black&quot;:false}]</p>
      */
     @NameInMap("AuthRule")
     public String authRule;

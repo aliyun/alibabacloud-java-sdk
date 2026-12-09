@@ -54,7 +54,7 @@ public class ListNamespacesResponseBody extends TeaModel {
          * <p>Creation time.</p>
          * 
          * <strong>example:</strong>
-         * <p>2024-09-02T09:49:48.000+0000</p>
+         * <p>1725270588000</p>
          */
         @NameInMap("CreateTime")
         public Long createTime;
@@ -108,7 +108,7 @@ public class ListNamespacesResponseBody extends TeaModel {
          * <p>Update time.</p>
          * 
          * <strong>example:</strong>
-         * <p>2024-09-02T09:49:48.000+0000</p>
+         * <p>1725270588000</p>
          */
         @NameInMap("UpdateTime")
         public Long updateTime;
@@ -232,7 +232,7 @@ public class ListNamespacesResponseBody extends TeaModel {
          * <p>Creation time.</p>
          * 
          * <strong>example:</strong>
-         * <p>2024-09-02T09:49:48.000+0000</p>
+         * <p>1725270588000</p>
          */
         @NameInMap("CreateTime")
         public Long createTime;
@@ -277,7 +277,7 @@ public class ListNamespacesResponseBody extends TeaModel {
          * <p>Update time.</p>
          * 
          * <strong>example:</strong>
-         * <p>2024-09-02T09:49:48.000+0000</p>
+         * <p>1725270588000</p>
          */
         @NameInMap("UpdateTime")
         public Long updateTime;

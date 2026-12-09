@@ -17,7 +17,7 @@ public class CreateNamespaceRequest extends TeaModel {
      * <p>The description of the namespace that you want to create for Microservices Governance.</p>
      * 
      * <strong>example:</strong>
-     * <p>Test namespace 1.</p>
+     * <p>测试命名空间1。</p>
      */
     @NameInMap("Describe")
     public String describe;
@@ -76,7 +76,7 @@ public class CreateNamespaceRequest extends TeaModel {
 
     public static class CreateNamespaceRequestTag extends TeaModel {
         /**
-         * <p>The tag key of the resource. You cannot specify an empty string as a tag key. The tag key can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http\:// or https\://.</p>
+         * <p>The tag key of the resource. You cannot specify an empty string as a tag key. The tag key can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.</p>
          * 
          * <strong>example:</strong>
          * <p>namespaceTagKey</p>

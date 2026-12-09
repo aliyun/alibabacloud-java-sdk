@@ -39,7 +39,7 @@ public class CreateNacosConfigRequest extends TeaModel {
      * <p>The content of the configuration.</p>
      * 
      * <strong>example:</strong>
-     * <p>text</p>
+     * <p>asdf</p>
      */
     @NameInMap("Content")
     public String content;

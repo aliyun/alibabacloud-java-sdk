@@ -7,8 +7,8 @@ public class CreateClusterRequest extends TeaModel {
     /**
      * <p>The language of the response. Valid values:</p>
      * <ul>
-     * <li>zh: Chinese.</li>
-     * <li>en: English.</li>
+     * <li>zh: Chinese</li>
+     * <li>en: English</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,7 +18,8 @@ public class CreateClusterRequest extends TeaModel {
     public String acceptLanguage;
 
     /**
-     * <p>The billing method. Valid values: PREPAY (subscription) and POSTPAY (pay-as-you-go). This parameter is ignored for Serverless Edition.</p>
+     * <p>The billing method. Valid values: PREPAY (subscription) and POSTPAY (pay-as-you-go).</p>
+     * <p>This parameter is ignored for the Serverless Edition.</p>
      * 
      * <strong>example:</strong>
      * <p>POSTPAY</p>
@@ -28,6 +29,21 @@ public class CreateClusterRequest extends TeaModel {
 
     /**
      * <p>The engine specifications. Valid values:</p>
+     * <p>[Professional edition]</p>
+     * <ul>
+     * <li><code>MSE_SC_2_4_60_c</code>: 2 vCPUs and 4 GiB of memory</li>
+     * <li><code>MSE_SC_1_2_60_c</code>: 1 vCPU and 2 GiB of memory</li>
+     * <li><code>MSE_SC_4_8_60_c</code>: 4 vCPUs and 8 GiB of memory</li>
+     * <li><code>MSE_SC_8_16_60_c</code>: 8 vCPUs and 16 GiB of memory</li>
+     * <li><code>MSE_SC_16_32_60_c</code>: 16 vCPUs and 32 GiB of memory</li>
+     * </ul>
+     * <p>[Developer edition]</p>
+     * <ul>
+     * <li><code>MSE_SC_1_2_60_c</code>: 1 vCPU and 2 GiB of memory</li>
+     * <li><code>MSE_SC_2_4_60_c</code>: 2 vCPUs and 4 GiB of memory</li>
+     * </ul>
+     * <p>[Serverless edition]</p>
+     * <p>Ignore this parameter. You can also set this parameter to <code>MSE_SC_SERVERLESS</code>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -48,6 +64,21 @@ public class CreateClusterRequest extends TeaModel {
 
     /**
      * <p>The cluster version. Valid values:</p>
+     * <p>[Professional edition]</p>
+     * <ul>
+     * <li><code>NACOS_2_0_0</code>: indicates Nacos 2.x.x.</li>
+     * <li><code>ZooKeeper_3_8_0</code>: indicates ZooKeeper 3.8.x.</li>
+     * </ul>
+     * <p>[Developer edition]</p>
+     * <ul>
+     * <li><code>NACOS_2_0_0</code>: indicates Nacos 2.x.</li>
+     * <li><code>ZooKeeper_3_8_0</code>: indicates ZooKeeper 3.8.x.</li>
+     * </ul>
+     * <p>[Serverless edition]</p>
+     * <ul>
+     * <li><code>NACOS_2_0_0</code>: indicates Nacos 2.x.</li>
+     * <li><code>ZooKeeper_3_8_0</code>: indicates ZooKeeper 3.8.x.</li>
+     * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -57,7 +88,7 @@ public class CreateClusterRequest extends TeaModel {
     public String clusterVersion;
 
     /**
-     * <p>The network access type. Valid values: <code>slb</code> and <code>single_eni</code>. In some regions, Developer Edition supports only <code>single_eni</code>.</p>
+     * <p>The network access type. Valid values: <code>slb</code> and <code>single_eni</code>. In some regions, the Developer Edition supports only <code>single_eni</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>slb</p>
@@ -121,7 +152,7 @@ public class CreateClusterRequest extends TeaModel {
     public String instanceName;
 
     /**
-     * <p>The instance edition. This parameter is required unless otherwise specified. Valid values:</p>
+     * <p>The edition of the instance. This parameter is required unless otherwise specified. Valid values:</p>
      * <ul>
      * <li><code>mse_pro</code>: Professional Edition.</li>
      * <li><code>mse_dev</code>: Developer Edition.</li>
@@ -159,7 +190,7 @@ public class CreateClusterRequest extends TeaModel {
     public String privateSlbSpecification;
 
     /**
-     * <p>The bandwidth of the Internet-facing Server Load Balancer (SLB) instance. This parameter takes effect only when ConnectionType is set to <code>slb</code>. A value of 0 indicates that no Internet-facing SLB instance is created. A value greater than 1 indicates the fixed bandwidth of the Internet-facing SLB instance. Unit: Mbit/s. Valid values: 0 to 5000.</p>
+     * <p>The public network bandwidth of the Server Load Balancer (SLB) instance. This parameter takes effect only when ConnectionType is set to <code>slb</code>. A value of 0 indicates that no Internet-facing SLB instance is created. A value greater than 0 indicates the fixed bandwidth of the Internet-facing SLB instance. Unit: Mbit/s. Valid values: 0 to 5000.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -203,7 +234,7 @@ public class CreateClusterRequest extends TeaModel {
     public String requestPars;
 
     /**
-     * <p>The resource group ID. For more information, see <a href="https://help.aliyun.com/document_detail/457230.html">View the basic information of a resource group</a>.</p>
+     * <p>The resource group ID. For more information, see <a href="https://help.aliyun.com/document_detail/457230.html">Basic information of a resource group</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-aekzcqmoay3dlyq</p>
@@ -212,7 +243,7 @@ public class CreateClusterRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The type of the security group to which the instance belongs. This parameter takes effect only when ConnectionType is set to <code>single_eni</code>. Valid values:</p>
+     * <p>The type of the security group to which the instance belongs. This parameter takes effect only when ConnectionType is set to <code>single_eni</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>enterprise</p>

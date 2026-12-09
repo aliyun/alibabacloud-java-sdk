@@ -35,7 +35,7 @@ public class AddGatewayDomainResponseBody extends TeaModel {
      * <p>The error message.</p>
      * 
      * <strong>example:</strong>
-     * <p>Request processed successfully</p>
+     * <p>The request is processed successfully</p>
      */
     @NameInMap("Message")
     public String message;

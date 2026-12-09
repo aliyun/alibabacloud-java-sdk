@@ -7,8 +7,10 @@ public class UpdateGatewayOptionRequest extends TeaModel {
     /**
      * <p>The language of the response. Valid values:</p>
      * <ul>
-     * <li>zh: Chinese</li>
-     * <li>en: English</li>
+     * <li><p>zh: Chinese.</p>
+     * </li>
+     * <li><p>en: English.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,7 +20,7 @@ public class UpdateGatewayOptionRequest extends TeaModel {
     public String acceptLanguage;
 
     /**
-     * <p>The ID of the gateway.</p>
+     * <p>The gateway ID.</p>
      * 
      * <strong>example:</strong>
      * <p>421</p>
@@ -27,14 +29,20 @@ public class UpdateGatewayOptionRequest extends TeaModel {
     public Long gatewayId;
 
     /**
-     * <p>The detailed configurations of the gateway.</p>
+     * <p>The details of the gateway options.</p>
      * <ul>
-     * <li><strong>TraceDetails</strong>: the sampling description of Managed Service for OpenTelemetry. Content: TraceEnabled indicates whether Managed Service for OpenTelemetry is activated. Sample indicates the sampling rate of Managed Service for OpenTelemetry.</li>
-     * <li><strong>LogConfigDetails</strong>: the description of Simple Log Service. Content: LogEnabled indicates whether Simple Log Service is activated. ProjectName indicates the Simple Log Service project to which logs are delivered. LogStoreName indicates the name of the Logstore.</li>
-     * <li><strong>EnableHardwareAcceleration</strong>: indicates whether hardware acceleration is enabled.</li>
-     * <li><strong>DisableHttp2Alpn</strong>: indicates whether the HTTP/2 protocol is disabled.</li>
-     * <li><strong>EnableWaf</strong>: indicates whether Web Application Firewall (WAF) is enabled.</li>
+     * <li><p><strong>TraceDetails</strong>: the XTrace sampling description. Content: TraceEnabled specifies whether XTrace is enabled, and Sample specifies the sampling rate of XTrace.</p>
+     * </li>
+     * <li><p><strong>LogConfigDetails</strong>: the log delivery service description. Content: LogEnabled specifies whether log delivery to Simple Log Service (SLS) is enabled, ProjectName specifies the destination project for log delivery, and LogStoreName specifies the name of the Logstore.</p>
+     * </li>
+     * <li><p><strong>EnableHardwareAcceleration</strong>: specifies whether to enable hardware acceleration.</p>
+     * </li>
+     * <li><p><strong>DisableHttp2Alpn</strong>: specifies whether to disable the HTTP/2 protocol.</p>
+     * </li>
+     * <li><p><strong>EnableWaf</strong>: specifies whether to enable Web Application Firewall (WAF).</p>
+     * </li>
      * </ul>
+     * <p>Note: When this parameter is provided, it must include both the TraceDetails and LogConfigDetails sub-objects. Sub-fields such as TraceDetails.TraceEnable are required. If they are missing, InvalidParameter is returned.</p>
      */
     @NameInMap("GatewayOption")
     public GatewayOption gatewayOption;

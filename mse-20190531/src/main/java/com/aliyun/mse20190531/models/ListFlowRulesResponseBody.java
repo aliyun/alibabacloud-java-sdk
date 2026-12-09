@@ -149,7 +149,7 @@ public class ListFlowRulesResponseBody extends TeaModel {
          * <p>The fallback behavior.</p>
          * 
          * <strong>example:</strong>
-         * <p>&quot;{\&quot;appName\&quot;:\&quot;spring-cloud-a\&quot;,\&quot;fallbackBehavior\&quot;:{\&quot;webFallbackMode\&quot;:0,\&quot;webRespContentType\&quot;:0,\&quot;webRespMessage\&quot;:\&quot;Blocked\&quot;,\&quot;webRespStatusCode\&quot;:429},\&quot;id\&quot;:977,\&quot;name\&quot;:\&quot;Fallback\&quot;,\&quot;namespace\&quot;:\&quot;default\&quot;,\&quot;resourceClassification\&quot;:1}&quot;</p>
+         * <p>&quot;{&quot;appName&quot;:&quot;spring-cloud-a&quot;,&quot;fallbackBehavior&quot;:{&quot;webFallbackMode&quot;:0,&quot;webRespContentType&quot;:0,&quot;webRespMessage&quot;:&quot;Blocked&quot;,&quot;webRespStatusCode&quot;:429},&quot;id&quot;:977,&quot;name&quot;:&quot;Fallback&quot;,&quot;namespace&quot;:&quot;default&quot;,&quot;resourceClassification&quot;:1}&quot;</p>
          */
         @NameInMap("FallbackObject")
         public String fallbackObject;
@@ -239,7 +239,7 @@ public class ListFlowRulesResponseBody extends TeaModel {
          * <p>The reserved field.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;origin\&quot;:\&quot;default\&quot;}</p>
+         * <p>{&quot;origin&quot;:&quot;default&quot;}</p>
          */
         @NameInMap("TrafficTags")
         public java.util.Map<String, ?> trafficTags;

@@ -15,9 +15,6 @@ public class CreateApplicationResponseBody extends TeaModel {
 
     /**
      * <p>The data.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>data</p>
      */
     @NameInMap("Data")
     public CreateApplicationResponseBodyData data;
@@ -147,7 +144,7 @@ public class CreateApplicationResponseBody extends TeaModel {
          * <p>The extra information.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;rpcTypes\&quot;:[\&quot;dubbo\&quot;,\&quot;springCloud\&quot;]}</p>
+         * <p>{&quot;rpcTypes&quot;:[&quot;dubbo&quot;,&quot;springCloud&quot;]}</p>
          */
         @NameInMap("ExtraInfo")
         public String extraInfo;

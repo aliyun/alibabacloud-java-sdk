@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListGatewayAuthRequest extends TeaModel {
     /**
-     * <p>The language of the response. Valid values: zh (default): Chinese, en: English.</p>
+     * <p>The language of the returned results. Valid values: zh (default): Chinese. en: English.</p>
      * 
      * <strong>example:</strong>
      * <p>zh</p>
@@ -47,7 +47,7 @@ public class ListGatewayAuthRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of items per page.</p>
+     * <p>The number of entries per page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

@@ -630,6 +630,9 @@ public class QueryClusterInfoResponseBody extends TeaModel {
 
         /**
          * <p>The tags.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;env&quot;:&quot;test&quot;}</p>
          */
         @NameInMap("Tags")
         public java.util.Map<String, ?> tags;

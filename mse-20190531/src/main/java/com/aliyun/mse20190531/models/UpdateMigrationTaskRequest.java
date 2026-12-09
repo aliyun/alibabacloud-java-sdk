@@ -58,7 +58,7 @@ public class UpdateMigrationTaskRequest extends TeaModel {
      * <p>The name of the source instance.</p>
      * 
      * <strong>example:</strong>
-     * <p>Source cluster</p>
+     * <p>来源集群</p>
      */
     @NameInMap("OriginInstanceName")
     public String originInstanceName;
@@ -76,7 +76,7 @@ public class UpdateMigrationTaskRequest extends TeaModel {
      * <p>The description of the task.</p>
      * 
      * <strong>example:</strong>
-     * <p>This is a description.</p>
+     * <p>这是一段描述</p>
      */
     @NameInMap("ProjectDesc")
     public String projectDesc;
@@ -103,7 +103,7 @@ public class UpdateMigrationTaskRequest extends TeaModel {
      * <p>The name of the destination instance.</p>
      * 
      * <strong>example:</strong>
-     * <p>Target cluster</p>
+     * <p>目标集群</p>
      */
     @NameInMap("TargetClusterName")
     public String targetClusterName;

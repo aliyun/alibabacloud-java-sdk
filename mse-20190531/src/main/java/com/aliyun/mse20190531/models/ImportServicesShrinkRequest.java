@@ -7,9 +7,10 @@ public class ImportServicesShrinkRequest extends TeaModel {
     /**
      * <p>The language of the response. Valid values:</p>
      * <ul>
-     * <li>zh: Chinese.</li>
-     * <li>en: English.</li>
+     * <li>zh: Chinese</li>
+     * <li>en: English</li>
      * </ul>
+     * <p>Default value: zh.</p>
      * 
      * <strong>example:</strong>
      * <p>zh</p>
@@ -18,7 +19,7 @@ public class ImportServicesShrinkRequest extends TeaModel {
     public String acceptLanguage;
 
     /**
-     * <p>The Function Compute service alias. This parameter is required when the service source is Function Compute.</p>
+     * <p>The alias of the FC service. This parameter is required when the service source is FC.</p>
      * 
      * <strong>example:</strong>
      * <p>test-alias</p>
@@ -27,7 +28,7 @@ public class ImportServicesShrinkRequest extends TeaModel {
     public String fcAlias;
 
     /**
-     * <p>The Function Compute service name. This parameter is required when the service source is Function Compute.</p>
+     * <p>The Function Compute (FC) service name. This parameter is used when the service source is Function Compute.</p>
      * 
      * <strong>example:</strong>
      * <p>guide</p>
@@ -36,7 +37,7 @@ public class ImportServicesShrinkRequest extends TeaModel {
     public String fcServiceName;
 
     /**
-     * <p>The Function Compute service version. This parameter is required when the service source is Function Compute.</p>
+     * <p>The version of the FC service. This parameter is required when the service source is FC.</p>
      * 
      * <strong>example:</strong>
      * <p>LATEST</p>
@@ -54,16 +55,13 @@ public class ImportServicesShrinkRequest extends TeaModel {
     public String gatewayUniqueId;
 
     /**
-     * <p>The service list.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>DNS</p>
+     * <p>The list of services.</p>
      */
     @NameInMap("ServiceList")
     public String serviceListShrink;
 
     /**
-     * <p>The service source ID. This parameter is used when you add a service from a specified source.</p>
+     * <p>The ID of the service source. This parameter is used when you add services from a specified source.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -72,12 +70,12 @@ public class ImportServicesShrinkRequest extends TeaModel {
     public Long sourceId;
 
     /**
-     * <p>The service source. Valid values:</p>
+     * <p>The source of the service. Valid values:</p>
      * <ul>
-     * <li>MSE: Microservices Engine (MSE Nacos).</li>
-     * <li>K8s: Container Service for Kubernetes (ACK).</li>
-     * <li>VIP: Fixed address.</li>
-     * <li>DNS: DNS domain name.</li>
+     * <li>MSE: Microservices Engine (MSE Nacos)</li>
+     * <li>K8s: Container Service for Kubernetes (ACK)</li>
+     * <li>VIP: Fixed address</li>
+     * <li>DNS: DNS domain name</li>
      * </ul>
      * 
      * <strong>example:</strong>

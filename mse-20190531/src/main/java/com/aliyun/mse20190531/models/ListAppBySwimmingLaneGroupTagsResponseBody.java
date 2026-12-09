@@ -6,6 +6,9 @@ import com.aliyun.tea.*;
 public class ListAppBySwimmingLaneGroupTagsResponseBody extends TeaModel {
     /**
      * <p>The data returned in the response.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;gray&quot;:[{&quot;AppId&quot;:&quot;123456abcde@12345abcde&quot;,&quot;AppName&quot;:&quot;example-app-name&quot;,&quot;Namespace&quot;:&quot;default&quot;,&quot;RegionId&quot;:&quot;cn-hangzhou&quot;,&quot;UserId&quot;:&quot;12345&quot;}]}</p>
      */
     @NameInMap("Data")
     public java.util.Map<String, java.util.List<DataValue>> data;

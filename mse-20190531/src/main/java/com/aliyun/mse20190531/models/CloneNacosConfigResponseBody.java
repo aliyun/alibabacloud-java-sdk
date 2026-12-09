@@ -172,7 +172,7 @@ public class CloneNacosConfigResponseBody extends TeaModel {
          * <p>The error reason.</p>
          * 
          * <strong>example:</strong>
-         * <p>The current import configuration format is invalid.</p>
+         * <p>The format of the imported configuration is invalid.</p>
          */
         @NameInMap("Reason")
         public String reason;

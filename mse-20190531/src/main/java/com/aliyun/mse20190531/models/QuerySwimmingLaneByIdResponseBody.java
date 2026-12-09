@@ -26,7 +26,7 @@ public class QuerySwimmingLaneByIdResponseBody extends TeaModel {
      * <p>The message.</p>
      * 
      * <strong>example:</strong>
-     * <p>The request is processed successfully.</p>
+     * <p>请求处理成功</p>
      */
     @NameInMap("Message")
     public String message;
@@ -114,7 +114,7 @@ public class QuerySwimmingLaneByIdResponseBody extends TeaModel {
          * <p>The number.</p>
          * 
          * <strong>example:</strong>
-         * <p>x</p>
+         * <p>gray</p>
          */
         @NameInMap("datum")
         public String datum;

@@ -22,7 +22,7 @@ public class AddMockRuleRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>[{\&quot;appName\&quot;:\&quot;provide\&quot;,\&quot;appId\&quot;:\&quot;bst8l6o735@f6d8aaf6e56e67d\&quot;}]</p>
+     * <p>[{&quot;appName&quot;:&quot;provide&quot;,&quot;appId&quot;:&quot;bst8l6o735@f6d8aaf6e56e67d&quot;}]</p>
      */
     @NameInMap("ConsumerAppIds")
     public String consumerAppIds;

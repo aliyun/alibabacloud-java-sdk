@@ -80,7 +80,7 @@ public class CreateNacosInstanceRequest extends TeaModel {
      * <p>The node metadata of the instance.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;grayversion\&quot;:\&quot;1.0\&quot;,\&quot;preserved.register.source\&quot;:\&quot;SPRING_CLOUD\&quot;,\&quot;management.context-path\&quot;:\&quot;\&quot;}</p>
+     * <p>{&quot;grayversion&quot;:&quot;1.0&quot;,&quot;preserved.register.source&quot;:&quot;SPRING_CLOUD&quot;,&quot;management.context-path&quot;:&quot;&quot;}</p>
      */
     @NameInMap("Metadata")
     public String metadata;

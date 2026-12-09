@@ -39,7 +39,7 @@ public class UpdateNacosConfigRequest extends TeaModel {
      * <p>The content of the configuration.</p>
      * 
      * <strong>example:</strong>
-     * <p>test</p>
+     * <p>attribute1=1221111\r\nattribute2=Chinese\r\nattribute3=abc11\r\nattribute4=1.00111</p>
      */
     @NameInMap("Content")
     public String content;

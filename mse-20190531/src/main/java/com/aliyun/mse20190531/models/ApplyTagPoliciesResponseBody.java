@@ -76,7 +76,7 @@ public class ApplyTagPoliciesResponseBody extends TeaModel {
 
     public static class ApplyTagPoliciesResponseBodyData extends TeaModel {
         /**
-         * <p>Indicates whether it is a primary key.</p>
+         * <p>Indicates whether the item is a primary key.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -85,7 +85,7 @@ public class ApplyTagPoliciesResponseBody extends TeaModel {
         public Boolean carryData;
 
         /**
-         * <p>Indicates whether the feature is enabled. Valid values:</p>
+         * <p>Specifies whether the feature is enabled. Valid values:</p>
          * <ul>
          * <li><code>true</code>: Enabled.</li>
          * <li><code>false</code>: Disabled.</li>
@@ -143,7 +143,7 @@ public class ApplyTagPoliciesResponseBody extends TeaModel {
          * <p>The tag rules.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;_base\&quot;: {\&quot;rate\&quot;: 100, \&quot;remove\&quot;: true}, \&quot;blue\&quot;: {\&quot;rate\&quot;: 0}}</p>
+         * <p>{&quot;_base&quot;: {&quot;rate&quot;: 100, &quot;remove&quot;: true}, &quot;blue&quot;: {&quot;rate&quot;: 0}}</p>
          */
         @NameInMap("Rules")
         public String rules;

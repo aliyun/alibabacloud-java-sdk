@@ -35,7 +35,7 @@ public class UpdateAuthPolicyResponseBody extends TeaModel {
      * <p>The message that is returned for the request.</p>
      * 
      * <strong>example:</strong>
-     * <p>The request is processed successfully.</p>
+     * <p>请求处理成功</p>
      */
     @NameInMap("Message")
     public String message;

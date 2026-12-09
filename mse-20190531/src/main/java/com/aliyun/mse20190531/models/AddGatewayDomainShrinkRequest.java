@@ -7,7 +7,7 @@ public class AddGatewayDomainShrinkRequest extends TeaModel {
     /**
      * <p>The language of the response. Valid values:</p>
      * <ul>
-     * <li>zh: Chinese. This is the default value.</li>
+     * <li>zh: Chinese.</li>
      * <li>en: English.</li>
      * </ul>
      * 
@@ -19,6 +19,28 @@ public class AddGatewayDomainShrinkRequest extends TeaModel {
 
     /**
      * <p>The content of the CA certificate.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>-----BEGIN CERTIFICATE-----
+     * MIIDSzCCAjOgAwIBAgIUAngAo2mZE3uw2TFdzajHtkDaUqkwDQYJKoZIhvcNAQEL
+     * BQAwNTEhMB8GA1UEAwwYRXhhbXBsZSBEb2N1bWVudGF0aW9uIENBMRAwDgYDVQQK
+     * DAdFeGFtcGxlMB4XDTI2MTEwOTEwNDMwMFoXDTM2MTEwNjEwNDMwMFowNTEhMB8G
+     * A1UEAwwYRXhhbXBsZSBEb2N1bWVudGF0aW9uIENBMRAwDgYDVQQKDAdFeGFtcGxl
+     * MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA6QboIT4iLGkDjP2zqrQH
+     * KlN05Xp3z/XN49XblFonqp3gnc25pPo+E/lwyNUcO3f8mqOd1lOQuPng+1ObmOsA
+     * t1OhrpW/oW+OuFs0sWd154uV9Vuc+YaOX9Mho+Qr8Z2jH8Pycgz5reYQiDRCWtz3
+     * L+f2MUM5kGfYQq3BVvvi1qggl5eP7wWSvyTEq46SJy8uCmCUsdVmXVlJnmS8sW5J
+     * brQtzbQez8Of1xa9qZnjbeC7B8XRJkTcmnK0E/ldUMdxAEeq9wHgRuaQyIuFzGqP
+     * md4BRfIrDhwbtI/vTFhIw1zfjo18nw8A4dAEHVbaRtI+ibSOxJSzZBjNy4qmjchI
+     * JQIDAQABo1MwUTAdBgNVHQ4EFgQULK2QNZfuVGESi84fz1yr8g0kZEkwHwYDVR0j
+     * BBgwFoAULK2QNZfuVGESi84fz1yr8g0kZEkwDwYDVR0TAQH/BAUwAwEB/zANBgkq
+     * hkiG9w0BAQsFAAOCAQEAnht5RsasmZiOeknLWB+/T5uzLNOpy9n3E7Axj3dV/bp0
+     * eG7tLeGgyFwIYZ17Hl9cpLOYuHBshG7TQUP2c+Ji3LWWY8IwGKgf8rNMWVMMNROm
+     * 5IVfJc8wpAt2yY9brtZgxRX1xVVj+/GE9weXcswK4wJo0iXVQLqh6whq8g9NB2QO
+     * sbJtEdXGdHnyZlhodox4ActdIKlQcfa3wagup/1uCU4Zrv1b2T7nep98nJGg2Tza
+     * xGD1IVb97Zs9Z3yhzZBWYgsvk3BEf//MUPKd2gPSvETSIHBQH2kRKbIrBvCZxP1C
+     * cPbbKj9sMRMi0u7g2eRkljl7Pqv2TqKU5UqVh4zWVQ==
+     * -----END CERTIFICATE-----</p>
      */
     @NameInMap("CaCertIdentifier")
     public String caCertIdentifier;
@@ -42,11 +64,11 @@ public class AddGatewayDomainShrinkRequest extends TeaModel {
     public String gatewayUniqueId;
 
     /**
-     * <p>Specifies whether to enable HTTP/2. Valid values:</p>
+     * <p>Specifies whether to enable <code>Http2</code>. Valid values:</p>
      * <ul>
-     * <li><code>open</code>: Enables HTTP/2.</li>
-     * <li><code>close</code>: Disables HTTP/2.</li>
-     * <li><code>globalConfig</code>: Uses the global configuration.</li>
+     * <li><code>open</code>: enables <code>Http2</code>.</li>
+     * <li><code>close</code>: disables <code>Http2</code>.</li>
+     * <li><code>globalConfig</code>: uses the global configuration.</li>
      * </ul>
      * 
      * <strong>example:</strong>

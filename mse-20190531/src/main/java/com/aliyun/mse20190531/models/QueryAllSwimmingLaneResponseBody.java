@@ -114,7 +114,7 @@ public class QueryAllSwimmingLaneResponseBody extends TeaModel {
          * <p>The value.</p>
          * 
          * <strong>example:</strong>
-         * <p>x</p>
+         * <p>gray</p>
          */
         @NameInMap("datum")
         public String datum;
@@ -675,7 +675,7 @@ public class QueryAllSwimmingLaneResponseBody extends TeaModel {
          * <p>The information about the gateway. This parameter is used when an MSE cloud-native gateway or a cloud-native API Gateway instance is used as the ingress.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;GatewayUniqueId\&quot;:\&quot;gw-cf815503e0a8441b8956d8e349fa8fb5\&quot;,\&quot;Percentage\&quot;:0,\&quot;RouteIdList\&quot;:[32295,32298,32297,32309,32307,32294,32303,32292,32299,35278],\&quot;CanaryModel\&quot;:1,\&quot;Conditions\&quot;:[]}</p>
+         * <p>{&quot;GatewayUniqueId&quot;:&quot;gw-cf815503e0a8441b8956d8e349fa8fb5&quot;,&quot;Percentage&quot;:0,&quot;RouteIdList&quot;:[32295,32298,32297,32309,32307,32294,32303,32292,32299,35278],&quot;CanaryModel&quot;:1,&quot;Conditions&quot;:[]}</p>
          */
         @NameInMap("GatewaySwimmingLaneRouteJson")
         public String gatewaySwimmingLaneRouteJson;

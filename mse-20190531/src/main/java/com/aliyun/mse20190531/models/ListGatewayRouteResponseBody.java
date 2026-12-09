@@ -1325,7 +1325,7 @@ public class ListGatewayRouteResponseBody extends TeaModel {
          * <p>Matching rules</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;PathPredicates\&quot;:{\&quot;Path\&quot;:\&quot;/rpc/compute \&quot;,\&quot;Type\&quot;:\&quot;PRE\&quot;,\&quot;IgnoreCase\&quot;:true}}</p>
+         * <p>{&quot;PathPredicates&quot;:{&quot;Path&quot;:&quot;/rpc/compute &quot;,&quot;Type&quot;:&quot;PRE&quot;,&quot;IgnoreCase&quot;:true}}</p>
          */
         @NameInMap("Predicates")
         public String predicates;

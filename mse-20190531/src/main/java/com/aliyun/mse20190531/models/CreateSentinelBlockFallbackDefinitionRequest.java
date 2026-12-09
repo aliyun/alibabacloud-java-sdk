@@ -80,8 +80,7 @@ public class CreateSentinelBlockFallbackDefinitionRequest extends TeaModel {
      * <p>The target resource type.</p>
      * 
      * <strong>example:</strong>
-     * <p>1 Web
-     * 2 Rpc</p>
+     * <p>1</p>
      */
     @NameInMap("ResourceClassification")
     public Integer resourceClassification;

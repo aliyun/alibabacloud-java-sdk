@@ -5,12 +5,10 @@ import com.aliyun.tea.*;
 
 public class QueryConfigRequest extends TeaModel {
     /**
-     * <p>The language of the response. Valid values:</p>
+     * <p>The language of the returned information. Valid values:</p>
      * <ul>
-     * <li><p>zh: Chinese</p>
-     * </li>
-     * <li><p>en: English</p>
-     * </li>
+     * <li>zh: Chinese.</li>
+     * <li>en: English.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,7 +18,7 @@ public class QueryConfigRequest extends TeaModel {
     public String acceptLanguage;
 
     /**
-     * <p>The ID of the cluster.</p>
+     * <p>The cluster ID.</p>
      * 
      * <strong>example:</strong>
      * <p>mse-09k1q11****</p>
@@ -29,7 +27,7 @@ public class QueryConfigRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>A reserved field.</p>
+     * <p>The reserved field.</p>
      * 
      * <strong>example:</strong>
      * <p>null</p>
@@ -38,7 +36,7 @@ public class QueryConfigRequest extends TeaModel {
     public String configType;
 
     /**
-     * <p>The ID of the instance.</p>
+     * <p>The instance ID.</p>
      * 
      * <strong>example:</strong>
      * <p>mse_prepaid_public_cn-st2212****</p>
@@ -47,7 +45,7 @@ public class QueryConfigRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>Specifies whether to query the runtime configuration.</p>
+     * <p>Specifies whether runtime configuration is required.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -56,7 +54,7 @@ public class QueryConfigRequest extends TeaModel {
     public Boolean needRunningConf;
 
     /**
-     * <p>The extended request parameters in the JSON format.</p>
+     * <p>The extended request parameters in JSON format.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateServiceSourceShrinkRequest extends TeaModel {
     /**
-     * <p>The language of the response. Valid values:</p>
+     * <p>The language of the returned information. Valid values:</p>
      * <ul>
      * <li>zh: Chinese.</li>
      * <li>en: English.</li>
@@ -27,7 +27,7 @@ public class UpdateServiceSourceShrinkRequest extends TeaModel {
     public String address;
 
     /**
-     * <p>The ID of the gateway.</p>
+     * <p>The gateway ID.</p>
      * 
      * <strong>example:</strong>
      * <p>429</p>
@@ -36,7 +36,7 @@ public class UpdateServiceSourceShrinkRequest extends TeaModel {
     public Long gatewayId;
 
     /**
-     * <p>The unique ID of the gateway.</p>
+     * <p>The unique ID of the gateway. Note: This parameter is actually required.</p>
      * 
      * <strong>example:</strong>
      * <p>gw-cdd1bb9bfb8341e9805f931a3ba1f4c6</p>
@@ -45,7 +45,7 @@ public class UpdateServiceSourceShrinkRequest extends TeaModel {
     public String gatewayUniqueId;
 
     /**
-     * <p>The ID of the service source.</p>
+     * <p>The service source ID.</p>
      * 
      * <strong>example:</strong>
      * <p>63</p>
@@ -54,10 +54,7 @@ public class UpdateServiceSourceShrinkRequest extends TeaModel {
     public Long id;
 
     /**
-     * <p>The configurations of Ingress resources.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>zh</p>
+     * <p>The Ingress configurations.</p>
      */
     @NameInMap("IngressOptionsRequest")
     public String ingressOptionsRequestShrink;
@@ -72,16 +69,17 @@ public class UpdateServiceSourceShrinkRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>An array of service root paths.</p>
+     * <p>The array of service root paths.</p>
      */
     @NameInMap("PathList")
     public String pathListShrink;
 
     /**
-     * <p>The service source. Valid values:</p>
+     * <p>The source. Valid values:</p>
      * <ul>
-     * <li>K8s: ACK cluster.</li>
-     * <li>MSE: Nacos instance.</li>
+     * <li>K8s: container service.</li>
+     * <li>MSE: Nacos.
+     * Note: This parameter is actually required.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -91,10 +89,11 @@ public class UpdateServiceSourceShrinkRequest extends TeaModel {
     public String source;
 
     /**
-     * <p>The type of the service source. Valid values:</p>
+     * <p>The type. Valid values:</p>
      * <ul>
-     * <li>K8s: ACK cluster.</li>
-     * <li>NACOS: Nacos instance.</li>
+     * <li>K8s: container service.</li>
+     * <li>NACOS: Nacos.
+     * Note: This parameter is not used in the current version. Use the Source parameter to specify the service source type.</li>
      * </ul>
      * 
      * <strong>example:</strong>

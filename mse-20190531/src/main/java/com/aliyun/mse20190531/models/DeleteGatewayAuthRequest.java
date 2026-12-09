@@ -5,11 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteGatewayAuthRequest extends TeaModel {
     /**
-     * <p>The language of the response. Valid values:</p>
-     * <ul>
-     * <li>zh: Chinese. This is the default value.</li>
-     * <li>en: English.</li>
-     * </ul>
+     * <p>The language of the response. Valid values: zh (Chinese, default) and en (English).</p>
      * 
      * <strong>example:</strong>
      * <p>zh</p>

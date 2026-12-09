@@ -154,7 +154,7 @@ public class GetGovernanceKubernetesClusterResponseBody extends TeaModel {
          * <p>The information about namespaces.</p>
          * 
          * <strong>example:</strong>
-         * <p>[{\&quot;Name\&quot;:\&quot;ack-onepilot\&quot;,\&quot;Tags\&quot;:null},{\&quot;Name\&quot;:\&quot;default\&quot;,\&quot;Tags\&quot;:{\&quot;mse-enable\&quot;:\&quot;enabled\&quot;}},{\&quot;Name\&quot;:\&quot;kube-node-lease\&quot;,\&quot;Tags\&quot;:null},{\&quot;Name\&quot;:\&quot;kube-public\&quot;,\&quot;Tags\&quot;:null},{\&quot;Name\&quot;:\&quot;kube-system\&quot;,\&quot;Tags\&quot;:null}]</p>
+         * <p>[{&quot;Name&quot;:&quot;ack-onepilot&quot;,&quot;Tags&quot;:null},{&quot;Name&quot;:&quot;default&quot;,&quot;Tags&quot;:{&quot;mse-enable&quot;:&quot;enabled&quot;}},{&quot;Name&quot;:&quot;kube-node-lease&quot;,&quot;Tags&quot;:null},{&quot;Name&quot;:&quot;kube-public&quot;,&quot;Tags&quot;:null},{&quot;Name&quot;:&quot;kube-system&quot;,&quot;Tags&quot;:null}]</p>
          */
         @NameInMap("NamespaceInfos")
         public String namespaceInfos;

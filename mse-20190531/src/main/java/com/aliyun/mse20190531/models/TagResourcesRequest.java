@@ -124,7 +124,7 @@ public class TagResourcesRequest extends TeaModel {
 
     public static class TagResourcesRequestTag extends TeaModel {
         /**
-         * <p>The tag key. The tag key cannot be an empty string. It can be up to 128 characters in length. The tag key cannot start with \<code>aliyun\\</code> or \<code>acs:\\</code>. The tag key cannot contain \<code>http\\://\\</code> or \<code>https\\://\\</code>.</p>
+         * <p>The tag key. The tag key cannot be an empty string. It can be up to 128 characters in length. The tag key cannot start with `aliyun` or `acs:`. The tag key cannot contain `http://` or `https://`.</p>
          * 
          * <strong>example:</strong>
          * <p>env</p>
