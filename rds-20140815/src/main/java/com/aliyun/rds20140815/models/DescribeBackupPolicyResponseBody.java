@@ -20,7 +20,7 @@ public class DescribeBackupPolicyResponseBody extends TeaModel {
     public DescribeBackupPolicyResponseBodyAdvancedLogPolicies advancedLogPolicies;
 
     /**
-     * <p>The number of archive backups retained for the <strong>ApsaraDB RDS for MySQL</strong> instance.</p>
+     * <p>The number of archived backups retained for a <strong>MySQL</strong> instance.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -29,7 +29,7 @@ public class DescribeBackupPolicyResponseBody extends TeaModel {
     public String archiveBackupKeepCount;
 
     /**
-     * <p>The retention period of archive backups for the <strong>ApsaraDB RDS for MySQL</strong> instance.</p>
+     * <p>The retention period of archived backups for a <strong>MySQL</strong> instance.</p>
      * 
      * <strong>example:</strong>
      * <p>ByMonth</p>
@@ -38,7 +38,7 @@ public class DescribeBackupPolicyResponseBody extends TeaModel {
     public String archiveBackupKeepPolicy;
 
     /**
-     * <p>The number of days for which archive backups are retained for the <strong>ApsaraDB RDS for MySQL</strong> instance.</p>
+     * <p>The number of days for which archived backups are retained for a <strong>MySQL</strong> instance.</p>
      * 
      * <strong>example:</strong>
      * <p>365</p>
@@ -49,8 +49,8 @@ public class DescribeBackupPolicyResponseBody extends TeaModel {
     /**
      * <p>The backup interval. Unit: minutes.</p>
      * <ul>
-     * <li>For ApsaraDB RDS for MySQL instances: the <a href="https://help.aliyun.com/document_detail/98818.html">snapshot backup frequency</a>, not the snapshot backup cycle.</li>
-     * <li>For ApsaraDB RDS for SQL Server instances: the log backup frequency.</li>
+     * <li>For a MySQL instance: the <a href="https://help.aliyun.com/document_detail/98818.html">snapshot backup frequency</a>, not the snapshot backup cycle.</li>
+     * <li>For an SQL Server instance: the log backup frequency.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -62,13 +62,13 @@ public class DescribeBackupPolicyResponseBody extends TeaModel {
     /**
      * <p>Indicates whether log backup is enabled. Valid values:</p>
      * <ul>
-     * <li><strong>Enable</strong>: yes.</li>
-     * <li><strong>Disabled</strong>: no.</li>
+     * <li><strong>Enable</strong>: yes</li>
+     * <li><strong>Disabled</strong>: no</li>
      * </ul>
-     * <p><strong>For ApsaraDB RDS for SQL Server instances:</strong></p>
+     * <p><strong>For an SQL Server instance:</strong></p>
      * <ul>
      * <li><strong>Enable</strong> is returned only when instance log backup frequency is <strong>every 5 minutes</strong>.</li>
-     * <li><strong>Disabled</strong> is returned when instance log backup frequency is <strong>every 30 minutes</strong> or <strong>the same as the data backup frequency</strong>. <strong>Refer to the value of BackupInterval</strong>.</li>
+     * <li><strong>Disabled</strong> is returned when instance log backup frequency is <strong>every 30 minutes</strong> or <strong>the same as the data backup frequency</strong>. <strong>Refer to the BackupInterval value for accurate information</strong>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -78,10 +78,10 @@ public class DescribeBackupPolicyResponseBody extends TeaModel {
     public String backupLog;
 
     /**
-     * <p>The backup method for <strong>ApsaraDB RDS for SQL Server instances with cloud disks</strong>. Valid values:</p>
+     * <p>The backup method for an <strong>SQL Server instance with cloud disks</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>Physical</strong>: physical backup.</li>
-     * <li><strong>Snapshot</strong>: snapshot backup.</li>
+     * <li><strong>Physical</strong>: physical backup</li>
+     * <li><strong>Snapshot</strong>: snapshot backup</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -91,13 +91,13 @@ public class DescribeBackupPolicyResponseBody extends TeaModel {
     public String backupMethod;
 
     /**
-     * <p>The secondary node backup setting for <strong>ApsaraDB RDS for SQL Server Cluster Edition</strong> instances. Valid values:</p>
+     * <p>The secondary instance backup setting for an <strong>SQL Server Enterprise Edition</strong> instance. Valid values:</p>
      * <ul>
-     * <li><strong>1</strong>: prefer secondary node.</li>
-     * <li><strong>2</strong>: force primary node.</li>
+     * <li><strong>1</strong>: prefer secondary instance</li>
+     * <li><strong>2</strong>: force primary instance</li>
      * </ul>
      * <blockquote>
-     * <p>This parameter is returned only when SupportModifyBackupPriority is set to True.</p>
+     * <p>This parameter is returned only when SupportModifyBackupPriority is True.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -116,13 +116,13 @@ public class DescribeBackupPolicyResponseBody extends TeaModel {
     public Integer backupRetentionPeriod;
 
     /**
-     * <p>Indicates whether backup within seconds is enabled for <strong>ApsaraDB RDS for MySQL</strong> and <strong>ApsaraDB RDS for PostgreSQL</strong> instances. Valid values:</p>
+     * <p>Indicates whether backup within seconds is enabled for <strong>MySQL</strong> and <strong>PostgreSQL</strong> instances. Valid values:</p>
      * <ul>
-     * <li><strong>Flash</strong>: enabled.</li>
-     * <li><strong>Standard</strong>: disabled.</li>
+     * <li><strong>Flash</strong>: enabled</li>
+     * <li><strong>Standard</strong>: disabled</li>
      * </ul>
      * <blockquote>
-     * <p>This parameter takes effect only when <strong>BackupPolicyMode</strong> is set to <strong>DataBackupPolicy</strong>.</p>
+     * <p>This parameter takes effect only when the <strong>BackupPolicyMode</strong> parameter is set to <strong>DataBackupPolicy</strong>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -134,11 +134,11 @@ public class DescribeBackupPolicyResponseBody extends TeaModel {
     /**
      * <p>The backup compression method. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: no compression.</li>
-     * <li><strong>1</strong>: zlib compression.</li>
-     * <li><strong>2</strong>: parallel zlib compression.</li>
-     * <li><strong>4</strong>: quicklz compression with database and table restoration enabled.</li>
-     * <li><strong>8</strong>: quicklz compression without database and table restoration supported.</li>
+     * <li><strong>0</strong>: no compression</li>
+     * <li><strong>1</strong>: zlib compression</li>
+     * <li><strong>2</strong>: parallel zlib compression</li>
+     * <li><strong>4</strong>: quicklz compression with database and table restoration enabled</li>
+     * <li><strong>8</strong>: quicklz compression without database and table restoration supported</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -148,15 +148,30 @@ public class DescribeBackupPolicyResponseBody extends TeaModel {
     public String compressType;
 
     /**
+     * <p>Indicates whether the public download URL for backups is disabled. Valid values:</p>
+     * <ul>
+     * <li><p>True: yes</p>
+     * </li>
+     * <li><p>False: no</p>
+     * </li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>False</p>
+     */
+    @NameInMap("DisablePublicAccess")
+    public Boolean disablePublicAccess;
+
+    /**
      * <p>Indicates whether log backup is enabled. Valid values:</p>
      * <ul>
-     * <li><strong>1</strong>: enabled.</li>
-     * <li><strong>0</strong>: disabled.</li>
+     * <li><strong>1</strong>: enabled</li>
+     * <li><strong>0</strong>: disabled</li>
      * </ul>
-     * <p><strong>For ApsaraDB RDS for SQL Server instances:</strong></p>
+     * <p><strong>For an SQL Server instance:</strong></p>
      * <ul>
      * <li><strong>1</strong> is returned only when instance log backup frequency is <strong>every 5 minutes</strong>.</li>
-     * <li><strong>0</strong> is returned when instance log backup frequency is <strong>every 30 minutes</strong> or <strong>the same as the data backup frequency</strong>. <strong>Refer to the value of BackupInterval</strong>.</li>
+     * <li><strong>0</strong> is returned when instance log backup frequency is <strong>every 30 minutes</strong> or <strong>the same as the data backup frequency</strong>. <strong>Refer to the BackupInterval value for accurate information</strong>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -175,10 +190,10 @@ public class DescribeBackupPolicyResponseBody extends TeaModel {
     public Boolean enableImmutableBackup;
 
     /**
-     * <p>Indicates whether incremental backup is enabled for the <strong>ApsaraDB RDS for SQL Server</strong> instance. Valid values:</p>
+     * <p>Indicates whether incremental backup is enabled for an <strong>SQL Server</strong> instance. Valid values:</p>
      * <ul>
-     * <li><strong>True</strong>: yes.</li>
-     * <li><strong>False</strong>: no.</li>
+     * <li><strong>True</strong>: yes</li>
+     * <li><strong>False</strong>: no</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -188,10 +203,10 @@ public class DescribeBackupPolicyResponseBody extends TeaModel {
     public Boolean enableIncrementDataBackup;
 
     /**
-     * <p>Indicates whether point-in-time recovery (PITR) is enabled for the <strong>ApsaraDB RDS for MySQL</strong> instance. PITR is an upgraded version of log backup. Valid values:</p>
+     * <p>Indicates whether point-in-time recovery (PITR) is enabled for a <strong>MySQL</strong> instance. PITR is an upgraded version of log backup. Valid values:</p>
      * <ul>
-     * <li><strong>True</strong>: yes.</li>
-     * <li><strong>False</strong>: no.</li>
+     * <li><strong>True</strong>: yes</li>
+     * <li><strong>False</strong>: no</li>
      * </ul>
      * <blockquote>
      * <p>For more information, see <a href="https://help.aliyun.com/document_detail/2666046.html">Configure a point-in-time recovery policy</a>.</p>
@@ -204,10 +219,19 @@ public class DescribeBackupPolicyResponseBody extends TeaModel {
     public Boolean enablePitrProtection;
 
     /**
-     * <p>Indicates whether binary logs are forcibly deleted when the storage usage of the <strong>ApsaraDB RDS for MySQL</strong> instance exceeds 80% or the remaining storage is less than 5 GB. Valid values:</p>
+     * <p>The retention period for high-frequency backups. This parameter takes effect only when the Engine is MySQL and the sparse retention policy is enabled for a MySQL instance with cloud disks.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>7</p>
+     */
+    @NameInMap("HighFrequencyBackupRetentionPeriod")
+    public Integer highFrequencyBackupRetentionPeriod;
+
+    /**
+     * <p>Indicates whether binary logs are forcibly deleted when the storage usage of a <strong>MySQL</strong> instance exceeds 80% or the remaining storage is less than 5 GB. Valid values:</p>
      * <ul>
-     * <li><strong>Disable</strong>: no.</li>
-     * <li><strong>Enable</strong>: yes.</li>
+     * <li><strong>Disable</strong>: do not delete</li>
+     * <li><strong>Enable</strong>: delete</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -217,7 +241,7 @@ public class DescribeBackupPolicyResponseBody extends TeaModel {
     public String highSpaceUsageProtection;
 
     /**
-     * <p>The high-frequency incremental backup interval. Unit: minutes. Valid values: 60, 120, 240, 360, and 720.</p>
+     * <p>The interval for high-frequency incremental backups. Unit: minutes. Valid values: 60, 120, 240, 360, and 720.</p>
      * 
      * <strong>example:</strong>
      * <p>120</p>
@@ -226,7 +250,16 @@ public class DescribeBackupPolicyResponseBody extends TeaModel {
     public Integer incBackupInterval;
 
     /**
-     * <p>The number of hours for which binary log backups are retained for the <strong>ApsaraDB RDS for MySQL</strong> instance.</p>
+     * <p>The retention period for incremental backups. This parameter takes effect only when the Engine is MySQL and the sparse retention policy is enabled for a MySQL instance with local disks.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>7</p>
+     */
+    @NameInMap("IncrementBackupRetentionPeriod")
+    public Integer incrementBackupRetentionPeriod;
+
+    /**
+     * <p>The number of hours for which local log backups are retained for a <strong>MySQL</strong> instance.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -235,7 +268,7 @@ public class DescribeBackupPolicyResponseBody extends TeaModel {
     public Integer localLogRetentionHours;
 
     /**
-     * <p>The maximum storage usage of binary logs for the <strong>ApsaraDB RDS for MySQL</strong> instance.</p>
+     * <p>The maximum storage usage of local binary logs for a <strong>MySQL</strong> instance.</p>
      * 
      * <strong>example:</strong>
      * <p>30</p>
@@ -244,10 +277,10 @@ public class DescribeBackupPolicyResponseBody extends TeaModel {
     public String localLogRetentionSpace;
 
     /**
-     * <p>The log backup frequency for the <strong>ApsaraDB RDS for SQL Server</strong> instance. Valid values:</p>
+     * <p>The log backup frequency for an <strong>SQL Server</strong> instance. Valid values:</p>
      * <ul>
-     * <li><strong>LogInterval</strong>: every 30 minutes.</li>
-     * <li>Default value: the same as the data backup cycle specified by <strong>PreferredBackupPeriod</strong>.</li>
+     * <li><strong>LogInterval</strong>: every 30 minutes</li>
+     * <li>Default: the same as the data backup cycle specified by <strong>PreferredBackupPeriod</strong></li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -257,7 +290,7 @@ public class DescribeBackupPolicyResponseBody extends TeaModel {
     public String logBackupFrequency;
 
     /**
-     * <p>The number of local binary logs retained for the <strong>ApsaraDB RDS for MySQL</strong> instance.</p>
+     * <p>The number of local binary logs retained for a <strong>MySQL</strong> instance.</p>
      * 
      * <strong>example:</strong>
      * <p>60</p>
@@ -275,7 +308,7 @@ public class DescribeBackupPolicyResponseBody extends TeaModel {
     public Integer logBackupRetentionPeriod;
 
     /**
-     * <p>The number of days for which point-in-time recovery is supported for the <strong>ApsaraDB RDS for MySQL</strong> instance.</p>
+     * <p>The number of days for which point-in-time recovery is available for a <strong>MySQL</strong> instance.</p>
      * 
      * <strong>example:</strong>
      * <p>7</p>
@@ -286,13 +319,13 @@ public class DescribeBackupPolicyResponseBody extends TeaModel {
     /**
      * <p>The data backup cycle. Separate multiple values with commas (,). Valid values:</p>
      * <ul>
-     * <li><strong>Monday</strong>: Monday.</li>
-     * <li><strong>Tuesday</strong>: Tuesday.</li>
-     * <li><strong>Wednesday</strong>: Wednesday.</li>
-     * <li><strong>Thursday</strong>: Thursday.</li>
-     * <li><strong>Friday</strong>: Friday.</li>
-     * <li><strong>Saturday</strong>: Saturday.</li>
-     * <li><strong>Sunday</strong>: Sunday.</li>
+     * <li><strong>Monday</strong>: Monday</li>
+     * <li><strong>Tuesday</strong>: Tuesday</li>
+     * <li><strong>Wednesday</strong>: Wednesday</li>
+     * <li><strong>Thursday</strong>: Thursday</li>
+     * <li><strong>Friday</strong>: Friday</li>
+     * <li><strong>Saturday</strong>: Saturday</li>
+     * <li><strong>Sunday</strong>: Sunday</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -320,11 +353,11 @@ public class DescribeBackupPolicyResponseBody extends TeaModel {
     public String preferredNextBackupTime;
 
     /**
-     * <p>The data retention policy for archive backups of deleted <strong>ApsaraDB RDS for MySQL</strong> instances. Valid values:</p>
+     * <p>The data retention policy for archived backups of a deleted <strong>MySQL</strong> instance. Valid values:</p>
      * <ul>
-     * <li><strong>None</strong>: do not retain.</li>
-     * <li><strong>Lastest</strong>: retain the last one.</li>
-     * <li><strong>All</strong>: retain all.</li>
+     * <li><strong>None</strong>: do not retain</li>
+     * <li><strong>Lastest</strong>: retain the last one</li>
+     * <li><strong>All</strong>: retain all</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -343,10 +376,10 @@ public class DescribeBackupPolicyResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the secondary node backup option can be modified for the <strong>ApsaraDB RDS for SQL Server</strong> instance. Valid values:</p>
+     * <p>Indicates whether the secondary instance backup option can be modified for an <strong>SQL Server</strong> instance. Valid values:</p>
      * <ul>
-     * <li><strong>True</strong>: yes.</li>
-     * <li><strong>False</strong>: no.</li>
+     * <li><strong>True</strong>: yes</li>
+     * <li><strong>False</strong>: no</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -365,10 +398,10 @@ public class DescribeBackupPolicyResponseBody extends TeaModel {
     public Integer supportReleasedKeep;
 
     /**
-     * <p>Indicates whether snapshot backup is supported for the <strong>ApsaraDB RDS for SQL Server</strong> instance. Valid values:</p>
+     * <p>Indicates whether snapshot backup is supported for an <strong>SQL Server</strong> instance. Valid values:</p>
      * <ul>
-     * <li><strong>1</strong>: yes.</li>
-     * <li><strong>0</strong>: no.</li>
+     * <li><strong>1</strong>: yes</li>
+     * <li><strong>0</strong>: no</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -378,10 +411,10 @@ public class DescribeBackupPolicyResponseBody extends TeaModel {
     public Integer supportVolumeShadowCopy;
 
     /**
-     * <p>Indicates whether the <a href="https://help.aliyun.com/document_detail/95717.html">5-minute log backup feature</a> is supported for the <strong>ApsaraDB RDS for SQL Server</strong> instance. Valid values:</p>
+     * <p>Indicates whether the <a href="https://help.aliyun.com/document_detail/95717.html">5-minute log backup feature</a> is supported for an <strong>SQL Server</strong> instance. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: not supported.</li>
-     * <li><strong>1</strong>: supported.</li>
+     * <li><strong>0</strong>: not supported</li>
+     * <li><strong>1</strong>: supported</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -499,6 +532,14 @@ public class DescribeBackupPolicyResponseBody extends TeaModel {
         return this.compressType;
     }
 
+    public DescribeBackupPolicyResponseBody setDisablePublicAccess(Boolean disablePublicAccess) {
+        this.disablePublicAccess = disablePublicAccess;
+        return this;
+    }
+    public Boolean getDisablePublicAccess() {
+        return this.disablePublicAccess;
+    }
+
     public DescribeBackupPolicyResponseBody setEnableBackupLog(String enableBackupLog) {
         this.enableBackupLog = enableBackupLog;
         return this;
@@ -531,6 +572,14 @@ public class DescribeBackupPolicyResponseBody extends TeaModel {
         return this.enablePitrProtection;
     }
 
+    public DescribeBackupPolicyResponseBody setHighFrequencyBackupRetentionPeriod(Integer highFrequencyBackupRetentionPeriod) {
+        this.highFrequencyBackupRetentionPeriod = highFrequencyBackupRetentionPeriod;
+        return this;
+    }
+    public Integer getHighFrequencyBackupRetentionPeriod() {
+        return this.highFrequencyBackupRetentionPeriod;
+    }
+
     public DescribeBackupPolicyResponseBody setHighSpaceUsageProtection(String highSpaceUsageProtection) {
         this.highSpaceUsageProtection = highSpaceUsageProtection;
         return this;
@@ -545,6 +594,14 @@ public class DescribeBackupPolicyResponseBody extends TeaModel {
     }
     public Integer getIncBackupInterval() {
         return this.incBackupInterval;
+    }
+
+    public DescribeBackupPolicyResponseBody setIncrementBackupRetentionPeriod(Integer incrementBackupRetentionPeriod) {
+        this.incrementBackupRetentionPeriod = incrementBackupRetentionPeriod;
+        return this;
+    }
+    public Integer getIncrementBackupRetentionPeriod() {
+        return this.incrementBackupRetentionPeriod;
     }
 
     public DescribeBackupPolicyResponseBody setLocalLogRetentionHours(Integer localLogRetentionHours) {

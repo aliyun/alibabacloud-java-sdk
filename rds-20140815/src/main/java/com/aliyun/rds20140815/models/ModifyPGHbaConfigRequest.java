@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyPGHbaConfigRequest extends TeaModel {
     /**
-     * <p>A reserved parameter. You do not need to configure this parameter.</p>
+     * <p>The reserved parameter. No configuration is required.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class ModifyPGHbaConfigRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The instance ID. You can call DescribeDBInstances to query the instance ID.</p>
+     * <p>The instance ID. You can call the DescribeDBInstances operation to query the instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,19 +24,19 @@ public class ModifyPGHbaConfigRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The list of AD domain service information entries.</p>
+     * <p>The list of AD domain service information.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("HbaItem")
     public java.util.List<ModifyPGHbaConfigRequestHbaItem> hbaItem;
 
     /**
-     * <p>The operation type. The following methods are supported for modifying AD domain service information:</p>
+     * <p>The configuration type. You can use one of the following methods to modify the Active Directory (AD) domain service information.</p>
      * <ul>
-     * <li><strong>add</strong>: Adds one or more records. The PriorityId value of the new records cannot duplicate that of existing records.</li>
-     * <li><strong>delete</strong>: Deletes one or more records. Records whose <strong>PriorityId</strong> values match those specified are deleted from the current configuration.</li>
-     * <li><strong>modify</strong>: Modifies one or more records. Records whose <strong>PriorityId</strong> values match those specified are modified in the current configuration.</li>
-     * <li><strong>update</strong>: Performs a full update. The current configuration is overwritten with the configuration you specify.</li>
+     * <li><strong>add</strong>: Adds one or more records. The PriorityId parameter of the new records cannot be the same as that of existing records.</li>
+     * <li><strong>delete</strong>: Deletes one or more records. The records whose <strong>PriorityId</strong> parameter values match the specified values are deleted from the current configuration.</li>
+     * <li><strong>modify</strong>: Modifies one or more records. The records whose <strong>PriorityId</strong> parameter values match the specified values are modified in the current configuration.</li>
+     * <li><strong>update</strong>: Fully updates the configuration. The current configuration is overwritten by the passed configuration.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -129,7 +129,7 @@ public class ModifyPGHbaConfigRequest extends TeaModel {
 
     public static class ModifyPGHbaConfigRequestHbaItem extends TeaModel {
         /**
-         * <p>The IP address or CIDR block from which users are allowed to connect to the database. A value of 0.0.0.0/0 allows users to connect from any IP address.</p>
+         * <p>The IP address or CIDR block from which users are allowed to access the database. A value of 0.0.0.0/0 indicates that users are allowed to access the database from all IP addresses.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -139,8 +139,8 @@ public class ModifyPGHbaConfigRequest extends TeaModel {
         public String address;
 
         /**
-         * <p>The name of the database. Specifies the databases that users are allowed to access. A value of all allows users to access all databases.</p>
-         * <p>To specify multiple databases, separate them with commas (,).</p>
+         * <p>The name of the database that users are allowed to access. A value of all indicates that users are allowed to access all databases.</p>
+         * <p>If you specify multiple databases, separate them with commas (,).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -150,7 +150,7 @@ public class ModifyPGHbaConfigRequest extends TeaModel {
         public String database;
 
         /**
-         * <p>The subnet mask. If <strong>Address</strong> is an IP address, you can use this parameter to specify the subnet mask for that IP address.</p>
+         * <p>The subnet mask. If <strong>Address</strong> is an IP address, you can use this parameter to specify the subnet mask of the IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -182,7 +182,7 @@ public class ModifyPGHbaConfigRequest extends TeaModel {
         public String method;
 
         /**
-         * <p>The optional parameters for the authentication method. This parameter is required when LDAP authentication is used. For more information about this parameter, see <a href="https://www.postgresql.org/docs/11/auth-methods.html">Authentication Methods</a>.</p>
+         * <p>The optional parameters for the authentication method. In this example, LDAP authentication is used and this parameter must be configured. For more information about the parameters, see <a href="https://www.postgresql.org/docs/11/auth-methods.html">Authentication Methods</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>ldapserver=192.168.XX.XX ldapbasedn=&quot;CN=Users,DC=pgsqldomain,DC=net&quot; ldapbinddn=&quot;CN=pgadminuser,CN=Users,DC=pgsqldomain,DC=net&quot; ldapbindpasswd=&quot;Test123!&quot; ldapsearchattribute=&quot;sAMAccountName&quot;</p>
@@ -192,7 +192,7 @@ public class ModifyPGHbaConfigRequest extends TeaModel {
 
         /**
          * <p>The priority of the record. Valid values: 0 to 10000. A value of 0 indicates the highest priority.</p>
-         * <p>This parameter identifies each record. When adding a record, the PriorityId value must not duplicate that of any existing record. When modifying or deleting a record, the PriorityId value must match that of an existing record to locate the target record.</p>
+         * <p>This parameter is used to identify each record. When you add a record, the priority cannot be the same as that of an existing record. When you modify or delete a record, the priority must be the same as the PriorityId of the existing record to match the record.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -204,9 +204,9 @@ public class ModifyPGHbaConfigRequest extends TeaModel {
         /**
          * <p>The connection type. Valid values:</p>
          * <ul>
-         * <li><strong>host</strong>: The record matches TCP/IP connections, including both SSL and non-SSL connections.</li>
-         * <li><strong>hostssl</strong>: The record matches only TCP/IP connections established over SSL.</li>
-         * <li><strong>hostnossl</strong>: The record matches only TCP/IP connections established without SSL.<blockquote>
+         * <li><strong>host</strong>: The record authenticates TCP/IP connections, including SSL and non-SSL connections.</li>
+         * <li><strong>hostssl</strong>: The record authenticates only TCP/IP connections established over SSL.</li>
+         * <li><strong>hostnossl</strong>: The record authenticates only TCP/IP connections established without SSL.<blockquote>
          * <p>If you use the hostssl connection type, you must enable SSL encryption. For more information, see <a href="https://help.aliyun.com/document_detail/229518.html">SSL encryption</a>.</p>
          * </blockquote>
          * </li>
@@ -220,7 +220,7 @@ public class ModifyPGHbaConfigRequest extends TeaModel {
         public String type;
 
         /**
-         * <p>The users that are allowed to access the database. Enter the usernames of the instance. To specify multiple users, separate them with commas (,).</p>
+         * <p>The users who are allowed to access the database. Enter the usernames of the instance. If you specify multiple users, separate them with commas (,).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

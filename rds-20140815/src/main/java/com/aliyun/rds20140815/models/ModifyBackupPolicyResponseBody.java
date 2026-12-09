@@ -7,11 +7,11 @@ public class ModifyBackupPolicyResponseBody extends TeaModel {
     /**
      * <p>The backup compression method. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: no compression.</li>
+     * <li><strong>0</strong>: No compression.</li>
      * <li><strong>1</strong>: zlib compression.</li>
-     * <li><strong>2</strong>: parallel zlib compression.</li>
-     * <li><strong>4</strong>: QuickLZ compression. Database and table restoration is enabled.</li>
-     * <li><strong>8</strong>: QuickLZ compression for ApsaraDB RDS for MySQL 8.0. Database and table restoration is not supported.</li>
+     * <li><strong>2</strong>: Parallel zlib compression.</li>
+     * <li><strong>4</strong>: quicklz compression, with database and table restoration enabled.</li>
+     * <li><strong>8</strong>: quicklz compression for MySQL 8.0, but database and table restoration is not supported.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -30,13 +30,13 @@ public class ModifyBackupPolicyResponseBody extends TeaModel {
     public String DBInstanceID;
 
     /**
-     * <p>Specifies whether instance log backup is enabled. Valid values:</p>
+     * <p>Specifies whether log backup is enabled. Valid values:</p>
      * <ul>
-     * <li><strong>1</strong>: enabled.</li>
-     * <li><strong>0</strong>: disabled.</li>
+     * <li><strong>1</strong>: Enabled.</li>
+     * <li><strong>0</strong>: Disabled.</li>
      * </ul>
      * <blockquote>
-     * <p>Instance log backup is enabled by default and cannot be disabled for ApsaraDB RDS for SQL Server instances.</p>
+     * <p>By default, instance log backup is enabled for ApsaraDB RDS for SQL Server instances and cannot be shutdown.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -46,19 +46,19 @@ public class ModifyBackupPolicyResponseBody extends TeaModel {
     public String enableBackupLog;
 
     /**
-     * <p>Indicates whether incremental backup is enabled.</p>
+     * <p>Specifies whether incremental backup is enabled.</p>
      */
     @NameInMap("EnableIncrementDataBackup")
     public Boolean enableIncrementDataBackup;
 
     /**
-     * <p>Indicates whether point-in-time recovery (PITR) is enabled for the ApsaraDB RDS for MySQL instance.</p>
+     * <p>Specifies whether point-in-time recovery is enabled for the MySQL instance.</p>
      */
     @NameInMap("EnablePitrProtection")
     public Boolean enablePitrProtection;
 
     /**
-     * <p>Indicates whether binary log files are unconditionally deleted when the storage usage of the <strong>ApsaraDB RDS for MySQL</strong> instance exceeds 80% or the remaining storage space is less than 5 GB.</p>
+     * <p>Specifies whether to unconditionally clear binary logs when the storage usage of a <strong>MySQL</strong> instance exceeds 80% or the remaining storage space is less than 5 GB.</p>
      * 
      * <strong>example:</strong>
      * <p>Disable</p>
@@ -67,7 +67,7 @@ public class ModifyBackupPolicyResponseBody extends TeaModel {
     public String highSpaceUsageProtection;
 
     /**
-     * <p>The high-frequency incremental backup interval. Unit: minutes. Valid values: 60, 120, 240, 360, and 720.</p>
+     * <p>The interval for high-frequency incremental backups, in minutes. Valid values: 60, 120, 240, 360, and 720.</p>
      * 
      * <strong>example:</strong>
      * <p>120</p>
@@ -76,7 +76,7 @@ public class ModifyBackupPolicyResponseBody extends TeaModel {
     public Integer incBackupInterval;
 
     /**
-     * <p>The number of hours for which instance log backups are retained locally on the <strong>ApsaraDB RDS for MySQL</strong> instance.</p>
+     * <p>The local retention period of instance log backups for a <strong>MySQL</strong> instance, in hours.</p>
      * 
      * <strong>example:</strong>
      * <p>18</p>
@@ -85,7 +85,7 @@ public class ModifyBackupPolicyResponseBody extends TeaModel {
     public Integer localLogRetentionHours;
 
     /**
-     * <p>The maximum loop space usage of the binary log on the <strong>ApsaraDB RDS for MySQL</strong> instance.</p>
+     * <p>The maximum loop space usage of binary logs for a <strong>MySQL</strong> instance.</p>
      * 
      * <strong>example:</strong>
      * <p>30</p>
@@ -94,7 +94,7 @@ public class ModifyBackupPolicyResponseBody extends TeaModel {
     public String localLogRetentionSpace;
 
     /**
-     * <p>The number of local binary log files retained on the <strong>ApsaraDB RDS for MySQL</strong> instance.</p>
+     * <p>The number of local binary logs retained for a <strong>MySQL</strong> instance.</p>
      * 
      * <strong>example:</strong>
      * <p>60</p>
@@ -103,7 +103,7 @@ public class ModifyBackupPolicyResponseBody extends TeaModel {
     public Integer logBackupLocalRetentionNumber;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>DA147739-AEAD-4417-9089-65E9B1D8240D</p>
