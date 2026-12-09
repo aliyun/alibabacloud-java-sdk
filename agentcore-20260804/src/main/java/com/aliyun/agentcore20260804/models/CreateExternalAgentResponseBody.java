@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateExternalAgentResponseBody extends TeaModel {
     /**
-     * <p>The business status code. A value of SUCCESS indicates success.</p>
+     * <p>The business status code. The value is SUCCESS if the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>SUCCESS</p>
@@ -20,7 +20,7 @@ public class CreateExternalAgentResponseBody extends TeaModel {
     public CreateExternalAgentResponseBodyData data;
 
     /**
-     * <p>The HTTP status code. A value of 200 indicates success.</p>
+     * <p>The HTTP status code. The value is 200 if the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -116,7 +116,7 @@ public class CreateExternalAgentResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>The selector value. For LABEL, it is the tag name (such as latest). For VERSION, it is the specific version number.</p>
+         * <p>The selector value. For LABEL, it is the tag name, such as latest. For VERSION, it is the specific version number.</p>
          * 
          * <strong>example:</strong>
          * <p>latest</p>
@@ -159,7 +159,7 @@ public class CreateExternalAgentResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The skill source type. REFERENCE references the AI Registry. STATIC is statically provided with the deployment package.</p>
+         * <p>The skill source type. REFERENCE references the AI registry. STATIC is statically provided with the deployment artifact.</p>
          * 
          * <strong>example:</strong>
          * <p>REFERENCE</p>
@@ -168,7 +168,7 @@ public class CreateExternalAgentResponseBody extends TeaModel {
         public String sourceType;
 
         /**
-         * <p>The legacy compatibility field. For new requests, use sourceType and versionSelector.</p>
+         * <p>The legacy compatibility field. Use sourceType and versionSelector for new requests.</p>
          * 
          * <strong>example:</strong>
          * <p>1.0.0</p>
@@ -177,7 +177,7 @@ public class CreateExternalAgentResponseBody extends TeaModel {
         public String version;
 
         /**
-         * <p>The skill reference version selector. Supports LABEL tags and VERSION specific versions. Defaults to LABEL/latest if omitted. Selectors are not provided for STATIC sources.</p>
+         * <p>The skill reference version selector, which supports the LABEL tag and the specific VERSION. If omitted, LABEL/latest is used. STATIC sources do not provide a selector.</p>
          */
         @NameInMap("versionSelector")
         public CreateExternalAgentResponseBodyDataConfiguredSkillsVersionSelector versionSelector;
@@ -223,7 +223,7 @@ public class CreateExternalAgentResponseBody extends TeaModel {
 
     public static class CreateExternalAgentResponseBodyDataEnvironmentCredentialReferences extends TeaModel {
         /**
-         * <p>Required when a credential reference item is passed. Validated by the backend.</p>
+         * <p>Required when a credential reference item is passed. Verified by the backend.</p>
          * 
          * <strong>example:</strong>
          * <p>cred-example</p>
@@ -248,7 +248,7 @@ public class CreateExternalAgentResponseBody extends TeaModel {
 
     public static class CreateExternalAgentResponseBodyDataEnvironment extends TeaModel {
         /**
-         * <p>This list must be explicitly provided and cannot be null when the environment object is passed. The list is replaced as a whole. If environment is not passed during an update, the original binding is retained. If an empty list is passed or environment is null, the binding is cleared. Only the credential ID is passed, not the actual secret key.</p>
+         * <p>This list must be explicitly provided and cannot be null when the environment object is passed. The list is replaced as a whole. If environment is not passed during an update, the original binding is retained. If an empty list is passed or environment is null, the binding is cleared. Only the credential ID is passed, not the actual key.</p>
          */
         @NameInMap("credentialReferences")
         public java.util.List<CreateExternalAgentResponseBodyDataEnvironmentCredentialReferences> credentialReferences;
@@ -270,12 +270,7 @@ public class CreateExternalAgentResponseBody extends TeaModel {
 
     public static class CreateExternalAgentResponseBodyDataExternalAgentStatus extends TeaModel {
         /**
-         * <p>The heartbeat status. ONLINE indicates that the latest heartbeat is within the configured timeout threshold. STALE indicates that the heartbeat has timed out. UNKNOWN indicates that the heartbeat is missing or the format is invalid. Valid values:</p>
-         * <ul>
-         * <li>ONLINE: Online.</li>
-         * <li>STALE: Heartbeat expired.</li>
-         * <li>UNKNOWN: Unknown.</li>
-         * </ul>
+         * <p>The heartbeat status. ONLINE indicates that the most recent heartbeat did not exceed the configured timeout threshold. STALE indicates that the heartbeat has timed out. UNKNOWN indicates that the heartbeat is missing or the format is invalid. Valid values: ONLINE (online), STALE (heartbeat expired), UNKNOWN (unknown).</p>
          * 
          * <strong>example:</strong>
          * <p>ONLINE</p>
@@ -284,7 +279,7 @@ public class CreateExternalAgentResponseBody extends TeaModel {
         public String heartbeatStatus;
 
         /**
-         * <p>The last active time of the managed agent, in RFC 3339 format.</p>
+         * <p>The time when the managed agent was last active, in RFC 3339 format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-01-01T00:00:00Z</p>
@@ -293,7 +288,7 @@ public class CreateExternalAgentResponseBody extends TeaModel {
         public String lastActiveAt;
 
         /**
-         * <p>The time of the last heartbeat reported by the managed agent, in RFC 3339 format.</p>
+         * <p>The time of the most recent heartbeat from the managed agent, in RFC 3339 format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-01-01T00:00:00Z</p>
@@ -368,7 +363,7 @@ public class CreateExternalAgentResponseBody extends TeaModel {
 
     public static class CreateExternalAgentResponseBodyDataModelQuota extends TeaModel {
         /**
-         * <p>Indicates whether the quota is enabled. This parameter is not returned if no quota is configured.</p>
+         * <p>Indicates whether the quota is enabled. This field is not returned if no quota is configured.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -386,7 +381,7 @@ public class CreateExternalAgentResponseBody extends TeaModel {
         public String limitType;
 
         /**
-         * <p>Indicates whether the quota is exceeded in the current cycle. This parameter is read-only and returned by the backend.</p>
+         * <p>Indicates whether the quota is exceeded in the current period. This field is read-only and returned by the backend.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -395,7 +390,7 @@ public class CreateExternalAgentResponseBody extends TeaModel {
         public Boolean overLimit;
 
         /**
-         * <p>The quota statistical period. A value of day indicates daily, and a value of month indicates monthly.</p>
+         * <p>The quota statistical period. A value of day indicates a daily epoch, and a value of month indicates a monthly epoch.</p>
          * 
          * <strong>example:</strong>
          * <p>day</p>
@@ -404,7 +399,7 @@ public class CreateExternalAgentResponseBody extends TeaModel {
         public String periodType;
 
         /**
-         * <p>The gateway quota rule status. This parameter is read-only and returned by the backend.</p>
+         * <p>The gateway quota rule status. This field is read-only and returned by the backend.</p>
          * 
          * <strong>example:</strong>
          * <p>ACTIVE</p>
@@ -413,7 +408,7 @@ public class CreateExternalAgentResponseBody extends TeaModel {
         public String ruleStatus;
 
         /**
-         * <p>The maximum number of tokens allowed to be consumed in a single cycle.</p>
+         * <p>The maximum number of tokens allowed to be consumed in a single period.</p>
          * 
          * <strong>example:</strong>
          * <p>1000000</p>
@@ -422,7 +417,7 @@ public class CreateExternalAgentResponseBody extends TeaModel {
         public Long usageLimit;
 
         /**
-         * <p>The number of tokens consumed in the current cycle. This parameter is read-only and returned by the backend.</p>
+         * <p>The number of tokens consumed in the current period. This field is read-only and returned by the backend.</p>
          * 
          * <strong>example:</strong>
          * <p>12345</p>
@@ -513,7 +508,7 @@ public class CreateExternalAgentResponseBody extends TeaModel {
         public String modelName;
 
         /**
-         * <p>The model token quota configuration and the quota usage status for the current cycle. This parameter is empty if no quota is configured.</p>
+         * <p>The model token quota configuration and the quota usage status for the current period. This field is empty if no quota is configured.</p>
          */
         @NameInMap("quota")
         public CreateExternalAgentResponseBodyDataModelQuota quota;
@@ -560,7 +555,7 @@ public class CreateExternalAgentResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>The selector value. For LABEL, it is the tag name (such as latest). For VERSION, it is the specific version number.</p>
+         * <p>The selector value. For LABEL, it is the tag name, such as latest. For VERSION, it is the specific version number.</p>
          * 
          * <strong>example:</strong>
          * <p>latest</p>
@@ -593,7 +588,7 @@ public class CreateExternalAgentResponseBody extends TeaModel {
 
     public static class CreateExternalAgentResponseBodyDataSkills extends TeaModel {
         /**
-         * <p>The effective runtime version. This field is read-only.</p>
+         * <p>The effective version at runtime. This field is read-only.</p>
          * 
          * <strong>example:</strong>
          * <p>1.0.0</p>
@@ -602,7 +597,7 @@ public class CreateExternalAgentResponseBody extends TeaModel {
         public String appliedVersion;
 
         /**
-         * <p>Specifies whether the skill is from a fixed template. This field is read-only. Template items cannot be removed.</p>
+         * <p>Indicates whether the skill is from a fixed template. This field is read-only. Template items cannot be removed.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -629,7 +624,7 @@ public class CreateExternalAgentResponseBody extends TeaModel {
         public String resolvedVersion;
 
         /**
-         * <p>The skill source type. REFERENCE references the AI Registry. STATIC is statically provided with the deployment package.</p>
+         * <p>The skill source type. REFERENCE references the AI registry. STATIC is statically provided with the deployment artifact.</p>
          * 
          * <strong>example:</strong>
          * <p>REFERENCE</p>
@@ -638,7 +633,7 @@ public class CreateExternalAgentResponseBody extends TeaModel {
         public String sourceType;
 
         /**
-         * <p>The current target version compatible with legacy clients. New clients use resolvedVersion and determine the effective runtime version based on appliedVersion.</p>
+         * <p>The current target version for compatibility with legacy clients. New clients use resolvedVersion and determine the effective runtime version based on appliedVersion.</p>
          * 
          * <strong>example:</strong>
          * <p>1.0.0</p>
@@ -647,7 +642,7 @@ public class CreateExternalAgentResponseBody extends TeaModel {
         public String version;
 
         /**
-         * <p>The skill reference version selector. Supports LABEL tags and VERSION specific versions. Defaults to LABEL/latest if omitted. Selectors are not provided for STATIC sources.</p>
+         * <p>The skill reference version selector, which supports the LABEL tag and the specific VERSION. If omitted, LABEL/latest is used. STATIC sources do not provide a selector.</p>
          */
         @NameInMap("versionSelector")
         public CreateExternalAgentResponseBodyDataSkillsVersionSelector versionSelector;
@@ -717,7 +712,7 @@ public class CreateExternalAgentResponseBody extends TeaModel {
 
     public static class CreateExternalAgentResponseBodyDataTemplateAiRegistry extends TeaModel {
         /**
-         * <p>The name of the template in the AI Registry.</p>
+         * <p>The name of the template in the AI registry.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -727,7 +722,7 @@ public class CreateExternalAgentResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The version of the template in the AI Registry.</p>
+         * <p>The version of the template in the AI registry.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -761,7 +756,7 @@ public class CreateExternalAgentResponseBody extends TeaModel {
 
     public static class CreateExternalAgentResponseBodyDataTemplate extends TeaModel {
         /**
-         * <p>The AI Registry template configuration.</p>
+         * <p>The AI registry template configuration.</p>
          */
         @NameInMap("aiRegistry")
         public CreateExternalAgentResponseBodyDataTemplateAiRegistry aiRegistry;
@@ -827,6 +822,24 @@ public class CreateExternalAgentResponseBody extends TeaModel {
 
     public static class CreateExternalAgentResponseBodyData extends TeaModel {
         /**
+         * <p>The runtime selected during adoption. This field may be omitted in historical records.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>codex</p>
+         */
+        @NameInMap("adoptRuntime")
+        public String adoptRuntime;
+
+        /**
+         * <p>The adoption mode, such as CONNECTED or COLLECTION_ONLY. This value is determined by the server.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CONNECTED</p>
+         */
+        @NameInMap("adoptionMode")
+        public String adoptionMode;
+
+        /**
          * <p>The ID of the managed agent.</p>
          * 
          * <strong>example:</strong>
@@ -872,7 +885,7 @@ public class CreateExternalAgentResponseBody extends TeaModel {
          * <p>The description of the managed agent.</p>
          * 
          * <strong>example:</strong>
-         * <p>Code review agent running in the user environment</p>
+         * <p>A code review agent that runs in the user environment</p>
          */
         @NameInMap("description")
         public String description;
@@ -890,7 +903,7 @@ public class CreateExternalAgentResponseBody extends TeaModel {
         public CreateExternalAgentResponseBodyDataExternalAgentStatus externalAgentStatus;
 
         /**
-         * <p>The agent instruction, used to guide the behavior of the agent.</p>
+         * <p>The agent instruction, which is used to guide the behavior of the agent.</p>
          * 
          * <strong>example:</strong>
          * <p>You are a code review assistant</p>
@@ -908,7 +921,7 @@ public class CreateExternalAgentResponseBody extends TeaModel {
         public Long latestSpecVersion;
 
         /**
-         * <p>The processing status of the latest specification version. Valid values: pending (Pending), processing (Processing), waiting_retry (Waiting for retry), succeeded (Succeeded), failed (Failed), and superseded (Superseded by a new version).</p>
+         * <p>The processing status of the latest specification version. Valid values: pending, processing, waiting_retry, succeeded, failed, and superseded.</p>
          * 
          * <strong>example:</strong>
          * <p>pending</p>
@@ -917,13 +930,13 @@ public class CreateExternalAgentResponseBody extends TeaModel {
         public String latestVersionStatus;
 
         /**
-         * <p>The model configuration. Available only when modelSource is PLATFORM.</p>
+         * <p>The model configuration. This parameter is available only when modelSource is set to PLATFORM.</p>
          */
         @NameInMap("model")
         public CreateExternalAgentResponseBodyDataModel model;
 
         /**
-         * <p>The source of the model configuration. PLATFORM indicates that the platform parses and delivers the model configuration. RUNTIME indicates that the external runtime manages the model itself, and the model parameter cannot be passed at the same time. Valid values: PLATFORM (platform model) and RUNTIME (runtime model).</p>
+         * <p>The source of the model configuration. PLATFORM indicates that the platform parses and delivers the model configuration. RUNTIME indicates that the external runtime manages the model independently, and the model parameter cannot be passed at the same time. Valid values: PLATFORM (platform model) and RUNTIME (runtime model).</p>
          * 
          * <strong>example:</strong>
          * <p>PLATFORM</p>
@@ -939,6 +952,15 @@ public class CreateExternalAgentResponseBody extends TeaModel {
          */
         @NameInMap("name")
         public String name;
+
+        /**
+         * <p>The managed operating system, such as linux-macos or windows. This field may be omitted in historical records.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>linux-macos</p>
+         */
+        @NameInMap("operatingSystem")
+        public String operatingSystem;
 
         /**
          * <p>The region ID.</p>
@@ -965,15 +987,7 @@ public class CreateExternalAgentResponseBody extends TeaModel {
         public java.util.List<CreateExternalAgentResponseBodyDataSkills> skills;
 
         /**
-         * <p>The status of the managed agent. Valid values:</p>
-         * <ul>
-         * <li>Creating: The agent is being created.</li>
-         * <li>Running: The agent is running.</li>
-         * <li>Failed: The agent failed.</li>
-         * <li>Updating: The agent is being updated.</li>
-         * <li>Deleting: The agent is being deleted.</li>
-         * <li>Deleted: The agent is deleted.</li>
-         * </ul>
+         * <p>The status of the managed agent. Valid values: Creating, Running, Failed, Updating, Deleting, and Deleted.</p>
          * 
          * <strong>example:</strong>
          * <p>Running</p>
@@ -1014,6 +1028,22 @@ public class CreateExternalAgentResponseBody extends TeaModel {
         public static CreateExternalAgentResponseBodyData build(java.util.Map<String, ?> map) throws Exception {
             CreateExternalAgentResponseBodyData self = new CreateExternalAgentResponseBodyData();
             return TeaModel.build(map, self);
+        }
+
+        public CreateExternalAgentResponseBodyData setAdoptRuntime(String adoptRuntime) {
+            this.adoptRuntime = adoptRuntime;
+            return this;
+        }
+        public String getAdoptRuntime() {
+            return this.adoptRuntime;
+        }
+
+        public CreateExternalAgentResponseBodyData setAdoptionMode(String adoptionMode) {
+            this.adoptionMode = adoptionMode;
+            return this;
+        }
+        public String getAdoptionMode() {
+            return this.adoptionMode;
         }
 
         public CreateExternalAgentResponseBodyData setAgentId(String agentId) {
@@ -1126,6 +1156,14 @@ public class CreateExternalAgentResponseBody extends TeaModel {
         }
         public String getName() {
             return this.name;
+        }
+
+        public CreateExternalAgentResponseBodyData setOperatingSystem(String operatingSystem) {
+            this.operatingSystem = operatingSystem;
+            return this;
+        }
+        public String getOperatingSystem() {
+            return this.operatingSystem;
         }
 
         public CreateExternalAgentResponseBodyData setRegionId(String regionId) {

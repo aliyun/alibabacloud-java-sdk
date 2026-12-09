@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListMemoriesRequest extends TeaModel {
     /**
-     * <p>The agent ID. If not specified, all agents are matched. The length is limited to 1 to 128 UTF-8 bytes. The value cannot contain a forward slash (/) or an asterisk (*).</p>
+     * <p>The agent ID defined by the caller. It cannot be empty when provided and can contain up to 128 UTF-8 bytes.</p>
      * 
      * <strong>example:</strong>
      * <p>agent-001</p>
@@ -14,7 +14,7 @@ public class ListMemoriesRequest extends TeaModel {
     public String agentId;
 
     /**
-     * <p>The maximum number of records per page. Default value: 50. Valid values: 1 to 100.</p>
+     * <p>The maximum number of records to return per page. Default value: 50. Valid values: 1 to 100.</p>
      * 
      * <strong>example:</strong>
      * <p>50</p>
@@ -23,7 +23,7 @@ public class ListMemoriesRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token for the next page.</p>
+     * <p>The token for the next page. Omit this parameter for the first query. To query the next page, use the value returned in the previous response and keep other filtering conditions unchanged.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJvZmZzZXQiOjEwfQ==</p>
@@ -32,7 +32,7 @@ public class ListMemoriesRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The session ID. If not specified, all sessions are matched. The length is limited to 1 to 128 UTF-8 bytes. The value cannot contain a forward slash (/) or an asterisk (*).</p>
+     * <p>The session ID defined by the caller. It cannot be empty when provided and can contain up to 128 UTF-8 bytes.</p>
      * 
      * <strong>example:</strong>
      * <p>session-001</p>
@@ -41,12 +41,7 @@ public class ListMemoriesRequest extends TeaModel {
     public String sessionId;
 
     /**
-     * <p>The source of the memory. Valid values:</p>
-     * <ul>
-     * <li>session_extraction: Extracted from session events.</li>
-     * <li>content_extraction: Extracted from text or messages.</li>
-     * <li>direct: Written directly.</li>
-     * </ul>
+     * <p>The memory source used for filtering. Valid values: session_extraction, content_extraction, and direct.</p>
      * 
      * <strong>example:</strong>
      * <p>session_extraction</p>
@@ -55,7 +50,7 @@ public class ListMemoriesRequest extends TeaModel {
     public String source;
 
     /**
-     * <p>The business team ID defined by the caller.</p>
+     * <p>The business team ID defined by the caller. It cannot be empty when provided and can contain up to 128 UTF-8 bytes.</p>
      * 
      * <strong>example:</strong>
      * <p>team-001</p>
@@ -64,7 +59,7 @@ public class ListMemoriesRequest extends TeaModel {
     public String teamId;
 
     /**
-     * <p>The memory content types. Specify the value as a JSON array string, such as [&quot;skill&quot;]. Valid values: semantic, skill, user_profile, and session_summary. If this parameter is omitted or set to [], all types are queried. The value auto is not supported. Keep the filter conditions consistent when you retrieve subsequent pages.</p>
+     * <p>The memory types used for filtering, passed as a JSON array string. Valid values: semantic, skill, user_profile, and session_summary. If this parameter is omitted or set to [], no filtering by type is applied.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;semantic&quot;]</p>
@@ -73,7 +68,7 @@ public class ListMemoriesRequest extends TeaModel {
     public String types;
 
     /**
-     * <p>The start time for filtering by update time. The time must be in RFC 3339 format with a time zone.</p>
+     * <p>The start time for filtering by update time, in RFC 3339 format with a time zone.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-09-23T10:00:00Z</p>
@@ -82,7 +77,7 @@ public class ListMemoriesRequest extends TeaModel {
     public String updatedAtFrom;
 
     /**
-     * <p>The end time for filtering by update time. The time must be in RFC 3339 format with a time zone.</p>
+     * <p>The end time for filtering by update time, in RFC 3339 format with a time zone.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-09-24T10:00:00Z</p>
@@ -91,7 +86,7 @@ public class ListMemoriesRequest extends TeaModel {
     public String updatedAtTo;
 
     /**
-     * <p>The user ID. If not specified, all users are matched. The length is limited to 1 to 128 UTF-8 bytes. The value cannot contain a forward slash (/) or an asterisk (*).</p>
+     * <p>The business user ID defined by the caller. It cannot be empty when provided and can contain up to 128 UTF-8 bytes.</p>
      * 
      * <strong>example:</strong>
      * <p>user-001</p>
@@ -100,7 +95,7 @@ public class ListMemoriesRequest extends TeaModel {
     public String userId;
 
     /**
-     * <p>Specifies whether the memory is valid. Default value: true. If this parameter is omitted, only valid records are returned. If set to false, revoked records are returned.</p>
+     * <p>Specifies whether the memory is valid. A value of false indicates that the memory is revoked and is excluded from valid memory retrieval.</p>
      */
     @NameInMap("valid")
     public Boolean valid;

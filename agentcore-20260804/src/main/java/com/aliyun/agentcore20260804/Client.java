@@ -1683,7 +1683,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Registers an agent hosted in a user runtime environment, which corresponds to the &quot;Managed Agent&quot; in the console. After registration, you can continue to obtain onboarding information and complete the connection.</p>
+     * <p>Registers an agent hosted in a user runtime environment, which corresponds to the managed agent in the console. After registration, you can continue to obtain bootstrap information and complete the connection.</p>
      * <h3>Configure a managed agent</h3>
      * <p>Provide <code>name</code> and select the configuration based on the model source:</p>
      * <table>
@@ -1699,25 +1699,25 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tr>
      * <tr>
      * <td><code>RUNTIME</code></td>
-     * <td>The model is managed by an external runtime environment. Do not submit <code>model</code>.</td>
+     * <td>The model is managed by the external runtime environment. Do not submit <code>model</code>.</td>
      * </tr>
      * <tr>
      * <td>If <code>modelSource</code> is omitted but <code>model</code> is provided, it is processed as <code>PLATFORM</code>. If both are omitted, the agent cannot be created.</td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>Configure instructions, MCP tools, and skills by using <code>instruction</code>, <code>tools</code>, and <code>skills</code>. You can also reference an agent template by using <code>template.aiRegistry</code>. The external process is deployed by the caller. This operation does not create a platform runtime instance.</td>
+     * <td>Configure instructions, Model Context Protocol (MCP) tools, and skills by using <code>instruction</code>, <code>tools</code>, and <code>skills</code>. You can also reference an agent template by using <code>template.aiRegistry</code>. External processes are deployed by the caller. This operation does not create a platform runtime instance.</td>
      * <td></td>
      * </tr>
      * </tbody></table>
-     * <h3>Onboarding sequence</h3>
+     * <h3>Bootstrap sequence</h3>
      * <p><strong>Step 1:</strong> After creation, save the <code>agentId</code> and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a> to query the configuration processing result.
-     * <strong>Step 2:</strong> After the latest configuration takes effect, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions">GetExternalAgentBootstrapOptions</a> to obtain the available onboarding networks.
-     * <strong>Step 3:</strong> Select an available network and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken">CreateExternalAgentBootstrapToken</a> to obtain the onboarding token and CMS configuration. The external process completes the onboarding.
-     * <code>clientToken</code> is a reserved query parameter and does not provide idempotency guarantees at this time.</p>
+     * <strong>Step 2:</strong> After the latest configuration takes effect, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions">GetExternalAgentBootstrapOptions</a> to obtain the available bootstrap networks.
+     * <strong>Step 3:</strong> Select an available network and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken">CreateExternalAgentBootstrapToken</a> to obtain the bootstrap token and CMS configuration. The external process then completes the bootstrap.
+     * <code>clientToken</code> is a reserved query parameter and currently does not provide idempotency guarantees.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates an agent that runs in an external environment, saves the configurations for the platform model, instructions, tools, and skills, and asynchronously processes the onboarding configuration.</p>
+     * <p>Creates an agent that runs in an external environment, saves the platform model, instruction, tool, and skill configurations, and asynchronously processes the bootstrap configuration.</p>
      * 
      * @param tmpReq CreateExternalAgentRequest
      * @param headers map
@@ -1763,7 +1763,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Registers an agent hosted in a user runtime environment, which corresponds to the &quot;Managed Agent&quot; in the console. After registration, you can continue to obtain onboarding information and complete the connection.</p>
+     * <p>Registers an agent hosted in a user runtime environment, which corresponds to the managed agent in the console. After registration, you can continue to obtain bootstrap information and complete the connection.</p>
      * <h3>Configure a managed agent</h3>
      * <p>Provide <code>name</code> and select the configuration based on the model source:</p>
      * <table>
@@ -1779,25 +1779,25 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tr>
      * <tr>
      * <td><code>RUNTIME</code></td>
-     * <td>The model is managed by an external runtime environment. Do not submit <code>model</code>.</td>
+     * <td>The model is managed by the external runtime environment. Do not submit <code>model</code>.</td>
      * </tr>
      * <tr>
      * <td>If <code>modelSource</code> is omitted but <code>model</code> is provided, it is processed as <code>PLATFORM</code>. If both are omitted, the agent cannot be created.</td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>Configure instructions, MCP tools, and skills by using <code>instruction</code>, <code>tools</code>, and <code>skills</code>. You can also reference an agent template by using <code>template.aiRegistry</code>. The external process is deployed by the caller. This operation does not create a platform runtime instance.</td>
+     * <td>Configure instructions, Model Context Protocol (MCP) tools, and skills by using <code>instruction</code>, <code>tools</code>, and <code>skills</code>. You can also reference an agent template by using <code>template.aiRegistry</code>. External processes are deployed by the caller. This operation does not create a platform runtime instance.</td>
      * <td></td>
      * </tr>
      * </tbody></table>
-     * <h3>Onboarding sequence</h3>
+     * <h3>Bootstrap sequence</h3>
      * <p><strong>Step 1:</strong> After creation, save the <code>agentId</code> and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a> to query the configuration processing result.
-     * <strong>Step 2:</strong> After the latest configuration takes effect, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions">GetExternalAgentBootstrapOptions</a> to obtain the available onboarding networks.
-     * <strong>Step 3:</strong> Select an available network and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken">CreateExternalAgentBootstrapToken</a> to obtain the onboarding token and CMS configuration. The external process completes the onboarding.
-     * <code>clientToken</code> is a reserved query parameter and does not provide idempotency guarantees at this time.</p>
+     * <strong>Step 2:</strong> After the latest configuration takes effect, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions">GetExternalAgentBootstrapOptions</a> to obtain the available bootstrap networks.
+     * <strong>Step 3:</strong> Select an available network and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken">CreateExternalAgentBootstrapToken</a> to obtain the bootstrap token and CMS configuration. The external process then completes the bootstrap.
+     * <code>clientToken</code> is a reserved query parameter and currently does not provide idempotency guarantees.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates an agent that runs in an external environment, saves the configurations for the platform model, instructions, tools, and skills, and asynchronously processes the onboarding configuration.</p>
+     * <p>Creates an agent that runs in an external environment, saves the platform model, instruction, tool, and skill configurations, and asynchronously processes the bootstrap configuration.</p>
      * 
      * @param request CreateExternalAgentRequest
      * @return CreateExternalAgentResponse
@@ -1810,15 +1810,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Issues an access token and connection configurations for a registered and active managed agent to complete the onboarding in the runtime environment where the agent resides.</p>
+     * <p>Issues an access token and connection configuration for a registered managed agent with effective configurations to complete the access in the runtime environment where the agent resides.</p>
      * <h3>Prerequisites and parameters</h3>
-     * <p>The managed agent must be in the running state and the latest configuration must be in effect. First, query the available networks by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions">GetExternalAgentBootstrapOptions</a>.
-     * networkType is passed as a query parameter. Valid values: INTRANET (internal network) and INTERNET (Internet). The selected endpoint must be available.</p>
+     * <p>The managed agent must be in the running state, and the latest configuration must be in effect. First, query the available networks by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions">GetExternalAgentBootstrapOptions</a>.
+     * Pass <code>networkType</code> as a query parameter. Valid values: <code>INTRANET</code> (internal network) and <code>INTERNET</code> (Internet). The selected endpoint must be available.</p>
      * <h3>Use the response</h3>
-     * <p>Pass the bootstrapToken to the external runtime process to complete the onboarding. The tokenFingerprint is used to identify the token and cannot be used as a substitute for the token. cms contains the observability reporting configuration for the corresponding network. Configure it based on the endpoint, workspace, and license key provided in the response.</p>
+     * <p>Pass the <code>bootstrapToken</code> to the external runtime process to complete the access. The <code>tokenFingerprint</code> is used to identify the token and cannot be used as a substitute for the token. The <code>cms</code> field contains the observability reporting configuration for the corresponding network. Configure it based on the endpoint, workspace, and license key provided in the response.</p>
      * 
      * <b>summary</b> : 
-     * <p>Issues an access token for a specified network to an active managed agent and returns the CMS configuration.</p>
+     * <p>Issues an access token for a specified network to a managed agent with effective configurations and returns the CMS configuration.</p>
      * 
      * @param request CreateExternalAgentBootstrapTokenRequest
      * @param headers map
@@ -1852,15 +1852,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Issues an access token and connection configurations for a registered and active managed agent to complete the onboarding in the runtime environment where the agent resides.</p>
+     * <p>Issues an access token and connection configuration for a registered managed agent with effective configurations to complete the access in the runtime environment where the agent resides.</p>
      * <h3>Prerequisites and parameters</h3>
-     * <p>The managed agent must be in the running state and the latest configuration must be in effect. First, query the available networks by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions">GetExternalAgentBootstrapOptions</a>.
-     * networkType is passed as a query parameter. Valid values: INTRANET (internal network) and INTERNET (Internet). The selected endpoint must be available.</p>
+     * <p>The managed agent must be in the running state, and the latest configuration must be in effect. First, query the available networks by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions">GetExternalAgentBootstrapOptions</a>.
+     * Pass <code>networkType</code> as a query parameter. Valid values: <code>INTRANET</code> (internal network) and <code>INTERNET</code> (Internet). The selected endpoint must be available.</p>
      * <h3>Use the response</h3>
-     * <p>Pass the bootstrapToken to the external runtime process to complete the onboarding. The tokenFingerprint is used to identify the token and cannot be used as a substitute for the token. cms contains the observability reporting configuration for the corresponding network. Configure it based on the endpoint, workspace, and license key provided in the response.</p>
+     * <p>Pass the <code>bootstrapToken</code> to the external runtime process to complete the access. The <code>tokenFingerprint</code> is used to identify the token and cannot be used as a substitute for the token. The <code>cms</code> field contains the observability reporting configuration for the corresponding network. Configure it based on the endpoint, workspace, and license key provided in the response.</p>
      * 
      * <b>summary</b> : 
-     * <p>Issues an access token for a specified network to an active managed agent and returns the CMS configuration.</p>
+     * <p>Issues an access token for a specified network to a managed agent with effective configurations and returns the CMS configuration.</p>
      * 
      * @param request CreateExternalAgentBootstrapTokenRequest
      * @return CreateExternalAgentBootstrapTokenResponse
@@ -6638,15 +6638,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the platform configuration, version processing status, and external runtime status of a managed agent to verify access and configuration effectiveness.</p>
-     * <h3>Configuration processing and runtime status</h3>
-     * <p><code>latestSpecVersion</code> and <code>latestVersionStatus</code> indicate the latest submitted configuration and its processing status. <code>status</code> represents the platform resource status, and <code>externalAgentStatus</code> represents the external runtime status. A successful configuration acceptance does not indicate that the external process is connected.
-     * If <code>modelSource</code> is <code>PLATFORM</code>, the returned model configuration is used. <code>RUNTIME</code> indicates that the model is managed by the external environment. <code>configuredSkills</code> indicates explicit skill configurations, and <code>skills</code> represents the aggregated skill information.</p>
+     * <p>Queries the platform configuration, version processing status, and external running status of a managed agent to verify access and configuration application.</p>
+     * <h3>Configuration processing and running status</h3>
+     * <p>latestSpecVersion and latestVersionStatus indicate the latest submitted configuration and its processing status. status represents the platform resource status, and externalAgentStatus represents the external running status. Successful configuration acceptance does not indicate that the external process is connected.
+     * When modelSource is set to PLATFORM, the returned model configuration is used. When it is set to RUNTIME, the model is managed by the external environment. configuredSkills indicates the explicit skill configuration, and skills represents the aggregated skill information.</p>
      * <h3>External access</h3>
-     * <p>After the configuration takes effect, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions">GetExternalAgentBootstrapOptions</a> to query available networks, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken">CreateExternalAgentBootstrapToken</a> to obtain access information. If the agent does not exist, has been deleted, or does not belong to the workspace, a resource not found error is returned.</p>
+     * <p>After the configuration takes effect, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions">GetExternalAgentBootstrapOptions</a> to query available networks, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken">CreateExternalAgentBootstrapToken</a> to obtain access information. A resource not found error is returned if the agent does not exist, has been deleted, or does not belong to the workspace.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the configuration, model source, version processing status, and external runtime status of a managed agent.</p>
+     * <p>Queries the configuration, model source, version processing status, and external running status of a managed agent.</p>
      * 
      * @param request GetExternalAgentRequest
      * @param headers map
@@ -6674,15 +6674,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the platform configuration, version processing status, and external runtime status of a managed agent to verify access and configuration effectiveness.</p>
-     * <h3>Configuration processing and runtime status</h3>
-     * <p><code>latestSpecVersion</code> and <code>latestVersionStatus</code> indicate the latest submitted configuration and its processing status. <code>status</code> represents the platform resource status, and <code>externalAgentStatus</code> represents the external runtime status. A successful configuration acceptance does not indicate that the external process is connected.
-     * If <code>modelSource</code> is <code>PLATFORM</code>, the returned model configuration is used. <code>RUNTIME</code> indicates that the model is managed by the external environment. <code>configuredSkills</code> indicates explicit skill configurations, and <code>skills</code> represents the aggregated skill information.</p>
+     * <p>Queries the platform configuration, version processing status, and external running status of a managed agent to verify access and configuration application.</p>
+     * <h3>Configuration processing and running status</h3>
+     * <p>latestSpecVersion and latestVersionStatus indicate the latest submitted configuration and its processing status. status represents the platform resource status, and externalAgentStatus represents the external running status. Successful configuration acceptance does not indicate that the external process is connected.
+     * When modelSource is set to PLATFORM, the returned model configuration is used. When it is set to RUNTIME, the model is managed by the external environment. configuredSkills indicates the explicit skill configuration, and skills represents the aggregated skill information.</p>
      * <h3>External access</h3>
-     * <p>After the configuration takes effect, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions">GetExternalAgentBootstrapOptions</a> to query available networks, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken">CreateExternalAgentBootstrapToken</a> to obtain access information. If the agent does not exist, has been deleted, or does not belong to the workspace, a resource not found error is returned.</p>
+     * <p>After the configuration takes effect, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions">GetExternalAgentBootstrapOptions</a> to query available networks, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken">CreateExternalAgentBootstrapToken</a> to obtain access information. A resource not found error is returned if the agent does not exist, has been deleted, or does not belong to the workspace.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the configuration, model source, version processing status, and external runtime status of a managed agent.</p>
+     * <p>Queries the configuration, model source, version processing status, and external running status of a managed agent.</p>
      * 
      * @param request GetExternalAgentRequest
      * @return GetExternalAgentResponse
@@ -6695,14 +6695,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the available public and internal network access methods for a managed agent to select the network used for subsequent connections.</p>
+     * <p>Queries the available Internet and internal network access methods for a managed agent to help you select the network for subsequent connections.</p>
      * <h3>Prerequisites</h3>
-     * <p>The managed agent must be in the running state, and the latest desired configuration must be applied. If the configuration is still being created, updated, or not fully applied, query the status first by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a>.</p>
+     * <p>The managed agent must be in the running state, and the latest desired configuration must be applied. If the configuration is still being created, updated, or not fully applied, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a> first.</p>
      * <h3>Select an access network</h3>
-     * <p>In the response, the networkType in networkOptions is INTRANET or INTERNET, and available indicates whether the corresponding access endpoint is available. Select a network with available set to true and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken">CreateExternalAgentBootstrapToken</a> to obtain the corresponding access information.</p>
+     * <p>In the response, the networkType in networkOptions is INTRANET or INTERNET, and available indicates whether the corresponding access endpoint is available. Select a network where available is set to true and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken">CreateExternalAgentBootstrapToken</a> to obtain the corresponding access information.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the available internal and public network access options for a managed agent.</p>
+     * <p>Queries the available internal network and Internet access options for a managed agent.</p>
      * 
      * @param request GetExternalAgentBootstrapOptionsRequest
      * @param headers map
@@ -6730,14 +6730,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the available public and internal network access methods for a managed agent to select the network used for subsequent connections.</p>
+     * <p>Queries the available Internet and internal network access methods for a managed agent to help you select the network for subsequent connections.</p>
      * <h3>Prerequisites</h3>
-     * <p>The managed agent must be in the running state, and the latest desired configuration must be applied. If the configuration is still being created, updated, or not fully applied, query the status first by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a>.</p>
+     * <p>The managed agent must be in the running state, and the latest desired configuration must be applied. If the configuration is still being created, updated, or not fully applied, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a> first.</p>
      * <h3>Select an access network</h3>
-     * <p>In the response, the networkType in networkOptions is INTRANET or INTERNET, and available indicates whether the corresponding access endpoint is available. Select a network with available set to true and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken">CreateExternalAgentBootstrapToken</a> to obtain the corresponding access information.</p>
+     * <p>In the response, the networkType in networkOptions is INTRANET or INTERNET, and available indicates whether the corresponding access endpoint is available. Select a network where available is set to true and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken">CreateExternalAgentBootstrapToken</a> to obtain the corresponding access information.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the available internal and public network access options for a managed agent.</p>
+     * <p>Queries the available internal network and Internet access options for a managed agent.</p>
      * 
      * @param request GetExternalAgentBootstrapOptionsRequest
      * @return GetExternalAgentBootstrapOptionsResponse
@@ -9843,14 +9843,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paging query for the identity, configuration version, and status summary of managed agents in a workspace.</p>
-     * <h3>Paging query</h3>
+     * <p>Queries the identity, configuration versions, and status summary of managed agents in a workspace by using paging.</p>
+     * <h3>Paging</h3>
      * <p>If <code>maxResults</code> is omitted or set to <code>0</code>, the default value is 20, and the maximum value is 100. Omit <code>nextToken</code> in the first request. For subsequent requests, pass the token returned in the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that no more pages are available.</p>
      * <h3>Response content</h3>
-     * <p>This operation returns the summary of managed agents. You can query the complete models, instructions, tools, skills, and accessed state by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a>.</p>
+     * <p>This operation returns the summary of managed agents. To query the complete models, instructions, tools, skills, and accessed state, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Performs a paging query for the identity, configuration version, and status summary of managed agents in a workspace.</p>
+     * <p>Queries the identity, configuration versions, and status summary of managed agents in a workspace by using paging.</p>
      * 
      * @param request ListExternalAgentsRequest
      * @param headers map
@@ -9888,14 +9888,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paging query for the identity, configuration version, and status summary of managed agents in a workspace.</p>
-     * <h3>Paging query</h3>
+     * <p>Queries the identity, configuration versions, and status summary of managed agents in a workspace by using paging.</p>
+     * <h3>Paging</h3>
      * <p>If <code>maxResults</code> is omitted or set to <code>0</code>, the default value is 20, and the maximum value is 100. Omit <code>nextToken</code> in the first request. For subsequent requests, pass the token returned in the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that no more pages are available.</p>
      * <h3>Response content</h3>
-     * <p>This operation returns the summary of managed agents. You can query the complete models, instructions, tools, skills, and accessed state by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a>.</p>
+     * <p>This operation returns the summary of managed agents. To query the complete models, instructions, tools, skills, and accessed state, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Performs a paging query for the identity, configuration version, and status summary of managed agents in a workspace.</p>
+     * <p>Queries the identity, configuration versions, and status summary of managed agents in a workspace by using paging.</p>
      * 
      * @param request ListExternalAgentsRequest
      * @return ListExternalAgentsResponse
@@ -9908,22 +9908,22 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paged query on the list of DingTalk or Lark departments by parent department by using paging. This is used when selecting or adjusting the user synchronization scope.</p>
-     * <h3>Before you begin</h3>
-     * <p>The workspace is bound to a DingTalk or Lark identity provider, and the user pool, application credentials, and address book read authorization are ready.</p>
+     * <p>Performs a paging query on a list of DingTalk or Lark departments by parent department and paging. This is used when selecting or adjusting the user synchronization scope.</p>
+     * <h3>Prerequisites</h3>
+     * <p>The workspace is bound to a DingTalk or Lark identity provider, and the user pool, application credentials, and contacts read authorization are configured.</p>
      * <h3>Query methods</h3>
      * <ul>
-     * <li>Omit parentDepartmentId to query the root level. Pass a department ID to query its direct child departments.</li>
-     * <li>hasChildren indicates whether a department can be expanded. After expanding, use the department ID to query the next level.</li>
-     * <li>nextToken is used to continue reading the next page under the same parent department. An empty string indicates that there are no more pages.</li>
+     * <li>Omit <code>parentDepartmentId</code> to query the root level. Pass a department ID to query its direct child departments.</li>
+     * <li><code>hasChildren</code> indicates whether the department can be expanded. After expansion, use the ID of this department to query the next level.</li>
+     * <li><code>nextToken</code> is used to continue reading the next page under the same parent department. An empty string indicates that there are no subsequent pages.</li>
      * </ul>
      * <h3>Total count and pagination</h3>
-     * <p>This operation does not calculate the total number of departments. Currently, totalCount returns JSON null, which does not mean the number of departments is 0. Whether to continue pagination depends on nextToken.</p>
+     * <p>This operation does not calculate the total number of departments. Currently, <code>totalCount</code> returns JSON <code>null</code>, which does not mean the number of departments is 0. Use <code>nextToken</code> to determine whether to continue pagination.</p>
      * <h3>Request example</h3>
      * <pre><code class="language-http">GET /workspaces/{workspaceId}/identity-providers/{identityProviderType}/departments?maxResults=50
      * </code></pre>
      * <h3>Response example</h3>
-     * <p>The following shows the response structure for an empty directory page. totalCount retains the null value actually returned by the operation.</p>
+     * <p>The following shows the response structure of an empty directory page. <code>totalCount</code> retains the <code>null</code> value actually returned by the operation.</p>
      * <pre><code class="language-json">{
      *   &quot;requestId&quot;: &quot;01234567-89AB-CDEF-0123-456789ABCDEF&quot;,
      *   &quot;message&quot;: &quot;success&quot;,
@@ -9937,10 +9937,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * }
      * </code></pre>
      * <h3>What to do next</h3>
-     * <p>After selecting the departments to synchronize, save the synchronization scope by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a>, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob">CreateIdentityProviderSyncJob</a> to initiate synchronization as needed.</p>
+     * <p>After selecting the departments to be synchronized, save the synchronization scope by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a>, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob">CreateIdentityProviderSyncJob</a> to initiate synchronization as needed.</p>
      * 
      * <b>summary</b> : 
-     * <p>Performs a paged query on the departments of an identity provider by using paging.</p>
+     * <p>Performs a paging query on the departments of an identity provider.</p>
      * 
      * @param request ListIdentityProviderDepartmentsRequest
      * @param headers map
@@ -9982,22 +9982,22 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paged query on the list of DingTalk or Lark departments by parent department by using paging. This is used when selecting or adjusting the user synchronization scope.</p>
-     * <h3>Before you begin</h3>
-     * <p>The workspace is bound to a DingTalk or Lark identity provider, and the user pool, application credentials, and address book read authorization are ready.</p>
+     * <p>Performs a paging query on a list of DingTalk or Lark departments by parent department and paging. This is used when selecting or adjusting the user synchronization scope.</p>
+     * <h3>Prerequisites</h3>
+     * <p>The workspace is bound to a DingTalk or Lark identity provider, and the user pool, application credentials, and contacts read authorization are configured.</p>
      * <h3>Query methods</h3>
      * <ul>
-     * <li>Omit parentDepartmentId to query the root level. Pass a department ID to query its direct child departments.</li>
-     * <li>hasChildren indicates whether a department can be expanded. After expanding, use the department ID to query the next level.</li>
-     * <li>nextToken is used to continue reading the next page under the same parent department. An empty string indicates that there are no more pages.</li>
+     * <li>Omit <code>parentDepartmentId</code> to query the root level. Pass a department ID to query its direct child departments.</li>
+     * <li><code>hasChildren</code> indicates whether the department can be expanded. After expansion, use the ID of this department to query the next level.</li>
+     * <li><code>nextToken</code> is used to continue reading the next page under the same parent department. An empty string indicates that there are no subsequent pages.</li>
      * </ul>
      * <h3>Total count and pagination</h3>
-     * <p>This operation does not calculate the total number of departments. Currently, totalCount returns JSON null, which does not mean the number of departments is 0. Whether to continue pagination depends on nextToken.</p>
+     * <p>This operation does not calculate the total number of departments. Currently, <code>totalCount</code> returns JSON <code>null</code>, which does not mean the number of departments is 0. Use <code>nextToken</code> to determine whether to continue pagination.</p>
      * <h3>Request example</h3>
      * <pre><code class="language-http">GET /workspaces/{workspaceId}/identity-providers/{identityProviderType}/departments?maxResults=50
      * </code></pre>
      * <h3>Response example</h3>
-     * <p>The following shows the response structure for an empty directory page. totalCount retains the null value actually returned by the operation.</p>
+     * <p>The following shows the response structure of an empty directory page. <code>totalCount</code> retains the <code>null</code> value actually returned by the operation.</p>
      * <pre><code class="language-json">{
      *   &quot;requestId&quot;: &quot;01234567-89AB-CDEF-0123-456789ABCDEF&quot;,
      *   &quot;message&quot;: &quot;success&quot;,
@@ -10011,10 +10011,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * }
      * </code></pre>
      * <h3>What to do next</h3>
-     * <p>After selecting the departments to synchronize, save the synchronization scope by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a>, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob">CreateIdentityProviderSyncJob</a> to initiate synchronization as needed.</p>
+     * <p>After selecting the departments to be synchronized, save the synchronization scope by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a>, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob">CreateIdentityProviderSyncJob</a> to initiate synchronization as needed.</p>
      * 
      * <b>summary</b> : 
-     * <p>Performs a paged query on the departments of an identity provider by using paging.</p>
+     * <p>Performs a paging query on the departments of an identity provider.</p>
      * 
      * @param request ListIdentityProviderDepartmentsRequest
      * @return ListIdentityProviderDepartmentsResponse
@@ -10676,10 +10676,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paged query on long-term memory. Supports paging and filtering by <code>UserId</code>, <code>AgentId</code>, and <code>SessionId</code>.</p>
+     * <p>Performs a paging query for memories in a memory store. You can filter memories by associate scope, content type, source, validity status, and update time. Unspecified scope dimensions are not used for filtering. If valid is omitted, only valid memories are returned. If valid is set to false, revoked memories are returned.</p>
      * 
      * <b>summary</b> : 
-     * <p>Performs a paged query on memories in a memory store. Supports paging and filtering by associate scope, content type, source, validity status, and update time. Unspecified scope dimensions are excluded from filtering. If valid is omitted, only valid memories are returned. If valid is set to false, revoked memories are returned.</p>
+     * <p>Performs a paging query for memories in a memory store. You can filter memories by associate scope, content type, source, validity status, and update time. Unspecified scope dimensions are not used for filtering. If valid is omitted, only valid memories are returned. If valid is set to false, revoked memories are returned.</p>
      * 
      * @param request ListMemoriesRequest
      * @param headers map
@@ -10753,10 +10753,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paged query on long-term memory. Supports paging and filtering by <code>UserId</code>, <code>AgentId</code>, and <code>SessionId</code>.</p>
+     * <p>Performs a paging query for memories in a memory store. You can filter memories by associate scope, content type, source, validity status, and update time. Unspecified scope dimensions are not used for filtering. If valid is omitted, only valid memories are returned. If valid is set to false, revoked memories are returned.</p>
      * 
      * <b>summary</b> : 
-     * <p>Performs a paged query on memories in a memory store. Supports paging and filtering by associate scope, content type, source, validity status, and update time. Unspecified scope dimensions are excluded from filtering. If valid is omitted, only valid memories are returned. If valid is set to false, revoked memories are returned.</p>
+     * <p>Performs a paging query for memories in a memory store. You can filter memories by associate scope, content type, source, validity status, and update time. Unspecified scope dimensions are not used for filtering. If valid is omitted, only valid memories are returned. If valid is set to false, revoked memories are returned.</p>
      * 
      * @param request ListMemoriesRequest
      * @return ListMemoriesResponse
@@ -10905,10 +10905,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paging query of source sessions in a long-term memory store (MemoryStore). You can filter the sessions by UserId and AgentId.</p>
+     * <p>Queries sessions in a memory store by using paging. You can filter sessions by user, team, or agent. Unspecified dimensions are not used for filtering.</p>
      * 
      * <b>summary</b> : 
-     * <p>Performs a paging query of sessions in a memory store. You can filter the sessions by user, team, or agent. Unspecified dimensions are not used for filtering.</p>
+     * <p>Queries sessions in a memory store by using paging. You can filter sessions by user, team, or agent. Unspecified dimensions are not used for filtering.</p>
      * 
      * @param request ListMemorySessionsRequest
      * @param headers map
@@ -10958,10 +10958,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paging query of source sessions in a long-term memory store (MemoryStore). You can filter the sessions by UserId and AgentId.</p>
+     * <p>Queries sessions in a memory store by using paging. You can filter sessions by user, team, or agent. Unspecified dimensions are not used for filtering.</p>
      * 
      * <b>summary</b> : 
-     * <p>Performs a paging query of sessions in a memory store. You can filter the sessions by user, team, or agent. Unspecified dimensions are not used for filtering.</p>
+     * <p>Queries sessions in a memory store by using paging. You can filter sessions by user, team, or agent. Unspecified dimensions are not used for filtering.</p>
      * 
      * @param request ListMemorySessionsRequest
      * @return ListMemorySessionsResponse
@@ -14300,14 +14300,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Updates the model, instruction, tool, or skill configurations saved on the platform for a managed agent to adjust its capability configurations after integration.</p>
+     * <p>Updates the model, instruction, tool, or skill configurations saved on the platform side for a managed agent to adjust its capability configurations after onboarding.</p>
      * <h3>Update rules</h3>
-     * <p>Provide at least one updatable field. Omitted top-level fields retain their original configurations. You can set description=null to clear the description. The tools and skills fields are replaced in their entirety upon submission. You must include the items that you want to retain. Pass [] to clear the corresponding explicit list.</p>
-     * <h3>Switch model sources</h3>
+     * <p>Provide at least one updatable field. Omitted top-level fields retain their original configurations. You can set description=null to clear the description. The tools and skills fields are replaced in their entirety upon submission. You must include the items that need to be retained. Pass [] to clear the corresponding explicit list.</p>
+     * <h3>Switch model source</h3>
      * <ul>
-     * <li>To switch to PLATFORM, provide modelSource=PLATFORM and a valid model configuration, including the model connection ID and model name.</li>
-     * <li>To switch to RUNTIME, update the Settings to modelSource=RUNTIME and do not commit the platform model. The original platform model configuration is removed when the source is switched.
-     * When a template is used, configurations that belong to the template, such as instructions, are read from the template. A successful update indicates that the request is accepted. Invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a> to query the configuration version and external accessed state. The clientToken parameter does not provide idempotence guarantees at this time.</li>
+     * <li>To switch to <code>PLATFORM</code>, provide <code>modelSource=PLATFORM</code> and a valid <code>model</code> configuration that includes the model connection ID and model name.</li>
+     * <li>To switch to <code>RUNTIME</code>, set the Settings to <code>modelSource=RUNTIME</code> and do not commit the platform <code>model</code>. The original platform model configuration is removed upon the source switch.
+     * When a template is used, configurations associated with the template, such as instructions, are read from the template. A successful update indicates that the request is accepted. Invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a> to query the configuration version and external accessed state. The <code>clientToken</code> parameter does not currently provide idempotency guarantees.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -14357,14 +14357,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Updates the model, instruction, tool, or skill configurations saved on the platform for a managed agent to adjust its capability configurations after integration.</p>
+     * <p>Updates the model, instruction, tool, or skill configurations saved on the platform side for a managed agent to adjust its capability configurations after onboarding.</p>
      * <h3>Update rules</h3>
-     * <p>Provide at least one updatable field. Omitted top-level fields retain their original configurations. You can set description=null to clear the description. The tools and skills fields are replaced in their entirety upon submission. You must include the items that you want to retain. Pass [] to clear the corresponding explicit list.</p>
-     * <h3>Switch model sources</h3>
+     * <p>Provide at least one updatable field. Omitted top-level fields retain their original configurations. You can set description=null to clear the description. The tools and skills fields are replaced in their entirety upon submission. You must include the items that need to be retained. Pass [] to clear the corresponding explicit list.</p>
+     * <h3>Switch model source</h3>
      * <ul>
-     * <li>To switch to PLATFORM, provide modelSource=PLATFORM and a valid model configuration, including the model connection ID and model name.</li>
-     * <li>To switch to RUNTIME, update the Settings to modelSource=RUNTIME and do not commit the platform model. The original platform model configuration is removed when the source is switched.
-     * When a template is used, configurations that belong to the template, such as instructions, are read from the template. A successful update indicates that the request is accepted. Invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a> to query the configuration version and external accessed state. The clientToken parameter does not provide idempotence guarantees at this time.</li>
+     * <li>To switch to <code>PLATFORM</code>, provide <code>modelSource=PLATFORM</code> and a valid <code>model</code> configuration that includes the model connection ID and model name.</li>
+     * <li>To switch to <code>RUNTIME</code>, set the Settings to <code>modelSource=RUNTIME</code> and do not commit the platform <code>model</code>. The original platform model configuration is removed upon the source switch.
+     * When a template is used, configurations associated with the template, such as instructions, are read from the template. A successful update indicates that the request is accepted. Invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a> to query the configuration version and external accessed state. The <code>clientToken</code> parameter does not currently provide idempotency guarantees.</li>
      * </ul>
      * 
      * <b>summary</b> : 

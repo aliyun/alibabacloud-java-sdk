@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetExternalAgentBootstrapOptionsResponseBody extends TeaModel {
     /**
-     * <p>The business status code. The value is SUCCESS for a successful request.</p>
+     * <p>The business status code. The value is SUCCESS if the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>SUCCESS</p>
@@ -20,7 +20,7 @@ public class GetExternalAgentBootstrapOptionsResponseBody extends TeaModel {
     public GetExternalAgentBootstrapOptionsResponseBodyData data;
 
     /**
-     * <p>The HTTP status code. The value is 200 for a successful request.</p>
+     * <p>The HTTP status code. The value is 200 if the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -29,7 +29,7 @@ public class GetExternalAgentBootstrapOptionsResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The request processing result message.</p>
+     * <p>The message about the request result.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -113,13 +113,22 @@ public class GetExternalAgentBootstrapOptionsResponseBody extends TeaModel {
         public Boolean available;
 
         /**
-         * <p>The access network type. Valid values: INTRANET (internal network) and INTERNET (public network).</p>
+         * <p>The access network type. Valid values: INTRANET (internal network) and INTERNET (Internet)</p>
          * 
          * <strong>example:</strong>
          * <p>INTERNET</p>
          */
         @NameInMap("networkType")
         public String networkType;
+
+        /**
+         * <p>The CMS reason code when the network is unavailable.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CMS_ENDPOINT_UNAVAILABLE</p>
+         */
+        @NameInMap("unavailableReasonCode")
+        public String unavailableReasonCode;
 
         public static GetExternalAgentBootstrapOptionsResponseBodyDataNetworkOptions build(java.util.Map<String, ?> map) throws Exception {
             GetExternalAgentBootstrapOptionsResponseBodyDataNetworkOptions self = new GetExternalAgentBootstrapOptionsResponseBodyDataNetworkOptions();
@@ -140,6 +149,14 @@ public class GetExternalAgentBootstrapOptionsResponseBody extends TeaModel {
         }
         public String getNetworkType() {
             return this.networkType;
+        }
+
+        public GetExternalAgentBootstrapOptionsResponseBodyDataNetworkOptions setUnavailableReasonCode(String unavailableReasonCode) {
+            this.unavailableReasonCode = unavailableReasonCode;
+            return this;
+        }
+        public String getUnavailableReasonCode() {
+            return this.unavailableReasonCode;
         }
 
     }

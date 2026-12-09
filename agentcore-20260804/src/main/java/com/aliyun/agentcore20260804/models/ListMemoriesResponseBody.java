@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListMemoriesResponseBody extends TeaModel {
     /**
-     * <p>The business status code.</p>
+     * <p>The result code of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>SUCCESS</p>
@@ -14,7 +14,7 @@ public class ListMemoriesResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The HTTP status code.</p>
+     * <p>The HTTP status code of the request result.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -23,13 +23,13 @@ public class ListMemoriesResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The list of memories.</p>
+     * <p>The records on the current page.</p>
      */
     @NameInMap("items")
     public java.util.List<ListMemoriesResponseBodyItems> items;
 
     /**
-     * <p>The maximum number of records per page.</p>
+     * <p>The maximum number of records to return per page. Default value: 50. Valid values: 1 to 100.</p>
      * 
      * <strong>example:</strong>
      * <p>50</p>
@@ -38,7 +38,7 @@ public class ListMemoriesResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The response message.</p>
+     * <p>The description of the request result.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -47,7 +47,7 @@ public class ListMemoriesResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The pagination token for the next page.</p>
+     * <p>The pagination token for the next page. If this token is not returned, no more results are available.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJvZmZzZXQiOjEwfQ==</p>
@@ -56,7 +56,7 @@ public class ListMemoriesResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The unique identifier of the request. Provide this value when troubleshooting issues.</p>
      * 
      * <strong>example:</strong>
      * <p>01A00000-0000-0000-0000-000000000001</p>
@@ -71,10 +71,10 @@ public class ListMemoriesResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The total number of records.</p>
+     * <p>The total number of records that meet the filter conditions. This field may be empty if statistics are not provided.</p>
      * 
      * <strong>example:</strong>
-     * <p>null</p>
+     * <p>20</p>
      */
     @NameInMap("totalCount")
     public Long totalCount;
@@ -158,7 +158,7 @@ public class ListMemoriesResponseBody extends TeaModel {
 
     public static class ListMemoriesResponseBodyItemsContent extends TeaModel {
         /**
-         * <p>The memory text.</p>
+         * <p>The text content of the memory.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -184,7 +184,7 @@ public class ListMemoriesResponseBody extends TeaModel {
 
     public static class ListMemoriesResponseBodyItemsScope extends TeaModel {
         /**
-         * <p>The agent ID. The length is limited to 1 to 128 UTF-8 bytes. The value cannot contain a forward slash (/) or an asterisk (*). This field is not returned if the memory is not associated with an agent ID.</p>
+         * <p>The agent ID defined by the caller. It cannot be empty when provided and can contain up to 128 UTF-8 bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>agent-001</p>
@@ -193,7 +193,7 @@ public class ListMemoriesResponseBody extends TeaModel {
         public String agentId;
 
         /**
-         * <p>The session ID. The length is limited to 1 to 128 UTF-8 bytes. The value cannot contain a forward slash (/) or an asterisk (*). This field is not returned if the memory is not associated with a session ID.</p>
+         * <p>The session ID defined by the caller. It cannot be empty when provided and can contain up to 128 UTF-8 bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>session-001</p>
@@ -202,7 +202,7 @@ public class ListMemoriesResponseBody extends TeaModel {
         public String sessionId;
 
         /**
-         * <p>The business team ID defined by the caller. This field cannot be empty when provided and can be up to 128 UTF-8 bytes in length.</p>
+         * <p>The business team ID defined by the caller. It cannot be empty when provided and can contain up to 128 UTF-8 bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>team-001</p>
@@ -211,7 +211,7 @@ public class ListMemoriesResponseBody extends TeaModel {
         public String teamId;
 
         /**
-         * <p>The user ID. The length is limited to 1 to 128 UTF-8 bytes. The value cannot contain a forward slash (/) or an asterisk (*). This field is not returned if the memory is not associated with a user ID.</p>
+         * <p>The business user ID defined by the caller. It cannot be empty when provided and can contain up to 128 UTF-8 bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>user-001</p>
@@ -260,13 +260,13 @@ public class ListMemoriesResponseBody extends TeaModel {
 
     public static class ListMemoriesResponseBodyItems extends TeaModel {
         /**
-         * <p>The memory content.</p>
+         * <p>The main content of the memory.</p>
          */
         @NameInMap("content")
         public ListMemoriesResponseBodyItemsContent content;
 
         /**
-         * <p>The creation time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</p>
+         * <p>The creation time in RFC 3339 format with time zone.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-09-23T10:00:00Z</p>
@@ -275,7 +275,7 @@ public class ListMemoriesResponseBody extends TeaModel {
         public String createdAt;
 
         /**
-         * <p>The long-term memory ID.</p>
+         * <p>The unique identifier of the memory.</p>
          * 
          * <strong>example:</strong>
          * <p>mem-2f5f9c5a8d0e4c3b</p>
@@ -284,7 +284,7 @@ public class ListMemoriesResponseBody extends TeaModel {
         public String memoryId;
 
         /**
-         * <p>The memory metadata.</p>
+         * <p>The string key-value tags set by the caller. A maximum of 16 tags are supported. A key can contain up to 64 Unicode characters, and a value can contain up to 1,024 Unicode characters. Empty strings are allowed. Nested objects or arrays are not supported.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;topic&quot;:&quot;hiking&quot;}</p>
@@ -293,18 +293,13 @@ public class ListMemoriesResponseBody extends TeaModel {
         public java.util.Map<String, String> metadata;
 
         /**
-         * <p>The memory scope.</p>
+         * <p>The business scope associated with the content. Each dimension is defined by the caller.</p>
          */
         @NameInMap("scope")
         public ListMemoriesResponseBodyItemsScope scope;
 
         /**
-         * <p>The source of the memory. Valid values:</p>
-         * <ul>
-         * <li>session_extraction: Extracted from session events.</li>
-         * <li>content_extraction: Extracted from text or messages.</li>
-         * <li>direct: Written directly.</li>
-         * </ul>
+         * <p>The source of the memory. Valid values: session_extraction (extracted from session events), content_extraction (extracted from text or messages), and direct (written directly).</p>
          * 
          * <strong>example:</strong>
          * <p>session_extraction</p>
@@ -313,13 +308,7 @@ public class ListMemoriesResponseBody extends TeaModel {
         public String source;
 
         /**
-         * <p>The memory content type. Valid values:</p>
-         * <ul>
-         * <li>semantic: Semantic memory.</li>
-         * <li>skill: Skill.</li>
-         * <li>user_profile: User preference.</li>
-         * <li>session_summary: Session summary.</li>
-         * </ul>
+         * <p>The content type of the memory. Valid values: semantic (semantics), skill (skill), user_profile (user preference), and session_summary (session summary).</p>
          * 
          * <strong>example:</strong>
          * <p>semantic</p>
@@ -328,7 +317,7 @@ public class ListMemoriesResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>The last update time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</p>
+         * <p>The last update time in RFC 3339 format with time zone.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-09-23T10:05:00Z</p>
@@ -337,7 +326,7 @@ public class ListMemoriesResponseBody extends TeaModel {
         public String updatedAt;
 
         /**
-         * <p>Indicates whether the memory is valid. A value of false indicates that the memory is revoked and is not included in valid memory retrieval.</p>
+         * <p>Specifies whether the memory is valid. A value of false indicates that the memory is revoked and is excluded from valid memory retrieval.</p>
          */
         @NameInMap("valid")
         public Boolean valid;

@@ -81,7 +81,7 @@ public class GetSkillDetailResponseBody extends TeaModel {
          * <p>The description.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sample description to illustrate the resource purpose</p>
+         * <p>Sample description to illustrate the purpose of the resource</p>
          */
         @NameInMap("description")
         public String description;
@@ -123,7 +123,7 @@ public class GetSkillDetailResponseBody extends TeaModel {
         public Long updateTime;
 
         /**
-         * <p>The version number. A value of HEAD indicates a persistent draft, which should be displayed as a draft in the user interface.</p>
+         * <p>The version number.</p>
          * 
          * <strong>example:</strong>
          * <p>1.0.0</p>
@@ -232,7 +232,7 @@ public class GetSkillDetailResponseBody extends TeaModel {
          * <p>The description.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sample description to illustrate the resource purpose</p>
+         * <p>Sample description to illustrate the purpose of the resource</p>
          */
         @NameInMap("description")
         public String description;
@@ -247,7 +247,7 @@ public class GetSkillDetailResponseBody extends TeaModel {
         public Long downloadCount;
 
         /**
-         * <p>The draft pattern. HEAD indicates that the skill has a persistent draft, and VERSIONED indicates that a draft with a version number is created for each edit. This is determined by the server, and clients invoke What to do next by routing based on this value.</p>
+         * <p>The draft pattern. HEAD indicates that the skill has a persistent draft, and VERSIONED indicates that each edit creates a draft with a version number. This is determined by the server, and the invoker determines the routing for What to do next based on this value.</p>
          * 
          * <strong>example:</strong>
          * <p>HEAD</p>
@@ -256,13 +256,13 @@ public class GetSkillDetailResponseBody extends TeaModel {
         public String draftMode;
 
         /**
-         * <p>Indicates whether the root data is editable.</p>
+         * <p>Specifies whether the root data is editable.</p>
          */
         @NameInMap("editable")
         public Boolean editable;
 
         /**
-         * <p>The version being edited. The value is HEAD in HEAD draft mode.</p>
+         * <p>The version being edited.</p>
          * 
          * <strong>example:</strong>
          * <p>1.0.0</p>
@@ -271,7 +271,7 @@ public class GetSkillDetailResponseBody extends TeaModel {
         public String editingVersion;
 
         /**
-         * <p>Indicates whether the skill is enabled.</p>
+         * <p>Specifies whether the skill is enabled.</p>
          */
         @NameInMap("enable")
         public Boolean enable;
@@ -328,7 +328,7 @@ public class GetSkillDetailResponseBody extends TeaModel {
         public String owner;
 
         /**
-         * <p>The version under review. The value is HEAD in HEAD draft mode.</p>
+         * <p>The version under review.</p>
          * 
          * <strong>example:</strong>
          * <p>1.0.0</p>
@@ -370,7 +370,7 @@ public class GetSkillDetailResponseBody extends TeaModel {
         public String workspaceId;
 
         /**
-         * <p>Indicates whether the current user has write permissions.</p>
+         * <p>Specifies whether the current user has write permissions.</p>
          */
         @NameInMap("writeable")
         public Boolean writeable;

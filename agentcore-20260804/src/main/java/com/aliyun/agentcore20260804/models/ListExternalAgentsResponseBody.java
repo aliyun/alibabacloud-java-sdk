@@ -77,7 +77,7 @@ public class ListExternalAgentsResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The total number of records that meet the conditions.</p>
+     * <p>The total number of records that meet the filter conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -164,7 +164,25 @@ public class ListExternalAgentsResponseBody extends TeaModel {
 
     public static class ListExternalAgentsResponseBodyItems extends TeaModel {
         /**
-         * <p>The managed agent ID.</p>
+         * <p>The runtime selected during adoption. This field may be omitted in historical records.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>codex</p>
+         */
+        @NameInMap("adoptRuntime")
+        public String adoptRuntime;
+
+        /**
+         * <p>The adoption mode, which is determined by the server. Valid values: CONNECTED and COLLECTION_ONLY.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CONNECTED</p>
+         */
+        @NameInMap("adoptionMode")
+        public String adoptionMode;
+
+        /**
+         * <p>The ID of the managed agent.</p>
          * 
          * <strong>example:</strong>
          * <p>agent-1</p>
@@ -265,6 +283,22 @@ public class ListExternalAgentsResponseBody extends TeaModel {
         public static ListExternalAgentsResponseBodyItems build(java.util.Map<String, ?> map) throws Exception {
             ListExternalAgentsResponseBodyItems self = new ListExternalAgentsResponseBodyItems();
             return TeaModel.build(map, self);
+        }
+
+        public ListExternalAgentsResponseBodyItems setAdoptRuntime(String adoptRuntime) {
+            this.adoptRuntime = adoptRuntime;
+            return this;
+        }
+        public String getAdoptRuntime() {
+            return this.adoptRuntime;
+        }
+
+        public ListExternalAgentsResponseBodyItems setAdoptionMode(String adoptionMode) {
+            this.adoptionMode = adoptionMode;
+            return this;
+        }
+        public String getAdoptionMode() {
+            return this.adoptionMode;
         }
 
         public ListExternalAgentsResponseBodyItems setAgentId(String agentId) {

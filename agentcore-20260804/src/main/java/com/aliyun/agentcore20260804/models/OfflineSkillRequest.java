@@ -25,7 +25,13 @@ public class OfflineSkillRequest extends TeaModel {
 
     public static class OfflineSkillRequestBody extends TeaModel {
         /**
-         * <p>The scope of the operation. Valid values: skill (the entire skill) and version (a specified version).</p>
+         * <p>Specifies whether to ignore associated agents and agent templates and forcibly take the skill offline.</p>
+         */
+        @NameInMap("force")
+        public Boolean force;
+
+        /**
+         * <p>The operation scope. Valid values: skill (the entire skill) and version (a specified version).</p>
          * 
          * <strong>example:</strong>
          * <p>version</p>
@@ -45,6 +51,14 @@ public class OfflineSkillRequest extends TeaModel {
         public static OfflineSkillRequestBody build(java.util.Map<String, ?> map) throws Exception {
             OfflineSkillRequestBody self = new OfflineSkillRequestBody();
             return TeaModel.build(map, self);
+        }
+
+        public OfflineSkillRequestBody setForce(Boolean force) {
+            this.force = force;
+            return this;
+        }
+        public Boolean getForce() {
+            return this.force;
         }
 
         public OfflineSkillRequestBody setScope(String scope) {

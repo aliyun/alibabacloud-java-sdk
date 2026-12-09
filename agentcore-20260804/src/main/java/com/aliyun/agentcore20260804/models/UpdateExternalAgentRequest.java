@@ -11,7 +11,7 @@ public class UpdateExternalAgentRequest extends TeaModel {
     public UpdateExternalAgentRequestBody body;
 
     /**
-     * <p>The reserved query parameter. The backend does not currently provide idempotence guarantees for deduplication or recovery of original acceptance results based on this identifier.</p>
+     * <p>The reserved query parameter. The backend does not currently provide idempotency guarantees for deduplication or restoration of original acceptance results based on this identifier.</p>
      * 
      * <strong>example:</strong>
      * <p>client-token-1</p>
@@ -42,7 +42,7 @@ public class UpdateExternalAgentRequest extends TeaModel {
 
     public static class UpdateExternalAgentRequestBodyEnvironmentCredentialReferences extends TeaModel {
         /**
-         * <p>The credential ID. This parameter is required when passing a credential reference item and is verified by the backend.</p>
+         * <p>This parameter is required when a credential reference item is passed and is validated by the backend.</p>
          * 
          * <strong>example:</strong>
          * <p>cred-example</p>
@@ -67,7 +67,7 @@ public class UpdateExternalAgentRequest extends TeaModel {
 
     public static class UpdateExternalAgentRequestBodyEnvironment extends TeaModel {
         /**
-         * <p>The list of credential references. You must explicitly provide this list when passing the environment object, and it cannot be null. The list is replaced in its entirety. If you do not pass environment during an update, the original binding is retained. If you pass an empty list or set environment to null, the binding is cleared. Pass only the credential ID, not the actual key.</p>
+         * <p>When the environment object is passed, you must explicitly provide this list, and it cannot be null. The list is replaced in its entirety. If the environment parameter is not passed during an update, the original binding is retained. If an empty list is passed or the environment parameter is null, the binding is cleared. Pass only the credential ID, not the actual key.</p>
          */
         @NameInMap("credentialReferences")
         public java.util.List<UpdateExternalAgentRequestBodyEnvironmentCredentialReferences> credentialReferences;
@@ -98,7 +98,7 @@ public class UpdateExternalAgentRequest extends TeaModel {
         public Boolean enabled;
 
         /**
-         * <p>The quota limit type. This parameter is required and verified by the backend when the quota is enabled. Fixed value: token.</p>
+         * <p>The quota limit type. This parameter is required and validated by the backend when the quota is enabled. Fixed value: token.</p>
          * 
          * <strong>example:</strong>
          * <p>token</p>
@@ -107,7 +107,7 @@ public class UpdateExternalAgentRequest extends TeaModel {
         public String limitType;
 
         /**
-         * <p>The statistical period of the quota. This parameter is required and verified by the backend when the quota is enabled. Valid values: day (daily) and month (monthly).</p>
+         * <p>The statistical period of the quota. This parameter is required and validated by the backend when the quota is enabled. Valid values: day (daily) and month (monthly).</p>
          * 
          * <strong>example:</strong>
          * <p>day</p>
@@ -116,7 +116,7 @@ public class UpdateExternalAgentRequest extends TeaModel {
         public String periodType;
 
         /**
-         * <p>The maximum number of tokens that can be consumed in a single period. This parameter is required and verified by the backend when the quota is enabled. The value must be greater than 0.</p>
+         * <p>The maximum number of tokens allowed to be consumed in a single period. This parameter is required and validated by the backend when the quota is enabled. The value must be greater than 0.</p>
          * 
          * <strong>example:</strong>
          * <p>1000000</p>
@@ -185,7 +185,7 @@ public class UpdateExternalAgentRequest extends TeaModel {
         public String modelName;
 
         /**
-         * <p>The model token quota configuration. If you do not pass this parameter, no quota is configured.</p>
+         * <p>The model token quota configuration. If this parameter is not passed, no quota is configured.</p>
          */
         @NameInMap("quota")
         public UpdateExternalAgentRequestBodyModelQuota quota;
@@ -293,7 +293,7 @@ public class UpdateExternalAgentRequest extends TeaModel {
         public String version;
 
         /**
-         * <p>The skill reference version selector, which supports LABEL tags and VERSION specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.</p>
+         * <p>The skill reference version selector, which supports LABEL tags and specific VERSION numbers. If this parameter is omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.</p>
          */
         @NameInMap("versionSelector")
         public UpdateExternalAgentRequestBodySkillsVersionSelector versionSelector;
@@ -449,16 +449,28 @@ public class UpdateExternalAgentRequest extends TeaModel {
 
     public static class UpdateExternalAgentRequestBody extends TeaModel {
         /**
+         * <p>The managed runtime. If this parameter is omitted, the saved value is retained. An explicit null or empty string is rejected by business validation. After the saved value and the request are merged, both the operating system and the runtime must be specified.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>codex</p>
+         * 
+         * <strong>if can be null:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("adoptRuntime")
+        public String adoptRuntime;
+
+        /**
          * <p>The description of the managed agent.</p>
          * 
          * <strong>example:</strong>
-         * <p>A code review agent that runs in the user environment</p>
+         * <p>A code review agent running in the user environment</p>
          */
         @NameInMap("description")
         public String description;
 
         /**
-         * <p>The credential binding configuration. If you do not pass this parameter, the original binding is retained. If you pass an object, you must explicitly provide a non-null credentialReferences list, and the list is replaced in its entirety. If the list is empty or environment is null, the binding is cleared. Empty objects and objects that contain only common environment variables are invalid.</p>
+         * <p>If this parameter is not passed, the original binding is retained. When an object is passed, you must explicitly provide a non-null credentialReferences list, and the list is replaced in its entirety. An empty list or a null environment clears the binding. Empty objects and objects containing only common environment variables are invalid.</p>
          */
         @NameInMap("environment")
         public UpdateExternalAgentRequestBodyEnvironment environment;
@@ -479,7 +491,7 @@ public class UpdateExternalAgentRequest extends TeaModel {
         public UpdateExternalAgentRequestBodyModel model;
 
         /**
-         * <p>The source of the model configuration. PLATFORM indicates that the platform parses and delivers the model configuration. RUNTIME indicates that the external runtime manages the model itself, and the model parameter cannot be passed at the same time. Valid values: PLATFORM (platform model) and RUNTIME (runtime model).</p>
+         * <p>The source of the model configuration. PLATFORM indicates that the platform parses and delivers the model configuration. RUNTIME indicates that the external runtime manages the model independently, and the model parameter cannot be passed at the same time. Valid values: PLATFORM (platform model) and RUNTIME (runtime model).</p>
          * 
          * <strong>example:</strong>
          * <p>PLATFORM</p>
@@ -495,6 +507,18 @@ public class UpdateExternalAgentRequest extends TeaModel {
          */
         @NameInMap("name")
         public String name;
+
+        /**
+         * <p>The managed operating system, which can be updated to linux-macos or windows. If this parameter is omitted, the saved value is retained. An explicit null or empty string is rejected by business validation.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>linux-macos</p>
+         * 
+         * <strong>if can be null:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("operatingSystem")
+        public String operatingSystem;
 
         /**
          * <p>The list of skill configurations.</p>
@@ -517,6 +541,14 @@ public class UpdateExternalAgentRequest extends TeaModel {
         public static UpdateExternalAgentRequestBody build(java.util.Map<String, ?> map) throws Exception {
             UpdateExternalAgentRequestBody self = new UpdateExternalAgentRequestBody();
             return TeaModel.build(map, self);
+        }
+
+        public UpdateExternalAgentRequestBody setAdoptRuntime(String adoptRuntime) {
+            this.adoptRuntime = adoptRuntime;
+            return this;
+        }
+        public String getAdoptRuntime() {
+            return this.adoptRuntime;
         }
 
         public UpdateExternalAgentRequestBody setDescription(String description) {
@@ -565,6 +597,14 @@ public class UpdateExternalAgentRequest extends TeaModel {
         }
         public String getName() {
             return this.name;
+        }
+
+        public UpdateExternalAgentRequestBody setOperatingSystem(String operatingSystem) {
+            this.operatingSystem = operatingSystem;
+            return this;
+        }
+        public String getOperatingSystem() {
+            return this.operatingSystem;
         }
 
         public UpdateExternalAgentRequestBody setSkills(java.util.List<UpdateExternalAgentRequestBodySkills> skills) {

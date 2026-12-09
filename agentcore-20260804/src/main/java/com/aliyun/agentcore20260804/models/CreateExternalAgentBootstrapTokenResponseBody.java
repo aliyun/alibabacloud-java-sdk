@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateExternalAgentBootstrapTokenResponseBody extends TeaModel {
     /**
-     * <p>The business status code. A value of SUCCESS indicates success.</p>
+     * <p>The business status code. The value is SUCCESS if the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>SUCCESS</p>
@@ -14,13 +14,13 @@ public class CreateExternalAgentBootstrapTokenResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The bootstrap token and CMS configuration required for the managed agent onboarding.</p>
+     * <p>The bootstrap token and CMS configuration required for the managed agent to access the service.</p>
      */
     @NameInMap("data")
     public CreateExternalAgentBootstrapTokenResponseBodyData data;
 
     /**
-     * <p>The HTTP status code. A value of 200 indicates success.</p>
+     * <p>The HTTP status code. The value is 200 if the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -175,7 +175,7 @@ public class CreateExternalAgentBootstrapTokenResponseBody extends TeaModel {
         public String agentId;
 
         /**
-         * <p>The bootstrap token used for the managed agent onboarding.</p>
+         * <p>The bootstrap token used for the managed agent to access the service.</p>
          * 
          * <strong>example:</strong>
          * <p>bootstrap-token</p>
@@ -184,13 +184,13 @@ public class CreateExternalAgentBootstrapTokenResponseBody extends TeaModel {
         public String bootstrapToken;
 
         /**
-         * <p>The CMS configuration used for the managed agent onboarding.</p>
+         * <p>The CMS configuration used for the managed agent to access the service.</p>
          */
         @NameInMap("cms")
         public CreateExternalAgentBootstrapTokenResponseBodyDataCms cms;
 
         /**
-         * <p>The network type for access. Valid values: INTRANET (internal network) and INTERNET (Internet).</p>
+         * <p>The access network type. Valid values: INTRANET (internal network) and INTERNET (Internet).</p>
          * 
          * <strong>example:</strong>
          * <p>INTERNET</p>

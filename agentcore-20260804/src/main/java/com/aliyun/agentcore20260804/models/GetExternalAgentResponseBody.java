@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetExternalAgentResponseBody extends TeaModel {
     /**
-     * <p>The business status code. A value of SUCCESS indicates success.</p>
+     * <p>The business status code. The value is SUCCESS for a successful request.</p>
      * 
      * <strong>example:</strong>
      * <p>SUCCESS</p>
@@ -20,7 +20,7 @@ public class GetExternalAgentResponseBody extends TeaModel {
     public GetExternalAgentResponseBodyData data;
 
     /**
-     * <p>The HTTP status code. A value of 200 indicates success.</p>
+     * <p>The HTTP status code. The value is 200 for a successful request.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -29,7 +29,7 @@ public class GetExternalAgentResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The message about the request processing result.</p>
+     * <p>The request processing result message.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -107,7 +107,7 @@ public class GetExternalAgentResponseBody extends TeaModel {
 
     public static class GetExternalAgentResponseBodyDataConfiguredSkillsVersionSelector extends TeaModel {
         /**
-         * <p>The version selector type. A value of LABEL indicates selection by label, and a value of VERSION indicates selection by specific version.</p>
+         * <p>The type of the version selector.</p>
          * 
          * <strong>example:</strong>
          * <p>LABEL</p>
@@ -116,7 +116,7 @@ public class GetExternalAgentResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>The value of the selector. If the type is LABEL, the value is a label name such as latest. If the type is VERSION, the value is a specific version number.</p>
+         * <p>The value of the version selector. For LABEL, this is the tag name, such as latest. For VERSION, this is the specific version number.</p>
          * 
          * <strong>example:</strong>
          * <p>latest</p>
@@ -159,7 +159,7 @@ public class GetExternalAgentResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The skill source type. Valid values: REFERENCE (references AI Registry assets) and STATIC (statically provided with the deployment artifact).</p>
+         * <p>The skill source type. REFERENCE indicates referencing AI Registry assets. STATIC indicates static provision with the package. Valid values: REFERENCE and STATIC.</p>
          * 
          * <strong>example:</strong>
          * <p>REFERENCE</p>
@@ -168,7 +168,7 @@ public class GetExternalAgentResponseBody extends TeaModel {
         public String sourceType;
 
         /**
-         * <p>The version. This is a legacy compatibility field. For new requests, use sourceType and versionSelector.</p>
+         * <p>A legacy compatibility field. For new requests, use sourceType and versionSelector.</p>
          * 
          * <strong>example:</strong>
          * <p>1.0.0</p>
@@ -177,7 +177,7 @@ public class GetExternalAgentResponseBody extends TeaModel {
         public String version;
 
         /**
-         * <p>The skill reference version selector, which supports LABEL and VERSION. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.</p>
+         * <p>The version selector referenced by the skill. Supports LABEL for tags and VERSION for specific versions. Defaults to LABEL/latest when omitted. Selectors are not provided for STATIC sources.</p>
          */
         @NameInMap("versionSelector")
         public GetExternalAgentResponseBodyDataConfiguredSkillsVersionSelector versionSelector;
@@ -223,7 +223,7 @@ public class GetExternalAgentResponseBody extends TeaModel {
 
     public static class GetExternalAgentResponseBodyDataEnvironmentCredentialReferences extends TeaModel {
         /**
-         * <p>Required when passing a credential reference item. This field is validated by the backend.</p>
+         * <p>Required when a credential reference item is passed. Validated by the backend.</p>
          * 
          * <strong>example:</strong>
          * <p>cred-example</p>
@@ -248,7 +248,7 @@ public class GetExternalAgentResponseBody extends TeaModel {
 
     public static class GetExternalAgentResponseBodyDataEnvironment extends TeaModel {
         /**
-         * <p>The list of credential references. You must explicitly provide this list when passing the environment object, and it cannot be null. The list is replaced as a whole. If you do not pass the environment object during an update, the original bindings are retained. If you pass an empty list or set environment to null, the bindings are cleared. Pass only the credential ID, not the actual secret.</p>
+         * <p>This list must be explicitly provided when the environment object is passed and cannot be null. The entire list is replaced during updates. If the environment object is omitted during an update, the original bindings are retained. If an empty list is passed or the environment object is null, the bindings are cleared. Only the credential ID is passed, not the actual secret.</p>
          */
         @NameInMap("credentialReferences")
         public java.util.List<GetExternalAgentResponseBodyDataEnvironmentCredentialReferences> credentialReferences;
@@ -270,12 +270,7 @@ public class GetExternalAgentResponseBody extends TeaModel {
 
     public static class GetExternalAgentResponseBodyDataExternalAgentStatus extends TeaModel {
         /**
-         * <p>The heartbeat status. ONLINE indicates that the most recent heartbeat did not exceed the configured timeout threshold. STALE indicates that the heartbeat has timed out. UNKNOWN indicates that the heartbeat is missing or the format is invalid. Valid values:</p>
-         * <ul>
-         * <li>ONLINE: Online.</li>
-         * <li>STALE: Heartbeat expired.</li>
-         * <li>UNKNOWN: Unknown.</li>
-         * </ul>
+         * <p>The heartbeat status. ONLINE indicates that the latest heartbeat is within the configured timeout threshold. STALE indicates that the heartbeat has timed out. UNKNOWN indicates that the heartbeat is missing or the format is invalid. Valid values: ONLINE, STALE, and UNKNOWN.</p>
          * 
          * <strong>example:</strong>
          * <p>ONLINE</p>
@@ -293,7 +288,7 @@ public class GetExternalAgentResponseBody extends TeaModel {
         public String lastActiveAt;
 
         /**
-         * <p>The time of the most recent heartbeat from the managed agent, in RFC 3339 format.</p>
+         * <p>The time of the last heartbeat from the managed agent, in RFC 3339 format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-01-01T00:00:00Z</p>
@@ -395,7 +390,7 @@ public class GetExternalAgentResponseBody extends TeaModel {
         public Boolean overLimit;
 
         /**
-         * <p>The quota statistical period. A value of day indicates daily statistics, and a value of month indicates monthly statistics.</p>
+         * <p>The quota statistical period. Valid values: day and month.</p>
          * 
          * <strong>example:</strong>
          * <p>day</p>
@@ -513,7 +508,7 @@ public class GetExternalAgentResponseBody extends TeaModel {
         public String modelName;
 
         /**
-         * <p>The model token quota configuration and usage status in the current cycle. This field is empty if no quota is configured.</p>
+         * <p>The model token quota configuration and the quota usage status in the current cycle. This field is empty if no quota is configured.</p>
          */
         @NameInMap("quota")
         public GetExternalAgentResponseBodyDataModelQuota quota;
@@ -551,7 +546,7 @@ public class GetExternalAgentResponseBody extends TeaModel {
 
     public static class GetExternalAgentResponseBodyDataSkillsVersionSelector extends TeaModel {
         /**
-         * <p>The version selector type. A value of LABEL indicates selection by label, and a value of VERSION indicates selection by specific version.</p>
+         * <p>The type of the version selector.</p>
          * 
          * <strong>example:</strong>
          * <p>LABEL</p>
@@ -560,7 +555,7 @@ public class GetExternalAgentResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>The value of the selector. If the type is LABEL, the value is a label name such as latest. If the type is VERSION, the value is a specific version number.</p>
+         * <p>The value of the version selector. For LABEL, this is the tag name, such as latest. For VERSION, this is the specific version number.</p>
          * 
          * <strong>example:</strong>
          * <p>latest</p>
@@ -593,7 +588,7 @@ public class GetExternalAgentResponseBody extends TeaModel {
 
     public static class GetExternalAgentResponseBodyDataSkills extends TeaModel {
         /**
-         * <p>The version applied at runtime. This field is read-only.</p>
+         * <p>The effective version at runtime. This field is read-only.</p>
          * 
          * <strong>example:</strong>
          * <p>1.0.0</p>
@@ -602,7 +597,7 @@ public class GetExternalAgentResponseBody extends TeaModel {
         public String appliedVersion;
 
         /**
-         * <p>Indicates whether the skill is from a fixed template. This field is read-only. Items from a template cannot be removed.</p>
+         * <p>Indicates whether the skill originates from a fixed template. This field is read-only. Items from templates cannot be removed.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -629,7 +624,7 @@ public class GetExternalAgentResponseBody extends TeaModel {
         public String resolvedVersion;
 
         /**
-         * <p>The skill source type. Valid values: REFERENCE (references AI Registry assets) and STATIC (statically provided with the deployment artifact).</p>
+         * <p>The skill source type. REFERENCE indicates referencing AI Registry assets. STATIC indicates static provision with the package. Valid values: REFERENCE and STATIC.</p>
          * 
          * <strong>example:</strong>
          * <p>REFERENCE</p>
@@ -647,7 +642,7 @@ public class GetExternalAgentResponseBody extends TeaModel {
         public String version;
 
         /**
-         * <p>The skill reference version selector, which supports LABEL and VERSION. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.</p>
+         * <p>The version selector referenced by the skill. Supports LABEL for tags and VERSION for specific versions. Defaults to LABEL/latest when omitted. Selectors are not provided for STATIC sources.</p>
          */
         @NameInMap("versionSelector")
         public GetExternalAgentResponseBodyDataSkillsVersionSelector versionSelector;
@@ -793,7 +788,7 @@ public class GetExternalAgentResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The tool type. Valid values: MCP (MCP tool).</p>
+         * <p>The tool type. Valid values: MCP.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -826,6 +821,24 @@ public class GetExternalAgentResponseBody extends TeaModel {
     }
 
     public static class GetExternalAgentResponseBodyData extends TeaModel {
+        /**
+         * <p>The runtime selected during adoption. This field may be omitted in historical records.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>codex</p>
+         */
+        @NameInMap("adoptRuntime")
+        public String adoptRuntime;
+
+        /**
+         * <p>The adoption mode, which is determined by the server. Valid values: CONNECTED and COLLECTION_ONLY.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CONNECTED</p>
+         */
+        @NameInMap("adoptionMode")
+        public String adoptionMode;
+
         /**
          * <p>The managed agent ID.</p>
          * 
@@ -908,7 +921,7 @@ public class GetExternalAgentResponseBody extends TeaModel {
         public Long latestSpecVersion;
 
         /**
-         * <p>The processing status of the latest specification version. Valid values: pending (pending), processing (processing), waiting_retry (waiting for retry), succeeded (succeeded), failed (failed), and superseded (superseded by a new version).</p>
+         * <p>The processing status of the latest specification version. Valid values: pending, processing, waiting_retry, succeeded, failed, and superseded.</p>
          * 
          * <strong>example:</strong>
          * <p>pending</p>
@@ -923,7 +936,7 @@ public class GetExternalAgentResponseBody extends TeaModel {
         public GetExternalAgentResponseBodyDataModel model;
 
         /**
-         * <p>The source of the model configuration. A value of PLATFORM indicates that the platform parses and delivers the model configuration. A value of RUNTIME indicates that the external runtime manages the model, and the model parameter cannot be passed at the same time. Valid values: PLATFORM (platform model) and RUNTIME (runtime model).</p>
+         * <p>The source of the model configuration. PLATFORM indicates that the platform parses and delivers the model configuration. RUNTIME indicates that the external runtime manages the model independently, and the model parameter cannot be passed at the same time. Valid values: PLATFORM and RUNTIME.</p>
          * 
          * <strong>example:</strong>
          * <p>PLATFORM</p>
@@ -939,6 +952,15 @@ public class GetExternalAgentResponseBody extends TeaModel {
          */
         @NameInMap("name")
         public String name;
+
+        /**
+         * <p>The managed operating system, such as linux-macos or windows. This field may be omitted in historical records.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>linux-macos</p>
+         */
+        @NameInMap("operatingSystem")
+        public String operatingSystem;
 
         /**
          * <p>The region ID.</p>
@@ -965,7 +987,7 @@ public class GetExternalAgentResponseBody extends TeaModel {
         public java.util.List<GetExternalAgentResponseBodyDataSkills> skills;
 
         /**
-         * <p>The status of the managed agent. Valid values: Creating (creating), Running (running), Failed (failed), Updating (updating), Deleting (deleting), and Deleted (deleted).</p>
+         * <p>The status of the managed agent. Valid values: Creating, Running, Failed, Updating, Deleting, and Deleted.</p>
          * 
          * <strong>example:</strong>
          * <p>Running</p>
@@ -1006,6 +1028,22 @@ public class GetExternalAgentResponseBody extends TeaModel {
         public static GetExternalAgentResponseBodyData build(java.util.Map<String, ?> map) throws Exception {
             GetExternalAgentResponseBodyData self = new GetExternalAgentResponseBodyData();
             return TeaModel.build(map, self);
+        }
+
+        public GetExternalAgentResponseBodyData setAdoptRuntime(String adoptRuntime) {
+            this.adoptRuntime = adoptRuntime;
+            return this;
+        }
+        public String getAdoptRuntime() {
+            return this.adoptRuntime;
+        }
+
+        public GetExternalAgentResponseBodyData setAdoptionMode(String adoptionMode) {
+            this.adoptionMode = adoptionMode;
+            return this;
+        }
+        public String getAdoptionMode() {
+            return this.adoptionMode;
         }
 
         public GetExternalAgentResponseBodyData setAgentId(String agentId) {
@@ -1118,6 +1156,14 @@ public class GetExternalAgentResponseBody extends TeaModel {
         }
         public String getName() {
             return this.name;
+        }
+
+        public GetExternalAgentResponseBodyData setOperatingSystem(String operatingSystem) {
+            this.operatingSystem = operatingSystem;
+            return this;
+        }
+        public String getOperatingSystem() {
+            return this.operatingSystem;
         }
 
         public GetExternalAgentResponseBodyData setRegionId(String regionId) {

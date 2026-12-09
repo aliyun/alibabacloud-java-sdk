@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateExternalAgentResponseBody extends TeaModel {
     /**
-     * <p>The business status code. The value is SUCCESS for a successful request.</p>
+     * <p>The business status code. A value of SUCCESS indicates success.</p>
      * 
      * <strong>example:</strong>
      * <p>SUCCESS</p>
@@ -20,7 +20,7 @@ public class UpdateExternalAgentResponseBody extends TeaModel {
     public UpdateExternalAgentResponseBodyData data;
 
     /**
-     * <p>The HTTP status code. The value is 200 for a successful request.</p>
+     * <p>The HTTP status code. A value of 200 indicates success.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -168,7 +168,7 @@ public class UpdateExternalAgentResponseBody extends TeaModel {
         public String sourceType;
 
         /**
-         * <p>The legacy compatibility field. For new requests, use sourceType and versionSelector.</p>
+         * <p>The legacy compatibility field. Use sourceType and versionSelector for new requests.</p>
          * 
          * <strong>example:</strong>
          * <p>1.0.0</p>
@@ -177,7 +177,7 @@ public class UpdateExternalAgentResponseBody extends TeaModel {
         public String version;
 
         /**
-         * <p>The skill reference version selector, which supports LABEL tags and VERSION specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.</p>
+         * <p>The skill reference version selector, which supports LABEL tags and specific VERSION numbers. If this parameter is omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.</p>
          */
         @NameInMap("versionSelector")
         public UpdateExternalAgentResponseBodyDataConfiguredSkillsVersionSelector versionSelector;
@@ -223,7 +223,7 @@ public class UpdateExternalAgentResponseBody extends TeaModel {
 
     public static class UpdateExternalAgentResponseBodyDataEnvironmentCredentialReferences extends TeaModel {
         /**
-         * <p>The credential ID. This parameter is required when passing a credential reference item and is verified by the backend.</p>
+         * <p>This parameter is required when a credential reference item is passed and is validated by the backend.</p>
          * 
          * <strong>example:</strong>
          * <p>cred-example</p>
@@ -248,7 +248,7 @@ public class UpdateExternalAgentResponseBody extends TeaModel {
 
     public static class UpdateExternalAgentResponseBodyDataEnvironment extends TeaModel {
         /**
-         * <p>The list of credential references. You must explicitly provide this list when passing the environment object, and it cannot be null. The list is replaced in its entirety. If you do not pass environment during an update, the original binding is retained. If you pass an empty list or set environment to null, the binding is cleared. Pass only the credential ID, not the actual key.</p>
+         * <p>When the environment object is passed, you must explicitly provide this list, and it cannot be null. The list is replaced in its entirety. If the environment parameter is not passed during an update, the original binding is retained. If an empty list is passed or the environment parameter is null, the binding is cleared. Pass only the credential ID, not the actual key.</p>
          */
         @NameInMap("credentialReferences")
         public java.util.List<UpdateExternalAgentResponseBodyDataEnvironmentCredentialReferences> credentialReferences;
@@ -513,7 +513,7 @@ public class UpdateExternalAgentResponseBody extends TeaModel {
         public String modelName;
 
         /**
-         * <p>The model token quota configuration and usage status for the current period. This field is empty if no quota is configured.</p>
+         * <p>The model token quota configuration and the quota usage status for the current period. This field is empty if no quota is configured.</p>
          */
         @NameInMap("quota")
         public UpdateExternalAgentResponseBodyDataModelQuota quota;
@@ -593,7 +593,7 @@ public class UpdateExternalAgentResponseBody extends TeaModel {
 
     public static class UpdateExternalAgentResponseBodyDataSkills extends TeaModel {
         /**
-         * <p>The effective version applied at runtime. This field is read-only.</p>
+         * <p>The effective runtime version. This field is read-only.</p>
          * 
          * <strong>example:</strong>
          * <p>1.0.0</p>
@@ -602,7 +602,7 @@ public class UpdateExternalAgentResponseBody extends TeaModel {
         public String appliedVersion;
 
         /**
-         * <p>Indicates whether the skill is from a fixed template. This field is read-only, and template items cannot be removed.</p>
+         * <p>Indicates whether the skill is from a fixed template. This field is read-only. Template items cannot be removed.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -638,7 +638,7 @@ public class UpdateExternalAgentResponseBody extends TeaModel {
         public String sourceType;
 
         /**
-         * <p>The current target version for compatibility with legacy clients. New clients use resolvedVersion and determine the effective runtime version based on appliedVersion.</p>
+         * <p>The current target version compatible with legacy clients. New clients use resolvedVersion and determine the effective runtime version based on appliedVersion.</p>
          * 
          * <strong>example:</strong>
          * <p>1.0.0</p>
@@ -647,7 +647,7 @@ public class UpdateExternalAgentResponseBody extends TeaModel {
         public String version;
 
         /**
-         * <p>The skill reference version selector, which supports LABEL tags and VERSION specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.</p>
+         * <p>The skill reference version selector, which supports LABEL tags and specific VERSION numbers. If this parameter is omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.</p>
          */
         @NameInMap("versionSelector")
         public UpdateExternalAgentResponseBodyDataSkillsVersionSelector versionSelector;
@@ -827,6 +827,24 @@ public class UpdateExternalAgentResponseBody extends TeaModel {
 
     public static class UpdateExternalAgentResponseBodyData extends TeaModel {
         /**
+         * <p>The runtime selected during onboarding. This field may be omitted in historical records.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>codex</p>
+         */
+        @NameInMap("adoptRuntime")
+        public String adoptRuntime;
+
+        /**
+         * <p>The adoption mode, such as CONNECTED or COLLECTION_ONLY. This value is determined by the server.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CONNECTED</p>
+         */
+        @NameInMap("adoptionMode")
+        public String adoptionMode;
+
+        /**
          * <p>The managed agent ID.</p>
          * 
          * <strong>example:</strong>
@@ -872,7 +890,7 @@ public class UpdateExternalAgentResponseBody extends TeaModel {
          * <p>The description of the managed agent.</p>
          * 
          * <strong>example:</strong>
-         * <p>A code review agent that runs in the user environment</p>
+         * <p>A code review agent running in the user environment</p>
          */
         @NameInMap("description")
         public String description;
@@ -923,7 +941,7 @@ public class UpdateExternalAgentResponseBody extends TeaModel {
         public UpdateExternalAgentResponseBodyDataModel model;
 
         /**
-         * <p>The source of the model configuration. PLATFORM indicates that the platform parses and delivers the model configuration. RUNTIME indicates that the external runtime manages the model itself, and the model parameter cannot be passed at the same time. Valid values: PLATFORM (platform model) and RUNTIME (runtime model).</p>
+         * <p>The source of the model configuration. PLATFORM indicates that the platform parses and delivers the model configuration. RUNTIME indicates that the external runtime manages the model independently, and the model parameter cannot be passed at the same time. Valid values: PLATFORM (platform model) and RUNTIME (runtime model).</p>
          * 
          * <strong>example:</strong>
          * <p>PLATFORM</p>
@@ -939,6 +957,15 @@ public class UpdateExternalAgentResponseBody extends TeaModel {
          */
         @NameInMap("name")
         public String name;
+
+        /**
+         * <p>The managed operating system, such as Linux, macOS, or Windows. This field may be omitted in historical records.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>linux-macos</p>
+         */
+        @NameInMap("operatingSystem")
+        public String operatingSystem;
 
         /**
          * <p>The region ID.</p>
@@ -1006,6 +1033,22 @@ public class UpdateExternalAgentResponseBody extends TeaModel {
         public static UpdateExternalAgentResponseBodyData build(java.util.Map<String, ?> map) throws Exception {
             UpdateExternalAgentResponseBodyData self = new UpdateExternalAgentResponseBodyData();
             return TeaModel.build(map, self);
+        }
+
+        public UpdateExternalAgentResponseBodyData setAdoptRuntime(String adoptRuntime) {
+            this.adoptRuntime = adoptRuntime;
+            return this;
+        }
+        public String getAdoptRuntime() {
+            return this.adoptRuntime;
+        }
+
+        public UpdateExternalAgentResponseBodyData setAdoptionMode(String adoptionMode) {
+            this.adoptionMode = adoptionMode;
+            return this;
+        }
+        public String getAdoptionMode() {
+            return this.adoptionMode;
         }
 
         public UpdateExternalAgentResponseBodyData setAgentId(String agentId) {
@@ -1118,6 +1161,14 @@ public class UpdateExternalAgentResponseBody extends TeaModel {
         }
         public String getName() {
             return this.name;
+        }
+
+        public UpdateExternalAgentResponseBodyData setOperatingSystem(String operatingSystem) {
+            this.operatingSystem = operatingSystem;
+            return this;
+        }
+        public String getOperatingSystem() {
+            return this.operatingSystem;
         }
 
         public UpdateExternalAgentResponseBodyData setRegionId(String regionId) {

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListMemorySessionsRequest extends TeaModel {
     /**
-     * <p>The agent ID. If you do not specify this parameter, all agents are matched. The value must be 1 to 128 UTF-8 bytes in length and cannot contain a forward slash (/) or an asterisk (*).</p>
+     * <p>The agent ID defined by the caller. If specified, it cannot be empty and can be up to 128 UTF-8 bytes in length.</p>
      * 
      * <strong>example:</strong>
      * <p>agent-001</p>
@@ -14,7 +14,7 @@ public class ListMemorySessionsRequest extends TeaModel {
     public String agentId;
 
     /**
-     * <p>The maximum number of records per page. Default value: 100. Valid values: 1 to 100.</p>
+     * <p>The maximum number of records to return per page. Default value: 100. Valid values: 1 to 100.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -23,7 +23,7 @@ public class ListMemorySessionsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token for the next page.</p>
+     * <p>The token for the next page. Omit this parameter for the first query. To query the next page, use the value returned in the previous response and keep other filter conditions unchanged.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJvZmZzZXQiOjEwMH0=</p>
@@ -32,7 +32,7 @@ public class ListMemorySessionsRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The business team ID defined by the caller.</p>
+     * <p>The business team ID defined by the caller. If specified, it cannot be empty and can be up to 128 UTF-8 bytes in length.</p>
      * 
      * <strong>example:</strong>
      * <p>team-001</p>
@@ -41,7 +41,7 @@ public class ListMemorySessionsRequest extends TeaModel {
     public String teamId;
 
     /**
-     * <p>The user ID. If you do not specify this parameter, all users are matched. The value must be 1 to 128 UTF-8 bytes in length and cannot contain a forward slash (/) or an asterisk (*).</p>
+     * <p>The business user ID defined by the caller. If specified, it cannot be empty and can be up to 128 UTF-8 bytes in length.</p>
      * 
      * <strong>example:</strong>
      * <p>user-001</p>
