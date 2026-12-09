@@ -9,18 +9,16 @@ public class DeleteConsumerGroupSubscriptionRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <ul>
-     * <li></li>
-     * </ul>
+     * <p>TagA</p>
      */
     @NameInMap("filterExpression")
     public String filterExpression;
 
     /**
-     * <p>The type of the filter expression. Valid values:</p>
+     * <p>The filter expression type. Valid values:</p>
      * <ul>
-     * <li>SQL: SQL filtering</li>
-     * <li>TAG: tag filtering</li>
+     * <li>SQL: SQL filtering.</li>
+     * <li>TAG: Tag filtering.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

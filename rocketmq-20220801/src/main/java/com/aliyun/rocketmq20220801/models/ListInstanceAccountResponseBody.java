@@ -8,7 +8,7 @@ public class ListInstanceAccountResponseBody extends TeaModel {
      * <p>The details of the access denial. This parameter is returned only if the request is denied due to insufficient RAM permissions.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>{&quot;AuthAction&quot;:&quot;rocketmq:ListInstanceAccount&quot;,&quot;AuthPrincipalType&quot;:&quot;SubUser&quot;,&quot;NoPermissionType&quot;:&quot;ImplicitDeny&quot;,&quot;PolicyType&quot;:&quot;AccountLevelIdentityBasedPolicy&quot;}</p>
      */
     @NameInMap("accessDeniedDetail")
     public String accessDeniedDetail;

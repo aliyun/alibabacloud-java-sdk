@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetTraceRequest extends TeaModel {
     /**
-     * <p>The end time, in YYYY-MM-DD HH:mm:ss format.</p>
+     * <p>The end time. Format: YYYY-MM-DD HH:mm:ss.</p>
      * 
      * <strong>example:</strong>
      * <p>2024-09-09 09:00:00</p>
@@ -14,7 +14,7 @@ public class GetTraceRequest extends TeaModel {
     public String endTime;
 
     /**
-     * <p>The start time, in YYYY-MM-DD HH:mm:ss format.</p>
+     * <p>The start time. Format: YYYY-MM-DD HH:mm:ss.</p>
      * 
      * <strong>example:</strong>
      * <p>2023-05-10 10:42:11</p>

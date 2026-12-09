@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class DeleteInstanceIpWhitelistResponseBody extends TeaModel {
     /**
-     * <p>The details of the access denial. This parameter is returned only when the user is denied access due to lack of RAM permissions.</p>
+     * <p>The access denial details. This field is returned only when access is denied because the RAM user lacks permissions.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>{&quot;AuthAction&quot;:&quot;rocketmq:DeleteInstanceIpWhitelist&quot;,&quot;AuthPrincipalType&quot;:&quot;SubUser&quot;,&quot;NoPermissionType&quot;:&quot;ImplicitDeny&quot;,&quot;PolicyType&quot;:&quot;AccountLevelIdentityBasedPolicy&quot;}</p>
      */
     @NameInMap("accessDeniedDetail")
     public String accessDeniedDetail;

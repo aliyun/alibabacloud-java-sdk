@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class DeleteDisasterRecoveryPlanResponseBody extends TeaModel {
     /**
-     * <p>The details of the access denial. This field is returned only when access is denied due to insufficient RAM permissions.</p>
+     * <p>The access denial details. This field is returned only when access is denied because the RAM user lacks permissions.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>{&quot;AuthAction&quot;:&quot;rocketmq:DeleteDisasterRecoveryPlan&quot;,&quot;AuthPrincipalType&quot;:&quot;SubUser&quot;,&quot;NoPermissionType&quot;:&quot;ImplicitDeny&quot;,&quot;PolicyType&quot;:&quot;AccountLevelIdentityBasedPolicy&quot;}</p>
      */
     @NameInMap("accessDeniedDetail")
     public String accessDeniedDetail;

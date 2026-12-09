@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class DeleteConsumerGroupSubscriptionResponseBody extends TeaModel {
     /**
-     * <p>The access denial details. This parameter is returned only when the request is denied because the RAM user does not have the required permissions.</p>
+     * <p>The access denial details. This parameter is returned only when access is denied due to insufficient RAM permissions.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>{&quot;AuthAction&quot;:&quot;rocketmq:DeleteConsumerGroupSubscription&quot;,&quot;AuthPrincipalType&quot;:&quot;SubUser&quot;,&quot;NoPermissionType&quot;:&quot;ImplicitDeny&quot;,&quot;PolicyType&quot;:&quot;AccountLevelIdentityBasedPolicy&quot;}</p>
      */
     @NameInMap("accessDeniedDetail")
     public String accessDeniedDetail;
@@ -23,7 +23,7 @@ public class DeleteConsumerGroupSubscriptionResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The returned result.</p>
+     * <p>The response data.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

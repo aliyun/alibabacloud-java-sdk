@@ -8,7 +8,7 @@ public class UpdateInstanceAclResponseBody extends TeaModel {
      * <p>The details about the access denial. This parameter is returned only if the access is denied because the Resource Access Management (RAM) user does not have the required permissions.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>{&quot;AuthAction&quot;:&quot;rocketmq:UpdateInstanceAcl&quot;,&quot;AuthPrincipalType&quot;:&quot;SubUser&quot;,&quot;NoPermissionType&quot;:&quot;ImplicitDeny&quot;,&quot;PolicyType&quot;:&quot;AccountLevelIdentityBasedPolicy&quot;}</p>
      */
     @NameInMap("accessDeniedDetail")
     public String accessDeniedDetail;

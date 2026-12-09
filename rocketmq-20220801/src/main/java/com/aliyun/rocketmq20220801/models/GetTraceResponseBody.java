@@ -14,7 +14,7 @@ public class GetTraceResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The returned result.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("data")
     public GetTraceResponseBodyData data;
@@ -56,7 +56,7 @@ public class GetTraceResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID. Each request has a unique ID that you can use to troubleshoot issues.</p>
+     * <p>The request ID. Each request ID is unique and can be used for troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>7779A8FC-1BCD-5A1D-A603-C4A9BD8ADC49</p>
@@ -65,7 +65,7 @@ public class GetTraceResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -144,7 +144,7 @@ public class GetTraceResponseBody extends TeaModel {
 
     public static class GetTraceResponseBodyDataBrokerInfoOperations extends TeaModel {
         /**
-         * <p>The operation time, in YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The operation time. Format: YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-03-22 12:17:08</p>
@@ -186,7 +186,7 @@ public class GetTraceResponseBody extends TeaModel {
 
     public static class GetTraceResponseBodyDataBrokerInfo extends TeaModel {
         /**
-         * <p>The scheduled message status.</p>
+         * <p>The scheduled status.</p>
          * 
          * <strong>example:</strong>
          * <p>SUCCESS</p>
@@ -201,7 +201,7 @@ public class GetTraceResponseBody extends TeaModel {
         public java.util.List<GetTraceResponseBodyDataBrokerInfoOperations> operations;
 
         /**
-         * <p>The preset delivery time, in YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The preset delivery time. Format: YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-03-22 12:17:08</p>
@@ -210,7 +210,7 @@ public class GetTraceResponseBody extends TeaModel {
         public String presetDelayTime;
 
         /**
-         * <p>The recall result. This field is non-empty when a recall record exists.</p>
+         * <p>The recall result. This field is not empty when a recall record exists.</p>
          * 
          * <strong>example:</strong>
          * <p>RECALL_OK | RECALL_FAIL</p>
@@ -268,7 +268,7 @@ public class GetTraceResponseBody extends TeaModel {
         public String messageId;
 
         /**
-         * <p>The time when the message arrived in the dead-letter queue, in YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The time when the message was sent to the dead-letter queue. Format: YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-03-22 12:17:08</p>
@@ -327,7 +327,7 @@ public class GetTraceResponseBody extends TeaModel {
         public Boolean deadMessage;
 
         /**
-         * <p>The invisible time, in milliseconds.</p>
+         * <p>The invisibility duration in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -336,7 +336,7 @@ public class GetTraceResponseBody extends TeaModel {
         public Long invisibleTime;
 
         /**
-         * <p>The operation time, in YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The operation time. Format: YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-03-22 12:17:08</p>
@@ -519,7 +519,7 @@ public class GetTraceResponseBody extends TeaModel {
         public String consumerGroupId;
 
         /**
-         * <p>The dead-letter message information.</p>
+         * <p>The dead-letter information.</p>
          */
         @NameInMap("deadLetterInfo")
         public GetTraceResponseBodyDataConsumerInfosDeadLetterInfo deadLetterInfo;
@@ -597,7 +597,7 @@ public class GetTraceResponseBody extends TeaModel {
         public String body;
 
         /**
-         * <p>The origin of the message.</p>
+         * <p>The host that generated the message.</p>
          * 
          * <strong>example:</strong>
          * <p>x.x.x.x</p>
@@ -606,7 +606,7 @@ public class GetTraceResponseBody extends TeaModel {
         public String bornHost;
 
         /**
-         * <p>The time when the message was generated, in YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The time when the message was generated. Format: YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-03-22 12:17:08</p>
@@ -633,10 +633,10 @@ public class GetTraceResponseBody extends TeaModel {
         public String liteTopicName;
 
         /**
-         * <p>The previous sharding key. This field is exclusive to ordered messages.</p>
+         * <p>The message group. This field was previously known as the sharding key and is specific to ordered messages.</p>
          * 
          * <strong>example:</strong>
-         * <p>xx</p>
+         * <p>demo-group</p>
          */
         @NameInMap("messageGroup")
         public String messageGroup;
@@ -660,7 +660,7 @@ public class GetTraceResponseBody extends TeaModel {
          * <p>The list of tags.</p>
          * 
          * <strong>example:</strong>
-         * <p>xx</p>
+         * <p>demo-tag</p>
          */
         @NameInMap("messageTag")
         public String messageTag;
@@ -684,7 +684,7 @@ public class GetTraceResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The log broker address where the message is stored.</p>
+         * <p>The log broker where the message is stored.</p>
          * 
          * <strong>example:</strong>
          * <p>x.x.x.x</p>
@@ -693,7 +693,7 @@ public class GetTraceResponseBody extends TeaModel {
         public String storeHost;
 
         /**
-         * <p>The time when the message was stored in the log broker, in YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The time when the message was stored in the log broker. Format: YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-03-22 12:17:08</p>
@@ -714,7 +714,7 @@ public class GetTraceResponseBody extends TeaModel {
          * <p>The transaction ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>xx</p>
+         * <p>c1a5b3n9i2o9a***</p>
          */
         @NameInMap("transactionId")
         public String transactionId;
@@ -862,7 +862,7 @@ public class GetTraceResponseBody extends TeaModel {
 
     public static class GetTraceResponseBodyDataProducerInfoRecords extends TeaModel {
         /**
-         * <p>The time when the message arrived, in YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The arrival time. Format: YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-03-22 12:17:08</p>
@@ -880,7 +880,7 @@ public class GetTraceResponseBody extends TeaModel {
         public String clientHost;
 
         /**
-         * <p>The dead-letter queue message ID.</p>
+         * <p>The message ID in the dead-letter queue.</p>
          * 
          * <strong>example:</strong>
          * <p>0A79275A00207A4F0F2916C92F9A0B94</p>
@@ -907,7 +907,7 @@ public class GetTraceResponseBody extends TeaModel {
         public String messageSource;
 
         /**
-         * <p>The time taken to send the message.</p>
+         * <p>The send duration.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -925,7 +925,7 @@ public class GetTraceResponseBody extends TeaModel {
         public String produceStatus;
 
         /**
-         * <p>The time when the message was sent, in YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The time when the message was sent. Format: YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-03-22 12:17:08</p>
@@ -934,7 +934,7 @@ public class GetTraceResponseBody extends TeaModel {
         public String produceTime;
 
         /**
-         * <p>The time when the recall request was initiated. This field is non-empty when messageSource is &quot;recall&quot;.</p>
+         * <p>The time when the recall request was initiated. This field is not empty when the messageSource is recall.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-03-22 12:17:08</p>
@@ -946,7 +946,7 @@ public class GetTraceResponseBody extends TeaModel {
          * <p>The producer name.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>demo-producer</p>
          */
         @NameInMap("userName")
         public String userName;
@@ -1040,7 +1040,7 @@ public class GetTraceResponseBody extends TeaModel {
 
     public static class GetTraceResponseBodyDataProducerInfo extends TeaModel {
         /**
-         * <p>The list of producer records.</p>
+         * <p>The list of production records.</p>
          */
         @NameInMap("records")
         public java.util.List<GetTraceResponseBodyDataProducerInfoRecords> records;
@@ -1062,13 +1062,13 @@ public class GetTraceResponseBody extends TeaModel {
 
     public static class GetTraceResponseBodyData extends TeaModel {
         /**
-         * <p>The broker message trace information.</p>
+         * <p>The broker trace information.</p>
          */
         @NameInMap("brokerInfo")
         public GetTraceResponseBodyDataBrokerInfo brokerInfo;
 
         /**
-         * <p>The consumer message trace information.</p>
+         * <p>The consumer trace information.</p>
          */
         @NameInMap("consumerInfos")
         public java.util.List<GetTraceResponseBodyDataConsumerInfos> consumerInfos;
@@ -1089,7 +1089,7 @@ public class GetTraceResponseBody extends TeaModel {
         public GetTraceResponseBodyDataMessageInfo messageInfo;
 
         /**
-         * <p>The producer message trace information.</p>
+         * <p>The producer trace information.</p>
          */
         @NameInMap("producerInfo")
         public GetTraceResponseBodyDataProducerInfo producerInfo;

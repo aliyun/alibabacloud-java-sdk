@@ -171,9 +171,7 @@ public class ListConsumerGroupSubscriptionsResponseBody extends TeaModel {
          * <p>The filter expression.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>a &gt; 10 AND b = &quot;abc&quot;</p>
          */
         @NameInMap("filterExpression")
         public String filterExpression;

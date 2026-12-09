@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class ListMigrationOperationsRequest extends TeaModel {
     /**
-     * <p>The operation business status.</p>
+     * <p>The business status of the operation.</p>
      */
     @NameInMap("businessStatus")
     public java.util.List<String> businessStatus;
 
     /**
-     * <p>The filter condition for the query.</p>
+     * <p>The filter conditions for the query.</p>
      * <blockquote>
      * <ul>
-     * <li>Supports filtering by operationKey, which is the topic name.</li>
+     * <li>Supports filtering based on the operationKey, which is the topic name.</li>
      * </ul>
      * </blockquote>
      * 
@@ -50,7 +50,7 @@ public class ListMigrationOperationsRequest extends TeaModel {
     public String operationType;
 
     /**
-     * <p>The page number of the results to return.</p>
+     * <p>The page number.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -60,7 +60,7 @@ public class ListMigrationOperationsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The page size, which specifies the maximum number of results to return per page.</p>
+     * <p>The number of entries per page.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

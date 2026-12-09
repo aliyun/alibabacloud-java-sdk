@@ -65,7 +65,7 @@ public class ListMigrationsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -155,9 +155,9 @@ public class ListMigrationsResponseBody extends TeaModel {
         /**
          * <p>The stage status. Valid values:</p>
          * <ul>
-         * <li>INIT: Not started.</li>
-         * <li>DOING: In progress.</li>
-         * <li>DONE: Completed.</li>
+         * <li>INIT: not started</li>
+         * <li>DOING: in progress</li>
+         * <li>DONE: completed</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -169,10 +169,10 @@ public class ListMigrationsResponseBody extends TeaModel {
         /**
          * <p>The stage type. Valid values:</p>
          * <ul>
-         * <li>CONNECT_NETWORK: Network connection.</li>
-         * <li>MIGRATE_METADATA: Metadata migration.</li>
-         * <li>REPLACE_ENDPOINT: Endpoint replacement.</li>
-         * <li>MIGRATE_MESSAGE: Message migration.</li>
+         * <li>CONNECT_NETWORK: network connection</li>
+         * <li>MIGRATE_METADATA: metadata migration</li>
+         * <li>REPLACE_ENDPOINT: endpoint replacement</li>
+         * <li>MIGRATE_MESSAGE: message migration</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -214,7 +214,7 @@ public class ListMigrationsResponseBody extends TeaModel {
 
     public static class ListMigrationsResponseBodyDataListMigrationSource extends TeaModel {
         /**
-         * <p>The migration source data.</p>
+         * <p>The source data.</p>
          * 
          * <strong>example:</strong>
          * <p>{
@@ -229,10 +229,10 @@ public class ListMigrationsResponseBody extends TeaModel {
         public Object sourceData;
 
         /**
-         * <p>The migration source type. Valid values:</p>
+         * <p>The source type. Valid values:</p>
          * <ul>
-         * <li>EXTERNAL_INSTANCE: External instance.</li>
-         * <li>INTERNAL_INSTANCE: Alibaba Cloud 5.0 instance.</li>
+         * <li>EXTERNAL_INSTANCE: external instance</li>
+         * <li>INTERNAL_INSTANCE: Alibaba Cloud 5.0 instance</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -266,7 +266,7 @@ public class ListMigrationsResponseBody extends TeaModel {
 
     public static class ListMigrationsResponseBodyDataListMigrationTarget extends TeaModel {
         /**
-         * <p>The migration target data.</p>
+         * <p>The target data.</p>
          * 
          * <strong>example:</strong>
          * <p>{
@@ -279,9 +279,9 @@ public class ListMigrationsResponseBody extends TeaModel {
         public Object targetData;
 
         /**
-         * <p>The migration target type. Valid values:</p>
+         * <p>The target type. Valid values:</p>
          * <ul>
-         * <li>INTERNAL_INSTANCE: Alibaba Cloud 5.0 instance.</li>
+         * <li>INTERNAL_INSTANCE: Alibaba Cloud 5.0 instance</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -315,7 +315,7 @@ public class ListMigrationsResponseBody extends TeaModel {
 
     public static class ListMigrationsResponseBodyDataList extends TeaModel {
         /**
-         * <p>The creation time, in YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The creation time. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-08-01 00:00:00</p>
@@ -342,7 +342,7 @@ public class ListMigrationsResponseBody extends TeaModel {
          * <p>The migration name.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>demo-migration</p>
          */
         @NameInMap("migrationName")
         public String migrationName;
@@ -356,10 +356,10 @@ public class ListMigrationsResponseBody extends TeaModel {
         /**
          * <p>The migration status. Valid values:</p>
          * <ul>
-         * <li>CREATED: Created.</li>
-         * <li>MIGRATING: Migrating.</li>
-         * <li>COMPLETED: Completed.</li>
-         * <li>CANCELLED: Cancelled.</li>
+         * <li>CREATED: created</li>
+         * <li>MIGRATING: migrating</li>
+         * <li>COMPLETED: completed</li>
+         * <li>CANCELLED: canceled</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -387,7 +387,7 @@ public class ListMigrationsResponseBody extends TeaModel {
         public String migrationType;
 
         /**
-         * <p>The modification time, in YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The update time. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-08-01 20:05:50</p>
@@ -493,7 +493,7 @@ public class ListMigrationsResponseBody extends TeaModel {
 
     public static class ListMigrationsResponseBodyData extends TeaModel {
         /**
-         * <p>The paged data.</p>
+         * <p>The paginated data.</p>
          */
         @NameInMap("list")
         public java.util.List<ListMigrationsResponseBodyDataList> list;
@@ -508,7 +508,7 @@ public class ListMigrationsResponseBody extends TeaModel {
         public Long pageNumber;
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The page size.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>

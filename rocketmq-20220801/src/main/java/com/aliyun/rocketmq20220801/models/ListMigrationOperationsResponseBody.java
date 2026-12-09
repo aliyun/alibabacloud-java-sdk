@@ -14,7 +14,7 @@ public class ListMigrationOperationsResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The response data.</p>
+     * <p>The returned data.</p>
      */
     @NameInMap("data")
     public ListMigrationOperationsResponseBodyData data;
@@ -65,7 +65,7 @@ public class ListMigrationOperationsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -203,7 +203,7 @@ public class ListMigrationOperationsResponseBody extends TeaModel {
 
     public static class ListMigrationOperationsResponseBodyDataList extends TeaModel {
         /**
-         * <p>The operation business status.</p>
+         * <p>The business status of the operation.</p>
          * 
          * <strong>example:</strong>
          * <p>DOUBLE_READ</p>
@@ -212,7 +212,7 @@ public class ListMigrationOperationsResponseBody extends TeaModel {
         public String businessStatus;
 
         /**
-         * <p>The creation time, in the format of YYYY-MM-DD HH:mm:ss.</p>
+         * <p>The creation time. The format is YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-08-01 00:00:00</p>
@@ -242,7 +242,7 @@ public class ListMigrationOperationsResponseBody extends TeaModel {
          * <p>The primary key of the operation object.</p>
          * <blockquote>
          * <ul>
-         * <li>During the message migration stage, the operation object is the topic name.</li>
+         * <li>In the message migration stage, the operation object is the topic name.</li>
          * </ul>
          * </blockquote>
          * 
@@ -253,7 +253,7 @@ public class ListMigrationOperationsResponseBody extends TeaModel {
         public String operationKey;
 
         /**
-         * <p>The operation parameter.</p>
+         * <p>The operation parameters.</p>
          */
         @NameInMap("operationParam")
         public ListMigrationOperationsResponseBodyDataListOperationParam operationParam;
@@ -292,7 +292,7 @@ public class ListMigrationOperationsResponseBody extends TeaModel {
         public String stageType;
 
         /**
-         * <p>The update time, in the format of YYYY-MM-DD HH:mm:ss.</p>
+         * <p>The update time. The format is YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-08-01 20:05:50</p>

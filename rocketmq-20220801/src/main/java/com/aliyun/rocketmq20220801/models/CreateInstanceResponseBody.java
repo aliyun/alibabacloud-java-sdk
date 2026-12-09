@@ -59,7 +59,7 @@ public class CreateInstanceResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID. Each request ID is unique and can be used to troubleshoot issues.</p>
+     * <p>The request ID. Each request ID is unique and can be used to troubleshoot and locate issues.</p>
      * 
      * <strong>example:</strong>
      * <p>AF9A8B10-C426-530F-A0DD-96320B39****</p>
@@ -68,7 +68,7 @@ public class CreateInstanceResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the operation is successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

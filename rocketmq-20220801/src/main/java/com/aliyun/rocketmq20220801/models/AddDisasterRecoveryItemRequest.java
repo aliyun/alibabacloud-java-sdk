@@ -25,7 +25,7 @@ public class AddDisasterRecoveryItemRequest extends TeaModel {
 
     public static class AddDisasterRecoveryItemRequestTopics extends TeaModel {
         /**
-         * <p>The ID of the consumer group. Required for ACTIVE_ACTIVE bidirectional backup.</p>
+         * <p>The ID of the consumer group. Required for active-active bidirectional backup.</p>
          * 
          * <strong>example:</strong>
          * <p>GID_xxx</p>
@@ -35,10 +35,10 @@ public class AddDisasterRecoveryItemRequest extends TeaModel {
         public String consumerGroupId;
 
         /**
-         * <p>The delivery order of messages to the target instance. Valid values for the parameter:</p>
+         * <p>The order in which messages are delivered to the target instance. Valid values for the parameter:</p>
          * <ul>
-         * <li>Concurrently: concurrent delivery</li>
-         * <li>Orderly: ordered delivery</li>
+         * <li>Concurrently: Concurrent delivery.</li>
+         * <li>Orderly: Ordered delivery.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -59,8 +59,8 @@ public class AddDisasterRecoveryItemRequest extends TeaModel {
         /**
          * <p>The instance type. Valid values:</p>
          * <ul>
-         * <li>ALIYUN_ROCKETMQ: Alibaba Cloud instance</li>
-         * <li>EXTERNAL_ROCKETMQ: external instance, open-source instance, or open-source cluster</li>
+         * <li>ALIYUN_ROCKETMQ: Alibaba Cloud instance.</li>
+         * <li>EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.</li>
          * </ul>
          * 
          * <strong>example:</strong>

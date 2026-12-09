@@ -44,7 +44,7 @@ public class VerifySendMessageRequest extends TeaModel {
      * <p>The business key.</p>
      * 
      * <strong>example:</strong>
-     * <p>xx</p>
+     * <p>demo-key</p>
      */
     @NameInMap("messageKey")
     public String messageKey;
@@ -53,7 +53,7 @@ public class VerifySendMessageRequest extends TeaModel {
      * <p>The message tag.</p>
      * 
      * <strong>example:</strong>
-     * <p>xx</p>
+     * <p>demo-tag</p>
      */
     @NameInMap("messageTag")
     public String messageTag;

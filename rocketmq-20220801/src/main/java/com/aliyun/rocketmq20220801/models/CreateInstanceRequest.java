@@ -20,10 +20,10 @@ public class CreateInstanceRequest extends TeaModel {
     public Boolean autoRenew;
 
     /**
-     * <p>The Unified Auto Renewal Cycle. This parameter takes effect only when auto-renewal is enabled. Unit: months.</p>
+     * <p>The auto-renewal epoch. This parameter takes effect only when auto-renewal is enabled. Unit: months.</p>
      * <p>Valid values:</p>
      * <ul>
-     * <li>Monthly renewal: 1, 2, 3, 6, 12</li>
+     * <li>By month: 1, 2, 3, 6, and 12.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -34,13 +34,13 @@ public class CreateInstanceRequest extends TeaModel {
 
     /**
      * <p>The commodity code.</p>
-     * <p>&lt;props=&quot;china&quot;&gt;- ons_rmqsub_public_cn: subscription instance.</p>
-     * <p>&lt;props=&quot;china&quot;&gt;- ons_rmqpost_public_cn: pay-as-you-go instance.</p>
-     * <p>&lt;props=&quot;china&quot;&gt;- ons_rmqsrvlesspost_public_cn: serverless instance.</p>
-     * <p>&lt;props=&quot;intl&quot;&gt;- ons_rmqpost_public_intl: pay-as-you-go.</p>
-     * <p>&lt;props=&quot;intl&quot;&gt;- ons_rmqsub_public_intl: subscription.
-     * &lt;props=&quot;intl&quot;&gt;- ons_rmqsrvlesspost_public_intl: serverless instance.
-     * This parameter is required for serverless instances.</p>
+     * <p>&lt;props=&quot;china&quot;&gt;- ons_rmqsub_public_cn: Subscription instance</p>
+     * <p>&lt;props=&quot;china&quot;&gt;- ons_rmqpost_public_cn: Pay-as-you-go instance</p>
+     * <p>&lt;props=&quot;china&quot;&gt;- ons_rmqsrvlesspost_public_cn: Serverless instance</p>
+     * <p>&lt;props=&quot;intl&quot;&gt;- ons_rmqpost_public_intl: Pay-as-you-go</p>
+     * <p>&lt;props=&quot;intl&quot;&gt;- ons_rmqsub_public_intl: Subscription
+     * &lt;props=&quot;intl&quot;&gt;- ons_rmqsrvlesspost_public_intl: Serverless instance
+     * This parameter is required for Serverless instances.</p>
      * 
      * <strong>example:</strong>
      * <p>ons_ rmqpost_public_cn</p>
@@ -81,9 +81,9 @@ public class CreateInstanceRequest extends TeaModel {
      * <p>The subscription duration. This parameter takes effect only when the billing method of the instance is set to Subscription.</p>
      * <p>Valid values:</p>
      * <ul>
-     * <li><p>Monthly subscription: 1, 2, 3, 4, 5, 6</p>
+     * <li><p>By month: 1, 2, 3, 4, 5, and 6.</p>
      * </li>
-     * <li><p>Yearly subscription: 1, 2, 3</p>
+     * <li><p>By year: 1, 2, and 3.</p>
      * </li>
      * </ul>
      * 
@@ -94,7 +94,7 @@ public class CreateInstanceRequest extends TeaModel {
     public Integer period;
 
     /**
-     * <p>The minimum epoch unit of the subscription duration.</p>
+     * <p>The minimum unit of the subscription duration.</p>
      * 
      * <strong>example:</strong>
      * <p>Month</p>
@@ -103,7 +103,7 @@ public class CreateInstanceRequest extends TeaModel {
     public String periodUnit;
 
     /**
-     * <p>The instance specification information.</p>
+     * <p>The specification information of the instance.</p>
      */
     @NameInMap("productInfo")
     public CreateInstanceRequestProductInfo productInfo;
@@ -118,7 +118,7 @@ public class CreateInstanceRequest extends TeaModel {
     public String remark;
 
     /**
-     * <p>The resource group ID.</p>
+     * <p>The ID of the resource group.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-aekzy6pist7uuna</p>
@@ -127,7 +127,7 @@ public class CreateInstanceRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The primary series encoding of the instance. For more information about the differences between primary series, see <a href="https://help.aliyun.com/document_detail/444722.html">Product selection</a>.</p>
+     * <p>The primary series code of the instance. For more information about the differences between primary series, see <a href="https://help.aliyun.com/document_detail/444722.html">Product selection</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -137,7 +137,7 @@ public class CreateInstanceRequest extends TeaModel {
     public String seriesCode;
 
     /**
-     * <p>The service encoding of the instance. The service encoding for MSMQ for RocketMQ is rmq.</p>
+     * <p>The service code of the service to which the instance belongs. The service code for ApsaraMQ for RocketMQ is rmq.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -147,10 +147,10 @@ public class CreateInstanceRequest extends TeaModel {
     public String serviceCode;
 
     /**
-     * <p>The sub-series encoding of the instance. For more information about the differences between sub-series, see <a href="https://help.aliyun.com/document_detail/444722.html">Product selection</a>.</p>
-     * <p>If the primary series is set to ultimate (Platinum Edition), the sub-series can only be set to cluster_ha (Cluster High Availability Edition).</p>
+     * <p>The subseries code of the instance. For more information about the differences between subseries, see <a href="https://help.aliyun.com/document_detail/444722.html">Product selection</a>.</p>
+     * <p>If the primary series is set to ultimate (Platinum Edition), the subseries can only be set to cluster_ha (Cluster High-availability Edition).</p>
      * <blockquote>
-     * <p>Notice: After the instance is created, the sub-series cannot be changed.</p>
+     * <p>Notice: After the instance is created, the subseries cannot be changed.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -167,7 +167,7 @@ public class CreateInstanceRequest extends TeaModel {
     public java.util.List<CreateInstanceRequestTags> tags;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. The client generates the value of this parameter, which must be unique among different requests. The token can be up to 64 ASCII characters in length.</p>
+     * <p>Ensures the idempotence of the request. The value is generated by the client and must be unique across different requests. The value can be up to 64 ASCII characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>c2c5d1274a8d4317a13bc5b0d4******</p>
@@ -319,10 +319,10 @@ public class CreateInstanceRequest extends TeaModel {
 
     public static class CreateInstanceRequestAclInfo extends TeaModel {
         /**
-         * <p>Specifies whether to enable authentication-free access for VPC endpoints when the intelligent identity recognition type is used. Valid values:</p>
+         * <p>Specifies whether to enable password-free access for VPC connections under the intelligent identity recognition type.</p>
          * <ul>
-         * <li>true: Enable authentication-free access.</li>
-         * <li>false: Disable authentication-free access.</li>
+         * <li>true: Enables password-free access.</li>
+         * <li>false: Disables password-free access.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -348,8 +348,8 @@ public class CreateInstanceRequest extends TeaModel {
 
     public static class CreateInstanceRequestNetworkInfoInternetInfo extends TeaModel {
         /**
-         * <p>The Internet bandwidth specification. Unit: Mb/s.</p>
-         * <p>This parameter is required only when the Internet billing type is set to fixed bandwidth billing.</p>
+         * <p>The Internet bandwidth. Unit: Mbit/s.</p>
+         * <p>This parameter is required only when the Internet billing method is pay-by-bandwidth.</p>
          * <p>Valid values: 1 to 1000.</p>
          * 
          * <strong>example:</strong>
@@ -359,7 +359,7 @@ public class CreateInstanceRequest extends TeaModel {
         public Integer flowOutBandwidth;
 
         /**
-         * <p>The Internet billing type.</p>
+         * <p>The Internet billing method.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -370,7 +370,7 @@ public class CreateInstanceRequest extends TeaModel {
 
         /**
          * <p>Specifies whether to enable public network access.</p>
-         * <p>By default, instances support VPC access. If you enable public network access, ApsaraMQ for RocketMQ charges fees for public network downstream bandwidth. For more information about billing, see <a href="https://help.aliyun.com/document_detail/427240.html">Public network access fees</a>.</p>
+         * <p>By default, instances support VPC access. If public network access is enabled, ApsaraMQ for RocketMQ (MSMQ) queue charges for public network downstream bandwidth. For billing details, see <a href="https://help.aliyun.com/document_detail/427240.html">Public network access fees</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -380,10 +380,10 @@ public class CreateInstanceRequest extends TeaModel {
         public String internetSpec;
 
         /**
-         * <p>The public network access IP whitelist. Only public endpoints support IP whitelist configuration. VPC endpoints do not support this feature.</p>
+         * <p>The IP address whitelist for public network access. Only public network endpoints support IP address whitelists. VPC endpoints do not support this feature.</p>
          * <ul>
-         * <li>If no IP whitelist is configured, all IP address ranges are allowed to access the ApsaraMQ for RocketMQ server over the Internet by default.</li>
-         * <li>If an IP whitelist is configured, only the IP addresses in the whitelist are allowed to access the ApsaraMQ for RocketMQ server over the Internet.</li>
+         * <li>If you do not configure an IP address whitelist, all CIDR blocks are allowed to access the ApsaraMQ for RocketMQ (MSMQ) queue broker over the public network by default.</li>
+         * <li>If you configure an IP address whitelist, only the IP addresses in the whitelist are allowed to access the ApsaraMQ for RocketMQ (MSMQ) queue broker over the public network.</li>
          * </ul>
          */
         @NameInMap("ipWhitelist")
@@ -432,7 +432,7 @@ public class CreateInstanceRequest extends TeaModel {
 
     public static class CreateInstanceRequestNetworkInfoVpcInfoVSwitches extends TeaModel {
         /**
-         * <p>The ID of the vSwitch associated with the instance.</p>
+         * <p>The ID of the vSwitch to which the instance is associated.</p>
          * 
          * <strong>example:</strong>
          * <p>vsw-uf6gwtbn6etadpv*******</p>
@@ -457,7 +457,7 @@ public class CreateInstanceRequest extends TeaModel {
 
     public static class CreateInstanceRequestNetworkInfoVpcInfo extends TeaModel {
         /**
-         * <p>The security group ID.</p>
+         * <p>The IDs of the security groups.</p>
          * 
          * <strong>example:</strong>
          * <p>sg-bp17hpmgz96tvnsdy6so</p>
@@ -466,11 +466,11 @@ public class CreateInstanceRequest extends TeaModel {
         public String securityGroupIds;
 
         /**
-         * <p>The ID of the vSwitch associated with the instance. If multiple vSwitches exist, separate them with vertical bars (|).</p>
+         * <p>The ID of the vSwitch to which the instance is associated. If multiple vSwitches are specified, separate the IDs with vertical bars (|).</p>
          * <blockquote>
-         * <p>After an ApsaraMQ for RocketMQ instance is created, the selected vSwitch cannot be changed. To modify the associated vSwitch, release the existing ApsaraMQ for RocketMQ instance and purchase a new one.</p>
+         * <p>After an ApsaraMQ for RocketMQ (MSMQ) queue instance is created, the selected vSwitch cannot be changed. To change the associated vSwitch, you must release the purchased ApsaraMQ for RocketMQ (MSMQ) queue instance and purchase a new one.</p>
          * </blockquote>
-         * <p><notice>This field is not recommended. Use the vSwitches field instead.</notice></p>
+         * <p><notice>This field is deprecated. Use the vSwitches field instead.</notice></p>
          * 
          * <strong>example:</strong>
          * <p>vsw-uf6gwtbn6etadpv*******</p>
@@ -482,17 +482,17 @@ public class CreateInstanceRequest extends TeaModel {
         /**
          * <p>The list of vSwitches.</p>
          * <blockquote>
-         * <p>After an ApsaraMQ for RocketMQ instance is created, the selected vSwitch cannot be changed. To modify the associated vSwitch, release the existing ApsaraMQ for RocketMQ instance and purchase a new one.</p>
+         * <p>After an ApsaraMQ for RocketMQ (MSMQ) queue instance is created, the selected vSwitch cannot be changed. To change the associated vSwitch, you must release the purchased ApsaraMQ for RocketMQ (MSMQ) queue instance and purchase a new one.</p>
          * </blockquote>
-         * <p><notice>This is a required field. Because the vSwitchId field is no longer recommended, use this field to configure vSwitches.</notice></p>
+         * <p><notice>Required field. Because the vSwitchId field is deprecated, use this field to configure the vSwitch Settings.</notice></p>
          */
         @NameInMap("vSwitches")
         public java.util.List<CreateInstanceRequestNetworkInfoVpcInfoVSwitches> vSwitches;
 
         /**
-         * <p>The ID of the VPC to associate with the instance.</p>
+         * <p>The ID of the VPC to which the instance to be created is associated.</p>
          * <blockquote>
-         * <p>After an ApsaraMQ for RocketMQ instance is created, the selected VPC cannot be changed. To modify the associated VPC, release the existing ApsaraMQ for RocketMQ instance and purchase a new one.</p>
+         * <p>After an ApsaraMQ for RocketMQ (MSMQ) queue instance is created, the selected VPC cannot be changed. To change the associated VPC, you must release the purchased ApsaraMQ for RocketMQ (MSMQ) queue instance and purchase a new one.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -544,7 +544,7 @@ public class CreateInstanceRequest extends TeaModel {
 
     public static class CreateInstanceRequestNetworkInfo extends TeaModel {
         /**
-         * <p>The Internet configuration information.</p>
+         * <p>The public network configuration information.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("internetInfo")
@@ -582,16 +582,16 @@ public class CreateInstanceRequest extends TeaModel {
 
     public static class CreateInstanceRequestProductInfo extends TeaModel {
         /**
-         * <p>Specifies whether to enable adaptive elasticity. A value of true indicates that adaptive elasticity is enabled. A value of false indicates that adaptive elasticity is shutdown.</p>
+         * <p>Specifies whether to enable the adaptive elasticity capability. A value of true indicates that the capability is enabled, and a value of false indicates that the capability is disabled.</p>
          */
         @NameInMap("adaptiveElasticity")
         public Boolean adaptiveElasticity;
 
         /**
-         * <p>Specifies whether to enable burstable elastic capacity beyond the specification.</p>
-         * <p>After burstable elastic capacity is enabled, MSMQ for RocketMQ allows the instance to exceed the TPS limit of the base specification within a certain range. The portion that exceeds the base specification incurs additional elastic specification fees. For more information about billing, see <a href="https://help.aliyun.com/document_detail/427237.html">Computing fees</a>.</p>
+         * <p>Specifies is the burstable elastic capability beyond the base specification enabled.</p>
+         * <p>After you enable the burstable elastic capability, ApsaraMQ for RocketMQ allows the instance to exceed the TPS limit of the base specification within a certain range. You are charged additional fees for the burstable specification that exceeds the base specification. For more information about billing, see <a href="https://help.aliyun.com/document_detail/427237.html">Computing capability fees</a>.</p>
          * <blockquote>
-         * <p>Only instances of certain specifications support burstable elastic capacity. For more information about supported instances, see <a href="https://help.aliyun.com/document_detail/444715.html">Instance specifications</a>.</p>
+         * <p>Only instances of specific specifications support the burstable elastic specification capability. For more information about the supported instances, see <a href="https://help.aliyun.com/document_detail/444715.html">Instance specifications</a>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -601,7 +601,7 @@ public class CreateInstanceRequest extends TeaModel {
         public Boolean autoScaling;
 
         /**
-         * <p>The capacity pattern.</p>
+         * <p>The capacity mode.</p>
          * 
          * <strong>example:</strong>
          * <p>provisioned</p>
@@ -610,7 +610,16 @@ public class CreateInstanceRequest extends TeaModel {
         public String capacityType;
 
         /**
-         * <p>The cross-region replication pattern.</p>
+         * <p>The CPU architecture. This parameter is supported only by non-Serverless instances (subscription and pay-as-you-go instances). Among them, only Professional Edition and Platinum Edition instances support Hygon.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>general</p>
+         */
+        @NameInMap("chipType")
+        public String chipType;
+
+        /**
+         * <p>The cross-region replication mode.</p>
          * 
          * <strong>example:</strong>
          * <p>async_cross_az</p>
@@ -620,8 +629,8 @@ public class CreateInstanceRequest extends TeaModel {
 
         /**
          * <p>The message retention period. Unit: hours.</p>
-         * <p>For the valid value range, see <a href="https://help.aliyun.com/document_detail/440347.html">Limits</a> &gt; Resource Quotas &gt; Message Retention Period.</p>
-         * <p>The log broker in MSMQ for RocketMQ is fully serverless and elastic. Fees are charged based on the actual storage space used. You can control the storage capacity by adjusting the message retention period. For more information, see <a href="https://help.aliyun.com/document_detail/427238.html">Storage fees</a>.</p>
+         * <p>For more information about the valid values, see the limit value for the message retention period in Resource quotas in <a href="https://help.aliyun.com/document_detail/440347.html">Limits</a>.</p>
+         * <p>The log broker in ApsaraMQ for RocketMQ is fully serverless and elastic, and you are charged based on the actual storage space used. You can control the storage capacity of messages by adjusting the message retention period. For more information, see <a href="https://help.aliyun.com/document_detail/427238.html">Storage fees</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>72</p>
@@ -630,7 +639,7 @@ public class CreateInstanceRequest extends TeaModel {
         public Integer messageRetentionTime;
 
         /**
-         * <p>The message sending and receiving computing specification. For more information about the TPS upper limit for message sending and receiving, see <a href="https://help.aliyun.com/document_detail/444715.html">Instance specifications</a>.</p>
+         * <p>The computing specification for sending and receiving messages. For more information about the maximum TPS for sending and receiving messages, see <a href="https://help.aliyun.com/document_detail/444715.html">Instance specifications</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>rmq.s2.2xlarge</p>
@@ -648,9 +657,9 @@ public class CreateInstanceRequest extends TeaModel {
         public Long provisionedCapacity;
 
         /**
-         * <p>The ratio of message sending TPS to the total message sending and accepting TPS of the instance.</p>
-         * <p>For example, if the TPS upper limit for message sending and accepting of the instance is 1000 per second and the message sending ratio is 0.8, the TPS upper limit for message sending is 800 per second and the TPS upper limit for message accepting is 200 per second.</p>
-         * <p>Valid values: [0.05, 0.95]. Default value: 0.5.</p>
+         * <p>The ratio of the message sending TPS to the total message sending and receiving TPS of the instance.</p>
+         * <p>For example, if the maximum message sending and receiving TPS of the instance is 1,000 messages per second and the message sending ratio is 0.8, the maximum message sending TPS is 800 messages per second, and the maximum message receiving TPS is 200 messages per second.</p>
+         * <p>Valid values: 0.05 to 0.95. Default value: 0.5.</p>
          * 
          * <strong>example:</strong>
          * <p>0.5</p>
@@ -659,7 +668,7 @@ public class CreateInstanceRequest extends TeaModel {
         public Float sendReceiveRatio;
 
         /**
-         * <p>Indicates whether storage encryption is enabled.</p>
+         * <p>Specifies whether to enable storage encryption.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -668,19 +677,16 @@ public class CreateInstanceRequest extends TeaModel {
         public Boolean storageEncryption;
 
         /**
-         * <p>The key for storage encryption.</p>
+         * <p>The storage encryption key.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxxxx</p>
+         * <p>key-abcdefgh12345678ijkl</p>
          */
         @NameInMap("storageSecretKey")
         public String storageSecretKey;
 
         /**
-         * <p>Specifies whether to enable the message trace feature.</p>
-         * <p>true: Enable the message trace feature.
-         * false: Shutdown the message trace feature.
-         * This parameter takes effect only for Serverless instances. If the message trace feature is enabled, message trace fees are incurred. For more information about billing, see the Serverless billing description. For pay-as-you-go and subscription instances, this parameter does not take effect. The message trace feature is supported by default regardless of whether this parameter is enabled.</p>
+         * <p>Specifies whether to enable the message trace feature. Valid values: true: enables the message trace feature. false: disables the message trace feature. This parameter takes effect only for Serverless instances. If you enable the message trace feature, you are charged for message traces. For more information about billing, see the Serverless billing documentation. For pay-as-you-go and subscription instances, this parameter does not take effect, and the message trace feature is enabled by default regardless of the parameter value.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -715,6 +721,14 @@ public class CreateInstanceRequest extends TeaModel {
         }
         public String getCapacityType() {
             return this.capacityType;
+        }
+
+        public CreateInstanceRequestProductInfo setChipType(String chipType) {
+            this.chipType = chipType;
+            return this;
+        }
+        public String getChipType() {
+            return this.chipType;
         }
 
         public CreateInstanceRequestProductInfo setDrReplicationMode(String drReplicationMode) {

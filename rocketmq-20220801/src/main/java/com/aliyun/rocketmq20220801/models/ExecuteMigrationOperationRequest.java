@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ExecuteMigrationOperationRequest extends TeaModel {
     /**
-     * <p>The operation parameter.</p>
+     * <p>The operation parameters.</p>
      */
     @NameInMap("operationParam")
     public ExecuteMigrationOperationRequestOperationParam operationParam;
@@ -42,23 +42,23 @@ public class ExecuteMigrationOperationRequest extends TeaModel {
 
     public static class ExecuteMigrationOperationRequestOperationParam extends TeaModel {
         /**
-         * <p>The parameter information. The parameter type is a JSON string. See the examples below.</p>
-         * <p>The valid values for the action field are as follows:</p>
+         * <p>The parameter information. The parameter type is a JSON string. Refer to the examples.</p>
+         * <p>Valid values for the action field:</p>
          * <ul>
-         * <li>MIGRATE_FORWARD (migrate forward)</li>
-         * <li>MIGRATE_BACKWARD (migrate backward)</li>
+         * <li>MIGRATE_FORWARD: Migrate forward.</li>
+         * <li>MIGRATE_BACKWARD: Migrate backward.</li>
          * </ul>
-         * <p>The valid values for the targetStage field are as follows:</p>
+         * <p>Valid values for the targetStage field:</p>
          * <ul>
-         * <li>MIGRATE_WAIT (read from and write to the source cluster)</li>
-         * <li>DOUBLE_READ (write to the source cluster with redundant reads)</li>
-         * <li>SWITCH_WRITE (write to the destination cluster with redundant reads)</li>
-         * <li>MIGRATE_FINISH (read from and write to the destination cluster)</li>
+         * <li>MIGRATE_WAIT: Read and write the source cluster.</li>
+         * <li>DOUBLE_READ: Write to the source cluster with redundant reads.</li>
+         * <li>SWITCH_WRITE: Write to the destination cluster with redundant reads.</li>
+         * <li>MIGRATE_FINISH: Read and write the destination cluster.</li>
          * </ul>
          * <blockquote>
          * <ul>
-         * <li>For migration forward, you can only advance one stage at a time in order.</li>
-         * <li>For migration rollback, you can roll back to any previous stage.</li>
+         * <li>For forward migration, you can only advance to the next stage sequentially.</li>
+         * <li>For rollback, you can roll back to any previous stage.</li>
          * </ul>
          * </blockquote>
          * 

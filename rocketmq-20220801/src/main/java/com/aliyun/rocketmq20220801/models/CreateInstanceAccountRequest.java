@@ -9,7 +9,7 @@ public class CreateInstanceAccountRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>Demo@123456</p>
      */
     @NameInMap("password")
     public String password;
@@ -28,7 +28,7 @@ public class CreateInstanceAccountRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>demouser</p>
      */
     @NameInMap("username")
     public String username;

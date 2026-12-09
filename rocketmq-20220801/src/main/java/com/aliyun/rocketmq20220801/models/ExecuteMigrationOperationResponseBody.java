@@ -14,7 +14,7 @@ public class ExecuteMigrationOperationResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The return result.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("data")
     public ExecuteMigrationOperationResponseBodyData data;
@@ -65,7 +65,7 @@ public class ExecuteMigrationOperationResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -200,7 +200,7 @@ public class ExecuteMigrationOperationResponseBody extends TeaModel {
 
     public static class ExecuteMigrationOperationResponseBodyData extends TeaModel {
         /**
-         * <p>The operation business status.</p>
+         * <p>The business status of the operation.</p>
          * 
          * <strong>example:</strong>
          * <p>MIGRATE_WAIT</p>
@@ -209,7 +209,7 @@ public class ExecuteMigrationOperationResponseBody extends TeaModel {
         public String businessStatus;
 
         /**
-         * <p>The creation time, in YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The creation time. The format is YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-08-01 20:05:50</p>
@@ -245,7 +245,7 @@ public class ExecuteMigrationOperationResponseBody extends TeaModel {
         public String operationKey;
 
         /**
-         * <p>The operation parameter.</p>
+         * <p>The operation parameters.</p>
          */
         @NameInMap("operationParam")
         public ExecuteMigrationOperationResponseBodyDataOperationParam operationParam;
@@ -284,7 +284,7 @@ public class ExecuteMigrationOperationResponseBody extends TeaModel {
         public String stageType;
 
         /**
-         * <p>The modification time, in YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The update time. The format is YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-08-01 20:05:50</p>

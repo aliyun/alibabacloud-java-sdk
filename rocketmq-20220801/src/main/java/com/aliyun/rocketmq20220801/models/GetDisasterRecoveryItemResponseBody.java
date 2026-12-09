@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class GetDisasterRecoveryItemResponseBody extends TeaModel {
     /**
-     * <p>The details of the access denial. This parameter is returned only when the request is denied because the RAM user does not have the required permissions.</p>
+     * <p>The details of the access denial. This parameter is returned only when the user is denied access due to lack of RAM permissions.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>{&quot;AuthAction&quot;:&quot;rocketmq:GetDisasterRecoveryItem&quot;,&quot;AuthPrincipalType&quot;:&quot;SubUser&quot;,&quot;NoPermissionType&quot;:&quot;ImplicitDeny&quot;,&quot;PolicyType&quot;:&quot;AccountLevelIdentityBasedPolicy&quot;}</p>
      */
     @NameInMap("accessDeniedDetail")
     public String accessDeniedDetail;
@@ -59,7 +59,7 @@ public class GetDisasterRecoveryItemResponseBody extends TeaModel {
      * <p>The error message.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>Sample error: Access denied</p>
      */
     @NameInMap("message")
     public String message;
@@ -74,7 +74,7 @@ public class GetDisasterRecoveryItemResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -171,8 +171,7 @@ public class GetDisasterRecoveryItemResponseBody extends TeaModel {
         public String consumerGroupId;
 
         /**
-         * <p>The ordering of message delivery to the target instance.</p>
-         * <p>The parameter has the following valid values:</p>
+         * <p>The order in which messages are delivered to the target instance. Valid values for this parameter:</p>
          * <ul>
          * <li>Concurrently: Concurrent delivery.</li>
          * <li>Orderly: Ordered delivery.</li>
@@ -278,7 +277,7 @@ public class GetDisasterRecoveryItemResponseBody extends TeaModel {
 
     public static class GetDisasterRecoveryItemResponseBodyData extends TeaModel {
         /**
-         * <p>The creation time, in the format of YYYY-MM-DD HH:mm:ss.</p>
+         * <p>The creation time. The format is YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-06-24 02:57:31</p>
@@ -302,13 +301,13 @@ public class GetDisasterRecoveryItemResponseBody extends TeaModel {
         public Long itemId;
 
         /**
-         * <p>The status of the backup mapping. Valid values:</p>
+         * <p>The backup mapping status. Valid values:</p>
          * <ul>
-         * <li>CREATING: Being created.</li>
-         * <li>CHANGING: Being modified.</li>
-         * <li>RUNNING: Running.</li>
-         * <li>MANUAL_STOPPED: Manually stopped.</li>
-         * <li>OVERDUE_STOPPED: Stopped due to overdue payment.</li>
+         * <li>CREATING: The mapping is being created.</li>
+         * <li>CHANGING: The mapping is being changed.</li>
+         * <li>RUNNING: The mapping is running.</li>
+         * <li>MANUAL_STOPPED: The mapping is manually stopped.</li>
+         * <li>OVERDUE_STOPPED: The mapping is stopped due to an overdue payment.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -333,7 +332,7 @@ public class GetDisasterRecoveryItemResponseBody extends TeaModel {
         public java.util.List<GetDisasterRecoveryItemResponseBodyDataTopics> topics;
 
         /**
-         * <p>The update time, in the format of YYYY-MM-DD HH:mm:ss.</p>
+         * <p>The update time. The format is YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-09-26 02:13:10</p>

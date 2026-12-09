@@ -8,6 +8,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "RocketMQ";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "regional";
         this._endpointMap = TeaConverter.buildMap(
             new TeaPair("cn-guangzhou", "rocketmq.cn-guangzhou.aliyuncs.com	")
@@ -136,61 +139,6 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>summary</b> : 
-     * <p>创建 Agent 诊断会话</p>
-     * 
-     * @param request CreateAgentConversationRequest
-     * @param headers map
-     * @param runtime runtime options for this request RuntimeOptions
-     * @return CreateAgentConversationResponse
-     */
-    public CreateAgentConversationResponse createAgentConversationWithOptions(CreateAgentConversationRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
-        java.util.Map<String, Object> body = new java.util.HashMap<>();
-        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
-            body.put("clientToken", request.clientToken);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.initialMessage)) {
-            body.put("initialMessage", request.initialMessage);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.title)) {
-            body.put("title", request.title);
-        }
-
-        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
-            new TeaPair("headers", headers),
-            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
-        ));
-        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
-            new TeaPair("action", "CreateAgentConversation"),
-            new TeaPair("version", "2022-08-01"),
-            new TeaPair("protocol", "HTTPS"),
-            new TeaPair("pathname", "/api/v1/conversations"),
-            new TeaPair("method", "POST"),
-            new TeaPair("authType", "AK"),
-            new TeaPair("style", "ROA"),
-            new TeaPair("reqBodyType", "json"),
-            new TeaPair("bodyType", "json")
-        ));
-        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateAgentConversationResponse());
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>创建 Agent 诊断会话</p>
-     * 
-     * @param request CreateAgentConversationRequest
-     * @return CreateAgentConversationResponse
-     */
-    public CreateAgentConversationResponse createAgentConversation(CreateAgentConversationRequest request) throws Exception {
-        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        java.util.Map<String, String> headers = new java.util.HashMap<>();
-        return this.createAgentConversationWithOptions(request, headers, runtime);
-    }
-
-    /**
      * <b>description</b> :
      * <blockquote>
      * <p>Notice: The OpenAPI operations provided by Alibaba Cloud are management APIs used to manage and query Alibaba Cloud service resources. Use these operations only in the management link. Do not use them in the core data link for sending and receiving messages, as this may introduce risks to the link.</p>
@@ -272,6 +220,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Creates a Global Replicator backup plan to synchronize data between RocketMQ instances involved in the backup.</p>
+     * <h2>Preparations before invoking</h2>
+     * <ul>
+     * <li>Activate the EventBridge event bus: Global Replicator relies on EventBridge for data synchronization. Before invoking this operation, you must activate EventBridge for the current account. You can activate it in the EventBridge console. For more information, see <a href="https://www.aliyun.com/product/eventbridge">https://www.aliyun.com/product/eventbridge</a>. If EventBridge is not activated, the operation returns the EventBridge.NotOpen error.</li>
+     * <li>Service-linked role: When you create a backup plan for the first time, the system automatically creates the service-linked role AliyunServiceRoleForRMQDisasterRecovery for ApsaraMQ for RocketMQ to associate with and access cloud resources such as EventBridge. Make sure that the current account has the permissions to create service-linked roles.</li>
+     * <li>Request parameters: planName, planType, and instances are required. For instances, you must specify the instance IDs and roles of the source instance and target instance involved in the backup. A backup plan must contain exactly two instances, and you cannot add the same instance more than once.
+     * After the backup plan is created, the planId is returned. You must use this planId when you invoke operations such as AddDisasterRecoveryItem and ListDisasterRecoveryCheckpoints.</li>
+     * </ul>
+     * 
      * <b>summary</b> : 
      * <p>Creates a backup plan.</p>
      * 
@@ -326,6 +284,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Creates a Global Replicator backup plan to synchronize data between RocketMQ instances involved in the backup.</p>
+     * <h2>Preparations before invoking</h2>
+     * <ul>
+     * <li>Activate the EventBridge event bus: Global Replicator relies on EventBridge for data synchronization. Before invoking this operation, you must activate EventBridge for the current account. You can activate it in the EventBridge console. For more information, see <a href="https://www.aliyun.com/product/eventbridge">https://www.aliyun.com/product/eventbridge</a>. If EventBridge is not activated, the operation returns the EventBridge.NotOpen error.</li>
+     * <li>Service-linked role: When you create a backup plan for the first time, the system automatically creates the service-linked role AliyunServiceRoleForRMQDisasterRecovery for ApsaraMQ for RocketMQ to associate with and access cloud resources such as EventBridge. Make sure that the current account has the permissions to create service-linked roles.</li>
+     * <li>Request parameters: planName, planType, and instances are required. For instances, you must specify the instance IDs and roles of the source instance and target instance involved in the backup. A backup plan must contain exactly two instances, and you cannot add the same instance more than once.
+     * After the backup plan is created, the planId is returned. You must use this planId when you invoke operations such as AddDisasterRecoveryItem and ListDisasterRecoveryCheckpoints.</li>
+     * </ul>
+     * 
      * <b>summary</b> : 
      * <p>Creates a backup plan.</p>
      * 
@@ -341,7 +309,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Notice: The OpenAPI provided by Alibaba Cloud is a management and control API used to manage and query resources of Alibaba Cloud services. Integrate it only into the management and control link. Do not rely on OpenAPI in the core data link for message sending and receiving. Otherwise, risks may occur on the link.</p>
+     * <p>Notice: OpenAPIs provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Use them only for management workflow integration. Do not rely on OpenAPIs in the core data link for sending and receiving messages. Otherwise, the workflow may be exposed to risks.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -446,7 +414,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Notice: The OpenAPI provided by Alibaba Cloud is a management and control API used to manage and query resources of Alibaba Cloud services. Integrate it only into the management and control link. Do not rely on OpenAPI in the core data link for message sending and receiving. Otherwise, risks may occur on the link.</p>
+     * <p>Notice: OpenAPIs provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Use them only for management workflow integration. Do not rely on OpenAPIs in the core data link for sending and receiving messages. Otherwise, the workflow may be exposed to risks.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -581,71 +549,6 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>创建实例巡检配置</p>
-     * 
-     * @param request CreateInstanceInspectionRequest
-     * @param headers map
-     * @param runtime runtime options for this request RuntimeOptions
-     * @return CreateInstanceInspectionResponse
-     */
-    public CreateInstanceInspectionResponse createInstanceInspectionWithOptions(String instanceId, CreateInstanceInspectionRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
-        java.util.Map<String, Object> query = new java.util.HashMap<>();
-        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
-            query.put("regionId", request.regionId);
-        }
-
-        java.util.Map<String, Object> body = new java.util.HashMap<>();
-        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
-            body.put("clientToken", request.clientToken);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.items)) {
-            body.put("items", request.items);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.resourceScope)) {
-            body.put("resourceScope", request.resourceScope);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.schedule)) {
-            body.put("schedule", request.schedule);
-        }
-
-        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
-            new TeaPair("headers", headers),
-            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
-            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
-        ));
-        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
-            new TeaPair("action", "CreateInstanceInspection"),
-            new TeaPair("version", "2022-08-01"),
-            new TeaPair("protocol", "HTTPS"),
-            new TeaPair("pathname", "/api/v1/monitoring/instance-inspections/" + com.aliyun.openapiutil.Client.getEncodeParam(instanceId) + ""),
-            new TeaPair("method", "POST"),
-            new TeaPair("authType", "AK"),
-            new TeaPair("style", "ROA"),
-            new TeaPair("reqBodyType", "json"),
-            new TeaPair("bodyType", "json")
-        ));
-        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateInstanceInspectionResponse());
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>创建实例巡检配置</p>
-     * 
-     * @param request CreateInstanceInspectionRequest
-     * @return CreateInstanceInspectionResponse
-     */
-    public CreateInstanceInspectionResponse createInstanceInspection(String instanceId, CreateInstanceInspectionRequest request) throws Exception {
-        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        java.util.Map<String, String> headers = new java.util.HashMap<>();
-        return this.createInstanceInspectionWithOptions(instanceId, request, headers, runtime);
-    }
-
-    /**
-     * <b>summary</b> : 
      * <p>Creates an IP address whitelist for access control.</p>
      * 
      * @param request CreateInstanceIpWhitelistRequest
@@ -751,47 +654,6 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>summary</b> : 
-     * <p>删除 Agent 诊断会话</p>
-     * 
-     * @param request DeleteAgentConversationRequest
-     * @param headers map
-     * @param runtime runtime options for this request RuntimeOptions
-     * @return DeleteAgentConversationResponse
-     */
-    public DeleteAgentConversationResponse deleteAgentConversationWithOptions(String conversationId, DeleteAgentConversationRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
-        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
-            new TeaPair("headers", headers)
-        ));
-        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
-            new TeaPair("action", "DeleteAgentConversation"),
-            new TeaPair("version", "2022-08-01"),
-            new TeaPair("protocol", "HTTPS"),
-            new TeaPair("pathname", "/api/v1/conversations/" + com.aliyun.openapiutil.Client.getEncodeParam(conversationId) + ""),
-            new TeaPair("method", "DELETE"),
-            new TeaPair("authType", "AK"),
-            new TeaPair("style", "ROA"),
-            new TeaPair("reqBodyType", "json"),
-            new TeaPair("bodyType", "json")
-        ));
-        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteAgentConversationResponse());
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>删除 Agent 诊断会话</p>
-     * 
-     * @param request DeleteAgentConversationRequest
-     * @return DeleteAgentConversationResponse
-     */
-    public DeleteAgentConversationResponse deleteAgentConversation(String conversationId, DeleteAgentConversationRequest request) throws Exception {
-        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        java.util.Map<String, String> headers = new java.util.HashMap<>();
-        return this.deleteAgentConversationWithOptions(conversationId, request, headers, runtime);
-    }
-
-    /**
      * <b>description</b> :
      * <blockquote>
      * <p>Notice: OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. Integrate these operations only into management workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the workflows.
@@ -842,7 +704,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes the subscription of a consumer group.</p>
+     * <p>Deletes a consumer group subscription.</p>
      * 
      * @param request DeleteConsumerGroupSubscriptionRequest
      * @param headers map
@@ -884,7 +746,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes the subscription of a consumer group.</p>
+     * <p>Deletes a consumer group subscription.</p>
      * 
      * @param request DeleteConsumerGroupSubscriptionRequest
      * @return DeleteConsumerGroupSubscriptionResponse
@@ -972,11 +834,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</p>
+     * <p>Notice: OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. Integrate these operations only into management workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the workflows.</p>
      * </blockquote>
      * <ul>
-     * <li>After an instance is deleted, the instance cannot be restored. Exercise caution when you call this operation.</li>
-     * <li>This operation is used to delete a pay-as-you-go instance. A subscription instance is automatically released after it expires. You do not need to manually delete a subscription instance.</li>
+     * <li>An instance cannot be recovered after it is deleted. Proceed with caution.</li>
+     * <li>This operation deletes pay-as-you-go instances. For subscription instances, automatic release occurs after the instance expires, and manual deletion is not required.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -1007,11 +869,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</p>
+     * <p>Notice: OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. Integrate these operations only into management workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the workflows.</p>
      * </blockquote>
      * <ul>
-     * <li>After an instance is deleted, the instance cannot be restored. Exercise caution when you call this operation.</li>
-     * <li>This operation is used to delete a pay-as-you-go instance. A subscription instance is automatically released after it expires. You do not need to manually delete a subscription instance.</li>
+     * <li>An instance cannot be recovered after it is deleted. Proceed with caution.</li>
+     * <li>This operation deletes pay-as-you-go instances. For subscription instances, automatic release occurs after the instance expires, and manual deletion is not required.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -1063,7 +925,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes the permissions of a specified account for a specified resource in a specified instance.</p>
+     * <p>Revokes the permissions of a specified account for specified resources under a specified instance.</p>
      * 
      * @param request DeleteInstanceAclRequest
      * @param headers map
@@ -1101,7 +963,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes the permissions of a specified account for a specified resource in a specified instance.</p>
+     * <p>Revokes the permissions of a specified account for specified resources under a specified instance.</p>
      * 
      * @param request DeleteInstanceAclRequest
      * @return DeleteInstanceAclResponse
@@ -1114,54 +976,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>关闭实例巡检配置</p>
-     * 
-     * @param request DeleteInstanceInspectionRequest
-     * @param headers map
-     * @param runtime runtime options for this request RuntimeOptions
-     * @return DeleteInstanceInspectionResponse
-     */
-    public DeleteInstanceInspectionResponse deleteInstanceInspectionWithOptions(String instanceId, DeleteInstanceInspectionRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
-        java.util.Map<String, Object> query = new java.util.HashMap<>();
-        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
-            query.put("regionId", request.regionId);
-        }
-
-        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
-            new TeaPair("headers", headers),
-            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
-        ));
-        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
-            new TeaPair("action", "DeleteInstanceInspection"),
-            new TeaPair("version", "2022-08-01"),
-            new TeaPair("protocol", "HTTPS"),
-            new TeaPair("pathname", "/api/v1/monitoring/instance-inspections/" + com.aliyun.openapiutil.Client.getEncodeParam(instanceId) + ""),
-            new TeaPair("method", "DELETE"),
-            new TeaPair("authType", "AK"),
-            new TeaPair("style", "ROA"),
-            new TeaPair("reqBodyType", "json"),
-            new TeaPair("bodyType", "json")
-        ));
-        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteInstanceInspectionResponse());
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>关闭实例巡检配置</p>
-     * 
-     * @param request DeleteInstanceInspectionRequest
-     * @return DeleteInstanceInspectionResponse
-     */
-    public DeleteInstanceInspectionResponse deleteInstanceInspection(String instanceId, DeleteInstanceInspectionRequest request) throws Exception {
-        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        java.util.Map<String, String> headers = new java.util.HashMap<>();
-        return this.deleteInstanceInspectionWithOptions(instanceId, request, headers, runtime);
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>Deletes a specified global IP whitelist under a specified instance.</p>
+     * <p>Deletes a specified global IP whitelist for a specified instance.</p>
      * 
      * @param tmpReq DeleteInstanceIpWhitelistRequest
      * @param headers map
@@ -1205,7 +1020,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a specified global IP whitelist under a specified instance.</p>
+     * <p>Deletes a specified global IP whitelist for a specified instance.</p>
      * 
      * @param request DeleteInstanceIpWhitelistRequest
      * @return DeleteInstanceIpWhitelistResponse
@@ -1260,8 +1075,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Executes a specified migration operation on a specified migration task.</p>
+     * <h2>Preparations</h2>
+     * <ul>
+     * <li>The migration task corresponding to migrationId must exist, and its migrationStatus must be MIGRATING. If the task is completed, canceled, or in an invalid state, MigrationStatus.Error is returned.</li>
+     * <li>The current migration stage must not be completed (currentStage.stageStatus cannot be DONE). Otherwise, MigrationStage.Completed is returned.</li>
+     * <li>stageType must match the migration stage to which operationId belongs. Otherwise, MigrationStageType.Error is returned. You can call ListMigrations to view currentStage.stageType.</li>
+     * <li>operationId must be a migration operation ID generated based on the migrationId and stageType. You can call ListMigrationOperations to query it. If the operation does not exist, MigrationOperation.NotFound is returned.</li>
+     * <li>Operations such as message migration must be executed in the corresponding stage. You cannot obtain operations for subsequent stages if preceding stages (such as network connection and metadata migration) are not completed.</li>
+     * <li>instanceId is a required query parameter. You must specify a valid instance ID that exists in your account and matches the migration task. If the parameter does not match the actual migration task or the instance does not exist, Instance.NotFound may be returned.</li>
+     * </ul>
+     * 
      * <b>summary</b> : 
-     * <p>Performs a specified operation on a specified migration task.</p>
+     * <p>Executes a specified operation on a specified migration task.</p>
      * 
      * @param request ExecuteMigrationOperationRequest
      * @param headers map
@@ -1300,8 +1127,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Executes a specified migration operation on a specified migration task.</p>
+     * <h2>Preparations</h2>
+     * <ul>
+     * <li>The migration task corresponding to migrationId must exist, and its migrationStatus must be MIGRATING. If the task is completed, canceled, or in an invalid state, MigrationStatus.Error is returned.</li>
+     * <li>The current migration stage must not be completed (currentStage.stageStatus cannot be DONE). Otherwise, MigrationStage.Completed is returned.</li>
+     * <li>stageType must match the migration stage to which operationId belongs. Otherwise, MigrationStageType.Error is returned. You can call ListMigrations to view currentStage.stageType.</li>
+     * <li>operationId must be a migration operation ID generated based on the migrationId and stageType. You can call ListMigrationOperations to query it. If the operation does not exist, MigrationOperation.NotFound is returned.</li>
+     * <li>Operations such as message migration must be executed in the corresponding stage. You cannot obtain operations for subsequent stages if preceding stages (such as network connection and metadata migration) are not completed.</li>
+     * <li>instanceId is a required query parameter. You must specify a valid instance ID that exists in your account and matches the migration task. If the parameter does not match the actual migration task or the instance does not exist, Instance.NotFound may be returned.</li>
+     * </ul>
+     * 
      * <b>summary</b> : 
-     * <p>Performs a specified operation on a specified migration task.</p>
+     * <p>Executes a specified operation on a specified migration task.</p>
      * 
      * @param request ExecuteMigrationOperationRequest
      * @return ExecuteMigrationOperationResponse
@@ -1361,146 +1200,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>查询 Agent 诊断会话详情</p>
-     * 
-     * @param request GetAgentConversationRequest
-     * @param headers map
-     * @param runtime runtime options for this request RuntimeOptions
-     * @return GetAgentConversationResponse
-     */
-    public GetAgentConversationResponse getAgentConversationWithOptions(String conversationId, GetAgentConversationRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
-        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
-            new TeaPair("headers", headers)
-        ));
-        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
-            new TeaPair("action", "GetAgentConversation"),
-            new TeaPair("version", "2022-08-01"),
-            new TeaPair("protocol", "HTTPS"),
-            new TeaPair("pathname", "/api/v1/conversations/" + com.aliyun.openapiutil.Client.getEncodeParam(conversationId) + ""),
-            new TeaPair("method", "GET"),
-            new TeaPair("authType", "AK"),
-            new TeaPair("style", "ROA"),
-            new TeaPair("reqBodyType", "json"),
-            new TeaPair("bodyType", "json")
-        ));
-        return TeaModel.toModel(this.callApi(params, req, runtime), new GetAgentConversationResponse());
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>查询 Agent 诊断会话详情</p>
-     * 
-     * @param request GetAgentConversationRequest
-     * @return GetAgentConversationResponse
-     */
-    public GetAgentConversationResponse getAgentConversation(String conversationId, GetAgentConversationRequest request) throws Exception {
-        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        java.util.Map<String, String> headers = new java.util.HashMap<>();
-        return this.getAgentConversationWithOptions(conversationId, request, headers, runtime);
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>订阅 Agent 诊断会话事件</p>
-     * 
-     * @param request GetAgentConversationEventsRequest
-     * @param headers map
-     * @param runtime runtime options for this request RuntimeOptions
-     * @return GetAgentConversationEventsResponse
-     */
-    public GetAgentConversationEventsResponse getAgentConversationEventsWithOptions(String conversationId, GetAgentConversationEventsRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
-        java.util.Map<String, Object> query = new java.util.HashMap<>();
-        if (!com.aliyun.teautil.Common.isUnset(request.after)) {
-            query.put("after", request.after);
-        }
-
-        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
-            new TeaPair("headers", headers),
-            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
-        ));
-        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
-            new TeaPair("action", "GetAgentConversationEvents"),
-            new TeaPair("version", "2022-08-01"),
-            new TeaPair("protocol", "HTTPS"),
-            new TeaPair("pathname", "/api/v1/conversations/" + com.aliyun.openapiutil.Client.getEncodeParam(conversationId) + "/events"),
-            new TeaPair("method", "GET"),
-            new TeaPair("authType", "AK"),
-            new TeaPair("style", "ROA"),
-            new TeaPair("reqBodyType", "json"),
-            new TeaPair("bodyType", "string")
-        ));
-        return TeaModel.toModel(this.callApi(params, req, runtime), new GetAgentConversationEventsResponse());
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>订阅 Agent 诊断会话事件</p>
-     * 
-     * @param request GetAgentConversationEventsRequest
-     * @return GetAgentConversationEventsResponse
-     */
-    public GetAgentConversationEventsResponse getAgentConversationEvents(String conversationId, GetAgentConversationEventsRequest request) throws Exception {
-        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        java.util.Map<String, String> headers = new java.util.HashMap<>();
-        return this.getAgentConversationEventsWithOptions(conversationId, request, headers, runtime);
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>查询 Agent 诊断会话时间线</p>
-     * 
-     * @param request GetAgentConversationTimelineRequest
-     * @param headers map
-     * @param runtime runtime options for this request RuntimeOptions
-     * @return GetAgentConversationTimelineResponse
-     */
-    public GetAgentConversationTimelineResponse getAgentConversationTimelineWithOptions(String conversationId, GetAgentConversationTimelineRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
-        java.util.Map<String, Object> query = new java.util.HashMap<>();
-        if (!com.aliyun.teautil.Common.isUnset(request.after)) {
-            query.put("after", request.after);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.includeImageData)) {
-            query.put("includeImageData", request.includeImageData);
-        }
-
-        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
-            new TeaPair("headers", headers),
-            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
-        ));
-        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
-            new TeaPair("action", "GetAgentConversationTimeline"),
-            new TeaPair("version", "2022-08-01"),
-            new TeaPair("protocol", "HTTPS"),
-            new TeaPair("pathname", "/api/v1/conversations/" + com.aliyun.openapiutil.Client.getEncodeParam(conversationId) + "/timeline"),
-            new TeaPair("method", "GET"),
-            new TeaPair("authType", "AK"),
-            new TeaPair("style", "ROA"),
-            new TeaPair("reqBodyType", "json"),
-            new TeaPair("bodyType", "json")
-        ));
-        return TeaModel.toModel(this.callApi(params, req, runtime), new GetAgentConversationTimelineResponse());
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>查询 Agent 诊断会话时间线</p>
-     * 
-     * @param request GetAgentConversationTimelineRequest
-     * @return GetAgentConversationTimelineResponse
-     */
-    public GetAgentConversationTimelineResponse getAgentConversationTimeline(String conversationId, GetAgentConversationTimelineRequest request) throws Exception {
-        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        java.util.Map<String, String> headers = new java.util.HashMap<>();
-        return this.getAgentConversationTimelineWithOptions(conversationId, request, headers, runtime);
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>Queries the time range in which a consumer offset can be reset for a topic.</p>
+     * <p>Queries the resettable time range for a topic.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -1526,7 +1226,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the time range in which a consumer offset can be reset for a topic.</p>
+     * <p>Queries the resettable time range for a topic.</p>
      * @return GetConsumeTimespanResponse
      */
     public GetConsumeTimespanResponse getConsumeTimespan(String instanceId, String consumerGroupId, String topicName) throws Exception {
@@ -1635,7 +1335,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the subscriptions of a consumer group.</p>
+     * <p>Queries the details of the subscription relationship for a consumer group, including information such as client distribution.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -1661,7 +1361,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the subscriptions of a consumer group.</p>
+     * <p>Queries the details of the subscription relationship for a consumer group, including information such as client distribution.</p>
      * @return GetConsumerGroupSubscriptionResponse
      */
     public GetConsumerGroupSubscriptionResponse getConsumerGroupSubscription(String instanceId, String consumerGroupId, String topicName) throws Exception {
@@ -1756,7 +1456,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before querying, make sure you have created a Global Replicator backup plan. Before using Global Replicator, your account must have the AliyunServiceRoleForRMQDisasterRecovery service-linked role. This role is used to grant authorization for ApsaraMQ for RocketMQ to access the EventBridge event bus. The system typically creates this role automatically the first time you use the associated feature. If automatic creation failed, create the role manually.</p>
+     * <p>Before querying, ensure that a Global Replicator backup plan is created. Before using Global Replicator, your account must have the AliyunServiceRoleForRMQDisasterRecovery service-linked role. This role is used to authorize ApsaraMQ for RocketMQ to access EventBridge. The system typically creates this role automatically when you use the related feature for the first time. If automatic creation fails, create the role manually.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the details of a backup plan.</p>
@@ -1785,7 +1485,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before querying, make sure you have created a Global Replicator backup plan. Before using Global Replicator, your account must have the AliyunServiceRoleForRMQDisasterRecovery service-linked role. This role is used to grant authorization for ApsaraMQ for RocketMQ to access the EventBridge event bus. The system typically creates this role automatically the first time you use the associated feature. If automatic creation failed, create the role manually.</p>
+     * <p>Before querying, ensure that a Global Replicator backup plan is created. Before using Global Replicator, your account must have the AliyunServiceRoleForRMQDisasterRecovery service-linked role. This role is used to authorize ApsaraMQ for RocketMQ to access EventBridge. The system typically creates this role automatically when you use the related feature for the first time. If automatic creation fails, create the role manually.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the details of a backup plan.</p>
@@ -1800,7 +1500,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Notice: The OpenAPI operations provided by Alibaba Cloud are management APIs used to manage and query Alibaba Cloud service resources. Use them only in management and control workflows. Do not rely on OpenAPI in core data link workflows for message sending and receiving, as this may introduce risks to the data link.</notice></p>
+     * <p>Notice: OpenAPIs provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Integrate them only into management workflows. Do not rely on OpenAPIs in the core data link for message sending and receiving, because this may introduce risks to the link.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -1831,7 +1531,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Notice: The OpenAPI operations provided by Alibaba Cloud are management APIs used to manage and query Alibaba Cloud service resources. Use them only in management and control workflows. Do not rely on OpenAPI in core data link workflows for message sending and receiving, as this may introduce risks to the data link.</notice></p>
+     * <p>Notice: OpenAPIs provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Integrate them only into management workflows. Do not rely on OpenAPIs in the core data link for message sending and receiving, because this may introduce risks to the link.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -1940,141 +1640,6 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.getInstanceAclWithOptions(instanceId, username, request, headers, runtime);
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>查询实例巡检配置</p>
-     * 
-     * @param request GetInstanceInspectionRequest
-     * @param headers map
-     * @param runtime runtime options for this request RuntimeOptions
-     * @return GetInstanceInspectionResponse
-     */
-    public GetInstanceInspectionResponse getInstanceInspectionWithOptions(String instanceId, GetInstanceInspectionRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
-        java.util.Map<String, Object> query = new java.util.HashMap<>();
-        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
-            query.put("regionId", request.regionId);
-        }
-
-        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
-            new TeaPair("headers", headers),
-            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
-        ));
-        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
-            new TeaPair("action", "GetInstanceInspection"),
-            new TeaPair("version", "2022-08-01"),
-            new TeaPair("protocol", "HTTPS"),
-            new TeaPair("pathname", "/api/v1/monitoring/instance-inspections/" + com.aliyun.openapiutil.Client.getEncodeParam(instanceId) + ""),
-            new TeaPair("method", "GET"),
-            new TeaPair("authType", "AK"),
-            new TeaPair("style", "ROA"),
-            new TeaPair("reqBodyType", "json"),
-            new TeaPair("bodyType", "json")
-        ));
-        return TeaModel.toModel(this.callApi(params, req, runtime), new GetInstanceInspectionResponse());
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>查询实例巡检配置</p>
-     * 
-     * @param request GetInstanceInspectionRequest
-     * @return GetInstanceInspectionResponse
-     */
-    public GetInstanceInspectionResponse getInstanceInspection(String instanceId, GetInstanceInspectionRequest request) throws Exception {
-        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        java.util.Map<String, String> headers = new java.util.HashMap<>();
-        return this.getInstanceInspectionWithOptions(instanceId, request, headers, runtime);
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>查询实例风险诊断报告</p>
-     * 
-     * @param request GetInstanceInspectionReportRequest
-     * @param headers map
-     * @param runtime runtime options for this request RuntimeOptions
-     * @return GetInstanceInspectionReportResponse
-     */
-    public GetInstanceInspectionReportResponse getInstanceInspectionReportWithOptions(String reportId, GetInstanceInspectionReportRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
-        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
-            new TeaPair("headers", headers)
-        ));
-        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
-            new TeaPair("action", "GetInstanceInspectionReport"),
-            new TeaPair("version", "2022-08-01"),
-            new TeaPair("protocol", "HTTPS"),
-            new TeaPair("pathname", "/api/v1/monitoring/instance-inspections/reports/" + com.aliyun.openapiutil.Client.getEncodeParam(reportId) + ""),
-            new TeaPair("method", "GET"),
-            new TeaPair("authType", "AK"),
-            new TeaPair("style", "ROA"),
-            new TeaPair("reqBodyType", "json"),
-            new TeaPair("bodyType", "json")
-        ));
-        return TeaModel.toModel(this.callApi(params, req, runtime), new GetInstanceInspectionReportResponse());
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>查询实例风险诊断报告</p>
-     * 
-     * @param request GetInstanceInspectionReportRequest
-     * @return GetInstanceInspectionReportResponse
-     */
-    public GetInstanceInspectionReportResponse getInstanceInspectionReport(String reportId, GetInstanceInspectionReportRequest request) throws Exception {
-        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        java.util.Map<String, String> headers = new java.util.HashMap<>();
-        return this.getInstanceInspectionReportWithOptions(reportId, request, headers, runtime);
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>查询实例巡检结果</p>
-     * 
-     * @param request GetInstanceInspectionRunRequest
-     * @param headers map
-     * @param runtime runtime options for this request RuntimeOptions
-     * @return GetInstanceInspectionRunResponse
-     */
-    public GetInstanceInspectionRunResponse getInstanceInspectionRunWithOptions(String instanceId, String runId, GetInstanceInspectionRunRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
-        java.util.Map<String, Object> query = new java.util.HashMap<>();
-        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
-            query.put("regionId", request.regionId);
-        }
-
-        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
-            new TeaPair("headers", headers),
-            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
-        ));
-        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
-            new TeaPair("action", "GetInstanceInspectionRun"),
-            new TeaPair("version", "2022-08-01"),
-            new TeaPair("protocol", "HTTPS"),
-            new TeaPair("pathname", "/api/v1/monitoring/instance-inspections/" + com.aliyun.openapiutil.Client.getEncodeParam(instanceId) + "/runs/" + com.aliyun.openapiutil.Client.getEncodeParam(runId) + ""),
-            new TeaPair("method", "GET"),
-            new TeaPair("authType", "AK"),
-            new TeaPair("style", "ROA"),
-            new TeaPair("reqBodyType", "json"),
-            new TeaPair("bodyType", "json")
-        ));
-        return TeaModel.toModel(this.callApi(params, req, runtime), new GetInstanceInspectionRunResponse());
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>查询实例巡检结果</p>
-     * 
-     * @param request GetInstanceInspectionRunRequest
-     * @return GetInstanceInspectionRunResponse
-     */
-    public GetInstanceInspectionRunResponse getInstanceInspectionRun(String instanceId, String runId, GetInstanceInspectionRunRequest request) throws Exception {
-        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        java.util.Map<String, String> headers = new java.util.HashMap<>();
-        return this.getInstanceInspectionRunWithOptions(instanceId, runId, request, headers, runtime);
     }
 
     /**
@@ -2206,7 +1771,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the message trace for a specified message in a specified topic.</p>
+     * <p>Retrieves the message trace of a specified message in a specified topic.</p>
      * 
      * @param request GetTraceRequest
      * @param headers map
@@ -2244,7 +1809,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the message trace for a specified message in a specified topic.</p>
+     * <p>Retrieves the message trace of a specified message in a specified topic.</p>
      * 
      * @param request GetTraceRequest
      * @return GetTraceResponse
@@ -2253,65 +1818,6 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.getTraceWithOptions(instanceId, topicName, messageId, request, headers, runtime);
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>查询 Agent 诊断会话列表</p>
-     * 
-     * @param request ListAgentConversationsRequest
-     * @param headers map
-     * @param runtime runtime options for this request RuntimeOptions
-     * @return ListAgentConversationsResponse
-     */
-    public ListAgentConversationsResponse listAgentConversationsWithOptions(ListAgentConversationsRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
-        java.util.Map<String, Object> query = new java.util.HashMap<>();
-        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
-            query.put("maxResults", request.maxResults);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
-            query.put("nextToken", request.nextToken);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.purpose)) {
-            query.put("purpose", request.purpose);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.q)) {
-            query.put("q", request.q);
-        }
-
-        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
-            new TeaPair("headers", headers),
-            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
-        ));
-        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
-            new TeaPair("action", "ListAgentConversations"),
-            new TeaPair("version", "2022-08-01"),
-            new TeaPair("protocol", "HTTPS"),
-            new TeaPair("pathname", "/api/v1/conversations"),
-            new TeaPair("method", "GET"),
-            new TeaPair("authType", "AK"),
-            new TeaPair("style", "ROA"),
-            new TeaPair("reqBodyType", "json"),
-            new TeaPair("bodyType", "json")
-        ));
-        return TeaModel.toModel(this.callApi(params, req, runtime), new ListAgentConversationsResponse());
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>查询 Agent 诊断会话列表</p>
-     * 
-     * @param request ListAgentConversationsRequest
-     * @return ListAgentConversationsResponse
-     */
-    public ListAgentConversationsResponse listAgentConversations(ListAgentConversationsRequest request) throws Exception {
-        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        java.util.Map<String, String> headers = new java.util.HashMap<>();
-        return this.listAgentConversationsWithOptions(request, headers, runtime);
     }
 
     /**
@@ -2516,10 +2022,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, create a Global Replicator backup plan and add topic mapping items to the plan. Then use the corresponding planId, itemId, and source instance ID to query consumer offset synchronization checkpoints. To use Global Replicator, make sure that your account has the AliyunServiceRoleForRMQDisasterRecovery service-linked role. The system typically performs automatic creation of this role when you first use the associated feature.</p>
+     * <p>Before querying, create a global message backup plan and add a topic mapping item to the plan. Then, use the corresponding planId, itemId, and source instance ID to query the consumer offset synchronization checkpoints. To use Global Replicator, ensure that you associate the AliyunServiceRoleForRMQDisasterRecovery service-linked role with your account. The system usually performs automatic creation of this role when you use the related feature for the first time.
+     * The complete invoke chain is: Activate EventBridge → CreateDisasterRecoveryPlan (create a backup plan) → AddDisasterRecoveryItem (add a topic mapping item) → ListDisasterRecoveryCheckpoints (query consumer offset synchronization checkpoints). The planId and itemId are obtained from the responses of the first two steps.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the list of consumer offset synchronization checkpoints.</p>
+     * <p>Queries the consumer offset synchronization list.</p>
      * 
      * @param request ListDisasterRecoveryCheckpointsRequest
      * @param headers map
@@ -2565,10 +2072,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, create a Global Replicator backup plan and add topic mapping items to the plan. Then use the corresponding planId, itemId, and source instance ID to query consumer offset synchronization checkpoints. To use Global Replicator, make sure that your account has the AliyunServiceRoleForRMQDisasterRecovery service-linked role. The system typically performs automatic creation of this role when you first use the associated feature.</p>
+     * <p>Before querying, create a global message backup plan and add a topic mapping item to the plan. Then, use the corresponding planId, itemId, and source instance ID to query the consumer offset synchronization checkpoints. To use Global Replicator, ensure that you associate the AliyunServiceRoleForRMQDisasterRecovery service-linked role with your account. The system usually performs automatic creation of this role when you use the related feature for the first time.
+     * The complete invoke chain is: Activate EventBridge → CreateDisasterRecoveryPlan (create a backup plan) → AddDisasterRecoveryItem (add a topic mapping item) → ListDisasterRecoveryCheckpoints (query consumer offset synchronization checkpoints). The planId and itemId are obtained from the responses of the first two steps.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the list of consumer offset synchronization checkpoints.</p>
+     * <p>Queries the consumer offset synchronization list.</p>
      * 
      * @param request ListDisasterRecoveryCheckpointsRequest
      * @return ListDisasterRecoveryCheckpointsResponse
@@ -2699,61 +2207,6 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>查询巡检模板列表</p>
-     * 
-     * @param request ListInspectionTemplatesRequest
-     * @param headers map
-     * @param runtime runtime options for this request RuntimeOptions
-     * @return ListInspectionTemplatesResponse
-     */
-    public ListInspectionTemplatesResponse listInspectionTemplatesWithOptions(ListInspectionTemplatesRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
-        java.util.Map<String, Object> query = new java.util.HashMap<>();
-        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
-            query.put("maxResults", request.maxResults);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
-            query.put("nextToken", request.nextToken);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
-            query.put("regionId", request.regionId);
-        }
-
-        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
-            new TeaPair("headers", headers),
-            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
-        ));
-        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
-            new TeaPair("action", "ListInspectionTemplates"),
-            new TeaPair("version", "2022-08-01"),
-            new TeaPair("protocol", "HTTPS"),
-            new TeaPair("pathname", "/api/v1/monitoring/templates"),
-            new TeaPair("method", "GET"),
-            new TeaPair("authType", "AK"),
-            new TeaPair("style", "ROA"),
-            new TeaPair("reqBodyType", "json"),
-            new TeaPair("bodyType", "json")
-        ));
-        return TeaModel.toModel(this.callApi(params, req, runtime), new ListInspectionTemplatesResponse());
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>查询巡检模板列表</p>
-     * 
-     * @param request ListInspectionTemplatesRequest
-     * @return ListInspectionTemplatesResponse
-     */
-    public ListInspectionTemplatesResponse listInspectionTemplates(ListInspectionTemplatesRequest request) throws Exception {
-        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        java.util.Map<String, String> headers = new java.util.HashMap<>();
-        return this.listInspectionTemplatesWithOptions(request, headers, runtime);
-    }
-
-    /**
-     * <b>summary</b> : 
      * <p>Retrieves the access accounts for a specified instance.</p>
      * 
      * @param request ListInstanceAccountRequest
@@ -2868,207 +2321,6 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.listInstanceAclWithOptions(instanceId, request, headers, runtime);
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>查询巡检项关联资源</p>
-     * 
-     * @param request ListInstanceInspectionResourcesRequest
-     * @param headers map
-     * @param runtime runtime options for this request RuntimeOptions
-     * @return ListInstanceInspectionResourcesResponse
-     */
-    public ListInstanceInspectionResourcesResponse listInstanceInspectionResourcesWithOptions(String instanceId, ListInstanceInspectionResourcesRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
-        java.util.Map<String, Object> query = new java.util.HashMap<>();
-        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
-            query.put("maxResults", request.maxResults);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
-            query.put("nextToken", request.nextToken);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
-            query.put("regionId", request.regionId);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.runId)) {
-            query.put("runId", request.runId);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.templateCode)) {
-            query.put("templateCode", request.templateCode);
-        }
-
-        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
-            new TeaPair("headers", headers),
-            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
-        ));
-        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
-            new TeaPair("action", "ListInstanceInspectionResources"),
-            new TeaPair("version", "2022-08-01"),
-            new TeaPair("protocol", "HTTPS"),
-            new TeaPair("pathname", "/api/v1/monitoring/instance-inspections/" + com.aliyun.openapiutil.Client.getEncodeParam(instanceId) + "/resources"),
-            new TeaPair("method", "GET"),
-            new TeaPair("authType", "AK"),
-            new TeaPair("style", "ROA"),
-            new TeaPair("reqBodyType", "json"),
-            new TeaPair("bodyType", "json")
-        ));
-        return TeaModel.toModel(this.callApi(params, req, runtime), new ListInstanceInspectionResourcesResponse());
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>查询巡检项关联资源</p>
-     * 
-     * @param request ListInstanceInspectionResourcesRequest
-     * @return ListInstanceInspectionResourcesResponse
-     */
-    public ListInstanceInspectionResourcesResponse listInstanceInspectionResources(String instanceId, ListInstanceInspectionResourcesRequest request) throws Exception {
-        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        java.util.Map<String, String> headers = new java.util.HashMap<>();
-        return this.listInstanceInspectionResourcesWithOptions(instanceId, request, headers, runtime);
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>查询实例巡检历史</p>
-     * 
-     * @param request ListInstanceInspectionRunsRequest
-     * @param headers map
-     * @param runtime runtime options for this request RuntimeOptions
-     * @return ListInstanceInspectionRunsResponse
-     */
-    public ListInstanceInspectionRunsResponse listInstanceInspectionRunsWithOptions(String instanceId, ListInstanceInspectionRunsRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
-        java.util.Map<String, Object> query = new java.util.HashMap<>();
-        if (!com.aliyun.teautil.Common.isUnset(request.endTime)) {
-            query.put("endTime", request.endTime);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
-            query.put("maxResults", request.maxResults);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
-            query.put("nextToken", request.nextToken);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
-            query.put("regionId", request.regionId);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.reportStatus)) {
-            query.put("reportStatus", request.reportStatus);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.result)) {
-            query.put("result", request.result);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.sortBy)) {
-            query.put("sortBy", request.sortBy);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.startTime)) {
-            query.put("startTime", request.startTime);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.status)) {
-            query.put("status", request.status);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.templateCode)) {
-            query.put("templateCode", request.templateCode);
-        }
-
-        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
-            new TeaPair("headers", headers),
-            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
-        ));
-        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
-            new TeaPair("action", "ListInstanceInspectionRuns"),
-            new TeaPair("version", "2022-08-01"),
-            new TeaPair("protocol", "HTTPS"),
-            new TeaPair("pathname", "/api/v1/monitoring/instance-inspections/" + com.aliyun.openapiutil.Client.getEncodeParam(instanceId) + "/runs"),
-            new TeaPair("method", "GET"),
-            new TeaPair("authType", "AK"),
-            new TeaPair("style", "ROA"),
-            new TeaPair("reqBodyType", "json"),
-            new TeaPair("bodyType", "json")
-        ));
-        return TeaModel.toModel(this.callApi(params, req, runtime), new ListInstanceInspectionRunsResponse());
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>查询实例巡检历史</p>
-     * 
-     * @param request ListInstanceInspectionRunsRequest
-     * @return ListInstanceInspectionRunsResponse
-     */
-    public ListInstanceInspectionRunsResponse listInstanceInspectionRuns(String instanceId, ListInstanceInspectionRunsRequest request) throws Exception {
-        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        java.util.Map<String, String> headers = new java.util.HashMap<>();
-        return this.listInstanceInspectionRunsWithOptions(instanceId, request, headers, runtime);
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>分页查询已配置的实例诊断；仅返回配置摘要</p>
-     * 
-     * @param request ListInstanceInspectionsRequest
-     * @param headers map
-     * @param runtime runtime options for this request RuntimeOptions
-     * @return ListInstanceInspectionsResponse
-     */
-    public ListInstanceInspectionsResponse listInstanceInspectionsWithOptions(ListInstanceInspectionsRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
-        java.util.Map<String, Object> query = new java.util.HashMap<>();
-        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
-            query.put("maxResults", request.maxResults);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
-            query.put("nextToken", request.nextToken);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
-            query.put("regionId", request.regionId);
-        }
-
-        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
-            new TeaPair("headers", headers),
-            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
-        ));
-        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
-            new TeaPair("action", "ListInstanceInspections"),
-            new TeaPair("version", "2022-08-01"),
-            new TeaPair("protocol", "HTTPS"),
-            new TeaPair("pathname", "/api/v1/monitoring/instance-inspections"),
-            new TeaPair("method", "GET"),
-            new TeaPair("authType", "AK"),
-            new TeaPair("style", "ROA"),
-            new TeaPair("reqBodyType", "json"),
-            new TeaPair("bodyType", "json")
-        ));
-        return TeaModel.toModel(this.callApi(params, req, runtime), new ListInstanceInspectionsResponse());
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>分页查询已配置的实例诊断；仅返回配置摘要</p>
-     * 
-     * @param request ListInstanceInspectionsRequest
-     * @return ListInstanceInspectionsResponse
-     */
-    public ListInstanceInspectionsResponse listInstanceInspections(ListInstanceInspectionsRequest request) throws Exception {
-        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        java.util.Map<String, String> headers = new java.util.HashMap<>();
-        return this.listInstanceInspectionsWithOptions(request, headers, runtime);
     }
 
     /**
@@ -3290,7 +2542,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Query Monitoring Items List</p>
+     * <p>Queries monitoring metrics.</p>
      * 
      * @param request ListMetricMetaRequest
      * @param headers map
@@ -3328,7 +2580,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Query Monitoring Items List</p>
+     * <p>Queries monitoring metrics.</p>
      * 
      * @param request ListMetricMetaRequest
      * @return ListMetricMetaResponse
@@ -3422,7 +2674,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of migration tasks.</p>
+     * <p>Queries migration tasks.</p>
      * 
      * @param request ListMigrationsRequest
      * @param headers map
@@ -3472,7 +2724,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of migration tasks.</p>
+     * <p>Queries migration tasks.</p>
      * 
      * @param request ListMigrationsRequest
      * @return ListMigrationsResponse
@@ -3816,185 +3068,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>summary</b> : 
-     * <p>响应 Agent 诊断交互</p>
+     * <b>description</b> :
+     * <p>启用备份计划中的备份映射任务，开始将源实例的消费进度同步到目标实例。</p>
+     * <h2>调用前准备</h2>
+     * <p>调用前需完成以下步骤，并保证资源状态可用：</p>
+     * <ol>
+     * <li>开通事件总线 EventBridge。全球消息备份功能依赖 EventBridge，未开通时创建备份计划会返回 EventBridge.NotOpen。</li>
+     * <li>调用 CreateDisasterRecoveryPlan 创建备份计划，从响应中获取 planId。</li>
+     * <li>调用 AddDisasterRecoveryItem 为备份计划添加主题映射任务，从响应中获取 itemId。</li>
+     * <li>备份计划状态不能为 DELETING，映射任务不能为 DELETING；计划不存在返回 DisasterRecoveryPlan.NotFound，映射任务不存在返回 DisasterRecoveryItem.NotFound。
+     * 如需确认 planId、itemId，可分别调用 ListDisasterRecoveryPlans、ListDisasterRecoveryItems 查询。</li>
+     * </ol>
      * 
-     * @param request RespondAgentConversationActionRequest
-     * @param headers map
-     * @param runtime runtime options for this request RuntimeOptions
-     * @return RespondAgentConversationActionResponse
-     */
-    public RespondAgentConversationActionResponse respondAgentConversationActionWithOptions(String conversationId, String actionId, RespondAgentConversationActionRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
-        java.util.Map<String, Object> body = new java.util.HashMap<>();
-        if (!com.aliyun.teautil.Common.isUnset(request.answers)) {
-            body.put("answers", request.answers);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.decision)) {
-            body.put("decision", request.decision);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.note)) {
-            body.put("note", request.note);
-        }
-
-        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
-            new TeaPair("headers", headers),
-            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
-        ));
-        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
-            new TeaPair("action", "RespondAgentConversationAction"),
-            new TeaPair("version", "2022-08-01"),
-            new TeaPair("protocol", "HTTPS"),
-            new TeaPair("pathname", "/api/v1/conversations/" + com.aliyun.openapiutil.Client.getEncodeParam(conversationId) + "/actions/" + com.aliyun.openapiutil.Client.getEncodeParam(actionId) + "/respond"),
-            new TeaPair("method", "POST"),
-            new TeaPair("authType", "AK"),
-            new TeaPair("style", "ROA"),
-            new TeaPair("reqBodyType", "json"),
-            new TeaPair("bodyType", "json")
-        ));
-        return TeaModel.toModel(this.callApi(params, req, runtime), new RespondAgentConversationActionResponse());
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>响应 Agent 诊断交互</p>
-     * 
-     * @param request RespondAgentConversationActionRequest
-     * @return RespondAgentConversationActionResponse
-     */
-    public RespondAgentConversationActionResponse respondAgentConversationAction(String conversationId, String actionId, RespondAgentConversationActionRequest request) throws Exception {
-        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        java.util.Map<String, String> headers = new java.util.HashMap<>();
-        return this.respondAgentConversationActionWithOptions(conversationId, actionId, request, headers, runtime);
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>立即执行实例巡检</p>
-     * 
-     * @param request RunInstanceInspectionRequest
-     * @param headers map
-     * @param runtime runtime options for this request RuntimeOptions
-     * @return RunInstanceInspectionResponse
-     */
-    public RunInstanceInspectionResponse runInstanceInspectionWithOptions(String instanceId, RunInstanceInspectionRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
-        java.util.Map<String, Object> query = new java.util.HashMap<>();
-        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
-            query.put("regionId", request.regionId);
-        }
-
-        java.util.Map<String, Object> body = new java.util.HashMap<>();
-        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
-            body.put("clientToken", request.clientToken);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.itemOverrides)) {
-            body.put("itemOverrides", request.itemOverrides);
-        }
-
-        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
-            new TeaPair("headers", headers),
-            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
-            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
-        ));
-        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
-            new TeaPair("action", "RunInstanceInspection"),
-            new TeaPair("version", "2022-08-01"),
-            new TeaPair("protocol", "HTTPS"),
-            new TeaPair("pathname", "/api/v1/monitoring/instance-inspections/" + com.aliyun.openapiutil.Client.getEncodeParam(instanceId) + "/runs"),
-            new TeaPair("method", "POST"),
-            new TeaPair("authType", "AK"),
-            new TeaPair("style", "ROA"),
-            new TeaPair("reqBodyType", "json"),
-            new TeaPair("bodyType", "json")
-        ));
-        return TeaModel.toModel(this.callApi(params, req, runtime), new RunInstanceInspectionResponse());
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>立即执行实例巡检</p>
-     * 
-     * @param request RunInstanceInspectionRequest
-     * @return RunInstanceInspectionResponse
-     */
-    public RunInstanceInspectionResponse runInstanceInspection(String instanceId, RunInstanceInspectionRequest request) throws Exception {
-        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        java.util.Map<String, String> headers = new java.util.HashMap<>();
-        return this.runInstanceInspectionWithOptions(instanceId, request, headers, runtime);
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>发送 Agent 诊断消息</p>
-     * 
-     * @param request SendAgentConversationMessageRequest
-     * @param headers map
-     * @param runtime runtime options for this request RuntimeOptions
-     * @return SendAgentConversationMessageResponse
-     */
-    public SendAgentConversationMessageResponse sendAgentConversationMessageWithOptions(String conversationId, SendAgentConversationMessageRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
-        java.util.Map<String, Object> body = new java.util.HashMap<>();
-        if (!com.aliyun.teautil.Common.isUnset(request.attachments)) {
-            body.put("attachments", request.attachments);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.clientContext)) {
-            body.put("clientContext", request.clientContext);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.images)) {
-            body.put("images", request.images);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.message)) {
-            body.put("message", request.message);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.messageType)) {
-            body.put("messageType", request.messageType);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.ticketRequestId)) {
-            body.put("ticketRequestId", request.ticketRequestId);
-        }
-
-        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
-            new TeaPair("headers", headers),
-            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
-        ));
-        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
-            new TeaPair("action", "SendAgentConversationMessage"),
-            new TeaPair("version", "2022-08-01"),
-            new TeaPair("protocol", "HTTPS"),
-            new TeaPair("pathname", "/api/v1/conversations/" + com.aliyun.openapiutil.Client.getEncodeParam(conversationId) + "/messages"),
-            new TeaPair("method", "POST"),
-            new TeaPair("authType", "AK"),
-            new TeaPair("style", "ROA"),
-            new TeaPair("reqBodyType", "json"),
-            new TeaPair("bodyType", "string")
-        ));
-        return TeaModel.toModel(this.callApi(params, req, runtime), new SendAgentConversationMessageResponse());
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>发送 Agent 诊断消息</p>
-     * 
-     * @param request SendAgentConversationMessageRequest
-     * @return SendAgentConversationMessageResponse
-     */
-    public SendAgentConversationMessageResponse sendAgentConversationMessage(String conversationId, SendAgentConversationMessageRequest request) throws Exception {
-        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        java.util.Map<String, String> headers = new java.util.HashMap<>();
-        return this.sendAgentConversationMessageWithOptions(conversationId, request, headers, runtime);
-    }
-
-    /**
      * <b>summary</b> : 
      * <p>Starts a topic mapping of a Global Replicator task.</p>
      * 
@@ -4021,6 +3106,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>启用备份计划中的备份映射任务，开始将源实例的消费进度同步到目标实例。</p>
+     * <h2>调用前准备</h2>
+     * <p>调用前需完成以下步骤，并保证资源状态可用：</p>
+     * <ol>
+     * <li>开通事件总线 EventBridge。全球消息备份功能依赖 EventBridge，未开通时创建备份计划会返回 EventBridge.NotOpen。</li>
+     * <li>调用 CreateDisasterRecoveryPlan 创建备份计划，从响应中获取 planId。</li>
+     * <li>调用 AddDisasterRecoveryItem 为备份计划添加主题映射任务，从响应中获取 itemId。</li>
+     * <li>备份计划状态不能为 DELETING，映射任务不能为 DELETING；计划不存在返回 DisasterRecoveryPlan.NotFound，映射任务不存在返回 DisasterRecoveryItem.NotFound。
+     * 如需确认 planId、itemId，可分别调用 ListDisasterRecoveryPlans、ListDisasterRecoveryItems 查询。</li>
+     * </ol>
+     * 
      * <b>summary</b> : 
      * <p>Starts a topic mapping of a Global Replicator task.</p>
      * @return StartDisasterRecoveryItemResponse
@@ -4029,98 +3126,6 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.startDisasterRecoveryItemWithOptions(planId, itemId, headers, runtime);
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>引导 Agent 诊断会话执行</p>
-     * 
-     * @param request SteerAgentConversationRequest
-     * @param headers map
-     * @param runtime runtime options for this request RuntimeOptions
-     * @return SteerAgentConversationResponse
-     */
-    public SteerAgentConversationResponse steerAgentConversationWithOptions(String conversationId, SteerAgentConversationRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
-        java.util.Map<String, Object> body = new java.util.HashMap<>();
-        if (!com.aliyun.teautil.Common.isUnset(request.commandId)) {
-            body.put("commandId", request.commandId);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.message)) {
-            body.put("message", request.message);
-        }
-
-        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
-            new TeaPair("headers", headers),
-            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
-        ));
-        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
-            new TeaPair("action", "SteerAgentConversation"),
-            new TeaPair("version", "2022-08-01"),
-            new TeaPair("protocol", "HTTPS"),
-            new TeaPair("pathname", "/api/v1/conversations/" + com.aliyun.openapiutil.Client.getEncodeParam(conversationId) + "/actions/steer"),
-            new TeaPair("method", "POST"),
-            new TeaPair("authType", "AK"),
-            new TeaPair("style", "ROA"),
-            new TeaPair("reqBodyType", "json"),
-            new TeaPair("bodyType", "json")
-        ));
-        return TeaModel.toModel(this.callApi(params, req, runtime), new SteerAgentConversationResponse());
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>引导 Agent 诊断会话执行</p>
-     * 
-     * @param request SteerAgentConversationRequest
-     * @return SteerAgentConversationResponse
-     */
-    public SteerAgentConversationResponse steerAgentConversation(String conversationId, SteerAgentConversationRequest request) throws Exception {
-        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        java.util.Map<String, String> headers = new java.util.HashMap<>();
-        return this.steerAgentConversationWithOptions(conversationId, request, headers, runtime);
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>停止 Agent 诊断会话执行</p>
-     * 
-     * @param request StopAgentConversationRequest
-     * @param headers map
-     * @param runtime runtime options for this request RuntimeOptions
-     * @return StopAgentConversationResponse
-     */
-    public StopAgentConversationResponse stopAgentConversationWithOptions(String conversationId, StopAgentConversationRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
-        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
-            new TeaPair("headers", headers)
-        ));
-        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
-            new TeaPair("action", "StopAgentConversation"),
-            new TeaPair("version", "2022-08-01"),
-            new TeaPair("protocol", "HTTPS"),
-            new TeaPair("pathname", "/api/v1/conversations/" + com.aliyun.openapiutil.Client.getEncodeParam(conversationId) + "/actions/stop"),
-            new TeaPair("method", "POST"),
-            new TeaPair("authType", "AK"),
-            new TeaPair("style", "ROA"),
-            new TeaPair("reqBodyType", "json"),
-            new TeaPair("bodyType", "json")
-        ));
-        return TeaModel.toModel(this.callApi(params, req, runtime), new StopAgentConversationResponse());
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>停止 Agent 诊断会话执行</p>
-     * 
-     * @param request StopAgentConversationRequest
-     * @return StopAgentConversationResponse
-     */
-    public StopAgentConversationResponse stopAgentConversation(String conversationId, StopAgentConversationRequest request) throws Exception {
-        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        java.util.Map<String, String> headers = new java.util.HashMap<>();
-        return this.stopAgentConversationWithOptions(conversationId, request, headers, runtime);
     }
 
     /**
@@ -4161,6 +3166,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>将指定消费进度检查点同步到目标实例。</p>
+     * <h2>调用前准备</h2>
+     * <p>调用前需完成以下链路，并保证相关资源未被删除：</p>
+     * <ol>
+     * <li>开通事件总线 EventBridge。全球消息备份功能依赖 EventBridge，未开通时创建备份计划会返回 EventBridge.NotOpen。</li>
+     * <li>调用 CreateDisasterRecoveryPlan 创建备份计划，获取 planId。</li>
+     * <li>调用 AddDisasterRecoveryItem 添加主题映射项，获取 itemId。</li>
+     * <li>调用 ListDisasterRecoveryCheckpoints 查询消费进度，获取 checkpointId。
+     * 备份计划不存在返回 DisasterRecoveryPlan.NotFound，计划处于删除中返回 DisasterRecoveryPlanStatus.Error，映射任务不存在返回 DisasterRecoveryItem.NotFound，消费进度不存在返回 DisasterRecoveryCheckpoint.NotFound。同步依赖备份计划关联的 EventBridge 事件流，事件流尚未创建完成时返回 DisasterRecoveryEventBridge.Creating。</li>
+     * </ol>
+     * 
      * <b>summary</b> : 
      * <p>Synchronize Disaster Recovery Plan Consumption Progress</p>
      * 
@@ -4187,6 +3204,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>将指定消费进度检查点同步到目标实例。</p>
+     * <h2>调用前准备</h2>
+     * <p>调用前需完成以下链路，并保证相关资源未被删除：</p>
+     * <ol>
+     * <li>开通事件总线 EventBridge。全球消息备份功能依赖 EventBridge，未开通时创建备份计划会返回 EventBridge.NotOpen。</li>
+     * <li>调用 CreateDisasterRecoveryPlan 创建备份计划，获取 planId。</li>
+     * <li>调用 AddDisasterRecoveryItem 添加主题映射项，获取 itemId。</li>
+     * <li>调用 ListDisasterRecoveryCheckpoints 查询消费进度，获取 checkpointId。
+     * 备份计划不存在返回 DisasterRecoveryPlan.NotFound，计划处于删除中返回 DisasterRecoveryPlanStatus.Error，映射任务不存在返回 DisasterRecoveryItem.NotFound，消费进度不存在返回 DisasterRecoveryCheckpoint.NotFound。同步依赖备份计划关联的 EventBridge 事件流，事件流尚未创建完成时返回 DisasterRecoveryEventBridge.Creating。</li>
+     * </ol>
+     * 
      * <b>summary</b> : 
      * <p>Synchronize Disaster Recovery Plan Consumption Progress</p>
      * @return SyncDisasterRecoveryCheckpointResponse
@@ -4320,104 +3349,6 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>summary</b> : 
-     * <p>重命名 Agent 诊断会话</p>
-     * 
-     * @param request UpdateAgentConversationRequest
-     * @param headers map
-     * @param runtime runtime options for this request RuntimeOptions
-     * @return UpdateAgentConversationResponse
-     */
-    public UpdateAgentConversationResponse updateAgentConversationWithOptions(String conversationId, UpdateAgentConversationRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
-        java.util.Map<String, Object> body = new java.util.HashMap<>();
-        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
-            body.put("clientToken", request.clientToken);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.title)) {
-            body.put("title", request.title);
-        }
-
-        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
-            new TeaPair("headers", headers),
-            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
-        ));
-        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
-            new TeaPair("action", "UpdateAgentConversation"),
-            new TeaPair("version", "2022-08-01"),
-            new TeaPair("protocol", "HTTPS"),
-            new TeaPair("pathname", "/api/v1/conversations/" + com.aliyun.openapiutil.Client.getEncodeParam(conversationId) + ""),
-            new TeaPair("method", "PATCH"),
-            new TeaPair("authType", "AK"),
-            new TeaPair("style", "ROA"),
-            new TeaPair("reqBodyType", "json"),
-            new TeaPair("bodyType", "json")
-        ));
-        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateAgentConversationResponse());
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>重命名 Agent 诊断会话</p>
-     * 
-     * @param request UpdateAgentConversationRequest
-     * @return UpdateAgentConversationResponse
-     */
-    public UpdateAgentConversationResponse updateAgentConversation(String conversationId, UpdateAgentConversationRequest request) throws Exception {
-        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        java.util.Map<String, String> headers = new java.util.HashMap<>();
-        return this.updateAgentConversationWithOptions(conversationId, request, headers, runtime);
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>更新 Agent 诊断会话分享范围</p>
-     * 
-     * @param request UpdateAgentConversationShareScopeRequest
-     * @param headers map
-     * @param runtime runtime options for this request RuntimeOptions
-     * @return UpdateAgentConversationShareScopeResponse
-     */
-    public UpdateAgentConversationShareScopeResponse updateAgentConversationShareScopeWithOptions(String conversationId, UpdateAgentConversationShareScopeRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
-        java.util.Map<String, Object> body = new java.util.HashMap<>();
-        if (!com.aliyun.teautil.Common.isUnset(request.shareScope)) {
-            body.put("shareScope", request.shareScope);
-        }
-
-        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
-            new TeaPair("headers", headers),
-            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
-        ));
-        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
-            new TeaPair("action", "UpdateAgentConversationShareScope"),
-            new TeaPair("version", "2022-08-01"),
-            new TeaPair("protocol", "HTTPS"),
-            new TeaPair("pathname", "/api/v1/conversations/" + com.aliyun.openapiutil.Client.getEncodeParam(conversationId) + "/share-scope"),
-            new TeaPair("method", "PUT"),
-            new TeaPair("authType", "AK"),
-            new TeaPair("style", "ROA"),
-            new TeaPair("reqBodyType", "json"),
-            new TeaPair("bodyType", "json")
-        ));
-        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateAgentConversationShareScopeResponse());
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>更新 Agent 诊断会话分享范围</p>
-     * 
-     * @param request UpdateAgentConversationShareScopeRequest
-     * @return UpdateAgentConversationShareScopeResponse
-     */
-    public UpdateAgentConversationShareScopeResponse updateAgentConversationShareScope(String conversationId, UpdateAgentConversationShareScopeRequest request) throws Exception {
-        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        java.util.Map<String, String> headers = new java.util.HashMap<>();
-        return this.updateAgentConversationShareScopeWithOptions(conversationId, request, headers, runtime);
-    }
-
-    /**
      * <b>description</b> :
      * <blockquote>
      * <p>Notice: The OpenAPI provided by Alibaba Cloud is a management and control API used to manage and query resources of Alibaba Cloud services. It is recommended only for integration in management and control links. Do not use OpenAPI in the core data link for sending and receiving messages. Otherwise, risks may occur on the data link.</p>
@@ -4487,6 +3418,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>更新备份计划中的备份映射任务（例如主题映射列表）。</p>
+     * 
      * <b>summary</b> : 
      * <p>Updates a topic mapping in a global message backup plan.</p>
      * 
@@ -4521,6 +3455,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>更新备份计划中的备份映射任务（例如主题映射列表）。</p>
+     * 
      * <b>summary</b> : 
      * <p>Updates a topic mapping in a global message backup plan.</p>
      * 
@@ -4793,75 +3730,6 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>修改实例巡检配置</p>
-     * 
-     * @param request UpdateInstanceInspectionRequest
-     * @param headers map
-     * @param runtime runtime options for this request RuntimeOptions
-     * @return UpdateInstanceInspectionResponse
-     */
-    public UpdateInstanceInspectionResponse updateInstanceInspectionWithOptions(String instanceId, UpdateInstanceInspectionRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
-        java.util.Map<String, Object> query = new java.util.HashMap<>();
-        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
-            query.put("regionId", request.regionId);
-        }
-
-        java.util.Map<String, Object> body = new java.util.HashMap<>();
-        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
-            body.put("clientToken", request.clientToken);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.items)) {
-            body.put("items", request.items);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.resourceScope)) {
-            body.put("resourceScope", request.resourceScope);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.revision)) {
-            body.put("revision", request.revision);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.schedule)) {
-            body.put("schedule", request.schedule);
-        }
-
-        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
-            new TeaPair("headers", headers),
-            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
-            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
-        ));
-        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
-            new TeaPair("action", "UpdateInstanceInspection"),
-            new TeaPair("version", "2022-08-01"),
-            new TeaPair("protocol", "HTTPS"),
-            new TeaPair("pathname", "/api/v1/monitoring/instance-inspections/" + com.aliyun.openapiutil.Client.getEncodeParam(instanceId) + ""),
-            new TeaPair("method", "PUT"),
-            new TeaPair("authType", "AK"),
-            new TeaPair("style", "ROA"),
-            new TeaPair("reqBodyType", "json"),
-            new TeaPair("bodyType", "json")
-        ));
-        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateInstanceInspectionResponse());
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>修改实例巡检配置</p>
-     * 
-     * @param request UpdateInstanceInspectionRequest
-     * @return UpdateInstanceInspectionResponse
-     */
-    public UpdateInstanceInspectionResponse updateInstanceInspection(String instanceId, UpdateInstanceInspectionRequest request) throws Exception {
-        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        java.util.Map<String, String> headers = new java.util.HashMap<>();
-        return this.updateInstanceInspectionWithOptions(instanceId, request, headers, runtime);
-    }
-
-    /**
-     * <b>summary</b> : 
      * <p>Updates the remarks for a topic.</p>
      * 
      * @param request UpdateTopicRequest
@@ -4916,65 +3784,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>summary</b> : 
-     * <p>上传 Agent 会话客户端日志</p>
+     * <b>description</b> :
+     * <p>验证指定实例下、指定主题中的一条消息是否已被指定的消费者分组消费。</p>
+     * <h2>调用前准备</h2>
+     * <p>本接口是运行时消费验证接口，依赖实际在线的消费者客户端，不能脱离客户端单独查询。调用前通常需要确认：</p>
+     * <ul>
+     * <li>消费者分组 consumerGroupId 下存在在线消费者客户端：可调用 ListConsumerConnections 查询，通常要求返回的 connections 列表不为空。</li>
+     * <li>messageId 对应的消息通常已由该消费者分组消费；消息未被消费或与消费者分组不匹配时，验证可能无法成功。</li>
+     * <li>clientId 建议取自接收验证结果的在线客户端，可通过 ListConsumerConnections 返回的 connections[].clientId 查询。
+     * 消费者不在线或消息未被消费时，本接口可能无法返回预期的消费验证结果。</li>
+     * </ul>
      * 
-     * @param request UploadAgentConversationLogRequest
-     * @param headers map
-     * @param runtime runtime options for this request RuntimeOptions
-     * @return UploadAgentConversationLogResponse
-     */
-    public UploadAgentConversationLogResponse uploadAgentConversationLogWithOptions(String conversationId, UploadAgentConversationLogRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
-        java.util.Map<String, Object> body = new java.util.HashMap<>();
-        if (!com.aliyun.teautil.Common.isUnset(request.contentGzipB64)) {
-            body.put("contentGzipB64", request.contentGzipB64);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.fileName)) {
-            body.put("fileName", request.fileName);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.timeRangeEnd)) {
-            body.put("timeRangeEnd", request.timeRangeEnd);
-        }
-
-        if (!com.aliyun.teautil.Common.isUnset(request.timeRangeStart)) {
-            body.put("timeRangeStart", request.timeRangeStart);
-        }
-
-        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
-            new TeaPair("headers", headers),
-            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
-        ));
-        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
-            new TeaPair("action", "UploadAgentConversationLog"),
-            new TeaPair("version", "2022-08-01"),
-            new TeaPair("protocol", "HTTPS"),
-            new TeaPair("pathname", "/api/v1/conversations/" + com.aliyun.openapiutil.Client.getEncodeParam(conversationId) + "/logs"),
-            new TeaPair("method", "POST"),
-            new TeaPair("authType", "AK"),
-            new TeaPair("style", "ROA"),
-            new TeaPair("reqBodyType", "json"),
-            new TeaPair("bodyType", "json")
-        ));
-        return TeaModel.toModel(this.callApi(params, req, runtime), new UploadAgentConversationLogResponse());
-    }
-
-    /**
-     * <b>summary</b> : 
-     * <p>上传 Agent 会话客户端日志</p>
-     * 
-     * @param request UploadAgentConversationLogRequest
-     * @return UploadAgentConversationLogResponse
-     */
-    public UploadAgentConversationLogResponse uploadAgentConversationLog(String conversationId, UploadAgentConversationLogRequest request) throws Exception {
-        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
-        java.util.Map<String, String> headers = new java.util.HashMap<>();
-        return this.uploadAgentConversationLogWithOptions(conversationId, request, headers, runtime);
-    }
-
-    /**
      * <b>summary</b> : 
      * <p>Verifies the consumption status of a message in a specific topic on a specific instance.</p>
      * 
@@ -5013,6 +3833,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>验证指定实例下、指定主题中的一条消息是否已被指定的消费者分组消费。</p>
+     * <h2>调用前准备</h2>
+     * <p>本接口是运行时消费验证接口，依赖实际在线的消费者客户端，不能脱离客户端单独查询。调用前通常需要确认：</p>
+     * <ul>
+     * <li>消费者分组 consumerGroupId 下存在在线消费者客户端：可调用 ListConsumerConnections 查询，通常要求返回的 connections 列表不为空。</li>
+     * <li>messageId 对应的消息通常已由该消费者分组消费；消息未被消费或与消费者分组不匹配时，验证可能无法成功。</li>
+     * <li>clientId 建议取自接收验证结果的在线客户端，可通过 ListConsumerConnections 返回的 connections[].clientId 查询。
+     * 消费者不在线或消息未被消费时，本接口可能无法返回预期的消费验证结果。</li>
+     * </ul>
+     * 
      * <b>summary</b> : 
      * <p>Verifies the consumption status of a message in a specific topic on a specific instance.</p>
      * 
