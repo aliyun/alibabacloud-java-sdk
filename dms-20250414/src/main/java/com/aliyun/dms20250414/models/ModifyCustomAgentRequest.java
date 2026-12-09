@@ -11,7 +11,7 @@ public class ModifyCustomAgentRequest extends TeaModel {
     public ModifyCustomAgentRequestCallbackConfig callbackConfig;
 
     /**
-     * <p>The ID of the custom agent.</p>
+     * <p>The custom agent ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -32,14 +32,14 @@ public class ModifyCustomAgentRequest extends TeaModel {
     /**
      * <p>The specified data scope in <strong>JSON character string format</strong>.</p>
      * <ul>
-     * <li>General metric descriptions<ul>
-     * <li>tableFlag: true indicates that the data scope is specified.</li>
+     * <li>General parameter description:<ul>
+     * <li>tableFlag: true indicates a specified data scope.</li>
      * <li>scope: personal is a fixed value.</li>
      * <li>personal: parameters for file and database types.</li>
      * </ul>
      * </li>
      * </ul>
-     * <p><strong>File type</strong>: Pass parameters in the following format:</p>
+     * <p><strong>File type</strong>, pass parameters in the following format:</p>
      * <ul>
      * <li>DataSourceType: remote_data_center is a fixed value.</li>
      * <li>FileId: the file ID.</li>
@@ -65,17 +65,17 @@ public class ModifyCustomAgentRequest extends TeaModel {
      *   }
      * }
      * </code></pre>
-     * <p><strong>Database type</strong>: Pass parameters in the following format:</p>
+     * <p><strong>Database type</strong>, pass parameters in the following format:</p>
      * <ul>
      * <li>DataSourceType: database is a fixed value.</li>
-     * <li>DmsInstanceId: the DMS instance ID returned by the data center API.</li>
-     * <li>DmsDatabaseId: the DMS database ID returned by the data center API.</li>
-     * <li>FileId: <strong>[Deprecated]</strong> The instance name.</li>
-     * <li>DbName: the database name returned by the data center API.</li>
-     * <li>Database: the database name returned by the data center API.</li>
-     * <li>Tables: the table names returned by the data center API.</li>
-     * <li>TableIds: the table IDs returned by the data center API.</li>
-     * <li>Engine: the DPI engine type, such as mysql or postgresql.</li>
+     * <li>DmsInstanceId: the DMS instance ID returned by the data center operation.</li>
+     * <li>DmsDatabaseId: the DMS database ID returned by the data center operation.</li>
+     * <li>FileId: the instance name (deprecated).</li>
+     * <li>DbName: the database name returned by the data center operation.</li>
+     * <li>Database: the database name returned by the data center operation.</li>
+     * <li>Tables: the table names returned by the data center operation.</li>
+     * <li>TableIds: the table IDs returned by the data center operation.</li>
+     * <li>Engine: the engine type (mysql, postgresql).</li>
      * <li>RegionId: the current region.</li>
      * </ul>
      * <pre><code>{
@@ -142,7 +142,7 @@ public class ModifyCustomAgentRequest extends TeaModel {
      * <p>Analysis framework:</p>
      * <ol>
      * <li>Monitor core metrics (GMV, order volume, UV, conversion rate) on a daily, weekly, and monthly basis to analyze trend changes and year-over-year or month-over-month fluctuations.</li>
-     * <li>Segment by new and returning customers, channels, and regions to identify growth drivers and shortcomings.</li>
+     * <li>Segment by new and existing customers, channels, and regions to identify growth drivers and weaknesses.</li>
      * <li>Conduct funnel analysis based on user behavior paths (browse -&gt; add to cart -&gt; pay) to locate churn points</li>
      * </ol>
      */
@@ -189,6 +189,12 @@ public class ModifyCustomAgentRequest extends TeaModel {
     public String name;
 
     /**
+     * <p>The ontology configuration list.</p>
+     */
+    @NameInMap("OntologyConfigList")
+    public java.util.List<ModifyCustomAgentRequestOntologyConfigList> ontologyConfigList;
+
+    /**
      * <p>The list of recommended questions.</p>
      * <ul>
      * <li>You can configure up to 10 recommended questions.</li>
@@ -219,7 +225,7 @@ public class ModifyCustomAgentRequest extends TeaModel {
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>For the text report, do not use Arabic numerals. Convert all numbers to Chinese numerals</p>
+     * <p>The text report requires that all numbers be spelled out as words instead of using Arabic numerals</p>
      */
     @NameInMap("TextReportConfig")
     public String textReportConfig;
@@ -237,7 +243,7 @@ public class ModifyCustomAgentRequest extends TeaModel {
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>For the web report, do not use Arabic numerals. Convert all numbers to Chinese numerals</p>
+     * <p>The web report requires that all numbers be spelled out as words instead of using Arabic numerals</p>
      */
     @NameInMap("WebReportConfig")
     public String webReportConfig;
@@ -245,11 +251,11 @@ public class ModifyCustomAgentRequest extends TeaModel {
     /**
      * <p>The web report theme. Valid values:</p>
      * <ul>
-     * <li>default: Default.</li>
-     * <li>journal: Journal.</li>
-     * <li>legacy: Legacy.</li>
-     * <li>neobrutalism: Neobrutalism.</li>
-     * <li>infographic: Infographic.</li>
+     * <li>default: default</li>
+     * <li>journal: journal</li>
+     * <li>legacy: legacy</li>
+     * <li>neobrutalism: neobrutalism</li>
+     * <li>infographic: infographic</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -360,6 +366,14 @@ public class ModifyCustomAgentRequest extends TeaModel {
         return this.name;
     }
 
+    public ModifyCustomAgentRequest setOntologyConfigList(java.util.List<ModifyCustomAgentRequestOntologyConfigList> ontologyConfigList) {
+        this.ontologyConfigList = ontologyConfigList;
+        return this;
+    }
+    public java.util.List<ModifyCustomAgentRequestOntologyConfigList> getOntologyConfigList() {
+        return this.ontologyConfigList;
+    }
+
     public ModifyCustomAgentRequest setRecommendQuestionList(java.util.List<String> recommendQuestionList) {
         this.recommendQuestionList = recommendQuestionList;
         return this;
@@ -426,7 +440,7 @@ public class ModifyCustomAgentRequest extends TeaModel {
 
     public static class ModifyCustomAgentRequestCallbackConfig extends TeaModel {
         /**
-         * <p>The callback tool calling parameters used to invoke the callback tool.</p>
+         * <p>The parameters to invoke the callback tool.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;ID&quot;:&quot;test&quot;}</p>
@@ -435,7 +449,7 @@ public class ModifyCustomAgentRequest extends TeaModel {
         public String callbackArgs;
 
         /**
-         * <p>The prompt for generating callback tool calling parameters to invoke the callback tool.</p>
+         * <p>The prompt for generating parameters to invoke the callback tool.</p>
          * 
          * <strong>example:</strong>
          * <p>send web report to <a href="mailto:123456@163.com">123456@163.com</a></p>
@@ -444,7 +458,7 @@ public class ModifyCustomAgentRequest extends TeaModel {
         public String callbackPrompt;
 
         /**
-         * <p>The timing of callback tool calling to invoke the callback tool.</p>
+         * <p>The timing to invoke the callback tool.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -519,13 +533,13 @@ public class ModifyCustomAgentRequest extends TeaModel {
 
     public static class ModifyCustomAgentRequestExecutionConfig extends TeaModel {
         /**
-         * <p>The tendency of the agent to ask follow-up questions to clarify requirements. <strong>This parameter takes effect only when SkipAskHuman is false and SkipPlan is false.</strong> Valid values: [0, 1].</p>
-         * <p>Descriptions of specific values:</p>
+         * <p>The tendency of the agent to ask follow-up questions to clarify requirements. <strong>This parameter takes effect only when SkipAskHuman is set to false and SkipPlan is set to false</strong>. Valid values: [0, 1].</p>
+         * <p>The following are descriptions of some tendency values:</p>
          * <ul>
          * <li>0.0: Do not ask questions at all. The agent does not ask the user any questions, skips confirmation after generating the plan, and executes it directly.</li>
          * <li>0.1: Confirm the plan only. The agent confirms the generated plan only once and does not ask additional questions about requirements or details.</li>
          * <li>0.4: Ask questions when the task is blocked. The agent handles the task autonomously by default and asks questions only when the task cannot proceed or be completed.</li>
-         * <li>0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there is critical ambiguity in the goals, scope, business criteria, or acceptance standards.</li>
+         * <li>0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there are critical ambiguities in the goals, scope, business criteria, or acceptance standards.</li>
          * <li>1.0: Fully align throughout the process. The agent proactively clarifies requirements during planning and execution, and continuously confirms when encountering important ambiguities, assumptions, or solution branches.</li>
          * </ul>
          * 
@@ -536,7 +550,7 @@ public class ModifyCustomAgentRequest extends TeaModel {
         public Double clarificationTendency;
 
         /**
-         * <p>Specifies whether to disable appending data sources during the session.</p>
+         * <p>Specifies whether to prohibit appending data sources in the session.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -639,8 +653,8 @@ public class ModifyCustomAgentRequest extends TeaModel {
         /**
          * <p>The access type. If you do not specify this parameter, the default value is mcp. Valid values:</p>
          * <ul>
-         * <li>mcp: Access through MCP. You must specify the McpServerId parameter.</li>
-         * <li>dms_kb: Access through DMS knowledge base. You must specify the KbUuid parameter.</li>
+         * <li>mcp: Access through MCP. You must pass the McpServerId parameter.</li>
+         * <li>dms_kb: Access through DMS knowledge base. You must pass the KbUuid parameter.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -729,8 +743,8 @@ public class ModifyCustomAgentRequest extends TeaModel {
         /**
          * <p>The knowledge semantic type. Valid values:</p>
          * <ul>
-         * <li>sql_template: SQL template.</li>
-         * <li>ossie_model: Ossie semantic view.</li>
+         * <li>sql_template: SQL template</li>
+         * <li>ossie_model: Ossie semantic view</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -774,6 +788,65 @@ public class ModifyCustomAgentRequest extends TeaModel {
         }
         public String getType() {
             return this.type;
+        }
+
+    }
+
+    public static class ModifyCustomAgentRequestOntologyConfigList extends TeaModel {
+        /**
+         * <p>The business space ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sp_43bd****9ef</p>
+         */
+        @NameInMap("BusinessSpaceId")
+        public String businessSpaceId;
+
+        /**
+         * <p>The ontology instance ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4z9dcgqhz*******t2bgu</p>
+         */
+        @NameInMap("InstanceUuid")
+        public String instanceUuid;
+
+        /**
+         * <p>The ontology knowledge space ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sp_d2bbf****986</p>
+         */
+        @NameInMap("KnowledgeSpaceId")
+        public String knowledgeSpaceId;
+
+        public static ModifyCustomAgentRequestOntologyConfigList build(java.util.Map<String, ?> map) throws Exception {
+            ModifyCustomAgentRequestOntologyConfigList self = new ModifyCustomAgentRequestOntologyConfigList();
+            return TeaModel.build(map, self);
+        }
+
+        public ModifyCustomAgentRequestOntologyConfigList setBusinessSpaceId(String businessSpaceId) {
+            this.businessSpaceId = businessSpaceId;
+            return this;
+        }
+        public String getBusinessSpaceId() {
+            return this.businessSpaceId;
+        }
+
+        public ModifyCustomAgentRequestOntologyConfigList setInstanceUuid(String instanceUuid) {
+            this.instanceUuid = instanceUuid;
+            return this;
+        }
+        public String getInstanceUuid() {
+            return this.instanceUuid;
+        }
+
+        public ModifyCustomAgentRequestOntologyConfigList setKnowledgeSpaceId(String knowledgeSpaceId) {
+            this.knowledgeSpaceId = knowledgeSpaceId;
+            return this;
+        }
+        public String getKnowledgeSpaceId() {
+            return this.knowledgeSpaceId;
         }
 
     }

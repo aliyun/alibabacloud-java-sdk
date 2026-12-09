@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class ListCustomAgentRequest extends TeaModel {
     /**
-     * <p>The custom agent type. Valid values:</p>
+     * <p>The custom agent type.</p>
      * <ul>
-     * <li>Default: built-in custom agent</li>
-     * <li>Common: regular custom agent</li>
+     * <li>Default: System built-in custom agent.</li>
+     * <li>Common: Regular custom agent.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,7 +18,7 @@ public class ListCustomAgentRequest extends TeaModel {
     public String agentType;
 
     /**
-     * <p>The page number. Pages start from 1.</p>
+     * <p>The page number. Pages start from page 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -36,7 +36,7 @@ public class ListCustomAgentRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>Specifies whether to query all published custom agents. Default value: false.</p>
+     * <p>Specifies whether to query all custom agents in the released state. Default value: false.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -45,16 +45,16 @@ public class ListCustomAgentRequest extends TeaModel {
     public Boolean queryAllReleased;
 
     /**
-     * <p>The search keyword. Supports fuzzy search for custom agent names and descriptions.</p>
+     * <p>The search keyword. Supports fuzzy search by custom agent name and description.</p>
      * 
      * <strong>example:</strong>
-     * <p>Test Agent</p>
+     * <p>测试Agent</p>
      */
     @NameInMap("SearchKey")
     public String searchKey;
 
     /**
-     * <p>The custom agent status.</p>
+     * <p>The status of the custom agent.</p>
      * 
      * <strong>example:</strong>
      * <p>RELEASED</p>

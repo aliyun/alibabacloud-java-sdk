@@ -38,10 +38,10 @@ public class DescribeCustomAgentResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The request was successful.                                 </li>
-     * <li><strong>false</strong>: The request failed.</li>
+     * <li><strong>true</strong>: The request is successful.                                 </li>
+     * <li><strong>false</strong>: The request fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -97,7 +97,7 @@ public class DescribeCustomAgentResponseBody extends TeaModel {
 
     public static class DescribeCustomAgentResponseBodyDataCallbackConfig extends TeaModel {
         /**
-         * <p>The callback tool invocation parameters.</p>
+         * <p>The parameters to invoke the callback tool.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;ID&quot;:&quot;test&quot;}</p>
@@ -106,7 +106,7 @@ public class DescribeCustomAgentResponseBody extends TeaModel {
         public String callbackArgs;
 
         /**
-         * <p>The prompt for generating callback tool invocation parameters.</p>
+         * <p>The prompt for generating parameters to invoke the callback tool.</p>
          * 
          * <strong>example:</strong>
          * <p>send web report to <a href="mailto:123456@163.com">123456@163.com</a></p>
@@ -115,7 +115,7 @@ public class DescribeCustomAgentResponseBody extends TeaModel {
         public String callbackPrompt;
 
         /**
-         * <p>The timing of callback tool invocation.</p>
+         * <p>The timing for callback tool calling.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -193,11 +193,11 @@ public class DescribeCustomAgentResponseBody extends TeaModel {
          * <p>The tendency of the agent to ask follow-up questions to clarify requirements. <strong>This parameter takes effect only when SkipAskHuman is set to false and SkipPlan is set to false</strong>. Valid values: [0, 1].</p>
          * <p>The following are descriptions of some tendency values:</p>
          * <ul>
-         * <li>0.0: Do not ask questions at all. The agent does not ask the user any questions, skips confirmation after generating the plan, and executes it directly.</li>
-         * <li>0.1: Confirm the plan only. The agent confirms the generated plan only once and does not ask additional questions about requirements or details.</li>
-         * <li>0.4: Ask questions when the task is blocked. The agent handles the task autonomously by default and asks questions only when the task cannot proceed or be completed.</li>
-         * <li>0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there are critical ambiguities in the goals, scope, business criteria, or acceptance criteria.</li>
-         * <li>1.0: Fully align throughout the process. The agent proactively clarifies requirements during planning and execution, and continuously confirms when encountering important ambiguities, assumptions, or solution branches.</li>
+         * <li>0.0: No questions asked. The agent does not ask the user any questions, skips confirmation after generating the plan, and executes it directly.</li>
+         * <li>0.1: Plan confirmation only. The agent confirms the generated plan only once and does not ask additional questions about requirements or details.</li>
+         * <li>0.4: Questions asked when the task is blocked. The agent handles the task autonomously by default and asks questions only when the task cannot proceed or be completed.</li>
+         * <li>0.7: Questions asked when key criteria are uncertain. The agent proactively asks questions when there are critical ambiguities in the goals, scope, business criteria, or acceptance criteria.</li>
+         * <li>1.0: Full alignment throughout the process. The agent proactively clarifies requirements during planning and execution, and continuously confirms when encountering important ambiguities, assumptions, or solution branches.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -243,7 +243,7 @@ public class DescribeCustomAgentResponseBody extends TeaModel {
         public Boolean skipSqlConfirm;
 
         /**
-         * <p>Specifies whether to skip the web report rendering confirmation.</p>
+         * <p>Specifies whether to skip the web report generation confirmation.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -310,8 +310,8 @@ public class DescribeCustomAgentResponseBody extends TeaModel {
         /**
          * <p>The access type. Valid values:</p>
          * <ul>
-         * <li>mcp: Accessed through MCP.</li>
-         * <li>dms_kb: Accessed through the DMS knowledge base.</li>
+         * <li>mcp: accessed through MCP</li>
+         * <li>dms_kb: accessed through DMS knowledge base</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -400,8 +400,8 @@ public class DescribeCustomAgentResponseBody extends TeaModel {
         /**
          * <p>The knowledge semantic type. Valid values:</p>
          * <ul>
-         * <li>sql_template: SQL template.</li>
-         * <li>ossie_model: Ossie semantic view.</li>
+         * <li>sql_template: SQL template</li>
+         * <li>ossie_model: Ossie semantic view</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -449,6 +449,65 @@ public class DescribeCustomAgentResponseBody extends TeaModel {
 
     }
 
+    public static class DescribeCustomAgentResponseBodyDataOntologyConfigList extends TeaModel {
+        /**
+         * <p>The ontology business space ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sp_43bd****9ef</p>
+         */
+        @NameInMap("BusinessSpaceId")
+        public String businessSpaceId;
+
+        /**
+         * <p>The ontology instance ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4z9dcgqhz*******t2bgu</p>
+         */
+        @NameInMap("InstanceUuid")
+        public String instanceUuid;
+
+        /**
+         * <p>The ontology knowledge space ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sp_d2bbf****986</p>
+         */
+        @NameInMap("KnowledgeSpaceId")
+        public String knowledgeSpaceId;
+
+        public static DescribeCustomAgentResponseBodyDataOntologyConfigList build(java.util.Map<String, ?> map) throws Exception {
+            DescribeCustomAgentResponseBodyDataOntologyConfigList self = new DescribeCustomAgentResponseBodyDataOntologyConfigList();
+            return TeaModel.build(map, self);
+        }
+
+        public DescribeCustomAgentResponseBodyDataOntologyConfigList setBusinessSpaceId(String businessSpaceId) {
+            this.businessSpaceId = businessSpaceId;
+            return this;
+        }
+        public String getBusinessSpaceId() {
+            return this.businessSpaceId;
+        }
+
+        public DescribeCustomAgentResponseBodyDataOntologyConfigList setInstanceUuid(String instanceUuid) {
+            this.instanceUuid = instanceUuid;
+            return this;
+        }
+        public String getInstanceUuid() {
+            return this.instanceUuid;
+        }
+
+        public DescribeCustomAgentResponseBodyDataOntologyConfigList setKnowledgeSpaceId(String knowledgeSpaceId) {
+            this.knowledgeSpaceId = knowledgeSpaceId;
+            return this;
+        }
+        public String getKnowledgeSpaceId() {
+            return this.knowledgeSpaceId;
+        }
+
+    }
+
     public static class DescribeCustomAgentResponseBodyDataScheduleTaskConfig extends TeaModel {
         /**
          * <p>The cron expression for time-based scheduling.</p>
@@ -460,7 +519,7 @@ public class DescribeCustomAgentResponseBody extends TeaModel {
         public String cronExpression;
 
         /**
-         * <p>The question for the scheduled task.</p>
+         * <p>The query for the scheduled task.</p>
          * 
          * <strong>example:</strong>
          * <p>Analyze the data and provide the report</p>
@@ -469,7 +528,7 @@ public class DescribeCustomAgentResponseBody extends TeaModel {
         public String query;
 
         /**
-         * <p>The referenced historical session ID.</p>
+         * <p>The ID of the referenced historical session.</p>
          * 
          * <strong>example:</strong>
          * <p>4m24*****mg7j2v</p>
@@ -512,8 +571,8 @@ public class DescribeCustomAgentResponseBody extends TeaModel {
         /**
          * <p>The type of the custom agent. Valid values:</p>
          * <ul>
-         * <li>Default: The system-built-in custom agent.</li>
-         * <li>Common: A common custom agent.</li>
+         * <li>Default: system-built-in custom agent</li>
+         * <li>Common: regular custom agent</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -523,7 +582,7 @@ public class DescribeCustomAgentResponseBody extends TeaModel {
         public String agentType;
 
         /**
-         * <p>The primary Alibaba Cloud account ID.</p>
+         * <p>The ID of the primary Alibaba Cloud account.</p>
          * 
          * <strong>example:</strong>
          * <p>16738266********</p>
@@ -541,7 +600,7 @@ public class DescribeCustomAgentResponseBody extends TeaModel {
         public String aliyunUid;
 
         /**
-         * <p>The callback configuration.</p>
+         * <p>The callback feature configuration item.</p>
          */
         @NameInMap("CallbackConfig")
         public DescribeCustomAgentResponseBodyDataCallbackConfig callbackConfig;
@@ -556,7 +615,7 @@ public class DescribeCustomAgentResponseBody extends TeaModel {
         public String creatorUserName;
 
         /**
-         * <p>The custom agent ID.</p>
+         * <p>The ID of the custom agent.</p>
          * 
          * <strong>example:</strong>
          * <p>ca-4y3ca4khkcu**********ysf</p>
@@ -736,6 +795,12 @@ public class DescribeCustomAgentResponseBody extends TeaModel {
         public String offlineTime;
 
         /**
+         * <p>The ontology configuration list.</p>
+         */
+        @NameInMap("OntologyConfigList")
+        public java.util.List<DescribeCustomAgentResponseBodyDataOntologyConfigList> ontologyConfigList;
+
+        /**
          * <p>The list of recommended questions. You can configure up to 10 recommended questions.</p>
          */
         @NameInMap("RecommendQuestionList")
@@ -751,7 +816,7 @@ public class DescribeCustomAgentResponseBody extends TeaModel {
         public String region;
 
         /**
-         * <p>The referenced historical session ID.</p>
+         * <p>The ID of the referenced historical session.</p>
          * 
          * <strong>example:</strong>
          * <p>5xyz...</p>
@@ -810,11 +875,11 @@ public class DescribeCustomAgentResponseBody extends TeaModel {
         /**
          * <p>The web report theme. Valid values:</p>
          * <ul>
-         * <li>default: Default.</li>
-         * <li>journal: Journal.</li>
-         * <li>legacy: Legacy.</li>
-         * <li>neobrutalism: Neobrutalism.</li>
-         * <li>infographic: Infographic.</li>
+         * <li>default: default</li>
+         * <li>journal: journal</li>
+         * <li>legacy: classic</li>
+         * <li>neobrutalism: stylized</li>
+         * <li>infographic: infographic</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1027,6 +1092,14 @@ public class DescribeCustomAgentResponseBody extends TeaModel {
         }
         public String getOfflineTime() {
             return this.offlineTime;
+        }
+
+        public DescribeCustomAgentResponseBodyData setOntologyConfigList(java.util.List<DescribeCustomAgentResponseBodyDataOntologyConfigList> ontologyConfigList) {
+            this.ontologyConfigList = ontologyConfigList;
+            return this;
+        }
+        public java.util.List<DescribeCustomAgentResponseBodyDataOntologyConfigList> getOntologyConfigList() {
+            return this.ontologyConfigList;
         }
 
         public DescribeCustomAgentResponseBodyData setRecommendQuestionList(java.util.List<String> recommendQuestionList) {

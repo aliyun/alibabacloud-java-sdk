@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListDataAgentSessionRequest extends TeaModel {
     /**
-     * <p>The end time of the session creation time range.</p>
+     * <p>The end time for session creation.</p>
      * 
      * <strong>example:</strong>
      * <p>1770912000000</p>
@@ -14,7 +14,7 @@ public class ListDataAgentSessionRequest extends TeaModel {
     public Long createEndTime;
 
     /**
-     * <p>The start time of the session creation time range.</p>
+     * <p>The start time for session creation.</p>
      * 
      * <strong>example:</strong>
      * <p>1770825600000</p>
@@ -50,6 +50,15 @@ public class ListDataAgentSessionRequest extends TeaModel {
     public String DMSUnit;
 
     /**
+     * <p>The session types to exclude.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>[&quot;SDK&quot;]</p>
+     */
+    @NameInMap("ExcludeSessionEntries")
+    public java.util.List<String> excludeSessionEntries;
+
+    /**
      * <p>Specifies whether to retrieve only favorited sessions.</p>
      * 
      * <strong>example:</strong>
@@ -59,11 +68,7 @@ public class ListDataAgentSessionRequest extends TeaModel {
     public Boolean isSaved;
 
     /**
-     * <p>The mode. Valid values:</p>
-     * <ul>
-     * <li>Analysis</li>
-     * <li>Coding</li>
-     * </ul>
+     * <p>The mode. Valid values: Analysis, Coding.</p>
      * 
      * <strong>example:</strong>
      * <p>Analysis</p>
@@ -81,7 +86,7 @@ public class ListDataAgentSessionRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of records per page.</p>
+     * <p>The number of entries per page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -159,6 +164,14 @@ public class ListDataAgentSessionRequest extends TeaModel {
     }
     public String getDMSUnit() {
         return this.DMSUnit;
+    }
+
+    public ListDataAgentSessionRequest setExcludeSessionEntries(java.util.List<String> excludeSessionEntries) {
+        this.excludeSessionEntries = excludeSessionEntries;
+        return this;
+    }
+    public java.util.List<String> getExcludeSessionEntries() {
+        return this.excludeSessionEntries;
     }
 
     public ListDataAgentSessionRequest setIsSaved(Boolean isSaved) {

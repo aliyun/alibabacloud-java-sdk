@@ -795,6 +795,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             request.knowledgeSemanticConfigListShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.knowledgeSemanticConfigList, "KnowledgeSemanticConfigList", "json");
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.ontologyConfigList)) {
+            request.ontologyConfigListShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.ontologyConfigList, "OntologyConfigList", "json");
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(tmpReq.recommendQuestionList)) {
             request.recommendQuestionListShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.recommendQuestionList, "RecommendQuestionList", "json");
         }
@@ -854,6 +858,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.name)) {
             query.put("Name", request.name);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.ontologyConfigListShrink)) {
+            query.put("OntologyConfigList", request.ontologyConfigListShrink);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.recommendQuestionListShrink)) {
@@ -2337,7 +2345,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of a custom agent by custom agent ID.</p>
+     * <p>Retrieves the details of a custom agent by custom agent ID.</p>
      * 
      * @param request DescribeCustomAgentRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2373,7 +2381,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of a custom agent by custom agent ID.</p>
+     * <p>Retrieves the details of a custom agent by custom agent ID.</p>
      * 
      * @param request DescribeCustomAgentRequest
      * @return DescribeCustomAgentResponse
@@ -5023,7 +5031,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists all custom agents in personal and team workspaces.</p>
+     * <p>ListCustomAgent retrieves all custom agents in personal and workspace spaces</p>
      * 
      * @param request ListCustomAgentRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5079,7 +5087,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists all custom agents in personal and team workspaces.</p>
+     * <p>ListCustomAgent retrieves all custom agents in personal and workspace spaces</p>
      * 
      * @param request ListCustomAgentRequest
      * @return ListCustomAgentResponse
@@ -5537,14 +5545,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the list of historical session descriptions for Data Agent.</p>
+     * <p>Retrieves a list of historical Data Agent session descriptions.</p>
      * 
-     * @param request ListDataAgentSessionRequest
+     * @param tmpReq ListDataAgentSessionRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return ListDataAgentSessionResponse
      */
-    public ListDataAgentSessionResponse listDataAgentSessionWithOptions(ListDataAgentSessionRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
+    public ListDataAgentSessionResponse listDataAgentSessionWithOptions(ListDataAgentSessionRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        ListDataAgentSessionShrinkRequest request = new ListDataAgentSessionShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.excludeSessionEntries)) {
+            request.excludeSessionEntriesShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.excludeSessionEntries, "ExcludeSessionEntries", "json");
+        }
+
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.createEndTime)) {
             query.put("CreateEndTime", request.createEndTime);
@@ -5564,6 +5578,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.DMSUnit)) {
             query.put("DMSUnit", request.DMSUnit);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.excludeSessionEntriesShrink)) {
+            query.put("ExcludeSessionEntries", request.excludeSessionEntriesShrink);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.isSaved)) {
@@ -5613,7 +5631,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the list of historical session descriptions for Data Agent.</p>
+     * <p>Retrieves a list of historical Data Agent session descriptions.</p>
      * 
      * @param request ListDataAgentSessionRequest
      * @return ListDataAgentSessionResponse
@@ -6591,7 +6609,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies a custom agent in a personal or team workspace.</p>
+     * <p>Modifies a custom agent in a personal space or workspace.</p>
      * 
      * @param tmpReq ModifyCustomAgentRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6615,6 +6633,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(tmpReq.knowledgeSemanticConfigList)) {
             request.knowledgeSemanticConfigListShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.knowledgeSemanticConfigList, "KnowledgeSemanticConfigList", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.ontologyConfigList)) {
+            request.ontologyConfigListShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.ontologyConfigList, "OntologyConfigList", "json");
         }
 
         if (!com.aliyun.teautil.Common.isUnset(tmpReq.recommendQuestionList)) {
@@ -6674,6 +6696,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("Name", request.name);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.ontologyConfigListShrink)) {
+            query.put("OntologyConfigList", request.ontologyConfigListShrink);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.recommendQuestionListShrink)) {
             query.put("RecommendQuestionList", request.recommendQuestionListShrink);
         }
@@ -6725,7 +6751,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies a custom agent in a personal or team workspace.</p>
+     * <p>Modifies a custom agent in a personal space or workspace.</p>
      * 
      * @param request ModifyCustomAgentRequest
      * @return ModifyCustomAgentResponse

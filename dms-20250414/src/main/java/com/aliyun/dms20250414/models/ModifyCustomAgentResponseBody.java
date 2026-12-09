@@ -106,7 +106,7 @@ public class ModifyCustomAgentResponseBody extends TeaModel {
         public String callbackArgs;
 
         /**
-         * <p>The prompt for generating parameters to invoke callback tool calling.</p>
+         * <p>The prompt for generating callback tool calling parameters to invoke.</p>
          * 
          * <strong>example:</strong>
          * <p>send web report to <a href="mailto:123456@163.com">123456@163.com</a></p>
@@ -190,13 +190,13 @@ public class ModifyCustomAgentResponseBody extends TeaModel {
 
     public static class ModifyCustomAgentResponseBodyDataExecutionConfig extends TeaModel {
         /**
-         * <p>The tendency of the agent to ask follow-up questions to clarify requirements. <strong>This parameter takes effect only when SkipAskHuman is false and SkipPlan is false.</strong> Valid values: [0, 1].</p>
-         * <p>Descriptions of specific values:</p>
+         * <p>The tendency of the agent to ask follow-up questions to clarify requirements. <strong>This parameter takes effect only when SkipAskHuman is set to false and SkipPlan is set to false</strong>. Valid values: [0, 1].</p>
+         * <p>The following are descriptions of some tendency values:</p>
          * <ul>
          * <li>0.0: Do not ask questions at all. The agent does not ask the user any questions, skips confirmation after generating the plan, and executes it directly.</li>
          * <li>0.1: Confirm the plan only. The agent confirms the generated plan only once and does not ask additional questions about requirements or details.</li>
          * <li>0.4: Ask questions when the task is blocked. The agent handles the task autonomously by default and asks questions only when the task cannot proceed or be completed.</li>
-         * <li>0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there is critical ambiguity in the goals, scope, business criteria, or acceptance standards.</li>
+         * <li>0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there are critical ambiguities in the goals, scope, business criteria, or acceptance standards.</li>
          * <li>1.0: Fully align throughout the process. The agent proactively clarifies requirements during planning and execution, and continuously confirms when encountering important ambiguities, assumptions, or solution branches.</li>
          * </ul>
          * 
@@ -207,7 +207,7 @@ public class ModifyCustomAgentResponseBody extends TeaModel {
         public Double clarificationTendency;
 
         /**
-         * <p>Specifies whether to disable appending data sources during the session.</p>
+         * <p>Specifies whether to prohibit appending data sources in the session.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -310,8 +310,8 @@ public class ModifyCustomAgentResponseBody extends TeaModel {
         /**
          * <p>The access type. Valid values:</p>
          * <ul>
-         * <li>mcp: access through MCP</li>
-         * <li>dms_kb: access through the DMS knowledge base</li>
+         * <li>mcp: Access through MCP.</li>
+         * <li>dms_kb: Access through the DMS knowledge base.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -400,8 +400,8 @@ public class ModifyCustomAgentResponseBody extends TeaModel {
         /**
          * <p>The knowledge semantic type. Valid values:</p>
          * <ul>
-         * <li>sql_template: SQL template.</li>
-         * <li>ossie_model: Ossie semantic view.</li>
+         * <li>sql_template: SQL template</li>
+         * <li>ossie_model: Ossie semantic view</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -445,6 +445,65 @@ public class ModifyCustomAgentResponseBody extends TeaModel {
         }
         public String getType() {
             return this.type;
+        }
+
+    }
+
+    public static class ModifyCustomAgentResponseBodyDataOntologyConfigList extends TeaModel {
+        /**
+         * <p>The ontology business workspace ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sp_43bd****9ef</p>
+         */
+        @NameInMap("BusinessSpaceId")
+        public String businessSpaceId;
+
+        /**
+         * <p>The ontology instance ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4z9dcgqhz*******t2bgu</p>
+         */
+        @NameInMap("InstanceUuid")
+        public String instanceUuid;
+
+        /**
+         * <p>The ontology knowledge space ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sp_d2bbf****986</p>
+         */
+        @NameInMap("KnowledgeSpaceId")
+        public String knowledgeSpaceId;
+
+        public static ModifyCustomAgentResponseBodyDataOntologyConfigList build(java.util.Map<String, ?> map) throws Exception {
+            ModifyCustomAgentResponseBodyDataOntologyConfigList self = new ModifyCustomAgentResponseBodyDataOntologyConfigList();
+            return TeaModel.build(map, self);
+        }
+
+        public ModifyCustomAgentResponseBodyDataOntologyConfigList setBusinessSpaceId(String businessSpaceId) {
+            this.businessSpaceId = businessSpaceId;
+            return this;
+        }
+        public String getBusinessSpaceId() {
+            return this.businessSpaceId;
+        }
+
+        public ModifyCustomAgentResponseBodyDataOntologyConfigList setInstanceUuid(String instanceUuid) {
+            this.instanceUuid = instanceUuid;
+            return this;
+        }
+        public String getInstanceUuid() {
+            return this.instanceUuid;
+        }
+
+        public ModifyCustomAgentResponseBodyDataOntologyConfigList setKnowledgeSpaceId(String knowledgeSpaceId) {
+            this.knowledgeSpaceId = knowledgeSpaceId;
+            return this;
+        }
+        public String getKnowledgeSpaceId() {
+            return this.knowledgeSpaceId;
         }
 
     }
@@ -512,8 +571,8 @@ public class ModifyCustomAgentResponseBody extends TeaModel {
         /**
          * <p>The custom agent type. Valid values:</p>
          * <ul>
-         * <li>Default: The built-in custom agent. Each workspace can have at most one Default agent, which cannot be deleted.</li>
-         * <li>Common: A regular custom agent.</li>
+         * <li>Default: The system-built-in custom agent. Each workspace can have at most one Default agent, and it cannot be deleted.</li>
+         * <li>Common: A common custom agent.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -523,7 +582,7 @@ public class ModifyCustomAgentResponseBody extends TeaModel {
         public String agentType;
 
         /**
-         * <p>The main Alibaba Cloud account ID.</p>
+         * <p>The primary Alibaba Cloud account ID.</p>
          * 
          * <strong>example:</strong>
          * <p>16738266********</p>
@@ -556,7 +615,7 @@ public class ModifyCustomAgentResponseBody extends TeaModel {
         public String creatorUserName;
 
         /**
-         * <p>The ID of the custom agent.</p>
+         * <p>The custom agent ID.</p>
          * 
          * <strong>example:</strong>
          * <p>ca-4y3ca4khkcu**********ysf</p>
@@ -642,7 +701,7 @@ public class ModifyCustomAgentResponseBody extends TeaModel {
          * <p>Analysis framework:</p>
          * <ol>
          * <li>Monitor core metrics (GMV, order volume, UV, conversion rate) on a daily, weekly, and monthly basis to analyze trend changes and year-over-year or month-over-month fluctuations.</li>
-         * <li>Segment by new and returning customers, channels, and regions to identify growth drivers and shortcomings.</li>
+         * <li>Segment by new and existing customers, channels, and regions to identify growth drivers and weaknesses.</li>
          * <li>Conduct funnel analysis based on user behavior paths (browse -&gt; add to cart -&gt; pay) to locate churn points</li>
          * </ol>
          */
@@ -715,7 +774,7 @@ public class ModifyCustomAgentResponseBody extends TeaModel {
         /**
          * <p>The next run time of the scheduled task.</p>
          * <ul>
-         * <li>Timestamp format.</li>
+         * <li>UNIX timestamp format.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -732,6 +791,12 @@ public class ModifyCustomAgentResponseBody extends TeaModel {
          */
         @NameInMap("OfflineTime")
         public String offlineTime;
+
+        /**
+         * <p>The ontology configuration list.</p>
+         */
+        @NameInMap("OntologyConfigList")
+        public java.util.List<ModifyCustomAgentResponseBodyDataOntologyConfigList> ontologyConfigList;
 
         /**
          * <p>The list of recommended questions.</p>
@@ -776,7 +841,7 @@ public class ModifyCustomAgentResponseBody extends TeaModel {
         public ModifyCustomAgentResponseBodyDataScheduleTaskConfig scheduleTaskConfig;
 
         /**
-         * <p>The status of the custom agent.</p>
+         * <p>The custom agent status.</p>
          * 
          * <strong>example:</strong>
          * <p>RELEASED</p>
@@ -788,7 +853,7 @@ public class ModifyCustomAgentResponseBody extends TeaModel {
          * <p>The text report format.</p>
          * 
          * <strong>example:</strong>
-         * <p>For the text report, do not use Arabic numerals. Convert all numbers to Chinese numerals</p>
+         * <p>The text report requires that all numbers be spelled out as words instead of using Arabic numerals</p>
          */
         @NameInMap("TextReportConfig")
         public String textReportConfig;
@@ -803,7 +868,7 @@ public class ModifyCustomAgentResponseBody extends TeaModel {
          * <p>The web report format.</p>
          * 
          * <strong>example:</strong>
-         * <p>For the web report, do not use Arabic numerals. Convert all numbers to Chinese numerals</p>
+         * <p>The web report requires that all numbers be spelled out as words instead of using Arabic numerals</p>
          */
         @NameInMap("WebReportConfig")
         public String webReportConfig;
@@ -811,11 +876,11 @@ public class ModifyCustomAgentResponseBody extends TeaModel {
         /**
          * <p>The web report theme. Valid values:</p>
          * <ul>
-         * <li>default: Default.</li>
-         * <li>journal: Journal.</li>
-         * <li>legacy: Legacy.</li>
-         * <li>neobrutalism: Neobrutalism.</li>
-         * <li>infographic: Infographic.</li>
+         * <li>default: default</li>
+         * <li>journal: journal</li>
+         * <li>legacy: legacy</li>
+         * <li>neobrutalism: neobrutalism</li>
+         * <li>infographic: infographic</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1020,6 +1085,14 @@ public class ModifyCustomAgentResponseBody extends TeaModel {
         }
         public String getOfflineTime() {
             return this.offlineTime;
+        }
+
+        public ModifyCustomAgentResponseBodyData setOntologyConfigList(java.util.List<ModifyCustomAgentResponseBodyDataOntologyConfigList> ontologyConfigList) {
+            this.ontologyConfigList = ontologyConfigList;
+            return this;
+        }
+        public java.util.List<ModifyCustomAgentResponseBodyDataOntologyConfigList> getOntologyConfigList() {
+            return this.ontologyConfigList;
         }
 
         public ModifyCustomAgentResponseBodyData setRecommendQuestionList(java.util.List<String> recommendQuestionList) {

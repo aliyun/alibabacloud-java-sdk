@@ -7,8 +7,8 @@ public class CreateCustomAgentRequest extends TeaModel {
     /**
      * <p>The type of the custom agent. Valid values:</p>
      * <ul>
-     * <li>Default: the system-built-in custom agent. Each workspace can have at most one Default agent, which cannot be deleted.</li>
-     * <li>Common: a common custom agent.</li>
+     * <li>Default: The system-built-in custom agent. Each space can have at most one Default agent, which cannot be deleted.</li>
+     * <li>Common: A regular custom agent.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -26,8 +26,8 @@ public class CreateCustomAgentRequest extends TeaModel {
     /**
      * <p>The creation source. Valid values:</p>
      * <ul>
-     * <li>Default (leave empty): created by using a form.</li>
-     * <li>SmartNew: intelligent development.</li>
+     * <li>Default: Created by using a form. This is the default value if the parameter is left empty.</li>
+     * <li>SmartNew: Created by using intelligent development.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -46,23 +46,23 @@ public class CreateCustomAgentRequest extends TeaModel {
     public String DMSUnit;
 
     /**
-     * <p>The specified data scope in <strong>JSON string format</strong>.</p>
+     * <p>The specified data scope in <strong>JSON character string format</strong>.</p>
      * <ul>
-     * <li>General parameter description:<ul>
+     * <li>Common parameter descriptions:<ul>
      * <li>tableFlag: true indicates that the data scope is specified.</li>
-     * <li>scope: personal is a fixed value.</li>
-     * <li>personal: the parameters passed for file and database types.</li>
+     * <li>scope: personal, which is a fixed value.</li>
+     * <li>personal: The parameters passed for file and database types.</li>
      * </ul>
      * </li>
      * </ul>
      * <p><strong>File type</strong>. Pass parameters in the following format:</p>
      * <ul>
-     * <li>DataSourceType: remote_data_center is a fixed value.</li>
-     * <li>FileId: the file ID.</li>
-     * <li>Database: the database name returned by the ListDataCenterTable operation, which is usually the file name.</li>
-     * <li>Tables: the table names returned by the ListDataCenterTable operation.</li>
-     * <li>TableIds: the table IDs returned by the ListDataCenterTable operation.</li>
-     * <li>RegionId: the current region.</li>
+     * <li>DataSourceType: remote_data_center, which is a fixed value.</li>
+     * <li>FileId: The file ID.</li>
+     * <li>Database: The database name returned by the ListDataCenterTable operation, which is usually the file name.</li>
+     * <li>Tables: The table names returned by the ListDataCenterTable operation.</li>
+     * <li>TableIds: The table IDs returned by the ListDataCenterTable operation.</li>
+     * <li>RegionId: The current region.</li>
      * </ul>
      * <pre><code>{
      *   &quot;tableFlag&quot;: true,
@@ -83,16 +83,16 @@ public class CreateCustomAgentRequest extends TeaModel {
      * </code></pre>
      * <p><strong>Database type</strong>. Pass parameters in the following format:</p>
      * <ul>
-     * <li>DataSourceType: database is a fixed value.</li>
-     * <li>DmsInstanceId: the DMS instance ID returned by the data center operation.</li>
-     * <li>DmsDatabaseId: the DMS database ID returned by the data center operation.</li>
-     * <li>FileId: the instance name. (Deprecated)</li>
-     * <li>DbName: the database name returned by the data center operation.</li>
-     * <li>Database: the database name returned by the data center operation.</li>
-     * <li>Tables: the table names returned by the data center operation.</li>
-     * <li>TableIds: the table IDs returned by the data center operation.</li>
-     * <li>Engine: the engine type (mysql or postgresql).</li>
-     * <li>RegionId: the current region.</li>
+     * <li>DataSourceType: database, which is a fixed value.</li>
+     * <li>DmsInstanceId: The DMS instance ID returned by the data center operation.</li>
+     * <li>DmsDatabaseId: The DMS database ID returned by the data center operation.</li>
+     * <li>FileId: The instance name. <strong>[Deprecated]</strong></li>
+     * <li>DbName: The database name returned by the data center operation.</li>
+     * <li>Database: The database name returned by the data center operation.</li>
+     * <li>Tables: The table names returned by the data center operation.</li>
+     * <li>TableIds: The table IDs returned by the data center operation.</li>
+     * <li>Engine: The engine type, such as mysql or postgresql.</li>
+     * <li>RegionId: The current region.</li>
      * </ul>
      * <pre><code>{
      *   &quot;tableFlag&quot;: true,
@@ -149,16 +149,16 @@ public class CreateCustomAgentRequest extends TeaModel {
     public CreateCustomAgentRequestExecutionConfig executionConfig;
 
     /**
-     * <p>The instruction.</p>
+     * <p>The instructions.</p>
      * <ul>
-     * <li>Input limit: up to 10,000 characters.</li>
+     * <li>Input limit: A maximum of 10,000 characters.</li>
      * </ul>
      * 
      * <strong>example:</strong>
      * <p>Core metric definitions:</p>
      * <ol>
      * <li>GMV (Gross Merchandise Volume) refers to the total order amount, including both paid and unpaid orders.</li>
-     * <li>Order volume is the number of valid orders placed per day.</li>
+     * <li>Order volume refers to the number of valid orders placed per day.</li>
      * <li>UV (Unique Visitors) refers to the number of deduplicated users who visit the website or app.</li>
      * <li>Conversion rate = Number of paid orders / UV, which reflects the traffic conversion efficiency</li>
      * </ol>
@@ -169,14 +169,14 @@ public class CreateCustomAgentRequest extends TeaModel {
     /**
      * <p>The knowledge.</p>
      * <ul>
-     * <li>Input limit: up to 10,000 characters.</li>
+     * <li>Input limit: A maximum of 10,000 characters.</li>
      * </ul>
      * 
      * <strong>example:</strong>
      * <p>Core metric definitions:</p>
      * <ol>
      * <li>GMV (Gross Merchandise Volume) refers to the total order amount, including both paid and unpaid orders.</li>
-     * <li>Order volume is the number of valid orders placed per day.</li>
+     * <li>Order volume refers to the number of valid orders placed per day.</li>
      * <li>UV (Unique Visitors) refers to the number of deduplicated users who visit the website or app.</li>
      * <li>Conversion rate = Number of paid orders / UV, which reflects the traffic conversion efficiency</li>
      * </ol>
@@ -206,9 +206,15 @@ public class CreateCustomAgentRequest extends TeaModel {
     public String name;
 
     /**
+     * <p>The ontology configuration list.</p>
+     */
+    @NameInMap("OntologyConfigList")
+    public java.util.List<CreateCustomAgentRequestOntologyConfigList> ontologyConfigList;
+
+    /**
      * <p>The list of recommended questions.</p>
      * <ul>
-     * <li>You can configure up to 10 recommended questions.</li>
+     * <li>You can configure a maximum of 10 recommended questions.</li>
      * </ul>
      */
     @NameInMap("RecommendQuestionList")
@@ -233,7 +239,7 @@ public class CreateCustomAgentRequest extends TeaModel {
      * <p>The text report format.</p>
      * 
      * <strong>example:</strong>
-     * <p>The text report requires that all numbers be converted to Chinese numerals instead of Arabic numerals</p>
+     * <p>The text report requires that all numbers be written in Chinese characters instead of Arabic numerals</p>
      */
     @NameInMap("TextReportConfig")
     public String textReportConfig;
@@ -248,7 +254,7 @@ public class CreateCustomAgentRequest extends TeaModel {
      * <p>The web report format.</p>
      * 
      * <strong>example:</strong>
-     * <p>The web report requires that all numbers be converted to Chinese numerals instead of Arabic numerals</p>
+     * <p>The web report requires that all numbers be written in Chinese characters instead of Arabic numerals</p>
      */
     @NameInMap("WebReportConfig")
     public String webReportConfig;
@@ -372,6 +378,14 @@ public class CreateCustomAgentRequest extends TeaModel {
         return this.name;
     }
 
+    public CreateCustomAgentRequest setOntologyConfigList(java.util.List<CreateCustomAgentRequestOntologyConfigList> ontologyConfigList) {
+        this.ontologyConfigList = ontologyConfigList;
+        return this;
+    }
+    public java.util.List<CreateCustomAgentRequestOntologyConfigList> getOntologyConfigList() {
+        return this.ontologyConfigList;
+    }
+
     public CreateCustomAgentRequest setRecommendQuestionList(java.util.List<String> recommendQuestionList) {
         this.recommendQuestionList = recommendQuestionList;
         return this;
@@ -438,7 +452,7 @@ public class CreateCustomAgentRequest extends TeaModel {
 
     public static class CreateCustomAgentRequestCallbackConfig extends TeaModel {
         /**
-         * <p>The parameters to invoke the callback tool.</p>
+         * <p>The callback tool invocation parameters.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;ID&quot;:&quot;test&quot;}</p>
@@ -447,7 +461,7 @@ public class CreateCustomAgentRequest extends TeaModel {
         public String callbackArgs;
 
         /**
-         * <p>The prompt for generating parameters to invoke the callback tool.</p>
+         * <p>The prompt for generating callback tool invocation parameters.</p>
          * 
          * <strong>example:</strong>
          * <p>send web report to <a href="mailto:123456@163.com">123456@163.com</a></p>
@@ -456,7 +470,7 @@ public class CreateCustomAgentRequest extends TeaModel {
         public String callbackPrompt;
 
         /**
-         * <p>The timing to invoke the callback tool.</p>
+         * <p>The invocation timing for the callback tool.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -531,13 +545,13 @@ public class CreateCustomAgentRequest extends TeaModel {
 
     public static class CreateCustomAgentRequestExecutionConfig extends TeaModel {
         /**
-         * <p>The tendency of the agent to ask follow-up questions to clarify requirements. <strong>This parameter takes effect only when SkipAskHuman is set to false and SkipPlan is set to false</strong>. Valid values: [0, 1].</p>
+         * <p>The tendency of the agent to ask follow-up questions to clarify requirements. <strong>This parameter takes effect only when SkipAskHuman is set to false and SkipPlan is set to false.</strong> Valid values: [0, 1].</p>
          * <p>The following are descriptions of some tendency values:</p>
          * <ul>
          * <li>0.0: Do not ask questions at all. The agent does not ask the user any questions, skips confirmation after generating the plan, and executes it directly.</li>
          * <li>0.1: Confirm the plan only. The agent confirms the generated plan only once and does not ask additional questions about requirements or details.</li>
          * <li>0.4: Ask questions when the task is blocked. The agent handles the task autonomously by default and asks questions only when the task cannot proceed or be completed.</li>
-         * <li>0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there are critical ambiguities in the goals, scope, business criteria, or acceptance criteria.</li>
+         * <li>0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there are critical ambiguities in the objectives, scope, business criteria, or acceptance criteria.</li>
          * <li>1.0: Fully align throughout the process. The agent proactively clarifies requirements during planning and execution, and continuously confirms when encountering important ambiguities, assumptions, or solution branches.</li>
          * </ul>
          * 
@@ -557,7 +571,7 @@ public class CreateCustomAgentRequest extends TeaModel {
         public Boolean forbiddenAppendDataSource;
 
         /**
-         * <p>Specifies whether to disable user inquiries during the process.</p>
+         * <p>Specifies whether to prohibit user inquiries during the process.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -649,10 +663,10 @@ public class CreateCustomAgentRequest extends TeaModel {
 
     public static class CreateCustomAgentRequestKnowledgeConfigList extends TeaModel {
         /**
-         * <p>The access type. If you do not specify this parameter, the default value is mcp. Valid values:</p>
+         * <p>The access type. If this parameter is not specified, the default value is mcp. Valid values:</p>
          * <ul>
-         * <li>mcp: access by using MCP. You must pass the McpServerId parameter.</li>
-         * <li>dms_kb: access by using a DMS knowledge base. You must pass the KbUuid parameter.</li>
+         * <li>mcp: Access by using MCP. The McpServerId parameter must be passed.</li>
+         * <li>dms_kb: Access by using a DMS knowledge base. The KbUuid parameter must be passed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -790,9 +804,68 @@ public class CreateCustomAgentRequest extends TeaModel {
 
     }
 
+    public static class CreateCustomAgentRequestOntologyConfigList extends TeaModel {
+        /**
+         * <p>The ontology business space ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sp_43bd****9ef</p>
+         */
+        @NameInMap("BusinessSpaceId")
+        public String businessSpaceId;
+
+        /**
+         * <p>The ontology instance ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4z9dcgqhz*******t2bgu</p>
+         */
+        @NameInMap("InstanceUuid")
+        public String instanceUuid;
+
+        /**
+         * <p>The ontology knowledge space ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sp_d2bbf****986</p>
+         */
+        @NameInMap("KnowledgeSpaceId")
+        public String knowledgeSpaceId;
+
+        public static CreateCustomAgentRequestOntologyConfigList build(java.util.Map<String, ?> map) throws Exception {
+            CreateCustomAgentRequestOntologyConfigList self = new CreateCustomAgentRequestOntologyConfigList();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateCustomAgentRequestOntologyConfigList setBusinessSpaceId(String businessSpaceId) {
+            this.businessSpaceId = businessSpaceId;
+            return this;
+        }
+        public String getBusinessSpaceId() {
+            return this.businessSpaceId;
+        }
+
+        public CreateCustomAgentRequestOntologyConfigList setInstanceUuid(String instanceUuid) {
+            this.instanceUuid = instanceUuid;
+            return this;
+        }
+        public String getInstanceUuid() {
+            return this.instanceUuid;
+        }
+
+        public CreateCustomAgentRequestOntologyConfigList setKnowledgeSpaceId(String knowledgeSpaceId) {
+            this.knowledgeSpaceId = knowledgeSpaceId;
+            return this;
+        }
+        public String getKnowledgeSpaceId() {
+            return this.knowledgeSpaceId;
+        }
+
+    }
+
     public static class CreateCustomAgentRequestScheduleTaskConfig extends TeaModel {
         /**
-         * <p>The cron expression for periodic scheduling.</p>
+         * <p>The cron expression for time-based scheduling.</p>
          * 
          * <strong>example:</strong>
          * <p>0 0 0 ? * 1-7</p>
@@ -801,7 +874,7 @@ public class CreateCustomAgentRequest extends TeaModel {
         public String cronExpression;
 
         /**
-         * <p>The query for the periodic task.</p>
+         * <p>The question for the scheduled task.</p>
          * 
          * <strong>example:</strong>
          * <p>Analyze this data and provide a brief report</p>
