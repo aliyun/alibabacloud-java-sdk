@@ -17,13 +17,27 @@ public class ListConnector2InstanceResponseBody extends TeaModel {
      * <p>The returned data.</p>
      * 
      * <strong>example:</strong>
-     * <p>None</p>
+     * <p>{
+     *   &quot;instanceList&quot;: [
+     *     {
+     *       &quot;instanceId&quot;: &quot;inst_7127ac2ea3b3xxxxxxxxadfdd9_13673xxx&quot;,
+     *       &quot;instanceName&quot;: &quot;test-instance-1772219375&quot;,
+     *       &quot;description&quot;: &quot;123&quot;,
+     *       &quot;toolkitName&quot;: &quot;yuque&quot;,
+     *       &quot;toolkitCode&quot;: &quot;YUQUE&quot;,
+     *       &quot;toolkitDescription&quot;: &quot;123&quot;
+     *     }
+     *   ],
+     *   &quot;hasNext&quot;: true,
+     *   &quot;maxResults&quot;: 20,
+     *   &quot;nextToken&quot;: &quot;4a05405025964b51bf6686230332dc30&quot;
+     * }</p>
      */
     @NameInMap("data")
     public ListConnector2InstanceResponseBodyData data;
 
     /**
-     * <p>The message about the request processing result.</p>
+     * <p>The message about the request result.</p>
      * 
      * <strong>example:</strong>
      * <p>Requests throttling triggered.</p>
@@ -113,7 +127,7 @@ public class ListConnector2InstanceResponseBody extends TeaModel {
 
     public static class ListConnector2InstanceResponseBodyDataInstanceList extends TeaModel {
         /**
-         * <p>The description of the connector instance.</p>
+         * <p>The description of the connector connection instance.</p>
          * 
          * <strong>example:</strong>
          * <p>123</p>
@@ -131,7 +145,7 @@ public class ListConnector2InstanceResponseBody extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>The name of the connector instance.</p>
+         * <p>The name of the connection instance.</p>
          * 
          * <strong>example:</strong>
          * <p>test-instance-1772219375</p>
@@ -223,7 +237,7 @@ public class ListConnector2InstanceResponseBody extends TeaModel {
 
     public static class ListConnector2InstanceResponseBodyData extends TeaModel {
         /**
-         * <p>Indicates whether there is a next page.</p>
+         * <p>Indicates whether a next page is available.</p>
          * 
          * <strong>example:</strong>
          * <p>True</p>
@@ -238,7 +252,7 @@ public class ListConnector2InstanceResponseBody extends TeaModel {
         public java.util.List<ListConnector2InstanceResponseBodyDataInstanceList> instanceList;
 
         /**
-         * <p>The maximum number of returned entries.</p>
+         * <p>The maximum number of entries to return.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -247,7 +261,7 @@ public class ListConnector2InstanceResponseBody extends TeaModel {
         public Integer maxResults;
 
         /**
-         * <p>The pagination token. To retrieve the next page, pass this token in the subsequent request.</p>
+         * <p>The token used for token-based pagination. Pass this token in a subsequent request to retrieve the next page.</p>
          * 
          * <strong>example:</strong>
          * <p>4a05405025964b51bf6686230332dc30</p>

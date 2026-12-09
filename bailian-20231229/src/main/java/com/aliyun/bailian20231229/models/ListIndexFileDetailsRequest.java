@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class ListIndexFileDetailsRequest extends TeaModel {
     /**
-     * <p>Filters the returned file details list by file name. Default value: empty, which means no filtering by file name.</p>
+     * <p>Filters the returned file detail list by file name. Default value: empty. This indicates that the results are not filtered by file name.</p>
      * 
      * <strong>example:</strong>
-     * <p>TranslationPlatformO&amp;MDocument.</p>
+     * <p>Translation platform O&amp;M document</p>
      */
     @NameInMap("DocumentName")
     public String documentName;
@@ -16,14 +16,14 @@ public class ListIndexFileDetailsRequest extends TeaModel {
     /**
      * <p>Filters the returned file list by file import status. Valid values:</p>
      * <ul>
-     * <li>INSERT_ERROR: Import to index failed.</li>
+     * <li>INSERT_ERROR: Index import failed.</li>
      * <li>RUNNING: Index building in progress.</li>
      * <li>DELETED: Deleted.</li>
-     * <li>FINISH: Index building succeeded.</li>
+     * <li>FINISH: Index built successfully.</li>
      * <li>PARSE_FAILED: Parsing failed.</li>
      * <li>DOC_PARSING: Parsing in progress.</li>
      * </ul>
-     * <p>Default value: empty, which means no filtering by file import status.</p>
+     * <p>Default value: empty. This indicates that the results are not filtered by file import status.</p>
      * 
      * <strong>example:</strong>
      * <p>FINISH</p>
@@ -32,10 +32,10 @@ public class ListIndexFileDetailsRequest extends TeaModel {
     public String documentStatus;
 
     /**
-     * <p>Specifies whether to enable fuzzy matching for file names. This parameter is used together with the <code>DocumentName</code> parameter. Valid values:</p>
+     * <p>Specifies whether to enable fuzzy match for file names. This parameter is used together with the <code>DocumentName</code> parameter. Valid values:</p>
      * <ul>
-     * <li>true: Performs fuzzy matching on the returned file list based on the file name.</li>
-     * <li>false: Performs exact matching on the returned file list based on the file name.</li>
+     * <li>true: Enables fuzzy match for the returned file list based on file names.</li>
+     * <li>false: Disables fuzzy match and uses exact match based on file names.</li>
      * </ul>
      * <p>Default value: false.</p>
      * 
@@ -46,7 +46,13 @@ public class ListIndexFileDetailsRequest extends TeaModel {
     public String enableNameLike;
 
     /**
-     * <p>The knowledge base ID, which is the <code>Data.Id</code> returned by the <strong>CreateIndex</strong> operation.</p>
+     * <p>The list of file IDs to query. You can specify up to 100 file IDs in a single query.</p>
+     */
+    @NameInMap("FileIds")
+    public java.util.List<String> fileIds;
+
+    /**
+     * <p>The knowledge base ID, which is the <code>Data.Id</code> value returned by the <strong>CreateIndex</strong> operation.</p>
      * 
      * <strong>example:</strong>
      * <p>79c0alxxxx</p>
@@ -55,7 +61,7 @@ public class ListIndexFileDetailsRequest extends TeaModel {
     public String indexId;
 
     /**
-     * <p>The page number to query. Minimum value: 1. Default value: 1.</p>
+     * <p>The page number to query. Pages start from 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -64,7 +70,7 @@ public class ListIndexFileDetailsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of files to display per page in a paging query. Maximum value: 10.</p>
+     * <p>Specifies the number of files to return per page for a paged query. Maximum value: 10.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -99,6 +105,14 @@ public class ListIndexFileDetailsRequest extends TeaModel {
     }
     public String getEnableNameLike() {
         return this.enableNameLike;
+    }
+
+    public ListIndexFileDetailsRequest setFileIds(java.util.List<String> fileIds) {
+        this.fileIds = fileIds;
+        return this;
+    }
+    public java.util.List<String> getFileIds() {
+        return this.fileIds;
     }
 
     public ListIndexFileDetailsRequest setIndexId(String indexId) {
