@@ -10,7 +10,7 @@ public class CreateNormalizationSchemaRequest extends TeaModel {
      * <li><strong>zh</strong> (default): Chinese.</li>
      * <li><strong>en</strong>: English.</li>
      * </ul>
-     * <p>Note: This parameter is required in actual API calls. If it is not provided, the service returns a 400 error &quot;The specified Lang can not be empty.&quot;. Explicitly pass the language code.</p>
+     * <p>Note: This parameter is required in actual API calls. If this parameter is not provided, the service returns a 400 error with the message &quot;The specified Lang can not be empty.&quot; Explicitly pass the language code.</p>
      * 
      * <strong>example:</strong>
      * <p>zh</p>
@@ -52,7 +52,7 @@ public class CreateNormalizationSchemaRequest extends TeaModel {
     public String normalizationSchemaDescription;
 
     /**
-     * <p>The ID of the normalization schema. When you create a custom schema, the ID must start with custom- and can contain only lowercase letters, digits, and hyphens. Example: custom-my-log-schema.</p>
+     * <p>The ID of the normalization schema. When you create a custom schema, the ID must start with <code>custom-</code> and can contain only lowercase letters, digits, and hyphens (-). Example: custom-my-log-schema.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -107,7 +107,7 @@ public class CreateNormalizationSchemaRequest extends TeaModel {
      * <p>The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:</p>
      * <ul>
      * <li>cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).</li>
-     * <li>ap-southeast-1: Assets are located in regions outside China.</li>
+     * <li>ap-southeast-1: Assets are located outside China.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -126,11 +126,11 @@ public class CreateNormalizationSchemaRequest extends TeaModel {
     public Long roleFor;
 
     /**
-     * <p>The Logstore of Simple Log Service.</p>
+     * <p>The name of the destination Logstore used by the custom normalization schema. The name must start with <code>custom-</code>, be up to 64 characters in length, and can contain lowercase letters, digits, underscores (_), and hyphens (-).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx-activity</p>
+     * <p>custom-logstore-2</p>
      */
     @NameInMap("TargetLogStore")
     public String targetLogStore;
@@ -263,7 +263,7 @@ public class CreateNormalizationSchemaRequest extends TeaModel {
 
     public static class CreateNormalizationSchemaRequestNormalizationFieldsNormalizationFieldJsonKeys extends TeaModel {
         /**
-         * <p>The description of the key for the JSON normalization field.</p>
+         * <p>The description of the key for a JSON-type normalization field.</p>
          * 
          * <strong>example:</strong>
          * <p>The alert severity levels are represented by the values 1, 2, 3, and 4.</p>
@@ -272,7 +272,7 @@ public class CreateNormalizationSchemaRequest extends TeaModel {
         public String normalizationFieldDescription;
 
         /**
-         * <p>The example of the key for the JSON normalization field.</p>
+         * <p>The example of the key for a JSON-type normalization field.</p>
          * 
          * <strong>example:</strong>
          * <p>1, 2, 3, 4</p>
@@ -281,7 +281,7 @@ public class CreateNormalizationSchemaRequest extends TeaModel {
         public String normalizationFieldExample;
 
         /**
-         * <p>The source of the key for the JSON normalization field.</p>
+         * <p>The source of the key for a JSON-type normalization field.</p>
          * 
          * <strong>example:</strong>
          * <p>preset</p>
@@ -290,7 +290,7 @@ public class CreateNormalizationSchemaRequest extends TeaModel {
         public String normalizationFieldFrom;
 
         /**
-         * <p>The name of the key for the JSON normalization field.</p>
+         * <p>The name of the key for a JSON-type normalization field.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -300,7 +300,7 @@ public class CreateNormalizationSchemaRequest extends TeaModel {
         public String normalizationFieldName;
 
         /**
-         * <p>Specifies whether the key for the JSON normalization field is required.</p>
+         * <p>Specifies whether the key for a JSON-type normalization field is required.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -309,7 +309,7 @@ public class CreateNormalizationSchemaRequest extends TeaModel {
         public Boolean normalizationFieldRequired;
 
         /**
-         * <p>Specifies whether the key for the JSON normalization field is tokenized.</p>
+         * <p>Specifies whether the key for a JSON-type normalization field is tokenized.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -318,7 +318,7 @@ public class CreateNormalizationSchemaRequest extends TeaModel {
         public Boolean normalizationFieldTokenize;
 
         /**
-         * <p>The type of the key for the JSON normalization field. Valid values: text, long, double, and json.</p>
+         * <p>The type of the key for a JSON-type normalization field. Valid values: text, long, double, and json.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -410,7 +410,7 @@ public class CreateNormalizationSchemaRequest extends TeaModel {
         public String normalizationFieldExample;
 
         /**
-         * <p>The source of the key for the JSON normalization field.</p>
+         * <p>The source of the key for a JSON-type normalization field.</p>
          * 
          * <strong>example:</strong>
          * <p>preset</p>
@@ -419,7 +419,7 @@ public class CreateNormalizationSchemaRequest extends TeaModel {
         public String normalizationFieldFrom;
 
         /**
-         * <p>Specifies whether to create indexes for all keys of the JSON normalization field.</p>
+         * <p>Specifies whether indexes are created for all keys of a JSON-type normalization field.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -428,7 +428,7 @@ public class CreateNormalizationSchemaRequest extends TeaModel {
         public Boolean normalizationFieldJsonIndexAll;
 
         /**
-         * <p>The list of keys for the JSON normalization field.</p>
+         * <p>The list of keys for a JSON-type normalization field.</p>
          */
         @NameInMap("NormalizationFieldJsonKeys")
         public java.util.List<CreateNormalizationSchemaRequestNormalizationFieldsNormalizationFieldJsonKeys> normalizationFieldJsonKeys;

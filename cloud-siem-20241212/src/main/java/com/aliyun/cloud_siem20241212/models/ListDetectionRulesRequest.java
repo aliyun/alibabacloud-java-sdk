@@ -92,9 +92,9 @@ public class ListDetectionRulesRequest extends TeaModel {
     /**
      * <p>The type of the detection rule. Valid values:</p>
      * <ul>
-     * <li>preset: Preset detection rules.</li>
-     * <li>custom: Custom detection rules.</li>
-     * <li>custom_template: Rule templates.</li>
+     * <li>preset: Preset detection rule.</li>
+     * <li>custom: Custom detection rule.</li>
+     * <li>custom_template: Rule template.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -107,10 +107,10 @@ public class ListDetectionRulesRequest extends TeaModel {
      * <p>The event summaries type. Valid values:</p>
      * <ul>
      * <li>none: No events are generated.</li>
-     * <li>graph_compute: Graph computing (supported by preset rules).</li>
+     * <li>graph_compute: Graph computing. Supported by preset rules.</li>
      * <li>expert: Expert rules.</li>
-     * <li>passthrough: Alerting pass-through (one-to-one).</li>
-     * <li>window: Same-type aggregation (window).</li>
+     * <li>passthrough: alerting pass-through (one-to-one).</li>
+     * <li>window: Similar event aggregation (window).</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -120,7 +120,7 @@ public class ListDetectionRulesRequest extends TeaModel {
     public String incidentAggregationType;
 
     /**
-     * <p>The language of the response message. Valid values:</p>
+     * <p>The language of the returned message. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong> (default): Chinese.</li>
      * <li><strong>en</strong>: English.</li>
@@ -152,13 +152,13 @@ public class ListDetectionRulesRequest extends TeaModel {
     public String logSchemaId;
 
     /**
-     * <p>The collection of log schema IDs. Matches any schema by its full ID. If this parameter is not provided, this condition is not added. If an explicit empty array is passed, zero records are returned. If this parameter and LogSchemaId are passed together, the intersection is used.</p>
+     * <p>Filters detection rules by log schema IDs. You can specify multiple log schema IDs.</p>
      */
     @NameInMap("LogSchemaIds")
     public java.util.List<String> logSchemaIds;
 
     /**
-     * <p>The maximum number of results to return in this request.</p>
+     * <p>The maximum number of entries to return in the current request.</p>
      * 
      * <strong>example:</strong>
      * <p>50</p>
@@ -167,7 +167,7 @@ public class ListDetectionRulesRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token for the next query.</p>
+     * <p>The token used to start the next query.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAUqcj6VO4E3ECWIrFczs****</p>
@@ -176,7 +176,7 @@ public class ListDetectionRulesRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The sorting direction. Valid values:</p>
+     * <p>The sort order. Valid values:</p>
      * <ul>
      * <li><strong>asc</strong>: Ascending order. This is the default value.</li>
      * <li><strong>desc</strong>: Descending order.</li>
@@ -211,7 +211,7 @@ public class ListDetectionRulesRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page.</p>
+     * <p>The number of entries to return on each page.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -220,10 +220,10 @@ public class ListDetectionRulesRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</p>
+     * <p>The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets reside. Valid values:</p>
      * <ul>
-     * <li>cn-hangzhou: The assets are located in the Chinese mainland.</li>
-     * <li>ap-southeast-1: The assets are located outside the Chinese mainland.</li>
+     * <li>cn-hangzhou: Assets reside in the Chinese mainland.</li>
+     * <li>ap-southeast-1: Assets reside outside the Chinese mainland.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -233,7 +233,7 @@ public class ListDetectionRulesRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the user whose view the administrator switches to.</p>
+     * <p>The ID of the user whose perspective the administrator assumes.</p>
      * 
      * <strong>example:</strong>
      * <p>113091674488****</p>

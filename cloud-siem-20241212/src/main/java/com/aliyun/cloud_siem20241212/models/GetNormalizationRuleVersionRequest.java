@@ -19,7 +19,7 @@ public class GetNormalizationRuleVersionRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The ID of the standardization rule.</p>
+     * <p>The ID of the normalization rule.</p>
      * 
      * <strong>example:</strong>
      * <p>nr-z0b2ssjteut85uoh9nzp</p>
@@ -28,7 +28,7 @@ public class GetNormalizationRuleVersionRequest extends TeaModel {
     public String normalizationRuleId;
 
     /**
-     * <p>The version of the standardization rule.</p>
+     * <p>The version of the normalization rule.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -39,8 +39,8 @@ public class GetNormalizationRuleVersionRequest extends TeaModel {
     /**
      * <p>The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:</p>
      * <ul>
-     * <li>cn-hangzhou: The assets are located in the Chinese mainland.</li>
-     * <li>ap-southeast-1: The assets are located outside the Chinese mainland.</li>
+     * <li>cn-hangzhou: Assets are located in the Chinese mainland.</li>
+     * <li>ap-southeast-1: Assets are located outside the Chinese mainland.</li>
      * </ul>
      * 
      * <strong>example:</strong>

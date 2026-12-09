@@ -15,6 +15,9 @@ public class UpdateDetectionRuleRequest extends TeaModel {
 
     /**
      * <p>The MITRE ATT&amp;CK technique mapping.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>$dynamic_attck</p>
      */
     @NameInMap("AlertAttCkMapping")
     public String alertAttCkMapping;
@@ -90,7 +93,7 @@ public class UpdateDetectionRuleRequest extends TeaModel {
     public Integer alertThresholdCount;
 
     /**
-     * <p>The list of alert threshold fields, separated by commas.</p>
+     * <p>The list of alert threshold fields, separated by commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>alert_type,ip</p>
@@ -248,10 +251,10 @@ public class UpdateDetectionRuleRequest extends TeaModel {
      * <p>The event summaries type. Valid values:</p>
      * <ul>
      * <li>none: No events are generated.</li>
-     * <li>graph_compute: graph computing (supported by predefined rules)</li>
+     * <li>graph_compute: graph computing (supported by preset rules)</li>
      * <li>expert: expert rule</li>
      * <li>passthrough: alerting pass-through (one-to-one)</li>
-     * <li>window: similar aggregation (window)</li>
+     * <li>window: homogeneous aggregation (window)</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -292,7 +295,7 @@ public class UpdateDetectionRuleRequest extends TeaModel {
     public String logSchemaId;
 
     /**
-     * <p>The custom parameters for the playbook.</p>
+     * <p>The custom parameters of the playbook.</p>
      * 
      * <strong>example:</strong>
      * <p>{
@@ -314,7 +317,7 @@ public class UpdateDetectionRuleRequest extends TeaModel {
     public String playbookUuid;
 
     /**
-     * <p>The region where the data management center of Threat Analysis is deployed. Select the region based on the region where your assets are deployed. Valid values:</p>
+     * <p>The region where the data management center of Threat Analysis is deployed. You must select the region of the management center based on the region where your assets are deployed. Valid values:</p>
      * <ul>
      * <li>cn-hangzhou: Assets are deployed in the Chinese mainland.</li>
      * <li>ap-southeast-1: Assets are deployed outside the Chinese mainland.</li>
@@ -327,7 +330,7 @@ public class UpdateDetectionRuleRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the user whose perspective the administrator switches to.</p>
+     * <p>The ID of the user whose view the administrator switches to.</p>
      * 
      * <strong>example:</strong>
      * <p>113091674488****</p>
@@ -336,7 +339,7 @@ public class UpdateDetectionRuleRequest extends TeaModel {
     public Long roleFor;
 
     /**
-     * <p>The start time of the scheduling. The value is a 13-digit timestamp.</p>
+     * <p>The start time of the schedule. The value is a 13-digit timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>1733269771123</p>

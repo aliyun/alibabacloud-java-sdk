@@ -29,6 +29,15 @@ public class ListIncidentsRequest extends TeaModel {
     public Long endTime;
 
     /**
+     * <p>The drill-down filter for the operations panorama. The value format is flow:domain:<id> or flow:source:<id>.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>flow:domain:network</p>
+     */
+    @NameInMap("Flow")
+    public String flow;
+
+    /**
      * <p>The name of the incident.</p>
      * 
      * <strong>example:</strong>
@@ -42,7 +51,7 @@ public class ListIncidentsRequest extends TeaModel {
      * <ul>
      * <li>0: Unhandled.</li>
      * <li>1: Processing.</li>
-     * <li>5: Processing failed.</li>
+     * <li>5: Failed.</li>
      * <li>10: Handled.</li>
      * </ul>
      * 
@@ -71,18 +80,18 @@ public class ListIncidentsRequest extends TeaModel {
     public String incidentTags;
 
     /**
-     * <p>The UUIDs of the incidents. Separate multiple UUIDs with commas (,).</p>
+     * <p>The list of incident UUIDs. Separate multiple UUIDs with commas.</p>
      */
     @NameInMap("IncidentUuids")
     public java.util.List<String> incidentUuids;
 
     /**
-     * <p>The language of the response message. Valid values:</p>
+     * <p>The language of the returned message. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong> (default): Chinese.</li>
      * <li><strong>en</strong>: English.</li>
      * </ul>
-     * <p>Note: This parameter is required for actual API calls. If it is not provided, the service returns a 400 error with the message &quot;The specified Lang can not be empty.&quot; Explicitly specify the language code.</p>
+     * <p>Note: This parameter is required in actual calls. If it is not provided, the service returns a 400 error &quot;The specified Lang can not be empty.&quot;. Explicitly pass the language code.</p>
      * 
      * <strong>example:</strong>
      * <p>zh</p>
@@ -91,7 +100,7 @@ public class ListIncidentsRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The maximum number of entries to return in this request.</p>
+     * <p>The maximum number of entries to return in this call.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -100,7 +109,7 @@ public class ListIncidentsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token for the next query. You do not need to specify this parameter for the first query or when no next query is required. If a next query is required, set this parameter to the value of NextToken returned by the previous API call.</p>
+     * <p>The token used to retrieve the next page of results. If this is the first call or no subsequent calls are required, leave this parameter empty. If a subsequent call is required, set this parameter to the value of NextToken returned in the previous API call.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAASLVeIxed4466E0LVmGkzwS6hJKd9DGVGMDRM6Lu****</p>
@@ -122,9 +131,9 @@ public class ListIncidentsRequest extends TeaModel {
     public String orderDirection;
 
     /**
-     * <p>The field used to sort the list. Valid values:</p>
+     * <p>The name of the field used to sort the list. Valid values:</p>
      * <ul>
-     * <li>GmtModified: The time when the incident was updated (default).</li>
+     * <li>GmtModified: The time when the incident was updated. This is the default value.</li>
      * <li>ThreatScore: The threat score.</li>
      * </ul>
      * 
@@ -151,7 +160,7 @@ public class ListIncidentsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries to return on each page.</p>
+     * <p>The number of entries per page.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -161,10 +170,10 @@ public class ListIncidentsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The region of the data management center for Threat Analysis. Select the region based on the location of your assets. Valid values:</p>
+     * <p>The region of the data management center for threat analysis. Select the region of the management center based on the region where your assets are located. Valid values:</p>
      * <ul>
-     * <li>cn-hangzhou: Assets are located in the Chinese mainland.</li>
-     * <li>ap-southeast-1: Assets are located outside the Chinese mainland.</li>
+     * <li>cn-hangzhou: The assets are located in the Chinese mainland.</li>
+     * <li>ap-southeast-1: The assets are located outside the Chinese mainland.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -212,6 +221,15 @@ public class ListIncidentsRequest extends TeaModel {
      */
     @NameInMap("RoleType")
     public Integer roleType;
+
+    /**
+     * <p>The snapshot ID returned by the operations panorama. It is used together with Flow for incident drill-down.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>58b2932a-bc16-49e1-b567-bc069a6dfc48</p>
+     */
+    @NameInMap("SnapshotId")
+    public String snapshotId;
 
     /**
      * <p>The timestamp of the start time, accurate to milliseconds.</p>
@@ -265,6 +283,14 @@ public class ListIncidentsRequest extends TeaModel {
     }
     public Long getEndTime() {
         return this.endTime;
+    }
+
+    public ListIncidentsRequest setFlow(String flow) {
+        this.flow = flow;
+        return this;
+    }
+    public String getFlow() {
+        return this.flow;
     }
 
     public ListIncidentsRequest setIncidentName(String incidentName) {
@@ -409,6 +435,14 @@ public class ListIncidentsRequest extends TeaModel {
     }
     public Integer getRoleType() {
         return this.roleType;
+    }
+
+    public ListIncidentsRequest setSnapshotId(String snapshotId) {
+        this.snapshotId = snapshotId;
+        return this;
+    }
+    public String getSnapshotId() {
+        return this.snapshotId;
     }
 
     public ListIncidentsRequest setStartTime(Long startTime) {

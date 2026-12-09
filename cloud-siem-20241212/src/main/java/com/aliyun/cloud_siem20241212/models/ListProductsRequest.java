@@ -5,12 +5,12 @@ import com.aliyun.tea.*;
 
 public class ListProductsRequest extends TeaModel {
     /**
-     * <p>The language of the returned message. Valid values:</p>
+     * <p>The language of the response message. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong> (default): Chinese.</li>
      * <li><strong>en</strong>: English.</li>
      * </ul>
-     * <p>Note: This parameter is required when you call this operation. If this parameter is not specified, the service returns a 400 error &quot;The specified Lang can not be empty.&quot;. Specify a language code explicitly.</p>
+     * <p>Note: This parameter is required in actual API calls. If it is not provided, the service returns a 400 error with the message &quot;The specified Lang can not be empty.&quot; Explicitly pass the language code.</p>
      * 
      * <strong>example:</strong>
      * <p>zh</p>
@@ -31,7 +31,7 @@ public class ListProductsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token for the next query. Valid values: If this is the first query or no subsequent query exists, you do not need to specify this parameter. If a subsequent query exists, set this parameter to the NextToken value returned in the previous API call.</p>
+     * <p>The token used to query the next page of results. You do not need to specify this parameter for the first query or when no subsequent queries are required. If a subsequent query is required, set this parameter to the NextToken value returned by the previous API call.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAUqcj6VO4E3ECWIrFczs****</p>
@@ -68,10 +68,10 @@ public class ListProductsRequest extends TeaModel {
     public String productType;
 
     /**
-     * <p>The region where the data management center of Threat Analysis is located. You must select the management center region based on the region where your assets reside. Valid values:</p>
+     * <p>The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:</p>
      * <ul>
-     * <li>cn-hangzhou: Assets are located in the Chinese mainland and the Hong Kong region.</li>
-     * <li>ap-southeast-1: Assets are located in regions outside the Chinese mainland.</li>
+     * <li>cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).</li>
+     * <li>ap-southeast-1: Assets are located outside China.</li>
      * </ul>
      * 
      * <strong>example:</strong>

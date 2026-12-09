@@ -11,7 +11,7 @@ public class ListDetectionRulesResponseBody extends TeaModel {
     public java.util.List<ListDetectionRulesResponseBodyDetectionRules> detectionRules;
 
     /**
-     * <p>The maximum number of results to return in this request.</p>
+     * <p>The maximum number of entries to return in the current request.</p>
      * 
      * <strong>example:</strong>
      * <p>50</p>
@@ -20,7 +20,7 @@ public class ListDetectionRulesResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token for the next query.</p>
+     * <p>The token used to start the next query.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAUqcj6VO4E3ECWIrFczs****</p>
@@ -38,7 +38,7 @@ public class ListDetectionRulesResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page.</p>
+     * <p>The number of entries to return on each page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -306,6 +306,9 @@ public class ListDetectionRulesResponseBody extends TeaModel {
 
         /**
          * <p>The MITRE ATT&amp;CK technique mapping.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>$dynamic_attck</p>
          */
         @NameInMap("AlertAttCkMapping")
         public String alertAttCkMapping;
@@ -356,10 +359,10 @@ public class ListDetectionRulesResponseBody extends TeaModel {
         /**
          * <p>The ID of the alert template for the detection rule. Valid values:</p>
          * <ul>
-         * <li>ALERT_ACTIVITY: other alerts</li>
-         * <li>EDR_ALERT_ACTIVITY: endpoint detection and response (EDR) alerts</li>
-         * <li>FIREWALL_ALERT_ACTIVITY: firewall alerts</li>
-         * <li>WAF_ALERT_ACTIVITY: Web Application Firewall (WAF) alerts</li>
+         * <li>ALERT_ACTIVITY: Other alerts.</li>
+         * <li>EDR_ALERT_ACTIVITY: Endpoint detection and response alerts.</li>
+         * <li>FIREWALL_ALERT_ACTIVITY: Firewall alerts.</li>
+         * <li>WAF_ALERT_ACTIVITY: Web Application Firewall (WAF) alerts.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -492,9 +495,9 @@ public class ListDetectionRulesResponseBody extends TeaModel {
         /**
          * <p>The status of the detection rule. Valid values:</p>
          * <ul>
-         * <li>enabled: enabled</li>
-         * <li>disabled: disabled</li>
-         * <li>testing: testing</li>
+         * <li>enabled: Enabled.</li>
+         * <li>disabled: Disabled.</li>
+         * <li>testing: Testing.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -530,9 +533,9 @@ public class ListDetectionRulesResponseBody extends TeaModel {
         /**
          * <p>The type of the detection rule. Valid values:</p>
          * <ul>
-         * <li>preset: preset detection rule</li>
-         * <li>custom: custom detection rule</li>
-         * <li>custom_template: rule template</li>
+         * <li>preset: Preset detection rule.</li>
+         * <li>custom: Custom detection rule.</li>
+         * <li>custom_template: Rule template.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -548,7 +551,7 @@ public class ListDetectionRulesResponseBody extends TeaModel {
         public java.util.List<ListDetectionRulesResponseBodyDetectionRulesEntityMappings> entityMappings;
 
         /**
-         * <p>The incident aggregation period configuration.</p>
+         * <p>The event aggregation period configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>5m</p>
@@ -557,13 +560,13 @@ public class ListDetectionRulesResponseBody extends TeaModel {
         public String incidentAggregationExpression;
 
         /**
-         * <p>The incident aggregation type. Valid values:</p>
+         * <p>The event aggregation type. Valid values:</p>
          * <ul>
-         * <li>none: no event generated</li>
-         * <li>graph_compute: graph computing (supported by preset rules)</li>
-         * <li>expert: expert rule</li>
-         * <li>passthrough: alerting pass-through (one-to-one)</li>
-         * <li>window: homogeneous aggregation (window)</li>
+         * <li>none: No events are generated.</li>
+         * <li>graph_compute: Graph computing (supported by predefined rules).</li>
+         * <li>expert: Expert rule.</li>
+         * <li>passthrough: Alerting pass-through (one-to-one).</li>
+         * <li>window: Same-type aggregation (window).</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -619,7 +622,7 @@ public class ListDetectionRulesResponseBody extends TeaModel {
         public String playbookUuid;
 
         /**
-         * <p>The start time of the schedule. The value is a 13-digit UNIX timestamp.</p>
+         * <p>The start time of the scheduling. The value is a 13-digit UNIX timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1733269771123</p>
@@ -628,7 +631,7 @@ public class ListDetectionRulesResponseBody extends TeaModel {
         public Long scheduleBeginTime;
 
         /**
-         * <p>The cron expression for scheduling. This parameter is required when ScheduleType is set to cron.</p>
+         * <p>The Cron expression for scheduling. This parameter is required when ScheduleType is set to cron.</p>
          * 
          * <strong>example:</strong>
          * <p>5m</p>
@@ -657,8 +660,8 @@ public class ListDetectionRulesResponseBody extends TeaModel {
         /**
          * <p>The scheduling type. Valid values:</p>
          * <ul>
-         * <li>fixed_rate: fixed interval</li>
-         * <li>cron: cron expression</li>
+         * <li>fixed_rate: Fixed interval.</li>
+         * <li>cron: Cron expression.</li>
          * </ul>
          * 
          * <strong>example:</strong>

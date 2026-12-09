@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListAlertAggregationsResponseBody extends TeaModel {
     /**
-     * <p>The list of alert groups returned based on the specified aggregation method, sorted in descending order of the number of alerts.</p>
+     * <p>The list of alert groups returned based on the specified aggregation method. The alert groups are sorted in descending order of the number of alerts.</p>
      */
     @NameInMap("AlertAggregations")
     public java.util.List<ListAlertAggregationsResponseBodyAlertAggregations> alertAggregations;
 
     /**
-     * <p>The maximum number of entries returned for this request.</p>
+     * <p>The maximum number of entries returned in this request.</p>
      * 
      * <strong>example:</strong>
      * <p>50</p>
@@ -20,7 +20,7 @@ public class ListAlertAggregationsResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token for the next query.</p>
+     * <p>The pagination token for the next query.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAUqcj6VO4E3ECWIrFczs****</p>
@@ -29,7 +29,7 @@ public class ListAlertAggregationsResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The page number.</p>
+     * <p>The current page number.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -38,7 +38,7 @@ public class ListAlertAggregationsResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page.</p>
+     * <p>The number of entries to return on each page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -47,7 +47,7 @@ public class ListAlertAggregationsResponseBody extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>9AAA9ED9-78F4-5021-86DC-D51C7511****</p>
@@ -56,7 +56,7 @@ public class ListAlertAggregationsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of entries.</p>
+     * <p>The total number of records.</p>
      * 
      * <strong>example:</strong>
      * <p>57</p>
@@ -211,19 +211,20 @@ public class ListAlertAggregationsResponseBody extends TeaModel {
 
     public static class ListAlertAggregationsResponseBodyAlertAggregations extends TeaModel {
         /**
-         * <p>The list of account display values involved in the aggregation group, which corresponds one-to-one with the order of AccountIds. If the username is valid and different from the account ID, the format is &quot;Username/Account ID&quot;. Otherwise, only the account ID is returned.</p>
+         * <p>The list of display values for the accounts involved in the aggregation group. The order corresponds to the AccountIds list one by one. If the username is valid and different from the account ID, the format is &quot;username/account ID&quot;. Otherwise, only the account ID is returned.</p>
          */
         @NameInMap("AccountDisplayValues")
         public java.util.List<String> accountDisplayValues;
 
         /**
-         * <p>The list of IDs of member accounts for which the report is generated. Note: This parameter is required only when you generate a multi-account report and want to generate the report for a specified range of accounts.</p>
+         * <p>The list of IDs of the member accounts for which the report is generated.
+         * Note: You only need to specify this parameter when you generate a multi-account report and want to generate the report for a specific range of accounts.</p>
          */
         @NameInMap("AccountIds")
         public java.util.List<String> accountIds;
 
         /**
-         * <p>The unique identifier of the aggregation group. It is concatenated by AggregationType, PrimaryValue, and SecondaryValue with colons (:). If no secondary aggregation value exists, the last segment is empty.</p>
+         * <p>The unique identifier of the aggregation group. It is concatenated by AggregationType, PrimaryValue, and SecondaryValue with colons (:). If there is no secondary aggregation value, the last segment is empty.</p>
          * 
          * <strong>example:</strong>
          * <p>vendor_product:alibaba_cloud:sas</p>
@@ -256,13 +257,13 @@ public class ListAlertAggregationsResponseBody extends TeaModel {
         public java.util.List<String> attackStages;
 
         /**
-         * <p>The distribution of the number of alerts in the aggregation group, counted by defense action. Name is the value of the action field, and Value is the corresponding number of alerts.</p>
+         * <p>The distribution of alerts by defense action in the aggregation group. Name is the value of the action field, and Value is the corresponding number of alerts.</p>
          */
         @NameInMap("DefenseActionCounts")
         public java.util.List<ListAlertAggregationsResponseBodyAlertAggregationsDefenseActionCounts> defenseActionCounts;
 
         /**
-         * <p>The time of the first access. The value is a UNIX timestamp accurate to seconds.</p>
+         * <p>The first access time. The value is a UNIX timestamp in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1785290308</p>
@@ -271,7 +272,7 @@ public class ListAlertAggregationsResponseBody extends TeaModel {
         public Long firstTime;
 
         /**
-         * <p>The time when the attack event last occurred.</p>
+         * <p>The time when the attack event last occurred. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1785293908000</p>
@@ -280,7 +281,7 @@ public class ListAlertAggregationsResponseBody extends TeaModel {
         public Long latestTime;
 
         /**
-         * <p>The display text of the primary aggregation value. For account aggregation, &quot;Username/Account ID&quot; is returned. If no valid username exists, only the account ID is returned. For event summaries, the event name is returned based on Lang. If the name is missing, the event UUID is returned.</p>
+         * <p>The display text of the primary aggregation value. For account aggregation, it returns &quot;username/account ID&quot;. If there is no valid username, it returns only the account ID. For event summaries, it returns the event name based on the Lang parameter. If the name is missing, it returns the event UUID.</p>
          * 
          * <strong>example:</strong>
          * <p>Test incident</p>
@@ -316,7 +317,7 @@ public class ListAlertAggregationsResponseBody extends TeaModel {
         public java.util.List<String> sourceCodes;
 
         /**
-         * <p>The distribution of the number of alerts in the aggregation group, counted by alert status. Name is the alert status value, and Value is the corresponding number of alerts.</p>
+         * <p>The distribution of alerts by alert status in the aggregation group. Name is the alert status value, and Value is the corresponding number of alerts.</p>
          */
         @NameInMap("StatusCounts")
         public java.util.List<ListAlertAggregationsResponseBodyAlertAggregationsStatusCounts> statusCounts;

@@ -23,7 +23,7 @@ public class CreateDetectionRuleRequest extends TeaModel {
     public String alertAttCkMapping;
 
     /**
-     * <p>The description of the alert. You can use $$ to reference query output fields.</p>
+     * <p>The alert description. You can use $$ to reference query output fields.</p>
      * 
      * <strong>example:</strong>
      * <p>Alert from: $product_code$, detected network attack from $src_ip$, affected assets include: $dst_ip$</p>
@@ -34,11 +34,11 @@ public class CreateDetectionRuleRequest extends TeaModel {
     /**
      * <p>The threat level of the alert. Valid values:</p>
      * <ul>
-     * <li>5: critical.</li>
-     * <li>4: high.</li>
-     * <li>3: medium.</li>
-     * <li>2: low.</li>
-     * <li>1: informational.</li>
+     * <li>5: critical</li>
+     * <li>4: high</li>
+     * <li>3: medium</li>
+     * <li>2: low</li>
+     * <li>1: informational</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -57,7 +57,7 @@ public class CreateDetectionRuleRequest extends TeaModel {
     public String alertLevelMapping;
 
     /**
-     * <p>The name of the alert. You can use $$ to reference query output fields.</p>
+     * <p>The alert name. You can use $$ to reference query output fields.</p>
      * 
      * <strong>example:</strong>
      * <p>Detected high-frequency multi-type network attacks from $src_ip$</p>
@@ -68,10 +68,10 @@ public class CreateDetectionRuleRequest extends TeaModel {
     /**
      * <p>The ID of the alert template for the detection rule. Valid values:</p>
      * <ul>
-     * <li>ALERT_ACTIVITY: other alerts.</li>
-     * <li>EDR_ALERT_ACTIVITY: endpoint detection and response (EDR) alerts.</li>
-     * <li>FIREWALL_ALERT_ACTIVITY: firewall alerts.</li>
-     * <li>WAF_ALERT_ACTIVITY: Web Application Firewall (WAF) alerts.</li>
+     * <li>ALERT_ACTIVITY: other alerts</li>
+     * <li>EDR_ALERT_ACTIVITY: endpoint detection and response (EDR) alerts</li>
+     * <li>FIREWALL_ALERT_ACTIVITY: firewall alerts</li>
+     * <li>WAF_ALERT_ACTIVITY: Web Application Firewall (WAF) alerts</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -99,7 +99,7 @@ public class CreateDetectionRuleRequest extends TeaModel {
     public Integer alertThresholdCount;
 
     /**
-     * <p>The list of fields for the alert threshold. Separate multiple fields with commas (,).</p>
+     * <p>The list of alert threshold fields, separated by commas.</p>
      * 
      * <strong>example:</strong>
      * <p>alert_type,ip</p>
@@ -108,7 +108,7 @@ public class CreateDetectionRuleRequest extends TeaModel {
     public String alertThresholdGroup;
 
     /**
-     * <p>The period length of the alert threshold.</p>
+     * <p>The length of the alert threshold period.</p>
      * 
      * <strong>example:</strong>
      * <p>5m</p>
@@ -117,7 +117,7 @@ public class CreateDetectionRuleRequest extends TeaModel {
     public String alertThresholdPeriod;
 
     /**
-     * <p>The alert type.</p>
+     * <p>The alerting type.</p>
      * 
      * <strong>example:</strong>
      * <p>WebShell</p>
@@ -126,7 +126,7 @@ public class CreateDetectionRuleRequest extends TeaModel {
     public String alertType;
 
     /**
-     * <p>The alert type mapping.</p>
+     * <p>The alerting type mapping.</p>
      * 
      * <strong>example:</strong>
      * <p>benign_type_mapping</p>
@@ -159,8 +159,8 @@ public class CreateDetectionRuleRequest extends TeaModel {
     /**
      * <p>The expression type of the detection rule. Valid values:</p>
      * <ul>
-     * <li>sql: SQL.</li>
-     * <li>playbook: playbook.</li>
+     * <li>sql: SQL</li>
+     * <li>playbook: playbook</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -217,9 +217,9 @@ public class CreateDetectionRuleRequest extends TeaModel {
     /**
      * <p>The type of the detection rule. Valid values:</p>
      * <ul>
-     * <li>preset: preset detection rule.</li>
-     * <li>custom: custom detection rule.</li>
-     * <li>custom_template: rule template.</li>
+     * <li>preset: preset detection rule</li>
+     * <li>custom: custom detection rule</li>
+     * <li>custom_template: rule template</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -230,6 +230,9 @@ public class CreateDetectionRuleRequest extends TeaModel {
 
     /**
      * <p>The list of detection rule conditions.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>[{&quot;name&quot;:&quot;imported-rule&quot;,&quot;sql&quot;:&quot;* | select 1&quot;,&quot;schedule_begin_time&quot;:1735689600000,&quot;alert_threshold_period&quot;:&quot;15m&quot;,&quot;alert_threshold_group&quot;:[&quot;src_ip&quot;,&quot;dst_ip&quot;]}]</p>
      */
     @NameInMap("DetectionRules")
     public String detectionRules;
@@ -244,7 +247,7 @@ public class CreateDetectionRuleRequest extends TeaModel {
     public String entityMappings;
 
     /**
-     * <p>The event aggregation period configuration.</p>
+     * <p>The configuration of the event aggregation period.</p>
      * 
      * <strong>example:</strong>
      * <p>5m</p>
@@ -255,11 +258,11 @@ public class CreateDetectionRuleRequest extends TeaModel {
     /**
      * <p>The event aggregation type. Valid values:</p>
      * <ul>
-     * <li>none: no event is generated.</li>
-     * <li>graph_compute: graph computing, supported by predefined rules.</li>
-     * <li>expert: expert rules.</li>
-     * <li>passthrough: alert pass-through (one-to-one).</li>
-     * <li>window: homogeneous aggregation (window).</li>
+     * <li>none: No events are generated.</li>
+     * <li>graph_compute: graph computing, supported by predefined rules</li>
+     * <li>expert: expert rules</li>
+     * <li>passthrough: alerting pass-through, one-to-one mapping</li>
+     * <li>window: homogeneous aggregation within a window</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -301,7 +304,7 @@ public class CreateDetectionRuleRequest extends TeaModel {
     public String logSchemaId;
 
     /**
-     * <p>The custom parameters of the playbook.</p>
+     * <p>The custom parameters for the playbook.</p>
      * 
      * <strong>example:</strong>
      * <p>{
@@ -323,7 +326,7 @@ public class CreateDetectionRuleRequest extends TeaModel {
     public String playbookUuid;
 
     /**
-     * <p>The region of the data management center for Threat Analysis. Select the region of the management center based on the region where your assets are located. Valid values:</p>
+     * <p>The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</p>
      * <ul>
      * <li>cn-hangzhou: The assets are located in the Chinese mainland.</li>
      * <li>ap-southeast-1: The assets are located outside the Chinese mainland.</li>
@@ -383,8 +386,8 @@ public class CreateDetectionRuleRequest extends TeaModel {
     /**
      * <p>The scheduling type. Valid values:</p>
      * <ul>
-     * <li>fixed_rate: fixed interval.</li>
-     * <li>cron: cron expression.</li>
+     * <li>fixed_rate: fixed interval</li>
+     * <li>cron: cron expression</li>
      * </ul>
      * 
      * <strong>example:</strong>

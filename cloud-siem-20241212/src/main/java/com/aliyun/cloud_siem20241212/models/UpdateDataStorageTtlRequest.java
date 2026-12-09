@@ -36,7 +36,7 @@ public class UpdateDataStorageTtlRequest extends TeaModel {
     public String logStoreHotTtl;
 
     /**
-     * <p>The name of the user Logstore for Threat Analysis. Valid values are the Logstore names returned in NormalizationLogStores (normalized data Logstores) or SasLogStores (Security Center raw Logstores) by the GetDataStorage operation. You cannot configure the storage duration for record Logstores in RecordLogStores.</p>
+     * <p>The name of the Threat Analysis Logstore for which you want to set the storage duration. You can obtain the name from the NormalizationLogStores, SasLogStores, or RecordLogStores parameter returned by the GetDataStorage operation. If you have not purchased valid log storage capacity, you can only set the total storage duration for record Logstores, and the maximum duration is 180 days.</p>
      * 
      * <strong>example:</strong>
      * <p>network-activity</p>
@@ -54,10 +54,10 @@ public class UpdateDataStorageTtlRequest extends TeaModel {
     public String logStoreTtl;
 
     /**
-     * <p>The region of the data management center for Threat Analysis. Select the region of the management center based on the region where your assets are located. Valid values:</p>
+     * <p>The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</p>
      * <ul>
-     * <li>cn-hangzhou: Assets are located in the Chinese mainland.</li>
-     * <li>ap-southeast-1: Assets are located outside China.</li>
+     * <li>cn-hangzhou: The assets are located in the Chinese mainland.</li>
+     * <li>ap-southeast-1: The assets are located outside the Chinese mainland.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -67,7 +67,7 @@ public class UpdateDataStorageTtlRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the user whose perspective the administrator switches to.</p>
+     * <p>The ID of the member whose perspective the administrator switches to.</p>
      * 
      * <strong>example:</strong>
      * <p>113091674488****</p>
