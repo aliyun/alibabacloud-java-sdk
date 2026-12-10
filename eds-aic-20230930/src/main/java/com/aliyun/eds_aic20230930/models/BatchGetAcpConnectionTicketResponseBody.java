@@ -105,7 +105,7 @@ public class BatchGetAcpConnectionTicketResponseBody extends TeaModel {
         public String taskId;
 
         /**
-         * <p>The task status. A value of FINISHED indicates that you can obtain the ticket from the Ticket field. Otherwise, you must use the TaskId to call this operation and query the ticket generation result.</p>
+         * <p>The task status. A value of FINISHED indicates that you can obtain the ticket from the Ticket field. Otherwise, you must call this operation by using the TaskId to query the ticket generation result.</p>
          * 
          * <strong>example:</strong>
          * <p>FINISHED</p>

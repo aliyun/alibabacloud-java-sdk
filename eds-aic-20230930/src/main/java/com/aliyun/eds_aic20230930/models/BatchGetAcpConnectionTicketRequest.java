@@ -8,7 +8,7 @@ public class BatchGetAcpConnectionTicketRequest extends TeaModel {
      * <p>The connection mode.</p>
      * 
      * <strong>example:</strong>
-     * <p>custom</p>
+     * <p>Empty by default</p>
      */
     @NameInMap("ConnectionMode")
     public String connectionMode;
@@ -18,11 +18,11 @@ public class BatchGetAcpConnectionTicketRequest extends TeaModel {
      * <p>&lt;props=&quot;china&quot;&gt;
      * The usage of this parameter varies based on the Cloud Phone edition and the instance streaming mode:</p>
      * <ul>
-     * <li>Cloud Phone Instance Edition or Cloud Phone Matrix Edition (preemptive mode): You can obtain a <code>Ticket</code> only by using the same <code>EnduserId</code>.</li>
-     * <li>Cloud Phone Matrix Edition (collaborative mode): You can pass different <code>EnduserId</code> values to obtain <code>Ticket</code> values and stream for different users (up to 5) at the same time. You can pass only one <code>EnduserId</code> at a time.</li>
+     * <li>Cloud Phone Instance Edition or Cloud Phone Matrix Edition (preemptive mode): You can obtain a ticket only by using the same EnduserId.</li>
+     * <li>Cloud Phone Matrix Edition (collaborative mode): You can pass different EnduserId values to obtain tickets and stream data for different users (up to 5) at the same time. You can pass only one EnduserId at a time.</li>
      * </ul>
      * <blockquote>
-     * <p>You can define the instance streaming mode by using the <code>StreamMode</code> parameter of the <code>ModifyCloudPhoneNode</code> operation.</p>
+     * <p>You can define the instance streaming mode by using the StreamMode parameter of the ModifyCloudPhoneNode operation.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -47,7 +47,7 @@ public class BatchGetAcpConnectionTicketRequest extends TeaModel {
     public java.util.List<String> instanceIds;
 
     /**
-     * <p>The instance connection tasks. This parameter is used to query whether the ticket retrieval task is completed.</p>
+     * <p>The instance connection tasks. Used to query whether the ticket retrieval task is completed.</p>
      */
     @NameInMap("InstanceTasks")
     public java.util.List<BatchGetAcpConnectionTicketRequestInstanceTasks> instanceTasks;

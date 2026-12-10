@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.aliyun</groupId>
   <artifactId>eds_aic20230930</artifactId>
-  <version>3.33.4</version>
+  <version>3.33.5</version>
   <packaging>jar</packaging>
   <name>eds_aic20230930</name>
   <description>Alibaba Cloud eds-aic (20230930) SDK for Java
@@ -66,7 +66,7 @@
     <dependency>
       <groupId>com.aliyun</groupId>
       <artifactId>alibabacloud-gateway-pop</artifactId>
-      <version>0.1.7</version>
+      <version>0.1.8</version>
     </dependency>
   </dependencies>
   <build>
