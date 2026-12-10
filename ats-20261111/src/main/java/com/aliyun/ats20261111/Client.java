@@ -229,6 +229,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("ClientToken", request.clientToken);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.modelTier)) {
+            query.put("ModelTier", request.modelTier);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.thinkingOption)) {
+            query.put("ThinkingOption", request.thinkingOption);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.title)) {
             query.put("Title", request.title);
         }
@@ -769,6 +777,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         }
 
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.includeOverviewMetrics)) {
+            query.put("IncludeOverviewMetrics", request.includeOverviewMetrics);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.testObjectRefShrink)) {
             query.put("TestObjectRef", request.testObjectRefShrink);
         }
@@ -807,6 +819,78 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public GetTestObjectResponse getTestObject(GetTestObjectRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.getTestObjectWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>读取对象管理用例的指定版本，ContentDigest 可用于核对。返回 Git 提交、正文与脚本相对引用。</p>
+     * 
+     * <b>summary</b> : 
+     * <p>读取测试对象的固定版本用例</p>
+     * 
+     * @param tmpReq GetTestObjectCaseRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetTestObjectCaseResponse
+     */
+    public GetTestObjectCaseResponse getTestObjectCaseWithOptions(GetTestObjectCaseRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        GetTestObjectCaseShrinkRequest request = new GetTestObjectCaseShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.testObjectRef)) {
+            request.testObjectRefShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.testObjectRef, "TestObjectRef", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.caseId)) {
+            query.put("CaseId", request.caseId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.caseVersion)) {
+            query.put("CaseVersion", request.caseVersion);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.contentDigest)) {
+            query.put("ContentDigest", request.contentDigest);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.testObjectRefShrink)) {
+            query.put("TestObjectRef", request.testObjectRefShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.workspaceId)) {
+            query.put("WorkspaceId", request.workspaceId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetTestObjectCase"),
+            new TeaPair("version", "2026-11-11"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetTestObjectCaseResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>读取对象管理用例的指定版本，ContentDigest 可用于核对。返回 Git 提交、正文与脚本相对引用。</p>
+     * 
+     * <b>summary</b> : 
+     * <p>读取测试对象的固定版本用例</p>
+     * 
+     * @param request GetTestObjectCaseRequest
+     * @return GetTestObjectCaseResponse
+     */
+    public GetTestObjectCaseResponse getTestObjectCase(GetTestObjectCaseRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getTestObjectCaseWithOptions(request, runtime);
     }
 
     /**
@@ -877,6 +961,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public GetWorkspaceResponse getWorkspaceWithOptions(GetWorkspaceRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.refreshRuntime)) {
+            query.put("RefreshRuntime", request.refreshRuntime);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.workspaceId)) {
             query.put("WorkspaceId", request.workspaceId);
         }
@@ -911,6 +999,154 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public GetWorkspaceResponse getWorkspace(GetWorkspaceRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.getWorkspaceWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>按已存储的明确设计关联查询功能点对应的有效当前用例版本。仅在关联版本和目标匹配时返回。</p>
+     * 
+     * <b>summary</b> : 
+     * <p>分页查询功能点关联的设计用例</p>
+     * 
+     * @param tmpReq ListFeatureDesignCasesRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListFeatureDesignCasesResponse
+     */
+    public ListFeatureDesignCasesResponse listFeatureDesignCasesWithOptions(ListFeatureDesignCasesRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        ListFeatureDesignCasesShrinkRequest request = new ListFeatureDesignCasesShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.testObjectRef)) {
+            request.testObjectRefShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.testObjectRef, "TestObjectRef", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.featureId)) {
+            query.put("FeatureId", request.featureId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("MaxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("NextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.testObjectRefShrink)) {
+            query.put("TestObjectRef", request.testObjectRefShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.workspaceId)) {
+            query.put("WorkspaceId", request.workspaceId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListFeatureDesignCases"),
+            new TeaPair("version", "2026-11-11"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListFeatureDesignCasesResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>按已存储的明确设计关联查询功能点对应的有效当前用例版本。仅在关联版本和目标匹配时返回。</p>
+     * 
+     * <b>summary</b> : 
+     * <p>分页查询功能点关联的设计用例</p>
+     * 
+     * @param request ListFeatureDesignCasesRequest
+     * @return ListFeatureDesignCasesResponse
+     */
+    public ListFeatureDesignCasesResponse listFeatureDesignCases(ListFeatureDesignCasesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listFeatureDesignCasesWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>按类型读取已确认的任务范围或执行报告中冻结的功能引用。仅限当前可见会话中的同对象、同目标类型记录。</p>
+     * 
+     * <b>summary</b> : 
+     * <p>分页查询功能点关联的测试引用</p>
+     * 
+     * @param tmpReq ListFeatureTestingReferencesRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListFeatureTestingReferencesResponse
+     */
+    public ListFeatureTestingReferencesResponse listFeatureTestingReferencesWithOptions(ListFeatureTestingReferencesRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        ListFeatureTestingReferencesShrinkRequest request = new ListFeatureTestingReferencesShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.testObjectRef)) {
+            request.testObjectRefShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.testObjectRef, "TestObjectRef", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.featureId)) {
+            query.put("FeatureId", request.featureId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("MaxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("NextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.referenceType)) {
+            query.put("ReferenceType", request.referenceType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.testObjectRefShrink)) {
+            query.put("TestObjectRef", request.testObjectRefShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.workspaceId)) {
+            query.put("WorkspaceId", request.workspaceId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListFeatureTestingReferences"),
+            new TeaPair("version", "2026-11-11"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListFeatureTestingReferencesResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>按类型读取已确认的任务范围或执行报告中冻结的功能引用。仅限当前可见会话中的同对象、同目标类型记录。</p>
+     * 
+     * <b>summary</b> : 
+     * <p>分页查询功能点关联的测试引用</p>
+     * 
+     * @param request ListFeatureTestingReferencesRequest
+     * @return ListFeatureTestingReferencesResponse
+     */
+    public ListFeatureTestingReferencesResponse listFeatureTestingReferences(ListFeatureTestingReferencesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listFeatureTestingReferencesWithOptions(request, runtime);
     }
 
     /**
@@ -1175,6 +1411,222 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>分页读取对象管理用例集及当前可见成员数。CaseSetId 可用于筛选 ListTestObjectCases。</p>
+     * 
+     * <b>summary</b> : 
+     * <p>分页查询测试对象的用例集</p>
+     * 
+     * @param tmpReq ListTestObjectCaseSetsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListTestObjectCaseSetsResponse
+     */
+    public ListTestObjectCaseSetsResponse listTestObjectCaseSetsWithOptions(ListTestObjectCaseSetsRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        ListTestObjectCaseSetsShrinkRequest request = new ListTestObjectCaseSetsShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.testObjectRef)) {
+            request.testObjectRefShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.testObjectRef, "TestObjectRef", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("MaxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("NextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.testObjectRefShrink)) {
+            query.put("TestObjectRef", request.testObjectRefShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.workspaceId)) {
+            query.put("WorkspaceId", request.workspaceId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListTestObjectCaseSets"),
+            new TeaPair("version", "2026-11-11"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListTestObjectCaseSetsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>分页读取对象管理用例集及当前可见成员数。CaseSetId 可用于筛选 ListTestObjectCases。</p>
+     * 
+     * <b>summary</b> : 
+     * <p>分页查询测试对象的用例集</p>
+     * 
+     * @param request ListTestObjectCaseSetsRequest
+     * @return ListTestObjectCaseSetsResponse
+     */
+    public ListTestObjectCaseSetsResponse listTestObjectCaseSets(ListTestObjectCaseSetsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listTestObjectCaseSetsWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>分页读取对象或指定用例集中的当前固定版本引用；CaseId、CaseVersion、ContentDigest 可传给 GetTestObjectCase。</p>
+     * 
+     * <b>summary</b> : 
+     * <p>分页查询测试对象的用例</p>
+     * 
+     * @param tmpReq ListTestObjectCasesRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListTestObjectCasesResponse
+     */
+    public ListTestObjectCasesResponse listTestObjectCasesWithOptions(ListTestObjectCasesRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        ListTestObjectCasesShrinkRequest request = new ListTestObjectCasesShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.testObjectRef)) {
+            request.testObjectRefShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.testObjectRef, "TestObjectRef", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.caseSetId)) {
+            query.put("CaseSetId", request.caseSetId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("MaxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("NextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.testObjectRefShrink)) {
+            query.put("TestObjectRef", request.testObjectRefShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.workspaceId)) {
+            query.put("WorkspaceId", request.workspaceId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListTestObjectCases"),
+            new TeaPair("version", "2026-11-11"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListTestObjectCasesResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>分页读取对象或指定用例集中的当前固定版本引用；CaseId、CaseVersion、ContentDigest 可传给 GetTestObjectCase。</p>
+     * 
+     * <b>summary</b> : 
+     * <p>分页查询测试对象的用例</p>
+     * 
+     * @param request ListTestObjectCasesRequest
+     * @return ListTestObjectCasesResponse
+     */
+    public ListTestObjectCasesResponse listTestObjectCases(ListTestObjectCasesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listTestObjectCasesWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>按对象类型分页读取模块层级、功能修订与适用目标。FeatureMapStatus 返回地图可用性和新鲜度，missing 时仍可查询独立功能目录。</p>
+     * 
+     * <b>summary</b> : 
+     * <p>分页查询测试对象的功能目录</p>
+     * 
+     * @param tmpReq ListTestObjectFeaturesRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListTestObjectFeaturesResponse
+     */
+    public ListTestObjectFeaturesResponse listTestObjectFeaturesWithOptions(ListTestObjectFeaturesRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        ListTestObjectFeaturesShrinkRequest request = new ListTestObjectFeaturesShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.testObjectRef)) {
+            request.testObjectRefShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.testObjectRef, "TestObjectRef", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("MaxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.moduleId)) {
+            query.put("ModuleId", request.moduleId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("NextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.targetId)) {
+            query.put("TargetId", request.targetId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.testObjectRefShrink)) {
+            query.put("TestObjectRef", request.testObjectRefShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.workspaceId)) {
+            query.put("WorkspaceId", request.workspaceId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListTestObjectFeatures"),
+            new TeaPair("version", "2026-11-11"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListTestObjectFeaturesResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>按对象类型分页读取模块层级、功能修订与适用目标。FeatureMapStatus 返回地图可用性和新鲜度，missing 时仍可查询独立功能目录。</p>
+     * 
+     * <b>summary</b> : 
+     * <p>分页查询测试对象的功能目录</p>
+     * 
+     * @param request ListTestObjectFeaturesRequest
+     * @return ListTestObjectFeaturesResponse
+     */
+    public ListTestObjectFeaturesResponse listTestObjectFeatures(ListTestObjectFeaturesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listTestObjectFeaturesWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>查询工作空间中的测试对象及智能体快照。可按引用类型、对象类型或关键词筛选，返回的 TestObjectRef 可直接传给 GetTestObject。</p>
      * 
      * <b>summary</b> : 
@@ -1244,6 +1696,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>分页列出当前云账号有权访问的 ATS 工作空间，首次查询省略 NextToken。</p>
+     * 
      * <b>summary</b> : 
      * <p>查询当前阿里云主账号可用的 ATS 工作空间</p>
      * 
@@ -1280,6 +1735,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>分页列出当前云账号有权访问的 ATS 工作空间，首次查询省略 NextToken。</p>
+     * 
      * <b>summary</b> : 
      * <p>查询当前阿里云主账号可用的 ATS 工作空间</p>
      * 
@@ -1319,10 +1777,6 @@ public class Client extends com.aliyun.teaopenapi.Client {
         }
 
         java.util.Map<String, Object> query = new java.util.HashMap<>();
-        if (!com.aliyun.teautil.Common.isUnset(request.messageShrink)) {
-            query.put("Message", request.messageShrink);
-        }
-
         if (!com.aliyun.teautil.Common.isUnset(request.resourcesShrink)) {
             query.put("Resources", request.resourcesShrink);
         }
@@ -1343,8 +1797,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("WorkspaceId", request.workspaceId);
         }
 
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.messageShrink)) {
+            body.put("Message", request.messageShrink);
+        }
+
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
-            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
         ));
         com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
             new TeaPair("action", "StartSessionRun"),

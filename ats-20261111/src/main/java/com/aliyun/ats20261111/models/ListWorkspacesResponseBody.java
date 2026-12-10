@@ -42,6 +42,465 @@ public class ListWorkspacesResponseBody extends TeaModel {
         return this.requestId;
     }
 
+    public static class ListWorkspacesResponseBodyDataItemsTestNetworkAffectedTasks extends TeaModel {
+        /**
+         * <p>名称。</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>登录回归</p>
+         */
+        @NameInMap("Name")
+        public String name;
+
+        /**
+         * <p>任务 ID。</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>f627f57a-8eda-5120-aa65-a5548a5e21f1</p>
+         */
+        @NameInMap("TaskId")
+        public String taskId;
+
+        public static ListWorkspacesResponseBodyDataItemsTestNetworkAffectedTasks build(java.util.Map<String, ?> map) throws Exception {
+            ListWorkspacesResponseBodyDataItemsTestNetworkAffectedTasks self = new ListWorkspacesResponseBodyDataItemsTestNetworkAffectedTasks();
+            return TeaModel.build(map, self);
+        }
+
+        public ListWorkspacesResponseBodyDataItemsTestNetworkAffectedTasks setName(String name) {
+            this.name = name;
+            return this;
+        }
+        public String getName() {
+            return this.name;
+        }
+
+        public ListWorkspacesResponseBodyDataItemsTestNetworkAffectedTasks setTaskId(String taskId) {
+            this.taskId = taskId;
+            return this;
+        }
+        public String getTaskId() {
+            return this.taskId;
+        }
+
+    }
+
+    public static class ListWorkspacesResponseBodyDataItemsTestNetworkProbeTargetsLatestAttempt extends TeaModel {
+        /**
+         * <p>代码。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ResourceNotFound</p>
+         */
+        @NameInMap("Code")
+        public String code;
+
+        /**
+         * <p>结束时刻，示例使用 ISO 8601 格式。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-11-12T00:00:00Z</p>
+         */
+        @NameInMap("FinishedAt")
+        public String finishedAt;
+
+        /**
+         * <p>是否历史。</p>
+         */
+        @NameInMap("Historical")
+        public Boolean historical;
+
+        /**
+         * <p>操作 ID。</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>b192404c-4acf-58b3-97d9-5012b0773661</p>
+         */
+        @NameInMap("OperationId")
+        public String operationId;
+
+        /**
+         * <p>开始时刻，示例使用 ISO 8601 格式。</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-11-11T00:00:00Z</p>
+         */
+        @NameInMap("StartedAt")
+        public String startedAt;
+
+        /**
+         * <p>当前资源或操作的处理状态。</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>RUNNING</p>
+         */
+        @NameInMap("Status")
+        public String status;
+
+        public static ListWorkspacesResponseBodyDataItemsTestNetworkProbeTargetsLatestAttempt build(java.util.Map<String, ?> map) throws Exception {
+            ListWorkspacesResponseBodyDataItemsTestNetworkProbeTargetsLatestAttempt self = new ListWorkspacesResponseBodyDataItemsTestNetworkProbeTargetsLatestAttempt();
+            return TeaModel.build(map, self);
+        }
+
+        public ListWorkspacesResponseBodyDataItemsTestNetworkProbeTargetsLatestAttempt setCode(String code) {
+            this.code = code;
+            return this;
+        }
+        public String getCode() {
+            return this.code;
+        }
+
+        public ListWorkspacesResponseBodyDataItemsTestNetworkProbeTargetsLatestAttempt setFinishedAt(String finishedAt) {
+            this.finishedAt = finishedAt;
+            return this;
+        }
+        public String getFinishedAt() {
+            return this.finishedAt;
+        }
+
+        public ListWorkspacesResponseBodyDataItemsTestNetworkProbeTargetsLatestAttempt setHistorical(Boolean historical) {
+            this.historical = historical;
+            return this;
+        }
+        public Boolean getHistorical() {
+            return this.historical;
+        }
+
+        public ListWorkspacesResponseBodyDataItemsTestNetworkProbeTargetsLatestAttempt setOperationId(String operationId) {
+            this.operationId = operationId;
+            return this;
+        }
+        public String getOperationId() {
+            return this.operationId;
+        }
+
+        public ListWorkspacesResponseBodyDataItemsTestNetworkProbeTargetsLatestAttempt setStartedAt(String startedAt) {
+            this.startedAt = startedAt;
+            return this;
+        }
+        public String getStartedAt() {
+            return this.startedAt;
+        }
+
+        public ListWorkspacesResponseBodyDataItemsTestNetworkProbeTargetsLatestAttempt setStatus(String status) {
+            this.status = status;
+            return this;
+        }
+        public String getStatus() {
+            return this.status;
+        }
+
+    }
+
+    public static class ListWorkspacesResponseBodyDataItemsTestNetworkProbeTargets extends TeaModel {
+        /**
+         * <p>探测目标的地址。</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10.0.1.23</p>
+         */
+        @NameInMap("Address")
+        public String address;
+
+        /**
+         * <p>最新尝试。</p>
+         */
+        @NameInMap("LatestAttempt")
+        public ListWorkspacesResponseBodyDataItemsTestNetworkProbeTargetsLatestAttempt latestAttempt;
+
+        /**
+         * <p>TCP 探测的目标端口。</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>443</p>
+         */
+        @NameInMap("Port")
+        public Long port;
+
+        /**
+         * <p>目标 ID。</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>a762c545-b02d-49e1-8ec7-5f820703b030</p>
+         */
+        @NameInMap("TargetId")
+        public String targetId;
+
+        public static ListWorkspacesResponseBodyDataItemsTestNetworkProbeTargets build(java.util.Map<String, ?> map) throws Exception {
+            ListWorkspacesResponseBodyDataItemsTestNetworkProbeTargets self = new ListWorkspacesResponseBodyDataItemsTestNetworkProbeTargets();
+            return TeaModel.build(map, self);
+        }
+
+        public ListWorkspacesResponseBodyDataItemsTestNetworkProbeTargets setAddress(String address) {
+            this.address = address;
+            return this;
+        }
+        public String getAddress() {
+            return this.address;
+        }
+
+        public ListWorkspacesResponseBodyDataItemsTestNetworkProbeTargets setLatestAttempt(ListWorkspacesResponseBodyDataItemsTestNetworkProbeTargetsLatestAttempt latestAttempt) {
+            this.latestAttempt = latestAttempt;
+            return this;
+        }
+        public ListWorkspacesResponseBodyDataItemsTestNetworkProbeTargetsLatestAttempt getLatestAttempt() {
+            return this.latestAttempt;
+        }
+
+        public ListWorkspacesResponseBodyDataItemsTestNetworkProbeTargets setPort(Long port) {
+            this.port = port;
+            return this;
+        }
+        public Long getPort() {
+            return this.port;
+        }
+
+        public ListWorkspacesResponseBodyDataItemsTestNetworkProbeTargets setTargetId(String targetId) {
+            this.targetId = targetId;
+            return this;
+        }
+        public String getTargetId() {
+            return this.targetId;
+        }
+
+    }
+
+    public static class ListWorkspacesResponseBodyDataItemsTestNetworkSwitches extends TeaModel {
+        /**
+         * <p>网段。</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>192.0.2.0/24</p>
+         */
+        @NameInMap("Cidr")
+        public String cidr;
+
+        /**
+         * <p>交换机 ID。</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>vsw-bp1example00000000001</p>
+         */
+        @NameInMap("Id")
+        public String id;
+
+        public static ListWorkspacesResponseBodyDataItemsTestNetworkSwitches build(java.util.Map<String, ?> map) throws Exception {
+            ListWorkspacesResponseBodyDataItemsTestNetworkSwitches self = new ListWorkspacesResponseBodyDataItemsTestNetworkSwitches();
+            return TeaModel.build(map, self);
+        }
+
+        public ListWorkspacesResponseBodyDataItemsTestNetworkSwitches setCidr(String cidr) {
+            this.cidr = cidr;
+            return this;
+        }
+        public String getCidr() {
+            return this.cidr;
+        }
+
+        public ListWorkspacesResponseBodyDataItemsTestNetworkSwitches setId(String id) {
+            this.id = id;
+            return this;
+        }
+        public String getId() {
+            return this.id;
+        }
+
+    }
+
+    public static class ListWorkspacesResponseBodyDataItemsTestNetwork extends TeaModel {
+        /**
+         * <p>受影响的任务列表。</p>
+         */
+        @NameInMap("AffectedTasks")
+        public java.util.List<ListWorkspacesResponseBodyDataItemsTestNetworkAffectedTasks> affectedTasks;
+
+        /**
+         * <p>模式。</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SELECTED</p>
+         */
+        @NameInMap("Mode")
+        public String mode;
+
+        /**
+         * <p>探测目标列表。</p>
+         */
+        @NameInMap("ProbeTargets")
+        public java.util.List<ListWorkspacesResponseBodyDataItemsTestNetworkProbeTargets> probeTargets;
+
+        /**
+         * <p>就绪交换机 ID 列表。</p>
+         */
+        @NameInMap("ReadySwitchIds")
+        public java.util.List<String> readySwitchIds;
+
+        /**
+         * <p>修订版本。</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        @NameInMap("Revision")
+        public Long revision;
+
+        /**
+         * <p>路由错误。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>目标路由尚未就绪</p>
+         */
+        @NameInMap("RouteError")
+        public String routeError;
+
+        /**
+         * <p>路由修订版本。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        @NameInMap("RouteRevision")
+        public Long routeRevision;
+
+        /**
+         * <p>路由状态。</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>READY</p>
+         */
+        @NameInMap("RouteState")
+        public String routeState;
+
+        /**
+         * <p>安全分组 ID 列表。</p>
+         * <p>This parameter is required.</p>
+         */
+        @NameInMap("SecurityGroupIds")
+        public java.util.List<String> securityGroupIds;
+
+        /**
+         * <p>交换机列表。</p>
+         * <p>This parameter is required.</p>
+         */
+        @NameInMap("Switches")
+        public java.util.List<ListWorkspacesResponseBodyDataItemsTestNetworkSwitches> switches;
+
+        /**
+         * <p>已验证路由修订版本。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        @NameInMap("VerifiedRouteRevision")
+        public Long verifiedRouteRevision;
+
+        public static ListWorkspacesResponseBodyDataItemsTestNetwork build(java.util.Map<String, ?> map) throws Exception {
+            ListWorkspacesResponseBodyDataItemsTestNetwork self = new ListWorkspacesResponseBodyDataItemsTestNetwork();
+            return TeaModel.build(map, self);
+        }
+
+        public ListWorkspacesResponseBodyDataItemsTestNetwork setAffectedTasks(java.util.List<ListWorkspacesResponseBodyDataItemsTestNetworkAffectedTasks> affectedTasks) {
+            this.affectedTasks = affectedTasks;
+            return this;
+        }
+        public java.util.List<ListWorkspacesResponseBodyDataItemsTestNetworkAffectedTasks> getAffectedTasks() {
+            return this.affectedTasks;
+        }
+
+        public ListWorkspacesResponseBodyDataItemsTestNetwork setMode(String mode) {
+            this.mode = mode;
+            return this;
+        }
+        public String getMode() {
+            return this.mode;
+        }
+
+        public ListWorkspacesResponseBodyDataItemsTestNetwork setProbeTargets(java.util.List<ListWorkspacesResponseBodyDataItemsTestNetworkProbeTargets> probeTargets) {
+            this.probeTargets = probeTargets;
+            return this;
+        }
+        public java.util.List<ListWorkspacesResponseBodyDataItemsTestNetworkProbeTargets> getProbeTargets() {
+            return this.probeTargets;
+        }
+
+        public ListWorkspacesResponseBodyDataItemsTestNetwork setReadySwitchIds(java.util.List<String> readySwitchIds) {
+            this.readySwitchIds = readySwitchIds;
+            return this;
+        }
+        public java.util.List<String> getReadySwitchIds() {
+            return this.readySwitchIds;
+        }
+
+        public ListWorkspacesResponseBodyDataItemsTestNetwork setRevision(Long revision) {
+            this.revision = revision;
+            return this;
+        }
+        public Long getRevision() {
+            return this.revision;
+        }
+
+        public ListWorkspacesResponseBodyDataItemsTestNetwork setRouteError(String routeError) {
+            this.routeError = routeError;
+            return this;
+        }
+        public String getRouteError() {
+            return this.routeError;
+        }
+
+        public ListWorkspacesResponseBodyDataItemsTestNetwork setRouteRevision(Long routeRevision) {
+            this.routeRevision = routeRevision;
+            return this;
+        }
+        public Long getRouteRevision() {
+            return this.routeRevision;
+        }
+
+        public ListWorkspacesResponseBodyDataItemsTestNetwork setRouteState(String routeState) {
+            this.routeState = routeState;
+            return this;
+        }
+        public String getRouteState() {
+            return this.routeState;
+        }
+
+        public ListWorkspacesResponseBodyDataItemsTestNetwork setSecurityGroupIds(java.util.List<String> securityGroupIds) {
+            this.securityGroupIds = securityGroupIds;
+            return this;
+        }
+        public java.util.List<String> getSecurityGroupIds() {
+            return this.securityGroupIds;
+        }
+
+        public ListWorkspacesResponseBodyDataItemsTestNetwork setSwitches(java.util.List<ListWorkspacesResponseBodyDataItemsTestNetworkSwitches> switches) {
+            this.switches = switches;
+            return this;
+        }
+        public java.util.List<ListWorkspacesResponseBodyDataItemsTestNetworkSwitches> getSwitches() {
+            return this.switches;
+        }
+
+        public ListWorkspacesResponseBodyDataItemsTestNetwork setVerifiedRouteRevision(Long verifiedRouteRevision) {
+            this.verifiedRouteRevision = verifiedRouteRevision;
+            return this;
+        }
+        public Long getVerifiedRouteRevision() {
+            return this.verifiedRouteRevision;
+        }
+
+    }
+
     public static class ListWorkspacesResponseBodyDataItems extends TeaModel {
         /**
          * <p>客户VPC ID。</p>
@@ -89,6 +548,21 @@ public class ListWorkspacesResponseBody extends TeaModel {
          */
         @NameInMap("RegionId")
         public String regionId;
+
+        /**
+         * <p>工作空间运行环境的汇总状态。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>READY</p>
+         */
+        @NameInMap("RuntimeStatus")
+        public String runtimeStatus;
+
+        /**
+         * <p>测试网络。</p>
+         */
+        @NameInMap("TestNetwork")
+        public ListWorkspacesResponseBodyDataItemsTestNetwork testNetwork;
 
         /**
          * <p>工作空间的唯一标识，可用于查询该空间下的测试资源。</p>
@@ -143,6 +617,22 @@ public class ListWorkspacesResponseBody extends TeaModel {
         }
         public String getRegionId() {
             return this.regionId;
+        }
+
+        public ListWorkspacesResponseBodyDataItems setRuntimeStatus(String runtimeStatus) {
+            this.runtimeStatus = runtimeStatus;
+            return this;
+        }
+        public String getRuntimeStatus() {
+            return this.runtimeStatus;
+        }
+
+        public ListWorkspacesResponseBodyDataItems setTestNetwork(ListWorkspacesResponseBodyDataItemsTestNetwork testNetwork) {
+            this.testNetwork = testNetwork;
+            return this;
+        }
+        public ListWorkspacesResponseBodyDataItemsTestNetwork getTestNetwork() {
+            return this.testNetwork;
         }
 
         public ListWorkspacesResponseBodyDataItems setWorkspaceId(String workspaceId) {

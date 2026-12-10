@@ -54,6 +54,16 @@ public class GetTestObjectResponseBody extends TeaModel {
         public String authType;
 
         /**
+         * <p>接入配置 ID。</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>9a8f246e-2767-4c38-bf44-b20b617a51c6</p>
+         */
+        @NameInMap("ConfigId")
+        public String configId;
+
+        /**
          * <p>环境。</p>
          * <p>This parameter is required.</p>
          * 
@@ -100,6 +110,46 @@ public class GetTestObjectResponseBody extends TeaModel {
         @NameInMap("Name")
         public String name;
 
+        /**
+         * <p>该接入配置的修订号。</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        @NameInMap("Revision")
+        public Long revision;
+
+        /**
+         * <p>接入配置所关联的目标 ID。</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>9a8f246e-2767-4c38-bf44-b20b617a51c6</p>
+         */
+        @NameInMap("TargetId")
+        public String targetId;
+
+        /**
+         * <p>接入目标的显示名称。</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>订单查询服务</p>
+         */
+        @NameInMap("TargetName")
+        public String targetName;
+
+        /**
+         * <p>接入目标的类型。</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>service</p>
+         */
+        @NameInMap("TargetType")
+        public String targetType;
+
         public static GetTestObjectResponseBodyDataAccessConfigs build(java.util.Map<String, ?> map) throws Exception {
             GetTestObjectResponseBodyDataAccessConfigs self = new GetTestObjectResponseBodyDataAccessConfigs();
             return TeaModel.build(map, self);
@@ -111,6 +161,14 @@ public class GetTestObjectResponseBody extends TeaModel {
         }
         public String getAuthType() {
             return this.authType;
+        }
+
+        public GetTestObjectResponseBodyDataAccessConfigs setConfigId(String configId) {
+            this.configId = configId;
+            return this;
+        }
+        public String getConfigId() {
+            return this.configId;
         }
 
         public GetTestObjectResponseBodyDataAccessConfigs setEnvironment(String environment) {
@@ -151,6 +209,38 @@ public class GetTestObjectResponseBody extends TeaModel {
         }
         public String getName() {
             return this.name;
+        }
+
+        public GetTestObjectResponseBodyDataAccessConfigs setRevision(Long revision) {
+            this.revision = revision;
+            return this;
+        }
+        public Long getRevision() {
+            return this.revision;
+        }
+
+        public GetTestObjectResponseBodyDataAccessConfigs setTargetId(String targetId) {
+            this.targetId = targetId;
+            return this;
+        }
+        public String getTargetId() {
+            return this.targetId;
+        }
+
+        public GetTestObjectResponseBodyDataAccessConfigs setTargetName(String targetName) {
+            this.targetName = targetName;
+            return this;
+        }
+        public String getTargetName() {
+            return this.targetName;
+        }
+
+        public GetTestObjectResponseBodyDataAccessConfigs setTargetType(String targetType) {
+            this.targetType = targetType;
+            return this;
+        }
+        public String getTargetType() {
+            return this.targetType;
         }
 
     }
@@ -222,6 +312,50 @@ public class GetTestObjectResponseBody extends TeaModel {
         }
         public Boolean getSupportsStructuredTesting() {
             return this.supportsStructuredTesting;
+        }
+
+    }
+
+    public static class GetTestObjectResponseBodyDataCoverage extends TeaModel {
+        /**
+         * <p>有可见的当前版本用例覆盖的有效功能点数。</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>8</p>
+         */
+        @NameInMap("Covered")
+        public Long covered;
+
+        /**
+         * <p>所选目标的有效功能点总数。</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>12</p>
+         */
+        @NameInMap("Total")
+        public Long total;
+
+        public static GetTestObjectResponseBodyDataCoverage build(java.util.Map<String, ?> map) throws Exception {
+            GetTestObjectResponseBodyDataCoverage self = new GetTestObjectResponseBodyDataCoverage();
+            return TeaModel.build(map, self);
+        }
+
+        public GetTestObjectResponseBodyDataCoverage setCovered(Long covered) {
+            this.covered = covered;
+            return this;
+        }
+        public Long getCovered() {
+            return this.covered;
+        }
+
+        public GetTestObjectResponseBodyDataCoverage setTotal(Long total) {
+            this.total = total;
+            return this;
+        }
+        public Long getTotal() {
+            return this.total;
         }
 
     }
@@ -382,6 +516,211 @@ public class GetTestObjectResponseBody extends TeaModel {
 
     }
 
+    public static class GetTestObjectResponseBodyDataLatestTest extends TeaModel {
+        /**
+         * <p>报告中的用例总数。</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>12</p>
+         */
+        @NameInMap("CaseCount")
+        public Long caseCount;
+
+        /**
+         * <p>报告所属的会话标识。</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>b2a5b118-684c-513f-80c0-5265081790a8</p>
+         */
+        @NameInMap("ConversationId")
+        public String conversationId;
+
+        /**
+         * <p>执行异常的用例数。</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        @NameInMap("ExecutionFailed")
+        public Long executionFailed;
+
+        /**
+         * <p>生成该报告的执行标识。</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>83a60031-6fc3-4e6e-90f1-742ef5231e16</p>
+         */
+        @NameInMap("ExecutionId")
+        public String executionId;
+
+        /**
+         * <p>断言失败的用例数。</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        @NameInMap("Failed")
+        public Long failed;
+
+        /**
+         * <p>报告记录的 UTC 结束时间，有值时返回。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-11-11T06:30:00Z</p>
+         */
+        @NameInMap("FinishedAt")
+        public String finishedAt;
+
+        /**
+         * <p>未评估的用例数。</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
+         */
+        @NameInMap("NotEvaluated")
+        public Long notEvaluated;
+
+        /**
+         * <p>通过的用例数。</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>8</p>
+         */
+        @NameInMap("Passed")
+        public Long passed;
+
+        /**
+         * <p>报告修订号。</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3</p>
+         */
+        @NameInMap("Revision")
+        public Long revision;
+
+        /**
+         * <p>报告所属的会话任务标识。</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5c8715e2-bc3d-46c8-bd08-c5028f32c77e</p>
+         */
+        @NameInMap("TaskId")
+        public String taskId;
+
+        /**
+         * <p>报告标题。</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>订单查询接口回归</p>
+         */
+        @NameInMap("Title")
+        public String title;
+
+        public static GetTestObjectResponseBodyDataLatestTest build(java.util.Map<String, ?> map) throws Exception {
+            GetTestObjectResponseBodyDataLatestTest self = new GetTestObjectResponseBodyDataLatestTest();
+            return TeaModel.build(map, self);
+        }
+
+        public GetTestObjectResponseBodyDataLatestTest setCaseCount(Long caseCount) {
+            this.caseCount = caseCount;
+            return this;
+        }
+        public Long getCaseCount() {
+            return this.caseCount;
+        }
+
+        public GetTestObjectResponseBodyDataLatestTest setConversationId(String conversationId) {
+            this.conversationId = conversationId;
+            return this;
+        }
+        public String getConversationId() {
+            return this.conversationId;
+        }
+
+        public GetTestObjectResponseBodyDataLatestTest setExecutionFailed(Long executionFailed) {
+            this.executionFailed = executionFailed;
+            return this;
+        }
+        public Long getExecutionFailed() {
+            return this.executionFailed;
+        }
+
+        public GetTestObjectResponseBodyDataLatestTest setExecutionId(String executionId) {
+            this.executionId = executionId;
+            return this;
+        }
+        public String getExecutionId() {
+            return this.executionId;
+        }
+
+        public GetTestObjectResponseBodyDataLatestTest setFailed(Long failed) {
+            this.failed = failed;
+            return this;
+        }
+        public Long getFailed() {
+            return this.failed;
+        }
+
+        public GetTestObjectResponseBodyDataLatestTest setFinishedAt(String finishedAt) {
+            this.finishedAt = finishedAt;
+            return this;
+        }
+        public String getFinishedAt() {
+            return this.finishedAt;
+        }
+
+        public GetTestObjectResponseBodyDataLatestTest setNotEvaluated(Long notEvaluated) {
+            this.notEvaluated = notEvaluated;
+            return this;
+        }
+        public Long getNotEvaluated() {
+            return this.notEvaluated;
+        }
+
+        public GetTestObjectResponseBodyDataLatestTest setPassed(Long passed) {
+            this.passed = passed;
+            return this;
+        }
+        public Long getPassed() {
+            return this.passed;
+        }
+
+        public GetTestObjectResponseBodyDataLatestTest setRevision(Long revision) {
+            this.revision = revision;
+            return this;
+        }
+        public Long getRevision() {
+            return this.revision;
+        }
+
+        public GetTestObjectResponseBodyDataLatestTest setTaskId(String taskId) {
+            this.taskId = taskId;
+            return this;
+        }
+        public String getTaskId() {
+            return this.taskId;
+        }
+
+        public GetTestObjectResponseBodyDataLatestTest setTitle(String title) {
+            this.title = title;
+            return this;
+        }
+        public String getTitle() {
+            return this.title;
+        }
+
+    }
+
     public static class GetTestObjectResponseBodyDataTestObjectRef extends TeaModel {
         /**
          * <p>固定智能体快照的 SHA-256 摘要，须与 Revision 匹配。引用当前对象时省略。</p>
@@ -493,6 +832,12 @@ public class GetTestObjectResponseBody extends TeaModel {
         public GetTestObjectResponseBodyDataCapabilities capabilities;
 
         /**
+         * <p>所选目标有有效功能点时返回覆盖计数。</p>
+         */
+        @NameInMap("Coverage")
+        public GetTestObjectResponseBodyDataCoverage coverage;
+
+        /**
          * <p>对该条目内容或用途的说明。</p>
          * 
          * <strong>example:</strong>
@@ -518,10 +863,25 @@ public class GetTestObjectResponseBody extends TeaModel {
         public GetTestObjectResponseBodyDataExecutionTargetRef executionTargetRef;
 
         /**
+         * <p>对象功能目录的修订号。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        @NameInMap("FeatureCatalogRevision")
+        public Long featureCatalogRevision;
+
+        /**
          * <p>关联知识库中的文件或目录引用。</p>
          */
         @NameInMap("KnowledgeRefs")
         public java.util.List<GetTestObjectResponseBodyDataKnowledgeRefs> knowledgeRefs;
+
+        /**
+         * <p>所选目标最近一份调用者可见的终态报告。</p>
+         */
+        @NameInMap("LatestTest")
+        public GetTestObjectResponseBodyDataLatestTest latestTest;
 
         /**
          * <p>名称。</p>
@@ -550,12 +910,6 @@ public class GetTestObjectResponseBody extends TeaModel {
         @NameInMap("TestObjectRef")
         public GetTestObjectResponseBodyDataTestObjectRef testObjectRef;
 
-        /**
-         * <p>本次测试覆盖的功能或对象范围。</p>
-         */
-        @NameInMap("TestScope")
-        public java.util.Map<String, ?> testScope;
-
         public static GetTestObjectResponseBodyData build(java.util.Map<String, ?> map) throws Exception {
             GetTestObjectResponseBodyData self = new GetTestObjectResponseBodyData();
             return TeaModel.build(map, self);
@@ -575,6 +929,14 @@ public class GetTestObjectResponseBody extends TeaModel {
         }
         public GetTestObjectResponseBodyDataCapabilities getCapabilities() {
             return this.capabilities;
+        }
+
+        public GetTestObjectResponseBodyData setCoverage(GetTestObjectResponseBodyDataCoverage coverage) {
+            this.coverage = coverage;
+            return this;
+        }
+        public GetTestObjectResponseBodyDataCoverage getCoverage() {
+            return this.coverage;
         }
 
         public GetTestObjectResponseBodyData setDescription(String description) {
@@ -601,12 +963,28 @@ public class GetTestObjectResponseBody extends TeaModel {
             return this.executionTargetRef;
         }
 
+        public GetTestObjectResponseBodyData setFeatureCatalogRevision(Long featureCatalogRevision) {
+            this.featureCatalogRevision = featureCatalogRevision;
+            return this;
+        }
+        public Long getFeatureCatalogRevision() {
+            return this.featureCatalogRevision;
+        }
+
         public GetTestObjectResponseBodyData setKnowledgeRefs(java.util.List<GetTestObjectResponseBodyDataKnowledgeRefs> knowledgeRefs) {
             this.knowledgeRefs = knowledgeRefs;
             return this;
         }
         public java.util.List<GetTestObjectResponseBodyDataKnowledgeRefs> getKnowledgeRefs() {
             return this.knowledgeRefs;
+        }
+
+        public GetTestObjectResponseBodyData setLatestTest(GetTestObjectResponseBodyDataLatestTest latestTest) {
+            this.latestTest = latestTest;
+            return this;
+        }
+        public GetTestObjectResponseBodyDataLatestTest getLatestTest() {
+            return this.latestTest;
         }
 
         public GetTestObjectResponseBodyData setName(String name) {
@@ -631,14 +1009,6 @@ public class GetTestObjectResponseBody extends TeaModel {
         }
         public GetTestObjectResponseBodyDataTestObjectRef getTestObjectRef() {
             return this.testObjectRef;
-        }
-
-        public GetTestObjectResponseBodyData setTestScope(java.util.Map<String, ?> testScope) {
-            this.testScope = testScope;
-            return this;
-        }
-        public java.util.Map<String, ?> getTestScope() {
-            return this.testScope;
         }
 
     }

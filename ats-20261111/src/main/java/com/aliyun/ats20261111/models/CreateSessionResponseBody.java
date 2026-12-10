@@ -80,6 +80,15 @@ public class CreateSessionResponseBody extends TeaModel {
         public String lifecycleETag;
 
         /**
+         * <p>会话的新任务使用的模型档位。无法确定时省略。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>fast</p>
+         */
+        @NameInMap("ModelTier")
+        public String modelTier;
+
+        /**
          * <p>修订版本。</p>
          * <p>This parameter is required.</p>
          * 
@@ -98,6 +107,15 @@ public class CreateSessionResponseBody extends TeaModel {
          */
         @NameInMap("SessionId")
         public String sessionId;
+
+        /**
+         * <p>会话的新任务使用的思考选项。无法确定时省略。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>default</p>
+         */
+        @NameInMap("ThinkingOption")
+        public String thinkingOption;
 
         /**
          * <p>标题。</p>
@@ -156,6 +174,14 @@ public class CreateSessionResponseBody extends TeaModel {
             return this.lifecycleETag;
         }
 
+        public CreateSessionResponseBodyData setModelTier(String modelTier) {
+            this.modelTier = modelTier;
+            return this;
+        }
+        public String getModelTier() {
+            return this.modelTier;
+        }
+
         public CreateSessionResponseBodyData setRevision(Long revision) {
             this.revision = revision;
             return this;
@@ -170,6 +196,14 @@ public class CreateSessionResponseBody extends TeaModel {
         }
         public String getSessionId() {
             return this.sessionId;
+        }
+
+        public CreateSessionResponseBodyData setThinkingOption(String thinkingOption) {
+            this.thinkingOption = thinkingOption;
+            return this;
+        }
+        public String getThinkingOption() {
+            return this.thinkingOption;
         }
 
         public CreateSessionResponseBodyData setTitle(String title) {

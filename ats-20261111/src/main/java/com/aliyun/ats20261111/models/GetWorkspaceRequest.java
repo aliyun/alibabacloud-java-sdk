@@ -5,6 +5,15 @@ import com.aliyun.tea.*;
 
 public class GetWorkspaceRequest extends TeaModel {
     /**
+     * <p>是否向云端重新核验运行环境状态。</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
+    @NameInMap("RefreshRuntime")
+    public Boolean refreshRuntime;
+
+    /**
      * <p>工作空间 ID。使用目标工作空间的标识，可从 ListWorkspaces 的返回结果获取。</p>
      * <p>This parameter is required.</p>
      * 
@@ -17,6 +26,14 @@ public class GetWorkspaceRequest extends TeaModel {
     public static GetWorkspaceRequest build(java.util.Map<String, ?> map) throws Exception {
         GetWorkspaceRequest self = new GetWorkspaceRequest();
         return TeaModel.build(map, self);
+    }
+
+    public GetWorkspaceRequest setRefreshRuntime(Boolean refreshRuntime) {
+        this.refreshRuntime = refreshRuntime;
+        return this;
+    }
+    public Boolean getRefreshRuntime() {
+        return this.refreshRuntime;
     }
 
     public GetWorkspaceRequest setWorkspaceId(String workspaceId) {

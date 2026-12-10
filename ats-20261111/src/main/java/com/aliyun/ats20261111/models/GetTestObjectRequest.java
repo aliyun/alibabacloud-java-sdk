@@ -5,6 +5,15 @@ import com.aliyun.tea.*;
 
 public class GetTestObjectRequest extends TeaModel {
     /**
+     * <p>请求 current_object 所选目标类型的功能覆盖与最近可见终态测试摘要。</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
+    @NameInMap("IncludeOverviewMetrics")
+    public Boolean includeOverviewMetrics;
+
+    /**
      * <p>测试对象引用。可从 ListTestObjects 获取。查询当前对象时使用类型和 ID，引用智能体快照时同时提供版本和摘要。</p>
      * <p>This parameter is required.</p>
      */
@@ -24,6 +33,14 @@ public class GetTestObjectRequest extends TeaModel {
     public static GetTestObjectRequest build(java.util.Map<String, ?> map) throws Exception {
         GetTestObjectRequest self = new GetTestObjectRequest();
         return TeaModel.build(map, self);
+    }
+
+    public GetTestObjectRequest setIncludeOverviewMetrics(Boolean includeOverviewMetrics) {
+        this.includeOverviewMetrics = includeOverviewMetrics;
+        return this;
+    }
+    public Boolean getIncludeOverviewMetrics() {
+        return this.includeOverviewMetrics;
     }
 
     public GetTestObjectRequest setTestObjectRef(GetTestObjectRequestTestObjectRef testObjectRef) {

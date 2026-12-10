@@ -116,7 +116,7 @@ public class StartSessionRunRequest extends TeaModel {
         public String messageId;
 
         /**
-         * <p>用户的非空白问题，1–200000 个字符。</p>
+         * <p>用户的非空白问题，长度为 1–200000 个 UTF-16 码元。超长时返回 InvalidText。</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -252,6 +252,112 @@ public class StartSessionRunRequest extends TeaModel {
 
     }
 
+    public static class StartSessionRunRequestResourcesTestObjectRefsSelectionFeatureRevisions extends TeaModel {
+        /**
+         * <p>每个 FeatureRevisions 条目必填。填写要校验修订号的功能点 ID。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>124f1851-aa33-5046-9089-7cbf1149338e</p>
+         */
+        @NameInMap("FeatureId")
+        public String featureId;
+
+        /**
+         * <p>每个 FeatureRevisions 条目必填。填写预期的功能点修订号。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3</p>
+         */
+        @NameInMap("Revision")
+        public Long revision;
+
+        public static StartSessionRunRequestResourcesTestObjectRefsSelectionFeatureRevisions build(java.util.Map<String, ?> map) throws Exception {
+            StartSessionRunRequestResourcesTestObjectRefsSelectionFeatureRevisions self = new StartSessionRunRequestResourcesTestObjectRefsSelectionFeatureRevisions();
+            return TeaModel.build(map, self);
+        }
+
+        public StartSessionRunRequestResourcesTestObjectRefsSelectionFeatureRevisions setFeatureId(String featureId) {
+            this.featureId = featureId;
+            return this;
+        }
+        public String getFeatureId() {
+            return this.featureId;
+        }
+
+        public StartSessionRunRequestResourcesTestObjectRefsSelectionFeatureRevisions setRevision(Long revision) {
+            this.revision = revision;
+            return this;
+        }
+        public Long getRevision() {
+            return this.revision;
+        }
+
+    }
+
+    public static class StartSessionRunRequestResourcesTestObjectRefsSelection extends TeaModel {
+        /**
+         * <p>Mode 为 features 时使用。传入所选功能点的 ID 列表。</p>
+         */
+        @NameInMap("FeatureIds")
+        public java.util.List<String> featureIds;
+
+        @NameInMap("FeatureRevisions")
+        public java.util.List<StartSessionRunRequestResourcesTestObjectRefsSelectionFeatureRevisions> featureRevisions;
+
+        /**
+         * <p>提交 Selection 时必填。modules 按模块选择，features 按功能点选择。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>modules</p>
+         */
+        @NameInMap("Mode")
+        public String mode;
+
+        /**
+         * <p>Mode 为 modules 时使用。传入所选模块的 ID 列表。</p>
+         */
+        @NameInMap("ModuleIds")
+        public java.util.List<String> moduleIds;
+
+        public static StartSessionRunRequestResourcesTestObjectRefsSelection build(java.util.Map<String, ?> map) throws Exception {
+            StartSessionRunRequestResourcesTestObjectRefsSelection self = new StartSessionRunRequestResourcesTestObjectRefsSelection();
+            return TeaModel.build(map, self);
+        }
+
+        public StartSessionRunRequestResourcesTestObjectRefsSelection setFeatureIds(java.util.List<String> featureIds) {
+            this.featureIds = featureIds;
+            return this;
+        }
+        public java.util.List<String> getFeatureIds() {
+            return this.featureIds;
+        }
+
+        public StartSessionRunRequestResourcesTestObjectRefsSelection setFeatureRevisions(java.util.List<StartSessionRunRequestResourcesTestObjectRefsSelectionFeatureRevisions> featureRevisions) {
+            this.featureRevisions = featureRevisions;
+            return this;
+        }
+        public java.util.List<StartSessionRunRequestResourcesTestObjectRefsSelectionFeatureRevisions> getFeatureRevisions() {
+            return this.featureRevisions;
+        }
+
+        public StartSessionRunRequestResourcesTestObjectRefsSelection setMode(String mode) {
+            this.mode = mode;
+            return this;
+        }
+        public String getMode() {
+            return this.mode;
+        }
+
+        public StartSessionRunRequestResourcesTestObjectRefsSelection setModuleIds(java.util.List<String> moduleIds) {
+            this.moduleIds = moduleIds;
+            return this;
+        }
+        public java.util.List<String> getModuleIds() {
+            return this.moduleIds;
+        }
+
+    }
+
     public static class StartSessionRunRequestResourcesTestObjectRefs extends TeaModel {
         /**
          * <p>引用内容的摘要，用于核对所引用的版本。</p>
@@ -301,6 +407,12 @@ public class StartSessionRunRequest extends TeaModel {
         @NameInMap("Revision")
         public Long revision;
 
+        /**
+         * <p>为当前对象的新消息选择模块（含子模块）或功能，可提交预期功能修订。服务在受理时固定范围，执行仍需授权。</p>
+         */
+        @NameInMap("Selection")
+        public StartSessionRunRequestResourcesTestObjectRefsSelection selection;
+
         public static StartSessionRunRequestResourcesTestObjectRefs build(java.util.Map<String, ?> map) throws Exception {
             StartSessionRunRequestResourcesTestObjectRefs self = new StartSessionRunRequestResourcesTestObjectRefs();
             return TeaModel.build(map, self);
@@ -344,6 +456,14 @@ public class StartSessionRunRequest extends TeaModel {
         }
         public Long getRevision() {
             return this.revision;
+        }
+
+        public StartSessionRunRequestResourcesTestObjectRefs setSelection(StartSessionRunRequestResourcesTestObjectRefsSelection selection) {
+            this.selection = selection;
+            return this;
+        }
+        public StartSessionRunRequestResourcesTestObjectRefsSelection getSelection() {
+            return this.selection;
         }
 
     }

@@ -554,6 +554,15 @@ public class CreateWorkspaceResponseBody extends TeaModel {
         public String regionId;
 
         /**
+         * <p>工作空间运行环境的汇总状态。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>READY</p>
+         */
+        @NameInMap("RuntimeStatus")
+        public String runtimeStatus;
+
+        /**
          * <p>测试网络。</p>
          */
         @NameInMap("TestNetwork")
@@ -612,6 +621,14 @@ public class CreateWorkspaceResponseBody extends TeaModel {
         }
         public String getRegionId() {
             return this.regionId;
+        }
+
+        public CreateWorkspaceResponseBodyData setRuntimeStatus(String runtimeStatus) {
+            this.runtimeStatus = runtimeStatus;
+            return this;
+        }
+        public String getRuntimeStatus() {
+            return this.runtimeStatus;
         }
 
         public CreateWorkspaceResponseBodyData setTestNetwork(CreateWorkspaceResponseBodyDataTestNetwork testNetwork) {
