@@ -34,6 +34,11 @@ public class DescribeChatMessageRequest extends TeaModel {
     public String sessionId;
 
     /**
+     * <p>The name of the diagnostic skill used to process the current conversation.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>alibabacloud-analyticdb-mysql-copilot</p>
+     * 
      * <strong>if can be null:</strong>
      * <p>true</p>
      */

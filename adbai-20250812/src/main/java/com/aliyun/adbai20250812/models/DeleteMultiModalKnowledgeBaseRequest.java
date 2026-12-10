@@ -13,6 +13,12 @@ public class DeleteMultiModalKnowledgeBaseRequest extends TeaModel {
     @NameInMap("DBClusterId")
     public String DBClusterId;
 
+    /**
+     * <p>The name of the AnalyticDB for MySQL multimodal knowledge base to delete.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>crxe_lk21uonr9wvc5r8z</p>
+     */
     @NameInMap("MmkbName")
     public String mmkbName;
 

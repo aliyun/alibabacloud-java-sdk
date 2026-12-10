@@ -8,6 +8,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "ADBAI";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "regional";
         this.checkConfig(config);
         this._endpoint = this.getEndpoint("adbai", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -90,7 +93,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the actual resource amount corresponding to the backend of the instance ontology count.</p>
+     * <p>Used to view the actual resource volume corresponding to the backend of the instance device count.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates an embodied intelligence multimodal data platform.</p>
@@ -118,6 +121,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.deviceCount)) {
             query.put("DeviceCount", request.deviceCount);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.enableLakeCache)) {
+            query.put("EnableLakeCache", request.enableLakeCache);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.lakeCacheCapacityTB)) {
+            query.put("LakeCacheCapacityTB", request.lakeCacheCapacityTB);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.platformName)) {
@@ -159,7 +170,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the actual resource amount corresponding to the backend of the instance ontology count.</p>
+     * <p>Used to view the actual resource volume corresponding to the backend of the instance device count.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates an embodied intelligence multimodal data platform.</p>
@@ -368,10 +379,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Deletes an ADB multimodal knowledge base.</p>
+     * <p>Deletes an AnalyticDB for MySQL multimodal knowledge base.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes an ADB multimodal knowledge base.</p>
+     * <p>Deletes an AnalyticDB for MySQL multimodal knowledge base.</p>
      * 
      * @param request DeleteMultiModalKnowledgeBaseRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -411,10 +422,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Deletes an ADB multimodal knowledge base.</p>
+     * <p>Deletes an AnalyticDB for MySQL multimodal knowledge base.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes an ADB multimodal knowledge base.</p>
+     * <p>Deletes an AnalyticDB for MySQL multimodal knowledge base.</p>
      * 
      * @param request DeleteMultiModalKnowledgeBaseRequest
      * @return DeleteMultiModalKnowledgeBaseResponse
@@ -550,7 +561,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries embodied intelligence multimodal data platforms.</p>
+     * <p>Queries the embodied AI multimodal data platform.</p>
      * 
      * @param request DescribeEmbodiedAIPlatformsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -618,7 +629,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries embodied intelligence multimodal data platforms.</p>
+     * <p>Queries the embodied AI multimodal data platform.</p>
      * 
      * @param request DescribeEmbodiedAIPlatformsRequest
      * @return DescribeEmbodiedAIPlatformsResponse

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateEmbodiedAIPlatformRequest extends TeaModel {
     /**
-     * <p>The instance cluster ID.</p>
+     * <p>The cluster ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class CreateEmbodiedAIPlatformRequest extends TeaModel {
     public String DBClusterId;
 
     /**
-     * <p>The device count.</p>
+     * <p>The number of embodied devices.</p>
      * 
      * <strong>example:</strong>
      * <p>3</p>
@@ -24,9 +24,27 @@ public class CreateEmbodiedAIPlatformRequest extends TeaModel {
     public Integer deviceCount;
 
     /**
+     * <p>Specifies whether to enable LakeCache acceleration.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
+    @NameInMap("EnableLakeCache")
+    public Boolean enableLakeCache;
+
+    /**
+     * <p>The cluster capacity when LakeCache acceleration is enabled.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>8</p>
+     */
+    @NameInMap("LakeCacheCapacityTB")
+    public Long lakeCacheCapacityTB;
+
+    /**
      * <p>The name of the embodied intelligence multimodal data platform.</p>
      * <blockquote>
-     * <p>The name can contain lowercase letters, digits, and underscores. It must start with a letter and end with a letter or digit. The name can be up to 16 characters in length.</p>
+     * <p>It must consist of lowercase letters, digits, and underscores. It must start with a letter and end with a letter or digit. It can be up to 16 characters in length.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -91,6 +109,22 @@ public class CreateEmbodiedAIPlatformRequest extends TeaModel {
         return this.deviceCount;
     }
 
+    public CreateEmbodiedAIPlatformRequest setEnableLakeCache(Boolean enableLakeCache) {
+        this.enableLakeCache = enableLakeCache;
+        return this;
+    }
+    public Boolean getEnableLakeCache() {
+        return this.enableLakeCache;
+    }
+
+    public CreateEmbodiedAIPlatformRequest setLakeCacheCapacityTB(Long lakeCacheCapacityTB) {
+        this.lakeCacheCapacityTB = lakeCacheCapacityTB;
+        return this;
+    }
+    public Long getLakeCacheCapacityTB() {
+        return this.lakeCacheCapacityTB;
+    }
+
     public CreateEmbodiedAIPlatformRequest setPlatformName(String platformName) {
         this.platformName = platformName;
         return this;
@@ -142,7 +176,7 @@ public class CreateEmbodiedAIPlatformRequest extends TeaModel {
         public String allocateUnit;
 
         /**
-         * <p>The worker group name.</p>
+         * <p>The name of the worker group.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -187,7 +221,7 @@ public class CreateEmbodiedAIPlatformRequest extends TeaModel {
         public String workerSpecName;
 
         /**
-         * <p>The worker node resource type.</p>
+         * <p>The resource type of the worker node.</p>
          * 
          * <strong>example:</strong>
          * <p>CPU</p>
@@ -260,11 +294,11 @@ public class CreateEmbodiedAIPlatformRequest extends TeaModel {
 
     public static class CreateEmbodiedAIPlatformRequestRayConfig extends TeaModel {
         /**
-         * <p>The Ray cluster type. Valid values:</p>
+         * <p>The type of the Ray cluster. Valid values:</p>
          * <ul>
-         * <li><p>BASIC: basic type, non-high-availability.</p>
+         * <li><p>BASIC: Basic type, non-high-availability.</p>
          * </li>
-         * <li><p>HIGH_AVAILABILITY: high-availability type.</p>
+         * <li><p>HIGH_AVAILABILITY: High-availability type.</p>
          * </li>
          * </ul>
          * 
@@ -284,7 +318,7 @@ public class CreateEmbodiedAIPlatformRequest extends TeaModel {
         public String headSpec;
 
         /**
-         * <p>The list of Ray worker group configurations.</p>
+         * <p>The list of Ray worker group configuration information.</p>
          */
         @NameInMap("WorkerGroups")
         public java.util.List<CreateEmbodiedAIPlatformRequestRayConfigWorkerGroups> workerGroups;
@@ -331,7 +365,7 @@ public class CreateEmbodiedAIPlatformRequest extends TeaModel {
         public String allocateUnit;
 
         /**
-         * <p>The number of GPU cards.</p>
+         * <p>The number of GPUs.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -381,7 +415,7 @@ public class CreateEmbodiedAIPlatformRequest extends TeaModel {
 
     public static class CreateEmbodiedAIPlatformRequestRayTrainConfigTerminalConfigAcrConfig extends TeaModel {
         /**
-         * <p>The image repository instance ID.</p>
+         * <p>The instance ID of the image repository.</p>
          * 
          * <strong>example:</strong>
          * <p>cri-***</p>
@@ -390,13 +424,13 @@ public class CreateEmbodiedAIPlatformRequest extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>The namespace list.</p>
+         * <p>The list of namespaces.</p>
          */
         @NameInMap("Namespaces")
         public java.util.List<String> namespaces;
 
         /**
-         * <p>The image repository instance address.</p>
+         * <p>The address of the image repository instance.</p>
          * 
          * <strong>example:</strong>
          * <p>example-vpc.example-region.cr.aliyuncs.com</p>
@@ -460,12 +494,15 @@ public class CreateEmbodiedAIPlatformRequest extends TeaModel {
     public static class CreateEmbodiedAIPlatformRequestRayTrainConfig extends TeaModel {
         /**
          * <p>The number of CPU ACUs to purchase.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         @NameInMap("CpuAcu")
         public Long cpuAcu;
 
         /**
-         * <p>The list of GPU model types to purchase.</p>
+         * <p>The list of GPU models to purchase.</p>
          */
         @NameInMap("GpuSpecs")
         public java.util.List<CreateEmbodiedAIPlatformRequestRayTrainConfigGpuSpecs> gpuSpecs;
