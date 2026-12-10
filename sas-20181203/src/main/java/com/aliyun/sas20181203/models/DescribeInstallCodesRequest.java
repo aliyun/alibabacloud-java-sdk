@@ -7,7 +7,7 @@ public class DescribeInstallCodesRequest extends TeaModel {
     /**
      * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
      * <blockquote>
-     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

@@ -9,7 +9,7 @@ public class GetAssetsPropertyItemRequest extends TeaModel {
      * <ul>
      * <li><strong>lkm</strong>: kernel module</li>
      * <li><strong>autorun</strong>: startup item</li>
-     * <li><strong>web_server</strong>: website.</li>
+     * <li><strong>web_server</strong>: website</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -29,10 +29,10 @@ public class GetAssetsPropertyItemRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>Specifies whether to forcefully refresh the data to be queried. Valid values:</p>
+     * <p>Specifies whether to forcibly refresh the data to be queried. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: Forcefully refresh.</li>
-     * <li><strong>false</strong>: Do not forcefully refresh.</li>
+     * <li><strong>true</strong>: Forcibly refreshes the data.</li>
+     * <li><strong>false</strong>: Does not forcibly refresh the data.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -42,9 +42,9 @@ public class GetAssetsPropertyItemRequest extends TeaModel {
     public Boolean forceFlush;
 
     /**
-     * <p>The language type for the request and response messages. Default value: <strong>zh</strong>. Valid values:</p>
+     * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
      * <ul>
-     * <li>zh: Chinese</li>
+     * <li>zh: Chinese.</li>
      * <li>en: English.</li>
      * </ul>
      * 
@@ -55,9 +55,9 @@ public class GetAssetsPropertyItemRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The maximum number of entries to return on each page when using paging. Default value: 20. If the PageSize parameter is left empty, 20 entries are returned by default.</p>
+     * <p>The maximum number of entries to return per page during paging in a paged query. The default number of entries per page is 20. If the PageSize parameter is left empty, 20 entries are returned by default.</p>
      * <blockquote>
-     * <p>Do not leave PageSize empty.</p>
+     * <p>We recommend that you specify a value for PageSize.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -67,14 +67,26 @@ public class GetAssetsPropertyItemRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The content to query. Specify different query content based on the value of <strong>SearchItem</strong>:</p>
+     * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
+
+    /**
+     * <p>The content to query. You must enter different query content based on the value of <strong>SearchItem</strong>:</p>
      * <ul>
-     * <li>If <strong>SearchItem</strong> is set to <strong>domain</strong>, enter the domain name of the Asset Fingerprints entry.</li>
-     * <li>If <strong>SearchItem</strong> is set to <strong>module_name</strong>, enter the module name of the Asset Fingerprints entry.</li>
-     * <li>If <strong>SearchItem</strong> is set to <strong>path</strong>, enter the startup item path of the Asset Fingerprints entry.</li>
+     * <li>If <strong>SearchItem</strong> is set to <strong>domain</strong>, enter the domain name of the Asset Fingerprints.</li>
+     * <li>If <strong>SearchItem</strong> is set to <strong>module_name</strong>, enter the module name of the Asset Fingerprints.</li>
+     * <li>If <strong>SearchItem</strong> is set to <strong>path</strong>, enter the path of the startup item for the Asset Fingerprints.</li>
      * </ul>
      * <blockquote>
-     * <p>The <strong>SearchItem</strong> and <strong>SearchInfo</strong> parameters must be used together. Both parameters must be set at the same time for the query to take effect. Setting only one parameter does not take effect. You can use these parameters to query all data of a specific Asset Fingerprints entry by name.</p>
+     * <p>You must use <strong>SearchItem</strong> and <strong>SearchInfo</strong> together. By specifying both parameters at the same time (Settings for only one parameter is invalid), you can view all data of the Asset Fingerprints with the specified name.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -84,19 +96,19 @@ public class GetAssetsPropertyItemRequest extends TeaModel {
     public String searchInfo;
 
     /**
-     * <p>The type of query condition. Set different aggregation search conditions based on the <strong>Biz</strong> parameter. Valid values:</p>
+     * <p>The Settings for the conditional search type. You can specify different aggregation search conditions based on the <strong>Biz</strong> parameter. Valid values:</p>
      * <ul>
-     * <li>If <strong>Biz</strong> is set to <strong>web_server</strong>, the following search conditions are supported for <strong>SearchItem</strong>:<ul>
+     * <li>If <strong>Biz</strong> is set to <strong>web_server</strong>, <strong>SearchItem</strong> supports the following search conditions:<ul>
      * <li><strong>domain</strong>: domain name</li>
      * </ul>
      * </li>
-     * <li>If <strong>Biz</strong> is set to <strong>lkm</strong>, the following search conditions are supported for <strong>SearchItem</strong>:<ul>
+     * <li>If <strong>Biz</strong> is set to <strong>lkm</strong>, <strong>SearchItem</strong> supports the following search conditions:<ul>
      * <li><strong>module_name</strong>: module name</li>
      * </ul>
      * </li>
-     * <li>If <strong>Biz</strong> is set to <strong>autorun</strong>, the following search conditions are supported for <strong>SearchItem</strong>:<ul>
-     * <li><strong>path</strong>: startup item path<blockquote>
-     * <p>The <strong>SearchItem</strong> and <strong>SearchInfo</strong> parameters must be used together. Both parameters must be set at the same time for the query to take effect. Setting only one parameter does not take effect. You can use these parameters to query all data of a specific Asset Fingerprints entry by name.</p>
+     * <li>If <strong>Biz</strong> is set to <strong>autorun</strong>, <strong>SearchItem</strong> supports the following search conditions:<ul>
+     * <li><strong>path</strong>: path of the startup item<blockquote>
+     * <p>You must use <strong>SearchItem</strong> and <strong>SearchInfo</strong> together. By specifying both parameters at the same time (Settings for only one parameter is invalid), you can view all data of the Asset Fingerprints with the specified name.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -152,6 +164,14 @@ public class GetAssetsPropertyItemRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public GetAssetsPropertyItemRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     public GetAssetsPropertyItemRequest setSearchInfo(String searchInfo) {

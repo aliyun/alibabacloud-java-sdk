@@ -19774,12 +19774,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation queries the installation commands for manually installing the Security Center agent on a server. The query result includes the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.</p>
-     * <h3>QPS limits</h3>
-     * <p>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.</p>
+     * <p>This operation queries the installation commands for manually installing the Security Center agent on a server. The query results include the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.</p>
+     * <h3>QPS limit</h3>
+     * <p>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the installation commands for manually installing the Security Center agent.</p>
+     * <p>Queries the list of installation commands for manually installing the Security Center agent.</p>
      * 
      * @param request DescribeInstallCodesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -19811,12 +19811,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation queries the installation commands for manually installing the Security Center agent on a server. The query result includes the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.</p>
-     * <h3>QPS limits</h3>
-     * <p>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.</p>
+     * <p>This operation queries the installation commands for manually installing the Security Center agent on a server. The query results include the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.</p>
+     * <h3>QPS limit</h3>
+     * <p>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the installation commands for manually installing the Security Center agent.</p>
+     * <p>Queries the list of installation commands for manually installing the Security Center agent.</p>
      * 
      * @param request DescribeInstallCodesRequest
      * @return DescribeInstallCodesResponse
@@ -21754,7 +21754,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Query details of asset fingerprint software collection</p>
+     * <p>Queries the details of a specific software asset in the software list.</p>
      * 
      * @param request DescribePropertySoftwareDetailRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -21799,6 +21799,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("Remark", request.remark);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.softwareVersion)) {
             query.put("SoftwareVersion", request.softwareVersion);
         }
@@ -21830,7 +21834,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Query details of asset fingerprint software collection</p>
+     * <p>Queries the details of a specific software asset in the software list.</p>
      * 
      * @param request DescribePropertySoftwareDetailRequest
      * @return DescribePropertySoftwareDetailResponse
@@ -21842,7 +21846,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries information about all software assets.</p>
+     * <p>Retrieves the list of all software.</p>
      * 
      * @param request DescribePropertySoftwareItemRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -21867,6 +21871,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("PageSize", request.pageSize);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
         ));
@@ -21886,7 +21894,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries information about all software assets.</p>
+     * <p>Retrieves the list of all software.</p>
      * 
      * @param request DescribePropertySoftwareItemRequest
      * @return DescribePropertySoftwareItemResponse
@@ -30312,7 +30320,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of asset fingerprints for startup items, kernel modules, or web servers.</p>
+     * <p>Queries the details of startup items, kernel modules, or websites in Asset Fingerprints.</p>
      * 
      * @param request GetAssetsPropertyDetailRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -30349,6 +30357,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("Remark", request.remark);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.searchCriteriaList)) {
             query.put("SearchCriteriaList", request.searchCriteriaList);
         }
@@ -30380,7 +30392,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of asset fingerprints for startup items, kernel modules, or web servers.</p>
+     * <p>Queries the details of startup items, kernel modules, or websites in Asset Fingerprints.</p>
      * 
      * @param request GetAssetsPropertyDetailRequest
      * @return GetAssetsPropertyDetailResponse
@@ -30392,7 +30404,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the aggregated list of Asset Fingerprints for startup items, kernel modules, or websites.</p>
+     * <p>Queries the aggregated list of asset fingerprints for startup items, kernel modules, or websites.</p>
      * 
      * @param request GetAssetsPropertyItemRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -30419,6 +30431,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
             query.put("PageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.searchInfo)) {
@@ -30448,7 +30464,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the aggregated list of Asset Fingerprints for startup items, kernel modules, or websites.</p>
+     * <p>Queries the aggregated list of asset fingerprints for startup items, kernel modules, or websites.</p>
      * 
      * @param request GetAssetsPropertyItemRequest
      * @return GetAssetsPropertyItemResponse

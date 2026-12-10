@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribePropertySoftwareItemRequest extends TeaModel {
     /**
-     * <p>The number of the page to return.</p>
+     * <p>Specifies the current page number of the returned results.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class DescribePropertySoftwareItemRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>Specifies whether to forcefully refresh the data that you want to query.</p>
+     * <p>Specifies whether to forcibly refresh the data to query.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -23,7 +23,7 @@ public class DescribePropertySoftwareItemRequest extends TeaModel {
     public Boolean forceFlush;
 
     /**
-     * <p>The name of the software that you want to query.</p>
+     * <p>Specifies the name of the software to query.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -32,13 +32,25 @@ public class DescribePropertySoftwareItemRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The number of entries to return on each page.</p>
+     * <p>Specifies the number of entries to return on each page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
      */
     @NameInMap("PageSize")
     public Integer pageSize;
+
+    /**
+     * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</p>
+     * <blockquote>
+     * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+     * </blockquote>
+     * 
+     * <strong>example:</strong>
+     * <p>127608589417****</p>
+     */
+    @NameInMap("ResourceDirectoryAccountId")
+    public Long resourceDirectoryAccountId;
 
     public static DescribePropertySoftwareItemRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribePropertySoftwareItemRequest self = new DescribePropertySoftwareItemRequest();
@@ -75,6 +87,14 @@ public class DescribePropertySoftwareItemRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public DescribePropertySoftwareItemRequest setResourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+        this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+        return this;
+    }
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
 }

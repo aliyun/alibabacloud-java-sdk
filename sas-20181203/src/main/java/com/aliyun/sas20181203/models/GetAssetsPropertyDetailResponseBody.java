@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetAssetsPropertyDetailResponseBody extends TeaModel {
     /**
-     * <p>The paging information displayed during a paging query.</p>
+     * <p>The information displayed on the page during a paging query.</p>
      */
     @NameInMap("PageInfo")
     public GetAssetsPropertyDetailResponseBodyPageInfo pageInfo;
@@ -65,7 +65,7 @@ public class GetAssetsPropertyDetailResponseBody extends TeaModel {
         public Integer count;
 
         /**
-         * <p>The page number of the current page during a paging query.</p>
+         * <p>The current page number during a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -83,7 +83,7 @@ public class GetAssetsPropertyDetailResponseBody extends TeaModel {
         public String nextToken;
 
         /**
-         * <p>The number of Asset Fingerprints details displayed per page during a paging query.</p>
+         * <p>The number of Asset Fingerprints details displayed on each page during a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -167,7 +167,7 @@ public class GetAssetsPropertyDetailResponseBody extends TeaModel {
         public String containerName;
 
         /**
-         * <p>The UNIX timestamp of the latest scan for the Asset Fingerprints. Unit: milliseconds.</p>
+         * <p>The UNIX timestamp of the latest scan for Asset Fingerprints. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1649149566000</p>
@@ -197,7 +197,7 @@ public class GetAssetsPropertyDetailResponseBody extends TeaModel {
         public String domain;
 
         /**
-         * <p>The endpoint URL of the large language model service.</p>
+         * <p>The endpoint URL for the large language model service request.</p>
          * 
          * <strong>example:</strong>
          * <p>dashscope.aliyuncs.com</p>
@@ -206,7 +206,7 @@ public class GetAssetsPropertyDetailResponseBody extends TeaModel {
         public String endPoint;
 
         /**
-         * <p>The file path used to request the large language model service.</p>
+         * <p>The file path for requesting the large language model service.</p>
          * 
          * <strong>example:</strong>
          * <p>/root/llm.py</p>
@@ -311,7 +311,7 @@ public class GetAssetsPropertyDetailResponseBody extends TeaModel {
         public String listenProtocol;
 
         /**
-         * <p>The name of the MCP.</p>
+         * <p>The MCP name.</p>
          * 
          * <strong>example:</strong>
          * <p>@modelcontextprotocol/server-github</p>
@@ -498,7 +498,7 @@ public class GetAssetsPropertyDetailResponseBody extends TeaModel {
         public String transportName;
 
         /**
-         * <p>The number of dependencies for the kernel module.</p>
+         * <p>The number of dependencies of the kernel module.</p>
          * <blockquote>
          * <p>This parameter is returned only when <strong>Biz</strong> is set to <strong>lkm</strong>.</p>
          * </blockquote>

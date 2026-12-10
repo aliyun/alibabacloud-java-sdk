@@ -7,8 +7,8 @@ public class ModifyClientUserDefineRuleRequest extends TeaModel {
     /**
      * <p>The operation type. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: Add to the allowlist.</li>
-     * <li><strong>1</strong>: Add to the blocklist.</li>
+     * <li><strong>0</strong>: Adds to the whitelist.</li>
+     * <li><strong>1</strong>: Adds to the blacklist.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -28,7 +28,7 @@ public class ModifyClientUserDefineRuleRequest extends TeaModel {
     public String cmdline;
 
     /**
-     * <p>The traffic direction for common IP rules (Type 9). in indicates inbound traffic, and out indicates outbound traffic.</p>
+     * <p>The traffic direction for common IP rules (Type 9). in indicates the inbound direction, and out indicates the outbound direction.</p>
      * 
      * <strong>example:</strong>
      * <p>out</p>
@@ -66,7 +66,7 @@ public class ModifyClientUserDefineRuleRequest extends TeaModel {
     /**
      * <p>The ID of the custom rule.</p>
      * <blockquote>
-     * <p>You can call the <a href="~~ListClientUserDefineRules~~">ListClientUserDefineRules</a> operation to retrieve this parameter.</p>
+     * <p>You can call the <a href="~~ListClientUserDefineRules~~">ListClientUserDefineRules</a> operation to retrieve the value of this parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -88,7 +88,7 @@ public class ModifyClientUserDefineRuleRequest extends TeaModel {
     /**
      * <p>The rule name.</p>
      * <blockquote>
-     * <p>Note: If the name length exceeds the limit, the operation returns UserDefineRuleNameTooLong (HTTP 400) with the error message &quot;The custom rule name is too long.&quot;</p>
+     * <p>Note: If the name length exceeds the limit, the operation returns UserDefineRuleNameTooLong (HTTP 400) with the error message &quot;The name of the custom rule is too long.&quot;</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -125,11 +125,11 @@ public class ModifyClientUserDefineRuleRequest extends TeaModel {
     public String parentProcPath;
 
     /**
-     * <p>The operating system type. Valid values:</p>
+     * <p>The operating system to which the rule applies. Specify the platform based on the rule type (Type). Valid values:</p>
      * <ul>
-     * <li><strong>windows</strong>: Windows.</li>
-     * <li><strong>linux</strong>: Linux.</li>
-     * <li><strong>all</strong>: All.</li>
+     * <li><strong>linux</strong>: Linux operating system. Supported rule types are 2, 3, 4, 6, 7, 8, and 9.</li>
+     * <li><strong>windows</strong>: Windows operating system. Supported rule types are 2, 3, 4, 5, 6, 7, 8, and 9.</li>
+     * <li><strong>all</strong>: All operating systems. Supported rule types are 1 and 10.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -196,9 +196,9 @@ public class ModifyClientUserDefineRuleRequest extends TeaModel {
      * <li><strong>4</strong>: File read and write.</li>
      * <li><strong>5</strong>: Registry operation.</li>
      * <li><strong>6</strong>: Dynamic-link library loading.</li>
-     * <li><strong>7</strong>: File rename.</li>
+     * <li><strong>7</strong>: File renaming.</li>
      * </ul>
-     * <p>This parameter is required. If it is not provided, the service returns InvalidUserDefineRuleType (HTTP 400) with the error message &quot;Invalid Type value.&quot;</p>
+     * <p>This parameter is required. If you do not specify this parameter, the service returns InvalidUserDefineRuleType (HTTP 400) with the error message Invalid Type value.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
