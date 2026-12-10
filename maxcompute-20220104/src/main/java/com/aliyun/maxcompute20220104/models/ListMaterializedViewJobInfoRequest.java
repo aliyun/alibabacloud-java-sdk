@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListMaterializedViewJobInfoRequest extends TeaModel {
     /**
-     * <p>The start date for job statistics, inclusive. If omitted, the query starts from 5 days before the current date. The format is yyyyMMdd.</p>
+     * <p>The start date for job statistics, including the current day. If this parameter is omitted, the query starts from 5 days before the current date. The format is yyyyMMdd.</p>
      * 
      * <strong>example:</strong>
      * <p>20261120</p>

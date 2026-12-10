@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAutoMvProjectsRequest extends TeaModel {
     /**
-     * <p>The pagination cursor. Use the marker returned from the previous page. You can omit this parameter for the first query.</p>
+     * <p>The pagination cursor. Use the marker returned from the previous page. Omit this parameter for the first query.</p>
      * 
      * <strong>example:</strong>
      * <p>example_next_marker</p>
@@ -14,7 +14,7 @@ public class ListAutoMvProjectsRequest extends TeaModel {
     public String marker;
 
     /**
-     * <p>The maximum number of projects to return on a single page. The value must be a positive integer. Default value: 10.</p>
+     * <p>The maximum number of projects to return per page. The value must be a positive integer. Default value: 10.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -23,7 +23,7 @@ public class ListAutoMvProjectsRequest extends TeaModel {
     public Integer maxItem;
 
     /**
-     * <p>The project name prefix.</p>
+     * <p>The prefix of the project name.</p>
      * 
      * <strong>example:</strong>
      * <p>example</p>

@@ -11,7 +11,7 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
     public ListAllTenantRolesResponseBodyData data;
 
     /**
-     * <p>The unique identifier of the API request. Provide this identifier when you troubleshoot API call issues.</p>
+     * <p>The unique ID of the API request. You can provide this ID to troubleshoot API call issues.</p>
      * 
      * <strong>example:</strong>
      * <p>0be3e0aa16667684362147582e038f</p>
@@ -45,6 +45,7 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
          * <p><strong>[Deprecated]</strong> Do not rely on this field. This API operation does not populate this field.</p>
          */
         @NameInMap("actions")
+        @Deprecated
         public java.util.List<String> actions;
 
         /**
@@ -54,6 +55,7 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
          * <p>null</p>
          */
         @NameInMap("name")
+        @Deprecated
         public String name;
 
         public static ListAllTenantRolesResponseBodyDataRolesAclFunction build(java.util.Map<String, ?> map) throws Exception {
@@ -61,6 +63,7 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
             return TeaModel.build(map, self);
         }
 
+        @Deprecated
         public ListAllTenantRolesResponseBodyDataRolesAclFunction setActions(java.util.List<String> actions) {
             this.actions = actions;
             return this;
@@ -69,6 +72,7 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
             return this.actions;
         }
 
+        @Deprecated
         public ListAllTenantRolesResponseBodyDataRolesAclFunction setName(String name) {
             this.name = name;
             return this;
@@ -84,6 +88,7 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
          * <p><strong>[Deprecated]</strong> Do not rely on this field. This API operation does not populate this field.</p>
          */
         @NameInMap("actions")
+        @Deprecated
         public java.util.List<String> actions;
 
         /**
@@ -93,6 +98,7 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
          * <p>null</p>
          */
         @NameInMap("name")
+        @Deprecated
         public String name;
 
         public static ListAllTenantRolesResponseBodyDataRolesAclInstance build(java.util.Map<String, ?> map) throws Exception {
@@ -100,6 +106,7 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
             return TeaModel.build(map, self);
         }
 
+        @Deprecated
         public ListAllTenantRolesResponseBodyDataRolesAclInstance setActions(java.util.List<String> actions) {
             this.actions = actions;
             return this;
@@ -108,6 +115,7 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
             return this.actions;
         }
 
+        @Deprecated
         public ListAllTenantRolesResponseBodyDataRolesAclInstance setName(String name) {
             this.name = name;
             return this;
@@ -123,6 +131,7 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
          * <p><strong>[Deprecated]</strong> Do not rely on this field. This API operation does not populate this field.</p>
          */
         @NameInMap("actions")
+        @Deprecated
         public java.util.List<String> actions;
 
         /**
@@ -132,6 +141,7 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
          * <p>null</p>
          */
         @NameInMap("name")
+        @Deprecated
         public String name;
 
         public static ListAllTenantRolesResponseBodyDataRolesAclPackage build(java.util.Map<String, ?> map) throws Exception {
@@ -139,6 +149,7 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
             return TeaModel.build(map, self);
         }
 
+        @Deprecated
         public ListAllTenantRolesResponseBodyDataRolesAclPackage setActions(java.util.List<String> actions) {
             this.actions = actions;
             return this;
@@ -147,6 +158,7 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
             return this.actions;
         }
 
+        @Deprecated
         public ListAllTenantRolesResponseBodyDataRolesAclPackage setName(String name) {
             this.name = name;
             return this;
@@ -162,6 +174,7 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
          * <p><strong>[Deprecated]</strong> Do not rely on this field. This API operation does not populate this field.</p>
          */
         @NameInMap("actions")
+        @Deprecated
         public java.util.List<String> actions;
 
         /**
@@ -171,6 +184,7 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
          * <p>null</p>
          */
         @NameInMap("name")
+        @Deprecated
         public String name;
 
         public static ListAllTenantRolesResponseBodyDataRolesAclProject build(java.util.Map<String, ?> map) throws Exception {
@@ -178,6 +192,7 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
             return TeaModel.build(map, self);
         }
 
+        @Deprecated
         public ListAllTenantRolesResponseBodyDataRolesAclProject setActions(java.util.List<String> actions) {
             this.actions = actions;
             return this;
@@ -186,6 +201,7 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
             return this.actions;
         }
 
+        @Deprecated
         public ListAllTenantRolesResponseBodyDataRolesAclProject setName(String name) {
             this.name = name;
             return this;
@@ -201,6 +217,7 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
          * <p><strong>[Deprecated]</strong> Do not rely on this field. This API operation does not populate this field.</p>
          */
         @NameInMap("actions")
+        @Deprecated
         public java.util.List<String> actions;
 
         /**
@@ -210,6 +227,7 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
          * <p>null</p>
          */
         @NameInMap("name")
+        @Deprecated
         public String name;
 
         public static ListAllTenantRolesResponseBodyDataRolesAclResource build(java.util.Map<String, ?> map) throws Exception {
@@ -217,6 +235,7 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
             return TeaModel.build(map, self);
         }
 
+        @Deprecated
         public ListAllTenantRolesResponseBodyDataRolesAclResource setActions(java.util.List<String> actions) {
             this.actions = actions;
             return this;
@@ -225,6 +244,7 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
             return this.actions;
         }
 
+        @Deprecated
         public ListAllTenantRolesResponseBodyDataRolesAclResource setName(String name) {
             this.name = name;
             return this;
@@ -240,6 +260,7 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
          * <p><strong>[Deprecated]</strong> Do not rely on this field. This API operation does not populate this field.</p>
          */
         @NameInMap("actions")
+        @Deprecated
         public java.util.List<String> actions;
 
         /**
@@ -249,6 +270,7 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
          * <p>null</p>
          */
         @NameInMap("name")
+        @Deprecated
         public String name;
 
         public static ListAllTenantRolesResponseBodyDataRolesAclTable build(java.util.Map<String, ?> map) throws Exception {
@@ -256,6 +278,7 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
             return TeaModel.build(map, self);
         }
 
+        @Deprecated
         public ListAllTenantRolesResponseBodyDataRolesAclTable setActions(java.util.List<String> actions) {
             this.actions = actions;
             return this;
@@ -264,6 +287,7 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
             return this.actions;
         }
 
+        @Deprecated
         public ListAllTenantRolesResponseBodyDataRolesAclTable setName(String name) {
             this.name = name;
             return this;
@@ -279,36 +303,42 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
          * <p><strong>[Deprecated]</strong> Do not rely on this field. This API operation does not populate this field.</p>
          */
         @NameInMap("function")
+        @Deprecated
         public java.util.List<ListAllTenantRolesResponseBodyDataRolesAclFunction> function;
 
         /**
          * <p><strong>[Deprecated]</strong> Do not rely on this field. This API operation does not populate this field.</p>
          */
         @NameInMap("instance")
+        @Deprecated
         public java.util.List<ListAllTenantRolesResponseBodyDataRolesAclInstance> instance;
 
         /**
          * <p><strong>[Deprecated]</strong> Do not rely on this field. This API operation does not populate this field.</p>
          */
         @NameInMap("package")
+        @Deprecated
         public java.util.List<ListAllTenantRolesResponseBodyDataRolesAclPackage> _package;
 
         /**
          * <p><strong>[Deprecated]</strong> Do not rely on this field. This API operation does not populate this field.</p>
          */
         @NameInMap("project")
+        @Deprecated
         public java.util.List<ListAllTenantRolesResponseBodyDataRolesAclProject> project;
 
         /**
          * <p><strong>[Deprecated]</strong> Do not rely on this field. This API operation does not populate this field.</p>
          */
         @NameInMap("resource")
+        @Deprecated
         public java.util.List<ListAllTenantRolesResponseBodyDataRolesAclResource> resource;
 
         /**
          * <p><strong>[Deprecated]</strong> Do not rely on this field. This API operation does not populate this field.</p>
          */
         @NameInMap("table")
+        @Deprecated
         public java.util.List<ListAllTenantRolesResponseBodyDataRolesAclTable> table;
 
         public static ListAllTenantRolesResponseBodyDataRolesAcl build(java.util.Map<String, ?> map) throws Exception {
@@ -316,6 +346,7 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
             return TeaModel.build(map, self);
         }
 
+        @Deprecated
         public ListAllTenantRolesResponseBodyDataRolesAcl setFunction(java.util.List<ListAllTenantRolesResponseBodyDataRolesAclFunction> function) {
             this.function = function;
             return this;
@@ -324,6 +355,7 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
             return this.function;
         }
 
+        @Deprecated
         public ListAllTenantRolesResponseBodyDataRolesAcl setInstance(java.util.List<ListAllTenantRolesResponseBodyDataRolesAclInstance> instance) {
             this.instance = instance;
             return this;
@@ -332,6 +364,7 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
             return this.instance;
         }
 
+        @Deprecated
         public ListAllTenantRolesResponseBodyDataRolesAcl set_package(java.util.List<ListAllTenantRolesResponseBodyDataRolesAclPackage> _package) {
             this._package = _package;
             return this;
@@ -340,6 +373,7 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
             return this._package;
         }
 
+        @Deprecated
         public ListAllTenantRolesResponseBodyDataRolesAcl setProject(java.util.List<ListAllTenantRolesResponseBodyDataRolesAclProject> project) {
             this.project = project;
             return this;
@@ -348,6 +382,7 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
             return this.project;
         }
 
+        @Deprecated
         public ListAllTenantRolesResponseBodyDataRolesAcl setResource(java.util.List<ListAllTenantRolesResponseBodyDataRolesAclResource> resource) {
             this.resource = resource;
             return this;
@@ -356,6 +391,7 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
             return this.resource;
         }
 
+        @Deprecated
         public ListAllTenantRolesResponseBodyDataRolesAcl setTable(java.util.List<ListAllTenantRolesResponseBodyDataRolesAclTable> table) {
             this.table = table;
             return this;
@@ -371,10 +407,11 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
          * <p><strong>[Deprecated]</strong> Do not rely on this field. This API operation does not populate this field.</p>
          */
         @NameInMap("acl")
+        @Deprecated
         public ListAllTenantRolesResponseBodyDataRolesAcl acl;
 
         /**
-         * <p>The name of the tenant role. You can query role names by calling ListAllTenantRoles.</p>
+         * <p>The name of the tenant role. You can query the name by calling ListAllTenantRoles.</p>
          * 
          * <strong>example:</strong>
          * <p>example_reader</p>
@@ -389,6 +426,7 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
          * <p>null</p>
          */
         @NameInMap("policy")
+        @Deprecated
         public String policy;
 
         /**
@@ -405,6 +443,7 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
             return TeaModel.build(map, self);
         }
 
+        @Deprecated
         public ListAllTenantRolesResponseBodyDataRoles setAcl(ListAllTenantRolesResponseBodyDataRolesAcl acl) {
             this.acl = acl;
             return this;
@@ -421,6 +460,7 @@ public class ListAllTenantRolesResponseBody extends TeaModel {
             return this.name;
         }
 
+        @Deprecated
         public ListAllTenantRolesResponseBodyDataRoles setPolicy(String policy) {
             this.policy = policy;
             return this;

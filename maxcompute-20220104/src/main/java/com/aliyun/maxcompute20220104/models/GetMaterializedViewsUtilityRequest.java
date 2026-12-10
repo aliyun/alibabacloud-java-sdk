@@ -5,12 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetMaterializedViewsUtilityRequest extends TeaModel {
     /**
-     * <p>The statistical scope. Valid values:</p>
-     * <ul>
-     * <li>true: cumulative benefits up to the latest statistical date.</li>
-     * <li>false: benefits of the previous day.
-     * Default value: true.</li>
-     * </ul>
+     * <p>The statistical scope. A value of true indicates the cumulative benefits up to the latest statistics date. A value of false indicates the benefits of the previous day. Default value: true.</p>
      */
     @NameInMap("sinceCreated")
     public Boolean sinceCreated;

@@ -99,6 +99,7 @@ public class ListMaterializedViewsResponseBody extends TeaModel {
          * <p>0</p>
          */
         @NameInMap("endTime")
+        @Deprecated
         public Long endTime;
 
         /**
@@ -108,6 +109,7 @@ public class ListMaterializedViewsResponseBody extends TeaModel {
          * <p>null</p>
          */
         @NameInMap("instId")
+        @Deprecated
         public String instId;
 
         /**
@@ -117,6 +119,7 @@ public class ListMaterializedViewsResponseBody extends TeaModel {
          * <p>0</p>
          */
         @NameInMap("startTime")
+        @Deprecated
         public Long startTime;
 
         /**
@@ -126,6 +129,7 @@ public class ListMaterializedViewsResponseBody extends TeaModel {
          * <p>null</p>
          */
         @NameInMap("status")
+        @Deprecated
         public String status;
 
         public static ListMaterializedViewsResponseBodyDataMaterializedViewListRefreshHistory build(java.util.Map<String, ?> map) throws Exception {
@@ -133,6 +137,7 @@ public class ListMaterializedViewsResponseBody extends TeaModel {
             return TeaModel.build(map, self);
         }
 
+        @Deprecated
         public ListMaterializedViewsResponseBodyDataMaterializedViewListRefreshHistory setEndTime(Long endTime) {
             this.endTime = endTime;
             return this;
@@ -141,6 +146,7 @@ public class ListMaterializedViewsResponseBody extends TeaModel {
             return this.endTime;
         }
 
+        @Deprecated
         public ListMaterializedViewsResponseBodyDataMaterializedViewListRefreshHistory setInstId(String instId) {
             this.instId = instId;
             return this;
@@ -149,6 +155,7 @@ public class ListMaterializedViewsResponseBody extends TeaModel {
             return this.instId;
         }
 
+        @Deprecated
         public ListMaterializedViewsResponseBodyDataMaterializedViewListRefreshHistory setStartTime(Long startTime) {
             this.startTime = startTime;
             return this;
@@ -157,6 +164,7 @@ public class ListMaterializedViewsResponseBody extends TeaModel {
             return this.startTime;
         }
 
+        @Deprecated
         public ListMaterializedViewsResponseBodyDataMaterializedViewListRefreshHistory setStatus(String status) {
             this.status = status;
             return this;
@@ -181,6 +189,7 @@ public class ListMaterializedViewsResponseBody extends TeaModel {
          * <p><strong>[Deprecated]</strong> Do not rely on this field. This API operation does not populate this field.</p>
          */
         @NameInMap("enableAutoRefresh")
+        @Deprecated
         public Boolean enableAutoRefresh;
 
         /**
@@ -199,6 +208,7 @@ public class ListMaterializedViewsResponseBody extends TeaModel {
          * <p>0</p>
          */
         @NameInMap("lastRefreshBeginTime")
+        @Deprecated
         public Long lastRefreshBeginTime;
 
         /**
@@ -208,6 +218,7 @@ public class ListMaterializedViewsResponseBody extends TeaModel {
          * <p>0</p>
          */
         @NameInMap("lastRefreshEndTime")
+        @Deprecated
         public Long lastRefreshEndTime;
 
         /**
@@ -217,6 +228,7 @@ public class ListMaterializedViewsResponseBody extends TeaModel {
          * <p>null</p>
          */
         @NameInMap("lifeCycle")
+        @Deprecated
         public String lifeCycle;
 
         /**
@@ -253,6 +265,7 @@ public class ListMaterializedViewsResponseBody extends TeaModel {
          * <p>null</p>
          */
         @NameInMap("query")
+        @Deprecated
         public String query;
 
         /**
@@ -262,12 +275,14 @@ public class ListMaterializedViewsResponseBody extends TeaModel {
          * <p>null</p>
          */
         @NameInMap("refreshCron")
+        @Deprecated
         public String refreshCron;
 
         /**
          * <p><strong>[Deprecated]</strong> Do not rely on this field. This API operation does not populate this field.</p>
          */
         @NameInMap("refreshHistory")
+        @Deprecated
         public java.util.List<ListMaterializedViewsResponseBodyDataMaterializedViewListRefreshHistory> refreshHistory;
 
         /**
@@ -277,10 +292,11 @@ public class ListMaterializedViewsResponseBody extends TeaModel {
          * <p>0</p>
          */
         @NameInMap("refreshIntervalMinutes")
+        @Deprecated
         public Long refreshIntervalMinutes;
 
         /**
-         * <p>The cumulative saved computing volume, calculated by multiplying the scan volume by the complexity.</p>
+         * <p>The cumulative saved computing volume, which is calculated by multiplying the scanned data volume by the complexity.</p>
          * 
          * <strong>example:</strong>
          * <p>5368709120</p>
@@ -289,7 +305,7 @@ public class ListMaterializedViewsResponseBody extends TeaModel {
         public Long savedCalculation;
 
         /**
-         * <p>The saved computing volume on the previous statistical day, calculated by multiplying the scan volume by the complexity.</p>
+         * <p>The saved computing volume on the previous statistical day, which is calculated by multiplying the scanned data volume by the complexity.</p>
          * 
          * <strong>example:</strong>
          * <p>1073741824</p>
@@ -316,7 +332,7 @@ public class ListMaterializedViewsResponseBody extends TeaModel {
         public Double savedCuLastDay;
 
         /**
-         * <p>The cumulative saved job computing duration. Unit: seconds.</p>
+         * <p>The cumulative saved computing duration of jobs. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>4800</p>
@@ -325,7 +341,7 @@ public class ListMaterializedViewsResponseBody extends TeaModel {
         public Long savedTime;
 
         /**
-         * <p>The saved job computing duration on the previous statistical day. Unit: seconds.</p>
+         * <p>The saved computing duration of jobs on the previous statistical day. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>900</p>
@@ -349,10 +365,11 @@ public class ListMaterializedViewsResponseBody extends TeaModel {
          * <p>0</p>
          */
         @NameInMap("size")
+        @Deprecated
         public Long size;
 
         /**
-         * <p>The creation status. Valid values: CREATED (the view is created), CREATING (the view is being created), NOT_CREATE (the view is not created), and UNKNOWN (the status is unknown).</p>
+         * <p>The creation status. Valid values: CREATED (created), CREATING (being created), NOT_CREATE (not created), and UNKNOWN (unknown).</p>
          * 
          * <strong>example:</strong>
          * <p>CREATED</p>
@@ -361,7 +378,7 @@ public class ListMaterializedViewsResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The cumulative number of times the materialized view is used by jobs.</p>
+         * <p>The cumulative number of times the materialized view has been used by jobs.</p>
          * 
          * <strong>example:</strong>
          * <p>36</p>
@@ -391,6 +408,7 @@ public class ListMaterializedViewsResponseBody extends TeaModel {
             return this.createTime;
         }
 
+        @Deprecated
         public ListMaterializedViewsResponseBodyDataMaterializedViewList setEnableAutoRefresh(Boolean enableAutoRefresh) {
             this.enableAutoRefresh = enableAutoRefresh;
             return this;
@@ -407,6 +425,7 @@ public class ListMaterializedViewsResponseBody extends TeaModel {
             return this.id;
         }
 
+        @Deprecated
         public ListMaterializedViewsResponseBodyDataMaterializedViewList setLastRefreshBeginTime(Long lastRefreshBeginTime) {
             this.lastRefreshBeginTime = lastRefreshBeginTime;
             return this;
@@ -415,6 +434,7 @@ public class ListMaterializedViewsResponseBody extends TeaModel {
             return this.lastRefreshBeginTime;
         }
 
+        @Deprecated
         public ListMaterializedViewsResponseBodyDataMaterializedViewList setLastRefreshEndTime(Long lastRefreshEndTime) {
             this.lastRefreshEndTime = lastRefreshEndTime;
             return this;
@@ -423,6 +443,7 @@ public class ListMaterializedViewsResponseBody extends TeaModel {
             return this.lastRefreshEndTime;
         }
 
+        @Deprecated
         public ListMaterializedViewsResponseBodyDataMaterializedViewList setLifeCycle(String lifeCycle) {
             this.lifeCycle = lifeCycle;
             return this;
@@ -455,6 +476,7 @@ public class ListMaterializedViewsResponseBody extends TeaModel {
             return this.project;
         }
 
+        @Deprecated
         public ListMaterializedViewsResponseBodyDataMaterializedViewList setQuery(String query) {
             this.query = query;
             return this;
@@ -463,6 +485,7 @@ public class ListMaterializedViewsResponseBody extends TeaModel {
             return this.query;
         }
 
+        @Deprecated
         public ListMaterializedViewsResponseBodyDataMaterializedViewList setRefreshCron(String refreshCron) {
             this.refreshCron = refreshCron;
             return this;
@@ -471,6 +494,7 @@ public class ListMaterializedViewsResponseBody extends TeaModel {
             return this.refreshCron;
         }
 
+        @Deprecated
         public ListMaterializedViewsResponseBodyDataMaterializedViewList setRefreshHistory(java.util.List<ListMaterializedViewsResponseBodyDataMaterializedViewListRefreshHistory> refreshHistory) {
             this.refreshHistory = refreshHistory;
             return this;
@@ -479,6 +503,7 @@ public class ListMaterializedViewsResponseBody extends TeaModel {
             return this.refreshHistory;
         }
 
+        @Deprecated
         public ListMaterializedViewsResponseBodyDataMaterializedViewList setRefreshIntervalMinutes(Long refreshIntervalMinutes) {
             this.refreshIntervalMinutes = refreshIntervalMinutes;
             return this;
@@ -543,6 +568,7 @@ public class ListMaterializedViewsResponseBody extends TeaModel {
             return this.schema;
         }
 
+        @Deprecated
         public ListMaterializedViewsResponseBodyDataMaterializedViewList setSize(Long size) {
             this.size = size;
             return this;

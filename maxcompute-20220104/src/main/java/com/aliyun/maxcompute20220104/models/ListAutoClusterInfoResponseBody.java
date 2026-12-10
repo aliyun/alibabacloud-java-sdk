@@ -108,12 +108,14 @@ public class ListAutoClusterInfoResponseBody extends TeaModel {
          * <p>64</p>
          */
         @NameInMap("bucketNum")
+        @Deprecated
         public Long bucketNum;
 
         /**
          * <p><strong>[Deprecated]</strong> This field is deprecated and is no longer returned. Do not rely on this field.</p>
          */
         @NameInMap("clusterKey")
+        @Deprecated
         public java.util.List<String> clusterKey;
 
         /**
@@ -123,6 +125,7 @@ public class ListAutoClusterInfoResponseBody extends TeaModel {
          * <p>hash</p>
          */
         @NameInMap("clusterType")
+        @Deprecated
         public String clusterType;
 
         /**
@@ -144,7 +147,7 @@ public class ListAutoClusterInfoResponseBody extends TeaModel {
         public String project;
 
         /**
-         * <p>The compute units saved by automatic clustering, in CU hours.</p>
+         * <p>The compute resources saved by automatic clustering, in CU hours.</p>
          * 
          * <strong>example:</strong>
          * <p>12.5</p>
@@ -186,12 +189,14 @@ public class ListAutoClusterInfoResponseBody extends TeaModel {
          * <p>4</p>
          */
         @NameInMap("score")
+        @Deprecated
         public Integer score;
 
         /**
          * <p><strong>[Deprecated]</strong> This field is deprecated and is no longer returned. Do not rely on this field.</p>
          */
         @NameInMap("sortKey")
+        @Deprecated
         public java.util.List<String> sortKey;
 
         /**
@@ -216,6 +221,7 @@ public class ListAutoClusterInfoResponseBody extends TeaModel {
             return this.benefitJobCount;
         }
 
+        @Deprecated
         public ListAutoClusterInfoResponseBodyDataAutoClusterList setBucketNum(Long bucketNum) {
             this.bucketNum = bucketNum;
             return this;
@@ -224,6 +230,7 @@ public class ListAutoClusterInfoResponseBody extends TeaModel {
             return this.bucketNum;
         }
 
+        @Deprecated
         public ListAutoClusterInfoResponseBodyDataAutoClusterList setClusterKey(java.util.List<String> clusterKey) {
             this.clusterKey = clusterKey;
             return this;
@@ -232,6 +239,7 @@ public class ListAutoClusterInfoResponseBody extends TeaModel {
             return this.clusterKey;
         }
 
+        @Deprecated
         public ListAutoClusterInfoResponseBodyDataAutoClusterList setClusterType(String clusterType) {
             this.clusterType = clusterType;
             return this;
@@ -288,6 +296,7 @@ public class ListAutoClusterInfoResponseBody extends TeaModel {
             return this.schema;
         }
 
+        @Deprecated
         public ListAutoClusterInfoResponseBodyDataAutoClusterList setScore(Integer score) {
             this.score = score;
             return this;
@@ -296,6 +305,7 @@ public class ListAutoClusterInfoResponseBody extends TeaModel {
             return this.score;
         }
 
+        @Deprecated
         public ListAutoClusterInfoResponseBodyDataAutoClusterList setSortKey(java.util.List<String> sortKey) {
             this.sortKey = sortKey;
             return this;

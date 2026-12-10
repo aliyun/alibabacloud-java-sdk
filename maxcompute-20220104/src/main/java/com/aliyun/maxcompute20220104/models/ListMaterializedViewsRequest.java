@@ -32,7 +32,7 @@ public class ListMaterializedViewsRequest extends TeaModel {
     public String mvFilter;
 
     /**
-     * <p>The sort order. Valid values: asc for ascending order and desc for descending order. Default value: desc.</p>
+     * <p>The sort order. Valid values: asc (ascending order) and desc (descending order). Default value: desc.</p>
      * 
      * <strong>example:</strong>
      * <p>desc</p>
@@ -68,7 +68,7 @@ public class ListMaterializedViewsRequest extends TeaModel {
     public Long pageSize;
 
     /**
-     * <p>The sort field. Valid values: createTime, usedCount, savedCu, savedCalculation, savedTime, and the LastDay fields corresponding to the last four fields. Default value: createTime.</p>
+     * <p>The field used for sorting. Valid values: createTime, usedCount, savedCu, savedCalculation, savedTime, and the LastDay fields corresponding to the last four fields. Default value: createTime.</p>
      * 
      * <strong>example:</strong>
      * <p>createTime</p>
@@ -77,7 +77,7 @@ public class ListMaterializedViewsRequest extends TeaModel {
     public String sortField;
 
     /**
-     * <p>The filter condition for the view creation status. For example, CREATED indicates that the view is created, and CREATING indicates that the view is being created.</p>
+     * <p>The creation status used to filter materialized views. For example, CREATED indicates that the view is created, and CREATING indicates that the view is being created.</p>
      * 
      * <strong>example:</strong>
      * <p>CREATED</p>

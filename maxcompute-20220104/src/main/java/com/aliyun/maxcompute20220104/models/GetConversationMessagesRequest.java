@@ -14,7 +14,7 @@ public class GetConversationMessagesRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token. Leave this parameter empty for the first query. For subsequent queries, pass the nextToken value returned in the previous response. An empty nextToken value in the response indicates that no more data is available.</p>
+     * <p>The pagination token. Leave this parameter empty for the first query. For subsequent queries, pass the nextToken value returned from the previous query. An empty nextToken value in the response indicates that no more data is available.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJvZmZzZXQiOjUwfQ==</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetDiagnosisCountRequest extends TeaModel {
     /**
-     * <p>The start time of the query, specified as a UNIX timestamp in seconds. The value must be greater than 0 and earlier than the value of to.</p>
+     * <p>The start time of the query. Specify a UNIX timestamp in seconds. The value must be greater than 0 and earlier than the value of to.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class GetDiagnosisCountRequest extends TeaModel {
     public Long from;
 
     /**
-     * <p>The end time of the query, specified as a UNIX timestamp in seconds. The value must be greater than the value of from, and the difference between the two values must not exceed 604,800 seconds.</p>
+     * <p>The end time of the query. Specify a UNIX timestamp in seconds. The value must be greater than the value of from, and the difference between the two values cannot exceed 604,800 seconds.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

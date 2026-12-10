@@ -33,7 +33,7 @@ public class ListCrossRegionRepTablesRequest extends TeaModel {
     public Long pageSize;
 
     /**
-     * <p>The name of the schema to which the table belongs. The match is performed based on the full name. If this parameter is omitted or an empty string is passed, tables are not filtered by schema.</p>
+     * <p>The name of the schema to which the table belongs. The name is matched exactly. If this parameter is omitted or an empty string is passed, the results are not filtered by schema.</p>
      * 
      * <strong>example:</strong>
      * <p>default</p>
@@ -42,7 +42,7 @@ public class ListCrossRegionRepTablesRequest extends TeaModel {
     public String schemaName;
 
     /**
-     * <p>The name of the table. The match is performed based on the full name. If this parameter is omitted or an empty string is passed, tables are not filtered by table name.</p>
+     * <p>The name of the table. The name is matched exactly. If this parameter is omitted or an empty string is passed, the results are not filtered by table name.</p>
      * 
      * <strong>example:</strong>
      * <p>sales_detail</p>

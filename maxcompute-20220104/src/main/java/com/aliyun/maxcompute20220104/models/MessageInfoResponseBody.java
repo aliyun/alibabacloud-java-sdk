@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class MessageInfoResponseBody extends TeaModel {
     /**
-     * <p>The job rerun prompt, including the prompt content and help links. If no prompt is available, an empty prompt object is returned.</p>
+     * <p>The job rerun prompt, including the prompt content and help links. An empty prompt object is returned when no prompt is available.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -14,7 +14,7 @@ public class MessageInfoResponseBody extends TeaModel {
     public Object data;
 
     /**
-     * <p>The error code. This field is empty if the request is successful.</p>
+     * <p>The error code. This field is empty when the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>NO_PERMISSION</p>
@@ -23,7 +23,7 @@ public class MessageInfoResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message. This field is empty if the request is successful.</p>
+     * <p>The error message. This field is empty when the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>Access denied.</p>
@@ -32,7 +32,7 @@ public class MessageInfoResponseBody extends TeaModel {
     public String errorMsg;
 
     /**
-     * <p>The status code in the response body. This field is empty if the query is successful.</p>
+     * <p>The status code in the response body. This field is empty when the query is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>

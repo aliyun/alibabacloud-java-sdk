@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetAutoClusterUtilityResponseBody extends TeaModel {
     /**
-     * <p>The result of querying the actual benefits of automatic clustering for the tenant.</p>
+     * <p>The results of querying the actual benefits of automatic clustering for the tenant.</p>
      */
     @NameInMap("data")
     public GetAutoClusterUtilityResponseBodyData data;
@@ -108,6 +108,7 @@ public class GetAutoClusterUtilityResponseBody extends TeaModel {
          * <p>48.5</p>
          */
         @NameInMap("cuUsage")
+        @Deprecated
         public Double cuUsage;
 
         /**
@@ -117,10 +118,11 @@ public class GetAutoClusterUtilityResponseBody extends TeaModel {
          * <p>20261014</p>
          */
         @NameInMap("date")
+        @Deprecated
         public String date;
 
         /**
-         * <p>The amount of computing resources saved by automatic clustering, in CU hours.</p>
+         * <p>The amount of computing resources saved by automatic clustering, in compute unit (CU) hours.</p>
          * 
          * <strong>example:</strong>
          * <p>12.5</p>
@@ -144,6 +146,7 @@ public class GetAutoClusterUtilityResponseBody extends TeaModel {
          * <p>15.5</p>
          */
         @NameInMap("savedTime")
+        @Deprecated
         public Double savedTime;
 
         public static GetAutoClusterUtilityResponseBodyData build(java.util.Map<String, ?> map) throws Exception {
@@ -159,6 +162,7 @@ public class GetAutoClusterUtilityResponseBody extends TeaModel {
             return this.benefitJobCount;
         }
 
+        @Deprecated
         public GetAutoClusterUtilityResponseBodyData setCuUsage(Double cuUsage) {
             this.cuUsage = cuUsage;
             return this;
@@ -167,6 +171,7 @@ public class GetAutoClusterUtilityResponseBody extends TeaModel {
             return this.cuUsage;
         }
 
+        @Deprecated
         public GetAutoClusterUtilityResponseBodyData setDate(String date) {
             this.date = date;
             return this;
@@ -191,6 +196,7 @@ public class GetAutoClusterUtilityResponseBody extends TeaModel {
             return this.savedShuffle;
         }
 
+        @Deprecated
         public GetAutoClusterUtilityResponseBodyData setSavedTime(Double savedTime) {
             this.savedTime = savedTime;
             return this;

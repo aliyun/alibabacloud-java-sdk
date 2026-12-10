@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAutoClusterSuggestionResponseBody extends TeaModel {
     /**
-     * <p>The result of listing automatic clustering suggestions for the tenant.</p>
+     * <p>The automatic clustering suggestions for the tenant.</p>
      */
     @NameInMap("data")
     public ListAutoClusterSuggestionResponseBodyData data;
@@ -38,7 +38,7 @@ public class ListAutoClusterSuggestionResponseBody extends TeaModel {
     public Integer httpCode;
 
     /**
-     * <p>The unique identifier of the API request. Provide this identifier when troubleshooting call issues.</p>
+     * <p>The unique identifier of the API request. Provide this identifier when troubleshooting API call issues.</p>
      * 
      * <strong>example:</strong>
      * <p>0be3e0aa16667684362147582e038f</p>
@@ -93,16 +93,17 @@ public class ListAutoClusterSuggestionResponseBody extends TeaModel {
 
     public static class ListAutoClusterSuggestionResponseBodyDataAutoClusterList extends TeaModel {
         /**
-         * <p><strong>[Deprecated]</strong> This field is deprecated and is no longer returned. Do not rely on this field. The example is provided only to illustrate the data type.</p>
+         * <p><strong>[Deprecated]</strong> This field is deprecated and is no longer returned. Do not rely on it. The example is provided only to illustrate the data type.</p>
          * 
          * <strong>example:</strong>
          * <p>24</p>
          */
         @NameInMap("benefitJobCount")
+        @Deprecated
         public Integer benefitJobCount;
 
         /**
-         * <p>The number of buckets in the cluster.</p>
+         * <p>The number of buckets for the cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>32</p>
@@ -117,7 +118,7 @@ public class ListAutoClusterSuggestionResponseBody extends TeaModel {
         public java.util.List<String> clusterKey;
 
         /**
-         * <p>The recommended cluster type. A value of hash indicates hash clustering.</p>
+         * <p>The recommended clustering type. A value of hash indicates hash clustering.</p>
          * 
          * <strong>example:</strong>
          * <p>hash</p>
@@ -144,16 +145,17 @@ public class ListAutoClusterSuggestionResponseBody extends TeaModel {
         public String project;
 
         /**
-         * <p><strong>[Deprecated]</strong> This field is deprecated and is no longer returned. Do not rely on this field. The example is provided only to illustrate the data type.</p>
+         * <p><strong>[Deprecated]</strong> This field is deprecated and is no longer returned. Do not rely on it. The example is provided only to illustrate the data type.</p>
          * 
          * <strong>example:</strong>
          * <p>8.5</p>
          */
         @NameInMap("savedCu")
+        @Deprecated
         public Double savedCu;
 
         /**
-         * <p>The estimated net volume of saved shuffle data, in GB. This value is calculated by subtracting the increase on the write side from the savings on the read side.</p>
+         * <p>The estimated net shuffle data volume saved, in GB. This value is calculated by subtracting the increased data volume on the write side from the saved data volume on the read side.</p>
          * 
          * <strong>example:</strong>
          * <p>9.75</p>
@@ -162,12 +164,13 @@ public class ListAutoClusterSuggestionResponseBody extends TeaModel {
         public Double savedShuffle;
 
         /**
-         * <p><strong>[Deprecated]</strong> This field is deprecated and is no longer returned. Do not rely on this field. The example is provided only to illustrate the data type.</p>
+         * <p><strong>[Deprecated]</strong> This field is deprecated and is no longer returned. Do not rely on it. The example is provided only to illustrate the data type.</p>
          * 
          * <strong>example:</strong>
          * <p>15.5</p>
          */
         @NameInMap("savedTime")
+        @Deprecated
         public Double savedTime;
 
         /**
@@ -180,7 +183,7 @@ public class ListAutoClusterSuggestionResponseBody extends TeaModel {
         public String schema;
 
         /**
-         * <p>The recommendation score. The base score is 5. Points are deducted based on related jobs and observation data. A higher score indicates a higher priority for review.</p>
+         * <p>The recommendation score. The baseline score is 5, and points are deducted based on related jobs and observation data. A higher score indicates that the suggestion should be reviewed with higher priority.</p>
          * 
          * <strong>example:</strong>
          * <p>4</p>
@@ -189,7 +192,7 @@ public class ListAutoClusterSuggestionResponseBody extends TeaModel {
         public Integer score;
 
         /**
-         * <p>The list of sort column names in the cluster.</p>
+         * <p>The list of sort key column names within the cluster.</p>
          */
         @NameInMap("sortKey")
         public java.util.List<String> sortKey;
@@ -208,6 +211,7 @@ public class ListAutoClusterSuggestionResponseBody extends TeaModel {
             return TeaModel.build(map, self);
         }
 
+        @Deprecated
         public ListAutoClusterSuggestionResponseBodyDataAutoClusterList setBenefitJobCount(Integer benefitJobCount) {
             this.benefitJobCount = benefitJobCount;
             return this;
@@ -256,6 +260,7 @@ public class ListAutoClusterSuggestionResponseBody extends TeaModel {
             return this.project;
         }
 
+        @Deprecated
         public ListAutoClusterSuggestionResponseBodyDataAutoClusterList setSavedCu(Double savedCu) {
             this.savedCu = savedCu;
             return this;
@@ -272,6 +277,7 @@ public class ListAutoClusterSuggestionResponseBody extends TeaModel {
             return this.savedShuffle;
         }
 
+        @Deprecated
         public ListAutoClusterSuggestionResponseBodyDataAutoClusterList setSavedTime(Double savedTime) {
             this.savedTime = savedTime;
             return this;

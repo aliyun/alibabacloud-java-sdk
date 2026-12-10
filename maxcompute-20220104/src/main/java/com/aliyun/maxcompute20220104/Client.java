@@ -2466,7 +2466,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the estimated benefits of automatic clustering for the current tenant in the current region, summarizing the number of benefiting jobs and the estimated amount of Shuffle data that can be saved, grouped by analysis batch.</p>
+     * <p>Queries the estimated benefits of auto-clustering for the current tenant in the current region, summarizing the number of benefiting jobs and the estimated volume of saved shuffle data by analysis batch.</p>
      * 
      * @param request GetAutoClusterEstimatedUtilityRequest
      * @param headers map
@@ -2500,7 +2500,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the estimated benefits of automatic clustering for the current tenant in the current region, summarizing the number of benefiting jobs and the estimated amount of Shuffle data that can be saved, grouped by analysis batch.</p>
+     * <p>Queries the estimated benefits of auto-clustering for the current tenant in the current region, summarizing the number of benefiting jobs and the estimated volume of saved shuffle data by analysis batch.</p>
      * 
      * @param request GetAutoClusterEstimatedUtilityRequest
      * @return GetAutoClusterEstimatedUtilityResponse
@@ -2670,7 +2670,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Summarizes the actual benefits of clustering for the current tenant in the current region, including the number of benefited jobs, saved compute unit (CU) hours, and shuffle data volume. You can query the benefits for the last day or the cumulative benefits since clustering was applied.</p>
+     * <p>Summarizes the actual benefits of clustering for the current tenant in the current region, including the number of benefited jobs, saved compute unit (CU) hours, and shuffle data volume. Retrieves the benefits for the last day or the cumulative benefits since clustering was applied.</p>
      * 
      * @param request GetAutoClusterUtilityRequest
      * @param headers map
@@ -2704,7 +2704,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Summarizes the actual benefits of clustering for the current tenant in the current region, including the number of benefited jobs, saved compute unit (CU) hours, and shuffle data volume. You can query the benefits for the last day or the cumulative benefits since clustering was applied.</p>
+     * <p>Summarizes the actual benefits of clustering for the current tenant in the current region, including the number of benefited jobs, saved compute unit (CU) hours, and shuffle data volume. Retrieves the benefits for the last day or the cumulative benefits since clustering was applied.</p>
      * 
      * @param request GetAutoClusterUtilityRequest
      * @return GetAutoClusterUtilityResponse
@@ -3160,7 +3160,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paged query of the message history of a specified session, including reply content, execution process blocks, timelines, workflow plans, and execution results, and optionally refreshes the status of analysis runs.</p>
+     * <p>Queries the message history of a specified session by using paging, including reply content, execution process blocks, timelines, workflow plans, and execution results, and optionally refreshes the status of analysis runs.</p>
      * 
      * @param request GetConversationMessagesRequest
      * @param headers map
@@ -3202,7 +3202,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paged query of the message history of a specified session, including reply content, execution process blocks, timelines, workflow plans, and execution results, and optionally refreshes the status of analysis runs.</p>
+     * <p>Queries the message history of a specified session by using paging, including reply content, execution process blocks, timelines, workflow plans, and execution results, and optionally refreshes the status of analysis runs.</p>
      * 
      * @param request GetConversationMessagesRequest
      * @return GetConversationMessagesResponse
@@ -3325,7 +3325,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the zone-disaster recovery details of a specified MaxCompute project, including the storage disaster recovery status of the project, the storage and compute disaster recovery status of each zone, and the creation time of the disaster recovery. If the project has no disaster recovery registration records, the data field is empty.</p>
+     * <p>Queries the zone-disaster recovery details of a specified MaxCompute project, including the storage disaster recovery status of the project, the storage and compute disaster recovery status of each zone, and the disaster recovery creation time. If the project has no disaster recovery registration records, the data field is empty.</p>
      * 
      * @param request GetDisasterRecoveryRequest
      * @param headers map
@@ -3359,7 +3359,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the zone-disaster recovery details of a specified MaxCompute project, including the storage disaster recovery status of the project, the storage and compute disaster recovery status of each zone, and the creation time of the disaster recovery. If the project has no disaster recovery registration records, the data field is empty.</p>
+     * <p>Queries the zone-disaster recovery details of a specified MaxCompute project, including the storage disaster recovery status of the project, the storage and compute disaster recovery status of each zone, and the disaster recovery creation time. If the project has no disaster recovery registration records, the data field is empty.</p>
      * 
      * @param request GetDisasterRecoveryRequest
      * @return GetDisasterRecoveryResponse
@@ -4366,7 +4366,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the download URL for the LogView table.</p>
+     * <p>Retrieves the download link for the LogView table.</p>
      * 
      * @param request GetLogviewTableDownloadUrlRequest
      * @param headers map
@@ -4404,7 +4404,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the download URL for the LogView table.</p>
+     * <p>Retrieves the download link for the LogView table.</p>
      * 
      * @param request GetLogviewTableDownloadUrlRequest
      * @return GetLogviewTableDownloadUrlResponse
@@ -4464,7 +4464,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Summarizes the usage count, saved computing duration, and resource usage of materialized views for the current tenant in a specified region, as well as the estimated saved computing costs.</p>
+     * <p>Summarizes the usage count, saved computing duration, and resource usage of materialized views for the current tenant in a specified region, along with the estimated computing cost savings.</p>
      * 
      * @param request GetMaterializedViewsUtilityRequest
      * @param headers map
@@ -4498,7 +4498,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Summarizes the usage count, saved computing duration, and resource usage of materialized views for the current tenant in a specified region, as well as the estimated saved computing costs.</p>
+     * <p>Summarizes the usage count, saved computing duration, and resource usage of materialized views for the current tenant in a specified region, along with the estimated computing cost savings.</p>
      * 
      * @param request GetMaterializedViewsUtilityRequest
      * @return GetMaterializedViewsUtilityResponse
@@ -5205,7 +5205,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the latest daily recommendation statistics for the current tenant, including the proportion of jobs that may benefit and their compute resource usage, as well as the estimated compute volume for creating recommended materialized views.</p>
+     * <p>Queries the latest daily recommendation statistics for the current tenant, including the proportion of potentially benefiting jobs and their compute resource usage, and the estimated compute volume for creating recommended materialized views.</p>
      * 
      * @param request GetMvRecommendationsUtilityRequest
      * @param headers map
@@ -5233,7 +5233,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the latest daily recommendation statistics for the current tenant, including the proportion of jobs that may benefit and their compute resource usage, as well as the estimated compute volume for creating recommended materialized views.</p>
+     * <p>Queries the latest daily recommendation statistics for the current tenant, including the proportion of potentially benefiting jobs and their compute resource usage, and the estimated compute volume for creating recommended materialized views.</p>
      * 
      * @param request GetMvRecommendationsUtilityRequest
      * @return GetMvRecommendationsUtilityResponse
@@ -6175,7 +6175,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the diagnostic results of a SQL job. You can query the results by using a real-time diagnostic task ID, or by specifying both the project name and the job instance ID.</p>
+     * <p>Queries the diagnostic results of a SQL job. You can query by using the real-time diagnostic task ID, or by specifying both the project name and the job instance ID.</p>
      * 
      * @param request GetSQLJobDiagnosisRequest
      * @param headers map
@@ -6225,7 +6225,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the diagnostic results of a SQL job. You can query the results by using a real-time diagnostic task ID, or by specifying both the project name and the job instance ID.</p>
+     * <p>Queries the diagnostic results of a SQL job. You can query by using the real-time diagnostic task ID, or by specifying both the project name and the job instance ID.</p>
      * 
      * @param request GetSQLJobDiagnosisRequest
      * @return GetSQLJobDiagnosisResponse
@@ -6452,7 +6452,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paging query on tiered storage suggestions for the current tenant by project, and compares the current costs of each project with the estimated costs after implementing the suggestions.</p>
+     * <p>Uses paging to perform a paged query on tiered storage suggestions for the current tenant by project, and compares the current billing of each project with the estimated billing after implementing the suggestions.</p>
      * 
      * @param request GetStorageSuggestionRequest
      * @param headers map
@@ -6510,7 +6510,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paging query on tiered storage suggestions for the current tenant by project, and compares the current costs of each project with the estimated costs after implementing the suggestions.</p>
+     * <p>Uses paging to perform a paged query on tiered storage suggestions for the current tenant by project, and compares the current billing of each project with the estimated billing after implementing the suggestions.</p>
      * 
      * @param request GetStorageSuggestionRequest
      * @return GetStorageSuggestionResponse
@@ -7597,7 +7597,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the names and types of roles in a specified MaxCompute tenant. You can query role policies by calling GetTenantRolePolicy.</p>
+     * <p>Lists the names and types of roles under a specified MaxCompute tenant. You can query role policies by calling GetTenantRolePolicy.</p>
      * 
      * @param request ListAllTenantRolesRequest
      * @param headers map
@@ -7635,7 +7635,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the names and types of roles in a specified MaxCompute tenant. You can query role policies by calling GetTenantRolePolicy.</p>
+     * <p>Lists the names and types of roles under a specified MaxCompute tenant. You can query role policies by calling GetTenantRolePolicy.</p>
      * 
      * @param request ListAllTenantRolesRequest
      * @return ListAllTenantRolesResponse
@@ -7648,7 +7648,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paging query on the list of analysis artifacts for the current account. You can filter the results by session and artifact type.</p>
+     * <p>Performs a paging query to retrieve the list of analysis artifacts for the current account. Supports filtering by session and artifact type.</p>
      * 
      * @param request ListArtifactsRequest
      * @param headers map
@@ -7676,6 +7676,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
             query.put("nextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.reportPath)) {
+            query.put("reportPath", request.reportPath);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.search)) {
@@ -7706,7 +7710,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paging query on the list of analysis artifacts for the current account. You can filter the results by session and artifact type.</p>
+     * <p>Performs a paging query to retrieve the list of analysis artifacts for the current account. Supports filtering by session and artifact type.</p>
      * 
      * @param request ListArtifactsRequest
      * @return ListArtifactsResponse
@@ -7719,7 +7723,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paging query on tables with automatic clustering benefit records for the current tenant in the current region to view the number of benefited jobs, saved compute units, and shuffle data volume for each table.</p>
+     * <p>Queries tables with automatic clustering benefit records for the current tenant in the current region by using paging to view the number of benefited jobs, saved compute resources, and shuffle data volume for each table.</p>
      * 
      * @param request ListAutoClusterInfoRequest
      * @param headers map
@@ -7769,7 +7773,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paging query on tables with automatic clustering benefit records for the current tenant in the current region to view the number of benefited jobs, saved compute units, and shuffle data volume for each table.</p>
+     * <p>Queries tables with automatic clustering benefit records for the current tenant in the current region by using paging to view the number of benefited jobs, saved compute resources, and shuffle data volume for each table.</p>
      * 
      * @param request ListAutoClusterInfoRequest
      * @return ListAutoClusterInfoResponse
@@ -7920,7 +7924,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the clustering suggestions for tables of the current tenant in the current region by using paging, including the recommended cluster keys, bucket count, recommendation score, and estimated saved shuffle data volume.</p>
+     * <p>Performs a paged query to retrieve the clustering suggestions for tables of the current tenant in the current region. The paging results include the recommended cluster keys, bucketing count, recommendation score, and estimated shuffle data volume to be saved.</p>
      * 
      * @param request ListAutoClusterSuggestionRequest
      * @param headers map
@@ -7970,7 +7974,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the clustering suggestions for tables of the current tenant in the current region by using paging, including the recommended cluster keys, bucket count, recommendation score, and estimated saved shuffle data volume.</p>
+     * <p>Performs a paged query to retrieve the clustering suggestions for tables of the current tenant in the current region. The paging results include the recommended cluster keys, bucketing count, recommendation score, and estimated shuffle data volume to be saved.</p>
      * 
      * @param request ListAutoClusterSuggestionRequest
      * @return ListAutoClusterSuggestionResponse
@@ -8247,7 +8251,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the automatic materialized view settings and storage quotas for projects of the current tenant.</p>
+     * <p>Lists the automatic materialized view settings and storage quotas for projects of the current tenant by page.</p>
      * 
      * @param request ListAutoMvProjectsRequest
      * @param headers map
@@ -8289,7 +8293,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the automatic materialized view settings and storage quotas for projects of the current tenant.</p>
+     * <p>Lists the automatic materialized view settings and storage quotas for projects of the current tenant by page.</p>
      * 
      * @param request ListAutoMvProjectsRequest
      * @return ListAutoMvProjectsResponse
@@ -8615,7 +8619,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paged query on the replication status of internal tables for a specified project in the backup region, including the primary and secondary data version times, version time difference, and consistency. Results can be filtered by exact schema name and table name. If no matching replication nodes are found, an empty table list is returned and paging information is omitted.</p>
+     * <p>Queries the internal table replication status of a specified project in the backup region by using a paged query. The results include the primary and secondary data version times, version time difference, and consistency. You can filter the results by exact schema name and table name. If no matching replication nodes are found, an empty table list is returned and paging information is omitted.</p>
      * 
      * @param request ListCrossRegionRepTablesRequest
      * @param headers map
@@ -8669,7 +8673,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paged query on the replication status of internal tables for a specified project in the backup region, including the primary and secondary data version times, version time difference, and consistency. Results can be filtered by exact schema name and table name. If no matching replication nodes are found, an empty table list is returned and paging information is omitted.</p>
+     * <p>Queries the internal table replication status of a specified project in the backup region by using a paged query. The results include the primary and secondary data version times, version time difference, and consistency. You can filter the results by exact schema name and table name. If no matching replication nodes are found, an empty table list is returned and paging information is omitted.</p>
      * 
      * @param request ListCrossRegionRepTablesRequest
      * @return ListCrossRegionRepTablesResponse
@@ -8753,7 +8757,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paged query of zone-disaster recovery projects in a specified region with paging. Supports fuzzy filtering by project name and returns the storage disaster recovery status, active zone status, and disaster recovery registration time of each project.</p>
+     * <p>Performs a paged query on zone-disaster recovery projects in a specified region by using paging. Supports fuzzy filtering by project name and returns the storage disaster recovery status, active zone status, and disaster recovery registration time of each project.</p>
      * 
      * @param request ListDisasterRecoveriesRequest
      * @param headers map
@@ -8799,7 +8803,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paged query of zone-disaster recovery projects in a specified region with paging. Supports fuzzy filtering by project name and returns the storage disaster recovery status, active zone status, and disaster recovery registration time of each project.</p>
+     * <p>Performs a paged query on zone-disaster recovery projects in a specified region by using paging. Supports fuzzy filtering by project name and returns the storage disaster recovery status, active zone status, and disaster recovery registration time of each project.</p>
      * 
      * @param request ListDisasterRecoveriesRequest
      * @return ListDisasterRecoveriesResponse
@@ -8812,7 +8816,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the zone-disaster recovery zones configured for a specified MaxCompute project to view the storage readiness and compute disaster recovery status of each zone. Compute quota information is also returned for the zones where the source and disaster recovery clusters reside.</p>
+     * <p>Queries the zones configured for zone-disaster recovery in a specified MaxCompute project, and retrieves the storage readiness and compute disaster recovery status of each zone. Compute quota information is also returned for the zones where the source and disaster recovery clusters reside.</p>
      * 
      * @param request ListDisasterRecoveryAzRequest
      * @param headers map
@@ -8846,7 +8850,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the zone-disaster recovery zones configured for a specified MaxCompute project to view the storage readiness and compute disaster recovery status of each zone. Compute quota information is also returned for the zones where the source and disaster recovery clusters reside.</p>
+     * <p>Queries the zones configured for zone-disaster recovery in a specified MaxCompute project, and retrieves the storage readiness and compute disaster recovery status of each zone. Compute quota information is also returned for the zones where the source and disaster recovery clusters reside.</p>
      * 
      * @param request ListDisasterRecoveryAzRequest
      * @return ListDisasterRecoveryAzResponse
@@ -8859,7 +8863,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paging query on the zone-disaster recovery status of partitions under a specified MaxCompute project and table. Supports exact filtering by schema name and partition name. The response includes the partition name, logical data volume, disaster recovery readiness status, and last modified time.</p>
+     * <p>Performs a paged query on the zone-disaster recovery status of partitions in a specified MaxCompute project and table. Supports paging and exact filtering by schema name and partition name. The response includes the partition name, logical data volume, disaster recovery readiness status, and last modified time.</p>
      * 
      * @param request ListDisasterRecoveryPartitionsRequest
      * @param headers map
@@ -8909,7 +8913,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paging query on the zone-disaster recovery status of partitions under a specified MaxCompute project and table. Supports exact filtering by schema name and partition name. The response includes the partition name, logical data volume, disaster recovery readiness status, and last modified time.</p>
+     * <p>Performs a paged query on the zone-disaster recovery status of partitions in a specified MaxCompute project and table. Supports paging and exact filtering by schema name and partition name. The response includes the partition name, logical data volume, disaster recovery readiness status, and last modified time.</p>
      * 
      * @param request ListDisasterRecoveryPartitionsRequest
      * @return ListDisasterRecoveryPartitionsResponse
@@ -8922,7 +8926,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paged query for the zone-disaster recovery status of tables in a specified MaxCompute project. Supports paging and exact filtering by schema name and table name. The response includes whether a table is partitioned, the logical data volume, the disaster recovery overwrite percentage, and the last modification time.</p>
+     * <p>Queries the zone-disaster recovery status of tables in a specified MaxCompute project using paging, and supports exact filtering by schema name and table name. The returned information includes whether a table is partitioned, the logical data size, the disaster recovery coverage ratio, and the last modified time.</p>
      * 
      * @param request ListDisasterRecoveryTablesRequest
      * @param headers map
@@ -8972,7 +8976,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paged query for the zone-disaster recovery status of tables in a specified MaxCompute project. Supports paging and exact filtering by schema name and table name. The response includes whether a table is partitioned, the logical data volume, the disaster recovery overwrite percentage, and the last modification time.</p>
+     * <p>Queries the zone-disaster recovery status of tables in a specified MaxCompute project using paging, and supports exact filtering by schema name and table name. The returned information includes whether a table is partitioned, the logical data size, the disaster recovery coverage ratio, and the last modified time.</p>
      * 
      * @param request ListDisasterRecoveryTablesRequest
      * @return ListDisasterRecoveryTablesResponse
@@ -9601,7 +9605,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the jobs that use a specified materialized view via paging, along with the compute resources consumed and saved by using the view.</p>
+     * <p>Performs a paging query on the jobs that use a specified materialized view, and the compute resources consumed and saved by using the view.</p>
      * 
      * @param request ListMaterializedViewJobInfoRequest
      * @param headers map
@@ -9643,7 +9647,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the jobs that use a specified materialized view via paging, along with the compute resources consumed and saved by using the view.</p>
+     * <p>Performs a paging query on the jobs that use a specified materialized view, and the compute resources consumed and saved by using the view.</p>
      * 
      * @param request ListMaterializedViewJobInfoRequest
      * @return ListMaterializedViewJobInfoResponse
@@ -9656,7 +9660,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paged query on materialized views, creation statuses, and benefit statistics in a specified project. Paging is supported. You can filter the results by name prefix, owner, or status.</p>
+     * <p>Performs a paged query to retrieve materialized views, creation statuses, and benefit statistics in a specified project. You can filter the results by name prefix, owner, or status during paging.</p>
      * 
      * @param request ListMaterializedViewsRequest
      * @param headers map
@@ -9726,7 +9730,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paged query on materialized views, creation statuses, and benefit statistics in a specified project. Paging is supported. You can filter the results by name prefix, owner, or status.</p>
+     * <p>Performs a paged query to retrieve materialized views, creation statuses, and benefit statistics in a specified project. You can filter the results by name prefix, owner, or status during paging.</p>
      * 
      * @param request ListMaterializedViewsRequest
      * @return ListMaterializedViewsResponse
@@ -10990,7 +10994,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the disaster recovery switchover progress of disaster recovery projects.</p>
+     * <p>Lists the disaster recovery transition progress of disaster recovery projects.</p>
      * 
      * @param request ListProjectDrProgressRequest
      * @param headers map
@@ -11036,7 +11040,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the disaster recovery switchover progress of disaster recovery projects.</p>
+     * <p>Lists the disaster recovery transition progress of disaster recovery projects.</p>
      * 
      * @param request ListProjectDrProgressRequest
      * @return ListProjectDrProgressResponse
@@ -12655,7 +12659,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries job rerun prompts. If a job falls back from MaxCompute SQL 2.0 to 1.0, this operation returns prompt messages and help links.</p>
+     * <p>Queries job rerun prompts. Returns prompt messages and help links when a job falls back from MaxCompute SQL 2.0 to 1.0.</p>
      * 
      * @param tmpReq MessageInfoRequest
      * @param headers map
@@ -12735,7 +12739,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries job rerun prompts. If a job falls back from MaxCompute SQL 2.0 to 1.0, this operation returns prompt messages and help links.</p>
+     * <p>Queries job rerun prompts. Returns prompt messages and help links when a job falls back from MaxCompute SQL 2.0 to 1.0.</p>
      * 
      * @param request MessageInfoRequest
      * @return MessageInfoResponse
@@ -13085,7 +13089,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the level-1 Tunnel slot usage or limit for the current tenant in the requested region and returns a time-sampled metric series. The request body must contain at least an empty object.</p>
+     * <p>Queries the level-1 Tunnel slot usage or limit for the current tenant in the requested region, and returns a time-sampled metric series. The request body must contain at least an empty object.</p>
      * 
      * @param request QueryParentTunnelMetricRequest
      * @param headers map
@@ -13141,7 +13145,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the level-1 Tunnel slot usage or limit for the current tenant in the requested region and returns a time-sampled metric series. The request body must contain at least an empty object.</p>
+     * <p>Queries the level-1 Tunnel slot usage or limit for the current tenant in the requested region, and returns a time-sampled metric series. The request body must contain at least an empty object.</p>
      * 
      * @param request QueryParentTunnelMetricRequest
      * @return QueryParentTunnelMetricResponse
@@ -14066,7 +14070,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Downloads the offline LogView file of a specified job instance. Returns the binary file as an attachment upon success. Save the response body as a file.</p>
+     * <p>Downloads the offline LogView file of a specified job instance. Returns a binary file as an attachment upon success. Save the response body as a file.</p>
      * 
      * @param tmpReq SaveLogviewRequest
      * @param headers map
@@ -14146,7 +14150,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Downloads the offline LogView file of a specified job instance. Returns the binary file as an attachment upon success. Save the response body as a file.</p>
+     * <p>Downloads the offline LogView file of a specified job instance. Returns a binary file as an attachment upon success. Save the response body as a file.</p>
      * 
      * @param request SaveLogviewRequest
      * @return SaveLogviewResponse

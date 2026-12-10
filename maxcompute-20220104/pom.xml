@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.aliyun</groupId>
   <artifactId>maxcompute20220104</artifactId>
-  <version>7.2.0</version>
+  <version>7.2.1</version>
   <packaging>jar</packaging>
   <name>maxcompute20220104</name>
   <description>Alibaba Cloud MaxCompute (20220104) SDK for Java
@@ -66,7 +66,7 @@
     <dependency>
       <groupId>com.aliyun</groupId>
       <artifactId>alibabacloud-gateway-pop</artifactId>
-      <version>0.1.7</version>
+      <version>0.1.8</version>
     </dependency>
   </dependencies>
   <build>

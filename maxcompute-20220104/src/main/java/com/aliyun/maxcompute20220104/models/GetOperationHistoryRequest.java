@@ -50,7 +50,7 @@ public class GetOperationHistoryRequest extends TeaModel {
     public String h;
 
     /**
-     * <p>The instance ID is obtained from the path parameter instance. You can omit this query parameter.</p>
+     * <p>The instance ID, which is obtained from the instance path parameter. You can omit this query parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>20261204000000000example</p>
@@ -59,7 +59,7 @@ public class GetOperationHistoryRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The project name is obtained from the path parameter project. You can omit this query parameter.</p>
+     * <p>The project name, which is obtained from the project path parameter. You can omit this query parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>example_project</p>

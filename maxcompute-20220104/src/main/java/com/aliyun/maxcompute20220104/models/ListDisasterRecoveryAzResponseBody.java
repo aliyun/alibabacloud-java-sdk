@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListDisasterRecoveryAzResponseBody extends TeaModel {
     /**
-     * <p>The query result of the zone-disaster recovery zones for the project.</p>
+     * <p>The query results for the zone-disaster recovery zones of the project.</p>
      */
     @NameInMap("data")
     public ListDisasterRecoveryAzResponseBodyData data;
 
     /**
-     * <p>The error code. This parameter is empty if the query is successful.</p>
+     * <p>The error code. Empty if the query is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>NO_PERMISSION</p>
@@ -20,7 +20,7 @@ public class ListDisasterRecoveryAzResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message. This parameter is empty if the query is successful.</p>
+     * <p>The error message. Empty if the query is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>Access denied.</p>
@@ -29,7 +29,7 @@ public class ListDisasterRecoveryAzResponseBody extends TeaModel {
     public String errorMsg;
 
     /**
-     * <p>The HTTP status code in the response body. This parameter is empty if the query is successful.</p>
+     * <p>The HTTP status code in the response body. Empty if the query is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -93,7 +93,7 @@ public class ListDisasterRecoveryAzResponseBody extends TeaModel {
 
     public static class ListDisasterRecoveryAzResponseBodyDataDisasterRecoveriesAvailableZonesStatus extends TeaModel {
         /**
-         * <p>The compute disaster recovery status. A value of inuse is returned for the zone where the source cluster resides, and a value of reserved is returned for the zone where the disaster recovery cluster resides. This value is not set for other zones.</p>
+         * <p>The compute disaster recovery status. inuse is returned for the zone where the source cluster resides, reserved is returned for the zone where the disaster recovery cluster resides, and this value is not set for other zones.</p>
          * 
          * <strong>example:</strong>
          * <p>inuse</p>
@@ -135,7 +135,7 @@ public class ListDisasterRecoveryAzResponseBody extends TeaModel {
 
     public static class ListDisasterRecoveryAzResponseBodyDataDisasterRecoveriesAvailableZones extends TeaModel {
         /**
-         * <p>The ID of the zone corresponding to this entry.</p>
+         * <p>The zone ID corresponding to this entry.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou-h</p>
@@ -153,7 +153,7 @@ public class ListDisasterRecoveryAzResponseBody extends TeaModel {
         public Long dataSize;
 
         /**
-         * <p>This field is not returned by the current API operation.</p>
+         * <p>Not returned by the current API operation.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -162,7 +162,7 @@ public class ListDisasterRecoveryAzResponseBody extends TeaModel {
         public Long id;
 
         /**
-         * <p>The name of the project.</p>
+         * <p>The project name.</p>
          * 
          * <strong>example:</strong>
          * <p>demo_project</p>
@@ -198,7 +198,7 @@ public class ListDisasterRecoveryAzResponseBody extends TeaModel {
         public String quotaNickname;
 
         /**
-         * <p>The region. This field is not returned by the current API operation.</p>
+         * <p>The region. Not returned by the current API operation.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SaveLogviewResponseBody extends TeaModel {
     /**
-     * <p>The file stream in the HTTP response. Read this stream upon a successful download.</p>
+     * <p>The file stream read from the HTTP response upon a successful download.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;currentEpochMilli&quot;:1767225600000,&quot;subStatusHistory&quot;:[],&quot;operationHistory&quot;:[]}</p>
@@ -41,7 +41,7 @@ public class SaveLogviewResponseBody extends TeaModel {
     public Integer httpCode;
 
     /**
-     * <p>The unique identifier of the request. You can use this ID to troubleshoot issues.</p>
+     * <p>The unique identifier of the request, which can be used for troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>4C10A9B2-301D-4D8F-A772-7EC99C000001</p>

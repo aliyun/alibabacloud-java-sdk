@@ -41,7 +41,7 @@ public class GetOperationHistoryResponseBody extends TeaModel {
     public Integer httpCode;
 
     /**
-     * <p>The unique identifier of the request. You can use it to troubleshoot issues.</p>
+     * <p>The unique identifier of the request, which can be used for troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>4C10A9B2-301D-4D8F-A772-7EC99C000001</p>

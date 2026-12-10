@@ -32,7 +32,7 @@ public class GetLogviewTableDownloadUrlResponseBody extends TeaModel {
     public String errorMsg;
 
     /**
-     * <p>The HTTP status code in the response body. This parameter is empty if the query is successful.</p>
+     * <p>The status code in the response body. This parameter is empty if the query is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAllTenantRolesRequest extends TeaModel {
     /**
-     * <p>The region ID. If you do not specify this parameter, the region of the current request is used.</p>
+     * <p>The region ID. If this parameter is not specified, the region of the current request is used.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -14,7 +14,7 @@ public class ListAllTenantRolesRequest extends TeaModel {
     public String region;
 
     /**
-     * <p>The MaxCompute tenant ID. If you do not specify this parameter, the tenant to which the current caller belongs is used.</p>
+     * <p>The MaxCompute tenant ID. If this parameter is not specified, the tenant to which the current caller belongs is used.</p>
      * 
      * <strong>example:</strong>
      * <p>1234567890123456</p>

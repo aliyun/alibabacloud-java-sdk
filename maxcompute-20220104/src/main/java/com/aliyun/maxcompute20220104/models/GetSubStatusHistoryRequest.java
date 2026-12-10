@@ -14,7 +14,7 @@ public class GetSubStatusHistoryRequest extends TeaModel {
     public String accessId;
 
     /**
-     * <p>The legacy authentication parameter. You do not need to provide an AccessKey secret in this field for the current operation.</p>
+     * <p>The legacy authentication parameter. You do not need to provide an AccessKey Secret in this field for the current operation.</p>
      * 
      * <strong>example:</strong>
      * <p>accessKey</p>
@@ -23,7 +23,7 @@ public class GetSubStatusHistoryRequest extends TeaModel {
     public String accessKey;
 
     /**
-     * <p>The legacy authentication parameter. You can omit this parameter because the current operation uses the request identity to access the job instance.</p>
+     * <p>The legacy authentication parameter. This parameter is optional because the current operation uses the request identity to access the job instance.</p>
      * 
      * <strong>example:</strong>
      * <p>BEARER_TOKEN</p>
@@ -32,7 +32,7 @@ public class GetSubStatusHistoryRequest extends TeaModel {
     public String authType;
 
     /**
-     * <p>The extended query parameters. Use a JSON object in which both keys and values are strings. If you omit this parameter, an empty object is used.</p>
+     * <p>The extended query parameters. Use a JSON object where both keys and values are strings. If omitted, an empty object is used.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -50,7 +50,7 @@ public class GetSubStatusHistoryRequest extends TeaModel {
     public String h;
 
     /**
-     * <p>The instance ID, which is obtained from the instance path parameter. You can omit this query parameter.</p>
+     * <p>The instance ID. This query parameter is optional because the value is obtained from the instance path parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>20261204000000000example</p>
@@ -59,7 +59,7 @@ public class GetSubStatusHistoryRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The project name, which is obtained from the project path parameter. You can omit this query parameter.</p>
+     * <p>The project name. This query parameter is optional because the value is obtained from the project path parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>example_project</p>
@@ -68,7 +68,7 @@ public class GetSubStatusHistoryRequest extends TeaModel {
     public String projectName;
 
     /**
-     * <p>The list of subkeys used by the selected LogView data items. If you omit this parameter, an empty list is used.</p>
+     * <p>The list of subkeys used by the selected LogView data items. If omitted, an empty list is used.</p>
      * 
      * <strong>example:</strong>
      * <p>[]</p>

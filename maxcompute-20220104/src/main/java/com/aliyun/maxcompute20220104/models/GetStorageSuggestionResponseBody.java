@@ -38,7 +38,7 @@ public class GetStorageSuggestionResponseBody extends TeaModel {
     public Integer httpCode;
 
     /**
-     * <p>The unique identifier of the API request. Provide this identifier when troubleshooting call issues.</p>
+     * <p>The unique identifier of the API request. Provide this identifier when troubleshooting API calls.</p>
      * 
      * <strong>example:</strong>
      * <p>0be3e0aa16667684362147582e038f</p>
@@ -99,6 +99,7 @@ public class GetStorageSuggestionResponseBody extends TeaModel {
          * <p>0</p>
          */
         @NameInMap("createTime")
+        @Deprecated
         public Long createTime;
 
         /**
@@ -108,6 +109,7 @@ public class GetStorageSuggestionResponseBody extends TeaModel {
          * <p>0</p>
          */
         @NameInMap("lastAccessTime")
+        @Deprecated
         public Long lastAccessTime;
 
         /**
@@ -117,10 +119,11 @@ public class GetStorageSuggestionResponseBody extends TeaModel {
          * <p>null</p>
          */
         @NameInMap("partition")
+        @Deprecated
         public String partition;
 
         /**
-         * <p>The current storage cost. For the currency, see priceUnit.</p>
+         * <p>The current storage cost. The currency is specified by priceUnit.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -147,7 +150,7 @@ public class GetStorageSuggestionResponseBody extends TeaModel {
         public String project;
 
         /**
-         * <p>The estimated storage cost saved after applying the suggestions. For the currency, see priceUnit.</p>
+         * <p>The estimated storage cost saved after the suggestion is applied. The currency is specified by priceUnit.</p>
          * 
          * <strong>example:</strong>
          * <p>35</p>
@@ -162,6 +165,7 @@ public class GetStorageSuggestionResponseBody extends TeaModel {
          * <p>null</p>
          */
         @NameInMap("schema")
+        @Deprecated
         public String schema;
 
         /**
@@ -171,10 +175,11 @@ public class GetStorageSuggestionResponseBody extends TeaModel {
          * <p>0</p>
          */
         @NameInMap("size")
+        @Deprecated
         public Double size;
 
         /**
-         * <p>The estimated storage cost after applying the suggested plan. For the currency, see priceUnit.</p>
+         * <p>The estimated storage cost after the suggested plan is applied. The currency is specified by priceUnit.</p>
          * 
          * <strong>example:</strong>
          * <p>65</p>
@@ -189,6 +194,7 @@ public class GetStorageSuggestionResponseBody extends TeaModel {
          * <p>null</p>
          */
         @NameInMap("suggestedType")
+        @Deprecated
         public String suggestedType;
 
         /**
@@ -198,6 +204,7 @@ public class GetStorageSuggestionResponseBody extends TeaModel {
          * <p>null</p>
          */
         @NameInMap("table")
+        @Deprecated
         public String table;
 
         /**
@@ -207,6 +214,7 @@ public class GetStorageSuggestionResponseBody extends TeaModel {
          * <p>null</p>
          */
         @NameInMap("type")
+        @Deprecated
         public String type;
 
         /**
@@ -216,6 +224,7 @@ public class GetStorageSuggestionResponseBody extends TeaModel {
          * <p>null</p>
          */
         @NameInMap("unit")
+        @Deprecated
         public String unit;
 
         public static GetStorageSuggestionResponseBodyDataStorageSuggestionInfoList build(java.util.Map<String, ?> map) throws Exception {
@@ -223,6 +232,7 @@ public class GetStorageSuggestionResponseBody extends TeaModel {
             return TeaModel.build(map, self);
         }
 
+        @Deprecated
         public GetStorageSuggestionResponseBodyDataStorageSuggestionInfoList setCreateTime(Long createTime) {
             this.createTime = createTime;
             return this;
@@ -231,6 +241,7 @@ public class GetStorageSuggestionResponseBody extends TeaModel {
             return this.createTime;
         }
 
+        @Deprecated
         public GetStorageSuggestionResponseBodyDataStorageSuggestionInfoList setLastAccessTime(Long lastAccessTime) {
             this.lastAccessTime = lastAccessTime;
             return this;
@@ -239,6 +250,7 @@ public class GetStorageSuggestionResponseBody extends TeaModel {
             return this.lastAccessTime;
         }
 
+        @Deprecated
         public GetStorageSuggestionResponseBodyDataStorageSuggestionInfoList setPartition(String partition) {
             this.partition = partition;
             return this;
@@ -279,6 +291,7 @@ public class GetStorageSuggestionResponseBody extends TeaModel {
             return this.savedPrice;
         }
 
+        @Deprecated
         public GetStorageSuggestionResponseBodyDataStorageSuggestionInfoList setSchema(String schema) {
             this.schema = schema;
             return this;
@@ -287,6 +300,7 @@ public class GetStorageSuggestionResponseBody extends TeaModel {
             return this.schema;
         }
 
+        @Deprecated
         public GetStorageSuggestionResponseBodyDataStorageSuggestionInfoList setSize(Double size) {
             this.size = size;
             return this;
@@ -303,6 +317,7 @@ public class GetStorageSuggestionResponseBody extends TeaModel {
             return this.suggestedPrice;
         }
 
+        @Deprecated
         public GetStorageSuggestionResponseBodyDataStorageSuggestionInfoList setSuggestedType(String suggestedType) {
             this.suggestedType = suggestedType;
             return this;
@@ -311,6 +326,7 @@ public class GetStorageSuggestionResponseBody extends TeaModel {
             return this.suggestedType;
         }
 
+        @Deprecated
         public GetStorageSuggestionResponseBodyDataStorageSuggestionInfoList setTable(String table) {
             this.table = table;
             return this;
@@ -319,6 +335,7 @@ public class GetStorageSuggestionResponseBody extends TeaModel {
             return this.table;
         }
 
+        @Deprecated
         public GetStorageSuggestionResponseBodyDataStorageSuggestionInfoList setType(String type) {
             this.type = type;
             return this;
@@ -327,6 +344,7 @@ public class GetStorageSuggestionResponseBody extends TeaModel {
             return this.type;
         }
 
+        @Deprecated
         public GetStorageSuggestionResponseBodyDataStorageSuggestionInfoList setUnit(String unit) {
             this.unit = unit;
             return this;
@@ -339,7 +357,7 @@ public class GetStorageSuggestionResponseBody extends TeaModel {
 
     public static class GetStorageSuggestionResponseBodyData extends TeaModel {
         /**
-         * <p>The date corresponding to the statistical data, in the format of yyyyMMdd.</p>
+         * <p>The date corresponding to the statistical data, in the yyyyMMdd format.</p>
          * 
          * <strong>example:</strong>
          * <p>20260101</p>
@@ -348,7 +366,7 @@ public class GetStorageSuggestionResponseBody extends TeaModel {
         public String date;
 
         /**
-         * <p>The actual page number of the query. Pages start from 1.</p>
+         * <p>The actual page number of the current query. Pages start from 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -357,7 +375,7 @@ public class GetStorageSuggestionResponseBody extends TeaModel {
         public Long pageNumber;
 
         /**
-         * <p>The page size used for the query.</p>
+         * <p>The page size used for the current query.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

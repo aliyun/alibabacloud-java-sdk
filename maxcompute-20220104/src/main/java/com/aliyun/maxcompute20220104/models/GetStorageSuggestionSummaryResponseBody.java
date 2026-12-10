@@ -117,6 +117,7 @@ public class GetStorageSuggestionSummaryResponseBody extends TeaModel {
          * <p>null</p>
          */
         @NameInMap("project")
+        @Deprecated
         public String project;
 
         /**
@@ -165,7 +166,7 @@ public class GetStorageSuggestionSummaryResponseBody extends TeaModel {
         public String suggestedUnit;
 
         /**
-         * <p>The summary dimension. standardStorage, lowFreqStorage, and longTermStorage represent standard storage, low-frequency storage, and long-term storage, respectively. totalStorage represents the total.</p>
+         * <p>The summary dimension. standardStorage, lowFreqStorage, and longTermStorage indicate standard, low-frequency, and long-term storage, respectively. totalStorage indicates the total.</p>
          * 
          * <strong>example:</strong>
          * <p>standardStorage</p>
@@ -203,6 +204,7 @@ public class GetStorageSuggestionSummaryResponseBody extends TeaModel {
             return this.priceUnit;
         }
 
+        @Deprecated
         public GetStorageSuggestionSummaryResponseBodyDataStorageCostInfoList setProject(String project) {
             this.project = project;
             return this;

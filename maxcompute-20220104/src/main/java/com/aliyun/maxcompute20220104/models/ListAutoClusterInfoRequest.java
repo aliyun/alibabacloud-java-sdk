@@ -29,13 +29,13 @@ public class ListAutoClusterInfoRequest extends TeaModel {
     public Long pageSize;
 
     /**
-     * <p>Specifies the scope of benefit statistics. A value of false indicates that the daily benefits from the latest batch of data are retrieved. A value of true indicates that the cumulative benefits after clustering is applied are calculated. Default value: false.</p>
+     * <p>The benefit statistics scope. A value of false indicates that the daily benefits from the latest batch of data are retrieved. A value of true indicates that the cumulative benefits after clustering is applied are calculated. Default value: false.</p>
      */
     @NameInMap("sinceCreated")
     public Boolean sinceCreated;
 
     /**
-     * <p>The sort field. Valid values: savedTime, savedCu, savedShuffle, benefitJobCount, and date. Default value: savedCu.</p>
+     * <p>The sort field. Valid values: <code>savedTime</code>, <code>savedCu</code>, <code>savedShuffle</code>, <code>benefitJobCount</code>, and <code>date</code>. Default value: <code>savedCu</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>savedCu</p>

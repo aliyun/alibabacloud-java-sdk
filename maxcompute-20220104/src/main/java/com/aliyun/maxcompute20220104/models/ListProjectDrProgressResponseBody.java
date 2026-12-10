@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListProjectDrProgressResponseBody extends TeaModel {
     /**
-     * <p>The paging query results for the zone-disaster recovery transform progress of projects.</p>
+     * <p>The paging query results of the zone-disaster recovery transition progress for projects.</p>
      */
     @NameInMap("data")
     public ListProjectDrProgressResponseBodyData data;
 
     /**
-     * <p>The error code. This field is empty if the query succeeds.</p>
+     * <p>The error code. This parameter is empty if the query is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>NO_PERMISSION</p>
@@ -20,7 +20,7 @@ public class ListProjectDrProgressResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message. This field is empty if the query succeeds.</p>
+     * <p>The error message. This parameter is empty if the query is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>Access denied.</p>
@@ -29,7 +29,7 @@ public class ListProjectDrProgressResponseBody extends TeaModel {
     public String errorMsg;
 
     /**
-     * <p>The HTTP status code in the response body. This field is empty if the query succeeds.</p>
+     * <p>The HTTP status code in the response body. This parameter is empty if the query is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -38,7 +38,7 @@ public class ListProjectDrProgressResponseBody extends TeaModel {
     public Integer httpCode;
 
     /**
-     * <p>The unique identifier of the request. You can use this ID for troubleshooting.</p>
+     * <p>The unique identifier of the request. You can use this ID to troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>4C10A9B2-301D-4D8F-A772-7EC99C000001</p>
@@ -93,7 +93,15 @@ public class ListProjectDrProgressResponseBody extends TeaModel {
 
     public static class ListProjectDrProgressResponseBodyDataDisasterRecoveriesProgress extends TeaModel {
         /**
-         * <p>The storage disaster recovery status of the project. A value of preparing indicates that the feature is being enabled. A value of inuse indicates that the feature is enabled. A value of shrinking indicates that the feature is being disabled. A value of normal indicates that the storage is restored to normal. A value of failed indicates that the switchover failed. If progress data is missing for a project in the list, the system returns preparing for the project and sets the progress to 0.0.</p>
+         * <p>The storage disaster recovery status of the project. Valid values:</p>
+         * <ul>
+         * <li>preparing: enabling</li>
+         * <li>inuse: enabled</li>
+         * <li>shrinking: disabling</li>
+         * <li>normal: restored to normal storage</li>
+         * <li>failed: transition failed
+         * If progress data is missing for a project in the list, the system returns preparing for the project and 0.0 for the progress.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>preparing</p>
@@ -102,7 +110,7 @@ public class ListProjectDrProgressResponseBody extends TeaModel {
         public String drStatus;
 
         /**
-         * <p>The completion percentage of the current enable or disable operation. Valid values: 0.0 to 1.0. For example, a value of 0.75 indicates that the current operation is 75% complete. The system returns 1.0 if the switchover succeeds, and 0.0 if the switchover fails. The system also returns 1.0 if no objects are included in the statistics during the switchover. You must determine the actual status by checking this value together with drStatus.</p>
+         * <p>The completion ratio of the current enabling or disabling operation. Valid values: 0.0 to 1.0. For example, 0.75 indicates that the current operation is 75% complete. The system returns 1.0 if the transition is successful, and 0.0 if the transition fails. The system also returns 1.0 if no objects are involved in the statistics during the transition. You must check the status together with drStatus.</p>
          * 
          * <strong>example:</strong>
          * <p>0.75</p>
@@ -152,7 +160,7 @@ public class ListProjectDrProgressResponseBody extends TeaModel {
 
     public static class ListProjectDrProgressResponseBodyData extends TeaModel {
         /**
-         * <p>The list of project progress entries on the current page. If an empty list is returned, the pagination fields are omitted from the response.</p>
+         * <p>The list of project progress entries on the current page. If an empty list is returned, the pagination fields are omitted in the response.</p>
          */
         @NameInMap("disasterRecoveriesProgress")
         public java.util.List<ListProjectDrProgressResponseBodyDataDisasterRecoveriesProgress> disasterRecoveriesProgress;
@@ -167,7 +175,7 @@ public class ListProjectDrProgressResponseBody extends TeaModel {
         public Long pageNumber;
 
         /**
-         * <p>The actual page size.</p>
+         * <p>The actual number of entries returned per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

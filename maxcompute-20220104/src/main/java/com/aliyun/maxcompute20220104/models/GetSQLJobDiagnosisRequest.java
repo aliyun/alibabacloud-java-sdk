@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetSQLJobDiagnosisRequest extends TeaModel {
     /**
-     * <p>The SQL job instance ID.</p>
+     * <p>The ID of the SQL job instance.</p>
      * 
      * <strong>example:</strong>
      * <p>20250101000000000g0000000001</p>
@@ -14,7 +14,7 @@ public class GetSQLJobDiagnosisRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The real-time diagnostic task ID. If omitted, you must specify both projectName and instanceId.</p>
+     * <p>The real-time diagnostic task ID. If omitted, both projectName and instanceId must be provided.</p>
      * 
      * <strong>example:</strong>
      * <p>5f6db3ed-0331-30a1-b657-b64621d1eb15</p>
@@ -32,7 +32,7 @@ public class GetSQLJobDiagnosisRequest extends TeaModel {
     public String projectName;
 
     /**
-     * <p>The region ID. If omitted, the region where the current request is initiated is used.</p>
+     * <p>The region ID. If omitted, the region where the current request is made is used.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>

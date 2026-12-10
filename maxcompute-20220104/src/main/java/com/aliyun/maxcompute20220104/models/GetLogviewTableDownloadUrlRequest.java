@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetLogviewTableDownloadUrlRequest extends TeaModel {
     /**
-     * <p>The JSON string of extended parameters. Both keys and values are strings. You can use the version key to specify the LogView table data version.</p>
+     * <p>The JSON string of extended parameters. Both keys and values are strings. You can use the version key to specify the version of the LogView table data.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;version&quot;:&quot;detail&quot;}</p>

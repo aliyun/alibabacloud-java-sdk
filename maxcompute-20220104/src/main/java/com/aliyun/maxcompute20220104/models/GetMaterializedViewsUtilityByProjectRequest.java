@@ -5,12 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetMaterializedViewsUtilityByProjectRequest extends TeaModel {
     /**
-     * <p>Specifies whether to calculate cumulative statistics. Valid values:</p>
-     * <ul>
-     * <li>true: The cumulative value since creation.</li>
-     * <li>false: The value for a single day.
-     * Default value: true.</li>
-     * </ul>
+     * <p>Specifies whether to accumulate statistics. A value of true indicates that the statistics are accumulated since creation. A value of false indicates that the statistics are calculated for a single day. Default value: true.</p>
      */
     @NameInMap("sinceCreated")
     public Boolean sinceCreated;

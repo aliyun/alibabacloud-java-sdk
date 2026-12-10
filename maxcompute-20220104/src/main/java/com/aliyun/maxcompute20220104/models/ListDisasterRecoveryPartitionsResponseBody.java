@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListDisasterRecoveryPartitionsResponseBody extends TeaModel {
     /**
-     * <p>The zone-disaster recovery partition query results for the project and table.</p>
+     * <p>The query results of zone-disaster recovery partitions for the project and table.</p>
      */
     @NameInMap("data")
     public ListDisasterRecoveryPartitionsResponseBodyData data;
@@ -93,7 +93,7 @@ public class ListDisasterRecoveryPartitionsResponseBody extends TeaModel {
 
     public static class ListDisasterRecoveryPartitionsResponseBodyDataDisasterRecoveriesPartitions extends TeaModel {
         /**
-         * <p>The key is the zone ID, and the value is the disaster recovery readiness status of the partition. The same partition returns the same value across all configured zones. An empty object is returned if no zones are configured.</p>
+         * <p>The key is the zone ID and the value is the disaster recovery readiness status of the partition. The same value is returned for the same partition across all configured zones. An empty object is returned if no zone is configured.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;cn-hangzhou-h&quot;:100.0,&quot;cn-hangzhou-i&quot;:100.0}</p>
@@ -111,7 +111,7 @@ public class ListDisasterRecoveryPartitionsResponseBody extends TeaModel {
         public Long dataSize;
 
         /**
-         * <p>Not returned by the current API operation.</p>
+         * <p>This parameter is not returned by the current API operation.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -120,7 +120,7 @@ public class ListDisasterRecoveryPartitionsResponseBody extends TeaModel {
         public Long id;
 
         /**
-         * <p>The last modified time of the partition, represented as a UNIX timestamp in milliseconds. A value of 0 is returned if the modification time is missing.</p>
+         * <p>The last modified time of the partition, represented as a UNIX timestamp in milliseconds. 0 is returned if the modification time is unavailable.</p>
          * 
          * <strong>example:</strong>
          * <p>1735689600000</p>
@@ -147,7 +147,7 @@ public class ListDisasterRecoveryPartitionsResponseBody extends TeaModel {
         public String projectName;
 
         /**
-         * <p>Not returned by the current API operation.</p>
+         * <p>This parameter is not returned by the current API operation.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>

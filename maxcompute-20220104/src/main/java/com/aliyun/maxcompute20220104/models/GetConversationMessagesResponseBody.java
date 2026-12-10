@@ -11,7 +11,7 @@ public class GetConversationMessagesResponseBody extends TeaModel {
     public GetConversationMessagesResponseBodyData data;
 
     /**
-     * <p>The error code. This field is not returned when the call is successful. When the call fails, a specific error code is returned to help identify the cause of the error.</p>
+     * <p>The error code. This field is not returned if the call is successful. If the call fails, a specific error code is returned to help identify the cause of the error.</p>
      * 
      * <strong>example:</strong>
      * <p>InvalidParameter</p>
@@ -20,7 +20,7 @@ public class GetConversationMessagesResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message. This field is not returned when the call is successful. When the call fails, a human-readable error description is returned.</p>
+     * <p>The error message. This field is not returned if the call is successful. If the call fails, a human-readable error description is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>The specified parameter is invalid.</p>
@@ -29,7 +29,7 @@ public class GetConversationMessagesResponseBody extends TeaModel {
     public String errorMsg;
 
     /**
-     * <p>The business status code. This field is not returned when the call is successful. When the call fails, the corresponding HTTP error code is returned, such as 400, 403, 404, or 500.</p>
+     * <p>The business status code. This field is not returned if the call is successful. If the call fails, the corresponding HTTP error code is returned, such as 400, 403, 404, or 500.</p>
      * 
      * <strong>example:</strong>
      * <p>400</p>
@@ -91,6 +91,79 @@ public class GetConversationMessagesResponseBody extends TeaModel {
         return this.requestId;
     }
 
+    public static class GetConversationMessagesResponseBodyDataExecutionError extends TeaModel {
+        /**
+         * <p>The public error code of the system task execution, which can be used to distinguish timeouts from other execution failures.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>AGENT_EXECUTION_FAILED</p>
+         */
+        @NameInMap("code")
+        public String code;
+
+        /**
+         * <p>The cause of the failure that can be displayed to the user.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>This analysis could not be completed. Please try again later.</p>
+         */
+        @NameInMap("message")
+        public String message;
+
+        /**
+         * <p>The original request ID of the system task execution, which can be used to locate the failure.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ma-exec-01jf8t2k6z1r3h5n7q9xb2cd4e</p>
+         */
+        @NameInMap("requestId")
+        public String requestId;
+
+        /**
+         * <p>Specifies whether the failed system task can be retried.</p>
+         */
+        @NameInMap("retryable")
+        public Boolean retryable;
+
+        public static GetConversationMessagesResponseBodyDataExecutionError build(java.util.Map<String, ?> map) throws Exception {
+            GetConversationMessagesResponseBodyDataExecutionError self = new GetConversationMessagesResponseBodyDataExecutionError();
+            return TeaModel.build(map, self);
+        }
+
+        public GetConversationMessagesResponseBodyDataExecutionError setCode(String code) {
+            this.code = code;
+            return this;
+        }
+        public String getCode() {
+            return this.code;
+        }
+
+        public GetConversationMessagesResponseBodyDataExecutionError setMessage(String message) {
+            this.message = message;
+            return this;
+        }
+        public String getMessage() {
+            return this.message;
+        }
+
+        public GetConversationMessagesResponseBodyDataExecutionError setRequestId(String requestId) {
+            this.requestId = requestId;
+            return this;
+        }
+        public String getRequestId() {
+            return this.requestId;
+        }
+
+        public GetConversationMessagesResponseBodyDataExecutionError setRetryable(Boolean retryable) {
+            this.retryable = retryable;
+            return this;
+        }
+        public Boolean getRetryable() {
+            return this.retryable;
+        }
+
+    }
+
     public static class GetConversationMessagesResponseBodyDataMessagesBlocks extends TeaModel {
         /**
          * <p>The text content of the content block.</p>
@@ -129,7 +202,7 @@ public class GetConversationMessagesResponseBody extends TeaModel {
         public String role;
 
         /**
-         * <p>The source information of the content block, which may include the SQL statement used to generate the block, the associated tables, and the project name.</p>
+         * <p>The source information of the content block, which may include the SQL statement used to generate the block, associated tables, and project name.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;projectName&quot;:&quot;odps_project&quot;,&quot;sql&quot;:&quot;SELECT ds, SUM(amount) AS total FROM sales WHERE ds &gt;= &quot;20260801&quot; GROUP BY ds ORDER BY ds;&quot;,&quot;executionId&quot;:&quot;20260827085338123abcdefg&quot;,&quot;tables&quot;:[&quot;odps_project.sales&quot;],&quot;generatedAt&quot;:1756284818}</p>
@@ -138,13 +211,13 @@ public class GetConversationMessagesResponseBody extends TeaModel {
         public java.util.Map<String, ?> source;
 
         /**
-         * <p>The content block status. Valid values:</p>
+         * <p>The status of the content block. Valid values:</p>
          * <ul>
          * <li>ready: Ready.</li>
          * <li>running: Running.</li>
          * <li>completed: Completed.</li>
          * <li>error: Error.</li>
-         * <li>cancelled: Canceled.</li>
+         * <li>cancelled: Cancelled.</li>
          * <li>required: Pending confirmation.</li>
          * <li>resolved: Resolved.</li>
          * <li>rejected: Rejected.</li>
@@ -168,7 +241,7 @@ public class GetConversationMessagesResponseBody extends TeaModel {
         public String title;
 
         /**
-         * <p>The content block type. Valid values:</p>
+         * <p>The type of the content block. Valid values:</p>
          * <ul>
          * <li>table: Table.</li>
          * <li>progress: Execution progress.</li>
@@ -264,7 +337,7 @@ public class GetConversationMessagesResponseBody extends TeaModel {
 
     public static class GetConversationMessagesResponseBodyDataMessagesCommandSelection extends TeaModel {
         /**
-         * <p>The analysis mode for the current turn. Valid values:</p>
+         * <p>The analysis mode for this turn. Valid values:</p>
          * <ul>
          * <li>standard: Standard mode.</li>
          * <li>deep: Deep analysis mode.</li>
@@ -327,7 +400,7 @@ public class GetConversationMessagesResponseBody extends TeaModel {
         public String turnId;
 
         /**
-         * <p>The workflow plan draft saved for the current conversation turn. The plan field contains the collected configurations, the missing field lists the parameters that still need to be provided, and the planVersion field identifies the version of the saved plan.</p>
+         * <p>The workflow plan draft saved for the current conversation turn. The plan field contains the collected configurations, the missing field lists the parameters that still need to be supplemented, and the planVersion field identifies the saved plan version.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;workflowId&quot;:&quot;text-dedup&quot;,&quot;stage&quot;:&quot;plan&quot;,&quot;plan&quot;:{&quot;project&quot;:&quot;demo_project&quot;,&quot;schema&quot;:&quot;default&quot;,&quot;mode&quot;:&quot;training&quot;},&quot;missing&quot;:[&quot;table&quot;,&quot;id&quot;,&quot;text&quot;],&quot;planVersion&quot;:&quot;pv-example&quot;}</p>
@@ -336,7 +409,7 @@ public class GetConversationMessagesResponseBody extends TeaModel {
         public java.util.Map<String, ?> workflowDraft;
 
         /**
-         * <p>The workflow execution information for the current conversation turn. The executionId field identifies the current execution, the planVersion field associates the execution with the plan used, the action field indicates the executed operation, and the status field indicates whether the execution is accepted, started, or succeeded.</p>
+         * <p>The workflow execution information for the current conversation turn. The executionId field identifies this execution, the planVersion field associates the plan used, the action field indicates the executed operation, and the status field indicates whether the execution is accepted, started, or succeeded.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;executionId&quot;:&quot;run-0123456789abcdef0123456789abcdef&quot;,&quot;planVersion&quot;:&quot;pv-example&quot;,&quot;action&quot;:&quot;sample&quot;,&quot;status&quot;:&quot;started&quot;}</p>
@@ -443,13 +516,13 @@ public class GetConversationMessagesResponseBody extends TeaModel {
         public java.util.Map<String, ?> answerPresentation;
 
         /**
-         * <p>The list of structured content blocks for the message, which carry the reasoning process, execution progress, pending confirmation operations, and analysis artifacts.</p>
+         * <p>The list of structured content blocks of the message, which carry the reasoning process, execution progress, pending confirmation operations, and analysis artifacts.</p>
          */
         @NameInMap("blocks")
         public java.util.List<GetConversationMessagesResponseBodyDataMessagesBlocks> blocks;
 
         /**
-         * <p>The task command and display status selected by the server for the current turn, which is used to restore the task entry point during history playback.</p>
+         * <p>The task command and display status selected by the server for this turn, which is used to restore the task entry point during history playback.</p>
          */
         @NameInMap("commandSelection")
         public GetConversationMessagesResponseBodyDataMessagesCommandSelection commandSelection;
@@ -504,12 +577,12 @@ public class GetConversationMessagesResponseBody extends TeaModel {
         public String role;
 
         /**
-         * <p>The message status. Valid values:</p>
+         * <p>The status of the message. Valid values:</p>
          * <ul>
          * <li>running: Generating.</li>
          * <li>completed: Completed.</li>
          * <li>failed: Failed.</li>
-         * <li>cancelled: Canceled.</li>
+         * <li>cancelled: Cancelled.</li>
          * <li>partial: Partially completed.</li>
          * </ul>
          * 
@@ -520,13 +593,13 @@ public class GetConversationMessagesResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The list of message timeline entries, which record text segments and content block references in chronological order to restore the complete display of the message.</p>
+         * <p>The list of message timeline entries, which record text snippets and content block references in chronological order to restore the complete display of the message.</p>
          */
         @NameInMap("timeline")
         public java.util.List<java.util.Map<String, ?>> timeline;
 
         /**
-         * <p>The ID of the turn to which the message belongs. Messages generated from the same request share the same turn ID.</p>
+         * <p>The ID of the turn to which the message belongs. Messages generated by the same request share the same turn.</p>
          * 
          * <strong>example:</strong>
          * <p>9f8e7d6c5b4a39281706f5e4d3c2b1a0</p>
@@ -535,7 +608,7 @@ public class GetConversationMessagesResponseBody extends TeaModel {
         public String turnId;
 
         /**
-         * <p>The workflow stage results associated with the current message. The workflowId field identifies the workflow, and the stage field identifies the stage. The remaining fields are determined by the workflow and stage. For example, during the planning stage of text deduplication, the collected configurations and the parameters that still need to be provided are returned.</p>
+         * <p>The workflow stage results associated with the current message. The workflowId field identifies the workflow, and the stage field identifies the stage. The remaining fields are determined by the workflow and stage. For example, text deduplication returns the collected configurations and the parameters that still need to be supplemented during the planning stage.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;workflowId&quot;:&quot;text-dedup&quot;,&quot;stage&quot;:&quot;plan&quot;,&quot;plan&quot;:{&quot;project&quot;:&quot;demo_project&quot;,&quot;schema&quot;:&quot;default&quot;,&quot;mode&quot;:&quot;training&quot;},&quot;missing&quot;:[&quot;table&quot;,&quot;id&quot;,&quot;text&quot;]}</p>
@@ -665,7 +738,7 @@ public class GetConversationMessagesResponseBody extends TeaModel {
 
     public static class GetConversationMessagesResponseBodyDataRunRefresh extends TeaModel {
         /**
-         * <p>The list of IDs for the runs that were successfully refreshed. A maximum of five IDs are returned.</p>
+         * <p>The list of IDs of the runs that were successfully refreshed. A maximum of five IDs are returned.</p>
          */
         @NameInMap("refreshedRunIds")
         public java.util.List<String> refreshedRunIds;
@@ -686,7 +759,7 @@ public class GetConversationMessagesResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The list of IDs for the runs whose latest status could not be confirmed. A maximum of five IDs are returned.</p>
+         * <p>The list of IDs of the runs whose latest status could not be confirmed. A maximum of five IDs are returned.</p>
          */
         @NameInMap("unconfirmedRunIds")
         public java.util.List<String> unconfirmedRunIds;
@@ -724,7 +797,13 @@ public class GetConversationMessagesResponseBody extends TeaModel {
 
     public static class GetConversationMessagesResponseBodyData extends TeaModel {
         /**
-         * <p>The maximum number of entries to return for the current request.</p>
+         * <p>The public failure information of the execution when reading a shared system scheduled task conversation.</p>
+         */
+        @NameInMap("executionError")
+        public GetConversationMessagesResponseBodyDataExecutionError executionError;
+
+        /**
+         * <p>The maximum number of entries to return for this request.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -748,7 +827,7 @@ public class GetConversationMessagesResponseBody extends TeaModel {
         public String nextToken;
 
         /**
-         * <p>The refresh results of the analysis runs for the current read operation. This field is returned only when the refreshRuns request parameter is set to true. It indicates the freshness of the refresh for the current read operation and does not represent the execution results of the analysis jobs themselves.</p>
+         * <p>The refresh results of the analysis runs for this read operation. This field is returned only when the refreshRuns request parameter is set to true. It indicates the freshness of the refresh for this read operation and does not represent the execution results of the analysis jobs themselves.</p>
          */
         @NameInMap("runRefresh")
         public GetConversationMessagesResponseBodyDataRunRefresh runRefresh;
@@ -761,7 +840,7 @@ public class GetConversationMessagesResponseBody extends TeaModel {
          * <li>waiting_approval: Waiting for confirmation.</li>
          * <li>completed: Completed.</li>
          * <li>failed: Failed.</li>
-         * <li>cancelled: Canceled.</li>
+         * <li>cancelled: Cancelled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -773,6 +852,14 @@ public class GetConversationMessagesResponseBody extends TeaModel {
         public static GetConversationMessagesResponseBodyData build(java.util.Map<String, ?> map) throws Exception {
             GetConversationMessagesResponseBodyData self = new GetConversationMessagesResponseBodyData();
             return TeaModel.build(map, self);
+        }
+
+        public GetConversationMessagesResponseBodyData setExecutionError(GetConversationMessagesResponseBodyDataExecutionError executionError) {
+            this.executionError = executionError;
+            return this;
+        }
+        public GetConversationMessagesResponseBodyDataExecutionError getExecutionError() {
+            return this.executionError;
         }
 
         public GetConversationMessagesResponseBodyData setMaxResults(Integer maxResults) {

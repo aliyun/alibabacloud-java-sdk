@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListCrossRegionRepTablesResponseBody extends TeaModel {
     /**
-     * <p>The query result, which includes the table replication details on the current page. If matching replication tasks are found, pagination information is also returned.</p>
+     * <p>The query results, which include the table replication details on the current page. If matching replication tasks are found, pagination information is also returned.</p>
      */
     @NameInMap("data")
     public ListCrossRegionRepTablesResponseBodyData data;
@@ -93,7 +93,7 @@ public class ListCrossRegionRepTablesResponseBody extends TeaModel {
 
     public static class ListCrossRegionRepTablesResponseBodyDataCrossRegionRepTables extends TeaModel {
         /**
-         * <p>The data version time in the backup region. For partitioned tables with partition statistics, the backup version time of the same partition mentioned above is used. The format is yyyy-MM-dd HH:mm:ss, and the time zone is UTC+8.</p>
+         * <p>The data version time in the backup region. For partitioned tables with partition statistics, the backup version time of the same partitions mentioned above is used. The format is yyyy-MM-dd HH:mm:ss, and the time zone is UTC+8.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-12-03 16:19:30</p>
@@ -120,7 +120,7 @@ public class ListCrossRegionRepTablesResponseBody extends TeaModel {
         public Long delay;
 
         /**
-         * <p>Indicates whether the primary and secondary data versions are consistent. For non-partitioned tables, the primary and secondary versions of the table are compared. For partitioned tables, true is returned only when partition statistics are obtained and all partitions involved in the statistics are consistent.</p>
+         * <p>Indicates whether the primary and secondary data versions are consistent. For non-partitioned tables, the primary and secondary versions of the table are compared. For partitioned tables, true is returned if partition statistics are obtained and all partitions involved in the statistics are consistent.</p>
          */
         @NameInMap("isConsistent")
         public Boolean isConsistent;
@@ -172,7 +172,7 @@ public class ListCrossRegionRepTablesResponseBody extends TeaModel {
         public String schemaName;
 
         /**
-         * <p>The table ID. This field is not returned in the current API implementation.</p>
+         * <p>The table ID. The current API implementation does not return this field.</p>
          * 
          * <strong>example:</strong>
          * <p>tableId-xxx</p>
@@ -310,7 +310,7 @@ public class ListCrossRegionRepTablesResponseBody extends TeaModel {
         public Long pageSize;
 
         /**
-         * <p>The total number of internal tables that match the query conditions. Only tables that have a cluster storage path are counted.</p>
+         * <p>The total number of internal tables that match the query conditions. Only tables with existing cluster storage paths are counted.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

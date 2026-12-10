@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetTaskTypeRequest extends TeaModel {
     /**
-     * <p>The legacy authentication parameter. An AccessKey ID is not required in this field for the current operation.</p>
+     * <p>The legacy authentication parameter. You do not need to provide an AccessKey ID in this field for the current operation.</p>
      * 
      * <strong>example:</strong>
      * <p>accessId</p>
@@ -14,7 +14,7 @@ public class GetTaskTypeRequest extends TeaModel {
     public String accessId;
 
     /**
-     * <p>The legacy authentication parameter. An AccessKey Secret is not required in this field for the current operation.</p>
+     * <p>The legacy authentication parameter. You do not need to provide an AccessKey Secret in this field for the current operation.</p>
      * 
      * <strong>example:</strong>
      * <p>accessKey</p>
@@ -32,7 +32,7 @@ public class GetTaskTypeRequest extends TeaModel {
     public String authType;
 
     /**
-     * <p>The extended query parameters. Use a JSON object where both keys and values are strings. If omitted, it is processed as an empty object.</p>
+     * <p>The extended query parameters. Use a JSON object where both keys and values are strings. If omitted, an empty object is used.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -50,7 +50,7 @@ public class GetTaskTypeRequest extends TeaModel {
     public String h;
 
     /**
-     * <p>The instance ID is obtained from the instance path parameter. This query parameter can be omitted.</p>
+     * <p>The instance ID is obtained from the instance path parameter. You can omit this query parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>20261204000000000example</p>
@@ -59,7 +59,7 @@ public class GetTaskTypeRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The project name is obtained from the project path parameter. This query parameter can be omitted.</p>
+     * <p>The project name is obtained from the project path parameter. You can omit this query parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>example_project</p>
@@ -77,7 +77,7 @@ public class GetTaskTypeRequest extends TeaModel {
     public java.util.List<String> subkeys;
 
     /**
-     * <p>The legacy authentication parameter. A token is not required in this field for the current operation.</p>
+     * <p>The legacy authentication parameter. You do not need to provide a token in this field for the current operation.</p>
      * 
      * <strong>example:</strong>
      * <p>token</p>

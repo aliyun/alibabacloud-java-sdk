@@ -32,7 +32,7 @@ public class GetErrorMsgResponseBody extends TeaModel {
     public String errorMsg;
 
     /**
-     * <p>The HTTP status code in the response body. This field is empty if the query is successful.</p>
+     * <p>The status code in the response body. This field is empty if the query is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -41,7 +41,7 @@ public class GetErrorMsgResponseBody extends TeaModel {
     public Integer httpCode;
 
     /**
-     * <p>The unique identifier of the request. You can use this ID for troubleshooting.</p>
+     * <p>The unique identifier of the request. You can use this ID to troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>4C10A9B2-301D-4D8F-A772-7EC99C000001</p>

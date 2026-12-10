@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListDisasterRecoveryTablesResponseBody extends TeaModel {
     /**
-     * <p>The query results of zone-disaster recovery tables in the project.</p>
+     * <p>The query results for zone-disaster recovery tables in the project.</p>
      */
     @NameInMap("data")
     public ListDisasterRecoveryTablesResponseBodyData data;
@@ -38,7 +38,7 @@ public class ListDisasterRecoveryTablesResponseBody extends TeaModel {
     public Integer httpCode;
 
     /**
-     * <p>The unique identifier of the request. You can use this ID to troubleshoot issues.</p>
+     * <p>The unique identifier of the request, which can be used for troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>4C10A9B2-301D-4D8F-A772-7EC99C000001</p>
@@ -93,7 +93,7 @@ public class ListDisasterRecoveryTablesResponseBody extends TeaModel {
 
     public static class ListDisasterRecoveryTablesResponseBodyDataDisasterRecoveriesTables extends TeaModel {
         /**
-         * <p>The key is the zone ID, and the value is the disaster recovery coverage percentage of the table. For partitioned tables, this value is calculated based on the proportion of partitions included in the statistics that meet the disaster recovery storage conditions. For non-partitioned tables, the value is 0 or 100. The same percentage is returned for the same table across all configured zones.</p>
+         * <p>The key is the zone ID, and the value is the disaster recovery coverage percentage of the table. For partitioned tables, this percentage is calculated based on the proportion of partitions included in the statistics that meet the disaster recovery storage conditions. For non-partitioned tables, the value is 0 or 100. The same table returns the same percentage across all configured zones.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;cn-hangzhou-h&quot;:75.0,&quot;cn-hangzhou-i&quot;:75.0}</p>
@@ -102,7 +102,7 @@ public class ListDisasterRecoveryTablesResponseBody extends TeaModel {
         public java.util.Map<String, Float> azStatus;
 
         /**
-         * <p>The logical data size of the table, in bytes. For partitioned tables, this value is the sum of the data sizes of the partitions included in the statistics.</p>
+         * <p>The logical data size of the table, in bytes. For partitioned tables, this value is the sum of the sizes of the partitions included in the statistics.</p>
          * 
          * <strong>example:</strong>
          * <p>1048576</p>
@@ -120,7 +120,7 @@ public class ListDisasterRecoveryTablesResponseBody extends TeaModel {
         public Long id;
 
         /**
-         * <p>Specifies whether the table is a partitioned table.</p>
+         * <p>Indicates whether the table is a partitioned table.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -129,7 +129,7 @@ public class ListDisasterRecoveryTablesResponseBody extends TeaModel {
         public Boolean isPartitioned;
 
         /**
-         * <p>The last modification time, represented as a UNIX timestamp in milliseconds. For partitioned tables, this value is the most recent modification time among the partitions included in the statistics. If the time is missing, 0 is returned.</p>
+         * <p>The last modified time, represented as a UNIX timestamp in milliseconds. For partitioned tables, this is the most recent modification time among the partitions included in the statistics. If the time is missing, 0 is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>1735689600000</p>
@@ -254,7 +254,7 @@ public class ListDisasterRecoveryTablesResponseBody extends TeaModel {
 
     public static class ListDisasterRecoveryTablesResponseBodyData extends TeaModel {
         /**
-         * <p>The list of tables on the current page. If no records exist on the current page, the list is [] and the pagination fields are omitted in the response.</p>
+         * <p>The list of tables on the current page. If no records exist on the current page, the list is [] and pagination fields are omitted from the response.</p>
          * 
          * <strong>example:</strong>
          * <p>[]</p>
@@ -272,7 +272,7 @@ public class ListDisasterRecoveryTablesResponseBody extends TeaModel {
         public Long pageNumber;
 
         /**
-         * <p>The actual page size.</p>
+         * <p>The actual number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

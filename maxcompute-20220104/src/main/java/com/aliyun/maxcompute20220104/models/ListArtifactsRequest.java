@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListArtifactsRequest extends TeaModel {
     /**
-     * <p>The archive filter condition for managed dashboards. This parameter requires <code>managedOnly=true</code>. Set this parameter to <code>true</code> to query archived dashboards, or <code>false</code> to query unarchived dashboards. If you omit this parameter, dashboards in both states are returned.</p>
+     * <p>The archive filter condition for managed dashboards. This parameter requires managedOnly to be set to true. A value of true queries archived dashboards, and a value of false queries unarchived dashboards. If omitted, dashboards in both states are returned.</p>
      */
     @NameInMap("archived")
     public Boolean archived;
 
     /**
-     * <p>Filters the results by conversation ID. Only artifacts generated in the specified conversation are returned. If you leave this parameter empty, all artifacts for the current account are returned.</p>
+     * <p>Filters the results by conversation ID to return only the artifacts generated in the specified conversation. If left empty, all artifacts of the current account are returned.</p>
      * 
      * <strong>example:</strong>
      * <p>123456789012****#cn-shanghai#1ee04bea-0488-46b6-b85b-827e3cd37e55</p>
@@ -20,7 +20,7 @@ public class ListArtifactsRequest extends TeaModel {
     public String conversationId;
 
     /**
-     * <p>Specifies whether to return only managed dashboards. Default value: <code>false</code>. If you set this parameter to <code>true</code>, you can use the <code>archived</code> parameter to filter dashboards by archive status.</p>
+     * <p>Specifies whether to return only managed dashboards. Default value: false. If set to true, you can use the archived parameter to filter dashboards by archive status.</p>
      */
     @NameInMap("managedOnly")
     public Boolean managedOnly;
@@ -44,16 +44,25 @@ public class ListArtifactsRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>Queries records whose artifact titles contain the specified text. The text can be up to 200 characters in length. When you paginate through the results, use the same filter conditions as the first query.</p>
+     * <p>The file path of the shared report for a system task, which is obtained from the artifact list of the same system task conversation. If you specify this parameter, you must also specify conversationId.</p>
      * 
      * <strong>example:</strong>
-     * <p>Order dashboard</p>
+     * <p>artifacts/1000000000000000#cn-shanghai#ma-exec-01jf8t2k6z1r3h5n7q9xb2cd4e/8f3e4a1c7b582d0690e2f431-m.md</p>
+     */
+    @NameInMap("reportPath")
+    public String reportPath;
+
+    /**
+     * <p>Searches for records whose artifact titles contain the specified text. The text can be up to 200 characters in length. The filter conditions from the initial query are retained during pagination.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Order Dashboard</p>
      */
     @NameInMap("search")
     public String search;
 
     /**
-     * <p>Filters the results by artifact type. Valid values: dataset, table, chart, dashboard, report, sql, python, maxframe, and udf. If you leave this parameter empty, artifacts of all types are returned.</p>
+     * <p>Filters the results by artifact type. Valid values: dataset, table, chart, dashboard, report, sql, python, maxframe, and udf. If left empty, artifacts of all types are returned.</p>
      * 
      * <strong>example:</strong>
      * <p>report</p>
@@ -104,6 +113,14 @@ public class ListArtifactsRequest extends TeaModel {
     }
     public String getNextToken() {
         return this.nextToken;
+    }
+
+    public ListArtifactsRequest setReportPath(String reportPath) {
+        this.reportPath = reportPath;
+        return this;
+    }
+    public String getReportPath() {
+        return this.reportPath;
     }
 
     public ListArtifactsRequest setSearch(String search) {

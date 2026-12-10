@@ -93,7 +93,7 @@ public class QueryParentTunnelMetricResponseBody extends TeaModel {
 
     public static class QueryParentTunnelMetricResponseBodyDataMetrics extends TeaModel {
         /**
-         * <p>The dimension label of the time series. The actual key name varies based on the grouping method.</p>
+         * <p>The dimension label of the time series. The actual key name varies depending on the grouping method.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;quota&quot;:&quot;default&quot;}</p>
@@ -138,6 +138,7 @@ public class QueryParentTunnelMetricResponseBody extends TeaModel {
          * <p>null</p>
          */
         @NameInMap("category")
+        @Deprecated
         public String category;
 
         /**
@@ -169,6 +170,7 @@ public class QueryParentTunnelMetricResponseBody extends TeaModel {
             return TeaModel.build(map, self);
         }
 
+        @Deprecated
         public QueryParentTunnelMetricResponseBodyData setCategory(String category) {
             this.category = category;
             return this;

@@ -14,7 +14,7 @@ public class GetErrorMsgRequest extends TeaModel {
     public String accessId;
 
     /**
-     * <p>The legacy authentication parameter. You do not need to provide an AccessKey secret in this field for the current operation.</p>
+     * <p>The legacy authentication parameter. You do not need to provide an AccessKey Secret in this field for the current operation.</p>
      * 
      * <strong>example:</strong>
      * <p>accessKey</p>
@@ -32,7 +32,7 @@ public class GetErrorMsgRequest extends TeaModel {
     public String authType;
 
     /**
-     * <p>The job parsing parameters. You can set the type parameter to sqlrt or maxframe_create_session. By default, the SQL job parser is used.</p>
+     * <p>The job parsing parameters. You can set the type to sqlrt or maxframe_create_session. By default, the SQL job parser is used.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;type&quot;:&quot;sqlrt&quot;}</p>
@@ -50,7 +50,7 @@ public class GetErrorMsgRequest extends TeaModel {
     public String h;
 
     /**
-     * <p>The instance ID, which is obtained from the instance path parameter. You can omit this query parameter.</p>
+     * <p>The instance ID obtained from the path parameter instance. You can omit this query parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>20261204000000000example</p>
@@ -59,7 +59,7 @@ public class GetErrorMsgRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The project name, which is obtained from the project path parameter. You can omit this query parameter.</p>
+     * <p>The project name obtained from the path parameter project. You can omit this query parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>example_project</p>
@@ -68,7 +68,7 @@ public class GetErrorMsgRequest extends TeaModel {
     public String projectName;
 
     /**
-     * <p>The list of subkeys used by the selected LogView data items. If omitted, an empty list is used.</p>
+     * <p>The list of subkeys used by the selected LogView data items. If omitted, the value is an empty list.</p>
      * 
      * <strong>example:</strong>
      * <p>[]</p>

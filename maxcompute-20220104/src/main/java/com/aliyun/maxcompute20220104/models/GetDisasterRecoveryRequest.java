@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetDisasterRecoveryRequest extends TeaModel {
     /**
-     * <p>Leave this parameter empty. The server determines the tenant based on the identity of the current caller. Specifying this parameter does not change the query scope.</p>
+     * <p>You do not need to specify this parameter. The server determines the tenant based on the current caller identity. Passing this parameter does not change the query scope.</p>
      * 
      * <strong>example:</strong>
      * <p>1234567890123456</p>

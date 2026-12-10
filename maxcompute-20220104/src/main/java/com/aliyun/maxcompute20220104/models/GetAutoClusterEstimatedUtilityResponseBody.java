@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetAutoClusterEstimatedUtilityResponseBody extends TeaModel {
     /**
-     * <p>The result of the query for the estimated benefits of automatic clustering for the tenant.</p>
+     * <p>The result of the query on the estimated benefits of auto-clustering for the tenant.</p>
      */
     @NameInMap("data")
     public GetAutoClusterEstimatedUtilityResponseBodyData data;
@@ -38,7 +38,7 @@ public class GetAutoClusterEstimatedUtilityResponseBody extends TeaModel {
     public Integer httpCode;
 
     /**
-     * <p>The unique identifier of the API request. Provide this identifier when troubleshooting issues.</p>
+     * <p>The unique identifier of the API request. Provide this identifier when troubleshooting call issues.</p>
      * 
      * <strong>example:</strong>
      * <p>0be3e0aa16667684362147582e038f</p>
@@ -108,10 +108,11 @@ public class GetAutoClusterEstimatedUtilityResponseBody extends TeaModel {
          * <p>48.5</p>
          */
         @NameInMap("cuUsage")
+        @Deprecated
         public Double cuUsage;
 
         /**
-         * <p>The actual date of the analysis batch used to summarize the estimated benefits, in the yyyyMMdd format.</p>
+         * <p>The actual date of the analysis batch used to aggregate the estimated benefits, in the yyyyMMdd format.</p>
          * 
          * <strong>example:</strong>
          * <p>20251123</p>
@@ -126,10 +127,11 @@ public class GetAutoClusterEstimatedUtilityResponseBody extends TeaModel {
          * <p>8.5</p>
          */
         @NameInMap("savedCu")
+        @Deprecated
         public Double savedCu;
 
         /**
-         * <p>The total estimated amount of Shuffle data that can be saved by the eligible job instances, in GB.</p>
+         * <p>The total estimated volume of shuffle data that can be saved by the eligible job instances, in GB.</p>
          * 
          * <strong>example:</strong>
          * <p>9.75</p>
@@ -144,6 +146,7 @@ public class GetAutoClusterEstimatedUtilityResponseBody extends TeaModel {
          * <p>15.5</p>
          */
         @NameInMap("savedTime")
+        @Deprecated
         public Double savedTime;
 
         public static GetAutoClusterEstimatedUtilityResponseBodyData build(java.util.Map<String, ?> map) throws Exception {
@@ -159,6 +162,7 @@ public class GetAutoClusterEstimatedUtilityResponseBody extends TeaModel {
             return this.benefitJobCount;
         }
 
+        @Deprecated
         public GetAutoClusterEstimatedUtilityResponseBodyData setCuUsage(Double cuUsage) {
             this.cuUsage = cuUsage;
             return this;
@@ -175,6 +179,7 @@ public class GetAutoClusterEstimatedUtilityResponseBody extends TeaModel {
             return this.date;
         }
 
+        @Deprecated
         public GetAutoClusterEstimatedUtilityResponseBodyData setSavedCu(Double savedCu) {
             this.savedCu = savedCu;
             return this;
@@ -191,6 +196,7 @@ public class GetAutoClusterEstimatedUtilityResponseBody extends TeaModel {
             return this.savedShuffle;
         }
 
+        @Deprecated
         public GetAutoClusterEstimatedUtilityResponseBodyData setSavedTime(Double savedTime) {
             this.savedTime = savedTime;
             return this;

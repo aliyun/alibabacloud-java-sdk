@@ -34,7 +34,7 @@ public class TriggerSQLJobDiagnosisRequest extends TeaModel {
     public String region;
 
     /**
-     * <p>The tenant ID. If omitted, the tenant of the current request is used.</p>
+     * <p>The tenant ID. If omitted, the tenant to which the current request belongs is used.</p>
      * 
      * <strong>example:</strong>
      * <p>1234567890123456</p>

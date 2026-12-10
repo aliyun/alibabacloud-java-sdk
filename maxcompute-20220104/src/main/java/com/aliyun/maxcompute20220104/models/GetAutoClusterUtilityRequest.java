@@ -5,12 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetAutoClusterUtilityRequest extends TeaModel {
     /**
-     * <p>Specifies the scope of benefit statistics. Valid values:</p>
-     * <ul>
-     * <li>true: Retrieves the cumulative benefits since clustering was applied.</li>
-     * <li>false: Retrieves the daily benefits from the latest batch of data.
-     * Default value: false.</li>
-     * </ul>
+     * <p>The scope of benefit statistics. A value of false indicates that the daily benefits from the latest batch of data are retrieved. A value of true indicates that the cumulative benefits since clustering was applied are retrieved. Default value: false.</p>
      */
     @NameInMap("sinceCreated")
     public Boolean sinceCreated;

@@ -11,7 +11,7 @@ public class ListArtifactsResponseBody extends TeaModel {
     public ListArtifactsResponseBodyData data;
 
     /**
-     * <p>The error code. This field is not returned if the call is successful. If the call fails, a specific error code is returned to help you identify the cause of the error.</p>
+     * <p>The error code. This field is not returned if the call is successful. If the call fails, a specific error code is returned to help identify the cause of the error.</p>
      * 
      * <strong>example:</strong>
      * <p>InvalidParameter</p>
@@ -38,7 +38,7 @@ public class ListArtifactsResponseBody extends TeaModel {
     public Integer httpCode;
 
     /**
-     * <p>The request ID. This ID uniquely identifies the request and can be used for troubleshooting and log correlation.</p>
+     * <p>The request ID, which uniquely identifies the request. You can use this ID for troubleshooting and log correlation.</p>
      * 
      * <strong>example:</strong>
      * <p>A3F5B7C9-1D2E-4F6A-8B9C-0D1E2F3A4B5C</p>
@@ -93,7 +93,7 @@ public class ListArtifactsResponseBody extends TeaModel {
 
     public static class ListArtifactsResponseBodyDataArtifacts extends TeaModel {
         /**
-         * <p>The artifact ID. This ID uniquely identifies an analysis artifact.</p>
+         * <p>The artifact ID, which uniquely identifies an analysis artifact.</p>
          * 
          * <strong>example:</strong>
          * <p>01J5ZKQ8M7N2P4R6T8V0W2X4Y6</p>
@@ -123,7 +123,7 @@ public class ListArtifactsResponseBody extends TeaModel {
          * <p>The title of the conversation in which the artifact was generated.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sales trend analysis for the last 30 days</p>
+         * <p>Sales Trend Analysis for the Last 30 Days</p>
          */
         @NameInMap("conversationTitle")
         public String conversationTitle;
@@ -159,7 +159,7 @@ public class ListArtifactsResponseBody extends TeaModel {
          * <p>The title of the artifact.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sales trend analysis report for the last 30 days</p>
+         * <p>Sales Trend Analysis Report for the Last 30 Days</p>
          */
         @NameInMap("title")
         public String title;
@@ -277,7 +277,7 @@ public class ListArtifactsResponseBody extends TeaModel {
         public java.util.List<ListArtifactsResponseBodyDataArtifacts> artifacts;
 
         /**
-         * <p>The maximum number of entries returned in the current request.</p>
+         * <p>The maximum number of entries to return for the current request.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -293,6 +293,21 @@ public class ListArtifactsResponseBody extends TeaModel {
          */
         @NameInMap("nextToken")
         public String nextToken;
+
+        /**
+         * <p>The UTF-8 body of the corresponding HTML or Markdown file returned when reportPath is specified. The maximum size of a single file is 1 MiB.</p>
+         * 
+         * <strong>example:</strong>
+         * <h1>SQL AI Tuning Optimization Daily Report\n\nCheck SQL jobs that consume a large amount of resources</h1>
+         */
+        @NameInMap("reportContent")
+        public String reportContent;
+
+        /**
+         * <p>Indicates whether the shared read permissions of the main account system task are used.</p>
+         */
+        @NameInMap("sharedSystemTask")
+        public Boolean sharedSystemTask;
 
         public static ListArtifactsResponseBodyData build(java.util.Map<String, ?> map) throws Exception {
             ListArtifactsResponseBodyData self = new ListArtifactsResponseBodyData();
@@ -321,6 +336,22 @@ public class ListArtifactsResponseBody extends TeaModel {
         }
         public String getNextToken() {
             return this.nextToken;
+        }
+
+        public ListArtifactsResponseBodyData setReportContent(String reportContent) {
+            this.reportContent = reportContent;
+            return this;
+        }
+        public String getReportContent() {
+            return this.reportContent;
+        }
+
+        public ListArtifactsResponseBodyData setSharedSystemTask(Boolean sharedSystemTask) {
+            this.sharedSystemTask = sharedSystemTask;
+            return this;
+        }
+        public Boolean getSharedSystemTask() {
+            return this.sharedSystemTask;
         }
 
     }

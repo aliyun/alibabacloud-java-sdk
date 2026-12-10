@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetStorageSuggestionRequest extends TeaModel {
     /**
-     * <p>Specifies whether to sort the results in ascending order based on the specified field. Default value: false, which indicates descending order.</p>
+     * <p>Specifies whether to sort in ascending order by the specified field. Default value: false, which indicates descending order.</p>
      */
     @NameInMap("ascOrder")
     public Boolean ascOrder;

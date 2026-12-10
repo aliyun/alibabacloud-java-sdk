@@ -15,7 +15,7 @@ public class GetAutoMvUtilityRequest extends TeaModel {
     public String from;
 
     /**
-     * <p>The end date of the statistical period in yyyyMMdd format. This date is inclusive and must not be earlier than from.</p>
+     * <p>The end date of the statistical period in yyyyMMdd format. This date is inclusive and must not be earlier than the value of from.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

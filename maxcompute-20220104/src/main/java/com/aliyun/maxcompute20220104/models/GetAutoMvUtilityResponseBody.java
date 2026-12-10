@@ -38,7 +38,7 @@ public class GetAutoMvUtilityResponseBody extends TeaModel {
     public Integer httpCode;
 
     /**
-     * <p>The unique identifier of the API request. Provide this identifier when troubleshooting call issues.</p>
+     * <p>The unique identifier of the API request. Provide this identifier when troubleshooting API call issues.</p>
      * 
      * <strong>example:</strong>
      * <p>0be3e0aa16667684362147582e038f</p>
@@ -108,10 +108,11 @@ public class GetAutoMvUtilityResponseBody extends TeaModel {
          * <p>null</p>
          */
         @NameInMap("date")
+        @Deprecated
         public String date;
 
         /**
-         * <p>The amount of compute data saved. For the unit, see savedCalculationUnit.</p>
+         * <p>The volume of compute data saved. The unit is specified by savedCalculationUnit.</p>
          * 
          * <strong>example:</strong>
          * <p>180</p>
@@ -120,7 +121,7 @@ public class GetAutoMvUtilityResponseBody extends TeaModel {
         public Double savedCalculation;
 
         /**
-         * <p>The compute costs saved. For the currency, see savedCalculationPriceUnit.</p>
+         * <p>The compute costs saved. The currency is specified by savedCalculationPriceUnit.</p>
          * 
          * <strong>example:</strong>
          * <p>120</p>
@@ -138,7 +139,7 @@ public class GetAutoMvUtilityResponseBody extends TeaModel {
         public String savedCalculationPriceUnit;
 
         /**
-         * <p>The unit of the saved compute data.</p>
+         * <p>The unit of the saved compute data volume.</p>
          * 
          * <strong>example:</strong>
          * <p>GB</p>
@@ -165,7 +166,7 @@ public class GetAutoMvUtilityResponseBody extends TeaModel {
         public Double savedTime;
 
         /**
-         * <p>The average storage usage during the statistical period. For the unit, see usedStorageUnit.</p>
+         * <p>The average storage usage during the statistical period. The unit is specified by usedStorageUnit.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -195,6 +196,7 @@ public class GetAutoMvUtilityResponseBody extends TeaModel {
             return this.count;
         }
 
+        @Deprecated
         public GetAutoMvUtilityResponseBodyData setDate(String date) {
             this.date = date;
             return this;

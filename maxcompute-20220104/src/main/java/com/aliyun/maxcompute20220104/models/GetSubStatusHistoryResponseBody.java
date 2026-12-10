@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetSubStatusHistoryResponseBody extends TeaModel {
     /**
-     * <p>The list of sub-status history records of the instance.</p>
+     * <p>The list of sub-status history records for the instance.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;code&quot;:1010,&quot;description&quot;:&quot;Waiting&quot;}]</p>
@@ -14,7 +14,7 @@ public class GetSubStatusHistoryResponseBody extends TeaModel {
     public Object data;
 
     /**
-     * <p>The error code. This parameter is empty if the request succeeds.</p>
+     * <p>The error code. This field is empty if the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>NO_PERMISSION</p>
@@ -23,7 +23,7 @@ public class GetSubStatusHistoryResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message. This parameter is empty if the request succeeds.</p>
+     * <p>The error message. This field is empty if the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>Access denied.</p>
@@ -32,7 +32,7 @@ public class GetSubStatusHistoryResponseBody extends TeaModel {
     public String errorMsg;
 
     /**
-     * <p>The HTTP status code in the response body. This parameter is empty if the query succeeds.</p>
+     * <p>The status code in the response body. This field is empty if the query is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>

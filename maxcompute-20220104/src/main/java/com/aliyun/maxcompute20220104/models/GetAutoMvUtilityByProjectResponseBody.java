@@ -38,7 +38,7 @@ public class GetAutoMvUtilityByProjectResponseBody extends TeaModel {
     public Integer httpCode;
 
     /**
-     * <p>The unique identifier of the API request. Provide this identifier when troubleshooting API call issues.</p>
+     * <p>The unique identifier of the API request. Provide this identifier when troubleshooting call issues.</p>
      * 
      * <strong>example:</strong>
      * <p>0be3e0aa16667684362147582e038f</p>
@@ -108,6 +108,7 @@ public class GetAutoMvUtilityByProjectResponseBody extends TeaModel {
          * <p>null</p>
          */
         @NameInMap("date")
+        @Deprecated
         public String date;
 
         /**
@@ -165,7 +166,7 @@ public class GetAutoMvUtilityByProjectResponseBody extends TeaModel {
         public Double savedTime;
 
         /**
-         * <p>The average storage usage during the statistical period. The unit is specified by usedStorageUnit.</p>
+         * <p>The average storage occupied during the statistical period. The unit is specified by usedStorageUnit.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -195,6 +196,7 @@ public class GetAutoMvUtilityByProjectResponseBody extends TeaModel {
             return this.count;
         }
 
+        @Deprecated
         public GetAutoMvUtilityByProjectResponseBodyData setDate(String date) {
             this.date = date;
             return this;

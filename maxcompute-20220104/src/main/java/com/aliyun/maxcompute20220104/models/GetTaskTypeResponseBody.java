@@ -14,7 +14,7 @@ public class GetTaskTypeResponseBody extends TeaModel {
     public String data;
 
     /**
-     * <p>The error code. This field is empty when the request is successful.</p>
+     * <p>The error code. This field is empty if the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>NO_PERMISSION</p>
@@ -23,7 +23,7 @@ public class GetTaskTypeResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The error message. This field is empty when the request is successful.</p>
+     * <p>The error message. This field is empty if the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>Access denied.</p>
@@ -32,7 +32,7 @@ public class GetTaskTypeResponseBody extends TeaModel {
     public String errorMsg;
 
     /**
-     * <p>The status code in the response body. This field is empty when the query is successful.</p>
+     * <p>The status code in the response body. This field is empty if the query is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -41,7 +41,7 @@ public class GetTaskTypeResponseBody extends TeaModel {
     public Integer httpCode;
 
     /**
-     * <p>The unique identifier of the request. You can use this ID to troubleshoot issues.</p>
+     * <p>The unique identifier of the request, which can be used for troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>4C10A9B2-301D-4D8F-A772-7EC99C000001</p>

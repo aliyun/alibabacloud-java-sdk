@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListMaterializedViewJobInfoResponseBody extends TeaModel {
     /**
-     * <p>The details of materialized view jobs and pagination information.</p>
+     * <p>The details and pagination information of materialized view jobs.</p>
      */
     @NameInMap("data")
     public ListMaterializedViewJobInfoResponseBodyData data;
@@ -120,7 +120,7 @@ public class ListMaterializedViewJobInfoResponseBody extends TeaModel {
         public Long costTime;
 
         /**
-         * <p>The node ID in the external scheduling system. This field is omitted if no scheduling node is associated.</p>
+         * <p>The node ID in the external scheduling system. This field can be omitted if no scheduling node is associated.</p>
          * 
          * <strong>example:</strong>
          * <p>12345678</p>
@@ -129,7 +129,7 @@ public class ListMaterializedViewJobInfoResponseBody extends TeaModel {
         public String extNodeId;
 
         /**
-         * <p>The project ID in the external scheduling system. This field is omitted if no scheduling project is associated.</p>
+         * <p>The project ID in the external scheduling system. This field can be omitted if no scheduling project is associated.</p>
          * 
          * <strong>example:</strong>
          * <p>12345</p>
@@ -138,7 +138,7 @@ public class ListMaterializedViewJobInfoResponseBody extends TeaModel {
         public String extProjectId;
 
         /**
-         * <p>The task ID in the external scheduling system. This field is omitted if no scheduling task is associated.</p>
+         * <p>The task ID in the external scheduling system. This field can be omitted if no scheduling task is associated.</p>
          * 
          * <strong>example:</strong>
          * <p>87654321</p>
@@ -225,6 +225,7 @@ public class ListMaterializedViewJobInfoResponseBody extends TeaModel {
          * <p>null</p>
          */
         @NameInMap("tenantId")
+        @Deprecated
         public String tenantId;
 
         public static ListMaterializedViewJobInfoResponseBodyDataMaterializedViewJobInfoList build(java.util.Map<String, ?> map) throws Exception {
@@ -344,6 +345,7 @@ public class ListMaterializedViewJobInfoResponseBody extends TeaModel {
             return this.savedTime;
         }
 
+        @Deprecated
         public ListMaterializedViewJobInfoResponseBodyDataMaterializedViewJobInfoList setTenantId(String tenantId) {
             this.tenantId = tenantId;
             return this;
@@ -380,7 +382,7 @@ public class ListMaterializedViewJobInfoResponseBody extends TeaModel {
         public Long pageSize;
 
         /**
-         * <p>The total number of records that meet the conditions.</p>
+         * <p>The total number of records that meet the specified conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>12</p>
