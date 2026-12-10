@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetOnlineSeatInformationResponseBody extends TeaModel {
     /**
-     * <p>Status code. A return value of 200 indicates that the request succeeded.</p>
+     * <p>The status code. A value of 200 indicates that the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,13 +14,13 @@ public class GetOnlineSeatInformationResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>Data list.</p>
+     * <p>The data list.</p>
      */
     @NameInMap("Data")
     public GetOnlineSeatInformationResponseBodyData data;
 
     /**
-     * <p>Status code description.</p>
+     * <p>The status code description.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -29,7 +29,7 @@ public class GetOnlineSeatInformationResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>Request ID.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>EE338D98-9BD3-4413-B165</p>
@@ -38,10 +38,10 @@ public class GetOnlineSeatInformationResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the API call succeeded. Valid values:</p>
+     * <p>Indicates whether the operation was called successfully. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: Succeeded.</li>
-     * <li><strong>false</strong>: Failed.</li>
+     * <li><strong>true</strong>: The call was successful.</li>
+     * <li><strong>false</strong>: The call failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -97,7 +97,7 @@ public class GetOnlineSeatInformationResponseBody extends TeaModel {
 
     public static class GetOnlineSeatInformationResponseBodyData extends TeaModel {
         /**
-         * <p>Current page number.</p>
+         * <p>The current page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -106,7 +106,7 @@ public class GetOnlineSeatInformationResponseBody extends TeaModel {
         public Integer pageNum;
 
         /**
-         * <p>Page size.</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>2000</p>
@@ -115,16 +115,16 @@ public class GetOnlineSeatInformationResponseBody extends TeaModel {
         public Integer pageSize;
 
         /**
-         * <p>The information is a JSON string of the List<Map> type.</p>
+         * <p>The information as a JSON string of the List<Map> type.</p>
          * 
          * <strong>example:</strong>
-         * <p>{&quot;tenant_id&quot;:&quot;905&quot;,&quot;max_service_num&quot;:&quot;3&quot;,&quot;servicer_id&quot;:&quot;36****&quot;,&quot;tenant_name&quot;:&quot;非单元测试化BU&quot;,&quot;record_gmt_modified&quot;:&quot;2021-04-01 23:20:03&quot;,&quot;pk_id&quot;:&quot;3690012021****&quot;,&quot;record_gmt_create&quot;:&quot;2021-04-01 23:19:55&quot;,&quot;department_id&quot;:&quot;10****&quot;}</p>
+         * <p>{&quot;tenant_id&quot;:&quot;905&quot;,&quot;max_service_num&quot;:&quot;3&quot;,&quot;servicer_id&quot;:&quot;36****&quot;,&quot;tenant_name&quot;:&quot;Non-Unit Testing BU&quot;,&quot;record_gmt_modified&quot;:&quot;2021-04-01 23:20:03&quot;,&quot;pk_id&quot;:&quot;3690012021****&quot;,&quot;record_gmt_create&quot;:&quot;2021-04-01 23:19:55&quot;,&quot;department_id&quot;:&quot;10****&quot;}</p>
          */
         @NameInMap("Rows")
         public String rows;
 
         /**
-         * <p>Total number of records.</p>
+         * <p>The total number of records.</p>
          * 
          * <strong>example:</strong>
          * <p>4</p>

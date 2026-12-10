@@ -14,7 +14,7 @@ public class StopTaskRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The unique job ID of the robot calling task. You can view it on the <a href="https://aiccs.console.aliyun.com/job/list">Task Management</a> page or obtain it by using the <a href="https://help.aliyun.com/document_detail/223556.html">CreateTask</a> API.</p>
+     * <p>The unique ID of the outbound call task. You can view the ID on the <a href="https://aiccs.console.aliyun.com/job/list">Task Management</a> page or obtain it by calling the <a href="https://help.aliyun.com/document_detail/223556.html">CreateTask</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

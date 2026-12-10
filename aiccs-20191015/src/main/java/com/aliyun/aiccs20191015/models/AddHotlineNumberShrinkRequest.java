@@ -57,10 +57,10 @@ public class AddHotlineNumberShrinkRequest extends TeaModel {
     /**
      * <p>The satisfaction level. Valid values:</p>
      * <ul>
-     * <li><strong>2</strong>: Level 2 (Satisfied, Dissatisfied).</li>
-     * <li><strong>3</strong>: Level 3 (Satisfied, Neutral, Dissatisfied).</li>
-     * <li><strong>4</strong>: Level 4 (Very satisfied, Satisfied, Neutral, Dissatisfied).</li>
-     * <li><strong>5</strong>: Level 5 (Very satisfied, Satisfied, Neutral, Dissatisfied, Very dissatisfied).</li>
+     * <li><strong>2</strong>: Level 2 (Satisfied, Unsatisfied).</li>
+     * <li><strong>3</strong>: Level 3 (Satisfied, Neutral, Unsatisfied).</li>
+     * <li><strong>4</strong>: Level 4 (Very satisfied, Satisfied, Neutral, Unsatisfied).</li>
+     * <li><strong>5</strong>: Level 5 (Very satisfied, Satisfied, Neutral, Unsatisfied, Very dissatisfied).</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -89,7 +89,7 @@ public class AddHotlineNumberShrinkRequest extends TeaModel {
     public Long inboundFlowId;
 
     /**
-     * <p>The Artificial Intelligence Cloud Call Service instance ID. You can obtain the ID from the Artificial Intelligence Cloud Call Service console.</p>
+     * <p>The AICCS instance ID. You can obtain the ID from the Artificial Intelligence Cloud Call Service console.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateTaskResponseBody extends TeaModel {
     /**
-     * <p>Request status code. A return value of &quot;OK&quot; indicates that the request succeeded.</p>
+     * <p>The status code of the request. A value of OK indicates that the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -14,7 +14,7 @@ public class CreateTaskResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>Unique job ID of the robot outbound calling task.</p>
+     * <p>The unique task ID of the chatbot outbound call task.</p>
      * 
      * <strong>example:</strong>
      * <p>12****</p>
@@ -23,7 +23,7 @@ public class CreateTaskResponseBody extends TeaModel {
     public Long data;
 
     /**
-     * <p>Description of the status code.</p>
+     * <p>The description of the status code.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -32,7 +32,7 @@ public class CreateTaskResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>Request ID.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>EE338D98-9BD3-4413-B165</p>
@@ -41,9 +41,9 @@ public class CreateTaskResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the API call succeeded.  </p>
+     * <p>Indicates whether the API call is successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: Succeeded.  </li>
+     * <li><strong>true</strong>: Successful.</li>
      * <li><strong>false</strong>: Failed.</li>
      * </ul>
      * 

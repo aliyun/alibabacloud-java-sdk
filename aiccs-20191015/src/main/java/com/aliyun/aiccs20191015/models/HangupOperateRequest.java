@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class HangupOperateRequest extends TeaModel {
     /**
-     * <p>The call ID. Obtain this ID from the response of the <a href="https://help.aliyun.com/document_detail/2862828.html">LlmSmartCall</a> or <a href="https://help.aliyun.com/document_detail/2881065.html">LlmSmartCallEncrypt</a> operation.</p>
+     * <p>The call receipt ID. You can obtain the call receipt ID by calling the <a href="https://help.aliyun.com/document_detail/2862828.html">LlmSmartCall</a> or <a href="https://help.aliyun.com/document_detail/2881065.html">LlmSmartCallEncrypt</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -19,7 +19,7 @@ public class HangupOperateRequest extends TeaModel {
      * <ul>
      * <li><p>true (default): Hangs up the call immediately.</p>
      * </li>
-     * <li><p>false: Hangs up the call after the current playback finishes.</p>
+     * <li><p>false: Hangs up the call after the current content finishes playing.</p>
      * </li>
      * </ul>
      * 

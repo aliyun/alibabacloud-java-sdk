@@ -17,7 +17,7 @@ public class QueryAiCallDetailPageRequest extends TeaModel {
      * <p>The call result. Valid values:</p>
      * <ul>
      * <li>CALL_FORWARDING: Call forwarded.</li>
-     * <li>INCOMING_CALL_BARRED: Incoming calls barred.</li>
+     * <li>INCOMING_CALL_BARRED: Incoming call barred.</li>
      * <li>CALL_REJECTED: Call rejected.</li>
      * <li>ANSWERED: Answered.</li>
      * <li>USER_BUSY: User busy.</li>
@@ -25,7 +25,7 @@ public class QueryAiCallDetailPageRequest extends TeaModel {
      * <li>NO_USER_RESPONSE: Out of service area.</li>
      * <li>OPERATOR_BLOCK: Blocked by operator.</li>
      * <li>OTHERS: Other statuses.</li>
-     * <li>SUSPEND: Suspended.</li>
+     * <li>SUSPEND: Service suspended.</li>
      * <li>CANCEL: Canceled by caller.</li>
      * <li>INVALID_NUMBER: Invalid number.</li>
      * <li>UNAVAILABLE: Temporarily unavailable.</li>
@@ -55,7 +55,13 @@ public class QueryAiCallDetailPageRequest extends TeaModel {
     public java.util.List<Long> detailIds;
 
     /**
-     * <p>The encryption method. Valid values: 0: No encryption. 1: MD5. 2: SHA256. 3: SM3.</p>
+     * <p>The encryption method. Valid values:</p>
+     * <ul>
+     * <li>0: No encryption.</li>
+     * <li>1: MD5.</li>
+     * <li>2: SHA256.</li>
+     * <li>3: SM3.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -64,7 +70,7 @@ public class QueryAiCallDetailPageRequest extends TeaModel {
     public Long encryptionType;
 
     /**
-     * <p>The end call time. The value is a timestamp in milliseconds.</p>
+     * <p>The end time of the call. The value is a timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1748948749000</p>
@@ -73,7 +79,7 @@ public class QueryAiCallDetailPageRequest extends TeaModel {
     public Long endCallingTime;
 
     /**
-     * <p>The end import time. The value is a timestamp in milliseconds.</p>
+     * <p>The end time of the import. The value is a timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1748948749000</p>
@@ -109,7 +115,7 @@ public class QueryAiCallDetailPageRequest extends TeaModel {
     public Long minConversationDuration;
 
     /**
-     * <p>The custom ID provided by the caller. This ID is returned to the caller in the receipt message.</p>
+     * <p>The ID reserved for the caller. This ID is returned to the caller in the receipt message.</p>
      * 
      * <strong>example:</strong>
      * <p>94ba739b-c01a-ef91-335d-4be006c34899</p>
@@ -121,7 +127,7 @@ public class QueryAiCallDetailPageRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The page number. The value must be greater than <strong>0</strong>. Default value: <strong>1</strong>.</p>
+     * <p>The page number. Valid values: greater than <strong>0</strong>. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -145,7 +151,7 @@ public class QueryAiCallDetailPageRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The start call time. The value is a timestamp in milliseconds.</p>
+     * <p>The start time of the call. The value is a timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1748948749000</p>
@@ -154,7 +160,7 @@ public class QueryAiCallDetailPageRequest extends TeaModel {
     public Long startCallingTime;
 
     /**
-     * <p>The start import time. The value is a timestamp in milliseconds.</p>
+     * <p>The start time of the import. The value is a timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1748948749000</p>

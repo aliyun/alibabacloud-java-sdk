@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueryTicketsRequest extends TeaModel {
     /**
-     * <p>Ticket ID.</p>
+     * <p>The ticket ID.</p>
      * 
      * <strong>example:</strong>
      * <p>223468****</p>
@@ -14,7 +14,7 @@ public class QueryTicketsRequest extends TeaModel {
     public Long caseId;
 
     /**
-     * <p>Ticket status code.</p>
+     * <p>The ticket status number.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -23,7 +23,7 @@ public class QueryTicketsRequest extends TeaModel {
     public Integer caseStatus;
 
     /**
-     * <p>Ticket type code (assigned by the system).</p>
+     * <p>The ticket type number, which is automatically assigned by the system.</p>
      * 
      * <strong>example:</strong>
      * <p>1223</p>
@@ -32,7 +32,7 @@ public class QueryTicketsRequest extends TeaModel {
     public Integer caseType;
 
     /**
-     * <p>Channel ID.</p>
+     * <p>The channel ID.</p>
      * 
      * <strong>example:</strong>
      * <p>02acfefd3fa14049826ac1a89e1xxxxx</p>
@@ -41,11 +41,11 @@ public class QueryTicketsRequest extends TeaModel {
     public String channelId;
 
     /**
-     * <p>Channel Type. Valid values:</p>
+     * <p>The channel type. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: Not filled in</li>
-     * <li><strong>1</strong>: Hotline</li>
-     * <li><strong>2</strong>: Online</li>
+     * <li><strong>0</strong>: unspecified</li>
+     * <li><strong>1</strong>: hotline</li>
+     * <li><strong>2</strong>: online</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -55,7 +55,7 @@ public class QueryTicketsRequest extends TeaModel {
     public Integer channelType;
 
     /**
-     * <p>Current page. Default Value: <strong>1</strong>.</p>
+     * <p>The current page number. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -64,7 +64,7 @@ public class QueryTicketsRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>Assignee ID.</p>
+     * <p>The handler ID.</p>
      * 
      * <strong>example:</strong>
      * <p>123456</p>
@@ -73,16 +73,16 @@ public class QueryTicketsRequest extends TeaModel {
     public Long dealId;
 
     /**
-     * <p>Additional information.</p>
+     * <p>The additional information.</p>
      * 
      * <strong>example:</strong>
-     * <p>无</p>
+     * <p>{&quot;test&quot;:&quot;test&quot;,&quot;test2&quot;:1}</p>
      */
     @NameInMap("Extra")
     public java.util.Map<String, ?> extra;
 
     /**
-     * <p>Instance ID.</p>
+     * <p>The instance ID.</p>
      * <p>Log on to the <a href="https://aiccs.console.aliyun.com/overview">Artificial Intelligence Cloud Call Service console</a> and view the instance ID in <strong>Instance Management</strong>.</p>
      * <p>This parameter is required.</p>
      * 
@@ -93,7 +93,7 @@ public class QueryTicketsRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>Page size. Default Value: <strong>10</strong>.</p>
+     * <p>The number of entries per page. Default value: <strong>10</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -102,7 +102,7 @@ public class QueryTicketsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>Template ID.</p>
+     * <p>The ticket template ID.</p>
      * 
      * <strong>example:</strong>
      * <p>29506</p>
@@ -111,7 +111,7 @@ public class QueryTicketsRequest extends TeaModel {
     public Long srType;
 
     /**
-     * <p>Job status.</p>
+     * <p>The task status.</p>
      * 
      * <strong>example:</strong>
      * <p>3</p>
@@ -120,7 +120,7 @@ public class QueryTicketsRequest extends TeaModel {
     public Integer taskStatus;
 
     /**
-     * <p>Touch ID.</p>
+     * <p>The touch ID.</p>
      * 
      * <strong>example:</strong>
      * <p>15030609</p>

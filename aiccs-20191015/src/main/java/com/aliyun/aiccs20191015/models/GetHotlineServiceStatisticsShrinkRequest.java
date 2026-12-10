@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class GetHotlineServiceStatisticsShrinkRequest extends TeaModel {
     /**
-     * <p>List of agent IDs.</p>
+     * <p>The list of agent IDs.</p>
      */
     @NameInMap("AgentIds")
     public String agentIdsShrink;
 
     /**
-     * <p>Current page. The value must be greater than <strong>0</strong>. Default value: <strong>1</strong>.</p>
+     * <p>The current page number. The value must be greater than <strong>0</strong>. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -20,13 +20,13 @@ public class GetHotlineServiceStatisticsShrinkRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>List of department IDs.</p>
+     * <p>The list of department IDs.</p>
      */
     @NameInMap("DepIds")
     public String depIdsShrink;
 
     /**
-     * <p>End Datetime Variable as a UNIX timestamp. Unit: milliseconds.</p>
+     * <p>The end date timestamp. Unit: milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1617761765000</p>
@@ -35,10 +35,10 @@ public class GetHotlineServiceStatisticsShrinkRequest extends TeaModel {
     public Long endDate;
 
     /**
-     * <p>Specifies whether to query by agent group. Valid values:  </p>
+     * <p>Specifies whether to group query results by agent. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: Yes  </li>
-     * <li><strong>false</strong>: No</li>
+     * <li><strong>true</strong>: Yes.</li>
+     * <li><strong>false</strong>: No.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -48,10 +48,10 @@ public class GetHotlineServiceStatisticsShrinkRequest extends TeaModel {
     public Boolean existAgentGrouping;
 
     /**
-     * <p>Specifies whether to query by department group. Valid values:  </p>
+     * <p>Specifies whether to group query results by department. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: Yes  </li>
-     * <li><strong>false</strong>: No</li>
+     * <li><strong>true</strong>: Yes.</li>
+     * <li><strong>false</strong>: No.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -61,7 +61,7 @@ public class GetHotlineServiceStatisticsShrinkRequest extends TeaModel {
     public Boolean existDepartmentGrouping;
 
     /**
-     * <p>Indicates whether to query by skill group grouping. Valid values:</p>
+     * <p>Specifies whether to group query results by skill group. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: Yes.</li>
      * <li><strong>false</strong>: No.</li>
@@ -74,13 +74,14 @@ public class GetHotlineServiceStatisticsShrinkRequest extends TeaModel {
     public Boolean existSkillGroupGrouping;
 
     /**
-     * <p>List of skill group IDs.</p>
+     * <p>The list of skill group IDs.</p>
      */
     @NameInMap("GroupIds")
     public String groupIdsShrink;
 
     /**
-     * <p>AICCS instance ID.<br>You can obtain it from <strong>Instance Management</strong> in the left-side navigation pane of the <a href="https://aiccs.console.aliyun.com/overview">Artificial Intelligence Cloud Call Service console</a>.</p>
+     * <p>The AICCS instance ID.
+     * You can obtain the ID in the <strong>Instances</strong> section of the left-side navigation pane in the <a href="https://aiccs.console.aliyun.com/overview">Artificial Intelligence Cloud Call Service console</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -90,7 +91,7 @@ public class GetHotlineServiceStatisticsShrinkRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>Page size. The value must be greater than <strong>0</strong>. Default value: <strong>20</strong>.</p>
+     * <p>The number of entries per page. The value must be greater than <strong>0</strong>. Default value: <strong>20</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -99,7 +100,7 @@ public class GetHotlineServiceStatisticsShrinkRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>Start date UNIX timestamp. Unit: milliseconds.</p>
+     * <p>The start date timestamp. Unit: milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1615083365000</p>
@@ -108,10 +109,10 @@ public class GetHotlineServiceStatisticsShrinkRequest extends TeaModel {
     public Long startDate;
 
     /**
-     * <p>Time latitude type for grouped queries. Valid values:  </p>
+     * <p>The time dimension type for grouped queries. Valid values:</p>
      * <ul>
-     * <li><strong>minute</strong>: minute  </li>
-     * <li><strong>hour</strong>: hour</li>
+     * <li><strong>minute</strong>: Minute.</li>
+     * <li><strong>hour</strong>: Hour.</li>
      * </ul>
      * 
      * <strong>example:</strong>

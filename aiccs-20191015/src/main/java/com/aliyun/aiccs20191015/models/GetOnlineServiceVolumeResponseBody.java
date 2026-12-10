@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetOnlineServiceVolumeResponseBody extends TeaModel {
     /**
-     * <p>Status code. A return value of 200 indicates that the request succeeded.</p>
+     * <p>The status code. A value of 200 indicates that the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,13 +14,13 @@ public class GetOnlineServiceVolumeResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>Data list.</p>
+     * <p>The data list.</p>
      */
     @NameInMap("Data")
     public GetOnlineServiceVolumeResponseBodyData data;
 
     /**
-     * <p>Status code description.</p>
+     * <p>The error message.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -29,7 +29,7 @@ public class GetOnlineServiceVolumeResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>Request ID.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>EE338D98-9BD3-4413-B165</p>
@@ -38,9 +38,9 @@ public class GetOnlineServiceVolumeResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the API call succeeded. Valid values:</p>
+     * <p>Indicates whether the API operation is called successfully. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: Succeeded.</li>
+     * <li><strong>true</strong>: Successful.</li>
      * <li><strong>false</strong>: Failed.</li>
      * </ul>
      * 
@@ -97,7 +97,7 @@ public class GetOnlineServiceVolumeResponseBody extends TeaModel {
 
     public static class GetOnlineServiceVolumeResponseBodyData extends TeaModel {
         /**
-         * <p>Current page number.</p>
+         * <p>The current page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -106,7 +106,7 @@ public class GetOnlineServiceVolumeResponseBody extends TeaModel {
         public Integer pageNum;
 
         /**
-         * <p>Page size.</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>2000</p>
@@ -115,7 +115,7 @@ public class GetOnlineServiceVolumeResponseBody extends TeaModel {
         public Integer pageSize;
 
         /**
-         * <p>A JSON string of type List<Map>.</p>
+         * <p>The data rows as a JSON string of the List<Map> type.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;tenant_id&quot;:&quot;905&quot;,&quot;online_40s_transfer_ready_cnt&quot;:109,&quot;minute_id&quot;:&quot;-1&quot;,&quot;wait_time_len&quot;:1215,&quot;pickup_rate&quot;:&quot;63.09%&quot;,&quot;thirty_seconds_to_pickUp&quot;:&quot;2560&quot;,&quot;date_id&quot;:&quot;-1&quot;,&quot;online_over_out_cnt&quot;:0,&quot;online_20s_transfer_ready_cnt&quot;:109,&quot;thirty_seconds_response_rate&quot;:&quot;63.09%&quot;,&quot;abandonment_rate&quot;:&quot;63.09%&quot;,&quot;service_time_len&quot;:68378,&quot;service_pickup&quot;:&quot;2560&quot;,&quot;hour_id&quot;:&quot;-1&quot;,&quot;online_10s_transfer_ready_cnt&quot;:109}</p>
@@ -124,7 +124,7 @@ public class GetOnlineServiceVolumeResponseBody extends TeaModel {
         public String rows;
 
         /**
-         * <p>Total number of records.</p>
+         * <p>The total number of records.</p>
          * 
          * <strong>example:</strong>
          * <p>4</p>

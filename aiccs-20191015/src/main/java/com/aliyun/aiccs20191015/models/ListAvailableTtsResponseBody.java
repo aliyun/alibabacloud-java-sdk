@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAvailableTtsResponseBody extends TeaModel {
     /**
-     * <p>The details of the access denial. This field is returned only when RAM authentication fails.</p>
+     * <p>The detailed information about access denial. This field is returned only when RAM authentication fails.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -49,8 +49,8 @@ public class ListAvailableTtsResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the API call is successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: successful.</li>
-     * <li><strong>false</strong>: failed.</li>
+     * <li><strong>true</strong>: Successful.</li>
+     * <li><strong>false</strong>: Failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -122,8 +122,10 @@ public class ListAvailableTtsResponseBody extends TeaModel {
         /**
          * <p>The voice platform. Valid values:</p>
          * <ul>
-         * <li>CosyVoice: personalized voice or system preset voice.</li>
-         * <li>Volcano: Doubao voice.</li>
+         * <li><p>CosyVoice: Personalized voice or system preset voice.</p>
+         * </li>
+         * <li><p>Volcano: Doubao voice.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -160,11 +162,14 @@ public class ListAvailableTtsResponseBody extends TeaModel {
         public String ttsVoiceName;
 
         /**
-         * <p>The enumeration value of the TTS voice type. Valid values:</p>
+         * <p>The TTS voice type. Valid values:</p>
          * <ul>
-         * <li><code>SYSTEM</code>: system voice.</li>
-         * <li><code>COSYCLONE</code>: cloned voice.</li>
-         * <li><code>BL-CUSTOM</code>: custom premium cloned voice.</li>
+         * <li><p><code>SYSTEM</code>: System voice.</p>
+         * </li>
+         * <li><p><code>COSYCLONE</code>: Cloned voice.</p>
+         * </li>
+         * <li><p><code>BL-CUSTOM</code>: Custom premium cloned voice.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>

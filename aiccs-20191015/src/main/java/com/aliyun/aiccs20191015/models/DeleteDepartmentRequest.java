@@ -5,8 +5,8 @@ import com.aliyun.tea.*;
 
 public class DeleteDepartmentRequest extends TeaModel {
     /**
-     * <p>The department ID.  </p>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2717975.html">GetAllDepartment</a> API and check the <strong>DepartmentId</strong> field in the response to obtain the department ID.</p>
+     * <p>The department ID.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2717975.html">GetAllDepartment</a> operation and view the <strong>DepartmentId</strong> response parameter to obtain the department ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -16,7 +16,8 @@ public class DeleteDepartmentRequest extends TeaModel {
     public Long departmentId;
 
     /**
-     * <p>The AICCS instance ID.<br>You can obtain it from <strong>Instance Management</strong> in the left-side navigation pane of the <a href="https://aiccs.console.aliyun.com/overview">Artificial Intelligence Cloud Call Service console</a>.</p>
+     * <p>The AICCS instance ID.
+     * You can obtain the ID from the <b>Instances</b> page in the left-side navigation pane of the <a href="https://aiccs.console.aliyun.com/overview">Artificial Intelligence Cloud Call Service console</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

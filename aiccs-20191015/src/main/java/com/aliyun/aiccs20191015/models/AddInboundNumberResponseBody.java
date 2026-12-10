@@ -47,7 +47,7 @@ public class AddInboundNumberResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the API call was successful. Valid values:</p>
+     * <p>Indicates whether the API call is successful. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: Successful.</li>
      * <li><strong>false</strong>: Failed.</li>
@@ -132,11 +132,7 @@ public class AddInboundNumberResponseBody extends TeaModel {
         public String message;
 
         /**
-         * <p>Indicates whether the inbound number was added successfully. Valid values:</p>
-         * <ul>
-         * <li>true: Added successfully.</li>
-         * <li>false: Failed to add.</li>
-         * </ul>
+         * <p>Indicates whether the inbound number is added successfully. Valid values: true: Added successfully. false: Failed to add.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>

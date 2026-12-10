@@ -14,7 +14,7 @@ public class CreateAgentResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The agent ID.</p>
+     * <p>The ID of the agent.</p>
      * 
      * <strong>example:</strong>
      * <p>2578****</p>
@@ -41,7 +41,7 @@ public class CreateAgentResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>EE338D98-9BD3-4413-B165</p>
@@ -50,7 +50,7 @@ public class CreateAgentResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Specifies whether the operation was called successfully. Valid values:</p>
+     * <p>Indicates whether the operation was called successfully. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: The call was successful.</li>
      * <li><strong>false</strong>: The call failed.</li>

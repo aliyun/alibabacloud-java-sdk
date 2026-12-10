@@ -41,7 +41,7 @@ public class AddModelApplicationResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>8C93B345-F702-5449-BA7E-7D110D4BF798</p>
@@ -50,7 +50,7 @@ public class AddModelApplicationResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the API operation is successfully called.</p>
+     * <p>Indicates whether the API operation was called successfully.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

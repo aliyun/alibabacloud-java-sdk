@@ -14,7 +14,7 @@ public class CreateAiCallTaskRequest extends TeaModel {
     public String agentId;
 
     /**
-     * <p>The application code. This parameter is used when the creation source is engine creation.</p>
+     * <p>The application code. This parameter is used when the creation source is engine.</p>
      * 
      * <strong>example:</strong>
      * <p>025****C98</p>
@@ -49,11 +49,9 @@ public class CreateAiCallTaskRequest extends TeaModel {
 
     /**
      * <p>The validity period type for outbound calls. Valid values:</p>
-     * <ul>
-     * <li>0: Permanently valid.</li>
-     * <li>1: Valid for a specified period after import.</li>
-     * <li>2: Valid until a specified time.</li>
-     * </ul>
+     * <p>0: Long-term valid.
+     * 1: Valid for a period of time after import.
+     * 2: Valid until a specified time.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -121,7 +119,7 @@ public class CreateAiCallTaskRequest extends TeaModel {
      * <ul>
      * <li><p>true: Yes.</p>
      * </li>
-     * <li><p>false (default): No.</p>
+     * <li><p>false: No. Default value.</p>
      * </li>
      * </ul>
      * 
@@ -135,7 +133,7 @@ public class CreateAiCallTaskRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The number type. This parameter is used when the creation source is engine creation. Valid values:</p>
+     * <p>The number type. This parameter is used when the creation source is engine. Valid values:</p>
      * <ul>
      * <li><p>0: Alibaba Cloud number.</p>
      * </li>
@@ -171,7 +169,7 @@ public class CreateAiCallTaskRequest extends TeaModel {
     public Long source;
 
     /**
-     * <p>The start method. Valid values:</p>
+     * <p>The start mode. Valid values:</p>
      * <ul>
      * <li><p>IMMEDIATE: Starts immediately.</p>
      * </li>
@@ -200,13 +198,13 @@ public class CreateAiCallTaskRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>Test task</p>
+     * <p>TestTask</p>
      */
     @NameInMap("TaskName")
     public String taskName;
 
     /**
-     * <p>The preset start time of the task. The value is a timestamp in milliseconds. This parameter is valid and required only when the StartType parameter is set to SCHEDULE. The task automatically starts at the time specified by this parameter.</p>
+     * <p>The preset start time of the task. The value is a timestamp in milliseconds. This parameter is valid and required only when the StartType parameter is set to SCHEDULE. The task automatically starts at the specified time.</p>
      * 
      * <strong>example:</strong>
      * <p>12313123133</p>

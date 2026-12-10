@@ -34,7 +34,7 @@ public class AddModelApplicationShrinkRequest extends TeaModel {
     public Boolean callConnectedTriggerModel;
 
     /**
-     * <p>The name of the scenario.</p>
+     * <p>The scenario name.</p>
      * 
      * <strong>example:</strong>
      * <p>Test scenario</p>
@@ -43,7 +43,7 @@ public class AddModelApplicationShrinkRequest extends TeaModel {
     public String dyvmsSceneName;
 
     /**
-     * <p>The code of the model.</p>
+     * <p>The model code.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -53,7 +53,7 @@ public class AddModelApplicationShrinkRequest extends TeaModel {
     public String modelCode;
 
     /**
-     * <p>The version of the model.</p>
+     * <p>The model version.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -62,7 +62,7 @@ public class AddModelApplicationShrinkRequest extends TeaModel {
     public String modelVersion;
 
     /**
-     * <p>Specifies whether to trigger the model upon the first mute event.</p>
+     * <p>Specifies whether to invoke the model upon the first mute event.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -80,7 +80,7 @@ public class AddModelApplicationShrinkRequest extends TeaModel {
     public Long muteDuration;
 
     /**
-     * <p>The number of consecutive mute events required to actively hang up the call.</p>
+     * <p>The number of consecutive mute events required to trigger an automatic hang-up.</p>
      * 
      * <strong>example:</strong>
      * <p>5</p>
@@ -101,7 +101,7 @@ public class AddModelApplicationShrinkRequest extends TeaModel {
     public String prompt;
 
     /**
-     * <p>The ID of the qualification.</p>
+     * <p>The qualification ID.</p>
      * 
      * <strong>example:</strong>
      * <p>85</p>
@@ -110,7 +110,7 @@ public class AddModelApplicationShrinkRequest extends TeaModel {
     public Long qualificationId;
 
     /**
-     * <p>The name of the qualification.</p>
+     * <p>The qualification name.</p>
      * 
      * <strong>example:</strong>
      * <p>Test qualification</p>
@@ -119,7 +119,7 @@ public class AddModelApplicationShrinkRequest extends TeaModel {
     public String qualificationName;
 
     /**
-     * <p>The URL of the audio recording file for the opening remark. This parameter is required when the opening remark type is set to 1.</p>
+     * <p>The URL of the audio file for the opening remark recording. This parameter is required when the opening remark type is set to 1.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://xxxxxxxx.wav">https://xxxxxxxx.wav</a></p>
@@ -134,7 +134,7 @@ public class AddModelApplicationShrinkRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The source. Fixed value: USER.</p>
+     * <p>The source. Set the value to USER.</p>
      * 
      * <strong>example:</strong>
      * <p>USER</p>
@@ -143,16 +143,16 @@ public class AddModelApplicationShrinkRequest extends TeaModel {
     public String source;
 
     /**
-     * <p>The content of the speech script.</p>
+     * <p>The speech content.</p>
      * 
      * <strong>example:</strong>
-     * <p>Test speech script</p>
+     * <p>Test speech</p>
      */
     @NameInMap("SpeechContent")
     public String speechContent;
 
     /**
-     * <p>The ID of the speech script.</p>
+     * <p>The speech ID.</p>
      * 
      * <strong>example:</strong>
      * <p>88</p>

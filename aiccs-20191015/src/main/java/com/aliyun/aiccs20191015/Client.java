@@ -32,7 +32,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Hotline numbers are used only for inbound and outbound calls.</p>
+     * <p>Hotline numbers are for inbound and outbound calls only.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -115,7 +115,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Hotline numbers are used only for inbound and outbound calls.</p>
+     * <p>Hotline numbers are for inbound and outbound calls only.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -205,7 +205,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds a large model gateway.</p>
+     * <p>Adds a large language model gateway.</p>
      * 
      * @param tmpReq AddLargeModelRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -279,7 +279,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds a large model gateway.</p>
+     * <p>Adds a large language model gateway.</p>
      * 
      * @param request AddLargeModelRequest
      * @return AddLargeModelResponse
@@ -964,14 +964,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can call this operation to cancel a call task, or manually cancel a call task on the <strong>Call task management</strong> &gt; <strong>Manage</strong> &gt; <strong>Execution records</strong> &gt; <strong>Pending</strong> page.</li>
-     * <li>Before calling this operation, make sure that you have created a call task and imported the callee data.</li>
-     * <li>If you do not have an existing call task, you can create a call task and import callee data on the Call task management page, or call the <a href="https://help.aliyun.com/document_detail/2926796.html">CreateAiCallTask</a> and <a href="https://help.aliyun.com/document_detail/2926815.html">ImportTaskNumberDatas</a> operations to create a call task and import callee data.</li>
-     * <li>Canceling a call task may affect your business. Proceed with caution.</li>
+     * <li>You can call this operation to cancel a voice call task. You can also manually cancel the task on the <strong>Voice Call Task Management</strong> &gt; <strong>Manage</strong> &gt; <strong>Execution Records</strong> &gt; <strong>Pending</strong> page.</li>
+     * <li>Before you call this operation, make sure that you have created a voice call task and imported the callee data.</li>
+     * <li>If you do not have an existing voice call task, you can create a task and import callee data on the Voice Call Task Management page, or call the <a href="https://help.aliyun.com/document_detail/2926796.html">CreateAiCallTask</a> and <a href="https://help.aliyun.com/document_detail/2926815.html">ImportTaskNumberDatas</a> operations to create a task and import callee data.</li>
+     * <li>Canceling a voice call task may affect your business. Proceed with caution.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Cancels a call task. If detail records have entered the pending call queue or are currently being called, they cannot be canceled.</p>
+     * <p>Cancels a voice call task. If detail records have entered the pending call queue or are currently being called, they cannot be canceled.</p>
      * 
      * @param tmpReq CancelAiCallDetailsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1042,14 +1042,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can call this operation to cancel a call task, or manually cancel a call task on the <strong>Call task management</strong> &gt; <strong>Manage</strong> &gt; <strong>Execution records</strong> &gt; <strong>Pending</strong> page.</li>
-     * <li>Before calling this operation, make sure that you have created a call task and imported the callee data.</li>
-     * <li>If you do not have an existing call task, you can create a call task and import callee data on the Call task management page, or call the <a href="https://help.aliyun.com/document_detail/2926796.html">CreateAiCallTask</a> and <a href="https://help.aliyun.com/document_detail/2926815.html">ImportTaskNumberDatas</a> operations to create a call task and import callee data.</li>
-     * <li>Canceling a call task may affect your business. Proceed with caution.</li>
+     * <li>You can call this operation to cancel a voice call task. You can also manually cancel the task on the <strong>Voice Call Task Management</strong> &gt; <strong>Manage</strong> &gt; <strong>Execution Records</strong> &gt; <strong>Pending</strong> page.</li>
+     * <li>Before you call this operation, make sure that you have created a voice call task and imported the callee data.</li>
+     * <li>If you do not have an existing voice call task, you can create a task and import callee data on the Voice Call Task Management page, or call the <a href="https://help.aliyun.com/document_detail/2926796.html">CreateAiCallTask</a> and <a href="https://help.aliyun.com/document_detail/2926815.html">ImportTaskNumberDatas</a> operations to create a task and import callee data.</li>
+     * <li>Canceling a voice call task may affect your business. Proceed with caution.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Cancels a call task. If detail records have entered the pending call queue or are currently being called, they cannot be canceled.</p>
+     * <p>Cancels a voice call task. If detail records have entered the pending call queue or are currently being called, they cannot be canceled.</p>
      * 
      * @param request CancelAiCallDetailsRequest
      * @return CancelAiCallDetailsResponse
@@ -1263,8 +1263,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>Before you call this operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</li>
-     * <li>If you need to specify skill group information, refer to the instructions in the <a href="#api-detail-35">request parameters</a> section.</li>
-     * <li>You can call <a href="https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-deleteagent">DeleteAgent</a> to delete an agent, or call <a href="https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-updateagent">UpdateAgent</a> to update agent data and manage the agent.</li>
+     * <li>If you need to specify skill group information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> section.</li>
+     * <li>You can call <a href="https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-deleteagent">DeleteAgent</a> to delete an agent, or call <a href="https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-updateagent">UpdateAgent</a> to update agent data and manage agents.</li>
      * </ul>
      * <h3>QPS limits</h3>
      * <ul>
@@ -1276,7 +1276,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates an agent account in the Cloud Customer Service System and returns the agent ID.</p>
+     * <p>Creates an agent account in Cloud Customer Service System and returns the agent ID.</p>
      * 
      * @param request CreateAgentRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1335,8 +1335,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>Before you call this operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</li>
-     * <li>If you need to specify skill group information, refer to the instructions in the <a href="#api-detail-35">request parameters</a> section.</li>
-     * <li>You can call <a href="https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-deleteagent">DeleteAgent</a> to delete an agent, or call <a href="https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-updateagent">UpdateAgent</a> to update agent data and manage the agent.</li>
+     * <li>If you need to specify skill group information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> section.</li>
+     * <li>You can call <a href="https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-deleteagent">DeleteAgent</a> to delete an agent, or call <a href="https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-updateagent">UpdateAgent</a> to update agent data and manage agents.</li>
      * </ul>
      * <h3>QPS limits</h3>
      * <ul>
@@ -1348,7 +1348,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates an agent account in the Cloud Customer Service System and returns the agent ID.</p>
+     * <p>Creates an agent account in Cloud Customer Service System and returns the agent ID.</p>
      * 
      * @param request CreateAgentRequest
      * @return CreateAgentResponse
@@ -1521,20 +1521,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>The <strong>Data</strong> parameter in the response is the task ID.</li>
-     * <li>After you create an intelligent outbound call task, you can call the <a href="https://help.aliyun.com/document_detail/2718021.html">UpdateAiOutboundTask</a> operation to update the task.</li>
+     * <li>The <strong>Data</strong> parameter in the response of this operation is the task ID.</li>
+     * <li>After you create an intelligent outbound call task, you can call the <a href="https://help.aliyun.com/document_detail/2718021.html">UpdateAiOutboundTask</a> operation to update the task if needed.</li>
      * </ul>
-     * <h3>QPS limit</h3>
+     * <h3>Rate limit</h3>
      * <ul>
-     * <li>Per-user call frequency: not throttled.</li>
-     * <li>API frequency: 20 calls per second.<blockquote>
-     * <p>If the total calls from multiple users exceed the API frequency, throttling is triggered.</p>
+     * <li>Rate limit per user: None.</li>
+     * <li>API rate limit: 20 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates an intelligent outbound call task. You can set the task type, task name, outbound caller numbers, callee number deduplication policy, and more when creating the task.</p>
+     * <p>Creates an intelligent outbound call task. You can specify the task type, task name, caller numbers, and callee number deduplication policy when you create the task.</p>
      * 
      * @param tmpReq CreateAiOutboundTaskRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1617,20 +1617,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>The <strong>Data</strong> parameter in the response is the task ID.</li>
-     * <li>After you create an intelligent outbound call task, you can call the <a href="https://help.aliyun.com/document_detail/2718021.html">UpdateAiOutboundTask</a> operation to update the task.</li>
+     * <li>The <strong>Data</strong> parameter in the response of this operation is the task ID.</li>
+     * <li>After you create an intelligent outbound call task, you can call the <a href="https://help.aliyun.com/document_detail/2718021.html">UpdateAiOutboundTask</a> operation to update the task if needed.</li>
      * </ul>
-     * <h3>QPS limit</h3>
+     * <h3>Rate limit</h3>
      * <ul>
-     * <li>Per-user call frequency: not throttled.</li>
-     * <li>API frequency: 20 calls per second.<blockquote>
-     * <p>If the total calls from multiple users exceed the API frequency, throttling is triggered.</p>
+     * <li>Rate limit per user: None.</li>
+     * <li>API rate limit: 20 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates an intelligent outbound call task. You can set the task type, task name, outbound caller numbers, callee number deduplication policy, and more when creating the task.</p>
+     * <p>Creates an intelligent outbound call task. You can specify the task type, task name, caller numbers, and callee number deduplication policy when you create the task.</p>
      * 
      * @param request CreateAiOutboundTaskRequest
      * @return CreateAiOutboundTaskResponse
@@ -1713,20 +1713,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>If you need to update department information, you can invoke the <a href="https://help.aliyun.com/document_detail/2717977.html">UpdateDepartment</a> API.</li>
-     * <li>After successfully creating department information by invoking this API, the <strong>Data</strong> field in the response contains the department ID. If you need to query the department ID later, you can invoke the <a href="https://help.aliyun.com/document_detail/2717975.html">GetAllDepartment</a> API.</li>
+     * <li>To update department information, call the <a href="https://help.aliyun.com/document_detail/2717977.html">UpdateDepartment</a> operation.</li>
+     * <li>After you successfully call this operation to create department information, the <strong>Data</strong> response parameter indicates the department ID. To query the department ID later, call the <a href="https://help.aliyun.com/document_detail/2717975.html">GetAllDepartment</a> operation.</li>
      * </ul>
-     * <h3>Queries per second (QPS) limits</h3>
+     * <h3>QPS limit</h3>
      * <ul>
-     * <li>Per-user invocation frequency: 100 times/second.</li>
-     * <li>API invocation frequency: 100 times/second.<blockquote>
-     * <p>Throttling is triggered if the total invocations from multiple users exceed the API frequency limit.</p>
+     * <li>Calls per second per user: 100.</li>
+     * <li>API calls per second: 100.<blockquote>
+     * <p>Throttling is also triggered if the total number of calls from multiple users exceeds the API rate limit.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates department information based on the Artificial Intelligence Cloud Call Service (AICCS) instance ID and department name. Upon successful creation, the department ID is returned.</p>
+     * <p>Creates department information based on the AICCS instance ID and department name, and returns the department ID upon successful creation.</p>
      * 
      * @param request CreateDepartmentRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1763,20 +1763,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>If you need to update department information, you can invoke the <a href="https://help.aliyun.com/document_detail/2717977.html">UpdateDepartment</a> API.</li>
-     * <li>After successfully creating department information by invoking this API, the <strong>Data</strong> field in the response contains the department ID. If you need to query the department ID later, you can invoke the <a href="https://help.aliyun.com/document_detail/2717975.html">GetAllDepartment</a> API.</li>
+     * <li>To update department information, call the <a href="https://help.aliyun.com/document_detail/2717977.html">UpdateDepartment</a> operation.</li>
+     * <li>After you successfully call this operation to create department information, the <strong>Data</strong> response parameter indicates the department ID. To query the department ID later, call the <a href="https://help.aliyun.com/document_detail/2717975.html">GetAllDepartment</a> operation.</li>
      * </ul>
-     * <h3>Queries per second (QPS) limits</h3>
+     * <h3>QPS limit</h3>
      * <ul>
-     * <li>Per-user invocation frequency: 100 times/second.</li>
-     * <li>API invocation frequency: 100 times/second.<blockquote>
-     * <p>Throttling is triggered if the total invocations from multiple users exceed the API frequency limit.</p>
+     * <li>Calls per second per user: 100.</li>
+     * <li>API calls per second: 100.<blockquote>
+     * <p>Throttling is also triggered if the total number of calls from multiple users exceeds the API rate limit.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates department information based on the Artificial Intelligence Cloud Call Service (AICCS) instance ID and department name. Upon successful creation, the department ID is returned.</p>
+     * <p>Creates department information based on the AICCS instance ID and department name, and returns the department ID upon successful creation.</p>
      * 
      * @param request CreateDepartmentRequest
      * @return CreateDepartmentResponse
@@ -2041,20 +2041,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>This API allows you to define information such as the external display name and description of the skill group. For details, see <a href="#api-detail-35">Request Parameters</a>.</li>
-     * <li>The <strong>Data</strong> parameter returned by this API is the ID of the successfully created skill group.</li>
+     * <li>You can use this operation to define the display name and description of a skill group. For more information, see <a href="#api-detail-35">Request parameters</a>.</li>
+     * <li>The <strong>Data</strong> parameter returned by this operation is the ID of the created skill group.</li>
      * </ul>
-     * <h3>Queries per second (QPS) limits</h3>
+     * <h3>Rate limits</h3>
      * <ul>
-     * <li>Per-user invocation frequency: No rate limiting.</li>
-     * <li>API frequency: 1000 queries per second.<blockquote>
-     * <p>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</p>
+     * <li>Call frequency per user: Unlimited.</li>
+     * <li>API rate: 1,000 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API rate, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Create a skill group based on the skill group name and channel type.</p>
+     * <p>Creates a skill group based on the skill group name and channel type.</p>
      * 
      * @param request CreateSkillGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2111,20 +2111,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>This API allows you to define information such as the external display name and description of the skill group. For details, see <a href="#api-detail-35">Request Parameters</a>.</li>
-     * <li>The <strong>Data</strong> parameter returned by this API is the ID of the successfully created skill group.</li>
+     * <li>You can use this operation to define the display name and description of a skill group. For more information, see <a href="#api-detail-35">Request parameters</a>.</li>
+     * <li>The <strong>Data</strong> parameter returned by this operation is the ID of the created skill group.</li>
      * </ul>
-     * <h3>Queries per second (QPS) limits</h3>
+     * <h3>Rate limits</h3>
      * <ul>
-     * <li>Per-user invocation frequency: No rate limiting.</li>
-     * <li>API frequency: 1000 queries per second.<blockquote>
-     * <p>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</p>
+     * <li>Call frequency per user: Unlimited.</li>
+     * <li>API rate: 1,000 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API rate, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Create a skill group based on the skill group name and channel type.</p>
+     * <p>Creates a skill group based on the skill group name and channel type.</p>
      * 
      * @param request CreateSkillGroupRequest
      * @return CreateSkillGroupResponse
@@ -2137,20 +2137,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can invoke this API to create a job, or create one in the <strong>Artificial Intelligence Cloud Call Service console</strong> &gt; <strong>Outbound Robot (Standard Edition)</strong> &gt; <a href="https://aiccs.console.aliyun.com/job/list">Task Management</a> by clicking <strong>Create Job</strong>.  </li>
-     * <li>After invoking this API, the <strong>Data</strong> field in the response contains the unique job ID of the robot outbound calling task.</li>
+     * <li>You can call this operation to create a task, or go to the <strong>Artificial Intelligence Cloud Call Service console</strong> &gt; <strong>Intelligent Outbound Chatbot (Standard Edition)</strong> &gt; <a href="https://aiccs.console.aliyun.com/job/list">Task Management</a> and click <strong>Create Task</strong>.</li>
+     * <li>After you call this operation, the <strong>Data</strong> response parameter returns the unique task ID of the chatbot outbound call task.</li>
      * </ul>
-     * <h3>Queries per second (QPS) limits</h3>
+     * <h3>QPS limits</h3>
      * <ul>
-     * <li>Per-user invocation frequency: No rate limiting.</li>
-     * <li>API frequency: 500 queries per second (QPS).<blockquote>
-     * <p>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</p>
+     * <li>Call frequency per user: Not limited.</li>
+     * <li>API frequency: 500 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Create an Artificial Intelligence Cloud Call Service robot outbound calling job.</p>
+     * <p>Creates an outbound call task for the Artificial Intelligence Cloud Call Service chatbot.</p>
      * 
      * @param request CreateTaskRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2243,20 +2243,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can invoke this API to create a job, or create one in the <strong>Artificial Intelligence Cloud Call Service console</strong> &gt; <strong>Outbound Robot (Standard Edition)</strong> &gt; <a href="https://aiccs.console.aliyun.com/job/list">Task Management</a> by clicking <strong>Create Job</strong>.  </li>
-     * <li>After invoking this API, the <strong>Data</strong> field in the response contains the unique job ID of the robot outbound calling task.</li>
+     * <li>You can call this operation to create a task, or go to the <strong>Artificial Intelligence Cloud Call Service console</strong> &gt; <strong>Intelligent Outbound Chatbot (Standard Edition)</strong> &gt; <a href="https://aiccs.console.aliyun.com/job/list">Task Management</a> and click <strong>Create Task</strong>.</li>
+     * <li>After you call this operation, the <strong>Data</strong> response parameter returns the unique task ID of the chatbot outbound call task.</li>
      * </ul>
-     * <h3>Queries per second (QPS) limits</h3>
+     * <h3>QPS limits</h3>
      * <ul>
-     * <li>Per-user invocation frequency: No rate limiting.</li>
-     * <li>API frequency: 500 queries per second (QPS).<blockquote>
-     * <p>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</p>
+     * <li>Call frequency per user: Not limited.</li>
+     * <li>API frequency: 500 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Create an Artificial Intelligence Cloud Call Service robot outbound calling job.</p>
+     * <p>Creates an outbound call task for the Artificial Intelligence Cloud Call Service chatbot.</p>
      * 
      * @param request CreateTaskRequest
      * @return CreateTaskResponse
@@ -2515,20 +2515,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>Deletion is a sensitive operation. Proceed with caution.</li>
-     * <li>Before invoking this API, we recommend that you confirm the AICCS instance ID and department ID. For guidance on how to obtain them, see the instructions in <a href="#api-detail-35">Request Parameters</a>.</li>
-     * <li>If you accidentally delete department information, you can call the <a href="https://help.aliyun.com/document_detail/2717974.html">CreateDepartment</a> API to recreate it.</li>
+     * <li>Before calling this operation, confirm the AICCS instance ID and department ID. Refer to the instructions in the <a href="#api-detail-35">request parameters</a> section to obtain them.</li>
+     * <li>If you accidentally delete department information, you can call the <a href="https://help.aliyun.com/document_detail/2717974.html">CreateDepartment</a> operation to recreate it.</li>
      * </ul>
-     * <h3>Queries per second (QPS) limit</h3>
+     * <h3>QPS limits</h3>
      * <ul>
-     * <li>Per-user invocation frequency: 100 times/second.</li>
-     * <li>API invocation frequency: 100 times/second.<blockquote>
-     * <p>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</p>
+     * <li>Rate limit per user: 100 calls per second.</li>
+     * <li>API rate limit: 100 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes department information based on the Artificial Intelligence Cloud Call Service (AICCS) instance ID and department ID.</p>
+     * <p>Deletes department information based on the AICCS instance ID and department ID.</p>
      * 
      * @param request DeleteDepartmentRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2566,20 +2566,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>Deletion is a sensitive operation. Proceed with caution.</li>
-     * <li>Before invoking this API, we recommend that you confirm the AICCS instance ID and department ID. For guidance on how to obtain them, see the instructions in <a href="#api-detail-35">Request Parameters</a>.</li>
-     * <li>If you accidentally delete department information, you can call the <a href="https://help.aliyun.com/document_detail/2717974.html">CreateDepartment</a> API to recreate it.</li>
+     * <li>Before calling this operation, confirm the AICCS instance ID and department ID. Refer to the instructions in the <a href="#api-detail-35">request parameters</a> section to obtain them.</li>
+     * <li>If you accidentally delete department information, you can call the <a href="https://help.aliyun.com/document_detail/2717974.html">CreateDepartment</a> operation to recreate it.</li>
      * </ul>
-     * <h3>Queries per second (QPS) limit</h3>
+     * <h3>QPS limits</h3>
      * <ul>
-     * <li>Per-user invocation frequency: 100 times/second.</li>
-     * <li>API invocation frequency: 100 times/second.<blockquote>
-     * <p>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</p>
+     * <li>Rate limit per user: 100 calls per second.</li>
+     * <li>API rate limit: 100 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes department information based on the Artificial Intelligence Cloud Call Service (AICCS) instance ID and department ID.</p>
+     * <p>Deletes department information based on the AICCS instance ID and department ID.</p>
      * 
      * @param request DeleteDepartmentRequest
      * @return DeleteDepartmentResponse
@@ -2591,7 +2591,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke the DeleteHotlineNumber API to delete a configured hotline number.</p>
+     * <p>Deletes a configured hotline number.</p>
      * 
      * @param request DeleteHotlineNumberRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2627,7 +2627,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke the DeleteHotlineNumber API to delete a configured hotline number.</p>
+     * <p>Deletes a configured hotline number.</p>
      * 
      * @param request DeleteHotlineNumberRequest
      * @return DeleteHotlineNumberResponse
@@ -3841,19 +3841,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>Before you call this operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</li>
-     * <li>If you need to specify agent and department information, refer to the instructions in the <a href="#api-detail-35">request parameters</a> section to obtain them.</li>
+     * <li>If you need to specify agent or department information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> section.</li>
      * </ul>
-     * <h3>QPS limits</h3>
+     * <h3>QPS limit</h3>
      * <ul>
      * <li>Call frequency per user: 100 calls per second.</li>
-     * <li>API rate limit: 100 calls per second.<blockquote>
-     * <p>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</p>
+     * <li>API frequency: 100 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the agent dimension statistics for hotline monitoring. Supports grouping queries by instance, time range, agent, and department.</p>
+     * <p>Retrieves agent-level statistics for hotline monitoring. Supports querying by instance, time range, agent, and department grouping.</p>
      * 
      * @param tmpReq GetAgentStatisticsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3893,19 +3893,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>Before you call this operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</li>
-     * <li>If you need to specify agent and department information, refer to the instructions in the <a href="#api-detail-35">request parameters</a> section to obtain them.</li>
+     * <li>If you need to specify agent or department information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> section.</li>
      * </ul>
-     * <h3>QPS limits</h3>
+     * <h3>QPS limit</h3>
      * <ul>
      * <li>Call frequency per user: 100 calls per second.</li>
-     * <li>API rate limit: 100 calls per second.<blockquote>
-     * <p>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</p>
+     * <li>API frequency: 100 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the agent dimension statistics for hotline monitoring. Supports grouping queries by instance, time range, agent, and department.</p>
+     * <p>Retrieves agent-level statistics for hotline monitoring. Supports querying by instance, time range, agent, and department grouping.</p>
      * 
      * @param request GetAgentStatisticsRequest
      * @return GetAgentStatisticsResponse
@@ -4102,14 +4102,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>The task list contains task information, including the task ID, task status, task name, and task completion rate. For more information, see <a href="#api-detail-40">Response parameters</a>.</li>
+     * <li>The task list is a list of task information. The task information includes the task ID, task status, task name, and task completion rate. For more information, see <a href="#api-detail-40">Response parameters</a>.</li>
      * <li>To update task information, call the <a href="https://help.aliyun.com/document_detail/2718021.html">UpdateAiOutboundTask</a> operation.</li>
      * </ul>
-     * <h3>QPS limit</h3>
+     * <h3>QPS limits</h3>
      * <ul>
-     * <li>Calls per second per user: 100.</li>
-     * <li>Calls per second for the API: 100.<blockquote>
-     * <p>If the total number of calls from multiple users exceeds the API limit, throttling is triggered.</p>
+     * <li>Rate limit per user: 100 calls per second.</li>
+     * <li>API rate limit: 100 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -4144,14 +4144,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>The task list contains task information, including the task ID, task status, task name, and task completion rate. For more information, see <a href="#api-detail-40">Response parameters</a>.</li>
+     * <li>The task list is a list of task information. The task information includes the task ID, task status, task name, and task completion rate. For more information, see <a href="#api-detail-40">Response parameters</a>.</li>
      * <li>To update task information, call the <a href="https://help.aliyun.com/document_detail/2718021.html">UpdateAiOutboundTask</a> operation.</li>
      * </ul>
-     * <h3>QPS limit</h3>
+     * <h3>QPS limits</h3>
      * <ul>
-     * <li>Calls per second per user: 100.</li>
-     * <li>Calls per second for the API: 100.<blockquote>
-     * <p>If the total number of calls from multiple users exceeds the API limit, throttling is triggered.</p>
+     * <li>Rate limit per user: 100 calls per second.</li>
+     * <li>API rate limit: 100 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -4305,7 +4305,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the upload address for a voice memo recording.</p>
+     * <p>Retrieves the upload URL for voice notes.</p>
      * 
      * @param request GetAudioNoteUploadUrlRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4341,7 +4341,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the upload address for a voice memo recording.</p>
+     * <p>Retrieves the upload URL for voice notes.</p>
      * 
      * @param request GetAudioNoteUploadUrlRequest
      * @return GetAudioNoteUploadUrlResponse
@@ -4413,24 +4413,24 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Prerequisites</h3>
-     * <p>Before invoking this API, ensure that call recording was enabled during the invocation of the <a href="https://help.aliyun.com/document_detail/223270.html">RobotCall</a> API and that you successfully received the recording receipt, indicating that the recording file has been generated. Otherwise, an invalid URL will be returned.</p>
-     * <h3>How-To</h3>
-     * <p>This API serves as a supplementary method to the recording receipt. If the URL in the recording receipt message expires, you can use this API to obtain a new recording URL. By default, the validity period of the recording receipt URL is three days.</p>
+     * <h3>Before you begin</h3>
+     * <p>Before you call this operation, make sure that call recording is enabled when you call the <a href="https://help.aliyun.com/document_detail/223270.html">RobotCall</a> operation and that a recording receipt is successfully obtained. This means the recording file is generated. Otherwise, an invalid URL is returned.</p>
+     * <h3>Usage notes</h3>
+     * <p>This operation is a supplementary operation for recording receipts. If the URL in the recording receipt message expires, you can call this operation to obtain a new recording URL. By default, the URL in a recording receipt is valid for three days.</p>
      * <blockquote>
-     * <p>We recommend that you directly download the recording content using the recording receipt URL and save it locally, rather than relying on the receipt URL, to avoid issues caused by expiration.</p>
+     * <p>Download and save the recording content locally by using the recording receipt URL instead of relying on the receipt URL to avoid expiration issues.</p>
      * </blockquote>
-     * <h3>Queries per second (QPS) limits</h3>
+     * <h3>QPS limits</h3>
      * <ul>
-     * <li>Per-user invocation frequency: No rate limiting.</li>
-     * <li>API frequency: 500 queries per second (QPS).<blockquote>
-     * <p>Throttling will be triggered if the total invocations from multiple users exceed the API frequency limit.</p>
+     * <li>Rate limit per user: none.</li>
+     * <li>API rate limit: 500 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Obtain the URL of a call recording file based on the call creation time and the unique call ID, and then retrieve the call recording file using the URL.</p>
+     * <p>Retrieves the URL of a call recording file based on the call creation time and the unique call ID.</p>
      * 
      * @param request GetCallSoundRecordRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4478,24 +4478,24 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Prerequisites</h3>
-     * <p>Before invoking this API, ensure that call recording was enabled during the invocation of the <a href="https://help.aliyun.com/document_detail/223270.html">RobotCall</a> API and that you successfully received the recording receipt, indicating that the recording file has been generated. Otherwise, an invalid URL will be returned.</p>
-     * <h3>How-To</h3>
-     * <p>This API serves as a supplementary method to the recording receipt. If the URL in the recording receipt message expires, you can use this API to obtain a new recording URL. By default, the validity period of the recording receipt URL is three days.</p>
+     * <h3>Before you begin</h3>
+     * <p>Before you call this operation, make sure that call recording is enabled when you call the <a href="https://help.aliyun.com/document_detail/223270.html">RobotCall</a> operation and that a recording receipt is successfully obtained. This means the recording file is generated. Otherwise, an invalid URL is returned.</p>
+     * <h3>Usage notes</h3>
+     * <p>This operation is a supplementary operation for recording receipts. If the URL in the recording receipt message expires, you can call this operation to obtain a new recording URL. By default, the URL in a recording receipt is valid for three days.</p>
      * <blockquote>
-     * <p>We recommend that you directly download the recording content using the recording receipt URL and save it locally, rather than relying on the receipt URL, to avoid issues caused by expiration.</p>
+     * <p>Download and save the recording content locally by using the recording receipt URL instead of relying on the receipt URL to avoid expiration issues.</p>
      * </blockquote>
-     * <h3>Queries per second (QPS) limits</h3>
+     * <h3>QPS limits</h3>
      * <ul>
-     * <li>Per-user invocation frequency: No rate limiting.</li>
-     * <li>API frequency: 500 queries per second (QPS).<blockquote>
-     * <p>Throttling will be triggered if the total invocations from multiple users exceed the API frequency limit.</p>
+     * <li>Rate limit per user: none.</li>
+     * <li>API rate limit: 500 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Obtain the URL of a call recording file based on the call creation time and the unique call ID, and then retrieve the call recording file using the URL.</p>
+     * <p>Retrieves the URL of a call recording file based on the call creation time and the unique call ID.</p>
      * 
      * @param request GetCallSoundRecordRequest
      * @return GetCallSoundRecordResponse
@@ -4905,21 +4905,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>Before calling this operation, verify the AICCS instance information and agent account name. For more information, see the instructions in the <a href="#api-detail-35">request parameters</a> section.
+     * To obtain hotline agent details, call the <a href="https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-gethotlineagentdetail">GetHotlineAgentDetail</a> operation.</p>
+     * <h3>QPS limits</h3>
      * <ul>
-     * <li>Before invoking this API, confirm the AICCS instance information and the agent account name. For guidance on how to obtain these details, see the description in <a href="#api-detail-35">Request Parameters</a>.  </li>
-     * <li>To retrieve detailed information about a hotline agent, you can invoke the <a href="https://help.aliyun.com/zh/aiccs/developer-reference/api-aiccs-2019-10-15-gethotlineagentdetail">GetHotlineAgentDetail</a> API.</li>
-     * </ul>
-     * <h3>Queries per second (QPS) Limit</h3>
-     * <ul>
-     * <li>Per-user invocation frequency: No rate limiting.  </li>
-     * <li>API-wide frequency: 200 queries per second.  <blockquote>
-     * <p>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</p>
+     * <li>Calls per user: Not throttled.</li>
+     * <li>API frequency: 200 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the hotline agent status in the Cloud Customer Service System by AICCS instance ID and agent account name.</p>
+     * <p>Queries the hotline agent status in the Cloud Customer Service System based on the AICCS instance ID and agent account name.</p>
      * 
      * @param request GetHotlineAgentStatusRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4955,21 +4953,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>Before calling this operation, verify the AICCS instance information and agent account name. For more information, see the instructions in the <a href="#api-detail-35">request parameters</a> section.
+     * To obtain hotline agent details, call the <a href="https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-gethotlineagentdetail">GetHotlineAgentDetail</a> operation.</p>
+     * <h3>QPS limits</h3>
      * <ul>
-     * <li>Before invoking this API, confirm the AICCS instance information and the agent account name. For guidance on how to obtain these details, see the description in <a href="#api-detail-35">Request Parameters</a>.  </li>
-     * <li>To retrieve detailed information about a hotline agent, you can invoke the <a href="https://help.aliyun.com/zh/aiccs/developer-reference/api-aiccs-2019-10-15-gethotlineagentdetail">GetHotlineAgentDetail</a> API.</li>
-     * </ul>
-     * <h3>Queries per second (QPS) Limit</h3>
-     * <ul>
-     * <li>Per-user invocation frequency: No rate limiting.  </li>
-     * <li>API-wide frequency: 200 queries per second.  <blockquote>
-     * <p>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</p>
+     * <li>Calls per user: Not throttled.</li>
+     * <li>API frequency: 200 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the hotline agent status in the Cloud Customer Service System by AICCS instance ID and agent account name.</p>
+     * <p>Queries the hotline agent status in the Cloud Customer Service System based on the AICCS instance ID and agent account name.</p>
      * 
      * @param request GetHotlineAgentStatusRequest
      * @return GetHotlineAgentStatusResponse
@@ -5070,20 +5066,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before invoking this API, ensure that you have <a href="https://help.aliyun.com/document_detail/276009.html">activated the service</a> and <a href="https://help.aliyun.com/document_detail/276011.html">created an instance</a>.  </li>
-     * <li>If you need to specify agent, department, or skill group information, refer to the guidance in the <a href="#api-detail-35">Request Parameters</a> section.</li>
+     * <li>Before you call this operation, make sure that you have <a href="https://help.aliyun.com/document_detail/276009.html">activated the service</a> and <a href="https://help.aliyun.com/document_detail/276011.html">created an instance</a>.</li>
+     * <li>If you need to specify agent, department, or skill group information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> section.</li>
      * </ul>
-     * <h3>Queries per second (QPS) limits</h3>
+     * <h3>QPS limits</h3>
      * <ul>
-     * <li>Per-user invocation frequency: No Rate Limiting.  </li>
-     * <li>API frequency: 10 queries per second.<blockquote>
-     * <p>Throttle will be triggered if the total invocations from multiple users exceed the API frequency limit.</p>
+     * <li>Call frequency per user: Not throttled.</li>
+     * <li>API frequency: 10 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieve detailed (T+1) data by hotline skill group dimension. Supports grouping by instance, time range, department, and skill group.</p>
+     * <p>Retrieves the T+1 data details for hotline skill groups. Supports data retrieval by instance, time range, department, and skill group.</p>
      * 
      * @param request GetHotlineGroupDetailReportRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5140,20 +5136,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before invoking this API, ensure that you have <a href="https://help.aliyun.com/document_detail/276009.html">activated the service</a> and <a href="https://help.aliyun.com/document_detail/276011.html">created an instance</a>.  </li>
-     * <li>If you need to specify agent, department, or skill group information, refer to the guidance in the <a href="#api-detail-35">Request Parameters</a> section.</li>
+     * <li>Before you call this operation, make sure that you have <a href="https://help.aliyun.com/document_detail/276009.html">activated the service</a> and <a href="https://help.aliyun.com/document_detail/276011.html">created an instance</a>.</li>
+     * <li>If you need to specify agent, department, or skill group information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> section.</li>
      * </ul>
-     * <h3>Queries per second (QPS) limits</h3>
+     * <h3>QPS limits</h3>
      * <ul>
-     * <li>Per-user invocation frequency: No Rate Limiting.  </li>
-     * <li>API frequency: 10 queries per second.<blockquote>
-     * <p>Throttle will be triggered if the total invocations from multiple users exceed the API frequency limit.</p>
+     * <li>Call frequency per user: Not throttled.</li>
+     * <li>API frequency: 10 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieve detailed (T+1) data by hotline skill group dimension. Supports grouping by instance, time range, department, and skill group.</p>
+     * <p>Retrieves the T+1 data details for hotline skill groups. Supports data retrieval by instance, time range, department, and skill group.</p>
      * 
      * @param request GetHotlineGroupDetailReportRequest
      * @return GetHotlineGroupDetailReportResponse
@@ -5246,20 +5242,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before invoking this API, ensure that you have <a href="https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH">activated the service</a> and <a href="https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn">created an instance</a>.  </li>
-     * <li>If you need to provide agent, department, or skill group information, refer to the guidance in the <a href="#api-detail-35">Request Parameters</a> section.</li>
+     * <li>Before you call this operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</li>
+     * <li>To specify agent, department, or skill group information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> section.</li>
      * </ul>
-     * <h3>Queries per second (QPS) limits</h3>
+     * <h3>QPS limits</h3>
      * <ul>
-     * <li>Per-user invocation frequency: 100 times per second.  </li>
-     * <li>API-wide invocation frequency: 100 times per second.  <blockquote>
-     * <p>Throttling is triggered if the total invocations from multiple users exceed the API-wide frequency limit.</p>
+     * <li>Call frequency per user: 100 calls per second.</li>
+     * <li>API frequency: 100 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Obtain service statistics under hotline monitoring. Supports grouped queries by instance, time dimension, agent, department, and skill group.</p>
+     * <p>Retrieves service statistics for hotline monitoring. Supports grouped queries by instance, time dimension, agent, department, and skill group.</p>
      * 
      * @param tmpReq GetHotlineServiceStatisticsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5302,20 +5298,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before invoking this API, ensure that you have <a href="https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH">activated the service</a> and <a href="https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn">created an instance</a>.  </li>
-     * <li>If you need to provide agent, department, or skill group information, refer to the guidance in the <a href="#api-detail-35">Request Parameters</a> section.</li>
+     * <li>Before you call this operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</li>
+     * <li>To specify agent, department, or skill group information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> section.</li>
      * </ul>
-     * <h3>Queries per second (QPS) limits</h3>
+     * <h3>QPS limits</h3>
      * <ul>
-     * <li>Per-user invocation frequency: 100 times per second.  </li>
-     * <li>API-wide invocation frequency: 100 times per second.  <blockquote>
-     * <p>Throttling is triggered if the total invocations from multiple users exceed the API-wide frequency limit.</p>
+     * <li>Call frequency per user: 100 calls per second.</li>
+     * <li>API frequency: 100 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Obtain service statistics under hotline monitoring. Supports grouped queries by instance, time dimension, agent, department, and skill group.</p>
+     * <p>Retrieves service statistics for hotline monitoring. Supports grouped queries by instance, time dimension, agent, department, and skill group.</p>
      * 
      * @param request GetHotlineServiceStatisticsRequest
      * @return GetHotlineServiceStatisticsResponse
@@ -5368,28 +5364,28 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Current data statistics metrics include cumulative metrics for the current day and real-time metrics.</li>
-     * <li>To specify department or skill group information, follow the instructions in the <a href="#api-detail-35">request parameters</a> descriptions to obtain the required values.<blockquote>
+     * <li>Current data statistical metrics include daily cumulative metrics and current metrics.</li>
+     * <li>To fill in department and skill group information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> description.<blockquote>
      * <p>Query logic priority:</p>
      * <ul>
-     * <li>If GroupIds is not empty, the data metrics for the corresponding skill group list are queried.</li>
-     * <li>Otherwise, if DepIds is not empty, the data metrics for the corresponding department list are queried.</li>
-     * <li>Otherwise, the data metrics for the AICCS instance are queried.</li>
+     * <li>If GroupIds is not empty, the data metrics under the corresponding skill group list are queried.</li>
+     * <li>Otherwise, if DepIds is not empty, the data metrics under the corresponding department list are queried.</li>
+     * <li>Otherwise, the data metrics under the AICCS instance are queried.</li>
      * </ul>
      * </blockquote>
      * </li>
      * </ul>
-     * <h3>QPS limit</h3>
+     * <h3>QPS limits</h3>
      * <ul>
-     * <li>Per-user call frequency: No throttling.</li>
+     * <li>Call frequency per user: Not throttled.</li>
      * <li>API frequency: 100 calls per second.<blockquote>
-     * <p>If the total calls from multiple users exceed the API frequency, throttling is also triggered.</p>
+     * <p>If the total number of calls from multiple users exceeds the API frequency, throttling is also triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves current data statistics metrics (real-time data), supporting queries grouped by instance ID, department, or skill group.</p>
+     * <p>Queries current data statistical metrics (real-time data) and supports grouped queries by instance ID, department, and skill group.</p>
      * 
      * @param request GetIndexCurrentValueRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5430,28 +5426,28 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Current data statistics metrics include cumulative metrics for the current day and real-time metrics.</li>
-     * <li>To specify department or skill group information, follow the instructions in the <a href="#api-detail-35">request parameters</a> descriptions to obtain the required values.<blockquote>
+     * <li>Current data statistical metrics include daily cumulative metrics and current metrics.</li>
+     * <li>To fill in department and skill group information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> description.<blockquote>
      * <p>Query logic priority:</p>
      * <ul>
-     * <li>If GroupIds is not empty, the data metrics for the corresponding skill group list are queried.</li>
-     * <li>Otherwise, if DepIds is not empty, the data metrics for the corresponding department list are queried.</li>
-     * <li>Otherwise, the data metrics for the AICCS instance are queried.</li>
+     * <li>If GroupIds is not empty, the data metrics under the corresponding skill group list are queried.</li>
+     * <li>Otherwise, if DepIds is not empty, the data metrics under the corresponding department list are queried.</li>
+     * <li>Otherwise, the data metrics under the AICCS instance are queried.</li>
      * </ul>
      * </blockquote>
      * </li>
      * </ul>
-     * <h3>QPS limit</h3>
+     * <h3>QPS limits</h3>
      * <ul>
-     * <li>Per-user call frequency: No throttling.</li>
+     * <li>Call frequency per user: Not throttled.</li>
      * <li>API frequency: 100 calls per second.<blockquote>
-     * <p>If the total calls from multiple users exceed the API frequency, throttling is also triggered.</p>
+     * <p>If the total number of calls from multiple users exceeds the API frequency, throttling is also triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves current data statistics metrics (real-time data), supporting queries grouped by instance ID, department, or skill group.</p>
+     * <p>Queries current data statistical metrics (real-time data) and supports grouped queries by instance ID, department, and skill group.</p>
      * 
      * @param request GetIndexCurrentValueRequest
      * @return GetIndexCurrentValueResponse
@@ -5616,20 +5612,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before invoking this API, ensure that you have <a href="https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH">activated the service</a> and <a href="https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn">created an instance</a>.  </li>
-     * <li>If you need to specify agent or department information, refer to the guidance in the <a href="#api-detail-35">Request Parameters</a> section.</li>
+     * <li>Before you call this operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</li>
+     * <li>If you need to enter agent or department information, refer to the instructions in the <a href="#api-detail-35">request parameters</a> description.</li>
      * </ul>
-     * <h3>Queries per second (QPS) limits</h3>
+     * <h3>QPS limits</h3>
      * <ul>
-     * <li>Per-user invocation frequency: 100 times per second.  </li>
-     * <li>API-wide invocation frequency: 100 times per second.  <blockquote>
-     * <p>Throttling is triggered if the total invocations from multiple users exceed the API-wide frequency limit.</p>
+     * <li>Call frequency per user: 100 calls per second.</li>
+     * <li>API call frequency: 100 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API call frequency, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Obtain online agent information data under real-time monitoring. Support queries by instance, time range, agent, and department group.</p>
+     * <p>Retrieves online agent information for online monitoring. Supports querying by instance, time range, agent, and department.</p>
      * 
      * @param tmpReq GetOnlineSeatInformationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5668,20 +5664,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before invoking this API, ensure that you have <a href="https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH">activated the service</a> and <a href="https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn">created an instance</a>.  </li>
-     * <li>If you need to specify agent or department information, refer to the guidance in the <a href="#api-detail-35">Request Parameters</a> section.</li>
+     * <li>Before you call this operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</li>
+     * <li>If you need to enter agent or department information, refer to the instructions in the <a href="#api-detail-35">request parameters</a> description.</li>
      * </ul>
-     * <h3>Queries per second (QPS) limits</h3>
+     * <h3>QPS limits</h3>
      * <ul>
-     * <li>Per-user invocation frequency: 100 times per second.  </li>
-     * <li>API-wide invocation frequency: 100 times per second.  <blockquote>
-     * <p>Throttling is triggered if the total invocations from multiple users exceed the API-wide frequency limit.</p>
+     * <li>Call frequency per user: 100 calls per second.</li>
+     * <li>API call frequency: 100 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API call frequency, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Obtain online agent information data under real-time monitoring. Support queries by instance, time range, agent, and department group.</p>
+     * <p>Retrieves online agent information for online monitoring. Supports querying by instance, time range, agent, and department.</p>
      * 
      * @param request GetOnlineSeatInformationRequest
      * @return GetOnlineSeatInformationResponse
@@ -5694,20 +5690,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before invoking this API, ensure that you have <a href="https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH">activated the service</a> and <a href="https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn">created an instance</a>.  </li>
-     * <li>If you need to specify agent, department, or skill group information, refer to the guidance in the <a href="#api-detail-35">Request Parameters</a> section.</li>
+     * <li>Before you call this API operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</li>
+     * <li>If you need to specify agent, department, or skill group information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> section.</li>
      * </ul>
-     * <h3>Queries per second (QPS) limits</h3>
+     * <h3>QPS limits</h3>
      * <ul>
-     * <li>Per-user invocation frequency: 100 times per second.  </li>
-     * <li>API-wide invocation frequency: 100 times per second.  <blockquote>
-     * <p>If the total invocations from multiple users exceed the API-wide frequency limit, throttling will be triggered.</p>
+     * <li>Call frequency per user: 100 calls per second.</li>
+     * <li>API frequency: 100 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Obtain the volume of Online Services under online monitoring. Support grouped queries by instance, time range, agent, department, and skill group.</p>
+     * <p>Retrieves the online service volume in online monitoring. Supports grouped queries by instance, time range, agent, department, and skill group.</p>
      * 
      * @param tmpReq GetOnlineServiceVolumeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5750,20 +5746,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before invoking this API, ensure that you have <a href="https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH">activated the service</a> and <a href="https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn">created an instance</a>.  </li>
-     * <li>If you need to specify agent, department, or skill group information, refer to the guidance in the <a href="#api-detail-35">Request Parameters</a> section.</li>
+     * <li>Before you call this API operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</li>
+     * <li>If you need to specify agent, department, or skill group information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> section.</li>
      * </ul>
-     * <h3>Queries per second (QPS) limits</h3>
+     * <h3>QPS limits</h3>
      * <ul>
-     * <li>Per-user invocation frequency: 100 times per second.  </li>
-     * <li>API-wide invocation frequency: 100 times per second.  <blockquote>
-     * <p>If the total invocations from multiple users exceed the API-wide frequency limit, throttling will be triggered.</p>
+     * <li>Call frequency per user: 100 calls per second.</li>
+     * <li>API frequency: 100 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Obtain the volume of Online Services under online monitoring. Support grouped queries by instance, time range, agent, department, and skill group.</p>
+     * <p>Retrieves the online service volume in online monitoring. Supports grouped queries by instance, time range, agent, department, and skill group.</p>
      * 
      * @param request GetOnlineServiceVolumeRequest
      * @return GetOnlineServiceVolumeResponse
@@ -5775,7 +5771,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieve the list of external hotline numbers.</p>
+     * <p>Retrieves a list of external hotline numbers.</p>
      * 
      * @param request GetOutbounNumListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5815,7 +5811,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieve the list of external hotline numbers.</p>
+     * <p>Retrieves a list of external hotline numbers.</p>
      * 
      * @param request GetOutbounNumListRequest
      * @return GetOutbounNumListResponse
@@ -6216,20 +6212,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before invoking this API, ensure that you have <a href="https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH">activated the service</a> and <a href="https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn">created an instance</a>.  </li>
-     * <li>If you need to specify department or skill group information, refer to the guidance in the <a href="#api-detail-35">Request Parameters</a> section.</li>
+     * <li>Before you call this operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</li>
+     * <li>If you need to specify department and skill group information, refer to the instructions in the <a href="#api-detail-35">request parameters</a> description to obtain the information.</li>
      * </ul>
-     * <h3>Queries per second (QPS) limits</h3>
+     * <h3>QPS limits</h3>
      * <ul>
-     * <li>Per-user invocation frequency: 100 times per second.  </li>
-     * <li>API-wide invocation frequency: 100 times per second.<blockquote>
-     * <p>If the total invocations from multiple users exceed the API-wide frequency limit, throttling will be triggered.</p>
+     * <li>Call frequency per user: 100 calls per second.</li>
+     * <li>API call frequency: 100 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API call frequency, throttling is also triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Obtain queue information under the skill group dimension in online monitoring. Supports queries grouped by instance, time range, department, and skill group.</p>
+     * <p>Retrieves queue information at the skill group dimension for online monitoring. Supports queries grouped by instance, time range, department, and skill group.</p>
      * 
      * @param tmpReq GetQueueInformationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6268,20 +6264,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before invoking this API, ensure that you have <a href="https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH">activated the service</a> and <a href="https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn">created an instance</a>.  </li>
-     * <li>If you need to specify department or skill group information, refer to the guidance in the <a href="#api-detail-35">Request Parameters</a> section.</li>
+     * <li>Before you call this operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</li>
+     * <li>If you need to specify department and skill group information, refer to the instructions in the <a href="#api-detail-35">request parameters</a> description to obtain the information.</li>
      * </ul>
-     * <h3>Queries per second (QPS) limits</h3>
+     * <h3>QPS limits</h3>
      * <ul>
-     * <li>Per-user invocation frequency: 100 times per second.  </li>
-     * <li>API-wide invocation frequency: 100 times per second.<blockquote>
-     * <p>If the total invocations from multiple users exceed the API-wide frequency limit, throttling will be triggered.</p>
+     * <li>Call frequency per user: 100 calls per second.</li>
+     * <li>API call frequency: 100 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API call frequency, throttling is also triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Obtain queue information under the skill group dimension in online monitoring. Supports queries grouped by instance, time range, department, and skill group.</p>
+     * <p>Retrieves queue information at the skill group dimension for online monitoring. Supports queries grouped by instance, time range, department, and skill group.</p>
      * 
      * @param request GetQueueInformationRequest
      * @return GetQueueInformationResponse
@@ -6422,20 +6418,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before invoking this API, ensure that you have <a href="https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH">activated the service</a> and <a href="https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn">created an instance</a>.  </li>
-     * <li>If you need to specify department information, refer to the guidance in the <a href="#api-detail-35">Request Parameters</a> section.</li>
+     * <li>Before you call this operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</li>
+     * <li>If you need to specify department information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> section.</li>
      * </ul>
-     * <h3>Queries per second (QPS) limits</h3>
+     * <h3>QPS limit</h3>
      * <ul>
-     * <li>Per-user invocation frequency: 100 times per second.  </li>
-     * <li>API-wide invocation frequency: 100 times per second.<blockquote>
-     * <p>If the total invocations from multiple users exceed the API-wide frequency limit, throttling will be triggered.</p>
+     * <li>Calls per second per user: 100.</li>
+     * <li>API calls per second: 100.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Obtain agent service capacity data under online monitoring. Supports queries by instance, time range, and department group.</p>
+     * <p>Retrieves the service capacity data of agents in departments under online monitoring. Supports queries by instance, time range, and department grouping.</p>
      * 
      * @param tmpReq GetSeatInformationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6470,20 +6466,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before invoking this API, ensure that you have <a href="https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH">activated the service</a> and <a href="https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn">created an instance</a>.  </li>
-     * <li>If you need to specify department information, refer to the guidance in the <a href="#api-detail-35">Request Parameters</a> section.</li>
+     * <li>Before you call this operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</li>
+     * <li>If you need to specify department information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> section.</li>
      * </ul>
-     * <h3>Queries per second (QPS) limits</h3>
+     * <h3>QPS limit</h3>
      * <ul>
-     * <li>Per-user invocation frequency: 100 times per second.  </li>
-     * <li>API-wide invocation frequency: 100 times per second.<blockquote>
-     * <p>If the total invocations from multiple users exceed the API-wide frequency limit, throttling will be triggered.</p>
+     * <li>Calls per second per user: 100.</li>
+     * <li>API calls per second: 100.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Obtain agent service capacity data under online monitoring. Supports queries by instance, time range, and department group.</p>
+     * <p>Retrieves the service capacity data of agents in departments under online monitoring. Supports queries by instance, time range, and department grouping.</p>
      * 
      * @param request GetSeatInformationRequest
      * @return GetSeatInformationResponse
@@ -6496,20 +6492,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before invoking this API, ensure that you have <a href="https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH">activated the service</a> and <a href="https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn">created an instance</a>.  </li>
-     * <li>If you need to specify department or skill group information, refer to the guidance in the <a href="#api-detail-35">Request Parameters</a> section.</li>
+     * <li>Before you call this operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</li>
+     * <li>If you need to specify department and skill group information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> section.</li>
      * </ul>
-     * <h3>Queries per second (QPS) limits</h3>
+     * <h3>QPS limits</h3>
      * <ul>
-     * <li>Per-user invocation frequency: 100 times per second.  </li>
-     * <li>API-wide invocation frequency: 100 times per second.  <blockquote>
-     * <p>If the total invocations from multiple users exceed the API-wide frequency limit, throttling will be triggered.</p>
+     * <li>Per-user call frequency: 100 calls per second.</li>
+     * <li>API call frequency: 100 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API call frequency, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Obtain the service status metrics of skill groups. Support grouped queries by instance, time range, department, and skill group.</p>
+     * <p>Queries the service status metrics of skill groups. Supports querying by instance, time range, department, and skill group.</p>
      * 
      * @param tmpReq GetSkillGroupAgentStatusDetailsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6548,20 +6544,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before invoking this API, ensure that you have <a href="https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH">activated the service</a> and <a href="https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn">created an instance</a>.  </li>
-     * <li>If you need to specify department or skill group information, refer to the guidance in the <a href="#api-detail-35">Request Parameters</a> section.</li>
+     * <li>Before you call this operation, make sure that you have <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs">activated the service</a> and <a href="https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance">created an instance</a>.</li>
+     * <li>If you need to specify department and skill group information, refer to the instructions in the <a href="#api-detail-35">Request parameters</a> section.</li>
      * </ul>
-     * <h3>Queries per second (QPS) limits</h3>
+     * <h3>QPS limits</h3>
      * <ul>
-     * <li>Per-user invocation frequency: 100 times per second.  </li>
-     * <li>API-wide invocation frequency: 100 times per second.  <blockquote>
-     * <p>If the total invocations from multiple users exceed the API-wide frequency limit, throttling will be triggered.</p>
+     * <li>Per-user call frequency: 100 calls per second.</li>
+     * <li>API call frequency: 100 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API call frequency, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Obtain the service status metrics of skill groups. Support grouped queries by instance, time range, department, and skill group.</p>
+     * <p>Queries the service status metrics of skill groups. Supports querying by instance, time range, department, and skill group.</p>
      * 
      * @param request GetSkillGroupAgentStatusDetailsRequest
      * @return GetSkillGroupAgentStatusDetailsResponse
@@ -7076,12 +7072,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before you hang up a call in Communication Intelligence Engine, ensure that a call has been initiated by a large model.</li>
-     * <li>If a call has not been initiated, use the <a href="https://help.aliyun.com/document_detail/2862828.html">LlmSmartCall</a> or <a href="https://help.aliyun.com/document_detail/2881065.html">LlmSmartCallEncrypt</a> operation to do so.</li>
+     * <li>Before proactively hanging up a call in the intelligent communication engine, ensure that a call initiated by a large language model is in progress.</li>
+     * <li>If no call initiated by a large language model is in progress, you can initiate a call by calling the <a href="https://help.aliyun.com/document_detail/2862828.html">LlmSmartCall</a> or <a href="https://help.aliyun.com/document_detail/2881065.html">LlmSmartCallEncrypt</a> operation.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Hangs up a call in Communication Intelligence Engine.</p>
+     * <p>Hangs up a call proactively in the intelligent communication engine.</p>
      * 
      * @param request HangupOperateRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7118,12 +7114,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before you hang up a call in Communication Intelligence Engine, ensure that a call has been initiated by a large model.</li>
-     * <li>If a call has not been initiated, use the <a href="https://help.aliyun.com/document_detail/2862828.html">LlmSmartCall</a> or <a href="https://help.aliyun.com/document_detail/2881065.html">LlmSmartCallEncrypt</a> operation to do so.</li>
+     * <li>Before proactively hanging up a call in the intelligent communication engine, ensure that a call initiated by a large language model is in progress.</li>
+     * <li>If no call initiated by a large language model is in progress, you can initiate a call by calling the <a href="https://help.aliyun.com/document_detail/2862828.html">LlmSmartCall</a> or <a href="https://help.aliyun.com/document_detail/2881065.html">LlmSmartCallEncrypt</a> operation.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Hangs up a call in Communication Intelligence Engine.</p>
+     * <p>Hangs up a call proactively in the intelligent communication engine.</p>
      * 
      * @param request HangupOperateRequest
      * @return HangupOperateResponse
@@ -7516,14 +7512,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can call this operation to import callee data. You can also import callee data by clicking <strong>Import Callee Data</strong> on the <strong>Call Task Management</strong> page, downloading the template, and uploading a file.</li>
-     * <li>This operation currently supports only the JSON data type for importing callee data.</li>
-     * <li>Before calling this operation, make sure that a call task has been created.</li>
-     * <li>If you do not have a created call task, you can create one on the <strong>Call Task Management</strong> page or by calling the <a href="https://help.aliyun.com/document_detail/2926796.html">CreateAiCallTask</a> operation.</li>
+     * <li>You can call this operation to import called party data, or go to the <strong>Call Task Management</strong> page, click Import Called Party Data, download the template, and upload a file to import the data.</li>
+     * <li>This operation currently supports only the JSON data type for importing called party data.</li>
+     * <li>Before calling this operation, ensure that a call task has been created.</li>
+     * <li>If you do not have a call task, you can create one on the <strong>Call Task Management</strong> page or by calling the <a href="https://help.aliyun.com/document_detail/2926796.html">CreateAiCallTask</a> operation.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Imports callee data for a call task.</p>
+     * <p>Imports called party data for a call task.</p>
      * 
      * @param tmpReq ImportTaskNumberDatasRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7592,14 +7588,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can call this operation to import callee data. You can also import callee data by clicking <strong>Import Callee Data</strong> on the <strong>Call Task Management</strong> page, downloading the template, and uploading a file.</li>
-     * <li>This operation currently supports only the JSON data type for importing callee data.</li>
-     * <li>Before calling this operation, make sure that a call task has been created.</li>
-     * <li>If you do not have a created call task, you can create one on the <strong>Call Task Management</strong> page or by calling the <a href="https://help.aliyun.com/document_detail/2926796.html">CreateAiCallTask</a> operation.</li>
+     * <li>You can call this operation to import called party data, or go to the <strong>Call Task Management</strong> page, click Import Called Party Data, download the template, and upload a file to import the data.</li>
+     * <li>This operation currently supports only the JSON data type for importing called party data.</li>
+     * <li>Before calling this operation, ensure that a call task has been created.</li>
+     * <li>If you do not have a call task, you can create one on the <strong>Call Task Management</strong> page or by calling the <a href="https://help.aliyun.com/document_detail/2926796.html">CreateAiCallTask</a> operation.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Imports callee data for a call task.</p>
+     * <p>Imports called party data for a call task.</p>
      * 
      * @param request ImportTaskNumberDatasRequest
      * @return ImportTaskNumberDatasResponse
@@ -7976,7 +7972,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>If you do not have any created and online voices on the <a href="https://aiccs.console.aliyun.com/engine/voiceprint">Personalized Voices</a> page, only system preset voices are returned.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the list of TTS voices supported for large model outbound calls, including system preset voices and personalized voices.</p>
+     * <p>Retrieves the list of text-to-speech (TTS) voices supported for large model outbound calls, including system preset voices and personalized voices.</p>
      * 
      * @param request ListAvailableTtsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8027,7 +8023,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>If you do not have any created and online voices on the <a href="https://aiccs.console.aliyun.com/engine/voiceprint">Personalized Voices</a> page, only system preset voices are returned.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the list of TTS voices supported for large model outbound calls, including system preset voices and personalized voices.</p>
+     * <p>Retrieves the list of text-to-speech (TTS) voices supported for large model outbound calls, including system preset voices and personalized voices.</p>
      * 
      * @param request ListAvailableTtsRequest
      * @return ListAvailableTtsResponse
@@ -8438,20 +8434,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Robot node information includes flow name, model name, node name, whether it is an output, and output ID.  </li>
-     * <li>Before invoking this API, you can confirm the robot ID (that is, the script ID) by following the instructions in the <a href="#api-detail-35">Request Parameters</a> section.</li>
+     * <li>Robot node information includes the process name, model name, node name, whether to output, and output ID.</li>
+     * <li>Before you call this operation, make sure that you have confirmed the robot ID, which is the script ID. For more information, see the instructions in the <a href="#api-detail-35">Request parameters</a> section.</li>
      * </ul>
-     * <h3>Queries per second (QPS) limits</h3>
+     * <h3>QPS limits</h3>
      * <ul>
-     * <li>Per-user invocation frequency: No rate limiting.</li>
-     * <li>API frequency: 500 queries per second (QPS).<blockquote>
-     * <p>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</p>
+     * <li>Call frequency per user: Not limited.</li>
+     * <li>API frequency: 500 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the list of robot node information based on the robot ID, which is the script ID.</p>
+     * <p>Retrieves a list of robot nodes based on the robot ID, which is the script ID.</p>
      * 
      * @param request ListRobotNodeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8496,20 +8492,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Robot node information includes flow name, model name, node name, whether it is an output, and output ID.  </li>
-     * <li>Before invoking this API, you can confirm the robot ID (that is, the script ID) by following the instructions in the <a href="#api-detail-35">Request Parameters</a> section.</li>
+     * <li>Robot node information includes the process name, model name, node name, whether to output, and output ID.</li>
+     * <li>Before you call this operation, make sure that you have confirmed the robot ID, which is the script ID. For more information, see the instructions in the <a href="#api-detail-35">Request parameters</a> section.</li>
      * </ul>
-     * <h3>Queries per second (QPS) limits</h3>
+     * <h3>QPS limits</h3>
      * <ul>
-     * <li>Per-user invocation frequency: No rate limiting.</li>
-     * <li>API frequency: 500 queries per second (QPS).<blockquote>
-     * <p>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</p>
+     * <li>Call frequency per user: Not limited.</li>
+     * <li>API frequency: 500 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the list of robot node information based on the robot ID, which is the script ID.</p>
+     * <p>Retrieves a list of robot nodes based on the robot ID, which is the script ID.</p>
      * 
      * @param request ListRobotNodeRequest
      * @return ListRobotNodeResponse
@@ -8647,17 +8643,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Queries per second (QPS) limit</h3>
+     * <h3>QPS limits</h3>
      * <ul>
-     * <li>Per-user invocation frequency: No rate limiting.</li>
-     * <li>API frequency: 100 queries per second (QPS).<blockquote>
-     * <p>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</p>
+     * <li>Rate limit per user: Unlimited.</li>
+     * <li>API rate limit: 100 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Query skill groups in the Cloud Customer Service System by instance ID and skill group channel type.</p>
+     * <p>Queries skill groups in the Cloud Customer Service System based on the instance ID and skill group channel type.</p>
      * 
      * @param request ListSkillGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8685,17 +8681,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Queries per second (QPS) limit</h3>
+     * <h3>QPS limits</h3>
      * <ul>
-     * <li>Per-user invocation frequency: No rate limiting.</li>
-     * <li>API frequency: 100 queries per second (QPS).<blockquote>
-     * <p>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</p>
+     * <li>Rate limit per user: Unlimited.</li>
+     * <li>API rate limit: 100 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Query skill groups in the Cloud Customer Service System by instance ID and skill group channel type.</p>
+     * <p>Queries skill groups in the Cloud Customer Service System based on the instance ID and skill group channel type.</p>
      * 
      * @param request ListSkillGroupRequest
      * @return ListSkillGroupResponse
@@ -8990,8 +8986,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can add only one called number per API call. To add multiple called numbers, call the API multiple times.</li>
-     * <li>Before initiating an intelligent call based on a large language model, make sure that you have created a large language model application on the <a href="https://aiccs.console.aliyun.com/engine/llmApp">Large Language Model Application Management</a> page and have successfully applied for a real number on the <a href="https://dyvmsnext.console.aliyun.com/number/list/normal">Real Number Management</a> page of Voice Service.</li>
+     * <li>You can add only one called number in a single API call. To add multiple called numbers, call the API multiple times.</li>
+     * <li>Before you initiate an intelligent call based on a large language model, make sure that you have created a large language model application on the <a href="https://aiccs.console.aliyun.com/engine/llmApp">Large Model Application Management</a> page and have successfully applied for a real number on the <a href="https://dyvmsnext.console.aliyun.com/number/list/normal">Real Number Management</a> page of Voice Messaging.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -9090,8 +9086,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can add only one called number per API call. To add multiple called numbers, call the API multiple times.</li>
-     * <li>Before initiating an intelligent call based on a large language model, make sure that you have created a large language model application on the <a href="https://aiccs.console.aliyun.com/engine/llmApp">Large Language Model Application Management</a> page and have successfully applied for a real number on the <a href="https://dyvmsnext.console.aliyun.com/number/list/normal">Real Number Management</a> page of Voice Service.</li>
+     * <li>You can add only one called number in a single API call. To add multiple called numbers, call the API multiple times.</li>
+     * <li>Before you initiate an intelligent call based on a large language model, make sure that you have created a large language model application on the <a href="https://aiccs.console.aliyun.com/engine/llmApp">Large Model Application Management</a> page and have successfully applied for a real number on the <a href="https://dyvmsnext.console.aliyun.com/number/list/normal">Real Number Management</a> page of Voice Messaging.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -9581,7 +9577,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Performs a paged query on call task details.</p>
+     * <p>Performs a paging query to retrieve the details of call tasks.</p>
      * 
      * @param tmpReq QueryAiCallDetailPageRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9701,7 +9697,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Performs a paged query on call task details.</p>
+     * <p>Performs a paging query to retrieve the details of call tasks.</p>
      * 
      * @param request QueryAiCallDetailPageRequest
      * @return QueryAiCallDetailPageResponse
@@ -9909,17 +9905,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Request description</h2>
+     * <h2>Operation description</h2>
      * <ul>
      * <li>This operation queries the details of a communication agent.</li>
-     * <li>If both BranchId and VersionId are empty, the configuration of the latest published version of the current active branch is returned. If the active branch has only a draft version, no configuration is returned.</li>
-     * <li>If only BranchId is specified, the configuration of the latest published version of the specified branch is returned. If the branch has only a draft version, no configuration is returned.</li>
-     * <li>If both BranchId and VersionId are specified, the configuration of the specified version is returned.</li>
-     * <li>If BranchDeployStatus = 1 (the branch is deployed and online) and VersionPublishStatus = 1 (the version is published), the branch configuration is used by currently imported outbound call tasks.</li>
+     * <li>If both <code>BranchId</code> and <code>VersionId</code> are left empty, the configuration of the latest published version of the current active branch is returned. If the active branch has only a draft version, no configuration is returned.</li>
+     * <li>If only <code>BranchId</code> is specified, the configuration of the latest published version of the specified branch is returned. If the branch has only a draft version, no configuration is returned.</li>
+     * <li>If both <code>BranchId</code> and <code>VersionId</code> are specified, the configuration of the specified version is returned.</li>
+     * <li>When <code>BranchDeployStatus = 1</code> (the branch is deployed and online) and <code>VersionPublishStatus = 1</code> (the version is published), the branch configuration is the one used by currently imported outbound call tasks.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of a specified agent, including basic information, branch information, and version information.</p>
+     * <p>Queries the details of a specified agent, including the basic information, branch information, and version information.</p>
      * 
      * @param request QueryAiVoiceAgentDetailNewRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9959,17 +9955,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Request description</h2>
+     * <h2>Operation description</h2>
      * <ul>
      * <li>This operation queries the details of a communication agent.</li>
-     * <li>If both BranchId and VersionId are empty, the configuration of the latest published version of the current active branch is returned. If the active branch has only a draft version, no configuration is returned.</li>
-     * <li>If only BranchId is specified, the configuration of the latest published version of the specified branch is returned. If the branch has only a draft version, no configuration is returned.</li>
-     * <li>If both BranchId and VersionId are specified, the configuration of the specified version is returned.</li>
-     * <li>If BranchDeployStatus = 1 (the branch is deployed and online) and VersionPublishStatus = 1 (the version is published), the branch configuration is used by currently imported outbound call tasks.</li>
+     * <li>If both <code>BranchId</code> and <code>VersionId</code> are left empty, the configuration of the latest published version of the current active branch is returned. If the active branch has only a draft version, no configuration is returned.</li>
+     * <li>If only <code>BranchId</code> is specified, the configuration of the latest published version of the specified branch is returned. If the branch has only a draft version, no configuration is returned.</li>
+     * <li>If both <code>BranchId</code> and <code>VersionId</code> are specified, the configuration of the specified version is returned.</li>
+     * <li>When <code>BranchDeployStatus = 1</code> (the branch is deployed and online) and <code>VersionPublishStatus = 1</code> (the version is published), the branch configuration is the one used by currently imported outbound call tasks.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of a specified agent, including basic information, branch information, and version information.</p>
+     * <p>Queries the details of a specified agent, including the basic information, branch information, and version information.</p>
      * 
      * @param request QueryAiVoiceAgentDetailNewRequest
      * @return QueryAiVoiceAgentDetailNewResponse
@@ -10409,18 +10405,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation queries information about skill groups, such as the display name, description, channel type, and ID. For more information, see <a href="#api-detail-40">Response elements</a>.</p>
-     * <h3>QPS limit</h3>
+     * <p>This operation queries information about skill groups, such as the display name, description, channel type, and ID. For more information, see <a href="#api-detail-40">Response parameters</a>.</p>
+     * <h3>QPS limits</h3>
      * <ul>
-     * <li>Single-user call frequency: not throttled.</li>
-     * <li>API frequency: 1,000 calls per second.<blockquote>
-     * <p>If the total calls from multiple users exceed the API frequency, throttling is triggered.</p>
+     * <li>Calls per user: Unlimited.</li>
+     * <li>API rate limit: 1,000 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the skill group list of the Cloud Customer Service System by instance ID.</p>
+     * <p>Queries the skill groups of the Cloud Customer Service System based on the instance ID.</p>
      * 
      * @param request QuerySkillGroupsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10472,18 +10468,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation queries information about skill groups, such as the display name, description, channel type, and ID. For more information, see <a href="#api-detail-40">Response elements</a>.</p>
-     * <h3>QPS limit</h3>
+     * <p>This operation queries information about skill groups, such as the display name, description, channel type, and ID. For more information, see <a href="#api-detail-40">Response parameters</a>.</p>
+     * <h3>QPS limits</h3>
      * <ul>
-     * <li>Single-user call frequency: not throttled.</li>
-     * <li>API frequency: 1,000 calls per second.<blockquote>
-     * <p>If the total calls from multiple users exceed the API frequency, throttling is triggered.</p>
+     * <li>Calls per user: Unlimited.</li>
+     * <li>API rate limit: 1,000 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the skill group list of the Cloud Customer Service System by instance ID.</p>
+     * <p>Queries the skill groups of the Cloud Customer Service System based on the instance ID.</p>
      * 
      * @param request QuerySkillGroupsRequest
      * @return QuerySkillGroupsResponse
@@ -10595,7 +10591,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke the QueryTickets API to query ticket information.</p>
+     * <p>Queries ticket information.</p>
      * 
      * @param tmpReq QueryTicketsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10681,7 +10677,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke the QueryTickets API to query ticket information.</p>
+     * <p>Queries ticket information.</p>
      * 
      * @param request QueryTicketsRequest
      * @return QueryTicketsResponse
@@ -10693,18 +10689,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation queries contact data, including contact status, session acceptor, agent name, contact channel, satisfaction score, and evaluation status. For more information, see <a href="#api-detail-40">Response elements</a>.</p>
-     * <h3>QPS limit</h3>
+     * <p>This operation queries touch data such as the touch status, session recipient, customer service representative name, touch channel, satisfaction score, and evaluation status. For more information, see <a href="#api-detail-40">Response parameters</a>.</p>
+     * <h3>QPS limits</h3>
      * <ul>
-     * <li>Per-user call frequency: not throttled.</li>
-     * <li>API frequency: 50 calls per second.<blockquote>
-     * <p>If the total calls from multiple users exceed the API frequency, throttling is triggered.</p>
+     * <li>Rate limit per user: None.</li>
+     * <li>API rate limit: 50 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries contact data based on instance, contact ID list, session ID list, and other conditions.</p>
+     * <p>Queries touch data based on conditions such as the instance ID, touch IDs, and session IDs.</p>
      * 
      * @param request QueryTouchListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10808,18 +10804,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation queries contact data, including contact status, session acceptor, agent name, contact channel, satisfaction score, and evaluation status. For more information, see <a href="#api-detail-40">Response elements</a>.</p>
-     * <h3>QPS limit</h3>
+     * <p>This operation queries touch data such as the touch status, session recipient, customer service representative name, touch channel, satisfaction score, and evaluation status. For more information, see <a href="#api-detail-40">Response parameters</a>.</p>
+     * <h3>QPS limits</h3>
      * <ul>
-     * <li>Per-user call frequency: not throttled.</li>
-     * <li>API frequency: 50 calls per second.<blockquote>
-     * <p>If the total calls from multiple users exceed the API frequency, throttling is triggered.</p>
+     * <li>Rate limit per user: None.</li>
+     * <li>API rate limit: 50 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries contact data based on instance, contact ID list, session ID list, and other conditions.</p>
+     * <p>Queries touch data based on conditions such as the instance ID, touch IDs, and session IDs.</p>
      * 
      * @param request QueryTouchListRequest
      * @return QueryTouchListResponse
@@ -10838,15 +10834,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>QPS limits</h3>
      * <ul>
-     * <li>Rate limit per user: 50 calls per second.</li>
-     * <li>Rate limit per API: 100 calls per second.<blockquote>
-     * <p>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</p>
+     * <li>Call frequency per user: 50 calls per second.</li>
+     * <li>API call frequency: 100 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API call frequency, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Removes agent accounts from a skill group by specifying the skill group ID and agent IDs.</p>
+     * <p>Removes an agent account from a skill group by specifying the skill group ID and agent IDs.</p>
      * 
      * @param tmpReq RemoveAgentFromSkillGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10899,15 +10895,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * <h3>QPS limits</h3>
      * <ul>
-     * <li>Rate limit per user: 50 calls per second.</li>
-     * <li>Rate limit per API: 100 calls per second.<blockquote>
-     * <p>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</p>
+     * <li>Call frequency per user: 50 calls per second.</li>
+     * <li>API call frequency: 100 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API call frequency, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Removes agent accounts from a skill group by specifying the skill group ID and agent IDs.</p>
+     * <p>Removes an agent account from a skill group by specifying the skill group ID and agent IDs.</p>
      * 
      * @param request RemoveAgentFromSkillGroupRequest
      * @return RemoveAgentFromSkillGroupResponse
@@ -11452,12 +11448,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>This API operation can be called successfully only during an intelligent outbound call. When you call this operation, note that you must set the <strong>CallId</strong> request parameter to the unique receipt ID of the ongoing call.</li>
-     * <li>You can obtain the <strong>CallId</strong> from the <strong>Data</strong> response parameter returned when you call the <a href="https://api.aliyun.com/document/aiccs/2019-10-15/SendCcoSmartCall">SendCcoSmartCall</a> operation.</li>
+     * <li>This API operation can only be successfully called during an intelligent outbound call. When calling this operation, note that the <strong>CallId</strong> request parameter must be set to the unique receipt ID of the ongoing call.</li>
+     * <li><strong>CallId</strong> is the <strong>Data</strong> response parameter returned when you call the <a href="https://api.aliyun.com/document/aiccs/2019-10-15/SendCcoSmartCall">SendCcoSmartCall</a> operation.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Initiates a specified action during an intelligent outbound call. This operation is used only in scenarios such as parallel transfer to a human agent, where the agent can monitor the man-machine dialogue.</p>
+     * <p>Initiates a specified action during an intelligent outbound call. This operation applies only to scenarios such as parallel transfer to a human agent, where the agent can listen to the man-machine dialogue.</p>
      * 
      * @param request SendCcoSmartCallOperateRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11514,12 +11510,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>This API operation can be called successfully only during an intelligent outbound call. When you call this operation, note that you must set the <strong>CallId</strong> request parameter to the unique receipt ID of the ongoing call.</li>
-     * <li>You can obtain the <strong>CallId</strong> from the <strong>Data</strong> response parameter returned when you call the <a href="https://api.aliyun.com/document/aiccs/2019-10-15/SendCcoSmartCall">SendCcoSmartCall</a> operation.</li>
+     * <li>This API operation can only be successfully called during an intelligent outbound call. When calling this operation, note that the <strong>CallId</strong> request parameter must be set to the unique receipt ID of the ongoing call.</li>
+     * <li><strong>CallId</strong> is the <strong>Data</strong> response parameter returned when you call the <a href="https://api.aliyun.com/document/aiccs/2019-10-15/SendCcoSmartCall">SendCcoSmartCall</a> operation.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Initiates a specified action during an intelligent outbound call. This operation is used only in scenarios such as parallel transfer to a human agent, where the agent can monitor the man-machine dialogue.</p>
+     * <p>Initiates a specified action during an intelligent outbound call. This operation applies only to scenarios such as parallel transfer to a human agent, where the agent can listen to the man-machine dialogue.</p>
      * 
      * @param request SendCcoSmartCallOperateRequest
      * @return SendCcoSmartCallOperateResponse
@@ -11531,17 +11527,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Queries per second (QPS) limit</h3>
+     * <h3>QPS limits</h3>
      * <ul>
-     * <li>Per-user invocation frequency: No rate limiting.</li>
-     * <li>API frequency: 100 queries per second (QPS).<blockquote>
-     * <p>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</p>
+     * <li>Call frequency per user: Not throttled.</li>
+     * <li>API frequency: 100 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API frequency, throttling is also triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Send a hotline heartbeat request based on the instance ID, agent account name, and heartbeat signature.</p>
+     * <p>Sends a hotline heartbeat request based on the instance ID, agent account name, and heartbeat signature.</p>
      * 
      * @param request SendHotlineHeartBeatRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11585,17 +11581,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Queries per second (QPS) limit</h3>
+     * <h3>QPS limits</h3>
      * <ul>
-     * <li>Per-user invocation frequency: No rate limiting.</li>
-     * <li>API frequency: 100 queries per second (QPS).<blockquote>
-     * <p>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</p>
+     * <li>Call frequency per user: Not throttled.</li>
+     * <li>API frequency: 100 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API frequency, throttling is also triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Send a hotline heartbeat request based on the instance ID, agent account name, and heartbeat signature.</p>
+     * <p>Sends a hotline heartbeat request based on the instance ID, agent account name, and heartbeat signature.</p>
      * 
      * @param request SendHotlineHeartBeatRequest
      * @return SendHotlineHeartBeatResponse
@@ -11608,12 +11604,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before you start a call task, ensure its status is Stopped.</li>
+     * <li>Before starting an outbound call task, ensure that the task is in the Stopped state.</li>
      * <li>If you do not have a call task, create one on the <strong>Call Task Management</strong> page or by calling the <a href="https://help.aliyun.com/document_detail/2926796.html">CreateAiCallTask</a> operation.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Starts a call task.</p>
+     * <p>Starts a voice call task.</p>
      * 
      * @param request StartAiCallTaskRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11658,12 +11654,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before you start a call task, ensure its status is Stopped.</li>
+     * <li>Before starting an outbound call task, ensure that the task is in the Stopped state.</li>
      * <li>If you do not have a call task, create one on the <strong>Call Task Management</strong> page or by calling the <a href="https://help.aliyun.com/document_detail/2926796.html">CreateAiCallTask</a> operation.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Starts a call task.</p>
+     * <p>Starts a voice call task.</p>
      * 
      * @param request StartAiCallTaskRequest
      * @return StartAiCallTaskResponse
@@ -11676,20 +11672,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can invoke this API to start an outbound calling job that is in the paused state.  </li>
-     * <li>An outbound calling job in the stopped state cannot be started again.</li>
+     * <li>You can call this operation to start a paused outbound call task.</li>
+     * <li>A stopped outbound call task cannot be started again.</li>
      * </ul>
-     * <h3>Queries per second (QPS) limits</h3>
+     * <h3>QPS limits</h3>
      * <ul>
-     * <li>Per-user invocation frequency: 20 times per second.  </li>
-     * <li>API invocation frequency: 20 times per second.<blockquote>
-     * <p>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</p>
+     * <li>Rate limit per user: 20 calls per second.</li>
+     * <li>Rate limit per API: 20 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Start an outbound calling job by instance ID and job ID.</p>
+     * <p>Starts an outbound call task based on the instance ID and task ID.</p>
      * 
      * @param request StartAiOutboundTaskRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11726,20 +11722,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can invoke this API to start an outbound calling job that is in the paused state.  </li>
-     * <li>An outbound calling job in the stopped state cannot be started again.</li>
+     * <li>You can call this operation to start a paused outbound call task.</li>
+     * <li>A stopped outbound call task cannot be started again.</li>
      * </ul>
-     * <h3>Queries per second (QPS) limits</h3>
+     * <h3>QPS limits</h3>
      * <ul>
-     * <li>Per-user invocation frequency: 20 times per second.  </li>
-     * <li>API invocation frequency: 20 times per second.<blockquote>
-     * <p>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</p>
+     * <li>Rate limit per user: 20 calls per second.</li>
+     * <li>Rate limit per API: 20 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Start an outbound calling job by instance ID and job ID.</p>
+     * <p>Starts an outbound call task based on the instance ID and task ID.</p>
      * 
      * @param request StartAiOutboundTaskRequest
      * @return StartAiOutboundTaskResponse
@@ -12336,21 +12332,21 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can use this API to pause an Intelligent Contact Robot calling job that has been successfully started, or manually pause the job on the <a href="https://aiccs.console.aliyun.com/job/list">Task Management</a> interface.</li>
-     * <li>Before invoking this API, ensure that you already have a successfully started Intelligent Contact Robot calling job.</li>
-     * <li>If you do not have a successfully started Intelligent Contact Robot calling job, click <strong>Start</strong> on the <a href="https://aiccs.console.aliyun.com/job/list">Task Management</a> interface or start a job by using the <a href="https://help.aliyun.com/document_detail/2718005.html">StartTask</a> API.</li>
+     * <li>You can call this operation to pause a successfully started intelligent contact robot call task. You can also manually pause the task on the <a href="https://aiccs.console.aliyun.com/job/list">Task Management</a> page.</li>
+     * <li>Before you call this operation, make sure that you have a successfully started intelligent contact robot call task.</li>
+     * <li>If you do not have a successfully started intelligent contact robot call task, click Start on the <a href="https://aiccs.console.aliyun.com/job/list">Task Management</a> page or call the <a href="https://help.aliyun.com/document_detail/2718005.html">StartTask</a> operation to start a task.</li>
      * </ul>
-     * <h3>Queries per second (QPS) limits</h3>
+     * <h3>QPS limits</h3>
      * <ul>
-     * <li>Per-user invocation frequency: No rate limiting.</li>
-     * <li>API frequency: 500 queries per second (QPS).<blockquote>
-     * <p>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</p>
+     * <li>Rate limit per user: None.</li>
+     * <li>API rate limit: 500 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Pause an Intelligent Contact Robot calling job that has been successfully started.</p>
+     * <p>Pauses a successfully started outbound call task.</p>
      * 
      * @param request StopTaskRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12395,21 +12391,21 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can use this API to pause an Intelligent Contact Robot calling job that has been successfully started, or manually pause the job on the <a href="https://aiccs.console.aliyun.com/job/list">Task Management</a> interface.</li>
-     * <li>Before invoking this API, ensure that you already have a successfully started Intelligent Contact Robot calling job.</li>
-     * <li>If you do not have a successfully started Intelligent Contact Robot calling job, click <strong>Start</strong> on the <a href="https://aiccs.console.aliyun.com/job/list">Task Management</a> interface or start a job by using the <a href="https://help.aliyun.com/document_detail/2718005.html">StartTask</a> API.</li>
+     * <li>You can call this operation to pause a successfully started intelligent contact robot call task. You can also manually pause the task on the <a href="https://aiccs.console.aliyun.com/job/list">Task Management</a> page.</li>
+     * <li>Before you call this operation, make sure that you have a successfully started intelligent contact robot call task.</li>
+     * <li>If you do not have a successfully started intelligent contact robot call task, click Start on the <a href="https://aiccs.console.aliyun.com/job/list">Task Management</a> page or call the <a href="https://help.aliyun.com/document_detail/2718005.html">StartTask</a> operation to start a task.</li>
      * </ul>
-     * <h3>Queries per second (QPS) limits</h3>
+     * <h3>QPS limits</h3>
      * <ul>
-     * <li>Per-user invocation frequency: No rate limiting.</li>
-     * <li>API frequency: 500 queries per second (QPS).<blockquote>
-     * <p>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</p>
+     * <li>Rate limit per user: None.</li>
+     * <li>API rate limit: 500 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Pause an Intelligent Contact Robot calling job that has been successfully started.</p>
+     * <p>Pauses a successfully started outbound call task.</p>
      * 
      * @param request StopTaskRequest
      * @return StopTaskResponse
@@ -12604,20 +12600,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>This API supports terminating an outbound call job. Once terminated, the job cannot be restarted.</li>
-     * <li>To temporarily stop an outbound call job, you can invoke the <a href="https://help.aliyun.com/document_detail/2718024.html">StopAiOutboundTask</a> API.</li>
+     * <li>This operation terminates an outbound call task. A terminated task cannot be restarted.</li>
+     * <li>To temporarily pause an outbound call task, call the <a href="https://help.aliyun.com/document_detail/2718024.html">StopAiOutboundTask</a> operation.</li>
      * </ul>
-     * <h3>Queries per second (QPS) limits</h3>
+     * <h3>QPS limits</h3>
      * <ul>
-     * <li>Per-user invocation frequency: 20 times/second.</li>
-     * <li>API-wide invocation frequency: 20 times/second.<blockquote>
-     * <p>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</p>
+     * <li>QPS per user: 20.</li>
+     * <li>API QPS: 20.<blockquote>
+     * <p>If the total number of calls from all users exceeds the API QPS, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Terminate an outbound call job by instance ID and job ID.</p>
+     * <p>Terminates an outbound call task based on the instance ID and task ID.</p>
      * 
      * @param request TerminateAiOutboundTaskRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12654,20 +12650,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>This API supports terminating an outbound call job. Once terminated, the job cannot be restarted.</li>
-     * <li>To temporarily stop an outbound call job, you can invoke the <a href="https://help.aliyun.com/document_detail/2718024.html">StopAiOutboundTask</a> API.</li>
+     * <li>This operation terminates an outbound call task. A terminated task cannot be restarted.</li>
+     * <li>To temporarily pause an outbound call task, call the <a href="https://help.aliyun.com/document_detail/2718024.html">StopAiOutboundTask</a> operation.</li>
      * </ul>
-     * <h3>Queries per second (QPS) limits</h3>
+     * <h3>QPS limits</h3>
      * <ul>
-     * <li>Per-user invocation frequency: 20 times/second.</li>
-     * <li>API-wide invocation frequency: 20 times/second.<blockquote>
-     * <p>If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.</p>
+     * <li>QPS per user: 20.</li>
+     * <li>API QPS: 20.<blockquote>
+     * <p>If the total number of calls from all users exceeds the API QPS, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Terminate an outbound call job by instance ID and job ID.</p>
+     * <p>Terminates an outbound call task based on the instance ID and task ID.</p>
      * 
      * @param request TerminateAiOutboundTaskRequest
      * @return TerminateAiOutboundTaskResponse
@@ -12679,7 +12675,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Tests a gateway large language model.</p>
+     * <p>Tests the gateway large language model.</p>
      * 
      * @param tmpReq TestLargeModelRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12737,7 +12733,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Tests a gateway large language model.</p>
+     * <p>Tests the gateway large language model.</p>
      * 
      * @param request TestLargeModelRequest
      * @return TestLargeModelResponse
@@ -12830,23 +12826,23 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before you call this operation, make sure that you have obtained the AICCS instance ID. For more information, see the instructions in the <a href="#api-detail-35">Request parameters</a> section.</li>
+     * <li>Before calling this operation, confirm the AICCS instance ID. Refer to the instructions in the <a href="#api-detail-35">request parameters</a> section to obtain the ID.</li>
      * <li>After the update, you can call the <a href="https://help.aliyun.com/document_detail/2717961.html">GetAgent</a> operation to check whether the update meets your expectations.<blockquote>
-     * <p>Currently, only the display name and skill groups can be updated.</p>
+     * <p>Currently, only the display name and skill groups can be modified.</p>
      * </blockquote>
      * </li>
      * </ul>
      * <h3>QPS limits</h3>
      * <ul>
-     * <li>Call frequency per user: not limited.</li>
-     * <li>API frequency: 100 calls per second.<blockquote>
-     * <p>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</p>
+     * <li>Rate limit per user: Unlimited.</li>
+     * <li>API rate limit: 100 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Updates the agent information in the Cloud Customer Service System based on the instance ID and agent account name. You can update the display name and skill groups of the agent.</p>
+     * <p>Modifies the agent information in the Cloud Customer Service System based on the instance ID and agent account name. You can modify the display name and the skill groups of the agent.</p>
      * 
      * @param request UpdateAgentRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12899,23 +12895,23 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before you call this operation, make sure that you have obtained the AICCS instance ID. For more information, see the instructions in the <a href="#api-detail-35">Request parameters</a> section.</li>
+     * <li>Before calling this operation, confirm the AICCS instance ID. Refer to the instructions in the <a href="#api-detail-35">request parameters</a> section to obtain the ID.</li>
      * <li>After the update, you can call the <a href="https://help.aliyun.com/document_detail/2717961.html">GetAgent</a> operation to check whether the update meets your expectations.<blockquote>
-     * <p>Currently, only the display name and skill groups can be updated.</p>
+     * <p>Currently, only the display name and skill groups can be modified.</p>
      * </blockquote>
      * </li>
      * </ul>
      * <h3>QPS limits</h3>
      * <ul>
-     * <li>Call frequency per user: not limited.</li>
-     * <li>API frequency: 100 calls per second.<blockquote>
-     * <p>If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.</p>
+     * <li>Rate limit per user: Unlimited.</li>
+     * <li>API rate limit: 100 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Updates the agent information in the Cloud Customer Service System based on the instance ID and agent account name. You can update the display name and skill groups of the agent.</p>
+     * <p>Modifies the agent information in the Cloud Customer Service System based on the instance ID and agent account name. You can modify the display name and the skill groups of the agent.</p>
      * 
      * @param request UpdateAgentRequest
      * @return UpdateAgentResponse
@@ -12927,10 +12923,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you update the configuration of a voice call task, ensure that the task is stopped.</p>
+     * <p>Before updating the configuration of a call task, ensure that the call task is stopped.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates the configuration of a voice call task.</p>
+     * <p>Updates the configuration of a call task.</p>
      * 
      * @param tmpReq UpdateAiCallTaskRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -13068,10 +13064,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you update the configuration of a voice call task, ensure that the task is stopped.</p>
+     * <p>Before updating the configuration of a call task, ensure that the call task is stopped.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates the configuration of a voice call task.</p>
+     * <p>Updates the configuration of a call task.</p>
      * 
      * @param request UpdateAiCallTaskRequest
      * @return UpdateAiCallTaskResponse
@@ -13083,12 +13079,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation allows you to update the task name, task description, outbound caller number, skill group ID, and other information. For more details, refer to <a href="#api-detail-35">Request parameters</a>.</p>
-     * <h3>QPS limit</h3>
+     * <p>This operation updates information such as the task name, task description, outbound caller number, and skill group ID. For more information, see <a href="#api-detail-35">Request parameters</a>.</p>
+     * <h3>QPS limits</h3>
      * <ul>
-     * <li>Per-user call frequency: not throttled.</li>
-     * <li>API frequency: 20 calls per second.<blockquote>
-     * <p>If the total calls from multiple users exceed the API frequency, throttling is also triggered.</p>
+     * <li>Rate limit per user: None.</li>
+     * <li>API rate limit: 20 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -13176,12 +13172,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation allows you to update the task name, task description, outbound caller number, skill group ID, and other information. For more details, refer to <a href="#api-detail-35">Request parameters</a>.</p>
-     * <h3>QPS limit</h3>
+     * <p>This operation updates information such as the task name, task description, outbound caller number, and skill group ID. For more information, see <a href="#api-detail-35">Request parameters</a>.</p>
+     * <h3>QPS limits</h3>
      * <ul>
-     * <li>Per-user call frequency: not throttled.</li>
-     * <li>API frequency: 20 calls per second.<blockquote>
-     * <p>If the total calls from multiple users exceed the API frequency, throttling is also triggered.</p>
+     * <li>Rate limit per user: None.</li>
+     * <li>API rate limit: 20 calls per second.<blockquote>
+     * <p>If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.</p>
      * </blockquote>
      * </li>
      * </ul>

@@ -5,7 +5,8 @@ import com.aliyun.tea.*;
 
 public class GetSeatInformationRequest extends TeaModel {
     /**
-     * <p>AICCS instance ID.<br>You can obtain it from <strong>Instance Management</strong> in the left-side navigation pane of the <a href="https://aiccs.console.aliyun.com/overview">Artificial Intelligence Cloud Call Service console</a>.</p>
+     * <p>The AICCS instance ID.
+     * You can obtain the ID in the <strong>Instances</strong> section of the left-side navigation pane in the <a href="https://aiccs.console.aliyun.com/overview">Artificial Intelligence Cloud Call Service console</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +16,7 @@ public class GetSeatInformationRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>Current page number. The value must be greater than <strong>0</strong>. Default value: <strong>1</strong>.</p>
+     * <p>The page number. The value must be greater than <strong>0</strong>. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -24,13 +25,13 @@ public class GetSeatInformationRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>List of department IDs.</p>
+     * <p>The department IDs.</p>
      */
     @NameInMap("depIds")
     public java.util.List<Long> depIds;
 
     /**
-     * <p>End UNIX timestamp. Unit: milliseconds.</p>
+     * <p>The end timestamp. Unit: milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1617761765000</p>
@@ -39,7 +40,7 @@ public class GetSeatInformationRequest extends TeaModel {
     public Long endDate;
 
     /**
-     * <p>Specifies whether to query by department grouping. Default value: <strong>false</strong>. Valid values:</p>
+     * <p>Specifies whether to group query results by department. Default value: <strong>false</strong>. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: Yes.</li>
      * <li><strong>false</strong>: No.</li>
@@ -52,7 +53,7 @@ public class GetSeatInformationRequest extends TeaModel {
     public Boolean existDepartmentGrouping;
 
     /**
-     * <p>Page size. The value must be greater than <strong>0</strong>. Default value: <strong>20</strong>.</p>
+     * <p>The number of entries per page. The value must be greater than <strong>0</strong>. Default value: <strong>20</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -61,7 +62,7 @@ public class GetSeatInformationRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>Start UNIX timestamp. Unit: milliseconds.</p>
+     * <p>The start timestamp. Unit: milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1615083365000</p>

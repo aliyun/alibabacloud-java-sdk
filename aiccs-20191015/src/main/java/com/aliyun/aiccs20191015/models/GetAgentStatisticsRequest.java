@@ -62,7 +62,7 @@ public class GetAgentStatisticsRequest extends TeaModel {
 
     /**
      * <p>The AICCS instance ID.
-     * You can obtain the ID from the <strong>Instances</strong> page in the left-side navigation pane of the <a href="https://aiccs.console.aliyun.com/overview">Artificial Intelligence Cloud Call Service console</a>.</p>
+     * You can obtain the ID in the <strong>Instances</strong> section of the left-side navigation pane in the <a href="https://aiccs.console.aliyun.com/overview">Artificial Intelligence Cloud Call Service console</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -92,8 +92,8 @@ public class GetAgentStatisticsRequest extends TeaModel {
     /**
      * <p>The time dimension type. Valid values:</p>
      * <ul>
-     * <li><strong>minute</strong>: minutes</li>
-     * <li><strong>hour</strong>: hours</li>
+     * <li><strong>minute</strong>: Minute.</li>
+     * <li><strong>hour</strong>: Hour.</li>
      * </ul>
      * 
      * <strong>example:</strong>

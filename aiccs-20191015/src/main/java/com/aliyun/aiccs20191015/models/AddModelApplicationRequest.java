@@ -34,7 +34,7 @@ public class AddModelApplicationRequest extends TeaModel {
     public Boolean callConnectedTriggerModel;
 
     /**
-     * <p>The name of the scenario.</p>
+     * <p>The scenario name.</p>
      * 
      * <strong>example:</strong>
      * <p>Test scenario</p>
@@ -43,7 +43,7 @@ public class AddModelApplicationRequest extends TeaModel {
     public String dyvmsSceneName;
 
     /**
-     * <p>The code of the model.</p>
+     * <p>The model code.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -53,7 +53,7 @@ public class AddModelApplicationRequest extends TeaModel {
     public String modelCode;
 
     /**
-     * <p>The version of the model.</p>
+     * <p>The model version.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -62,7 +62,7 @@ public class AddModelApplicationRequest extends TeaModel {
     public String modelVersion;
 
     /**
-     * <p>Specifies whether to trigger the model upon the first mute event.</p>
+     * <p>Specifies whether to invoke the model upon the first mute event.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -80,7 +80,7 @@ public class AddModelApplicationRequest extends TeaModel {
     public Long muteDuration;
 
     /**
-     * <p>The number of consecutive mute events required to actively hang up the call.</p>
+     * <p>The number of consecutive mute events required to trigger an automatic hang-up.</p>
      * 
      * <strong>example:</strong>
      * <p>5</p>
@@ -101,7 +101,7 @@ public class AddModelApplicationRequest extends TeaModel {
     public String prompt;
 
     /**
-     * <p>The ID of the qualification.</p>
+     * <p>The qualification ID.</p>
      * 
      * <strong>example:</strong>
      * <p>85</p>
@@ -110,7 +110,7 @@ public class AddModelApplicationRequest extends TeaModel {
     public Long qualificationId;
 
     /**
-     * <p>The name of the qualification.</p>
+     * <p>The qualification name.</p>
      * 
      * <strong>example:</strong>
      * <p>Test qualification</p>
@@ -119,7 +119,7 @@ public class AddModelApplicationRequest extends TeaModel {
     public String qualificationName;
 
     /**
-     * <p>The URL of the audio recording file for the opening remark. This parameter is required when the opening remark type is set to 1.</p>
+     * <p>The URL of the audio file for the opening remark recording. This parameter is required when the opening remark type is set to 1.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://xxxxxxxx.wav">https://xxxxxxxx.wav</a></p>
@@ -134,7 +134,7 @@ public class AddModelApplicationRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The source. Fixed value: USER.</p>
+     * <p>The source. Set the value to USER.</p>
      * 
      * <strong>example:</strong>
      * <p>USER</p>
@@ -143,16 +143,16 @@ public class AddModelApplicationRequest extends TeaModel {
     public String source;
 
     /**
-     * <p>The content of the speech script.</p>
+     * <p>The speech content.</p>
      * 
      * <strong>example:</strong>
-     * <p>Test speech script</p>
+     * <p>Test speech</p>
      */
     @NameInMap("SpeechContent")
     public String speechContent;
 
     /**
-     * <p>The ID of the speech script.</p>
+     * <p>The speech ID.</p>
      * 
      * <strong>example:</strong>
      * <p>88</p>
@@ -386,7 +386,7 @@ public class AddModelApplicationRequest extends TeaModel {
 
     public static class AddModelApplicationRequestTtsConfig extends TeaModel {
         /**
-         * <p>Specifies whether to enable background music.</p>
+         * <p>Specifies whether to enable background audio.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -395,7 +395,7 @@ public class AddModelApplicationRequest extends TeaModel {
         public Boolean backgroundEnabled;
 
         /**
-         * <p>The ID of the background music.</p>
+         * <p>The ID of the background audio.</p>
          * 
          * <strong>example:</strong>
          * <p>111</p>
@@ -404,7 +404,7 @@ public class AddModelApplicationRequest extends TeaModel {
         public Long backgroundSound;
 
         /**
-         * <p>The volume of the background music.</p>
+         * <p>The volume of the background audio.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -413,7 +413,7 @@ public class AddModelApplicationRequest extends TeaModel {
         public Long backgroundVolume;
 
         /**
-         * <p>The ID of the account.</p>
+         * <p>The account ID.</p>
          * 
          * <strong>example:</strong>
          * <p>45</p>
@@ -440,7 +440,7 @@ public class AddModelApplicationRequest extends TeaModel {
         public Long mixingTemplate;
 
         /**
-         * <p>The ID of the resource.</p>
+         * <p>The resource ID.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -449,7 +449,7 @@ public class AddModelApplicationRequest extends TeaModel {
         public String resourceId;
 
         /**
-         * <p>The speed of the TTS playback. Valid values: -200 to 200. Default value: 0.</p>
+         * <p>The speed of the TTS variable playback. Valid values: -200 to 200. Default value: 0.</p>
          * 
          * <strong>example:</strong>
          * <p>13</p>
@@ -458,7 +458,7 @@ public class AddModelApplicationRequest extends TeaModel {
         public Long ttsSpeed;
 
         /**
-         * <p>The style of the voice.</p>
+         * <p>The voice style.</p>
          * 
          * <strong>example:</strong>
          * <p>Long Xiaoxia</p>
@@ -467,7 +467,7 @@ public class AddModelApplicationRequest extends TeaModel {
         public String ttsStyle;
 
         /**
-         * <p>The volume of the TTS playback. Valid values: 0 to 100. Default value: 0.</p>
+         * <p>The volume of the TTS variable playback. Valid values: 0 to 100. Default value: 0.</p>
          * 
          * <strong>example:</strong>
          * <p>55</p>
@@ -476,7 +476,7 @@ public class AddModelApplicationRequest extends TeaModel {
         public Long ttsVolume;
 
         /**
-         * <p>The code of the voice.</p>
+         * <p>The voice code.</p>
          * 
          * <strong>example:</strong>
          * <p>ddddfd</p>
@@ -485,10 +485,10 @@ public class AddModelApplicationRequest extends TeaModel {
         public String voiceCode;
 
         /**
-         * <p>The type of the voice. Valid values:</p>
-         * <pre><code>SYSTEM: system voice
-         * COSYCLONE: cloned voice
-         * BL-CUSTOM: custom premium cloned voice
+         * <p>The voice type. Valid values:</p>
+         * <pre><code>SYSTEM: System voice
+         * COSYCLONE: Cloned voice
+         * BL-CUSTOM: Custom premium cloned voice
          * </code></pre>
          * 
          * <strong>example:</strong>

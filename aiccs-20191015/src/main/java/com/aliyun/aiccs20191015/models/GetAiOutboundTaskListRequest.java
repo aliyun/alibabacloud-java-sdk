@@ -33,7 +33,8 @@ public class GetAiOutboundTaskListRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The AICCS instance ID. You can obtain the instance ID in the <b>Instances</b> section of the left-side navigation pane in the <a href="https://aiccs.console.aliyun.com/overview">Artificial Intelligence Cloud Call Service console</a>.</p>
+     * <p>The AICCS instance ID.
+     * You can obtain the ID in the <b>Instance Management</b> section of the left-side navigation pane in the <a href="https://aiccs.console.aliyun.com/overview">Artificial Intelligence Cloud Call Service console</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -67,12 +68,12 @@ public class GetAiOutboundTaskListRequest extends TeaModel {
     /**
      * <p>The task status. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: not started</li>
-     * <li><strong>1</strong>: in progress</li>
-     * <li><strong>2</strong>: paused by the system</li>
-     * <li><strong>3</strong>: paused manually</li>
-     * <li><strong>4</strong>: completed</li>
-     * <li><strong>5</strong>: terminated</li>
+     * <li><strong>0</strong>: not started.</li>
+     * <li><strong>1</strong>: in progress.</li>
+     * <li><strong>2</strong>: paused by the system.</li>
+     * <li><strong>3</strong>: paused manually.</li>
+     * <li><strong>4</strong>: completed.</li>
+     * <li><strong>5</strong>: terminated.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -84,8 +85,8 @@ public class GetAiOutboundTaskListRequest extends TeaModel {
     /**
      * <p>The task type. Valid values:</p>
      * <ul>
-     * <li><strong>2</strong>: predictive outbound call</li>
-     * <li><strong>3</strong>: automatic outbound call</li>
+     * <li><strong>2</strong>: predictive outbound call.</li>
+     * <li><strong>3</strong>: automatic outbound call.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

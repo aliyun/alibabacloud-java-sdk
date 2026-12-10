@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class TestLargeModelResponseBody extends TeaModel {
     /**
-     * <p>The authentication error details.</p>
+     * <p>The authentication error message.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -14,7 +14,7 @@ public class TestLargeModelResponseBody extends TeaModel {
     public String accessDeniedDetail;
 
     /**
-     * <p>The status code. A value of OK indicates that the call was successful.</p>
+     * <p>The status code. A value of OK indicates that the call is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -23,7 +23,7 @@ public class TestLargeModelResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The data list.</p>
+     * <p>The list of data.</p>
      */
     @NameInMap("Data")
     public java.util.List<TestLargeModelResponseBodyData> data;
@@ -47,7 +47,7 @@ public class TestLargeModelResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the API call was successful. Valid values:</p>
+     * <p>Indicates whether the API call is successful. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: Successful.</li>
      * <li><strong>false</strong>: Failed.</li>
@@ -135,7 +135,7 @@ public class TestLargeModelResponseBody extends TeaModel {
          * <p>The output result.</p>
          * 
          * <strong>example:</strong>
-         * <p>⌈Hello! I am the AI assistant on the Alibaba Cloud website.\n\nYour input seems incomplete. What specific information about Alibaba Cloud would you like to know?\n\nFor example:\n*   What are the core products of Alibaba Cloud (such as ECS, RDS, OSS, etc.)?\n*   How do I purchase or renew a cloud server?\n*   What security protection capabilities does Alibaba Cloud offer?\n*   How do I get technical support or view documentation?\n\nFeel free to ask your specific questions, and I will answer them for you!⌋</p>
+         * <p>⌈Hello! I am the AI assistant on the Alibaba Cloud official website.\n\nThe input &quot;obtained&quot; does not seem to be a complete question. What specific information about Alibaba Cloud would you like to know?\n\nFor example:\n*   What are the core products of Alibaba Cloud (such as ECS, RDS, and OSS)?\n*   How do I purchase or renew a cloud server?\n*   What are the security protection capabilities of Alibaba Cloud?\n*   How do I get technical support or view documentation?\n\nFeel free to ask your specific questions, and I will answer them for you!⌋</p>
          */
         @NameInMap("Output")
         public String output;

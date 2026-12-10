@@ -14,7 +14,7 @@ public class AiccsSmartCallResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The request status code. OK indicates that the request was successful.</p>
+     * <p>The request status code. A value of OK indicates that the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>

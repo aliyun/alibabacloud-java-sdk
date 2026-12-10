@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateModelApplicationShrinkRequest extends TeaModel {
     /**
-     * <p>The code of the application.</p>
+     * <p>The application code.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -27,13 +27,13 @@ public class UpdateModelApplicationShrinkRequest extends TeaModel {
      * <p>The name of the model application.</p>
      * 
      * <strong>example:</strong>
-     * <p>TestApplication</p>
+     * <p>Test application</p>
      */
     @NameInMap("ApplicationName")
     public String applicationName;
 
     /**
-     * <p>Specifies whether to hang up when an intelligent answering service is detected.</p>
+     * <p>Specifies whether to hang up when an intelligent answering machine is detected.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -42,7 +42,7 @@ public class UpdateModelApplicationShrinkRequest extends TeaModel {
     public Boolean callAssistantHangup;
 
     /**
-     * <p>Specifies whether to enable call assistant recognition.</p>
+     * <p>The call assistant recognition.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -51,7 +51,7 @@ public class UpdateModelApplicationShrinkRequest extends TeaModel {
     public Boolean callAssistantRecognize;
 
     /**
-     * <p>Specifies whether to enable call-connected event push. This feature is disabled by default.</p>
+     * <p>Specifies whether call connected event push is enabled. Default value: disabled.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -60,7 +60,7 @@ public class UpdateModelApplicationShrinkRequest extends TeaModel {
     public Boolean callConnectedTriggerModel;
 
     /**
-     * <p>The enumeration of allowed key digits, specified as comma-separated text such as 1,2,3. A maximum of 20 values are supported.</p>
+     * <p>The allowed DTMF digits. Separate multiple digits with commas, such as 1,2,3. You can specify up to 20 digits.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -69,7 +69,7 @@ public class UpdateModelApplicationShrinkRequest extends TeaModel {
     public String dtmfAllowedDigits;
 
     /**
-     * <p>Specifies whether to enable automatic key value validation.</p>
+     * <p>Specifies whether automatic validation of DTMF digits is enabled.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -78,7 +78,7 @@ public class UpdateModelApplicationShrinkRequest extends TeaModel {
     public Boolean dtmfAutoValidateEnable;
 
     /**
-     * <p>The number of DTMF key digits. Valid values: 1 to 12.</p>
+     * <p>The number of DTMF digits. Valid values: 1 to 12.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -96,11 +96,7 @@ public class UpdateModelApplicationShrinkRequest extends TeaModel {
     public Long dtmfInputTimeout;
 
     /**
-     * <p>The action to take when the input is out of range. Valid values:</p>
-     * <ul>
-     * <li>RETURN_MODEL</li>
-     * <li>AUTO_RETRY</li>
-     * </ul>
+     * <p>The action to take when the input is out of range. Valid values: RETURN_MODEL and AUTO_RETRY.</p>
      * 
      * <strong>example:</strong>
      * <p>RETURN_MODEL</p>
@@ -109,7 +105,7 @@ public class UpdateModelApplicationShrinkRequest extends TeaModel {
     public String dtmfOutOfRangeAction;
 
     /**
-     * <p>The number of retry attempts (PlayTimes). Valid values: 1 to 3. This parameter takes effect only when DtmfOutOfRangeAction is set to AUTO_RETRY.</p>
+     * <p>The number of retries. Valid values: 1 to 3. This parameter takes effect only when DtmfOutOfRangeAction is set to AUTO_RETRY.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -118,16 +114,16 @@ public class UpdateModelApplicationShrinkRequest extends TeaModel {
     public Long dtmfRetryPlayTimes;
 
     /**
-     * <p>The custom retry prompt text. The maximum length is 50 characters. If this parameter is left empty, the default prompt &quot;Invalid input. Enter again.&quot; is used.</p>
+     * <p>The custom retry prompt text. The text can be up to 50 characters in length. If this parameter is left empty, the default prompt &quot;Invalid input. Please try again.&quot; is used.</p>
      * 
      * <strong>example:</strong>
-     * <p>Sample text</p>
+     * <p>Test text</p>
      */
     @NameInMap("DtmfRetryPromptText")
     public String dtmfRetryPromptText;
 
     /**
-     * <p>The maximum number of DTMF key sending attempts.</p>
+     * <p>The maximum number of times DTMF keys can be sent.</p>
      * 
      * <strong>example:</strong>
      * <p>90</p>
@@ -136,7 +132,7 @@ public class UpdateModelApplicationShrinkRequest extends TeaModel {
     public Long dtmfSendMaxCount;
 
     /**
-     * <p>The timeout period for waiting for DTMF key sending.</p>
+     * <p>The timeout period for waiting to send DTMF keys.</p>
      * 
      * <strong>example:</strong>
      * <p>58</p>
@@ -145,16 +141,16 @@ public class UpdateModelApplicationShrinkRequest extends TeaModel {
     public Long dtmfSendWaitTimeout;
 
     /**
-     * <p>The name of the scenario.</p>
+     * <p>The scenario name.</p>
      * 
      * <strong>example:</strong>
-     * <p>TestScenario</p>
+     * <p>Test scenario</p>
      */
     @NameInMap("DyvmsSceneName")
     public String dyvmsSceneName;
 
     /**
-     * <p>Specifies whether to enable DTMF key collection. Default value: false.</p>
+     * <p>Specifies whether DTMF key collection is enabled. Default value: false.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -163,7 +159,7 @@ public class UpdateModelApplicationShrinkRequest extends TeaModel {
     public Boolean enableDtmfReceive;
 
     /**
-     * <p>Specifies whether to enable DTMF key sending.</p>
+     * <p>Specifies whether DTMF key sending is enabled.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -172,7 +168,7 @@ public class UpdateModelApplicationShrinkRequest extends TeaModel {
     public Boolean enableDtmfSend;
 
     /**
-     * <p>Specifies whether to enable Morse code configuration. This feature is disabled by default.</p>
+     * <p>Specifies whether to enable Morse code configuration. Default value: false.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -187,7 +183,7 @@ public class UpdateModelApplicationShrinkRequest extends TeaModel {
     public String interruptConfigShrink;
 
     /**
-     * <p>The code of the model.</p>
+     * <p>The model code.</p>
      * 
      * <strong>example:</strong>
      * <p>1231</p>
@@ -196,7 +192,7 @@ public class UpdateModelApplicationShrinkRequest extends TeaModel {
     public String modelCode;
 
     /**
-     * <p>The version of the model.</p>
+     * <p>The model version.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -205,7 +201,7 @@ public class UpdateModelApplicationShrinkRequest extends TeaModel {
     public String modelVersion;
 
     /**
-     * <p>Specifies whether the first mute event triggers the model.</p>
+     * <p>Specifies whether the first mute event invokes the model.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -223,7 +219,7 @@ public class UpdateModelApplicationShrinkRequest extends TeaModel {
     public Long muteDuration;
 
     /**
-     * <p>The number of consecutive mute events before the system proactively hangs up.</p>
+     * <p>The number of consecutive mute events that trigger an active hang-up.</p>
      * 
      * <strong>example:</strong>
      * <p>70</p>
@@ -244,7 +240,7 @@ public class UpdateModelApplicationShrinkRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The ASR recognition pause duration.</p>
+     * <p>The pause duration for automatic speech recognition (ASR).</p>
      * 
      * <strong>example:</strong>
      * <p>350</p>
@@ -256,13 +252,13 @@ public class UpdateModelApplicationShrinkRequest extends TeaModel {
      * <p>The prompt.</p>
      * 
      * <strong>example:</strong>
-     * <p>TestPrompt</p>
+     * <p>Test prompt</p>
      */
     @NameInMap("Prompt")
     public String prompt;
 
     /**
-     * <p>The ID of the qualification.</p>
+     * <p>The qualification ID.</p>
      * 
      * <strong>example:</strong>
      * <p>61</p>
@@ -271,16 +267,16 @@ public class UpdateModelApplicationShrinkRequest extends TeaModel {
     public Long qualificationId;
 
     /**
-     * <p>The name of the qualification.</p>
+     * <p>The qualification name.</p>
      * 
      * <strong>example:</strong>
-     * <p>TestQualification</p>
+     * <p>Test qualification</p>
      */
     @NameInMap("QualificationName")
     public String qualificationName;
 
     /**
-     * <p>The URL of the recording audio file.</p>
+     * <p>The URL of the recorded audio file.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://xxxxxxxxxxxxxxx.wav">https://xxxxxxxxxxxxxxx.wav</a></p>
@@ -304,7 +300,7 @@ public class UpdateModelApplicationShrinkRequest extends TeaModel {
     public Long sessionTimeout;
 
     /**
-     * <p>The source. Fixed value: USER.</p>
+     * <p>The source. Set the value to USER.</p>
      * 
      * <strong>example:</strong>
      * <p>USER</p>
@@ -313,16 +309,16 @@ public class UpdateModelApplicationShrinkRequest extends TeaModel {
     public String source;
 
     /**
-     * <p>The content of the speech script.</p>
+     * <p>The speech content.</p>
      * 
      * <strong>example:</strong>
-     * <p>TestSpeechScript</p>
+     * <p>Test speech</p>
      */
     @NameInMap("SpeechContent")
     public String speechContent;
 
     /**
-     * <p>The ID of the speech script.</p>
+     * <p>The speech ID.</p>
      * 
      * <strong>example:</strong>
      * <p>15</p>
@@ -331,16 +327,16 @@ public class UpdateModelApplicationShrinkRequest extends TeaModel {
     public Long speechId;
 
     /**
-     * <p>The opening statement.</p>
+     * <p>The greeting.</p>
      * 
      * <strong>example:</strong>
-     * <p>Hello, this is a test opening statement</p>
+     * <p>Hello, this is a test greeting</p>
      */
     @NameInMap("StartWord")
     public String startWord;
 
     /**
-     * <p>The type of the opening statement.</p>
+     * <p>The greeting type.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -355,10 +351,10 @@ public class UpdateModelApplicationShrinkRequest extends TeaModel {
     public String ttsConfigShrink;
 
     /**
-     * <p>The usage description.</p>
+     * <p>The purpose.</p>
      * 
      * <strong>example:</strong>
-     * <p>TestUsage</p>
+     * <p>Test purpose</p>
      */
     @NameInMap("UsageDesc")
     public String usageDesc;

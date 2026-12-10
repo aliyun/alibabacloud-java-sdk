@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateAiCallTaskShrinkRequest extends TeaModel {
     /**
-     * <p>The allowed call days.</p>
+     * <p>The allowed calling days.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("CallDay")
@@ -31,9 +31,9 @@ public class UpdateAiCallTaskShrinkRequest extends TeaModel {
 
     /**
      * <p>The validity period type for outbound calls. Valid values:</p>
-     * <p>0: long-term validity</p>
-     * <p>1: valid for a specified period after import</p>
-     * <p>2: valid until a specified time</p>
+     * <p>0: Long-term validity.</p>
+     * <p>1: Valid for a specified period after import.</p>
+     * <p>2: Valid until a specified time.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -42,7 +42,7 @@ public class UpdateAiCallTaskShrinkRequest extends TeaModel {
     public Long callExpireType;
 
     /**
-     * <p>The retry interval. Unit: minutes. The maximum value is 120.</p>
+     * <p>The retry interval. Unit: minutes. The value cannot exceed 120.</p>
      * 
      * <strong>example:</strong>
      * <p>25</p>
@@ -57,7 +57,7 @@ public class UpdateAiCallTaskShrinkRequest extends TeaModel {
     public String callRetryReasonShrink;
 
     /**
-     * <p>The number of retries. The maximum value is 3.</p>
+     * <p>The maximum number of retries. The value cannot exceed 3.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -66,14 +66,14 @@ public class UpdateAiCallTaskShrinkRequest extends TeaModel {
     public Long callRetryTimes;
 
     /**
-     * <p>The allowed call time.</p>
+     * <p>The allowed calling periods.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("CallTime")
     public String callTimeShrink;
 
     /**
-     * <p>The list of allowed call time periods. Each element is represented as a JSON string that contains startTime and endTime.</p>
+     * <p>The list of allowed calling time periods. Each element is represented as a JSON string that contains startTime and endTime.</p>
      */
     @NameInMap("CallableTime")
     public String callableTimeShrink;
@@ -88,7 +88,7 @@ public class UpdateAiCallTaskShrinkRequest extends TeaModel {
     public String lineEncoding;
 
     /**
-     * <p>The number of the customer-provided line.</p>
+     * <p>The phone number of the customer-provided line.</p>
      * 
      * <strong>example:</strong>
      * <p>152****3120</p>
@@ -97,11 +97,11 @@ public class UpdateAiCallTaskShrinkRequest extends TeaModel {
     public String linePhoneNum;
 
     /**
-     * <p>Specifies whether to enable retry. Valid values:</p>
+     * <p>Specifies whether to enable retries. Valid values:</p>
      * <ul>
-     * <li><p>true: enabled.</p>
+     * <li><p>true: Enables retries.</p>
      * </li>
-     * <li><p>false (default): disabled.</p>
+     * <li><p>false: Disables retries. This is the default value.</p>
      * </li>
      * </ul>
      * 
@@ -116,8 +116,8 @@ public class UpdateAiCallTaskShrinkRequest extends TeaModel {
 
     /**
      * <p>The number type. This parameter is used when the creation source is engine creation. Valid values:</p>
-     * <p>0: Alibaba Cloud number</p>
-     * <p>1: customer-provided line</p>
+     * <p>0: Alibaba Cloud number.</p>
+     * <p>1: Customer-provided line.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -133,11 +133,12 @@ public class UpdateAiCallTaskShrinkRequest extends TeaModel {
 
     /**
      * <p>The creation source. Valid values:</p>
-     * <p>0: created by an agent</p>
-     * <p>1: created by an engine</p>
+     * <p>0: Created by an agent.</p>
+     * <p>1: Created by an engine.</p>
+     * <p>This parameter cannot be modified and does not need to be specified.</p>
      * 
      * <strong>example:</strong>
-     * <p>Cannot be modified. Leave this parameter empty</p>
+     * <p>0</p>
      */
     @NameInMap("Source")
     public Long source;
@@ -145,9 +146,9 @@ public class UpdateAiCallTaskShrinkRequest extends TeaModel {
     /**
      * <p>The start mode. Valid values:</p>
      * <ul>
-     * <li><p>IMMEDIATE: immediate start.</p>
+     * <li><p>IMMEDIATE: Starts the task immediately.</p>
      * </li>
-     * <li><p>SCHEDULE: scheduled start.</p>
+     * <li><p>SCHEDULE: Starts the task at a scheduled time.</p>
      * </li>
      * </ul>
      * <p>This parameter is required.</p>
@@ -159,7 +160,7 @@ public class UpdateAiCallTaskShrinkRequest extends TeaModel {
     public String startType;
 
     /**
-     * <p>The task concurrency. The maximum value is 500.</p>
+     * <p>The task concurrency. The value cannot exceed 500.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -183,7 +184,7 @@ public class UpdateAiCallTaskShrinkRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>TestTask</p>
+     * <p>Test task</p>
      */
     @NameInMap("TaskName")
     public String taskName;

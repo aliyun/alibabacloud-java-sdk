@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetHotlineAgentStatusRequest extends TeaModel {
     /**
-     * <p>Agent account name, which is the phone number or mailbox entered during account registration. It is unique within the instance.</p>
+     * <p>The agent account name, which is the mobile phone number or email address provided during account registration. The name must be unique within the instance.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,8 @@ public class GetHotlineAgentStatusRequest extends TeaModel {
     public String accountName;
 
     /**
-     * <p>AICCS instance ID.<br>You can obtain it from <strong>Instance Management</strong> in the left-side navigation pane of the <a href="https://aiccs.console.aliyun.com/overview">Artificial Intelligence Cloud Call Service console</a>.</p>
+     * <p>The AICCS instance ID.
+     * You can obtain the ID from the <b>Instances</b> page in the left-side navigation pane of the <a href="https://aiccs.console.aliyun.com/overview">Artificial Intelligence Cloud Call Service console</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

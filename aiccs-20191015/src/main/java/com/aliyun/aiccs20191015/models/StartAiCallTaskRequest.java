@@ -14,7 +14,7 @@ public class StartAiCallTaskRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The ID of the call task.</p>
+     * <p>The task ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

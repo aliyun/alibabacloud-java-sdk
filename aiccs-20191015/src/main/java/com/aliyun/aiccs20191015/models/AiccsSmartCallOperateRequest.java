@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AiccsSmartCallOperateRequest extends TeaModel {
     /**
-     * <p>The unique receipt ID of the call. You can obtain this ID by calling the <a href="https://help.aliyun.com/document_detail/311247.html">SendCcoSmartCall</a> operation.</p>
+     * <p>The unique receipt ID of the call. You can obtain this ID by calling the <a href="https://api.aliyun.com/document/aiccs/2019-10-15/SendCcoSmartCall">SendCcoSmartCall</a> operation.</p>
      * 
      * <strong>example:</strong>
      * <p>116012854210^102814279****</p>
@@ -16,7 +16,7 @@ public class AiccsSmartCallOperateRequest extends TeaModel {
     /**
      * <p>The action initiated by the called number during an intelligent outbound call.</p>
      * <blockquote>
-     * <p>Currently, only the <strong>parallelBridge</strong> value is supported, which specifies that the action bridges the called number with a call center agent.</p>
+     * <p>Only the <strong>parallelBridge</strong> value is supported. This value indicates that the specified action is to bridge the called number and a call center agent.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

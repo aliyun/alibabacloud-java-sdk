@@ -23,11 +23,14 @@ public class ListAvailableTtsRequest extends TeaModel {
     public String ttsVoiceCode;
 
     /**
-     * <p>The enumeration value of the TTS voice type. Valid values:</p>
+     * <p>The TTS voice type. Valid values:</p>
      * <ul>
-     * <li><code>SYSTEM</code>: system voice.</li>
-     * <li><code>COSYCLONE</code>: cloned voice.</li>
-     * <li><code>BL-CUSTOM</code>: custom premium cloned voice.</li>
+     * <li><p><code>SYSTEM</code>: System voice.</p>
+     * </li>
+     * <li><p><code>COSYCLONE</code>: Cloned voice.</p>
+     * </li>
+     * <li><p><code>BL-CUSTOM</code>: Custom premium cloned voice.</p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>

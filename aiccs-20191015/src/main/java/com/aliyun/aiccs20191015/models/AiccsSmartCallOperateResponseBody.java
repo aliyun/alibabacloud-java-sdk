@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AiccsSmartCallOperateResponseBody extends TeaModel {
     /**
-     * <p>The request status code. A value of OK indicates that the request succeeded.</p>
+     * <p>The status code of the request. A value of OK indicates a successful request.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -14,10 +14,10 @@ public class AiccsSmartCallOperateResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The result of the command execution.</p>
+     * <p>The execution result of the command.</p>
      * <ul>
-     * <li><strong>true</strong>: The command execution succeeded.</li>
-     * <li><strong>false</strong>: The command execution failed.</li>
+     * <li><strong>true</strong>: The command is executed successfully.</li>
+     * <li><strong>false</strong>: The command fails to be executed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -27,7 +27,7 @@ public class AiccsSmartCallOperateResponseBody extends TeaModel {
     public String data;
 
     /**
-     * <p>The status code description.</p>
+     * <p>The description of the status code.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>

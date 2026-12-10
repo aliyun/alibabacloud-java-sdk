@@ -25,9 +25,9 @@ public class UpdateAiCallTaskResponseBody extends TeaModel {
     /**
      * <p>The update result. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: The update succeeded.</p>
+     * <li><p><strong>true</strong>: The update is successful.</p>
      * </li>
-     * <li><p><strong>false</strong>: The update failed.</p>
+     * <li><p><strong>false</strong>: The update fails.</p>
      * </li>
      * </ul>
      * 
@@ -41,7 +41,7 @@ public class UpdateAiCallTaskResponseBody extends TeaModel {
      * <p>The error message. This parameter is returned only when an exception occurs.</p>
      * 
      * <strong>example:</strong>
-     * <p>Invalid parameter</p>
+     * <p>The parameter is invalid</p>
      */
     @NameInMap("Message")
     public String message;
@@ -58,8 +58,8 @@ public class UpdateAiCallTaskResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the API call is successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The call succeeded.</li>
-     * <li><strong>false</strong>: The call failed.</li>
+     * <li><strong>true</strong>: The call is successful.</li>
+     * <li><strong>false</strong>: The call fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>

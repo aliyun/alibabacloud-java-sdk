@@ -16,8 +16,8 @@ public class SendCcoSmartCallOperateResponseBody extends TeaModel {
     /**
      * <p>The result of the command execution.</p>
      * <ul>
-     * <li><strong>true</strong>: The command execution succeeded.</li>
-     * <li><strong>false</strong>: The command execution failed.</li>
+     * <li><strong>true</strong>: The command is executed successfully.</li>
+     * <li><strong>false</strong>: The command execution fails.</li>
      * </ul>
      * 
      * <strong>example:</strong>

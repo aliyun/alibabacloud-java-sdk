@@ -14,7 +14,7 @@ public class ImportTaskNumberDatasResponseBody extends TeaModel {
     public String accessDeniedDetail;
 
     /**
-     * <p>The request status code. If OK is returned, the request is successful.</p>
+     * <p>The request status code. A value of OK indicates that the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -50,7 +50,7 @@ public class ImportTaskNumberDatasResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the operation was called successfully. Valid values:</p>
+     * <p>Indicates whether the operation call was successful. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: The call was successful.</li>
      * <li><strong>false</strong>: The call failed.</li>

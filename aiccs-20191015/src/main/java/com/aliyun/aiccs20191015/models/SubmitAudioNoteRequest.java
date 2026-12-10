@@ -15,7 +15,7 @@ public class SubmitAudioNoteRequest extends TeaModel {
     public String agentId;
 
     /**
-     * <p>The custom task ID defined by your business system, used to associate external business records for callbacks or troubleshooting.</p>
+     * <p>The custom task ID defined by the caller. This ID is used to associate external business records during callbacks or troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>biz-001</p>
@@ -24,7 +24,7 @@ public class SubmitAudioNoteRequest extends TeaModel {
     public String bizId;
 
     /**
-     * <p>The storage path of the audio file in OSS. You must use the FilePath returned by the operation for obtaining the upload URL.</p>
+     * <p>The storage path of the audio file in OSS. You must use the FilePath returned by the API operation for obtaining the upload URL.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -5,30 +5,30 @@ import com.aliyun.tea.*;
 
 public class CreateTaskRequest extends TeaModel {
     /**
-     * <p>Call string (callee information and parameter list). Valid values:</p>
+     * <p>The call string, which includes the callee information and parameter list. Valid values:</p>
      * <ul>
      * <li><strong>LIST</strong>: <code>05715678****,05715679****</code></li>
-     * <li><strong>JSON</strong>: <code>{&quot;ParamNames&quot;:[&quot;name&quot;,&quot;age&quot;],&quot;CalleeList&quot;:[{&quot;Callee&quot;:&quot;1810000****&quot;,&quot;Params&quot;:[&quot;Zhang San&quot;,&quot;20&quot;]},{&quot;Callee&quot;:&quot;1810001****&quot;,&quot;Params&quot;:[&quot;Li Si&quot;,&quot;21&quot;]}]}</code>. In this example, ParamNames represents the List of Parameter Names; Params represents the List of parameter values.</li>
+     * <li><strong>JSON</strong>: <code>{&quot;ParamNames&quot;:[&quot;name&quot;,&quot;age&quot;],&quot;CalleeList&quot;:[{&quot;Callee&quot;:&quot;1810000****&quot;,&quot;Params&quot;:[&quot;Zhang San&quot;,&quot;20&quot;]},{&quot;Callee&quot;:&quot;1810001****&quot;,&quot;Params&quot;:[&quot;Li Si&quot;,&quot;21&quot;]}]}</code>. ParamNames represents the list of parameter names, and Params represents the list of parameter values.</li>
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>The order of the Parameter Name List and the parameter value List must correspond.</li>
+     * <li>The order of the parameter name list and the parameter value list must match.</li>
      * </ul>
      * </blockquote>
      * <ul>
-     * <li>A maximum of 1 000 callee numbers is allowed.</li>
+     * <li>A maximum of 1,000 callee numbers are supported.</li>
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>{&quot;ParamNames&quot;:[&quot;name&quot;,&quot;age&quot;],&quot;CalleeList&quot;:[{&quot;Callee&quot;:&quot;1810000****&quot;,&quot;Params&quot;:[&quot;张三&quot;,&quot;20&quot;]},{&quot;Callee&quot;:&quot;1810001****&quot;,&quot;Params&quot;:[&quot;李四&quot;,&quot;21&quot;]}]}</p>
+     * <p>{&quot;ParamNames&quot;:[&quot;name&quot;,&quot;age&quot;],&quot;CalleeList&quot;:[{&quot;Callee&quot;:&quot;1810000****&quot;,&quot;Params&quot;:[&quot;Zhang San&quot;,&quot;20&quot;]},{&quot;Callee&quot;:&quot;1810001****&quot;,&quot;Params&quot;:[&quot;Li Si&quot;,&quot;21&quot;]}]}</p>
      */
     @NameInMap("CallString")
     public String callString;
 
     /**
-     * <p>Call string type. Valid values:  </p>
+     * <p>The type of the call string. Valid values:</p>
      * <ul>
-     * <li><strong>LIST</strong>  </li>
+     * <li><strong>LIST</strong></li>
      * <li><strong>JSON</strong></li>
      * </ul>
      * <p>This parameter is required.</p>
@@ -40,9 +40,9 @@ public class CreateTaskRequest extends TeaModel {
     public String callStringType;
 
     /**
-     * <p>Outbound caller number.</p>
+     * <p>The caller ID for outbound calls.</p>
      * <blockquote>
-     * <p>The number must be a purchased number. Separate multiple numbers with commas (,).</p>
+     * <p>The number must be purchased. Separate multiple numbers with commas (,).</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -62,7 +62,7 @@ public class CreateTaskRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>Retry Count.</p>
+     * <p>The number of redial attempts.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -71,10 +71,10 @@ public class CreateTaskRequest extends TeaModel {
     public Integer retryCount;
 
     /**
-     * <p>Whether to enable automatic retry. Valid values:</p>
+     * <p>Specifies whether to automatically redial. Valid values:</p>
      * <ul>
-     * <li><strong>1</strong>: Retry.</li>
-     * <li><strong>0</strong>: No retry.</li>
+     * <li><strong>1</strong>: Redial.</li>
+     * <li><strong>0</strong>: Do not redial.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -84,7 +84,7 @@ public class CreateTaskRequest extends TeaModel {
     public Integer retryFlag;
 
     /**
-     * <p>Retry interval. Unit: minute. Must be greater than 1.</p>
+     * <p>The redial interval. Unit: minutes. The value must be greater than 1.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -93,14 +93,14 @@ public class CreateTaskRequest extends TeaModel {
     public Integer retryInterval;
 
     /**
-     * <p>Call statuses that require redialing. Separate multiple statuses with commas (,). Valid values:  </p>
+     * <p>The call statuses that require redialing. Separate multiple statuses with commas (,). Valid values:</p>
      * <ul>
-     * <li><strong>200010</strong>: Power off  </li>
-     * <li><strong>200011</strong>: Service suspended  </li>
-     * <li><strong>200002</strong>: Busy  </li>
-     * <li><strong>200012</strong>: Call failed  </li>
-     * <li><strong>200005</strong>: Unable to connect  </li>
-     * <li><strong>200003</strong>: No acknowledgement</li>
+     * <li><strong>200010</strong>: Power off.</li>
+     * <li><strong>200011</strong>: Service suspended.</li>
+     * <li><strong>200002</strong>: Busy.</li>
+     * <li><strong>200012</strong>: Call failure.</li>
+     * <li><strong>200005</strong>: Unreachable.</li>
+     * <li><strong>200003</strong>: No answer.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -110,7 +110,7 @@ public class CreateTaskRequest extends TeaModel {
     public String retryStatusCode;
 
     /**
-     * <p>ID of the specified robot (script ID), indicating which robot script to use for initiating calls.  </p>
+     * <p>The ID of the chatbot (script ID). This parameter specifies the chatbot script used to initiate the call.</p>
      * <p>You can obtain the script ID on the <a href="https://aiccs.console.aliyun.com/patter/list">Script Management</a> page in the console.</p>
      * <p>This parameter is required.</p>
      * 
@@ -121,7 +121,7 @@ public class CreateTaskRequest extends TeaModel {
     public String robotId;
 
     /**
-     * <p>Concurrency (number of agents).</p>
+     * <p>The number of concurrent calls (number of agents).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -131,20 +131,20 @@ public class CreateTaskRequest extends TeaModel {
     public String seatCount;
 
     /**
-     * <p>Indicates whether to start immediately.  </p>
+     * <p>Specifies whether to start the task immediately. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: Yes.  </li>
+     * <li><strong>true</strong>: Yes.</li>
      * <li><strong>false</strong>: No.</li>
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>是</p>
+     * <p>true</p>
      */
     @NameInMap("StartNow")
     public Boolean startNow;
 
     /**
-     * <p>Task Name. Supports Chinese and English characters. Length: 0 to 30 characters.</p>
+     * <p>The task name. The name supports Chinese and English characters and must be 0 to 30 characters in length.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -154,7 +154,7 @@ public class CreateTaskRequest extends TeaModel {
     public String taskName;
 
     /**
-     * <p>Work day. Valid values:</p>
+     * <p>The working days. Valid values:</p>
      * <ul>
      * <li><strong>1</strong>: Monday.</li>
      * <li><strong>2</strong>: Tuesday.</li>
@@ -173,7 +173,7 @@ public class CreateTaskRequest extends TeaModel {
     public String workDay;
 
     /**
-     * <p>List of working hours (accurate to the minute).</p>
+     * <p>The list of working hours, accurate to the minute.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

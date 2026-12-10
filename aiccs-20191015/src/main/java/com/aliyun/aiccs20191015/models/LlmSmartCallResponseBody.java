@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class LlmSmartCallResponseBody extends TeaModel {
     /**
-     * <p>The unique receipt ID of the call.</p>
+     * <p>The unique receipt ID for the call.</p>
      * 
      * <strong>example:</strong>
      * <p>125165515<em><strong>^11195613</strong></em>*</p>

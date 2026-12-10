@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateDepartmentResponseBody extends TeaModel {
     /**
-     * <p>Status code. A return value of 200 indicates that the request succeeded.</p>
+     * <p>The HTTP status code. A value of 200 indicates that the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,7 +14,7 @@ public class CreateDepartmentResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>Department ID.</p>
+     * <p>The department ID.</p>
      * 
      * <strong>example:</strong>
      * <p>123456</p>
@@ -23,7 +23,7 @@ public class CreateDepartmentResponseBody extends TeaModel {
     public Long data;
 
     /**
-     * <p>HTTP status code. A return value of 200 indicates that the request succeeded.</p>
+     * <p>The HTTP status code. A value of 200 indicates that the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -32,7 +32,7 @@ public class CreateDepartmentResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>Description of the status code.</p>
+     * <p>The status code description.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -41,7 +41,7 @@ public class CreateDepartmentResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>Request ID.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>98B032F5-6473-4EAC-8BA8-C28993513A1F</p>
@@ -50,9 +50,9 @@ public class CreateDepartmentResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the API invocation succeeded. Valid values:</p>
+     * <p>Indicates whether the operation was successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: Succeeded.</li>
+     * <li><strong>true</strong>: Successful.</li>
      * <li><strong>false</strong>: Failed.</li>
      * </ul>
      * 

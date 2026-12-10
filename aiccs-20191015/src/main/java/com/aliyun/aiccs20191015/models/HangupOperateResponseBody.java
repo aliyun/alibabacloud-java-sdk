@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class HangupOperateResponseBody extends TeaModel {
     /**
-     * <p>The status code. A value of &quot;OK&quot; indicates that the request was successful.</p>
+     * <p>The status code of the request. A value of OK indicates that the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -14,7 +14,7 @@ public class HangupOperateResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The status message.</p>
+     * <p>The description of the status code.</p>
      * 
      * <strong>example:</strong>
      * <p>OK</p>
@@ -32,11 +32,11 @@ public class HangupOperateResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The result of the operation. Valid values:</p>
+     * <p>The return result. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: The hang-up was successful.</p>
+     * <li><p><strong>true</strong>: The call is hung up successfully.</p>
      * </li>
-     * <li><p><strong>false</strong>: The hang-up operation failed.</p>
+     * <li><p><strong>false</strong>: The call fails to be hung up.</p>
      * </li>
      * </ul>
      * 

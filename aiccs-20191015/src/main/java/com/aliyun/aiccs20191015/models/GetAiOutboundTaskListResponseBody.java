@@ -40,8 +40,8 @@ public class GetAiOutboundTaskListResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the API call is successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: successful</li>
-     * <li><strong>false</strong>: failed</li>
+     * <li><strong>true</strong>: successful.</li>
+     * <li><strong>false</strong>: failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -174,12 +174,12 @@ public class GetAiOutboundTaskListResponseBody extends TeaModel {
         /**
          * <p>The task status. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: not started</li>
-         * <li><strong>1</strong>: in progress</li>
-         * <li><strong>2</strong>: paused by the system</li>
-         * <li><strong>3</strong>: paused manually</li>
-         * <li><strong>4</strong>: completed</li>
-         * <li><strong>5</strong>: terminated</li>
+         * <li><strong>0</strong>: not started.</li>
+         * <li><strong>1</strong>: in progress.</li>
+         * <li><strong>2</strong>: paused by the system.</li>
+         * <li><strong>3</strong>: paused manually.</li>
+         * <li><strong>4</strong>: completed.</li>
+         * <li><strong>5</strong>: terminated.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -189,7 +189,7 @@ public class GetAiOutboundTaskListResponseBody extends TeaModel {
         public Integer status;
 
         /**
-         * <p>The task status description.</p>
+         * <p>The description of the task status.</p>
          * 
          * <strong>example:</strong>
          * <p>Not started</p>
@@ -329,10 +329,10 @@ public class GetAiOutboundTaskListResponseBody extends TeaModel {
         public Integer currentPage;
 
         /**
-         * <p>Indicates whether a next page exists. Valid values:</p>
+         * <p>Specifies whether a next page exists. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: yes</li>
-         * <li><strong>false</strong>: no</li>
+         * <li><strong>true</strong>: yes.</li>
+         * <li><strong>false</strong>: no.</li>
          * </ul>
          * 
          * <strong>example:</strong>

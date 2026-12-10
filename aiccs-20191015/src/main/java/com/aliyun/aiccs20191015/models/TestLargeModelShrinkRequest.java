@@ -29,7 +29,7 @@ public class TestLargeModelShrinkRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The user dialog content.</p>
+     * <p>The user conversation content.</p>
      * 
      * <strong>example:</strong>
      * <p>Hello</p>
