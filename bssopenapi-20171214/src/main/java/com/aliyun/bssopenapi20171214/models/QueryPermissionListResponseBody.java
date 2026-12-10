@@ -14,13 +14,13 @@ public class QueryPermissionListResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The data returned.</p>
+     * <p>The response body.</p>
      */
     @NameInMap("Data")
     public QueryPermissionListResponseBodyData data;
 
     /**
-     * <p>The message returned.</p>
+     * <p>The message.</p>
      * 
      * <strong>example:</strong>
      * <p>Successful!</p>
@@ -38,7 +38,7 @@ public class QueryPermissionListResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -93,7 +93,7 @@ public class QueryPermissionListResponseBody extends TeaModel {
 
     public static class QueryPermissionListResponseBodyDataPermissionList extends TeaModel {
         /**
-         * <p>The time when the permission expires. If this parameter is empty, the permission is still valid. The time is in UTC and follows the ISO 8601 standard. The format is YYYY-MM-DDThh:mm:ssZ. For example, 2016-05-23T12:00:00Z is 20:00:00 on May 23, 2016 in UTC+8.</p>
+         * <p>The expiration time of the permission. An empty value indicates that the permission is currently active. The time follows the ISO 8601 standard format in UTC, such as 2016-05-23T12:00:00Z (which is 20:00:00 on May 23, 2016 in UTC+8).</p>
          * 
          * <strong>example:</strong>
          * <p>2021-03-05T15:12Z</p>
@@ -114,13 +114,13 @@ public class QueryPermissionListResponseBody extends TeaModel {
          * <p>The permission name.</p>
          * 
          * <strong>example:</strong>
-         * <p>主帐号允许子帐号共享主帐号信控身份</p>
+         * <p>The master account allows the member account to share the credit identity of the master account</p>
          */
         @NameInMap("PermissionName")
         public String permissionName;
 
         /**
-         * <p>The time when the permission takes effect. The time is in UTC and follows the ISO 8601 standard. The format is YYYY-MM-DDThh:mm:ssZ. For example, 2016-05-23T12:00:00Z is 20:00:00 on May 23, 2016 in UTC+8.</p>
+         * <p>The effective period of the permission. The time follows the ISO 8601 standard format in UTC, such as 2016-05-23T12:00:00Z (which is 20:00:00 on May 23, 2016 in UTC+8).</p>
          * 
          * <strong>example:</strong>
          * <p>2021-03-02T15:12Z</p>
@@ -169,7 +169,7 @@ public class QueryPermissionListResponseBody extends TeaModel {
 
     public static class QueryPermissionListResponseBodyData extends TeaModel {
         /**
-         * <p>The time when the relationship expires. If this parameter is empty, the relationship has not expired.</p>
+         * <p>The effective period of the relationship. An empty value indicates that the relationship has not expired and therefore has no expiration time.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-03-06T15:12Z</p>
@@ -178,7 +178,7 @@ public class QueryPermissionListResponseBody extends TeaModel {
         public String endTime;
 
         /**
-         * <p>The ID of the Alibaba Cloud account.</p>
+         * <p>The ID of the master account.</p>
          * 
          * <strong>example:</strong>
          * <p>1990699401005016</p>
@@ -187,7 +187,7 @@ public class QueryPermissionListResponseBody extends TeaModel {
         public Long masterId;
 
         /**
-         * <p>The ID of the member account.</p>
+         * <p>The ID of the member accounts.</p>
          * 
          * <strong>example:</strong>
          * <p>1851253838840762</p>
@@ -196,13 +196,13 @@ public class QueryPermissionListResponseBody extends TeaModel {
         public Long memberId;
 
         /**
-         * <p>The list of permissions.</p>
+         * <p>The permission list.</p>
          */
         @NameInMap("PermissionList")
         public java.util.List<QueryPermissionListResponseBodyDataPermissionList> permissionList;
 
         /**
-         * <p>The type of the relationship. Valid values: FinancialManagement and FinancialTrusteeship.</p>
+         * <p>The relationship policy. Valid values: FinancialManagement (financial management) and FinancialTrusteeship (finance trusteeship).</p>
          * 
          * <strong>example:</strong>
          * <p>FinancialManagement</p>
@@ -211,7 +211,7 @@ public class QueryPermissionListResponseBody extends TeaModel {
         public String relationType;
 
         /**
-         * <p>The time when the relationship was established. The time is in UTC and follows the ISO 8601 standard. The format is YYYY-MM-DDThh:mm:ssZ. For example, 2016-05-23T12:00:00Z is 20:00:00 on May 23, 2016 in UTC+8.</p>
+         * <p>The time when the relationship was established. The time follows the ISO 8601 standard format in UTC, such as 2016-05-23T12:00:00Z (which is 20:00:00 on May 23, 2016 in UTC+8).</p>
          * 
          * <strong>example:</strong>
          * <p>2021-03-02T15:12Z</p>
@@ -220,7 +220,7 @@ public class QueryPermissionListResponseBody extends TeaModel {
         public String setupTime;
 
         /**
-         * <p>The time when the relationship takes effect. The time is in UTC and follows the ISO 8601 standard. The format is YYYY-MM-DDThh:mm:ssZ. For example, 2016-05-23T12:00:00Z is 20:00:00 on May 23, 2016 in UTC+8.</p>
+         * <p>The effective period of the relationship. The time follows the ISO 8601 standard format in UTC, such as 2016-05-23T12:00:00Z (which is 20:00:00 on May 23, 2016 in UTC+8).</p>
          * 
          * <strong>example:</strong>
          * <p>2021-03-02T15:12Z</p>
@@ -229,7 +229,7 @@ public class QueryPermissionListResponseBody extends TeaModel {
         public String startTime;
 
         /**
-         * <p>The status of the relationship. The value is an enumeration member of RelationshipStatusEnum.</p>
+         * <p>The relationship status. The value is an enumeration value of RelationshipStatusEnum.</p>
          * 
          * <strong>example:</strong>
          * <p>RELATED</p>

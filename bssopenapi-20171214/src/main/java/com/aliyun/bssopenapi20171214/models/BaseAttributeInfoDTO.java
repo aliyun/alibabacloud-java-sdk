@@ -12,6 +12,9 @@ public class BaseAttributeInfoDTO extends TeaModel {
 
     /**
      * <p>The property source.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>SELF_DEFINE</p>
      */
     @NameInMap("AttributeSource")
     public String attributeSource;
@@ -51,6 +54,9 @@ public class BaseAttributeInfoDTO extends TeaModel {
 
     /**
      * <p>The O&amp;M property type.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>VPC</p>
      */
     @NameInMap("OperationalAttributeType")
     public String operationalAttributeType;
@@ -66,6 +72,9 @@ public class BaseAttributeInfoDTO extends TeaModel {
 
     /**
      * <p>The value type.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>single_string</p>
      */
     @NameInMap("ValueType")
     public String valueType;

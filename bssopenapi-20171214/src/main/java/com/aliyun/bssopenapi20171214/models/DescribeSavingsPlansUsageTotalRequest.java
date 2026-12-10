@@ -96,12 +96,18 @@ public class DescribeSavingsPlansUsageTotalRequest extends TeaModel {
     public static class DescribeSavingsPlansUsageTotalRequestFilterParamDimensions extends TeaModel {
         /**
          * <p>The dimension code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Type</p>
          */
         @NameInMap("Code")
         public String code;
 
         /**
          * <p>The selection method for dimension filtering.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Include</p>
          */
         @NameInMap("SelectType")
         public String selectType;
@@ -146,12 +152,18 @@ public class DescribeSavingsPlansUsageTotalRequest extends TeaModel {
     public static class DescribeSavingsPlansUsageTotalRequestFilterParamTags extends TeaModel {
         /**
          * <p>The tag code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>my-test</p>
          */
         @NameInMap("Code")
         public String code;
 
         /**
          * <p>The selection method for tag filtering.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Include</p>
          */
         @NameInMap("SelectType")
         public String selectType;

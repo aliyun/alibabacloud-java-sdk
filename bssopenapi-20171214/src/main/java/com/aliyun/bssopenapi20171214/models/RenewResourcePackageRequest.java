@@ -15,8 +15,7 @@ public class RenewResourcePackageRequest extends TeaModel {
     public Integer duration;
 
     /**
-     * <p>The effective period of the resource plan. If you do not specify this parameter, the resource plan takes effect immediately by default.</p>
-     * <p>Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
+     * <p>The effective period of the resource plan. If you do not specify this parameter, it takes effect immediately by default. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2020-02-02T12:00:00Z</p>

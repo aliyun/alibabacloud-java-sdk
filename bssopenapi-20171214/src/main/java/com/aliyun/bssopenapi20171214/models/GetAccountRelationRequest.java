@@ -14,7 +14,7 @@ public class GetAccountRelationRequest extends TeaModel {
     public Long relationId;
 
     /**
-     * <p>The unique request ID, used to identify the request and facilitate troubleshooting.</p>
+     * <p>The unique identifier of the request. This identifier is used to track the request and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>79EE7556-0CFD-44EB-9CD6-B3B526E3A85F</p>

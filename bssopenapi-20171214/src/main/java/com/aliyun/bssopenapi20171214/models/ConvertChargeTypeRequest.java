@@ -18,7 +18,7 @@ public class ConvertChargeTypeRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The subscription period in months. If you convert the billing method to subscription, specify the subscription period. Valid values:</p>
+     * <p>The subscription period in months. If you change the billing method to subscription, you must specify the subscription period. Valid values:</p>
      * <ul>
      * <li>1 to 9.</li>
      * <li><ol start="12">
@@ -67,7 +67,7 @@ public class ConvertChargeTypeRequest extends TeaModel {
      * <li>PayAsYouGo: pay-as-you-go.</li>
      * </ul>
      * <blockquote>
-     * <p>After a successful call, the resource is changed to the opposite billing method.</p>
+     * <p>After the call succeeds, the billing method of the resource is changed to the opposite type.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

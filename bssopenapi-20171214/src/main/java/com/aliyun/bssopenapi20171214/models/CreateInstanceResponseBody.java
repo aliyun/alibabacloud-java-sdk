@@ -14,7 +14,7 @@ public class CreateInstanceResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The response data.</p>
+     * <p>The returned information.</p>
      */
     @NameInMap("Data")
     public CreateInstanceResponseBodyData data;
@@ -38,7 +38,7 @@ public class CreateInstanceResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -93,7 +93,7 @@ public class CreateInstanceResponseBody extends TeaModel {
 
     public static class CreateInstanceResponseBodyData extends TeaModel {
         /**
-         * <p>The instance ID associated with the order.</p>
+         * <p>The instance ID that corresponds to the order.</p>
          * 
          * <strong>example:</strong>
          * <p>OSSBAG-cn-v1hxxxxx23</p>
@@ -102,7 +102,7 @@ public class CreateInstanceResponseBody extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>The ID of the order that was created.</p>
+         * <p>The ID of the created order.</p>
          * 
          * <strong>example:</strong>
          * <p>20240xxxx21</p>

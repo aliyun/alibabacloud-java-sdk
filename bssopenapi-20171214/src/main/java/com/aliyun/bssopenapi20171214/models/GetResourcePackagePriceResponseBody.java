@@ -38,7 +38,7 @@ public class GetResourcePackagePriceResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request is successful.</p>
+     * <p>Indicates whether the request was successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -151,7 +151,7 @@ public class GetResourcePackagePriceResponseBody extends TeaModel {
         public String currency;
 
         /**
-         * <p>The discount price. Unit: CNY.</p>
+         * <p>The discount amount. Unit: CNY.</p>
          * 
          * <strong>example:</strong>
          * <p>215040</p>

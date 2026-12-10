@@ -175,7 +175,7 @@ public class GetSubscriptionPriceResponseBody extends TeaModel {
 
     public static class GetSubscriptionPriceResponseBodyDataPaymentScheme extends TeaModel {
         /**
-         * <p>The payable amount for the order, in cents.</p>
+         * <p>The payable amount for this order. Unit: cents.</p>
          * 
          * <strong>example:</strong>
          * <p>35092</p>
@@ -184,7 +184,7 @@ public class GetSubscriptionPriceResponseBody extends TeaModel {
         public String orderDownPaymentFee;
 
         /**
-         * <p>The payable amount in the settlement currency for the order, in cents.</p>
+         * <p>The payable amount in the settlement currency for this order. Unit: cents.</p>
          * 
          * <strong>example:</strong>
          * <p>35092</p>
@@ -193,7 +193,7 @@ public class GetSubscriptionPriceResponseBody extends TeaModel {
         public String orderDownPaymentSettleFee;
 
         /**
-         * <p>The total payable amount for the order, including the prepayment and installment parts, in cents.</p>
+         * <p>The total payable amount for the order, including the prepayment and installment parts. Unit: cents.</p>
          * 
          * <strong>example:</strong>
          * <p>70184</p>
@@ -202,7 +202,7 @@ public class GetSubscriptionPriceResponseBody extends TeaModel {
         public String orderTotalFee;
 
         /**
-         * <p>The total payable amount in the settlement currency for the order, including the prepayment and installment parts, in cents.</p>
+         * <p>The total payable amount in the settlement currency for the order, including the prepayment and installment parts. Unit: cents.</p>
          * 
          * <strong>example:</strong>
          * <p>70184</p>
@@ -367,7 +367,7 @@ public class GetSubscriptionPriceResponseBody extends TeaModel {
         public Float originalPrice;
 
         /**
-         * <p>The parameters for fixed-fee installments.</p>
+         * <p>The fixed-fee installment parameters.</p>
          */
         @NameInMap("PaymentScheme")
         public GetSubscriptionPriceResponseBodyDataPaymentScheme paymentScheme;

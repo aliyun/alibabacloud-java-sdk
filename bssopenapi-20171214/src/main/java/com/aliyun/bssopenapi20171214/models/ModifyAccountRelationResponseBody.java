@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyAccountRelationResponseBody extends TeaModel {
     /**
-     * <p>The status code.</p>
+     * <p>The business status code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -23,13 +23,13 @@ public class ModifyAccountRelationResponseBody extends TeaModel {
      * <p>The returned message.</p>
      * 
      * <strong>example:</strong>
-     * <p>返回消息</p>
+     * <p>Returned message</p>
      */
     @NameInMap("Message")
     public String message;
 
     /**
-     * <p>The unique ID of the request.</p>
+     * <p>The unique request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>48602faf-abbe-4d46-8029-654cc5aead5d</p>
@@ -38,7 +38,7 @@ public class ModifyAccountRelationResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

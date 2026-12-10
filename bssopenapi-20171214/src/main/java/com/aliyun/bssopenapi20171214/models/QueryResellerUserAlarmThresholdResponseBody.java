@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueryResellerUserAlarmThresholdResponseBody extends TeaModel {
     /**
-     * <p>The code returned by the call. Typically, this is an error code.</p>
+     * <p>The code returned by the call. This is typically an error code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,7 +14,7 @@ public class QueryResellerUserAlarmThresholdResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The total count.</p>
+     * <p>The total number of entries returned.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -29,7 +29,7 @@ public class QueryResellerUserAlarmThresholdResponseBody extends TeaModel {
     public java.util.List<QueryResellerUserAlarmThresholdResponseBodyData> data;
 
     /**
-     * <p>The message returned by the call. Typically, this is an error message.</p>
+     * <p>The message returned by the call. This is typically an error message.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -110,7 +110,7 @@ public class QueryResellerUserAlarmThresholdResponseBody extends TeaModel {
 
     public static class QueryResellerUserAlarmThresholdResponseBodyData extends TeaModel {
         /**
-         * <p>The denominator of the alert percentage. This parameter is valid when the alert type is 1.</p>
+         * <p>The denominator of the alert percentage. This parameter is valid when the alert type is set to 1.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -119,7 +119,7 @@ public class QueryResellerUserAlarmThresholdResponseBody extends TeaModel {
         public Integer denominator;
 
         /**
-         * <p>The numerator of the alert percentage. This parameter is valid when the alert type is 1.</p>
+         * <p>The numerator of the alert percentage. This parameter is valid when the alert type is set to 1.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -128,7 +128,7 @@ public class QueryResellerUserAlarmThresholdResponseBody extends TeaModel {
         public Integer numerator;
 
         /**
-         * <p>The alert threshold amount. This parameter is valid when the alert type is 0.</p>
+         * <p>The alert threshold amount. This parameter is valid when the alert type is set to 0.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -137,7 +137,7 @@ public class QueryResellerUserAlarmThresholdResponseBody extends TeaModel {
         public String thresholdAmount;
 
         /**
-         * <p>The alert type. Valid values: 0: Numerical value. 1: Percentage.</p>
+         * <p>The threshold type. Valid values: 0: numeric value. 1: percentage.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>

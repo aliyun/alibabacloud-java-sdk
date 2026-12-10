@@ -157,12 +157,18 @@ public class DescribeSavingsPlansCoverageTotalRequest extends TeaModel {
     public static class DescribeSavingsPlansCoverageTotalRequestFilterParamTags extends TeaModel {
         /**
          * <p>The tag code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>my-test</p>
          */
         @NameInMap("Code")
         public String code;
 
         /**
          * <p>The selection method for tag filtering.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Include</p>
          */
         @NameInMap("SelectType")
         public String selectType;

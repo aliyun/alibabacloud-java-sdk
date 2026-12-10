@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueryRIUtilizationDetailResponseBody extends TeaModel {
     /**
-     * <p>The HTTP status code.</p>
+     * <p>The status code.</p>
      * 
      * <strong>example:</strong>
      * <p>Success</p>
@@ -240,7 +240,7 @@ public class QueryRIUtilizationDetailResponseBody extends TeaModel {
         public Long pageSize;
 
         /**
-         * <p>The total number of entries.</p>
+         * <p>The total number of records.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>

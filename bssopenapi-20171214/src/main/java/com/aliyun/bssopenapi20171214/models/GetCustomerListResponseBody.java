@@ -29,7 +29,7 @@ public class GetCustomerListResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID. Used to locate logs and troubleshoot issues.</p>
+     * <p>The ID of the request. You can use the ID to locate logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>79EE7556-0CFD-44EB-9CD6-B3B526E3A85F</p>
@@ -38,9 +38,9 @@ public class GetCustomerListResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call was successful.</p>
+     * <p>Indicates whether the call was successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The call was successful.</li>
+     * <li><strong>true</strong>: The call succeeded.</li>
      * <li><strong>false</strong>: The call failed.</li>
      * </ul>
      * 

@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class ModifyAccountRelationRequest extends TeaModel {
     /**
-     * <p>The display name. This name is shown on the page to help you identify the use case of the account.</p>
+     * <p>The display name, which is displayed on the page to clarify the account usage scenarios.</p>
      * 
      * <strong>example:</strong>
-     * <p>用户昵称</p>
+     * <p>User nickname</p>
      */
     @NameInMap("ChildNick")
     public String childNick;
 
     /**
-     * <p>The UID of the member account.</p>
+     * <p>The Alibaba Cloud account UID of the linked account.</p>
      * 
      * <strong>example:</strong>
      * <p>1512996702208737</p>
@@ -23,7 +23,7 @@ public class ModifyAccountRelationRequest extends TeaModel {
     public Long childUserId;
 
     /**
-     * <p>The UID of the Alibaba Cloud account.</p>
+     * <p>The Alibaba Cloud UID of the main account.</p>
      * 
      * <strong>example:</strong>
      * <p>1738376485192612</p>
@@ -32,32 +32,25 @@ public class ModifyAccountRelationRequest extends TeaModel {
     public Long parentUserId;
 
     /**
-     * <p>The permissions that can be modified. Valid values:</p>
+     * <p>The permissions that can be updated. Valid values:</p>
      * <ul>
-     * <li><p>SYNCHRONIZE_FINANCE_IDENTITY: Allow synchronizing the credit control identity with the linked account.</p>
-     * </li>
-     * <li><p>SYNCHRONIZE_FINANCE_DISCOUNT_POLICY_TO_TARGET: Allow synchronizing discounts with the linked account.</p>
-     * </li>
-     * <li><p>FORBID_WITHDRAW_CASH: Prohibit the linked account from withdrawing its balance.</p>
-     * </li>
-     * <li><p>FORBID_MANAGE_INVOICE: Prohibit the linked account from managing invoices.</p>
-     * </li>
-     * <li><p>CHECK_FINANCE_INFO: View information about the account linking relationship.</p>
-     * </li>
-     * <li><p>MANAGE_TARGET_INVOICE: Manage invoices for the linked account.</p>
-     * </li>
-     * <li><p>CHECK_TARGET_CONSUMPTION: View the consumption details of the linked account.</p>
-     * </li>
+     * <li>SYNCHRONIZE_FINANCE_IDENTITY: Allows synchronizing the credit-based payment identity to the linked account.</li>
+     * <li>SYNCHRONIZE_FINANCE_DISCOUNT_POLICY_TO_TARGET: Allows synchronizing discounts to the linked account.</li>
+     * <li>FORBID_WITHDRAW_CASH: Prohibits the linked account from withdrawing the balance.</li>
+     * <li>FORBID_MANAGE_INVOICE: Prohibits the linked account from managing invoices.</li>
+     * <li>CHECK_FINANCE_INFO: Allows viewing the account linking information.</li>
+     * <li>MANAGE_TARGET_INVOICE: Allows managing invoices of the target account.</li>
+     * <li>CHECK_TARGET_CONSUMPTION: Allows viewing the consumption information of the linked account.</li>
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>SYNCHRONIZE_FINANCE_IDENTITY</p>
+     * <p>[&quot;SYNCHRONIZE_FINANCE_IDENTITY&quot;]</p>
      */
     @NameInMap("PermissionCodes")
     public java.util.List<String> permissionCodes;
 
     /**
-     * <p>The relationship ID. Obtain this value from the relationId field returned by the QueryRelationList operation.</p>
+     * <p>The relationship ID. Obtain the value from the relationId field returned by the QueryRelationList operation.</p>
      * 
      * <strong>example:</strong>
      * <p>51463</p>
@@ -66,12 +59,10 @@ public class ModifyAccountRelationRequest extends TeaModel {
     public Long relationId;
 
     /**
-     * <p>The action to perform. Valid values:</p>
+     * <p>The update action. Valid values:</p>
      * <ul>
-     * <li><p>ADD: Adds the permission.</p>
-     * </li>
-     * <li><p>DELETE: Deletes the permission.</p>
-     * </li>
+     * <li>ADD: add</li>
+     * <li>DELETE: delete</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -91,7 +82,7 @@ public class ModifyAccountRelationRequest extends TeaModel {
     public String relationType;
 
     /**
-     * <p>The unique ID of the request. This ID is used to mark a request and troubleshoot issues.</p>
+     * <p>The unique request ID, which is used to identify the request and facilitate troubleshooting.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -101,10 +92,10 @@ public class ModifyAccountRelationRequest extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Modifying roles is not supported.</p>
+     * <p>Role update is not currently supported.</p>
      * 
      * <strong>example:</strong>
-     * <p>trusteeship</p>
+     * <p>[&quot;trusteeship&quot;]</p>
      */
     @NameInMap("RoleCodes")
     public java.util.List<String> roleCodes;

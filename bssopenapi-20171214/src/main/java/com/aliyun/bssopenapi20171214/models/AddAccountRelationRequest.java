@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class AddAccountRelationRequest extends TeaModel {
     /**
-     * <p>The display name of the member. This helps clarify the scenario in which the account is used.</p>
+     * <p>The display name. It is displayed on the page to help identify the scenarios of the account.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx project</p>
+     * <p>Project xxx</p>
      */
     @NameInMap("ChildNick")
     public String childNick;
 
     /**
-     * <p>The ID of the Alibaba Cloud account that is used as the member.</p>
+     * <p>The Alibaba Cloud account UID of the linked account.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class AddAccountRelationRequest extends TeaModel {
     public Long childUserId;
 
     /**
-     * <p>The ID of the Alibaba Cloud account that is used as the management account.</p>
+     * <p>The Alibaba Cloud UID of the main account.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -34,26 +34,25 @@ public class AddAccountRelationRequest extends TeaModel {
     public Long parentUserId;
 
     /**
-     * <p>The permissions that can be granted to the member. Valid values:</p>
+     * <p>The permissions granted to the linked account. Valid values:</p>
      * <ul>
-     * <li>SYNCHRONIZE_FINANCE_IDENTITY: allows the credit control identity to be shared with the member.</li>
-     * <li>SYNCHRONIZE_FINANCE_DISCOUNT_POLICY_TO_TARGET: allows the discount policy to be shared with the member.</li>
-     * <li>FORBID_WITHDRAW_CASH: does not allow the member to withdraw the balance.</li>
-     * <li>FORBID_MANAGE_INVOICE: does not allow the member to manage invoices.</li>
-     * <li>CHECK_FINANCE_INFO: requests to view information about the financial relationship.</li>
-     * <li>MANAGE_TARGET_INVOICE: allows the member to manage invoices.</li>
-     * <li>CHECK_TARGET_CONSUMPTION: allows the member to view the bills.</li>
+     * <li>SYNCHRONIZE_FINANCE_IDENTITY: Allows the synchronization of the credit-based payment identity to the associated account.</li>
+     * <li>SYNCHRONIZE_FINANCE_DISCOUNT_POLICY_TO_TARGET: Allows the synchronization of discounts to the associated account.</li>
+     * <li>FORBID_WITHDRAW_CASH: Prohibits the associated account from withdrawing cash from the account balance.</li>
+     * <li>FORBID_MANAGE_INVOICE: Prohibits the associated account from managing invoices.</li>
+     * <li>CHECK_FINANCE_INFO: Allows viewing the account linking information.</li>
+     * <li>MANAGE_TARGET_INVOICE: Allows managing invoices of the associated account.</li>
+     * <li>CHECK_TARGET_CONSUMPTION: Allows viewing the consumption information of the associated account.</li>
      * </ul>
-     * <p>The params[PermissionCodes, RoleCodes] can not be null at the same time.</p>
      * 
      * <strong>example:</strong>
-     * <p>CHECK_TARGET_CONSUMPTION</p>
+     * <p>[&quot;SYNCHRONIZE_FINANCE_IDENTITY&quot;]</p>
      */
     @NameInMap("PermissionCodes")
     public java.util.List<String> permissionCodes;
 
     /**
-     * <p>The type of the financial relationship. Set the value to enterprise_group.</p>
+     * <p>The relationship type. Valid values: enterprise_group.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -63,7 +62,7 @@ public class AddAccountRelationRequest extends TeaModel {
     public String relationType;
 
     /**
-     * <p>The unique ID of the request. The ID is used to mark a request and troubleshoot a problem.</p>
+     * <p>The unique identifier of the request. It is used to mark a request and facilitate troubleshooting.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -73,10 +72,10 @@ public class AddAccountRelationRequest extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The roles that can be assigned to the member. Set the value to trusteeship.</p>
+     * <p>The role granted to the linked account. Currently, only the finance trusteeship role (trusteeship) is supported.</p>
      * 
      * <strong>example:</strong>
-     * <p>trusteeship</p>
+     * <p>[&quot;trusteeship&quot;]</p>
      */
     @NameInMap("RoleCodes")
     public java.util.List<String> roleCodes;

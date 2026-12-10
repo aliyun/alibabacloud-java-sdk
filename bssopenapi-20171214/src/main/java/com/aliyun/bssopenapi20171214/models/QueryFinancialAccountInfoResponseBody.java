@@ -14,13 +14,13 @@ public class QueryFinancialAccountInfoResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The data message body.</p>
+     * <p>The data payload.</p>
      */
     @NameInMap("Data")
     public QueryFinancialAccountInfoResponseBodyData data;
 
     /**
-     * <p>The message description.</p>
+     * <p>The message.</p>
      * 
      * <strong>example:</strong>
      * <p>Successful!</p>
@@ -38,7 +38,7 @@ public class QueryFinancialAccountInfoResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -93,10 +93,10 @@ public class QueryFinancialAccountInfoResponseBody extends TeaModel {
 
     public static class QueryFinancialAccountInfoResponseBodyData extends TeaModel {
         /**
-         * <p>The enterprise financial account type. Valid values:</p>
+         * <p>The type of the enterprise finance account. Valid values:</p>
          * <ul>
-         * <li>MASTER: primary account.</li>
-         * <li>MEMBER: member accounts.</li>
+         * <li>MASTER: The main account.</li>
+         * <li>MEMBER: The member accounts.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -106,10 +106,10 @@ public class QueryFinancialAccountInfoResponseBody extends TeaModel {
         public String accountType;
 
         /**
-         * <p>Indicates whether the account is an enterprise financial account. Valid values:</p>
+         * <p>Indicates whether the account is an enterprise finance account. Valid values:</p>
          * <ul>
-         * <li>true: The account is an enterprise financial account.</li>
-         * <li>false: The account is not an enterprise financial account.</li>
+         * <li>true: Yes.</li>
+         * <li>false: No.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -131,7 +131,7 @@ public class QueryFinancialAccountInfoResponseBody extends TeaModel {
          * <p>The name of the group to which the member accounts belong.</p>
          * 
          * <strong>example:</strong>
-         * <p>TestGroup</p>
+         * <p>Test group</p>
          */
         @NameInMap("MemberGroupName")
         public String memberGroupName;

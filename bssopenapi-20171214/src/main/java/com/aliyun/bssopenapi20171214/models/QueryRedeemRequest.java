@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class QueryRedeemRequest extends TeaModel {
     /**
-     * <p>Specifies whether the redemption ticket is effective. Valid values:</p>
+     * <p>Specifies whether the redemption voucher is effective. Valid values:</p>
      * <ul>
      * <li>true: Effective.</li>
-     * <li>false: Not effective.</li>
+     * <li>false: Ineffective.</li>
      * </ul>
      * <p>Default value: false.</p>
      * 
@@ -46,7 +46,7 @@ public class QueryRedeemRequest extends TeaModel {
     public Integer pageNum;
 
     /**
-     * <p>The number of entries per page. The value cannot exceed 300.</p>
+     * <p>The number of entries per page. The maximum number of entries per page is 300.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

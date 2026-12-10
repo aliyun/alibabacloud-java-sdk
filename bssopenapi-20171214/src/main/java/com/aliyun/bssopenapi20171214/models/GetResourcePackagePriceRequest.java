@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetResourcePackagePriceRequest extends TeaModel {
     /**
-     * <p>The validity period of the resource plan. The value must match the available validity period of the specification size.</p>
+     * <p>The validity period of the resource plan. The value must match the available validity period of the specifications.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,10 +15,7 @@ public class GetResourcePackagePriceRequest extends TeaModel {
     public Integer duration;
 
     /**
-     * <p>The effective period of the resource plan. If you do not specify this parameter, the default is immediate.
-     * When the order type is <strong>BUY</strong>, you cannot query the price of a resource plan whose effective period is more than six months later than the current time.
-     * When the order type is <strong>UPGRADE</strong>, the effective period must be earlier than or equal to the actual expiration time of the resource plan to be upgraded.
-     * Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
+     * <p>The effective period of the resource plan. If you do not specify this parameter, it takes effect immediately by default. When the order type is <strong>BUY</strong>, you cannot query the price of a resource plan whose <strong>effective period is more than six months later than the current time</strong>. When the order type is <strong>UPGRADE</strong>, the effective period <strong>must be earlier than or equal to</strong> the actual expiration time of the resource plan to be upgraded. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2020-02-10T12:00:00Z</p>
@@ -27,7 +24,7 @@ public class GetResourcePackagePriceRequest extends TeaModel {
     public String effectiveDate;
 
     /**
-     * <p>The instance ID. <strong>This parameter is required when the order type is renewal or upgrade.</strong></p>
+     * <p>The user instance ID. <strong>This parameter is required when the order type is renewal or upgrade.</strong></p>
      * 
      * <strong>example:</strong>
      * <p>OSSBAG-cn-0xl0002</p>
@@ -54,7 +51,7 @@ public class GetResourcePackagePriceRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The resource plan type. The value must be the same as the Code value of <strong>ResourcePackage</strong> returned by the operation that describes resource plans.</p>
+     * <p>The resource plan type. The value must be the same as the Code value of <strong>ResourcePackage</strong> returned by the <strong>describe resource plan</strong> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -64,7 +61,7 @@ public class GetResourcePackagePriceRequest extends TeaModel {
     public String packageType;
 
     /**
-     * <p>The unit of the validity period for the resource plan. Valid values:</p>
+     * <p>The unit of the validity period of the resource plan. Valid values:</p>
      * <ul>
      * <li>Month: months.</li>
      * <li>Year: years.</li>
@@ -77,7 +74,7 @@ public class GetResourcePackagePriceRequest extends TeaModel {
     public String pricingCycle;
 
     /**
-     * <p>The product code. You can obtain the product code by calling the <strong>QueryProductList</strong> operation or referring to the <strong>Alibaba Cloud product code quick reference guide</strong>.</p>
+     * <p>The product code. You can call the <strong>QueryProductList</strong> operation to query the product code, or view the <strong>Alibaba Cloud Product Code Quick Reference Manual</strong>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -87,7 +84,7 @@ public class GetResourcePackagePriceRequest extends TeaModel {
     public String productCode;
 
     /**
-     * <p>The specification size of the resource plan.</p>
+     * <p>The specifications of the resource plan.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

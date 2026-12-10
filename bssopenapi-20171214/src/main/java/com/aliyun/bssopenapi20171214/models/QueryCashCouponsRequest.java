@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueryCashCouponsRequest extends TeaModel {
     /**
-     * <p>Specifies whether the voucher is valid. Valid values:</p>
+     * <p>Specifies whether the cash coupon is effective. Valid values:</p>
      * <ul>
      * <li>true</li>
      * <li>false</li>
@@ -18,7 +18,7 @@ public class QueryCashCouponsRequest extends TeaModel {
     public Boolean effectiveOrNot;
 
     /**
-     * <p>The end of the expiration time range for the voucher. Format: yyyy-MM-ddTHH:mm:ssZ.</p>
+     * <p>The end of the expiration time range for the cash coupon. Format: yyyy-MM-ddTHH:mm:ssZ.</p>
      * 
      * <strong>example:</strong>
      * <p>2018-08-01T00:00:00Z</p>
@@ -27,7 +27,7 @@ public class QueryCashCouponsRequest extends TeaModel {
     public String expiryTimeEnd;
 
     /**
-     * <p>The start of the expiration time range for the voucher. Format: yyyy-MM-ddTHH:mm:ssZ.</p>
+     * <p>The start of the expiration time range for the cash coupon. Format: yyyy-MM-ddTHH:mm:ssZ.</p>
      * 
      * <strong>example:</strong>
      * <p>2018-09-01T00:00:00Z</p>

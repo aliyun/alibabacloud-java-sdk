@@ -91,11 +91,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For more information about a financial relationship, see &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/doc-detail/116383.html">Usage notes on the trusteeship</a>. 
-     * If enterprise names used by the management account and a member for real-name verification are the same, you do not need to call an API operation for confirmation. Otherwise, you must call the ConfirmRelation operation for confirmation.</p>
+     * <ol>
+     * <li>For the business rules of account linking, refer to &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/100376.html">Invite linked accounts</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/doc-detail/116383.html">Finance trusteeship agreement</a>.</li>
+     * <li>If the main account and the linked account have the same real-name verification information, the linked account does not need to confirm the invitation through OpenAPI. Otherwise, you must call ConfirmRelation to confirm the invitation.</li>
+     * </ol>
      * 
      * <b>summary</b> : 
-     * <p>Creates a financial relationship.</p>
+     * <p>Creates an account linking relationship.</p>
      * 
      * @param request AddAccountRelationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -151,11 +153,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For more information about a financial relationship, see &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/doc-detail/116383.html">Usage notes on the trusteeship</a>. 
-     * If enterprise names used by the management account and a member for real-name verification are the same, you do not need to call an API operation for confirmation. Otherwise, you must call the ConfirmRelation operation for confirmation.</p>
+     * <ol>
+     * <li>For the business rules of account linking, refer to &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/100376.html">Invite linked accounts</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/doc-detail/116383.html">Finance trusteeship agreement</a>.</li>
+     * <li>If the main account and the linked account have the same real-name verification information, the linked account does not need to confirm the invitation through OpenAPI. Otherwise, you must call ConfirmRelation to confirm the invitation.</li>
+     * </ol>
      * 
      * <b>summary</b> : 
-     * <p>Creates a financial relationship.</p>
+     * <p>Creates an account linking relationship.</p>
      * 
      * @param request AddAccountRelationRequest
      * @return AddAccountRelationResponse
@@ -438,11 +442,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ol>
-     * <li>Currently, secondary account confirmation is required only for financial management associations when the real-name verification information of the primary and secondary accounts is inconsistent. 2. To ensure a successful confirmation, the confirmed permissions must match the permissions specified in the invitation initiated by the primary account.</li>
+     * <li>Currently, secondary account confirmation is required only for financial management associations when the real-name verification information of the primary and secondary accounts differs. 2. The permissions confirmed must match the permissions specified in the invitation initiated by the primary account for the confirmation to succeed.</li>
      * </ol>
      * 
      * <b>summary</b> : 
-     * <p>Confirms a financial association invitation initiated by the primary account.</p>
+     * <p>Confirms an invitation initiated by a primary account.</p>
      * 
      * @param request ConfirmRelationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -499,11 +503,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ol>
-     * <li>Currently, secondary account confirmation is required only for financial management associations when the real-name verification information of the primary and secondary accounts is inconsistent. 2. To ensure a successful confirmation, the confirmed permissions must match the permissions specified in the invitation initiated by the primary account.</li>
+     * <li>Currently, secondary account confirmation is required only for financial management associations when the real-name verification information of the primary and secondary accounts differs. 2. The permissions confirmed must match the permissions specified in the invitation initiated by the primary account for the confirmation to succeed.</li>
      * </ol>
      * 
      * <b>summary</b> : 
-     * <p>Confirms a financial association invitation initiated by the primary account.</p>
+     * <p>Confirms an invitation initiated by a primary account.</p>
      * 
      * @param request ConfirmRelationRequest
      * @return ConfirmRelationResponse
@@ -515,7 +519,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Changes the subscription type for an instance. Currently, this operation supports converting pay-as-you-go instances of SLB, EIP, and NAT Gateway to subscription instances, and converting subscription instances of SLB and EIP to pay-as-you-go instances.</p>
+     * <p>Changes the billing method of an instance. You can change the billing method of pay-as-you-go SLB, EIP, and NAT gateway instances to subscription, and change the billing method of subscription SLB and EIP instances to pay-as-you-go.</p>
      * 
      * @param request ConvertChargeTypeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -567,7 +571,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Changes the subscription type for an instance. Currently, this operation supports converting pay-as-you-go instances of SLB, EIP, and NAT Gateway to subscription instances, and converting subscription instances of SLB and EIP to pay-as-you-go instances.</p>
+     * <p>Changes the billing method of an instance. You can change the billing method of pay-as-you-go SLB, EIP, and NAT gateway instances to subscription, and change the billing method of subscription SLB and EIP instances to pay-as-you-go.</p>
      * 
      * @param request ConvertChargeTypeRequest
      * @return ConvertChargeTypeResponse
@@ -582,7 +586,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Creates a primary and secondary account relationship for finance trusteeship.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a financial association.</p>
+     * <p>Creates an account linking relationship.</p>
      * 
      * @param request CreateAgAccountRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -649,7 +653,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Creates a primary and secondary account relationship for finance trusteeship.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a financial association.</p>
+     * <p>Creates an account linking relationship.</p>
      * 
      * @param request CreateAgAccountRequest
      * @return CreateAgAccountResponse
@@ -704,8 +708,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h3>API description</h3>
+     * <ol>
+     * <li>Call the QueryProductList operation to obtain the product code. For more information, see <a href="https://help.aliyun.com/document_detail/95984.html">Query product information</a>.</li>
+     * <li>Call the DescribePricingModule operation to obtain the module configuration parameters of the product. For more information, see <a href="https://help.aliyun.com/document_detail/96469.html">Query product module information</a>.</li>
+     * </ol>
+     * 
      * <b>summary</b> : 
-     * <p>Creates an instance resource. This operation creates an order for a new instance resource and completes automatic payment. ECS and RDS product series are not supported.</p>
+     * <p>Creates an instance resource, generates an order for the new instance, and completes automatic payment. This operation does not support the creation of ECS or ApsaraDB RDS instances.</p>
      * 
      * @param request CreateInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -776,8 +787,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <h3>API description</h3>
+     * <ol>
+     * <li>Call the QueryProductList operation to obtain the product code. For more information, see <a href="https://help.aliyun.com/document_detail/95984.html">Query product information</a>.</li>
+     * <li>Call the DescribePricingModule operation to obtain the module configuration parameters of the product. For more information, see <a href="https://help.aliyun.com/document_detail/96469.html">Query product module information</a>.</li>
+     * </ol>
+     * 
      * <b>summary</b> : 
-     * <p>Creates an instance resource. This operation creates an order for a new instance resource and completes automatic payment. ECS and RDS product series are not supported.</p>
+     * <p>Creates an instance resource, generates an order for the new instance, and completes automatic payment. This operation does not support the creation of ECS or ApsaraDB RDS instances.</p>
      * 
      * @param request CreateInstanceRequest
      * @return CreateInstanceResponse
@@ -789,7 +807,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a user quota ledger and a quota consumption ledger.</p>
+     * <p>Creates user quota ledgers and quota consumption ledgers.</p>
      * 
      * @param request CreateResellerUserQuotaRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -833,7 +851,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a user quota ledger and a quota consumption ledger.</p>
+     * <p>Creates user quota ledgers and quota consumption ledgers.</p>
      * 
      * @param request CreateResellerUserQuotaRequest
      * @return CreateResellerUserQuotaResponse
@@ -2021,7 +2039,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about a specific resource plan product.</p>
+     * <p>Queries the information about a resource plan product.</p>
      * 
      * @param request DescribeResourcePackageProductRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2053,7 +2071,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about a specific resource plan product.</p>
+     * <p>Queries the information about a resource plan product.</p>
      * 
      * @param request DescribeResourcePackageProductRequest
      * @return DescribeResourcePackageProductResponse
@@ -2631,7 +2649,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the account information of an end customer under a partner.</p>
+     * <p>Queries the account information of end customers under a reseller.</p>
      * 
      * @param request GetCustomerAccountInfoRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2663,7 +2681,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the account information of an end customer under a partner.</p>
+     * <p>Queries the account information of end customers under a reseller.</p>
      * 
      * @param request GetCustomerAccountInfoRequest
      * @return GetCustomerAccountInfoResponse
@@ -2675,10 +2693,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The system queries the list of associated end customer UIDs based on the AccessKey pair in the request.</p>
+     * <p>The system queries the associated end customer UIDs based on the AccessKey ID and AccessKey secret in the request.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the list of end customer UIDs under a partner.</p>
+     * <p>Queries the UIDs of end customers under the reseller.</p>
      * 
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetCustomerListResponse
@@ -2701,10 +2719,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The system queries the list of associated end customer UIDs based on the AccessKey pair in the request.</p>
+     * <p>The system queries the associated end customer UIDs based on the AccessKey ID and AccessKey secret in the request.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the list of end customer UIDs under a partner.</p>
+     * <p>Queries the UIDs of end customers under the reseller.</p>
      * @return GetCustomerListResponse
      */
     public GetCustomerListResponse getCustomerList() throws Exception {
@@ -2765,8 +2783,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h3>API description</h3>
      * <ol>
      * <li>Call QueryProductList to obtain the product code. For more information, see <a href="https://help.aliyun.com/document_detail/95984.html">Query product information</a>.</li>
-     * <li>Call the DescribePricingModule operation to retrieve the configuration parameters of the product. For more information, see <a href="https://help.aliyun.com/document_detail/96469.html">Query product module information</a>.</li>
-     * <li>Call this operation to query the prices of pay-as-you-go products based on the retrieved configuration parameters.</li>
+     * <li>Call the DescribePricingModule operation to obtain the configuration parameters of the product. For more information, see <a href="https://help.aliyun.com/document_detail/96469.html">Query product module information</a>.</li>
+     * <li>Call this operation to query the prices of pay-as-you-go products based on the obtained configuration parameters.</li>
      * </ol>
      * 
      * <b>summary</b> : 
@@ -2825,8 +2843,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h3>API description</h3>
      * <ol>
      * <li>Call QueryProductList to obtain the product code. For more information, see <a href="https://help.aliyun.com/document_detail/95984.html">Query product information</a>.</li>
-     * <li>Call the DescribePricingModule operation to retrieve the configuration parameters of the product. For more information, see <a href="https://help.aliyun.com/document_detail/96469.html">Query product module information</a>.</li>
-     * <li>Call this operation to query the prices of pay-as-you-go products based on the retrieved configuration parameters.</li>
+     * <li>Call the DescribePricingModule operation to obtain the configuration parameters of the product. For more information, see <a href="https://help.aliyun.com/document_detail/96469.html">Query product module information</a>.</li>
+     * <li>Call this operation to query the prices of pay-as-you-go products based on the obtained configuration parameters.</li>
      * </ol>
      * 
      * <b>summary</b> : 
@@ -2842,7 +2860,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the price of a resource plan.</p>
+     * <p>Queries the price of a resource plan for a user.</p>
      * 
      * @param request GetResourcePackagePriceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2906,7 +2924,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the price of a resource plan.</p>
+     * <p>Queries the price of a resource plan for a user.</p>
      * 
      * @param request GetResourcePackagePriceRequest
      * @return GetResourcePackagePriceResponse
@@ -2922,7 +2940,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li>Call QueryProductList to obtain the product code. For more information, see <a href="https://help.aliyun.com/document_detail/95984.html">Query product information</a>.</li>
      * <li>Call the DescribePricingModule operation to obtain the configuration parameters of the product. For more information, see <a href="https://help.aliyun.com/document_detail/96469.html">Query product module information</a>.</li>
      * <li>Call this operation to query the prices of subscription products based on the obtained product configuration parameters.</li>
-     * <li>Concatenate the Config parameter under ModuleList based on the config parameter returned by the DescribePricingModule operation. Do not omit any parameters. Otherwise, an error occurs during the price inquiry.</li>
+     * <li>Concatenate the Config parameter under ModuleList based on the config parameter returned by the DescribePricingModule operation. Do not omit any items. Otherwise, an error occurs during the price query.</li>
      * </ol>
      * 
      * <b>summary</b> : 
@@ -3002,7 +3020,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li>Call QueryProductList to obtain the product code. For more information, see <a href="https://help.aliyun.com/document_detail/95984.html">Query product information</a>.</li>
      * <li>Call the DescribePricingModule operation to obtain the configuration parameters of the product. For more information, see <a href="https://help.aliyun.com/document_detail/96469.html">Query product module information</a>.</li>
      * <li>Call this operation to query the prices of subscription products based on the obtained product configuration parameters.</li>
-     * <li>Concatenate the Config parameter under ModuleList based on the config parameter returned by the DescribePricingModule operation. Do not omit any parameters. Otherwise, an error occurs during the price inquiry.</li>
+     * <li>Concatenate the Config parameter under ModuleList based on the config parameter returned by the DescribePricingModule operation. Do not omit any items. Otherwise, an error occurs during the price query.</li>
      * </ol>
      * 
      * <b>summary</b> : 
@@ -3088,7 +3106,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds or deletes permissions for an account linking relationship.</p>
+     * <p>Adds or deletes account linking permissions.</p>
      * 
      * @param request ModifyAccountRelationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3152,7 +3170,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds or deletes permissions for an account linking relationship.</p>
+     * <p>Adds or deletes account linking permissions.</p>
      * 
      * @param request ModifyAccountRelationRequest
      * @return ModifyAccountRelationResponse
@@ -3902,7 +3920,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries user voucher information.</p>
+     * <p>Queries the cash coupon information for a user.</p>
      * 
      * @param request QueryCashCouponsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3942,7 +3960,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries user voucher information.</p>
+     * <p>Queries the cash coupon information for a user.</p>
      * 
      * @param request QueryCashCouponsRequest
      * @return QueryCashCouponsResponse
@@ -4344,7 +4362,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the enterprise financial account information of an account that has primary-subsidiary relationship permissions.</p>
+     * <p>Queries the enterprise finance account information for accounts with master-member relationship permissions.</p>
      * 
      * @param request QueryFinancialAccountInfoRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4376,7 +4394,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the enterprise financial account information of an account that has primary-subsidiary relationship permissions.</p>
+     * <p>Queries the enterprise finance account information for accounts with master-member relationship permissions.</p>
      * 
      * @param request QueryFinancialAccountInfoRequest
      * @return QueryFinancialAccountInfoResponse
@@ -4552,7 +4570,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>This API is deprecated. Use the following APIs to retrieve the amortized cost: <code>DescribeInstanceAmortizedCostByAmortizationPeriod</code> - retrieves instance costs by amortization period; <code>DescribeProductAmortizedCostByAmortizationPeriod</code> - retrieves product costs by amortization period; <code>DescribeInstanceAmortizedCostByConsumePeriod</code> - retrieves instance costs by consume period; <code>DescribeProductAmortizedCostByConsumePeriod</code> - retrieves product costs by consume period.</p>
+     * <p>This API is no longer updated. To obtain the corresponding allocated costs, use the following APIs: DescribeInstanceAmortizedCostByAmortizationPeriod to query the monthly amortized cost of instances by amortization period, DescribeProductAmortizedCostByAmortizationPeriod to query the monthly amortized cost of products by amortization period, DescribeInstanceAmortizedCostByConsumePeriod to query the monthly amortized cost of instances by billing cycle, and DescribeProductAmortizedCostByConsumePeriod to query the monthly amortized cost of products by billing cycle.</p>
      * 
      * @param request QueryInstanceGaapCostRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4604,7 +4622,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>This API is deprecated. Use the following APIs to retrieve the amortized cost: <code>DescribeInstanceAmortizedCostByAmortizationPeriod</code> - retrieves instance costs by amortization period; <code>DescribeProductAmortizedCostByAmortizationPeriod</code> - retrieves product costs by amortization period; <code>DescribeInstanceAmortizedCostByConsumePeriod</code> - retrieves instance costs by consume period; <code>DescribeProductAmortizedCostByConsumePeriod</code> - retrieves product costs by consume period.</p>
+     * <p>This API is no longer updated. To obtain the corresponding allocated costs, use the following APIs: DescribeInstanceAmortizedCostByAmortizationPeriod to query the monthly amortized cost of instances by amortization period, DescribeProductAmortizedCostByAmortizationPeriod to query the monthly amortized cost of products by amortization period, DescribeInstanceAmortizedCostByConsumePeriod to query the monthly amortized cost of instances by billing cycle, and DescribeProductAmortizedCostByConsumePeriod to query the monthly amortized cost of products by billing cycle.</p>
      * 
      * @param request QueryInstanceGaapCostRequest
      * @return QueryInstanceGaapCostResponse
@@ -4660,7 +4678,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the orders of users or distribution customers. By default, this operation queries orders created within the last hour. To query orders over a longer period, specify the CreateTimeStart and CreateTimeEnd parameters.</p>
+     * <p>Queries the orders of users or reseller customers. By default, this operation queries orders created within the last hour. To query orders over a longer period, specify the CreateTimeStart and CreateTimeEnd parameters.</p>
      * 
      * @param request QueryOrdersRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4728,7 +4746,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the orders of users or distribution customers. By default, this operation queries orders created within the last hour. To query orders over a longer period, specify the CreateTimeStart and CreateTimeEnd parameters.</p>
+     * <p>Queries the orders of users or reseller customers. By default, this operation queries orders created within the last hour. To query orders over a longer period, specify the CreateTimeStart and CreateTimeEnd parameters.</p>
      * 
      * @param request QueryOrdersRequest
      * @return QueryOrdersResponse
@@ -4740,7 +4758,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the permissions for a master-member relationship based on the relationship ID.</p>
+     * <p>Queries the permissions of a master-member relationship based on the relationship ID.</p>
      * 
      * @param request QueryPermissionListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4772,7 +4790,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the permissions for a master-member relationship based on the relationship ID.</p>
+     * <p>Queries the permissions of a master-member relationship based on the relationship ID.</p>
      * 
      * @param request QueryPermissionListRequest
      * @return QueryPermissionListResponse
@@ -5006,7 +5024,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the redemption ticket information of a user.</p>
+     * <p>Queries the redemption voucher information of a user.</p>
      * 
      * @param request QueryRedeemRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5034,7 +5052,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the redemption ticket information of a user.</p>
+     * <p>Queries the redemption voucher information of a user.</p>
      * 
      * @param request QueryRedeemRequest
      * @return QueryRedeemResponse
@@ -5046,7 +5064,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of member accounts relationships for accounts with master-member relationship permissions.</p>
+     * <p>Queries the member accounts relationship list for accounts that have master-member relationship permissions.</p>
      * 
      * @param request QueryRelationListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5090,7 +5108,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of member accounts relationships for accounts with master-member relationship permissions.</p>
+     * <p>Queries the member accounts relationship list for accounts that have master-member relationship permissions.</p>
      * 
      * @param request QueryRelationListRequest
      * @return QueryRelationListResponse
@@ -5102,7 +5120,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the current available quota balance for a user in a consolidated billing scenario where a consumption quota is set.</p>
+     * <p>Queries the current available quota balance for a user whose consumption quota is configured in a consolidated billing scenario.</p>
      * 
      * @param request QueryResellerAvailableQuotaRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5138,7 +5156,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the current available quota balance for a user in a consolidated billing scenario where a consumption quota is set.</p>
+     * <p>Queries the current available quota balance for a user whose consumption quota is configured in a consolidated billing scenario.</p>
      * 
      * @param request QueryResellerAvailableQuotaRequest
      * @return QueryResellerAvailableQuotaResponse
@@ -5204,7 +5222,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the instances of a resource plan for a user. Only valid resource plans can be queried.</p>
+     * <p>Queries the instances of a resource plan for a user. Only valid resource plans are supported.</p>
      * 
      * @param request QueryResourcePackageInstancesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5260,7 +5278,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the instances of a resource plan for a user. Only valid resource plans can be queried.</p>
+     * <p>Queries the instances of a resource plan for a user. Only valid resource plans are supported.</p>
      * 
      * @param request QueryResourcePackageInstancesRequest
      * @return QueryResourcePackageInstancesResponse
@@ -5840,7 +5858,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Releases <strong>expired and stopped</strong> <strong>upfront</strong> instances. After an instance expires and stops, you can use this operation to release it in advance instead of waiting for the automatic release after the retention period. <strong>Release operations are irrevocable. Confirm that the instance data and underlying resources are no longer needed before you invoke this operation.</strong></p>
+     * <p>Releases <strong>expired and stopped</strong> <strong>upfront</strong> instances. After an instance expires and is stopped, you can use this operation to release it in advance instead of waiting for the system\&quot;s automatic release after the retention period. <strong>The release operation is irrevocable. Before you invoke this operation, confirm that the instance data and underlying resources are no longer needed.</strong></p>
      * 
      * <b>summary</b> : 
      * <p>Releases expired and stopped subscription instances.</p>
@@ -5883,7 +5901,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Releases <strong>expired and stopped</strong> <strong>upfront</strong> instances. After an instance expires and stops, you can use this operation to release it in advance instead of waiting for the automatic release after the retention period. <strong>Release operations are irrevocable. Confirm that the instance data and underlying resources are no longer needed before you invoke this operation.</strong></p>
+     * <p>Releases <strong>expired and stopped</strong> <strong>upfront</strong> instances. After an instance expires and is stopped, you can use this operation to release it in advance instead of waiting for the system\&quot;s automatic release after the retention period. <strong>The release operation is irrevocable. Before you invoke this operation, confirm that the instance data and underlying resources are no longer needed.</strong></p>
      * 
      * <b>summary</b> : 
      * <p>Releases expired and stopped subscription instances.</p>
@@ -5972,7 +5990,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Disassociates a RAM user from an Alibaba Cloud account.</p>
+     * <p>Dissociates a linked account from a main account.</p>
      * 
      * @param request RelieveAccountRelationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6020,7 +6038,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Disassociates a RAM user from an Alibaba Cloud account.</p>
+     * <p>Dissociates a linked account from a main account.</p>
      * 
      * @param request RelieveAccountRelationRequest
      * @return RelieveAccountRelationResponse
@@ -6100,7 +6118,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Renews a specified instance. This operation does not support renewing ECS, RDS, or Redis instances. To renew these instances, call the dedicated renewal API of the corresponding service.</p>
+     * <p>Renews the specified instance. This operation does not support renewing ECS, ApsaraDB RDS, or Redis instances. To renew instances of these services, use the dedicated renewal APIs for the corresponding products.</p>
      * 
      * @param request RenewInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6152,7 +6170,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Renews a specified instance. This operation does not support renewing ECS, RDS, or Redis instances. To renew these instances, call the dedicated renewal API of the corresponding service.</p>
+     * <p>Renews the specified instance. This operation does not support renewing ECS, ApsaraDB RDS, or Redis instances. To renew instances of these services, use the dedicated renewal APIs for the corresponding products.</p>
      * 
      * @param request RenewInstanceRequest
      * @return RenewInstanceResponse
@@ -6164,7 +6182,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Renews a specified resource plan instance.</p>
+     * <p>Renews a resource plan instance.</p>
      * 
      * @param request RenewResourcePackageRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6212,7 +6230,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Renews a specified resource plan instance.</p>
+     * <p>Renews a resource plan instance.</p>
      * 
      * @param request RenewResourcePackageRequest
      * @return RenewResourcePackageResponse
@@ -6344,10 +6362,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Configures low-balance alert rules for quotas.</p>
+     * <p>Sets the low-balance alert rule for quotas.</p>
      * 
      * <b>summary</b> : 
-     * <p>Configures low-balance alert rules for quotas.</p>
+     * <p>Sets the low-balance alert rule for quotas.</p>
      * 
      * @param request SetResellerUserAlarmThresholdRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6387,10 +6405,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Configures low-balance alert rules for quotas.</p>
+     * <p>Sets the low-balance alert rule for quotas.</p>
      * 
      * <b>summary</b> : 
-     * <p>Configures low-balance alert rules for quotas.</p>
+     * <p>Sets the low-balance alert rule for quotas.</p>
      * 
      * @param request SetResellerUserAlarmThresholdRequest
      * @return SetResellerUserAlarmThresholdResponse
@@ -6401,8 +6419,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Sets the quota limit for a user quota ledger.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Modify the quota ledger and consumption ledger.</p>
+     * <p>Creates user quota ledgers and quota consumption ledgers.</p>
      * 
      * @param request SetResellerUserQuotaRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6445,8 +6466,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Sets the quota limit for a user quota ledger.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Modify the quota ledger and consumption ledger.</p>
+     * <p>Creates user quota ledgers and quota consumption ledgers.</p>
      * 
      * @param request SetResellerUserQuotaRequest
      * @return SetResellerUserQuotaResponse
@@ -6458,7 +6482,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Sets the status of a reseller\&quot;s user account, such as frozen or hosted.</p>
+     * <p>Sets the trusteeship and freeze status based on the specified parameters.</p>
      * 
      * <b>summary</b> : 
      * <p>Enables or disables the SQL audit feature for users.</p>
@@ -6505,7 +6529,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Sets the status of a reseller\&quot;s user account, such as frozen or hosted.</p>
+     * <p>Sets the trusteeship and freeze status based on the specified parameters.</p>
      * 
      * <b>summary</b> : 
      * <p>Enables or disables the SQL audit feature for users.</p>
@@ -6934,7 +6958,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Upgrades a resource plan.</p>
+     * <p>Upgrades an instance of a resource plan. If the resource plan has already been upgraded in the current cycle, it cannot be upgraded again until the next cycle takes effect.</p>
      * 
      * @param request UpgradeResourcePackageRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6978,7 +7002,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Upgrades a resource plan.</p>
+     * <p>Upgrades an instance of a resource plan. If the resource plan has already been upgraded in the current cycle, it cannot be upgraded again until the next cycle takes effect.</p>
      * 
      * @param request UpgradeResourcePackageRequest
      * @return UpgradeResourcePackageResponse

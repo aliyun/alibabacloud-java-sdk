@@ -23,13 +23,13 @@ public class RelieveAccountRelationResponseBody extends TeaModel {
      * <p>The returned message.</p>
      * 
      * <strong>example:</strong>
-     * <p>返回消息</p>
+     * <p>The returned message</p>
      */
     @NameInMap("Message")
     public String message;
 
     /**
-     * <p>The unique ID of the request.</p>
+     * <p>The unique request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>request_id</p>
@@ -93,7 +93,7 @@ public class RelieveAccountRelationResponseBody extends TeaModel {
 
     public static class RelieveAccountRelationResponseBodyData extends TeaModel {
         /**
-         * <p>The ID of the host.</p>
+         * <p>hostid</p>
          * 
          * <strong>example:</strong>
          * <p>HostId</p>

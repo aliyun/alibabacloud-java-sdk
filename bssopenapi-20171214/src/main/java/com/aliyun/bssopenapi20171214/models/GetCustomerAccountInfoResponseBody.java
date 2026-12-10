@@ -38,7 +38,7 @@ public class GetCustomerAccountInfoResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call was successful. A value of true indicates that the call was completed. A value of false indicates that an error occurred.</p>
+     * <p>Indicates whether the request was successful. A value of true indicates that the request was successful. A value of false indicates that an error occurred.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -95,8 +95,8 @@ public class GetCustomerAccountInfoResponseBody extends TeaModel {
         /**
          * <p>The account type. Valid values:</p>
          * <ul>
-         * <li>1: enterprise account.</li>
-         * <li>0: individual account.</li>
+         * <li>1: Enterprise.</li>
+         * <li>0: Individual.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -106,18 +106,13 @@ public class GetCustomerAccountInfoResponseBody extends TeaModel {
         public String accountType;
 
         /**
-         * <p>The business type of the end user.</p>
-         * <p>Valid values:</p>
-         * <ol>
-         * <li><p>Freeze: The user is in a frozen state.</p>
-         * </li>
-         * <li><p>Thaw: The user is in a thawed state.</p>
-         * </li>
-         * <li><p>Trusteeship: The user is in a trusteeship state.</p>
-         * </li>
-         * <li><p>TrusteeshipCancel: The user is in a non-trusteeship state.</p>
-         * </li>
-         * </ol>
+         * <p>The business type of the end user. Valid values:</p>
+         * <ul>
+         * <li>Freeze: The user is frozen.</li>
+         * <li>Thaw: The user is unfrozen.</li>
+         * <li>Trusteeship: The user is hosted.</li>
+         * <li>TrusteeshipCancel: The user is not hosted.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>Freeze</p>
@@ -126,14 +121,11 @@ public class GetCustomerAccountInfoResponseBody extends TeaModel {
         public String creditLimitStatus;
 
         /**
-         * <p>The hosting status. This parameter is provided by the credit control system and indicates whether the instance is managed by Alibaba Cloud. If the instance is managed, Alibaba Cloud handles resource suspension/resumption due to overdue payments.</p>
-         * <p>Valid values:</p>
-         * <ol>
-         * <li><p>FREEZE: The user\&quot;s business is frozen.</p>
-         * </li>
-         * <li><p>TRUSTEESHIP: The user\&quot;s business is under trusteeship.</p>
-         * </li>
-         * </ol>
+         * <p>The hosting status. This status is provided by the credit control system and indicates whether the instance is managed by Alibaba Cloud. If the instance is hosted, Alibaba Cloud is responsible for stopping the instance due to overdue payment. Valid values:</p>
+         * <ul>
+         * <li>FREEZE: The user&quot;s service is frozen.</li>
+         * <li>TRUSTEESHIP: The user&quot;s service is hosted.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>FREEZE</p>

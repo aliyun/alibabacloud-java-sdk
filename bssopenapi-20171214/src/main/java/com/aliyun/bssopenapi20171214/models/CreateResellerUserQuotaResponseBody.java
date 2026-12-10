@@ -14,7 +14,7 @@ public class CreateResellerUserQuotaResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>Indicates whether the call is successful.</p>
+     * <p>Indicates whether the operation is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -41,7 +41,7 @@ public class CreateResellerUserQuotaResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call is successful. A value of true indicates that the call is completed. A value of false indicates that an error occurred during execution.</p>
+     * <p>A value of true indicates that the call is completed. A value of false indicates that an error occurred.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

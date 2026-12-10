@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetAccountRelationResponseBody extends TeaModel {
     /**
-     * <p>The request status code.</p>
+     * <p>The status code of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -96,13 +96,13 @@ public class GetAccountRelationResponseBody extends TeaModel {
          * <p>The UID of the child account.</p>
          * 
          * <strong>example:</strong>
-         * <p>Alibaba Cloud account UID of the child account</p>
+         * <p>1234567890123457</p>
          */
         @NameInMap("ChildUserId")
         public Long childUserId;
 
         /**
-         * <p>The end time of the account linking, in the YYYY-MM-DD format.</p>
+         * <p>The end time of the account linking. Format: YYYY-MM-DD.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-12-01</p>
@@ -111,7 +111,7 @@ public class GetAccountRelationResponseBody extends TeaModel {
         public Long endTime;
 
         /**
-         * <p>The update time of the account linking.</p>
+         * <p>The time when the account linking was updated.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-12-01</p>
@@ -123,7 +123,7 @@ public class GetAccountRelationResponseBody extends TeaModel {
          * <p>The account linking ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>Account linking ID</p>
+         * <p>123456789</p>
          */
         @NameInMap("Id")
         public Long id;
@@ -132,13 +132,13 @@ public class GetAccountRelationResponseBody extends TeaModel {
          * <p>The UID of the parent account.</p>
          * 
          * <strong>example:</strong>
-         * <p>Alibaba Cloud UID of the main account</p>
+         * <p>1234567890123456</p>
          */
         @NameInMap("ParentUserId")
         public Long parentUserId;
 
         /**
-         * <p>The start time of the account linking, in the YYYY-MM-DD format.</p>
+         * <p>The start time of the account linking. Format: YYYY-MM-DD.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-11-01</p>
@@ -147,25 +147,25 @@ public class GetAccountRelationResponseBody extends TeaModel {
         public Long startTime;
 
         /**
-         * <p>The account linking status. Valid values:</p>
+         * <p>The status of the account linking. Valid values:</p>
          * <ul>
-         * <li>RELATED: linked.</li>
-         * <li>CONFIRMING: pending confirmation from the other party.</li>
-         * <li>REJECTED: rejected by the other party.</li>
-         * <li>CONNECTION_CANCELED: application canceled by the child account.</li>
-         * <li>CONNECTION_MASTER_CANCEL: invitation canceled by the main account.</li>
-         * <li>CHANGE_CONFIRMING: pending confirmation for relationship change.</li>
-         * <li>INITIAL: initial status of a newly created linking.</li>
+         * <li>RELATED: The account linking is established.</li>
+         * <li>CONFIRMING: The account linking is pending confirmation from the other party.</li>
+         * <li>REJECTED: The account linking is rejected by the other party.</li>
+         * <li>CONNECTION_CANCELED: The application is canceled by the child account.</li>
+         * <li>CONNECTION_MASTER_CANCEL: The invitation is canceled by the parent account.</li>
+         * <li>CHANGE_CONFIRMING: The relationship change is pending confirmation.</li>
+         * <li>INITIAL: The account linking is in the initial state.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>RELATED: linked</p>
+         * <p>RELATED [Established]</p>
          */
         @NameInMap("Status")
         public String status;
 
         /**
-         * <p>The account linking type.</p>
+         * <p>The type of the account linking.</p>
          * 
          * <strong>example:</strong>
          * <p>enterprise_group</p>

@@ -6,18 +6,27 @@ import com.aliyun.tea.*;
 public class AttributeDetailDTO extends TeaModel {
     /**
      * <p>The property code.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>subscription_spec</p>
      */
     @NameInMap("Code")
     public String code;
 
     /**
      * <p>The default value.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>lite</p>
      */
     @NameInMap("DefaultValue")
     public String defaultValue;
 
     /**
      * <p>The property status.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Available</p>
      */
     @NameInMap("Status")
     public String status;
@@ -74,6 +83,9 @@ public class AttributeDetailDTO extends TeaModel {
 
         /**
          * <p>The property value, which corresponds to the identifyKey in the property value definition.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>lite</p>
          */
         @NameInMap("Value")
         public String value;

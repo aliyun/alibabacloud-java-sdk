@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SetResellerUserStatusResponseBody extends TeaModel {
     /**
-     * <p>The error code returned if the call fails. For more information, see the Error codes section.</p>
+     * <p>The error code returned if the call fails. For more information, see Error codes.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -23,7 +23,7 @@ public class SetResellerUserStatusResponseBody extends TeaModel {
     public Boolean data;
 
     /**
-     * <p>The message returned for the request.</p>
+     * <p>The additional information about the call result.</p>
      * 
      * <strong>example:</strong>
      * <p>Successful!</p>
@@ -32,7 +32,7 @@ public class SetResellerUserStatusResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>F5B803CF-94D8-43AF-ADB3-D819AAD30E27</p>
@@ -41,7 +41,7 @@ public class SetResellerUserStatusResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. <code>true</code>: success. <code>false</code>: an error occurred.</p>
+     * <p>A value of true indicates that the call was successful. A value of false indicates that an error occurred.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

@@ -14,7 +14,7 @@ public class QueryInstanceGaapCostResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The response data.</p>
+     * <p>The returned data.</p>
      */
     @NameInMap("Data")
     public QueryInstanceGaapCostResponseBodyData data;
@@ -38,7 +38,7 @@ public class QueryInstanceGaapCostResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -692,7 +692,7 @@ public class QueryInstanceGaapCostResponseBody extends TeaModel {
 
     public static class QueryInstanceGaapCostResponseBodyData extends TeaModel {
         /**
-         * <p>The ID of the host.</p>
+         * <p>The host ID.</p>
          * 
          * <strong>example:</strong>
          * <p>1.1.1.1</p>
@@ -700,9 +700,6 @@ public class QueryInstanceGaapCostResponseBody extends TeaModel {
         @NameInMap("HostId")
         public String hostId;
 
-        /**
-         * <p>A container for cost details.</p>
-         */
         @NameInMap("Modules")
         public QueryInstanceGaapCostResponseBodyDataModules modules;
 

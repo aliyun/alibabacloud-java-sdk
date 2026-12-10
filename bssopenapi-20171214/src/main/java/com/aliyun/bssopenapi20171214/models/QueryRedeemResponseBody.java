@@ -251,7 +251,7 @@ public class QueryRedeemResponseBody extends TeaModel {
         public QueryRedeemResponseBodyDataRedeem redeem;
 
         /**
-         * <p>The total number of entries.</p>
+         * <p>The total number of records.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

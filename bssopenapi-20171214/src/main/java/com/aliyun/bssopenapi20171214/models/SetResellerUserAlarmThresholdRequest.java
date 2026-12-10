@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class SetResellerUserAlarmThresholdRequest extends TeaModel {
     /**
-     * <p>The list of user alert rules for this alert type. If this parameter is not specified, no alert threshold is set.</p>
+     * <p>The list of user alert rules for this alert type. If you do not specify this parameter, no alert threshold is set.</p>
      * 
      * <strong>example:</strong>
-     * <p>[{\&quot;denominator\&quot;:100,\&quot;numerator\&quot;:30,\&quot;thresholdType\&quot;:1}]</p>
+     * <p>[{&quot;denominator&quot;:100,&quot;numerator&quot;:30,&quot;thresholdType&quot;:1}]</p>
      */
     @NameInMap("AlarmThresholds")
     public String alarmThresholds;

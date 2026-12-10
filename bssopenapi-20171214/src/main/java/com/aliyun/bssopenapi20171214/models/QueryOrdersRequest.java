@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueryOrdersRequest extends TeaModel {
     /**
-     * <p>The end time of the creation time range. By default, orders created within the last hour are queried. Specify the time in the ISO 8601 standard in the YYYY-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
+     * <p>The end of the time range during which orders were created. By default, orders created within the last hour are queried. Specify the time in the ISO 8601 standard in the YYYY-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2016-05-23T12:00:00Z</p>
@@ -14,7 +14,7 @@ public class QueryOrdersRequest extends TeaModel {
     public String createTimeEnd;
 
     /**
-     * <p>The start time of the creation time range. By default, orders created within the last hour are queried. Specify the time in the ISO 8601 standard in the YYYY-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
+     * <p>The start of the time range during which orders were created. By default, orders created within the last hour are queried. Specify the time in the ISO 8601 standard in the YYYY-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2016-05-23T13:00:00Z</p>
@@ -25,18 +25,18 @@ public class QueryOrdersRequest extends TeaModel {
     /**
      * <p>The order type. Valid values:</p>
      * <ul>
-     * <li>New: new purchase</li>
-     * <li>Renew: renewal</li>
-     * <li>Upgrade: upgrade</li>
-     * <li>TempUpgrade: temporary upgrade</li>
-     * <li>Downgrade: downgrade</li>
-     * <li>Refund: refund</li>
-     * <li>Convert: billing method conversion</li>
-     * <li>ResizeDisk: disk resizing</li>
-     * <li>CompensatoryRenew: compensatory renewal</li>
-     * <li>IncreaseUpgrade: bandwidth upgrade</li>
-     * <li>Exchange: exchange</li>
-     * <li>ChangeOperatingSystem: operating system replacement</li>
+     * <li>New: new purchase.</li>
+     * <li>Renew: renewal.</li>
+     * <li>Upgrade: upgrade.</li>
+     * <li>TempUpgrade: temporary upgrade.</li>
+     * <li>Downgrade: downgrade.</li>
+     * <li>Refund: refund.</li>
+     * <li>Convert: billing method change.</li>
+     * <li>ResizeDisk: disk resize.</li>
+     * <li>CompensatoryRenew: compensatory renewal.</li>
+     * <li>IncreaseUpgrade: bandwidth upgrade.</li>
+     * <li>Exchange: exchange.</li>
+     * <li>ChangeOperatingSystem: operating system change.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -69,9 +69,9 @@ public class QueryOrdersRequest extends TeaModel {
     /**
      * <p>The payment status. For non-refund orders, valid values:</p>
      * <ul>
-     * <li>Unpaid: unpaid</li>
-     * <li>Paid: paid</li>
-     * <li>Cancelled: canceled</li>
+     * <li>Unpaid: unpaid.</li>
+     * <li>Paid: paid.</li>
+     * <li>Cancelled: canceled.</li>
      * </ul>
      * <blockquote>
      * <p>For refund orders, this parameter can be set to NULL.</p>
@@ -104,8 +104,8 @@ public class QueryOrdersRequest extends TeaModel {
     /**
      * <p>The subscription type. Valid values:</p>
      * <ul>
-     * <li>Subscription: subscription</li>
-     * <li>PayAsYouGo: pay-as-you-go</li>
+     * <li>Subscription: subscription.</li>
+     * <li>PayAsYouGo: pay-as-you-go.</li>
      * </ul>
      * 
      * <strong>example:</strong>

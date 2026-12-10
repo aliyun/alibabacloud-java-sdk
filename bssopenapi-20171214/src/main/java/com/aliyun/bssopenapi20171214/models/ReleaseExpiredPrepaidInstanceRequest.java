@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ReleaseExpiredPrepaidInstanceRequest extends TeaModel {
     /**
-     * <p>The instance IDs. Separate multiple IDs with commas. You can specify up to 20 IDs.</p>
+     * <p>The instance IDs. Separate multiple IDs with commas (,). You can specify up to 20 IDs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

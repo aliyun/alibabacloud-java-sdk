@@ -38,7 +38,7 @@ public class QuerySavingsPlansDeductLogRequest extends TeaModel {
     public String instanceType;
 
     /**
-     * <p>The language of the response. Default value: ZH. Valid values: \<code>ZH\\</code>: Chinese. \<code>EN\\</code>: English.</p>
+     * <p>The language of the response. Default value: ZH. Valid values: `ZH`: Chinese. `EN`: English.</p>
      * 
      * <strong>example:</strong>
      * <p>ZH</p>

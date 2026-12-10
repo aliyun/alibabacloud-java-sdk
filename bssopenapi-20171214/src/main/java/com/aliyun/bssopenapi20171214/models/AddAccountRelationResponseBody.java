@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AddAccountRelationResponseBody extends TeaModel {
     /**
-     * <p>The status code returned.</p>
+     * <p>The status code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,22 +14,22 @@ public class AddAccountRelationResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The data returned.</p>
+     * <p>The data.</p>
      */
     @NameInMap("Data")
     public AddAccountRelationResponseBodyData data;
 
     /**
-     * <p>The message returned.</p>
+     * <p>The returned message.</p>
      * 
      * <strong>example:</strong>
-     * <p>Message returned</p>
+     * <p>Returned message</p>
      */
     @NameInMap("Message")
     public String message;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>Request ID</p>
@@ -93,7 +93,7 @@ public class AddAccountRelationResponseBody extends TeaModel {
 
     public static class AddAccountRelationResponseBodyData extends TeaModel {
         /**
-         * <p>The IP address of the request</p>
+         * <p>The source IP address of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>HostId</p>
@@ -102,10 +102,10 @@ public class AddAccountRelationResponseBody extends TeaModel {
         public String hostId;
 
         /**
-         * <p>The ID of the financial relationship.</p>
+         * <p>The ID of the account linking relationship.</p>
          * 
          * <strong>example:</strong>
-         * <p>RelationId</p>
+         * <p>123456789</p>
          */
         @NameInMap("RelationId")
         public Long relationId;

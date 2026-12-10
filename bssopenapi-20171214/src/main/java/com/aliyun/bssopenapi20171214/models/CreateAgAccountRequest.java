@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateAgAccountRequest extends TeaModel {
     /**
-     * <p>The attributes of the new account. To view the attributes, click Account Attributes in the top menu bar of the console to go to the <strong>Security Settings</strong> page.</p>
+     * <p>The attribute of the new account. To view the attribute, click Account Attribute in the top menu bar of the console to go to the <strong>Security Settings</strong> page.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class CreateAgAccountRequest extends TeaModel {
     public String accountAttr;
 
     /**
-     * <p>The name of the city in English.</p>
+     * <p>The city name in English.</p>
      * 
      * <strong>example:</strong>
      * <p>Beijing</p>
@@ -23,7 +23,7 @@ public class CreateAgAccountRequest extends TeaModel {
     public String cityName;
 
     /**
-     * <p>The name of the enterprise. The name must be the same as the enterprise name associated with the unified social credit code.</p>
+     * <p>The enterprise name, which corresponds to the unified social credit code.</p>
      * 
      * <strong>example:</strong>
      * <p>Alibaba Cloud Test Co., Ltd</p>
@@ -79,7 +79,7 @@ public class CreateAgAccountRequest extends TeaModel {
     public String postcode;
 
     /**
-     * <p>The name of the province. This parameter is optional.</p>
+     * <p>The province name. This parameter is optional.</p>
      * 
      * <strong>example:</strong>
      * <p>Beijing</p>
