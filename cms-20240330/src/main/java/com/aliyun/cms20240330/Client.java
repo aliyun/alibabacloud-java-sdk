@@ -891,6 +891,75 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Initiates a conversation.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates a conversation.</p>
+     * 
+     * @param request CreateChatRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateChatResponse
+     */
+    public CreateChatResponse createChatWithOptions(CreateChatRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.action)) {
+            body.put("action", request.action);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.digitalEmployeeName)) {
+            body.put("digitalEmployeeName", request.digitalEmployeeName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.messages)) {
+            body.put("messages", request.messages);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.threadId)) {
+            body.put("threadId", request.threadId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.variables)) {
+            body.put("variables", request.variables);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateChat"),
+            new TeaPair("version", "2024-03-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/chat"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateChatResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Initiates a conversation.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates a conversation.</p>
+     * 
+     * @param request CreateChatRequest
+     * @return CreateChatResponse
+     */
+    public CreateChatResponse createChat(CreateChatRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.createChatWithOptions(request, headers, runtime);
+    }
+
+    /**
      * <b>summary</b> : 
      * <p>Creates a cloud resource center.</p>
      * 
@@ -1566,6 +1635,75 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.createMaintainWindowWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Creates a managed OpenTelemetry Collector in a specified workspace, and configures the runtime version, native YAML, customer VPC private endpoint, and optional self-monitoring delivery.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates a managed OpenTelemetry Collector in a specified workspace, and configures the runtime version, native YAML, customer VPC private endpoint, and optional self-monitoring delivery.</p>
+     * 
+     * @param request CreateManagedCollectorRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateManagedCollectorResponse
+     */
+    public CreateManagedCollectorResponse createManagedCollectorWithOptions(String workspace, CreateManagedCollectorRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            body.put("clientToken", request.clientToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
+            body.put("dryRun", request.dryRun);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.name)) {
+            body.put("name", request.name);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.spec)) {
+            body.put("spec", request.spec);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.telemetry)) {
+            body.put("telemetry", request.telemetry);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateManagedCollector"),
+            new TeaPair("version", "2024-03-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/workspace/" + com.aliyun.openapiutil.Client.getEncodeParam(workspace) + "/managedcollector"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateManagedCollectorResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Creates a managed OpenTelemetry Collector in a specified workspace, and configures the runtime version, native YAML, customer VPC private endpoint, and optional self-monitoring delivery.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates a managed OpenTelemetry Collector in a specified workspace, and configures the runtime version, native YAML, customer VPC private endpoint, and optional self-monitoring delivery.</p>
+     * 
+     * @param request CreateManagedCollectorRequest
+     * @return CreateManagedCollectorResponse
+     */
+    public CreateManagedCollectorResponse createManagedCollector(String workspace, CreateManagedCollectorRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.createManagedCollectorWithOptions(workspace, request, headers, runtime);
     }
 
     /**
@@ -2654,6 +2792,59 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Deletes an integration based on the specified integration ID.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes an integration.</p>
+     * 
+     * @param request DeleteAlertEventIntegrationPolicyRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteAlertEventIntegrationPolicyResponse
+     */
+    public DeleteAlertEventIntegrationPolicyResponse deleteAlertEventIntegrationPolicyWithOptions(String alertEventIntegrationPolicyId, DeleteAlertEventIntegrationPolicyRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.workspace)) {
+            query.put("workspace", request.workspace);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteAlertEventIntegrationPolicy"),
+            new TeaPair("version", "2024-03-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/alertEventIntegrationPolicies/" + com.aliyun.openapiutil.Client.getEncodeParam(alertEventIntegrationPolicyId) + ""),
+            new TeaPair("method", "DELETE"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteAlertEventIntegrationPolicyResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Deletes an integration based on the specified integration ID.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes an integration.</p>
+     * 
+     * @param request DeleteAlertEventIntegrationPolicyRequest
+     * @return DeleteAlertEventIntegrationPolicyResponse
+     */
+    public DeleteAlertEventIntegrationPolicyResponse deleteAlertEventIntegrationPolicy(String alertEventIntegrationPolicyId, DeleteAlertEventIntegrationPolicyRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.deleteAlertEventIntegrationPolicyWithOptions(alertEventIntegrationPolicyId, request, headers, runtime);
+    }
+
+    /**
      * <b>summary</b> : 
      * <p>Deletes notification templates.</p>
      * 
@@ -3489,6 +3680,53 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.deleteMaintainWindowWithOptions(maintainWindowId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private endpoints of the instance.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private endpoints of the instance.</p>
+     * 
+     * @param request DeleteManagedCollectorRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteManagedCollectorResponse
+     */
+    public DeleteManagedCollectorResponse deleteManagedCollectorWithOptions(String workspace, String collectorId, DeleteManagedCollectorRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteManagedCollector"),
+            new TeaPair("version", "2024-03-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/workspace/" + com.aliyun.openapiutil.Client.getEncodeParam(workspace) + "/managedcollector/" + com.aliyun.openapiutil.Client.getEncodeParam(collectorId) + ""),
+            new TeaPair("method", "DELETE"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteManagedCollectorResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private endpoints of the instance.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private endpoints of the instance.</p>
+     * 
+     * @param request DeleteManagedCollectorRequest
+     * @return DeleteManagedCollectorResponse
+     */
+    public DeleteManagedCollectorResponse deleteManagedCollector(String workspace, String collectorId, DeleteManagedCollectorRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.deleteManagedCollectorWithOptions(workspace, collectorId, request, headers, runtime);
     }
 
     /**
@@ -5690,6 +5928,59 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>Retrieves a skill.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves the details of a skill.</p>
+     * 
+     * @param request GetDigitalEmployeeSkillRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetDigitalEmployeeSkillResponse
+     */
+    public GetDigitalEmployeeSkillResponse getDigitalEmployeeSkillWithOptions(String name, String skillName, GetDigitalEmployeeSkillRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.version)) {
+            query.put("version", request.version);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetDigitalEmployeeSkill"),
+            new TeaPair("version", "2024-03-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/digitalEmployee/" + com.aliyun.openapiutil.Client.getEncodeParam(name) + "/skill/" + com.aliyun.openapiutil.Client.getEncodeParam(skillName) + ""),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetDigitalEmployeeSkillResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Retrieves a skill.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves the details of a skill.</p>
+     * 
+     * @param request GetDigitalEmployeeSkillRequest
+     * @return GetDigitalEmployeeSkillResponse
+     */
+    public GetDigitalEmployeeSkillResponse getDigitalEmployeeSkill(String name, String skillName, GetDigitalEmployeeSkillRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getDigitalEmployeeSkillWithOptions(name, skillName, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary for each dimension. The original inspection text is not included in the profile sections.</p>
      * 
      * <b>summary</b> : 
@@ -5959,6 +6250,59 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Retrieves the details of a specified incident.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves the details of an incident.</p>
+     * 
+     * @param request GetIncidentRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetIncidentResponse
+     */
+    public GetIncidentResponse getIncidentWithOptions(String uuid, GetIncidentRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.workspace)) {
+            query.put("workspace", request.workspace);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetIncident"),
+            new TeaPair("version", "2024-03-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/incident/" + com.aliyun.openapiutil.Client.getEncodeParam(uuid) + "/get"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetIncidentResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Retrieves the details of a specified incident.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves the details of an incident.</p>
+     * 
+     * @param request GetIncidentRequest
+     * @return GetIncidentResponse
+     */
+    public GetIncidentResponse getIncident(String uuid, GetIncidentRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getIncidentWithOptions(uuid, request, headers, runtime);
+    }
+
+    /**
      * <b>summary</b> : 
      * <p>Queries Access Center policy information.</p>
      * 
@@ -6107,6 +6451,59 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.getMaintainWindowWithOptions(maintainWindowId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML.</p>
+     * 
+     * @param request GetManagedCollectorRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetManagedCollectorResponse
+     */
+    public GetManagedCollectorResponse getManagedCollectorWithOptions(String workspace, String collectorId, GetManagedCollectorRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.includeConfig)) {
+            query.put("includeConfig", request.includeConfig);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetManagedCollector"),
+            new TeaPair("version", "2024-03-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/workspace/" + com.aliyun.openapiutil.Client.getEncodeParam(workspace) + "/managedcollector/" + com.aliyun.openapiutil.Client.getEncodeParam(collectorId) + ""),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetManagedCollectorResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML.</p>
+     * 
+     * @param request GetManagedCollectorRequest
+     * @return GetManagedCollectorResponse
+     */
+    public GetManagedCollectorResponse getManagedCollector(String workspace, String collectorId, GetManagedCollectorRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getManagedCollectorWithOptions(workspace, collectorId, request, headers, runtime);
     }
 
     /**
@@ -7073,6 +7470,63 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>Retrieves session data.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves session data.</p>
+     * 
+     * @param request GetThreadDataRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetThreadDataResponse
+     */
+    public GetThreadDataResponse getThreadDataWithOptions(String name, String threadId, GetThreadDataRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("maxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("nextToken", request.nextToken);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetThreadData"),
+            new TeaPair("version", "2024-03-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/digitalEmployee/" + com.aliyun.openapiutil.Client.getEncodeParam(name) + "/thread/" + com.aliyun.openapiutil.Client.getEncodeParam(threadId) + "/data"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetThreadDataResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Retrieves session data.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves session data.</p>
+     * 
+     * @param request GetThreadDataRequest
+     * @return GetThreadDataResponse
+     */
+    public GetThreadDataResponse getThreadData(String name, String threadId, GetThreadDataRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getThreadDataWithOptions(name, threadId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Retrieves Umodel configuration information.</p>
      * 
      * <b>summary</b> : 
@@ -7541,6 +7995,87 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.listAlertActionsWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries a list of integrations.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Lists integrations.</p>
+     * 
+     * @param request ListAlertEventIntegrationPoliciesRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListAlertEventIntegrationPoliciesResponse
+     */
+    public ListAlertEventIntegrationPoliciesResponse listAlertEventIntegrationPoliciesWithOptions(ListAlertEventIntegrationPoliciesRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.alertEventIntegrationPolicyId)) {
+            query.put("alertEventIntegrationPolicyId", request.alertEventIntegrationPolicyId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.alertEventIntegrationPolicyName)) {
+            query.put("alertEventIntegrationPolicyName", request.alertEventIntegrationPolicyName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.direction)) {
+            query.put("direction", request.direction);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.enable)) {
+            query.put("enable", request.enable);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("maxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("nextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.orderBy)) {
+            query.put("orderBy", request.orderBy);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.workspace)) {
+            query.put("workspace", request.workspace);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListAlertEventIntegrationPolicies"),
+            new TeaPair("version", "2024-03-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/alertEventIntegrationPolicies"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListAlertEventIntegrationPoliciesResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries a list of integrations.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Lists integrations.</p>
+     * 
+     * @param request ListAlertEventIntegrationPoliciesRequest
+     * @return ListAlertEventIntegrationPoliciesResponse
+     */
+    public ListAlertEventIntegrationPoliciesResponse listAlertEventIntegrationPolicies(ListAlertEventIntegrationPoliciesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listAlertEventIntegrationPoliciesWithOptions(request, headers, runtime);
     }
 
     /**
@@ -8457,6 +8992,322 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>Lists skills.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Lists skills.</p>
+     * 
+     * @param request ListDigitalEmployeeSkillsRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListDigitalEmployeeSkillsResponse
+     */
+    public ListDigitalEmployeeSkillsResponse listDigitalEmployeeSkillsWithOptions(String name, ListDigitalEmployeeSkillsRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("maxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("nextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.skillName)) {
+            query.put("skillName", request.skillName);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListDigitalEmployeeSkills"),
+            new TeaPair("version", "2024-03-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/digitalEmployee/" + com.aliyun.openapiutil.Client.getEncodeParam(name) + "/skills"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListDigitalEmployeeSkillsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Lists skills.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Lists skills.</p>
+     * 
+     * @param request ListDigitalEmployeeSkillsRequest
+     * @return ListDigitalEmployeeSkillsResponse
+     */
+    public ListDigitalEmployeeSkillsResponse listDigitalEmployeeSkills(String name, ListDigitalEmployeeSkillsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listDigitalEmployeeSkillsWithOptions(name, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the list of event tag cache keys.</p>
+     * 
+     * @param request ListEventLabelCacheKeysRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListEventLabelCacheKeysResponse
+     */
+    public ListEventLabelCacheKeysResponse listEventLabelCacheKeysWithOptions(ListEventLabelCacheKeysRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.key)) {
+            query.put("key", request.key);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("maxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.workspace)) {
+            query.put("workspace", request.workspace);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListEventLabelCacheKeys"),
+            new TeaPair("version", "2024-03-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/label/keys"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListEventLabelCacheKeysResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the list of event tag cache keys.</p>
+     * 
+     * @param request ListEventLabelCacheKeysRequest
+     * @return ListEventLabelCacheKeysResponse
+     */
+    public ListEventLabelCacheKeysResponse listEventLabelCacheKeys(ListEventLabelCacheKeysRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listEventLabelCacheKeysWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the list of cached event tag values.</p>
+     * 
+     * @param request ListEventLabelCacheValuesRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListEventLabelCacheValuesResponse
+     */
+    public ListEventLabelCacheValuesResponse listEventLabelCacheValuesWithOptions(ListEventLabelCacheValuesRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.key)) {
+            query.put("key", request.key);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("maxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.value)) {
+            query.put("value", request.value);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.workspace)) {
+            query.put("workspace", request.workspace);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListEventLabelCacheValues"),
+            new TeaPair("version", "2024-03-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/label/values"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListEventLabelCacheValuesResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the list of cached event tag values.</p>
+     * 
+     * @param request ListEventLabelCacheValuesRequest
+     * @return ListEventLabelCacheValuesResponse
+     */
+    public ListEventLabelCacheValuesResponse listEventLabelCacheValues(ListEventLabelCacheValuesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listEventLabelCacheValuesWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the incident list.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the incident list.</p>
+     * 
+     * @param request ListIncidentsRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListIncidentsResponse
+     */
+    public ListIncidentsResponse listIncidentsWithOptions(ListIncidentsRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.arrayIndex)) {
+            query.put("arrayIndex", request.arrayIndex);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.endTime)) {
+            query.put("endTime", request.endTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("maxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("nextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.operator)) {
+            query.put("operator", request.operator);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.owner)) {
+            query.put("owner", request.owner);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.participant)) {
+            query.put("participant", request.participant);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.planId)) {
+            query.put("planId", request.planId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.relatedIncidentUuid)) {
+            query.put("relatedIncidentUuid", request.relatedIncidentUuid);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDomain)) {
+            query.put("resourceDomain", request.resourceDomain);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceEntityId)) {
+            query.put("resourceEntityId", request.resourceEntityId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceEntityType)) {
+            query.put("resourceEntityType", request.resourceEntityType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceProps)) {
+            query.put("resourceProps", request.resourceProps);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceTags)) {
+            query.put("resourceTags", request.resourceTags);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.rootCauseCategory)) {
+            query.put("rootCauseCategory", request.rootCauseCategory);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.severity)) {
+            query.put("severity", request.severity);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.solution)) {
+            query.put("solution", request.solution);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.startTime)) {
+            query.put("startTime", request.startTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.state)) {
+            query.put("state", request.state);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tags)) {
+            query.put("tags", request.tags);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.textIndex)) {
+            query.put("textIndex", request.textIndex);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.title)) {
+            query.put("title", request.title);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.workspace)) {
+            query.put("workspace", request.workspace);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListIncidents"),
+            new TeaPair("version", "2024-03-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/incident"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListIncidentsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the incident list.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the incident list.</p>
+     * 
+     * @param request ListIncidentsRequest
+     * @return ListIncidentsResponse
+     */
+    public ListIncidentsResponse listIncidents(ListIncidentsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listIncidentsWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Queries the list of integrations.</p>
      * 
      * <b>summary</b> : 
@@ -9054,6 +9905,132 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.listMaintainWindowsWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Performs a paging query for the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Performs a paging query for the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region.</p>
+     * 
+     * @param request ListManagedCollectorRuntimeVersionsRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListManagedCollectorRuntimeVersionsResponse
+     */
+    public ListManagedCollectorRuntimeVersionsResponse listManagedCollectorRuntimeVersionsWithOptions(String workspace, ListManagedCollectorRuntimeVersionsRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("maxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("nextToken", request.nextToken);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListManagedCollectorRuntimeVersions"),
+            new TeaPair("version", "2024-03-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/workspace/" + com.aliyun.openapiutil.Client.getEncodeParam(workspace) + "/managedcollector/runtime/versions"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListManagedCollectorRuntimeVersionsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Performs a paging query for the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Performs a paging query for the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region.</p>
+     * 
+     * @param request ListManagedCollectorRuntimeVersionsRequest
+     * @return ListManagedCollectorRuntimeVersionsResponse
+     */
+    public ListManagedCollectorRuntimeVersionsResponse listManagedCollectorRuntimeVersions(String workspace, ListManagedCollectorRuntimeVersionsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listManagedCollectorRuntimeVersionsWithOptions(workspace, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Performs a paging query of managed Collector instances in a specified workspace. Supports filtering by name, VPC, and status.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Performs a paging query of managed Collector instances in a specified workspace, and supports filtering by name, VPC, and status.</p>
+     * 
+     * @param request ListManagedCollectorsRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListManagedCollectorsResponse
+     */
+    public ListManagedCollectorsResponse listManagedCollectorsWithOptions(String workspace, ListManagedCollectorsRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("maxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.name)) {
+            query.put("name", request.name);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("nextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.status)) {
+            query.put("status", request.status);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.vpcId)) {
+            query.put("vpcId", request.vpcId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListManagedCollectors"),
+            new TeaPair("version", "2024-03-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/workspace/" + com.aliyun.openapiutil.Client.getEncodeParam(workspace) + "/managedcollector"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListManagedCollectorsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Performs a paging query of managed Collector instances in a specified workspace. Supports filtering by name, VPC, and status.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Performs a paging query of managed Collector instances in a specified workspace, and supports filtering by name, VPC, and status.</p>
+     * 
+     * @param request ListManagedCollectorsRequest
+     * @return ListManagedCollectorsResponse
+     */
+    public ListManagedCollectorsResponse listManagedCollectors(String workspace, ListManagedCollectorsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listManagedCollectorsWithOptions(workspace, request, headers, runtime);
     }
 
     /**
@@ -10048,6 +11025,81 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Queries event transformers.</p>
+     * 
+     * @param request ListTransformersRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListTransformersResponse
+     */
+    public ListTransformersResponse listTransformersWithOptions(ListTransformersRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.direction)) {
+            query.put("direction", request.direction);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.enable)) {
+            query.put("enable", request.enable);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("maxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("nextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.orderBy)) {
+            query.put("orderBy", request.orderBy);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.transformerId)) {
+            query.put("transformerId", request.transformerId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.transformerName)) {
+            query.put("transformerName", request.transformerName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.workspace)) {
+            query.put("workspace", request.workspace);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListTransformers"),
+            new TeaPair("version", "2024-03-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/transformers"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListTransformersResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries event transformers.</p>
+     * 
+     * @param request ListTransformersRequest
+     * @return ListTransformersResponse
+     */
+    public ListTransformersResponse listTransformers(ListTransformersRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listTransformersWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Queries the delivery history of alert notifications in a specified workspace by using paging. You can filter the results by notification channel, alert severity, subscription, alert rule, recipient, delivery result, and time range.</p>
      * 
      * @param request ListUserNotifyHistoriesRequest
@@ -10794,6 +11846,67 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.reflectEntityPortraitWithOptions(workspace, entityType, entityId, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Renders CloudMonitor 2.0 alert metrics.</p>
+     * 
+     * @param tmpReq RenderAlertMetricRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return RenderAlertMetricResponse
+     */
+    public RenderAlertMetricResponse renderAlertMetricWithOptions(String alertMetricId, RenderAlertMetricRequest tmpReq, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        RenderAlertMetricShrinkRequest request = new RenderAlertMetricShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.filterValues)) {
+            request.filterValuesShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.filterValues, "filterValues", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.paramValues)) {
+            request.paramValuesShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.paramValues, "paramValues", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.filterValuesShrink)) {
+            query.put("filterValues", request.filterValuesShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.paramValuesShrink)) {
+            query.put("paramValues", request.paramValuesShrink);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "RenderAlertMetric"),
+            new TeaPair("version", "2024-03-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/alertMetrics/" + com.aliyun.openapiutil.Client.getEncodeParam(alertMetricId) + "/render"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new RenderAlertMetricResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Renders CloudMonitor 2.0 alert metrics.</p>
+     * 
+     * @param request RenderAlertMetricRequest
+     * @return RenderAlertMetricResponse
+     */
+    public RenderAlertMetricResponse renderAlertMetric(String alertMetricId, RenderAlertMetricRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.renderAlertMetricWithOptions(alertMetricId, request, headers, runtime);
     }
 
     /**
@@ -12237,6 +13350,91 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.updateMaintainWindowWithOptions(maintainWindowId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>修改指定实例的原生 YAML、开源版本、OTLP 接收协议、TLS 凭证引用或客户自监控投递配置，也可请求恢复上一版运行配置。</p>
+     * 
+     * <b>summary</b> : 
+     * <p>修改托管 Collector 实例</p>
+     * 
+     * @param request UpdateManagedCollectorRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateManagedCollectorResponse
+     */
+    public UpdateManagedCollectorResponse updateManagedCollectorWithOptions(String workspace, String collectorId, UpdateManagedCollectorRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            body.put("clientToken", request.clientToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.collectorVersion)) {
+            body.put("collectorVersion", request.collectorVersion);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.configYaml)) {
+            body.put("configYaml", request.configYaml);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
+            body.put("dryRun", request.dryRun);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.expectedVersion)) {
+            body.put("expectedVersion", request.expectedVersion);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.protocols)) {
+            body.put("protocols", request.protocols);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.restorePrevious)) {
+            body.put("restorePrevious", request.restorePrevious);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.telemetry)) {
+            body.put("telemetry", request.telemetry);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tlsSecretRef)) {
+            body.put("tlsSecretRef", request.tlsSecretRef);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateManagedCollector"),
+            new TeaPair("version", "2024-03-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/workspace/" + com.aliyun.openapiutil.Client.getEncodeParam(workspace) + "/managedcollector/" + com.aliyun.openapiutil.Client.getEncodeParam(collectorId) + ""),
+            new TeaPair("method", "PUT"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateManagedCollectorResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>修改指定实例的原生 YAML、开源版本、OTLP 接收协议、TLS 凭证引用或客户自监控投递配置，也可请求恢复上一版运行配置。</p>
+     * 
+     * <b>summary</b> : 
+     * <p>修改托管 Collector 实例</p>
+     * 
+     * @param request UpdateManagedCollectorRequest
+     * @return UpdateManagedCollectorResponse
+     */
+    public UpdateManagedCollectorResponse updateManagedCollector(String workspace, String collectorId, UpdateManagedCollectorRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.updateManagedCollectorWithOptions(workspace, collectorId, request, headers, runtime);
     }
 
     /**
