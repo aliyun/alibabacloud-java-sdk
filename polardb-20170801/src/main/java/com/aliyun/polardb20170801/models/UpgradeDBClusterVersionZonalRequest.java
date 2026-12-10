@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpgradeDBClusterVersionZonalRequest extends TeaModel {
     /**
-     * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value on the client side. The value must be unique across different requests and is case-sensitive. It can contain up to 64 ASCII characters.</p>
+     * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, and ensure that the value is unique across different requests. The value is case-sensitive and can be up to 64 ASCII characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>6000170000591aed949d0f54a343f1a4233c1e7d1c5c******</p>
@@ -14,7 +14,7 @@ public class UpgradeDBClusterVersionZonalRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The ID of the PolarDB on ENS cluster. Only cluster IDs returned by the DescribeDBClustersZonal operation are supported. Before you call this operation, you must create an edge cluster by using ENS infrastructure. Standard PolarDB cluster IDs are not supported. Note: Only edge cluster IDs returned by DescribeDBClustersZonal are accepted, and the edge cluster must be created based on ENS.</p>
+     * <p>The ID of the PolarDB on ENS cluster. Only cluster IDs returned by the DescribeDBClustersZonal operation are supported. Before you call this operation, you must create an edge cluster by using Edge Node Service (ENS) infrastructure. Regular PolarDB cluster IDs are not supported. Note: Only edge cluster IDs returned by DescribeDBClustersZonal are accepted, and the edge cluster must be created based on ENS.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -26,9 +26,9 @@ public class UpgradeDBClusterVersionZonalRequest extends TeaModel {
     /**
      * <p>Specifies whether to immediately execute or schedule the kernel version upgrade. Valid values:</p>
      * <ul>
-     * <li><p><strong>false</strong> (default): Scheduled execution.</p>
+     * <li><p><strong>false</strong> (default): The upgrade is scheduled.</p>
      * </li>
-     * <li><p><strong>true</strong>: Immediate execution.</p>
+     * <li><p><strong>true</strong>: The upgrade is immediately executed.</p>
      * </li>
      * </ul>
      * <blockquote>
@@ -48,7 +48,7 @@ public class UpgradeDBClusterVersionZonalRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The latest time to start the scheduled task. The time must be in the <code>YYYY-MM-DDThh:mm:ssZ</code> format. The time must be in UTC.</p>
+     * <p>The latest time to start the scheduled task. Specify the time in the <code>YYYY-MM-DDThh:mm:ssZ</code> format. The time must be in UTC.</p>
      * <blockquote>
      * <ul>
      * <li>The latest time must be at least 30 minutes later than the start time.</li>
@@ -63,13 +63,15 @@ public class UpgradeDBClusterVersionZonalRequest extends TeaModel {
     public String plannedEndTime;
 
     /**
-     * <p>The earliest time to start the scheduled Milvus version upgrade task. The time must be in the <code>YYYY-MM-DDThh:mm:ssZ</code> format. The time must be in UTC.</p>
+     * <p>The earliest time to start the scheduled kernel version upgrade task. Specify the time in the <code>YYYY-MM-DDThh:mm:ssZ</code> format. The time must be in UTC.</p>
      * <blockquote>
      * <ul>
      * <li>The start time must be within the next 24 hours. For example, if the current time is <code>2021-01-14T09:00:00Z</code>, the allowed start time ranges from <code>2021-01-14T09:00:00Z</code> to <code>2021-01-15T09:00:00Z</code>.</li>
-     * <li>If you leave this parameter empty, the Milvus version upgrade task is immediately executed by default.</li>
      * </ul>
      * </blockquote>
+     * <ul>
+     * <li>If you leave this parameter empty, the upgrade task is immediately executed by default.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>2022-04-28T14:00:00Z</p>
@@ -121,7 +123,7 @@ public class UpgradeDBClusterVersionZonalRequest extends TeaModel {
      * <ul>
      * <li><p><strong>HOT</strong>: Hot upgrade.</p>
      * </li>
-     * <li><p><strong>COLD</strong>: Cold upgrade. Only PolarDB for MySQL 8.0 Cluster Edition supports this upgrade method.</p>
+     * <li><p><strong>COLD</strong>: Cold upgrade. Currently, only PolarDB for MySQL 8.0 Cluster Edition supports this upgrade method.</p>
      * </li>
      * </ul>
      * 
@@ -134,11 +136,11 @@ public class UpgradeDBClusterVersionZonalRequest extends TeaModel {
     /**
      * <p>The upgrade type. Valid values:</p>
      * <ul>
-     * <li><p><strong>PROXY</strong>: Upgrades only PolarProxy.</p>
+     * <li><p><strong>PROXY</strong>: Only PolarProxy is upgraded.</p>
      * </li>
-     * <li><p><strong>DB</strong>: Upgrades only the database engine.</p>
+     * <li><p><strong>DB</strong>: Only the database engine is upgraded.</p>
      * </li>
-     * <li><p><strong>ALL</strong> (default): Upgrades both PolarProxy and the database engine.</p>
+     * <li><p><strong>ALL</strong> (default): Both PolarProxy and the database engine are upgraded.</p>
      * </li>
      * </ul>
      * 

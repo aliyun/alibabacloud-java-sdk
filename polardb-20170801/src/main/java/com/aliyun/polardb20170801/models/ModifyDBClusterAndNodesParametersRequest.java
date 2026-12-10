@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyDBClusterAndNodesParametersRequest extends TeaModel {
     /**
-     * <p>Specifies whether to clear binary logs. This parameter takes effect only when binary logs are disabled.</p>
+     * <p>Specifies whether to clear binlogs. This parameter takes effect only when binlogs are disabled.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -14,7 +14,7 @@ public class ModifyDBClusterAndNodesParametersRequest extends TeaModel {
     public Boolean clearBinlog;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and is case-sensitive. The token can be up to 64 characters in length.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>123e4567-e89b-12d3-a456-426655440000</p>
@@ -23,7 +23,7 @@ public class ModifyDBClusterAndNodesParametersRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The cluster ID. The DBClusterStatus of the target cluster must be Running. You can call the DescribeDBClusters operation to verify the status.</p>
+     * <p>The cluster ID. The DBClusterStatus of the target cluster must be Running. You can call the DescribeDBClusters operation to check the current status. Prerequisite: The DBClusterStatus of the cluster must be Running. You can call the DescribeDBClusters operation to verify the status.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -45,21 +45,17 @@ public class ModifyDBClusterAndNodesParametersRequest extends TeaModel {
     public String DBNodeIds;
 
     /**
-     * <p>Specifies whether to perform a dry run. Valid values:</p>
-     * <ul>
-     * <li><strong>true</strong>: performs a dry run only. The system checks the request without making actual changes. If the dry run succeeds, the DryRunOperation error code is returned. If the dry run fails, an error code is returned.</li>
-     * <li><strong>false</strong>: performs actual operations. This is the default value.</li>
-     * </ul>
+     * <p>Specifies whether to perform only a dry run. Valid values: true and false (default). If you set this parameter to true, a dry run is performed to check your permissions and whether the request parameters, target cluster, and specified nodes belong to the cluster. If the dry run succeeds, the DryRunOperation error code is returned, and no actual resource changes or tasks are performed. If the dry run fails, a corresponding error code such as InvalidParameters.Format is returned. For example, if DryRun is set to true and the checks succeed, Code=DryRunOperation is returned. If the checks fail, Code=InvalidParameters.Format is returned. A dry run does not cover all quota, dependency, or conflict checks in the actual execution phase. Passing the dry run does not guarantee the success of the subsequent actual execution. If you set this parameter to false, the request is executed normally.</p>
      */
     @NameInMap("DryRun")
     public Boolean dryRun;
 
     /**
-     * <p>Specifies whether to execute the parameter modification and cluster restart immediately or at a scheduled time. Valid values:</p>
+     * <p>Specifies whether to execute the parameter modification and cluster restart immediately or on a schedule. Valid values:</p>
      * <ul>
-     * <li><p><strong>false</strong>: executes the task at a scheduled time. This is the default value.</p>
+     * <li><p><strong>false</strong> (default): Executes the task on a schedule.</p>
      * </li>
-     * <li><p><strong>true</strong>: executes the task immediately.</p>
+     * <li><p><strong>true</strong>: Executes the task immediately.</p>
      * </li>
      * </ul>
      * 
@@ -94,11 +90,11 @@ public class ModifyDBClusterAndNodesParametersRequest extends TeaModel {
     public String parameters;
 
     /**
-     * <p>The latest time to start the scheduled task. The time follows the ISO 8601 standard in the <code>YYYY-MM-DDThh:mm:ssZ</code> format. The time must be in UTC.</p>
+     * <p>The latest time to start executing the target scheduled task. The format is <code>YYYY-MM-DDThh:mm:ssZ</code> (UTC).</p>
      * <blockquote>
      * <ul>
-     * <li>The latest time must be at least 30 minutes later than the earliest start time.</li>
-     * <li>If PlannedStartTime is specified but this parameter is left empty, the latest start time defaults to 30 minutes after the earliest start time. For example, if PlannedStartTime is set to <code>2021-01-14T09:00:00Z</code> and this parameter is left empty, the task starts no later than <code>2021-01-14T09:30:00Z</code>.</li>
+     * <li>The latest time must be at least 30 minutes later than the start time.</li>
+     * <li>If <code>PlannedStartTime</code> is set but this parameter is not specified, the latest execution time defaults to 30 minutes after the start time. For example, if <code>PlannedStartTime</code> is set to <code>2021-01-14T09:00:00Z</code> and this parameter is left empty, the task will start no later than <code>2021-01-14T09:30:00Z</code>.</li>
      * </ul>
      * </blockquote>
      * 
@@ -109,7 +105,7 @@ public class ModifyDBClusterAndNodesParametersRequest extends TeaModel {
     public String plannedEndTime;
 
     /**
-     * <p>The earliest time to start the scheduled task. The time follows the ISO 8601 standard in the <code>YYYY-MM-DDThh:mm:ssZ</code> format. The time must be in UTC.</p>
+     * <p>The earliest time to start executing the scheduled task within the target time period. The format is <code>YYYY-MM-DDThh:mm:ssZ</code> (UTC).</p>
      * <blockquote>
      * <ul>
      * <li>The start time must be within the next 24 hours. For example, if the current time is <code>2021-01-14T09:00:00Z</code>, the allowed start time ranges from <code>2021-01-14T09:00:00Z</code> to <code>2021-01-15T09:00:00Z</code>.</li>

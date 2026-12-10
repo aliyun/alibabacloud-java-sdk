@@ -36,9 +36,9 @@ public class ModifyDBClusterRequest extends TeaModel {
     public String DBClusterId;
 
     /**
-     * <p>The list of instance names of the nodes to be drilled.</p>
+     * <p>The list of drill node instance names.</p>
      * <blockquote>
-     * <p>A node-level drill supports only a single node. For a zone-level drill, you can leave this parameter empty or pass all nodes.</p>
+     * <p>Node dimension drills support only a single node. For zone dimension drills, you can omit this parameter or pass all nodes.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -50,8 +50,8 @@ public class ModifyDBClusterRequest extends TeaModel {
     /**
      * <p>The cross-zone data replication mode of the cluster. Valid values:</p>
      * <ul>
-     * <li><strong>AsyncSync</strong>: Asynchronous replication.</li>
-     * <li><strong>SemiSync</strong>: Semi-synchronous replication.</li>
+     * <li><strong>AsyncSync</strong>: asynchronous replication.</li>
+     * <li><strong>SemiSync</strong>: semi-synchronous replication.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -63,7 +63,7 @@ public class ModifyDBClusterRequest extends TeaModel {
     /**
      * <p>The fault injection method. Valid values:</p>
      * <ul>
-     * <li>0: instance fault injection based on <code>Crash SQL</code>.</li>
+     * <li>0: instance fault injection based on Crash SQL.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -75,11 +75,11 @@ public class ModifyDBClusterRequest extends TeaModel {
     /**
      * <p>The fault drill dimension of the cluster. Valid values:</p>
      * <ul>
-     * <li><code>0</code> or <code>FaultInjection</code>: fault drill at the primary zone level.</li>
-     * <li><code>1</code>: fault drill at the node level.<blockquote>
+     * <li>0 or FaultInjection: primary zone dimension fault drill.</li>
+     * <li>1: node dimension fault drill.<blockquote>
      * <ul>
-     * <li>In the <strong>fault drill at the primary zone level</strong> scenario, all compute nodes in the primary zone become unavailable, and the disaster recovery switchover in this scenario is lossy.</li>
-     * <li>In the <strong>fault drill at the node level</strong> scenario, only a single compute node can be drilled. You can pass the desired compute node name through <code>DBNodeCrashList</code>.</li>
+     * <li>In the <strong>primary zone dimension fault drill</strong> scenario, all compute nodes in the primary zone become unavailable, and the disaster recovery switchover in this scenario is lossy.</li>
+     * <li>In the <strong>node dimension fault drill</strong> scenario, only a single compute node can be drilled. Pass the desired compute node name through DBNodeCrashList.</li>
      * </ul>
      * </blockquote>
      * </li>
@@ -94,8 +94,8 @@ public class ModifyDBClusterRequest extends TeaModel {
     /**
      * <p>The automatic IMCI-based query acceleration feature. Valid values:</p>
      * <ul>
-     * <li><code>ON</code>: Enables the feature.</li>
-     * <li><code>OFF</code>: Disables the feature.</li>
+     * <li><code>ON</code>: enables the feature.</li>
+     * <li><code>OFF</code>: disables the feature.</li>
      * </ul>
      * <blockquote>
      * <ul>
@@ -134,8 +134,8 @@ public class ModifyDBClusterRequest extends TeaModel {
     /**
      * <p>The cross-zone automatic switchover mode of the cluster. Valid values:</p>
      * <ul>
-     * <li><strong>ON</strong>: Enables cross-zone automatic switchover.</li>
-     * <li><strong>OFF</strong>: Disables cross-zone automatic switchover.</li>
+     * <li><strong>ON</strong>: enables cross-zone automatic switchover.</li>
+     * <li><strong>OFF</strong>: disables cross-zone automatic switchover.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -145,10 +145,10 @@ public class ModifyDBClusterRequest extends TeaModel {
     public String standbyHAMode;
 
     /**
-     * <p>Specifies whether to enable automatic storage scaling for a Standard Edition cluster. Valid values:</p>
+     * <p>Specifies whether to enable automatic storage scaling for Standard Edition clusters. Valid values:</p>
      * <ul>
-     * <li>Enable: Enables automatic storage scaling.</li>
-     * <li>Disable: Disables automatic storage scaling.</li>
+     * <li>Enable: enables automatic storage scaling.</li>
+     * <li>Disable: disables automatic storage scaling.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -158,9 +158,9 @@ public class ModifyDBClusterRequest extends TeaModel {
     public String storageAutoScale;
 
     /**
-     * <p>The upper limit for automatic storage scaling of a Standard Edition cluster. Unit: GB.</p>
+     * <p>The upper limit for automatic storage scaling of Standard Edition clusters. Unit: GB.</p>
      * <blockquote>
-     * <p>The maximum value is 32,000.</p>
+     * <p>The maximum value is 32000.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -171,9 +171,9 @@ public class ModifyDBClusterRequest extends TeaModel {
 
     /**
      * <p>The JSON string of the target database and table information to be restored. The values of the database and table information are all of the string type.
-     * Example: <code>[    {        &quot;tables&quot;:[            {                &quot;name&quot;:&quot;testtb&quot;,                &quot;type&quot;:&quot;table&quot;,                &quot;newname&quot;:&quot;testtb_restore&quot;            }        ],        &quot;name&quot;:&quot;testdb&quot;,        &quot;type&quot;:&quot;db&quot;,        &quot;newname&quot;:&quot;testdb_restore&quot;    } ]</code>.</p>
+     * For example, <code>[    {        &quot;tables&quot;:[            {                &quot;name&quot;:&quot;testtb&quot;,                &quot;type&quot;:&quot;table&quot;,                &quot;newname&quot;:&quot;testtb_restore&quot;            }        ],        &quot;name&quot;:&quot;testdb&quot;,        &quot;type&quot;:&quot;db&quot;,        &quot;newname&quot;:&quot;testdb_restore&quot;    } ]</code>.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/194770.html">DescribeMetaList</a> operation to query the details of the database and table names that support restoration, and fill the supported database and table information into the corresponding positions in the preceding example.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/194770.html">DescribeMetaList</a> operation to query the details of the databases and tables that support restoration, and fill in the supported database and table information in the corresponding positions in the preceding example.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

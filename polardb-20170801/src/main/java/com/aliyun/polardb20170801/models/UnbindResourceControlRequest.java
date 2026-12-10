@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UnbindResourceControlRequest extends TeaModel {
     /**
-     * <p>The PolarDB cluster ID.</p>
+     * <p>The ID of the PolarDB cluster.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,9 +15,9 @@ public class UnbindResourceControlRequest extends TeaModel {
     public String DBClusterId;
 
     /**
-     * <p>The region ID of the PolarDB cluster.</p>
+     * <p>The ID of the region where the PolarDB cluster is deployed.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/98041.html">DescribeRegions</a> operation to query region IDs.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/98041.html">DescribeRegions</a> operation to view region details.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -27,7 +27,7 @@ public class UnbindResourceControlRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The name of the resource control rule. The name must be 1 to 63 ASCII bytes in length, start with a letter, and can contain only letters, digits, and underscores.</p>
+     * <p>The name of the resource control rule. The name must be 1 to 63 ASCII characters in length, start with a letter, and contain only letters, digits, and underscores.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -37,7 +37,7 @@ public class UnbindResourceControlRequest extends TeaModel {
     public String resourceControlName;
 
     /**
-     * <p>The type of the target to unbind. Valid values: USER, DATABASE, QUERY, CONNECTION. The value is case-insensitive.</p>
+     * <p>The type of the disassociation target. Valid values: USER, DATABASE, QUERY, and CONNECTION. The values are case-insensitive.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -47,7 +47,7 @@ public class UnbindResourceControlRequest extends TeaModel {
     public String targetType;
 
     /**
-     * <p>The value of the target to unbind. The format is the same as the TargetValue for the corresponding target type in the BindResourceControl operation.</p>
+     * <p>The value of the disassociation target. The format is the same as the TargetValue for the corresponding target type in BindResourceControl.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

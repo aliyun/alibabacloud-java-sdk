@@ -8,13 +8,13 @@ public class ModifyModelServiceRequest extends TeaModel {
      * <p>The API key of the model service.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>6c4b1f0317cd4fd7a5b446d3503d**</p>
      */
     @NameInMap("ApiKey")
     public String apiKey;
 
     /**
-     * <p>The upstream service URL.</p>
+     * <p>The address of the upstream service.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://dashscope.aliyuncs.com/compatible-mode/v1">https://dashscope.aliyuncs.com/compatible-mode/v1</a></p>
@@ -23,7 +23,7 @@ public class ModifyModelServiceRequest extends TeaModel {
     public String baseUrl;
 
     /**
-     * <p>The gateway cluster ID. You can obtain this ID from the GwClusterId parameter returned by the CreateGateway operation.</p>
+     * <p>The gateway instance ID. You can obtain this ID from the GwClusterId parameter returned by the CreateGateway operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -52,7 +52,7 @@ public class ModifyModelServiceRequest extends TeaModel {
     public String modelCategory;
 
     /**
-     * <p>The model service ID. You can obtain this ID from the ModelServiceId parameter returned by the CreateModelService operation.</p>
+     * <p>The model service ID. You can obtain this ID from the ModelServiceId parameter returned by the CreateModelService operation. This parameter, along with GwClusterId and Name, is used to locate the model service to be modified.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -62,7 +62,7 @@ public class ModifyModelServiceRequest extends TeaModel {
     public String modelServiceId;
 
     /**
-     * <p>The model service name.</p>
+     * <p>The model service name. This parameter and GwClusterId are used together to locate the model service to be modified. You must specify the current service name of the target service instead of a new service name. This operation does not support renaming the service by using this parameter.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

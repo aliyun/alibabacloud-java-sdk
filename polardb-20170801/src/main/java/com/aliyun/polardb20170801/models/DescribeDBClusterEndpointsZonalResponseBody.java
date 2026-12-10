@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDBClusterEndpointsZonalResponseBody extends TeaModel {
     /**
-     * <p>The cluster endpoint details.</p>
+     * <p>The details of the cluster endpoints.</p>
      */
     @NameInMap("Items")
     public java.util.List<DescribeDBClusterEndpointsZonalResponseBodyItems> items;
@@ -267,8 +267,8 @@ public class DescribeDBClusterEndpointsZonalResponseBody extends TeaModel {
          * <ul>
          * <li><p><strong>DistributedTransaction</strong>: The transaction splitting status. Valid values:</p>
          * <ul>
-         * <li><strong>on</strong>: Transaction splitting is enabled.</li>
-         * <li><strong>off</strong>: Transaction splitting is disabled.</li>
+         * <li><strong>on</strong>: Enabled.</li>
+         * <li><strong>off</strong>: Disabled.</li>
          * </ul>
          * </li>
          * <li><p><strong>ConsistLevel</strong>: The session consistency level. Valid values:</p>
@@ -278,11 +278,11 @@ public class DescribeDBClusterEndpointsZonalResponseBody extends TeaModel {
          * <li><strong>2</strong>: Global consistency.</li>
          * </ul>
          * </li>
-         * <li><p><strong>LoadBalanceStrategy</strong>: The load balancing policy. Automatic scheduling based on load. The value is fixed as <strong>load</strong>.</p>
+         * <li><p><strong>LoadBalanceStrategy</strong>: The load balancing policy. The value is fixed to <strong>load</strong>, which indicates automatic scheduling based on loads.</p>
          * </li>
-         * <li><p><strong>MasterAcceptReads</strong>: Specifies whether the primary database accepts reads. Valid values:</p>
+         * <li><p><strong>MasterAcceptReads</strong>: Specifies whether the primary database accepts read requests. Valid values:</p>
          * <ul>
-         * <li><strong>on</strong>: The primary database accepts reads.</li>
+         * <li><strong>on</strong>: The primary database accepts read requests.</li>
          * <li><strong>off</strong>: Offload reads from primary node.</li>
          * </ul>
          * </li>
@@ -312,7 +312,7 @@ public class DescribeDBClusterEndpointsZonalResponseBody extends TeaModel {
         public String endpointType;
 
         /**
-         * <p>The role names of the nodes under the target endpoint. The primary node is named Writer. Because multiple read-only nodes can be added to an endpoint, a number is appended to the role name of each read-only node for distinction, such as Reader1 and Reader2.</p>
+         * <p>The role names of the nodes under the specified endpoint. The primary node is named Writer. Because multiple read-only nodes can be added to an endpoint, a number is appended to the role name of each read-only node for distinction, such as Reader1 and Reader2.</p>
          * 
          * <strong>example:</strong>
          * <p>Reader1</p>
@@ -334,7 +334,7 @@ public class DescribeDBClusterEndpointsZonalResponseBody extends TeaModel {
          * <ul>
          * <li><p>0: Sends the request to the primary node.</p>
          * </li>
-         * <li><p>2: Downgrades upon timeout. If a global consistency read times out, the query is automatically downgraded to regular requests, and the client does not receive an error message.</p>
+         * <li><p>2: Timeout degradation. When a global consistency read times out, the current query is automatically degraded to regular requests, and the client does not receive an error message.</p>
          * </li>
          * </ul>
          * 
@@ -354,9 +354,9 @@ public class DescribeDBClusterEndpointsZonalResponseBody extends TeaModel {
         public String polarSccWaitTimeout;
 
         /**
-         * <p>The read/write mode. Valid values:</p>
+         * <p>The read/write pattern. Valid values:</p>
          * <ul>
-         * <li><p>ReadWrite: Read and write (automatic read/write splitting).</p>
+         * <li><p>ReadWrite: Readable and writable (automatic read/write splitting).</p>
          * </li>
          * <li><p>ReadOnly: Read-only.</p>
          * </li>

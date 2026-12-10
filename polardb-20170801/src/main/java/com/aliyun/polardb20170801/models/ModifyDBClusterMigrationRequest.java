@@ -27,10 +27,10 @@ public class ModifyDBClusterMigrationRequest extends TeaModel {
     public String DBClusterId;
 
     /**
-     * <p>The ID of the new instance or cluster. Valid values:</p>
+     * <p>Instance ID of the new instance or cluster. Valid values:</p>
      * <ul>
-     * <li>Before the switchover, enter the PolarDB cluster ID to perform the switchover.</li>
-     * <li>After the switchover, enter the ApsaraDB RDS instance ID to perform a rollback.</li>
+     * <li>Before the switchover, enter instance ID of the PolarDB cluster to perform the switchover.</li>
+     * <li>After the switchover, enter instance ID of the ApsaraDB RDS instance to perform a rollback.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -66,10 +66,10 @@ public class ModifyDBClusterMigrationRequest extends TeaModel {
     public String sourceRDSDBInstanceId;
 
     /**
-     * <p>Specifies whether to switch the endpoints. Valid values:</p>
+     * <p>Specifies whether to switch endpoints. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: Switches the endpoints. You do not need to modify the connection configurations of your application.</li>
-     * <li><strong>false</strong>: Does not switch the endpoints. You must modify the connection configurations of your application to use the new PolarDB endpoints.</li>
+     * <li><strong>true</strong>: switches endpoints. You do not need to change the connection configurations of your application.</li>
+     * <li><strong>false</strong>: does not switch endpoints. You must change the connection configurations of your application to the new PolarDB configurations.</li>
      * </ul>
      * <p>Default value: <strong>false</strong>.</p>
      * 

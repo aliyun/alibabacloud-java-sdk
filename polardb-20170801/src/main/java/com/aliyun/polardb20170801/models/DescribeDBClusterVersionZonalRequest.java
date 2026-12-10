@@ -7,7 +7,7 @@ public class DescribeDBClusterVersionZonalRequest extends TeaModel {
     /**
      * <p>The cluster ID.</p>
      * <blockquote>
-     * <p>Note: This parameter accepts only the ID of a PolarDB on ENS cluster. Regular PolarDB cluster IDs are not supported. You can call the DescribeDBClustersZonal operation to query the ID of an edge cluster.</p>
+     * <p>Note: This parameter only accepts the ID of a PolarDB on ENS cluster. It does not apply to common PolarDB cluster IDs. You can call the DescribeDBClustersZonal operation to query the ID of an edge cluster.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -18,11 +18,11 @@ public class DescribeDBClusterVersionZonalRequest extends TeaModel {
     public String DBClusterId;
 
     /**
-     * <p>Specifies the type of version information to return. Valid values:</p>
+     * <p>Specifies whether to return the latest version information or the list of upgradable versions. Valid values:</p>
      * <ul>
-     * <li><p>LATEST_VERSION: Queries the latest version information.</p>
+     * <li><p>LATEST_VERSION: queries the latest version information.</p>
      * </li>
-     * <li><p>AVAILABLE_VERSION: Queries the list of upgradable versions.</p>
+     * <li><p>AVAILABLE_VERSION: queries the list of upgradable versions.</p>
      * </li>
      * </ul>
      * 

@@ -28,7 +28,7 @@ public class DescribeHALogsResponseBody extends TeaModel {
     public String DBInstanceType;
 
     /**
-     * <p>The list of primary/secondary switchover logs.</p>
+     * <p>The primary/secondary switchover log list.</p>
      */
     @NameInMap("HaLogItems")
     public java.util.List<DescribeHALogsResponseBodyHaLogItems> haLogItems;
@@ -36,8 +36,8 @@ public class DescribeHALogsResponseBody extends TeaModel {
     /**
      * <p>Indicates whether primary/secondary switchover records exist. Valid values:</p>
      * <ul>
-     * <li><strong>1</strong>: No records exist.</li>
-     * <li><strong>0</strong>: Records exist.</li>
+     * <li><strong>1</strong>: The records do not exist.</li>
+     * <li><strong>0</strong>: The records exist.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -56,7 +56,7 @@ public class DescribeHALogsResponseBody extends TeaModel {
     public Integer itemsNumbers;
 
     /**
-     * <p>The page number. The value is a positive integer that does not exceed the maximum value of the Integer data type. Default value: 1.</p>
+     * <p>The page number. The value must be a positive integer that does not exceed the maximum value of the INTEGER data type. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -170,7 +170,7 @@ public class DescribeHALogsResponseBody extends TeaModel {
 
     public static class DescribeHALogsResponseBodyHaLogItems extends TeaModel {
         /**
-         * <p>The switchover cause code.</p>
+         * <p>The cause code of the switchover.</p>
          * 
          * <strong>example:</strong>
          * <p>Platform.Ha.AuroraService.ManualOperations</p>
@@ -179,7 +179,7 @@ public class DescribeHALogsResponseBody extends TeaModel {
         public String switchCauseCode;
 
         /**
-         * <p>The switchover cause.</p>
+         * <p>The cause of the switchover.</p>
          * 
          * <strong>example:</strong>
          * <p>Platform.Ha.ManuallyTriggered</p>
@@ -189,7 +189,7 @@ public class DescribeHALogsResponseBody extends TeaModel {
 
         /**
          * <p>The end time of the switchover.</p>
-         * <p>The time is in ISO 8601 format in UTC (format: YYYY-MM-DDTHH:mm:ssZ).</p>
+         * <p>The time is displayed in the ISO 8601 standard in the <code>YYYY-MM-DDTHH:mm:ssZ</code> format. The time is in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-05-20T03:09:56Z</p>
@@ -208,7 +208,7 @@ public class DescribeHALogsResponseBody extends TeaModel {
 
         /**
          * <p>The start time of the switchover.</p>
-         * <p>The time is in ISO 8601 format in UTC (format: YYYY-MM-DDTHH:mm:ssZ).</p>
+         * <p>The time is displayed in the ISO 8601 standard in the <code>YYYY-MM-DDTHH:mm:ssZ</code> format. The time is in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-05-20T03:09:45Z</p>

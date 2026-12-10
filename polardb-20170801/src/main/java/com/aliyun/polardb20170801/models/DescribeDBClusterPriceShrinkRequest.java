@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDBClusterPriceShrinkRequest extends TeaModel {
     /**
-     * <p>The cluster edition. Valid values: Normal (Cluster Edition), Basic (Single Node Edition), ArchiveNormal (Archive Database Cluster Edition), SENormal (Standard Edition), and NormalMultimaster (Multi-master Cluster).</p>
+     * <p>The cluster edition. Valid values: Normal (Cluster Edition), Basic (Single Node), ArchiveNormal (Archive Edition), SENormal (Standard Edition), and NormalMultimaster (Multi-master Cluster).</p>
      * 
      * <strong>example:</strong>
      * <p>Normal</p>
@@ -32,7 +32,7 @@ public class DescribeDBClusterPriceShrinkRequest extends TeaModel {
     public String DBNodeClass;
 
     /**
-     * <p>The list of node IDs to delete. Used when ModifyType is set to DELETE.</p>
+     * <p>The list of node IDs to be deleted. Used when ModifyType is set to DELETE.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;pi-***************&quot;]</p>
@@ -41,7 +41,7 @@ public class DescribeDBClusterPriceShrinkRequest extends TeaModel {
     public java.util.List<String> DBNodeIds;
 
     /**
-     * <p>The number of nodes. Valid for the BUY scenario. This number includes read/write nodes. Minimum value: 1. Default value: 1.</p>
+     * <p>The number of nodes. Valid for the BUY scenario. This includes read/write nodes. Minimum value: 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -74,7 +74,7 @@ public class DescribeDBClusterPriceShrinkRequest extends TeaModel {
     public String DBVersion;
 
     /**
-     * <p>Specifies whether to enable the hot standby cluster. Valid values: ON and OFF. Valid for the BUY and specification change scenarios.</p>
+     * <p>Specifies whether to enable the hot standby cluster. Valid values: ON (enable) and OFF (disable). Valid for the BUY and specification change scenarios.</p>
      * 
      * <strong>example:</strong>
      * <p>ON</p>
@@ -83,7 +83,7 @@ public class DescribeDBClusterPriceShrinkRequest extends TeaModel {
     public String hotStandbyCluster;
 
     /**
-     * <p>The modification type. Valid values: ADD (add nodes), DELETE (remove nodes), UPGRADE (upgrade), DOWNGRADE (downgrade), HOT_STANDBY (hot standby change), STORAGE (storage space change), and STORAGE_TYPE (storage type change).</p>
+     * <p>The specification change direction. Valid values: ADD (add nodes), DELETE (delete nodes), UPGRADE (upgrade), DOWNGRADE (downgrade), HOT_STANDBY (hot standby change), STORAGE (storage space change), and STORAGE_TYPE (storage type change).</p>
      * 
      * <strong>example:</strong>
      * <p>UPGRADE</p>
@@ -92,7 +92,7 @@ public class DescribeDBClusterPriceShrinkRequest extends TeaModel {
     public String modifyType;
 
     /**
-     * <p>The order type. Valid values: BUY (new purchase), CONVERT (billing method change), RENEW (renewal), UPGRADE (upgrade or add nodes), and DOWNGRADE (downgrade or remove nodes).</p>
+     * <p>The order type. Valid values: BUY (new purchase), CONVERT (billing method change), RENEW (renewal), UPGRADE (upgrade or add nodes), and DOWNGRADE (downgrade or delete nodes).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -111,7 +111,7 @@ public class DescribeDBClusterPriceShrinkRequest extends TeaModel {
     public String payType;
 
     /**
-     * <p>The subscription period. Valid values: Month and Year.</p>
+     * <p>The purchase cycle. Valid values: Month and Year.</p>
      * 
      * <strong>example:</strong>
      * <p>Month</p>
@@ -139,7 +139,7 @@ public class DescribeDBClusterPriceShrinkRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The Serverless type. Valid value: AgileServerless.</p>
+     * <p>The Serverless type. Valid values: AgileServerless.</p>
      * 
      * <strong>example:</strong>
      * <p>AgileServerless</p>
@@ -157,7 +157,7 @@ public class DescribeDBClusterPriceShrinkRequest extends TeaModel {
     public String storageChargeType;
 
     /**
-     * <p>The storage space. Unit: GB. Used for prepaid storage or storage specification change scenarios.</p>
+     * <p>The storage space, in GB. Used for prepaid storage or storage specification change scenarios.</p>
      * 
      * <strong>example:</strong>
      * <p>50</p>
@@ -166,7 +166,7 @@ public class DescribeDBClusterPriceShrinkRequest extends TeaModel {
     public String storageSpace;
 
     /**
-     * <p>The storage type. Valid values: PSL5 (premium performance), PSL4 (standard performance), ESSDPL0, ESSDPL1, ESSDPL2, ESSDPL3, and ESSDAUTOPL.</p>
+     * <p>The storage type. Valid values: PSL5 (high-performance), PSL4 (standard), ESSDPL0, ESSDPL1, ESSDPL2, ESSDPL3, and ESSDAUTOPL.</p>
      * 
      * <strong>example:</strong>
      * <p>PSL5</p>

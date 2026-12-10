@@ -714,10 +714,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you begin: This operation applies only to mem0 applications created by calling CreateApplication with MemApplicationSpec specified. Create a mem0 application, call CreateApplicationPrompt to create a prompt, and then call this operation to apply the prompt policy.</p>
+     * <p>Before you begin: This operation applies only to mem0 applications created by calling CreateApplication with MemApplicationSpec specified. Create a mem0 application, call CreateApplicationPrompt to create prompts, and then call this operation to apply prompt policies.</p>
      * 
      * <b>summary</b> : 
-     * <p>Applies a prompt policy to an instance.</p>
+     * <p>Applies prompt policies to an instance.</p>
      * 
      * @param tmpReq ApplyApplicationPromptsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -767,10 +767,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you begin: This operation applies only to mem0 applications created by calling CreateApplication with MemApplicationSpec specified. Create a mem0 application, call CreateApplicationPrompt to create a prompt, and then call this operation to apply the prompt policy.</p>
+     * <p>Before you begin: This operation applies only to mem0 applications created by calling CreateApplication with MemApplicationSpec specified. Create a mem0 application, call CreateApplicationPrompt to create prompts, and then call this operation to apply prompt policies.</p>
      * 
      * <b>summary</b> : 
-     * <p>Applies a prompt policy to an instance.</p>
+     * <p>Applies prompt policies to an instance.</p>
      * 
      * @param request ApplyApplicationPromptsRequest
      * @return ApplyApplicationPromptsResponse
@@ -1014,18 +1014,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Resource Control limits the CPU resources that can be used by specified users, databases, queries, or connections in a PolarDB for MySQL cluster. This release supports creating, modifying, deleting, binding, and unbinding resource control rules. Querying Resource Control CPU usage is not supported.</p>
-     * <h3>Before you begin</h3>
+     * <p>Resource Control is used to limit the CPU resources that can be used by specified users, databases, queries, or connections in a PolarDB for MySQL cluster. The current release supports creating, modifying, deleting, binding, and unbinding resource control rules, but does not support querying Resource Control CPU utilization.</p>
+     * <h3>Limits</h3>
      * <ul>
      * <li>This feature applies only to PolarDB for MySQL Cluster Edition clusters that support Resource Control. PolarDB for MySQL Standard Edition is not supported.</li>
      * <li>The cluster kernel parameter loose_enable_resource_control must be set to ON.<blockquote>
-     * <p>Notice: This is a notice.</notice></p>
+     * <p>Notice: This is the notice content.</notice></p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Binds a specified resource control rule to a user, database, query, or connection in a PolarDB for MySQL cluster. After the binding succeeds, the target object is subject to the CPU quota limit defined by the resource control rule.</p>
+     * <p>Binds a specified resource control rule to a user, database, query, or connection in a PolarDB for MySQL cluster. After the binding is successful, the target object is subject to the CPU quota limits of the resource control rule.</p>
      * 
      * @param request BindResourceControlRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1073,18 +1073,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Resource Control limits the CPU resources that can be used by specified users, databases, queries, or connections in a PolarDB for MySQL cluster. This release supports creating, modifying, deleting, binding, and unbinding resource control rules. Querying Resource Control CPU usage is not supported.</p>
-     * <h3>Before you begin</h3>
+     * <p>Resource Control is used to limit the CPU resources that can be used by specified users, databases, queries, or connections in a PolarDB for MySQL cluster. The current release supports creating, modifying, deleting, binding, and unbinding resource control rules, but does not support querying Resource Control CPU utilization.</p>
+     * <h3>Limits</h3>
      * <ul>
      * <li>This feature applies only to PolarDB for MySQL Cluster Edition clusters that support Resource Control. PolarDB for MySQL Standard Edition is not supported.</li>
      * <li>The cluster kernel parameter loose_enable_resource_control must be set to ON.<blockquote>
-     * <p>Notice: This is a notice.</notice></p>
+     * <p>Notice: This is the notice content.</notice></p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Binds a specified resource control rule to a user, database, query, or connection in a PolarDB for MySQL cluster. After the binding succeeds, the target object is subject to the CPU quota limit defined by the resource control rule.</p>
+     * <p>Binds a specified resource control rule to a user, database, query, or connection in a PolarDB for MySQL cluster. After the binding is successful, the target object is subject to the CPU quota limits of the resource control rule.</p>
      * 
      * @param request BindResourceControlRequest
      * @return BindResourceControlResponse
@@ -1624,7 +1624,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Checks the database name for ApsaraDB PolarDB on ENS.</p>
+     * <p>Checks an ApsaraDB database name for PolarDB on ENS.</p>
      * 
      * @param request CheckDBNameZonalRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1676,7 +1676,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Checks the database name for ApsaraDB PolarDB on ENS.</p>
+     * <p>Checks an ApsaraDB database name for PolarDB on ENS.</p>
      * 
      * @param request CheckDBNameZonalRequest
      * @return CheckDBNameZonalResponse
@@ -1841,7 +1841,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h2>Before you begin</h2>
-     * <p>Before you call this operation, you must use SetPolarFsFileQuota to configure a quota for the target path specified by the Path parameter. Otherwise, the API returns a QuotaConsistencyCheck.Failed error.</p>
+     * <p>Before you call this operation, you must configure a quota for the target path specified by the Path parameter by using SetPolarFsFileQuota. Otherwise, the API returns a QuotaConsistencyCheck.Failed error.</p>
      * 
      * <b>summary</b> : 
      * <p>Checks the consistency status of quota settings in a PolarFS instance.</p>
@@ -1889,7 +1889,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h2>Before you begin</h2>
-     * <p>Before you call this operation, you must use SetPolarFsFileQuota to configure a quota for the target path specified by the Path parameter. Otherwise, the API returns a QuotaConsistencyCheck.Failed error.</p>
+     * <p>Before you call this operation, you must configure a quota for the target path specified by the Path parameter by using SetPolarFsFileQuota. Otherwise, the API returns a QuotaConsistencyCheck.Failed error.</p>
      * 
      * <b>summary</b> : 
      * <p>Checks the consistency status of quota settings in a PolarFS instance.</p>
@@ -2262,12 +2262,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>summary</b> : 
      * <p>Creates an AI cluster.</p>
      * 
-     * @param request CreateAIDBClusterRequest
+     * @param tmpReq CreateAIDBClusterRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return CreateAIDBClusterResponse
      */
-    public CreateAIDBClusterResponse createAIDBClusterWithOptions(CreateAIDBClusterRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
+    public CreateAIDBClusterResponse createAIDBClusterWithOptions(CreateAIDBClusterRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        CreateAIDBClusterShrinkRequest request = new CreateAIDBClusterShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.containerEnv)) {
+            request.containerEnvShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.containerEnv, "ContainerEnv", "json");
+        }
+
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.ackAdmin)) {
             query.put("AckAdmin", request.ackAdmin);
@@ -2289,6 +2295,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("ClientToken", request.clientToken);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.containerEnvShrink)) {
+            query.put("ContainerEnv", request.containerEnvShrink);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.createPublicEndpoint)) {
             query.put("CreatePublicEndpoint", request.createPublicEndpoint);
         }
@@ -2303,6 +2313,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.DBNodeClass)) {
             query.put("DBNodeClass", request.DBNodeClass);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.deployForm)) {
+            query.put("DeployForm", request.deployForm);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.directCommand)) {
+            query.put("DirectCommand", request.directCommand);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.displayModelName)) {
+            query.put("DisplayModelName", request.displayModelName);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.extension)) {
@@ -3501,6 +3523,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("SecurityIPType", request.securityIPType);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.shouldUseModelSpace)) {
+            query.put("ShouldUseModelSpace", request.shouldUseModelSpace);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.skillTemplateId)) {
             query.put("SkillTemplateId", request.skillTemplateId);
         }
@@ -3874,7 +3900,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Prerequisites: Call CreateGwConsumerOrder first, providing GatewayId, PackageSpec, KeyCount, RegionId, and ExpireTime to obtain a CreditToken, and then call this operation to create consumers in batches. Before the call, you must also obtain a valid ConsumerGroupId by calling DescribeConsumerGroups with GwClusterId and RegionId, and explicitly pass it in.</p>
+     * <p>Prerequisites: First, call CreateGwConsumerOrder and specify GatewayId, PackageSpec, KeyCount, RegionId, and ExpireTime to obtain a CreditToken. Then, call this operation to create consumers in bulk. Before calling this operation, call DescribeConsumerGroups by specifying GwClusterId and RegionId to obtain a valid ConsumerGroupId and explicitly pass it in the request.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates API keys in batches.</p>
@@ -3933,7 +3959,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Prerequisites: Call CreateGwConsumerOrder first, providing GatewayId, PackageSpec, KeyCount, RegionId, and ExpireTime to obtain a CreditToken, and then call this operation to create consumers in batches. Before the call, you must also obtain a valid ConsumerGroupId by calling DescribeConsumerGroups with GwClusterId and RegionId, and explicitly pass it in.</p>
+     * <p>Prerequisites: First, call CreateGwConsumerOrder and specify GatewayId, PackageSpec, KeyCount, RegionId, and ExpireTime to obtain a CreditToken. Then, call this operation to create consumers in bulk. Before calling this operation, call DescribeConsumerGroups by specifying GwClusterId and RegionId to obtain a valid ConsumerGroupId and explicitly pass it in the request.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates API keys in batches.</p>
@@ -5548,8 +5574,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>The cluster must meet the following conditions. Otherwise, the creation fails:</p>
      * <ul>
-     * <li>The cluster is in the Running state.</li>
-     * <li>The lock mode of the cluster is Normal.</li>
+     * <li>The cluster is in the running state.</li>
+     * <li>The lock mode of the cluster is normal.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -5639,8 +5665,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>The cluster must meet the following conditions. Otherwise, the creation fails:</p>
      * <ul>
-     * <li>The cluster is in the Running state.</li>
-     * <li>The lock mode of the cluster is Normal.</li>
+     * <li>The cluster is in the running state.</li>
+     * <li>The lock mode of the cluster is normal.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -5656,12 +5682,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Prerequisites: The DBClusterId must be the ID of a PolarDB on ENS cluster. You can call the DescribeDBClustersZonal operation to query edge clusters in ENS dedicated regions, or call the CreateDBCluster operation with CloudProvider set to ENS to create an edge cluster, and then call CreateDatabaseZonal.</p>
+     * <p>Prerequisites: DBClusterId must be the ID of a PolarDB on ENS cluster. You can call DescribeDBClustersZonal to query edge clusters in ENS-specific regions, or create an edge cluster by specifying CloudProvider=ENS in the CreateDBCluster operation, and then call CreateDatabaseZonal.</p>
      * <h2>Before you begin</h2>
-     * <p>Append the complete dependency chain for creating an ENS cluster to the detailed_description of the CreateDatabaseZonal API. Specify that you must first create a VPC and a vSwitch in an edge region by using the ENS API, then create an ENS cluster, and finally call CreateDatabaseZonal.</p>
+     * <p>Append the complete dependency chain description for ENS cluster creation to the detailed_description of the CreateDatabaseZonal API. Specify that you must first create a VPC and a vSwitch in an edge region by using ENS product APIs, then create an ENS cluster, and finally call CreateDatabaseZonal.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates an ApsaraDB PolarDB edge database.</p>
+     * <p>Creates a database in an ApsaraDB PolarDB on ENS edge cluster.</p>
      * 
      * @param request CreateDatabaseZonalRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5741,12 +5767,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Prerequisites: The DBClusterId must be the ID of a PolarDB on ENS cluster. You can call the DescribeDBClustersZonal operation to query edge clusters in ENS dedicated regions, or call the CreateDBCluster operation with CloudProvider set to ENS to create an edge cluster, and then call CreateDatabaseZonal.</p>
+     * <p>Prerequisites: DBClusterId must be the ID of a PolarDB on ENS cluster. You can call DescribeDBClustersZonal to query edge clusters in ENS-specific regions, or create an edge cluster by specifying CloudProvider=ENS in the CreateDBCluster operation, and then call CreateDatabaseZonal.</p>
      * <h2>Before you begin</h2>
-     * <p>Append the complete dependency chain for creating an ENS cluster to the detailed_description of the CreateDatabaseZonal API. Specify that you must first create a VPC and a vSwitch in an edge region by using the ENS API, then create an ENS cluster, and finally call CreateDatabaseZonal.</p>
+     * <p>Append the complete dependency chain description for ENS cluster creation to the detailed_description of the CreateDatabaseZonal API. Specify that you must first create a VPC and a vSwitch in an edge region by using ENS product APIs, then create an ENS cluster, and finally call CreateDatabaseZonal.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates an ApsaraDB PolarDB edge database.</p>
+     * <p>Creates a database in an ApsaraDB PolarDB on ENS edge cluster.</p>
      * 
      * @param request CreateDatabaseZonalRequest
      * @return CreateDatabaseZonalResponse
@@ -8542,7 +8568,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you begin, call DescribeEdgeCloudRegion to query available edge regions and the CentralControlRegionId. Prepare a VPC and a vSwitch in the central control region. Call CreateDBCluster and set CloudProvider to ENS, EnsRegionId, VPCId, and VSwitchId to create a PolarDB on ENS cluster. Then, call CreateAccountZonal to create an account. After you complete these steps, call this operation by using the PolarDB on ENS cluster ID and the account name.</p>
+     * <p>Before you begin, call DescribeEdgeCloudRegion to query available edge zones and the CentralControlRegionId. Prepare a VPC and a vSwitch in the central control zone. Call CreateDBCluster and set CloudProvider to ENS, EnsRegionId, VPCId, and VSwitchId to create an edge cluster. Then, call CreateAccountZonal to create an account. After you complete these steps, call this operation by using the edge cluster ID and the account name.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes an account for a PolarDB on ENS cluster.</p>
@@ -8597,7 +8623,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you begin, call DescribeEdgeCloudRegion to query available edge regions and the CentralControlRegionId. Prepare a VPC and a vSwitch in the central control region. Call CreateDBCluster and set CloudProvider to ENS, EnsRegionId, VPCId, and VSwitchId to create a PolarDB on ENS cluster. Then, call CreateAccountZonal to create an account. After you complete these steps, call this operation by using the PolarDB on ENS cluster ID and the account name.</p>
+     * <p>Before you begin, call DescribeEdgeCloudRegion to query available edge zones and the CentralControlRegionId. Prepare a VPC and a vSwitch in the central control zone. Call CreateDBCluster and set CloudProvider to ENS, EnsRegionId, VPCId, and VSwitchId to create an edge cluster. Then, call CreateAccountZonal to create an account. After you complete these steps, call this operation by using the edge cluster ID and the account name.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes an account for a PolarDB on ENS cluster.</p>
@@ -9038,10 +9064,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you begin: Place an order on the purchase page or call CreateApplication (with MemApplicationSpec specified) to create an application with mem0 capabilities enabled. Then, call CreateApplicationPrompt to create a prompt and obtain the PromptId. Finally, call this operation. If CreateApplication does not currently support the automated creation of this type of application, submit a prior application on the purchase page.</p>
+     * <p>Prerequisites: First, place an order on the buy page or call CreateApplication with MemApplicationSpec to create an application with mem0 capabilities enabled. Then, call CreateApplicationPrompt to create a prompt and obtain the PromptId. Finally, call this operation. If CreateApplication does not currently support the automated creation of this type of application, complete the prerequisite application on the buy page.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes the prompt policy for an application.</p>
+     * <p>Deletes an application prompt policy.</p>
      * 
      * @param request DeleteApplicationPromptRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9077,10 +9103,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you begin: Place an order on the purchase page or call CreateApplication (with MemApplicationSpec specified) to create an application with mem0 capabilities enabled. Then, call CreateApplicationPrompt to create a prompt and obtain the PromptId. Finally, call this operation. If CreateApplication does not currently support the automated creation of this type of application, submit a prior application on the purchase page.</p>
+     * <p>Prerequisites: First, place an order on the buy page or call CreateApplication with MemApplicationSpec to create an application with mem0 capabilities enabled. Then, call CreateApplicationPrompt to create a prompt and obtain the PromptId. Finally, call this operation. If CreateApplication does not currently support the automated creation of this type of application, complete the prerequisite application on the buy page.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes the prompt policy for an application.</p>
+     * <p>Deletes an application prompt policy.</p>
      * 
      * @param request DeleteApplicationPromptRequest
      * @return DeleteApplicationPromptResponse
@@ -9889,12 +9915,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <blockquote>
      * <ul>
      * <li>The cluster must be in the Running state and its lock mode must be Normal. Otherwise, the target database cannot be deleted.</li>
-     * <li>The database deletion operation is executed asynchronously. If the database is large, the deletion process may take a long time. A successful API response only indicates that the deletion request was successfully submitted. To verify whether the database has been successfully deleted, you must check whether the database still exists in the cluster.</li>
+     * <li>The database deletion is performed asynchronously. If the database is large, the deletion may take a long time. A successful response only indicates that the deletion request was submitted. To check whether the database is deleted, query the cluster to verify whether the database still exists.</li>
      * </ul>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a database from a PolarDB cluster.</p>
+     * <p>Deletes a database in a PolarDB cluster.</p>
      * 
      * @param request DeleteDatabaseRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9957,12 +9983,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <blockquote>
      * <ul>
      * <li>The cluster must be in the Running state and its lock mode must be Normal. Otherwise, the target database cannot be deleted.</li>
-     * <li>The database deletion operation is executed asynchronously. If the database is large, the deletion process may take a long time. A successful API response only indicates that the deletion request was successfully submitted. To verify whether the database has been successfully deleted, you must check whether the database still exists in the cluster.</li>
+     * <li>The database deletion is performed asynchronously. If the database is large, the deletion may take a long time. A successful response only indicates that the deletion request was submitted. To check whether the database is deleted, query the cluster to verify whether the database still exists.</li>
      * </ul>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a database from a PolarDB cluster.</p>
+     * <p>Deletes a database in a PolarDB cluster.</p>
      * 
      * @param request DeleteDatabaseRequest
      * @return DeleteDatabaseResponse
@@ -11376,9 +11402,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li><code>PolarFsInstanceId</code> is a required parameter that specifies the PolarFS instance to operate.</li>
+     * <li>The <code>PolarFsInstanceId</code> parameter is required and specifies the PolarFS instance to operate on.</li>
      * <li>The <code>DBClusterId</code> parameter is optional. If provided, it indicates that the operation is associated with a specific PolarDB cluster.</li>
-     * <li>The <code>Objects</code> parameter is a required array of character strings that lists all object paths to delete.</li>
+     * <li>The <code>Objects</code> parameter is a required array of character strings that lists all object paths to be deleted.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -11430,9 +11456,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li><code>PolarFsInstanceId</code> is a required parameter that specifies the PolarFS instance to operate.</li>
+     * <li>The <code>PolarFsInstanceId</code> parameter is required and specifies the PolarFS instance to operate on.</li>
      * <li>The <code>DBClusterId</code> parameter is optional. If provided, it indicates that the operation is associated with a specific PolarDB cluster.</li>
-     * <li>The <code>Objects</code> parameter is a required array of character strings that lists all object paths to delete.</li>
+     * <li>The <code>Objects</code> parameter is a required array of character strings that lists all object paths to be deleted.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -11912,12 +11938,24 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("DBClusterId", request.DBClusterId);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.modelSpaceName)) {
+            query.put("ModelSpaceName", request.modelSpaceName);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.ownerAccount)) {
             query.put("OwnerAccount", request.ownerAccount);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.ownerId)) {
             query.put("OwnerId", request.ownerId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageNumber)) {
+            query.put("PageNumber", request.pageNumber);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("PageSize", request.pageSize);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.resourceOwnerAccount)) {
@@ -15225,7 +15263,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of models in an AI cluster.</p>
+     * <p>Retrieves the list of models in an AI cluster.</p>
      * 
      * @param request DescribeAvailableModelsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15234,16 +15272,32 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public DescribeAvailableModelsResponse describeAvailableModelsWithOptions(DescribeAvailableModelsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.deployForm)) {
+            query.put("DeployForm", request.deployForm);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.kubeType)) {
             query.put("KubeType", request.kubeType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.modelName)) {
+            query.put("ModelName", request.modelName);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.modelType)) {
             query.put("ModelType", request.modelType);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.pricingOnly)) {
+            query.put("PricingOnly", request.pricingOnly);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
             query.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tuneArch)) {
+            query.put("TuneArch", request.tuneArch);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
@@ -15265,7 +15319,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of models in an AI cluster.</p>
+     * <p>Retrieves the list of models in an AI cluster.</p>
      * 
      * @param request DescribeAvailableModelsRequest
      * @return DescribeAvailableModelsResponse
@@ -16393,7 +16447,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the policies for automatically triggered tasks.</p>
+     * <p>Queries periodic task policies.</p>
      * 
      * @param request DescribeCronJobPolicyServerlessRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -16457,7 +16511,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the policies for automatically triggered tasks.</p>
+     * <p>Queries periodic task policies.</p>
      * 
      * @param request DescribeCronJobPolicyServerlessRequest
      * @return DescribeCronJobPolicyServerlessResponse
@@ -16969,15 +17023,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Description</h2>
+     * <h2>Operation description</h2>
      * <ul>
-     * <li>Query the key usage details for a PolarDB cluster, such as the key ID, status, and type.</li>
-     * <li>The <code>DBClusterId</code>Parameter is required. It specifies the ID of the PolarDB cluster to query.</li>
-     * <li>Before you call this operation, make sure that the required Resource Access Management (RAM) roles and policies are configured.</li>
+     * <li>This operation retrieves the key usage details of a PolarDB instance, including the key ID, status, and type.</li>
+     * <li>The <code>DBClusterId</code> parameter is required and specifies the PolarDB instance ID to query.</li>
+     * <li>Make sure that the relevant RAM roles and policy are correctly configured before you invoke this operation.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the key usage details for a specified PolarDB cluster.</p>
+     * <p>Queries the key usage details of a specified PolarDB instance.</p>
      * 
      * @param request DescribeDBClusterEncryptionKeyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -17013,15 +17067,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Description</h2>
+     * <h2>Operation description</h2>
      * <ul>
-     * <li>Query the key usage details for a PolarDB cluster, such as the key ID, status, and type.</li>
-     * <li>The <code>DBClusterId</code>Parameter is required. It specifies the ID of the PolarDB cluster to query.</li>
-     * <li>Before you call this operation, make sure that the required Resource Access Management (RAM) roles and policies are configured.</li>
+     * <li>This operation retrieves the key usage details of a PolarDB instance, including the key ID, status, and type.</li>
+     * <li>The <code>DBClusterId</code> parameter is required and specifies the PolarDB instance ID to query.</li>
+     * <li>Make sure that the relevant RAM roles and policy are correctly configured before you invoke this operation.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the key usage details for a specified PolarDB cluster.</p>
+     * <p>Queries the key usage details of a specified PolarDB instance.</p>
      * 
      * @param request DescribeDBClusterEncryptionKeyRequest
      * @return DescribeDBClusterEncryptionKeyResponse
@@ -18041,7 +18095,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the version of a PolarDB on ENS cluster.</p>
+     * <p>Queries the version of PolarDB on ENS.</p>
      * 
      * @param request DescribeDBClusterVersionZonalRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -18093,7 +18147,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the version of a PolarDB on ENS cluster.</p>
+     * <p>Queries the version of PolarDB on ENS.</p>
      * 
      * @param request DescribeDBClusterVersionZonalRequest
      * @return DescribeDBClusterVersionZonalResponse
@@ -20556,7 +20610,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <blockquote>
      * <ul>
-     * <li>Only PolarDB for MySQL supports this operation.</li>
+     * <li>This operation is supported only by PolarDB for MySQL.</li>
      * </ul>
      * </blockquote>
      * 
@@ -20619,7 +20673,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <blockquote>
      * <ul>
-     * <li>Only PolarDB for MySQL supports this operation.</li>
+     * <li>This operation is supported only by PolarDB for MySQL.</li>
      * </ul>
      * </blockquote>
      * 
@@ -22552,6 +22606,66 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Queries the available deployment specifications, inference engine configurations, and monthly subscription reference prices for a specified region and model.</p>
+     * 
+     * @param request DescribeModelClassListRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DescribeModelClassListResponse
+     */
+    public DescribeModelClassListResponse describeModelClassListWithOptions(DescribeModelClassListRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.classCode)) {
+            query.put("ClassCode", request.classCode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.modelName)) {
+            query.put("ModelName", request.modelName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.modelType)) {
+            query.put("ModelType", request.modelType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.relatedDBType)) {
+            query.put("RelatedDBType", request.relatedDBType);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DescribeModelClassList"),
+            new TeaPair("version", "2017-08-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DescribeModelClassListResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the available deployment specifications, inference engine configurations, and monthly subscription reference prices for a specified region and model.</p>
+     * 
+     * @param request DescribeModelClassListRequest
+     * @return DescribeModelClassListResponse
+     */
+    public DescribeModelClassListResponse describeModelClassList(DescribeModelClassListRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.describeModelClassListWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Queries the list of model services.</p>
      * 
      * @param request DescribeModelServicesRequest
@@ -24286,7 +24400,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the PolarFS path mapping list.</p>
+     * <p>Queries the list of PolarFS path mappings.</p>
      * 
      * @param request DescribePolarFsMappingRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -24330,7 +24444,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the PolarFS path mapping list.</p>
+     * <p>Queries the list of PolarFS path mappings.</p>
      * 
      * @param request DescribePolarFsMappingRequest
      * @return DescribePolarFsMappingResponse
@@ -24485,8 +24599,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h2>Request description</h2>
      * <ul>
      * <li>This API operation is used to query all quota rules under a specific Polarlakebase instance. It supports fuzzy matching through the <code>QuotaNameMatch</code> and <code>PatternMatch</code> parameters.</li>
-     * <li>The pagination feature is not yet public and will be available after the kernel is ready. Currently, there is no pagination limit on the returned results.</li>
-     * <li><code>PolarFsInstanceId</code> is required and is used to specify the Polarlakebase instance to query.</li>
+     * <li>The pagination feature is not yet publicly available and will be enabled after the kernel is ready. Currently, there is no pagination limit on the returned results.</li>
+     * <li><code>PolarFsInstanceId</code> is a required parameter used to specify the Polarlakebase instance to query.</li>
      * <li>Optional parameters such as <code>QuotaNameMatch</code> and <code>PatternMatch</code> can be used to further filter the matching quota rules.</li>
      * <li>The returned data includes but is not limited to the total number of quota rules, the number of rules on the current page, and specific rule details (such as rule ID, name, description, and capacity limit).</li>
      * </ul>
@@ -24543,8 +24657,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h2>Request description</h2>
      * <ul>
      * <li>This API operation is used to query all quota rules under a specific Polarlakebase instance. It supports fuzzy matching through the <code>QuotaNameMatch</code> and <code>PatternMatch</code> parameters.</li>
-     * <li>The pagination feature is not yet public and will be available after the kernel is ready. Currently, there is no pagination limit on the returned results.</li>
-     * <li><code>PolarFsInstanceId</code> is required and is used to specify the Polarlakebase instance to query.</li>
+     * <li>The pagination feature is not yet publicly available and will be enabled after the kernel is ready. Currently, there is no pagination limit on the returned results.</li>
+     * <li><code>PolarFsInstanceId</code> is a required parameter used to specify the Polarlakebase instance to query.</li>
      * <li>Optional parameters such as <code>QuotaNameMatch</code> and <code>PatternMatch</code> can be used to further filter the matching quota rules.</li>
      * <li>The returned data includes but is not limited to the total number of quota rules, the number of rules on the current page, and specific rule details (such as rule ID, name, description, and capacity limit).</li>
      * </ul>
@@ -26582,12 +26696,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h2>Before you begin</h2>
-     * <p>Cluster status constraint: The cluster must be in the Running state. After you enable Orca, wait for the status transition to complete (about 2 minutes) before you call this API operation. You can call the DescribeDBClusterAttribute operation to query the DBClusterStatus.</p>
+     * <p>Cluster status constraints: The cluster must be in the Running state. After Orca is enabled, you must wait for the status transition to complete (about 2 minutes) before calling this API operation. You can call the DescribeDBClusterAttribute operation to query DBClusterStatus.</p>
      * <h2>Before you begin</h2>
-     * <p>Before you call this operation, make sure that Orca is enabled for the cluster by calling the EnableDBClusterOrca operation, and add the link to the associated API operation.</p>
+     * <p>Before you call this operation, make sure that Orca is enabled for the cluster by calling the EnableDBClusterOrca operation, and add the associated API link.</p>
      * 
      * <b>summary</b> : 
-     * <p>Disables Orca for a cluster.</p>
+     * <p>Disables the Orca feature for a cluster.</p>
      * 
      * @param request DisableDBClusterOrcaRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -26640,12 +26754,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h2>Before you begin</h2>
-     * <p>Cluster status constraint: The cluster must be in the Running state. After you enable Orca, wait for the status transition to complete (about 2 minutes) before you call this API operation. You can call the DescribeDBClusterAttribute operation to query the DBClusterStatus.</p>
+     * <p>Cluster status constraints: The cluster must be in the Running state. After Orca is enabled, you must wait for the status transition to complete (about 2 minutes) before calling this API operation. You can call the DescribeDBClusterAttribute operation to query DBClusterStatus.</p>
      * <h2>Before you begin</h2>
-     * <p>Before you call this operation, make sure that Orca is enabled for the cluster by calling the EnableDBClusterOrca operation, and add the link to the associated API operation.</p>
+     * <p>Before you call this operation, make sure that Orca is enabled for the cluster by calling the EnableDBClusterOrca operation, and add the associated API link.</p>
      * 
      * <b>summary</b> : 
-     * <p>Disables Orca for a cluster.</p>
+     * <p>Disables the Orca feature for a cluster.</p>
      * 
      * @param request DisableDBClusterOrcaRequest
      * @return DisableDBClusterOrcaResponse
@@ -26947,7 +27061,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Operation description: The prerequisites section describes the resource type that DBClusterId must point to, the creation API used to obtain it, the ID format requirements, and the relationship and usage scenarios between RelativeDBClusterId and DBClusterId.</p>
+     * <p>Instructions to invoke: prerequisites section: Specifies the resource type that DBClusterId must point to, the API used to create the resource, the ID format requirements, and the relationship and Scenarios of RelativeDBClusterId and DBClusterId.</p>
      * 
      * <b>summary</b> : 
      * <p>Enables the dataset management service for a cold storage instance.</p>
@@ -27006,7 +27120,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Operation description: The prerequisites section describes the resource type that DBClusterId must point to, the creation API used to obtain it, the ID format requirements, and the relationship and usage scenarios between RelativeDBClusterId and DBClusterId.</p>
+     * <p>Instructions to invoke: prerequisites section: Specifies the resource type that DBClusterId must point to, the API used to create the resource, the ID format requirements, and the relationship and Scenarios of RelativeDBClusterId and DBClusterId.</p>
      * 
      * <b>summary</b> : 
      * <p>Enables the dataset management service for a cold storage instance.</p>
@@ -27021,7 +27135,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Enables the column store table feature for the specified PolarDB cluster.</p>
+     * <p>Enables the column store table feature for a specified PolarDB cluster.</p>
      * 
      * @param request EnableDBClusterCTableRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -27053,7 +27167,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Enables the column store table feature for the specified PolarDB cluster.</p>
+     * <p>Enables the column store table feature for a specified PolarDB cluster.</p>
      * 
      * @param request EnableDBClusterCTableRequest
      * @return EnableDBClusterCTableResponse
@@ -27609,17 +27723,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not synchronize with the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
-     * You must specify both ScaleMin and ScaleMax. The upper and lower limits specify the additional elastic PCUs beyond the defined specifications and do not include the defined specifications.</p>
+     * <p>Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not affect the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
+     * You must specify both ScaleMin and ScaleMax. The upper and lower limits specify the additional elastic PCUs outside the defined specifications and do not include the defined specifications.</p>
      * <ul>
      * <li>If both ScaleMin and ScaleMax are set to 0, the operation returns a success response without enabling Search Serverless. If Search Serverless is already enabled, this call does not disable it.</li>
      * <li>If the valid upper and lower limits are not both 0, the enabling operation is submitted. You can also specify the sensitivity, CPU scale-up threshold, and CPU scale-down threshold.</li>
-     * <li>To modify the configurations after Search Serverless is enabled, call ModifySearchServerlessConf. To disable it, call DisableSearchServerless.
+     * <li>To modify the configurations after Search Serverless is enabled, call ModifySearchServerlessConf. To disable Search Serverless, call DisableSearchServerless.
      * A success response does not indicate that the node resources are immediately adjusted. You can call DescribeSearchServerlessConf to query the enabling status and configurations of Search Serverless.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Enables steady-state Serverless for the associated Search cluster and sets the upper and lower limits of additional elastic PCUs per node.</p>
+     * <p>Enables steady-state Serverless for an associated Search cluster and sets the upper and lower limits of additional elastic PCUs per node.</p>
      * 
      * @param request EnableSearchServerlessRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -27671,17 +27785,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not synchronize with the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
-     * You must specify both ScaleMin and ScaleMax. The upper and lower limits specify the additional elastic PCUs beyond the defined specifications and do not include the defined specifications.</p>
+     * <p>Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not affect the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
+     * You must specify both ScaleMin and ScaleMax. The upper and lower limits specify the additional elastic PCUs outside the defined specifications and do not include the defined specifications.</p>
      * <ul>
      * <li>If both ScaleMin and ScaleMax are set to 0, the operation returns a success response without enabling Search Serverless. If Search Serverless is already enabled, this call does not disable it.</li>
      * <li>If the valid upper and lower limits are not both 0, the enabling operation is submitted. You can also specify the sensitivity, CPU scale-up threshold, and CPU scale-down threshold.</li>
-     * <li>To modify the configurations after Search Serverless is enabled, call ModifySearchServerlessConf. To disable it, call DisableSearchServerless.
+     * <li>To modify the configurations after Search Serverless is enabled, call ModifySearchServerlessConf. To disable Search Serverless, call DisableSearchServerless.
      * A success response does not indicate that the node resources are immediately adjusted. You can call DescribeSearchServerlessConf to query the enabling status and configurations of Search Serverless.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Enables steady-state Serverless for the associated Search cluster and sets the upper and lower limits of additional elastic PCUs per node.</p>
+     * <p>Enables steady-state Serverless for an associated Search cluster and sets the upper and lower limits of additional elastic PCUs per node.</p>
      * 
      * @param request EnableSearchServerlessRequest
      * @return EnableSearchServerlessResponse
@@ -27909,12 +28023,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Switches the primary node of an edge cloud cluster. This operation applies only to edge clusters deployed by using MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge regions and call DescribeDBClustersZonal to obtain the edge cluster ID. For standard PolarDB clusters, use FailoverDBCluster.</p>
+     * <p>Switches the primary node of an edge cloud cluster. This operation applies only to edge clusters deployed through MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge regions and call DescribeDBClustersZonal to obtain the edge cluster ID. For standard PolarDB clusters, use FailoverDBCluster.</p>
      * <h2>Before you begin</h2>
-     * <p>Complete the prerequisites. Note that this API applies only to edge clusters deployed by using MyBase or ENS. Specify the method to obtain the edge cluster ID, and note that you must use FailoverDBCluster for standard clusters.</p>
+     * <p>Complete the prerequisites. Note that this API applies only to edge clusters deployed through MyBase or ENS, specify the method to obtain edge clusters, and state that standard clusters should use FailoverDBCluster.</p>
      * 
      * <b>summary</b> : 
-     * <p>Performs a primary/secondary switchover.</p>
+     * <p>Switches the primary node of an edge cluster.</p>
      * 
      * @param request FailoverDBClusterZonalRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -27978,12 +28092,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Switches the primary node of an edge cloud cluster. This operation applies only to edge clusters deployed by using MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge regions and call DescribeDBClustersZonal to obtain the edge cluster ID. For standard PolarDB clusters, use FailoverDBCluster.</p>
+     * <p>Switches the primary node of an edge cloud cluster. This operation applies only to edge clusters deployed through MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge regions and call DescribeDBClustersZonal to obtain the edge cluster ID. For standard PolarDB clusters, use FailoverDBCluster.</p>
      * <h2>Before you begin</h2>
-     * <p>Complete the prerequisites. Note that this API applies only to edge clusters deployed by using MyBase or ENS. Specify the method to obtain the edge cluster ID, and note that you must use FailoverDBCluster for standard clusters.</p>
+     * <p>Complete the prerequisites. Note that this API applies only to edge clusters deployed through MyBase or ENS, specify the method to obtain edge clusters, and state that standard clusters should use FailoverDBCluster.</p>
      * 
      * <b>summary</b> : 
-     * <p>Performs a primary/secondary switchover.</p>
+     * <p>Switches the primary node of an edge cluster.</p>
      * 
      * @param request FailoverDBClusterZonalRequest
      * @return FailoverDBClusterZonalResponse
@@ -28314,10 +28428,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <blockquote>
      * <ul>
      * <li>An account can be associated with one or more databases.</li>
-     * <li>If the target account already has access permissions to the specified database, the operation directly returns a success response.</li>
-     * <li>The cluster must be in the running state. Otherwise, the operation fails.</li>
+     * <li>If the target account already has access permissions for the specified database, the request succeeds directly.</li>
+     * <li>The cluster must be in the Running state. Otherwise, the operation failed.</li>
      * <li>Only PolarDB for MySQL is supported.</li>
-     * <li>A privileged account has permissions on all databases in the cluster by default and does not require authorization.</li>
+     * <li>Privileged accounts have permissions on all databases in the cluster by default and do not require authorization.</li>
      * </ul>
      * </blockquote>
      * 
@@ -28393,10 +28507,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <blockquote>
      * <ul>
      * <li>An account can be associated with one or more databases.</li>
-     * <li>If the target account already has access permissions to the specified database, the operation directly returns a success response.</li>
-     * <li>The cluster must be in the running state. Otherwise, the operation fails.</li>
+     * <li>If the target account already has access permissions for the specified database, the request succeeds directly.</li>
+     * <li>The cluster must be in the Running state. Otherwise, the operation failed.</li>
      * <li>Only PolarDB for MySQL is supported.</li>
-     * <li>A privileged account has permissions on all databases in the cluster by default and does not require authorization.</li>
+     * <li>Privileged accounts have permissions on all databases in the cluster by default and do not require authorization.</li>
      * </ul>
      * </blockquote>
      * 
@@ -28413,7 +28527,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the privileges of an account in a PolarDB on ENS cluster.</p>
+     * <p>Modifies the account permissions of PolarDB on ENS.</p>
      * 
      * @param request GrantAccountPrivilegeZonalRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -28477,7 +28591,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the privileges of an account in a PolarDB on ENS cluster.</p>
+     * <p>Modifies the account permissions of PolarDB on ENS.</p>
      * 
      * @param request GrantAccountPrivilegeZonalRequest
      * @return GrantAccountPrivilegeZonalResponse
@@ -29179,17 +29293,39 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the AI cluster model or the customer-facing invocation name.</p>
+     * <p>Modifies the model or display name of an AI cluster.</p>
      * 
-     * @param request ModifyAIDBClusterModelRequest
+     * @param tmpReq ModifyAIDBClusterModelRequest
      * @param runtime runtime options for this request RuntimeOptions
      * @return ModifyAIDBClusterModelResponse
      */
-    public ModifyAIDBClusterModelResponse modifyAIDBClusterModelWithOptions(ModifyAIDBClusterModelRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
-        com.aliyun.teautil.Common.validateModel(request);
+    public ModifyAIDBClusterModelResponse modifyAIDBClusterModelWithOptions(ModifyAIDBClusterModelRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        ModifyAIDBClusterModelShrinkRequest request = new ModifyAIDBClusterModelShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.environmentVariables)) {
+            request.environmentVariablesShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.environmentVariables, "EnvironmentVariables", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.removeEnvironmentVariables)) {
+            request.removeEnvironmentVariablesShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.removeEnvironmentVariables, "RemoveEnvironmentVariables", "json");
+        }
+
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.customOssBucketName)) {
+            query.put("CustomOssBucketName", request.customOssBucketName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.customOssBucketPath)) {
+            query.put("CustomOssBucketPath", request.customOssBucketPath);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.DBClusterId)) {
             query.put("DBClusterId", request.DBClusterId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.directCommand)) {
+            query.put("DirectCommand", request.directCommand);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.displayModelName)) {
@@ -29200,6 +29336,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("DryRun", request.dryRun);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.environmentVariablesShrink)) {
+            query.put("EnvironmentVariables", request.environmentVariablesShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.expectedRegistrationVersion)) {
+            query.put("ExpectedRegistrationVersion", request.expectedRegistrationVersion);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.modelName)) {
             query.put("ModelName", request.modelName);
         }
@@ -29208,8 +29352,32 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("RegionId", request.regionId);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.registryPassword)) {
+            query.put("RegistryPassword", request.registryPassword);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.registryUsername)) {
+            query.put("RegistryUsername", request.registryUsername);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.removeEnvironmentVariablesShrink)) {
+            query.put("RemoveEnvironmentVariables", request.removeEnvironmentVariablesShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resetInstanceOverride)) {
+            query.put("ResetInstanceOverride", request.resetInstanceOverride);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.restartMode)) {
             query.put("RestartMode", request.restartMode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.scope)) {
+            query.put("Scope", request.scope);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.userImage)) {
+            query.put("UserImage", request.userImage);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.workerBatchSize)) {
@@ -29235,7 +29403,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the AI cluster model or the customer-facing invocation name.</p>
+     * <p>Modifies the model or display name of an AI cluster.</p>
      * 
      * @param request ModifyAIDBClusterModelRequest
      * @return ModifyAIDBClusterModelResponse
@@ -30917,7 +31085,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies a scheduled task policy.</p>
+     * <p>Modifies the policy for a scheduled task.</p>
      * 
      * @param request ModifyCronJobPolicyServerlessRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -31029,7 +31197,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies a scheduled task policy.</p>
+     * <p>Modifies the policy for a scheduled task.</p>
      * 
      * @param request ModifyCronJobPolicyServerlessRequest
      * @return ModifyCronJobPolicyServerlessResponse
@@ -31149,7 +31317,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates or modifies the whitelist of a cluster, including IP whitelists and security groups.</p>
+     * <p>Creates or modifies the whitelist of a cluster, including IP address whitelists and security groups.</p>
      * 
      * @param request ModifyDBClusterAccessWhitelistRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -31237,7 +31405,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates or modifies the whitelist of a cluster, including IP whitelists and security groups.</p>
+     * <p>Creates or modifies the whitelist of a cluster, including IP address whitelists and security groups.</p>
      * 
      * @param request ModifyDBClusterAccessWhitelistRequest
      * @return ModifyDBClusterAccessWhitelistResponse
@@ -31851,7 +32019,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is applicable only to edge cloud clusters. Before you call this operation, you must have applied for an edge cloud cluster through MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge cloud regions and call DescribeDBClustersZonal to obtain the edge cloud cluster ID. This operation is not applicable to common PolarDB clusters.</p>
+     * <p>This operation applies only to edge cloud clusters. Before you call this operation, you must have applied for an edge cloud cluster through MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge cloud regions and call DescribeDBClustersZonal to obtain the edge cloud cluster ID. This operation does not apply to common PolarDB clusters.</p>
      * 
      * <b>summary</b> : 
      * <p>Modifies the endpoint of PolarDB on ENS.</p>
@@ -31942,7 +32110,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is applicable only to edge cloud clusters. Before you call this operation, you must have applied for an edge cloud cluster through MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge cloud regions and call DescribeDBClustersZonal to obtain the edge cloud cluster ID. This operation is not applicable to common PolarDB clusters.</p>
+     * <p>This operation applies only to edge cloud clusters. Before you call this operation, you must have applied for an edge cloud cluster through MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge cloud regions and call DescribeDBClustersZonal to obtain the edge cloud cluster ID. This operation does not apply to common PolarDB clusters.</p>
      * 
      * <b>summary</b> : 
      * <p>Modifies the endpoint of PolarDB on ENS.</p>
@@ -32042,7 +32210,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Complete dependency chain: You must first create a migration cluster by calling CreateDBCluster with CreationOption set to MigrationFromRDS. This step requires that AliyunDTSDefaultRole has been authorized in the DTS console.</p>
      * 
      * <b>summary</b> : 
-     * <p>Switches or rolls back a migration task for the one-click upgrade from ApsaraDB RDS to PolarDB.</p>
+     * <p>Switches or rolls back a migration task for one-click upgrade from ApsaraDB RDS to PolarDB.</p>
      * 
      * @param request ModifyDBClusterMigrationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -32121,7 +32289,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Complete dependency chain: You must first create a migration cluster by calling CreateDBCluster with CreationOption set to MigrationFromRDS. This step requires that AliyunDTSDefaultRole has been authorized in the DTS console.</p>
      * 
      * <b>summary</b> : 
-     * <p>Switches or rolls back a migration task for the one-click upgrade from ApsaraDB RDS to PolarDB.</p>
+     * <p>Switches or rolls back a migration task for one-click upgrade from ApsaraDB RDS to PolarDB.</p>
      * 
      * @param request ModifyDBClusterMigrationRequest
      * @return ModifyDBClusterMigrationResponse
@@ -35211,7 +35379,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the bucket credentials for the PolarFS path mapping.</p>
+     * <p>Modifies the bucket credentials for a PolarFS path mapping.</p>
      * 
      * @param request ModifyPolarFsMappingAuthRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -35263,7 +35431,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the bucket credentials for the PolarFS path mapping.</p>
+     * <p>Modifies the bucket credentials for a PolarFS path mapping.</p>
      * 
      * @param request ModifyPolarFsMappingAuthRequest
      * @return ModifyPolarFsMappingAuthResponse
@@ -35819,7 +35987,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies task information in Task Center.</p>
+     * <p>Updates task information in the task center.</p>
      * 
      * @param request ModifyTaskInfoRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -35879,7 +36047,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies task information in Task Center.</p>
+     * <p>Updates task information in the task center.</p>
      * 
      * @param request ModifyTaskInfoRequest
      * @return ModifyTaskInfoResponse
@@ -36342,6 +36510,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         }
 
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.baseModel)) {
+            query.put("BaseModel", request.baseModel);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.containerEnvShrink)) {
             query.put("ContainerEnv", request.containerEnvShrink);
         }
@@ -36382,6 +36554,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("ModelParams", request.modelParamsShrink);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.pfsInstanceId)) {
+            query.put("PfsInstanceId", request.pfsInstanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pfsPath)) {
+            query.put("PfsPath", request.pfsPath);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.publicWeightId)) {
+            query.put("PublicWeightId", request.publicWeightId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
             query.put("RegionId", request.regionId);
         }
@@ -36392,6 +36576,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.registryUsername)) {
             query.put("RegistryUsername", request.registryUsername);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.source)) {
+            query.put("Source", request.source);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
@@ -36679,7 +36867,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, the physical device must initiate pairing through the PolarClaw mobile app and be approved by calling ApprovePolarClawDevicePair. After approval, the device is added to the paired device list returned by ListPolarClawDevicePairs. Pairing initiation relies on the physical device and the mobile app, and cannot be completed solely through API calls.</p>
+     * <p>Before calling this operation, the physical device must initiate pairing through the PolarClaw mobile app and be approved by calling ApprovePolarClawDevicePair to appear in the Paired list returned by ListPolarClawDevicePairs. Pairing initiation relies on the physical device and the mobile app and cannot be completed by using API calls alone.</p>
      * 
      * <b>summary</b> : 
      * <p>Removes a paired PolarClaw device.</p>
@@ -36718,7 +36906,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, the physical device must initiate pairing through the PolarClaw mobile app and be approved by calling ApprovePolarClawDevicePair. After approval, the device is added to the paired device list returned by ListPolarClawDevicePairs. Pairing initiation relies on the physical device and the mobile app, and cannot be completed solely through API calls.</p>
+     * <p>Before calling this operation, the physical device must initiate pairing through the PolarClaw mobile app and be approved by calling ApprovePolarClawDevicePair to appear in the Paired list returned by ListPolarClawDevicePairs. Pairing initiation relies on the physical device and the mobile app and cannot be completed by using API calls alone.</p>
      * 
      * <b>summary</b> : 
      * <p>Removes a paired PolarClaw device.</p>
@@ -36937,7 +37125,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Resets an account in a PolarDB for Xscale cluster.</p>
+     * <p>Resets the account of a PolarDB edge cluster.</p>
      * 
      * @param request ResetAccountZonalRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -36997,7 +37185,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Resets an account in a PolarDB for Xscale cluster.</p>
+     * <p>Resets the account of a PolarDB edge cluster.</p>
      * 
      * @param request ResetAccountZonalRequest
      * @return ResetAccountZonalResponse
@@ -37571,13 +37759,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>前提条件</h2>
-     * <p>本接口用于重启边缘云（ENS）PolarDB 集群的节点。边缘云集群需通过 CreateDBCluster 创建，并将 CloudProvider 设置为 ENS；可通过 DescribeDBClustersZonal 查询当前账号下的边缘云集群及其节点，通过 DescribeEdgeCloudRegion 查询可用的边缘云地域、中心管控地域（CentralControlRegionId）及备用边缘云地域。</p>
-     * <h2>地域说明</h2>
-     * <p>本接口 spec 未声明、也不转发 RegionId 参数；但通过 SDK 或 OpenAPI 调用时仍需指定地域，请使用 DescribeEdgeCloudRegion 返回的中心管控地域 ID，以完成 endpoint 路由；未指定地域时 SDK 无法构建正确的区域化 endpoint。若研发确认该接口为非地域化接口、调用时无需地域路由，则以研发结论为准。</p>
+     * <h2>Before you begin</h2>
+     * <p>This operation restarts a node in a PolarDB on ENS cluster. Edge clusters must be created by calling CreateDBCluster with CloudProvider set to ENS. You can call DescribeDBClustersZonal to query edge clusters and their nodes under the current account, and call DescribeEdgeCloudRegion to query available edge cloud regions, central control regions (CentralControlRegionId), and secondary edge cloud regions.</p>
+     * <h2>Region information</h2>
+     * <p>The RegionId parameter is not declared or forwarded in the specification of this operation. However, you must still specify a region when you invoke this operation through an SDK or an API call. Use the central control region ID returned by DescribeEdgeCloudRegion to complete endpoint routing. If no region is specified, the SDK cannot construct the correct area endpoint. If the development team confirms that this is a non-regionalized operation and region routing is not required when you invoke it, follow their conclusion.</p>
      * 
      * <b>summary</b> : 
-     * <p>Restarts a node of an edge cluster for PolarDB on ENS.</p>
+     * <p>Restarts a node in a PolarDB on ENS cluster.</p>
      * 
      * @param request RestartDBNodeZonalRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -37633,13 +37821,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>前提条件</h2>
-     * <p>本接口用于重启边缘云（ENS）PolarDB 集群的节点。边缘云集群需通过 CreateDBCluster 创建，并将 CloudProvider 设置为 ENS；可通过 DescribeDBClustersZonal 查询当前账号下的边缘云集群及其节点，通过 DescribeEdgeCloudRegion 查询可用的边缘云地域、中心管控地域（CentralControlRegionId）及备用边缘云地域。</p>
-     * <h2>地域说明</h2>
-     * <p>本接口 spec 未声明、也不转发 RegionId 参数；但通过 SDK 或 OpenAPI 调用时仍需指定地域，请使用 DescribeEdgeCloudRegion 返回的中心管控地域 ID，以完成 endpoint 路由；未指定地域时 SDK 无法构建正确的区域化 endpoint。若研发确认该接口为非地域化接口、调用时无需地域路由，则以研发结论为准。</p>
+     * <h2>Before you begin</h2>
+     * <p>This operation restarts a node in a PolarDB on ENS cluster. Edge clusters must be created by calling CreateDBCluster with CloudProvider set to ENS. You can call DescribeDBClustersZonal to query edge clusters and their nodes under the current account, and call DescribeEdgeCloudRegion to query available edge cloud regions, central control regions (CentralControlRegionId), and secondary edge cloud regions.</p>
+     * <h2>Region information</h2>
+     * <p>The RegionId parameter is not declared or forwarded in the specification of this operation. However, you must still specify a region when you invoke this operation through an SDK or an API call. Use the central control region ID returned by DescribeEdgeCloudRegion to complete endpoint routing. If no region is specified, the SDK cannot construct the correct area endpoint. If the development team confirms that this is a non-regionalized operation and region routing is not required when you invoke it, follow their conclusion.</p>
      * 
      * <b>summary</b> : 
-     * <p>Restarts a node of an edge cluster for PolarDB on ENS.</p>
+     * <p>Restarts a node in a PolarDB on ENS cluster.</p>
      * 
      * @param request RestartDBNodeZonalRequest
      * @return RestartDBNodeZonalResponse
@@ -38015,7 +38203,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Revokes account permissions.</p>
+     * <p>Revokes account privileges.</p>
      * 
      * @param request RevokeAccountPrivilegeZonalRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -38075,7 +38263,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Revokes account permissions.</p>
+     * <p>Revokes account privileges.</p>
      * 
      * @param request RevokeAccountPrivilegeZonalRequest
      * @return RevokeAccountPrivilegeZonalResponse
@@ -38837,10 +39025,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Resource Control is used to limit the CPU resources that can be used by a specified user, database, query, or connection in a PolarDB for MySQL cluster. This release provides the capabilities to create, modify, delete, attach, and unbind resource control rules. It does not provide the capability to query Resource Control CPU usage.</p>
-     * <h3>Before you begin</h3>
+     * <p>Resource Control is used to limit the CPU resources available to specified users, databases, queries, or connections in a PolarDB for MySQL cluster. The current release supports creating, modifying, deleting, associating, and disassociating resource control rules, but does not support querying Resource Control CPU utilization.</p>
+     * <h3>Limits</h3>
      * <ul>
-     * <li>This operation applies only to PolarDB for MySQL Cluster Edition clusters that support Resource Control. PolarDB for MySQL Standard Edition is not supported.</li>
+     * <li>Applicable only to PolarDB for MySQL Cluster Edition clusters that support Resource Control. PolarDB for MySQL Standard Edition is not supported.</li>
      * <li>The cluster kernel parameter loose_enable_resource_control must be set to ON.<blockquote>
      * <p>Notice: This is a notice.</notice></p>
      * </blockquote>
@@ -38848,7 +39036,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Unbinds a specified resource control rule from a user, database, query, or connection in a PolarDB for MySQL cluster. After the unbinding is successful, the resource control rule no longer limits the CPU quota of the corresponding target object.</p>
+     * <p>Disassociates a specified resource control rule from users, databases, queries, or connections in a PolarDB for MySQL cluster. After the disassociation succeeds, the resource control rule no longer limits the CPU quota of the corresponding target objects.</p>
      * 
      * @param request UnbindResourceControlRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -38896,10 +39084,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Resource Control is used to limit the CPU resources that can be used by a specified user, database, query, or connection in a PolarDB for MySQL cluster. This release provides the capabilities to create, modify, delete, attach, and unbind resource control rules. It does not provide the capability to query Resource Control CPU usage.</p>
-     * <h3>Before you begin</h3>
+     * <p>Resource Control is used to limit the CPU resources available to specified users, databases, queries, or connections in a PolarDB for MySQL cluster. The current release supports creating, modifying, deleting, associating, and disassociating resource control rules, but does not support querying Resource Control CPU utilization.</p>
+     * <h3>Limits</h3>
      * <ul>
-     * <li>This operation applies only to PolarDB for MySQL Cluster Edition clusters that support Resource Control. PolarDB for MySQL Standard Edition is not supported.</li>
+     * <li>Applicable only to PolarDB for MySQL Cluster Edition clusters that support Resource Control. PolarDB for MySQL Standard Edition is not supported.</li>
      * <li>The cluster kernel parameter loose_enable_resource_control must be set to ON.<blockquote>
      * <p>Notice: This is a notice.</notice></p>
      * </blockquote>
@@ -38907,7 +39095,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Unbinds a specified resource control rule from a user, database, query, or connection in a PolarDB for MySQL cluster. After the unbinding is successful, the resource control rule no longer limits the CPU quota of the corresponding target object.</p>
+     * <p>Disassociates a specified resource control rule from users, databases, queries, or connections in a PolarDB for MySQL cluster. After the disassociation succeeds, the resource control rule no longer limits the CPU quota of the corresponding target objects.</p>
      * 
      * @param request UnbindResourceControlRequest
      * @return UnbindResourceControlResponse
@@ -40159,7 +40347,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Upgrades the minor engine version of a PolarDB on ENS cluster.</p>
+     * <p>Upgrades the minor version of a PolarDB on ENS cluster.</p>
      * 
      * @param request UpgradeDBClusterVersionZonalRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -40243,7 +40431,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Upgrades the minor engine version of a PolarDB on ENS cluster.</p>
+     * <p>Upgrades the minor version of a PolarDB on ENS cluster.</p>
      * 
      * @param request UpgradeDBClusterVersionZonalRequest
      * @return UpgradeDBClusterVersionZonalResponse

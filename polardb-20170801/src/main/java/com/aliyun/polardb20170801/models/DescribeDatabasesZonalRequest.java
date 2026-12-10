@@ -24,7 +24,7 @@ public class DescribeDatabasesZonalRequest extends TeaModel {
     public String DBName;
 
     /**
-     * <p>The maximum number of entries to return in this call.</p>
+     * <p>The maximum number of entries to return for the current request.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -48,7 +48,7 @@ public class DescribeDatabasesZonalRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The page number. Valid values: integers greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.</p>
+     * <p>The page number. Valid values: integers greater than 0 and up to the maximum value of the Integer data type. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

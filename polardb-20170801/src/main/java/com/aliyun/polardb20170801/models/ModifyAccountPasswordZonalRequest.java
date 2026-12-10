@@ -15,7 +15,7 @@ public class ModifyAccountPasswordZonalRequest extends TeaModel {
     public String accountName;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. The value must be unique across different requests, case-sensitive, and up to 64 ASCII characters in length.</p>
+     * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. The value must be unique across different requests, is case-sensitive, and can be up to 64 ASCII characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>6000170000591aed949d0f5********************</p>
@@ -24,7 +24,7 @@ public class ModifyAccountPasswordZonalRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The ID of the edge cluster. This operation applies only to zonal edge clusters. You can obtain a valid ID by calling the DescribeDBClustersZonal operation. Standard PolarDB cluster IDs are not supported. For standard clusters, use the ModifyAccountPassword operation.</p>
+     * <p>The ID of the edge cluster. This operation is applicable only to zonal edge clusters. You can call the DescribeDBClustersZonal operation to obtain valid IDs. Standard PolarDB cluster IDs are not supported. For standard clusters, use ModifyAccountPassword.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

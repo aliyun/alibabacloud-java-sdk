@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class BindResourceControlRequest extends TeaModel {
     /**
-     * <p>The PolarDB cluster ID.</p>
+     * <p>The ID of the PolarDB cluster.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class BindResourceControlRequest extends TeaModel {
     public String DBClusterId;
 
     /**
-     * <p>The region ID of the PolarDB cluster.</p>
+     * <p>The ID of the region where the PolarDB cluster is deployed.</p>
      * <blockquote>
      * <p>You can call the <a href="https://help.aliyun.com/document_detail/98041.html">DescribeRegions</a> operation to query available regions.</p>
      * </blockquote>
@@ -27,7 +27,7 @@ public class BindResourceControlRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The name of the resource control rule. The name must be 1 to 63 ASCII bytes in length, start with a letter, and can contain only letters, digits, and underscores.</p>
+     * <p>The name of the resource control rule. The name must be 1 to 63 ASCII characters in length, start with a letter, and contain only letters, digits, and underscores.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -37,7 +37,7 @@ public class BindResourceControlRequest extends TeaModel {
     public String resourceControlName;
 
     /**
-     * <p>The type of the binding target. Valid values: USER, DATABASE, QUERY, CONNECTION. The value is case-insensitive.</p>
+     * <p>The type of the binding target. Valid values: USER, DATABASE, QUERY, and CONNECTION. The values are case-insensitive.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -47,7 +47,7 @@ public class BindResourceControlRequest extends TeaModel {
     public String targetType;
 
     /**
-     * <p>The value of the binding target. The format depends on the value of TargetType. For more information, see the table below.</p>
+     * <p>The value of the binding target. The specific format is determined by TargetType. For more information, see the following table.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

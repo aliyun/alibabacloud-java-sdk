@@ -5,7 +5,16 @@ import com.aliyun.tea.*;
 
 public class RegisterAIDBClusterCustomModelShrinkRequest extends TeaModel {
     /**
-     * <p>The startup environment variables of the container. Variable names cannot be empty or contain whitespace. Variable values can be empty strings.</p>
+     * <p>The foundation model. Required for new registrations. If omitted during an update, the original value is retained.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>qwen3.6-plus</p>
+     */
+    @NameInMap("BaseModel")
+    public String baseModel;
+
+    /**
+     * <p>The container startup environment variables. Variable names cannot be empty or contain whitespace. Variable values can be empty strings.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;HF_HOME&quot;:&quot;/cache/hf&quot;,&quot;EMPTY_VALUE&quot;:&quot;&quot;}</p>
@@ -14,8 +23,7 @@ public class RegisterAIDBClusterCustomModelShrinkRequest extends TeaModel {
     public String containerEnvShrink;
 
     /**
-     * <p>The name of the OSS bucket.</p>
-     * <p>This parameter is required.</p>
+     * <p>The name of the OSS bucket. Required only when Source is set to oss.</p>
      * 
      * <strong>example:</strong>
      * <p>my-model-bucket</p>
@@ -24,8 +32,7 @@ public class RegisterAIDBClusterCustomModelShrinkRequest extends TeaModel {
     public String customOssBucketName;
 
     /**
-     * <p>The path of the model in the OSS bucket.</p>
-     * <p>This parameter is required.</p>
+     * <p>The model path in the OSS bucket. Required only when Source is set to oss. The path must start with a forward slash (/).</p>
      * 
      * <strong>example:</strong>
      * <p>models/qwen3</p>
@@ -34,7 +41,7 @@ public class RegisterAIDBClusterCustomModelShrinkRequest extends TeaModel {
     public String customOssBucketPath;
 
     /**
-     * <p>The GPU instance type used for model deployment. This parameter is required when configuring deployment parameters.</p>
+     * <p>The GPU instance type used for model deployment. Required when configuring deployment parameters.</p>
      * 
      * <strong>example:</strong>
      * <p>polardb.gpu.gn8is.4xlarge</p>
@@ -52,7 +59,7 @@ public class RegisterAIDBClusterCustomModelShrinkRequest extends TeaModel {
     public String directCommand;
 
     /**
-     * <p>The display name in the candidate list and the initial client invocation name.</p>
+     * <p>The display name in the candidate list and the initial name for client invocation.</p>
      * 
      * <strong>example:</strong>
      * <p>my-qwen3</p>
@@ -61,7 +68,7 @@ public class RegisterAIDBClusterCustomModelShrinkRequest extends TeaModel {
     public String displayModelName;
 
     /**
-     * <p>The full reference of the custom inference image, in the format of registry/repository:tag.</p>
+     * <p>The full reference of the customer-owned inference image, in the format of registry/repository:tag.</p>
      * 
      * <strong>example:</strong>
      * <p>registry.example.com/customer/model:v1</p>
@@ -70,7 +77,7 @@ public class RegisterAIDBClusterCustomModelShrinkRequest extends TeaModel {
     public String imageName;
 
     /**
-     * <p>The inference engine. This parameter is required when configuring deployment parameters. Valid values: vllm and sglang.</p>
+     * <p>The inference engine. Required when configuring deployment parameters. Valid values: vllm and sglang.</p>
      * 
      * <strong>example:</strong>
      * <p>vllm</p>
@@ -79,7 +86,7 @@ public class RegisterAIDBClusterCustomModelShrinkRequest extends TeaModel {
     public String inferenceEngine;
 
     /**
-     * <p>The registration key and directory name of the custom model.</p>
+     * <p>The custom model registration key and model directory name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -89,13 +96,40 @@ public class RegisterAIDBClusterCustomModelShrinkRequest extends TeaModel {
     public String modelName;
 
     /**
-     * <p>The startup parameters of the model. Parameter keys must start with --.</p>
+     * <p>The model startup parameters. Parameter keys must start with --.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;--max-model-len&quot;:&quot;32768&quot;}</p>
      */
     @NameInMap("ModelParams")
     public String modelParamsShrink;
+
+    /**
+     * <p>The ID of the AI cache instance for the PFS source.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>pfs-example</p>
+     */
+    @NameInMap("PfsInstanceId")
+    public String pfsInstanceId;
+
+    /**
+     * <p>The absolute weight directory for the PFS source.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>/weights/my-qwen</p>
+     */
+    @NameInMap("PfsPath")
+    public String pfsPath;
+
+    /**
+     * <p>The exact model name in the public weight directory.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>qwen3.6-plus</p>
+     */
+    @NameInMap("PublicWeightId")
+    public String publicWeightId;
 
     /**
      * <p>The region ID.</p>
@@ -108,7 +142,7 @@ public class RegisterAIDBClusterCustomModelShrinkRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The password or temporary token for the image repository. This parameter is required when ImageName is specified.</p>
+     * <p>The password or temporary token for the customer image repository. Required when ImageName is specified. Can be omitted for anonymous images, but must be provided in pairs with the username.</p>
      * 
      * <strong>example:</strong>
      * <p>temporary-token</p>
@@ -117,7 +151,7 @@ public class RegisterAIDBClusterCustomModelShrinkRequest extends TeaModel {
     public String registryPassword;
 
     /**
-     * <p>The username for the image repository. This parameter is required when ImageName is specified.</p>
+     * <p>The username for the customer image repository. Required when ImageName is specified. Can be omitted for anonymous images, but must be provided in pairs with the password.</p>
      * 
      * <strong>example:</strong>
      * <p>temporary-user</p>
@@ -125,9 +159,26 @@ public class RegisterAIDBClusterCustomModelShrinkRequest extends TeaModel {
     @NameInMap("RegistryUsername")
     public String registryUsername;
 
+    /**
+     * <p>The source of the model weights. Valid values: oss, pfs, and public. If omitted, the default value is oss.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>pfs</p>
+     */
+    @NameInMap("Source")
+    public String source;
+
     public static RegisterAIDBClusterCustomModelShrinkRequest build(java.util.Map<String, ?> map) throws Exception {
         RegisterAIDBClusterCustomModelShrinkRequest self = new RegisterAIDBClusterCustomModelShrinkRequest();
         return TeaModel.build(map, self);
+    }
+
+    public RegisterAIDBClusterCustomModelShrinkRequest setBaseModel(String baseModel) {
+        this.baseModel = baseModel;
+        return this;
+    }
+    public String getBaseModel() {
+        return this.baseModel;
     }
 
     public RegisterAIDBClusterCustomModelShrinkRequest setContainerEnvShrink(String containerEnvShrink) {
@@ -210,6 +261,30 @@ public class RegisterAIDBClusterCustomModelShrinkRequest extends TeaModel {
         return this.modelParamsShrink;
     }
 
+    public RegisterAIDBClusterCustomModelShrinkRequest setPfsInstanceId(String pfsInstanceId) {
+        this.pfsInstanceId = pfsInstanceId;
+        return this;
+    }
+    public String getPfsInstanceId() {
+        return this.pfsInstanceId;
+    }
+
+    public RegisterAIDBClusterCustomModelShrinkRequest setPfsPath(String pfsPath) {
+        this.pfsPath = pfsPath;
+        return this;
+    }
+    public String getPfsPath() {
+        return this.pfsPath;
+    }
+
+    public RegisterAIDBClusterCustomModelShrinkRequest setPublicWeightId(String publicWeightId) {
+        this.publicWeightId = publicWeightId;
+        return this;
+    }
+    public String getPublicWeightId() {
+        return this.publicWeightId;
+    }
+
     public RegisterAIDBClusterCustomModelShrinkRequest setRegionId(String regionId) {
         this.regionId = regionId;
         return this;
@@ -232,6 +307,14 @@ public class RegisterAIDBClusterCustomModelShrinkRequest extends TeaModel {
     }
     public String getRegistryUsername() {
         return this.registryUsername;
+    }
+
+    public RegisterAIDBClusterCustomModelShrinkRequest setSource(String source) {
+        this.source = source;
+        return this;
+    }
+    public String getSource() {
+        return this.source;
     }
 
 }

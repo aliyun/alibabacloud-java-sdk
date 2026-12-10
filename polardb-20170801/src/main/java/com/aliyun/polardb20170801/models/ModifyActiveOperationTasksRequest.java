@@ -5,15 +5,15 @@ import com.aliyun.tea.*;
 
 public class ModifyActiveOperationTasksRequest extends TeaModel {
     /**
-     * <p>Specifies whether to immediately start execution scheduling.</p>
+     * <p>Specifies whether to immediately enter the execution scheduling phase.</p>
      * <ul>
      * <li>0: No (default).</li>
      * <li>1: Yes.</li>
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>If the value is 0, the SwitchTime parameter is required.</li>
-     * <li>If the value is 1, the SwitchTime parameter does not take effect. The event start time is set to the current time, and the switchover time is automatically calculated based on the new start time. The event immediately enters execution scheduling (not an immediate switchover) and begins pre-switchover preparations. The switchover is performed after the preparations are complete. You can call the DescribeActiveOperationTasks operation and obtain the preparation time from the PrepareInterval response parameter.</li>
+     * <li>If the value is 0, SwitchTime is required.</li>
+     * <li>If the value is 1, SwitchTime does not take effect. The event start time is set to the current time, and the switchover time is automatically calculated based on the new start time. The event immediately enters the execution scheduling phase (but does not switch over immediately). Preparations for the switchover are performed, and the switchover is executed after the preparations are complete. You can call the DescribeActiveOperationTasks operation and obtain the preparation time from the value of the PrepareInterval response parameter.</li>
      * </ul>
      * </blockquote>
      * 
@@ -52,11 +52,11 @@ public class ModifyActiveOperationTasksRequest extends TeaModel {
     public String securityToken;
 
     /**
-     * <p>The planned switchover time to set. Specify the time in the yyyy-MM-ddTHH:mm:ssZ format (UTC).</p>
+     * <p>The scheduled switchover time to set. The time must be in the yyyy-MM-ddTHH:mm:ssZ format (UTC).</p>
      * <blockquote>
      * <ul>
      * <li>The time cannot be later than the deadline.</li>
-     * <li>You can call the DescribeActiveOperationTasks operation and obtain the deadline from the Deadline response parameter.</li>
+     * <li>You can call the DescribeActiveOperationTasks operation and obtain the deadline from the value of the Deadline response parameter.</li>
      * </ul>
      * </blockquote>
      * 

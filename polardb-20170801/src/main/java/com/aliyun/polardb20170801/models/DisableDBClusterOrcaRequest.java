@@ -7,8 +7,8 @@ public class DisableDBClusterOrcaRequest extends TeaModel {
     /**
      * <p>Specifies whether to clean up data. Valid values:</p>
      * <ul>
-     * <li><strong>Enable</strong>: Cleans up data.</li>
-     * <li><strong>Disable</strong>: Does not clean up data.</li>
+     * <li><strong>Enable</strong>: Enabled.</li>
+     * <li><strong>Disable</strong>: Disabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,9 +18,9 @@ public class DisableDBClusterOrcaRequest extends TeaModel {
     public String cleanData;
 
     /**
-     * <p>The cluster ID.</p>
+     * <p>The ID of the cluster.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/98094.html">DescribeDBClusters</a> operation to query all clusters in the specified region, including their cluster IDs.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/98094.html">DescribeDBClusters</a> operation to view all clusters in the specified region, including the cluster ID.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

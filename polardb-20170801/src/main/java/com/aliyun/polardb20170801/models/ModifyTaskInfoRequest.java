@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyTaskInfoRequest extends TeaModel {
     /**
-     * <p>The operation parameters for the task.</p>
+     * <p>The operation parameters of the task.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -33,7 +33,7 @@ public class ModifyTaskInfoRequest extends TeaModel {
     public String securityToken;
 
     /**
-     * <p>The name of the task step to modify. Usage note: These two parameters are required in actual calls. If they are not provided, the Param.Invalid error is returned.</p>
+     * <p>The name of the task step to be updated. This parameter is required. If you do not specify this parameter, the service returns Param.Invalid (400).</p>
      * 
      * <strong>example:</strong>
      * <p>create_instance</p>
@@ -42,16 +42,16 @@ public class ModifyTaskInfoRequest extends TeaModel {
     public String stepName;
 
     /**
-     * <p>The name of the API operation associated with the task. Usage note: These two parameters are required in actual calls. If they are not provided, the Param.Invalid error is returned. Usage note: Provide a complete list of valid values or instructions on how to obtain them (such as by calling an associated query API), and correct the current invalid example value CreateDBInstance to an actual valid TaskAction value.</p>
+     * <p>The name of the API operation associated with the task, which is defined by the task center. Currently, only modifySwitchTime is verified and supported. For other values, confirm with the task center or the R&amp;D team before use. This parameter is required. If you do not specify this parameter, the service returns Param.Invalid (400). The task action names returned by operations such as DescribeTasks cannot be directly used as the TaskAction input parameter for this operation.</p>
      * 
      * <strong>example:</strong>
-     * <p>CreateDBInstance</p>
+     * <p>modifySwitchTime</p>
      */
     @NameInMap("TaskAction")
     public String taskAction;
 
     /**
-     * <p>The ID of the task to modify.</p>
+     * <p>The ID of the task to be updated. The ID is provided by the task center. You can obtain the task ID by calling task query operations such as DescribeTasks, DescribeHistoryTasks, and DescribeScheduleTasks.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

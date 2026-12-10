@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDBClusterEncryptionKeyResponseBody extends TeaModel {
     /**
-     * <p>The list of keys.</p>
+     * <p>The list of encryption keys.</p>
      */
     @NameInMap("EncryptionKeyList")
     public java.util.List<DescribeDBClusterEncryptionKeyResponseBodyEncryptionKeyList> encryptionKeyList;
@@ -60,9 +60,9 @@ public class DescribeDBClusterEncryptionKeyResponseBody extends TeaModel {
         public String creator;
 
         /**
-         * <p>The scheduled time to delete the key. The format is yyyy-MM-ddTHH:mm:ssZ (UTC).</p>
+         * <p>The scheduled deletion time of the key. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).</p>
          * <ul>
-         * <li>This field is empty if the key is not scheduled for deletion.</li>
+         * <li>If you have not scheduled the key for deletion, this field is empty.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -92,10 +92,8 @@ public class DescribeDBClusterEncryptionKeyResponseBody extends TeaModel {
         /**
          * <p>The status of the key. Valid values:</p>
          * <ul>
-         * <li><p>Enabled: The key is enabled.</p>
-         * </li>
-         * <li><p>Disabled: The key is not enabled.</p>
-         * </li>
+         * <li>Enabled: The key is enabled.</li>
+         * <li>Disabled: The key is disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -107,10 +105,8 @@ public class DescribeDBClusterEncryptionKeyResponseBody extends TeaModel {
         /**
          * <p>The type of the key. Valid values:</p>
          * <ul>
-         * <li><p>CMK: customer master key</p>
-         * </li>
-         * <li><p>ServiceKey: service key</p>
-         * </li>
+         * <li>CMK: Customer master key.</li>
+         * <li>ServiceKey: Service key.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -120,7 +116,7 @@ public class DescribeDBClusterEncryptionKeyResponseBody extends TeaModel {
         public String keyType;
 
         /**
-         * <p>The purpose of the key.</p>
+         * <p>The usage of the key.</p>
          * 
          * <strong>example:</strong>
          * <p>ENCRYPT/DECRYPT</p>
@@ -129,7 +125,7 @@ public class DescribeDBClusterEncryptionKeyResponseBody extends TeaModel {
         public String keyUsage;
 
         /**
-         * <p>The expiration time of the key. The format is yyyy-MM-ddTHH:mm:ssZ (UTC).</p>
+         * <p>The expiration time of the key material. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).</p>
          * 
          * <strong>example:</strong>
          * <p>2025-10-18T08:14:16Z</p>
@@ -138,7 +134,7 @@ public class DescribeDBClusterEncryptionKeyResponseBody extends TeaModel {
         public String materialExpireTime;
 
         /**
-         * <p>The source of the key.</p>
+         * <p>The origin of the key.</p>
          * 
          * <strong>example:</strong>
          * <p>Aliyun_KMS</p>
@@ -147,12 +143,10 @@ public class DescribeDBClusterEncryptionKeyResponseBody extends TeaModel {
         public String origin;
 
         /**
-         * <p>The service that uses the key. Valid values:</p>
+         * <p>The usage scenario of the key. Valid values:</p>
          * <ul>
-         * <li><p>TDE: transparent data encryption (TDE).</p>
-         * </li>
-         * <li><p>DiskEncryption: disk encryption.</p>
-         * </li>
+         * <li>TDE: Transparent data encryption.</li>
+         * <li>DiskEncryption: Cloud disk encryption.</li>
          * </ul>
          * 
          * <strong>example:</strong>

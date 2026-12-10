@@ -17,7 +17,7 @@ public class DescribeHALogsRequest extends TeaModel {
     /**
      * <p>The node ID.</p>
      * <blockquote>
-     * <p>Queries the HA failover records of the specified DBNodeId. You can call the <a href="https://help.aliyun.com/document_detail/98094.html">DescribeDBClusters</a> operation to query the details of all clusters under your account, including node IDs.</p>
+     * <p>Queries the high-availability switchover records of DBNodeId. You can call the <a href="https://help.aliyun.com/document_detail/98094.html">DescribeDBClusters</a> operation to query the details of all clusters under your account, including the node IDs.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -27,7 +27,7 @@ public class DescribeHALogsRequest extends TeaModel {
     public String DBNodeId;
 
     /**
-     * <p>The end time of the query. The end time must be later than the start time. Specify the time in the <code>YYYY-MM-DDThh:mm:ssZ</code> format (UTC).</p>
+     * <p>The end time of the query. The end time must be later than the start time. Specify the time in the ISO 8601 standard in the <code>YYYY-MM-DDThh:mm:ssZ</code> format. The time must be in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2025-05-23T01:01:00Z</p>
@@ -64,7 +64,7 @@ public class DescribeHALogsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The start time of the query. Specify the time in the <code>YYYY-MM-DDThh:mm:ssZ</code> format (UTC).</p>
+     * <p>The start time of the query. Specify the time in the ISO 8601 standard in the <code>YYYY-MM-DDThh:mm:ssZ</code> format. The time must be in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2025-05-01T00:00:00Z</p>

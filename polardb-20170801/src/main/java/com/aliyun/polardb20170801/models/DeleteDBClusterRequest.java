@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class DeleteDBClusterRequest extends TeaModel {
     /**
-     * <p>The data retention policy for backups when the cluster is deleted. Valid values:</p>
+     * <p>The data retention policy for backup sets when the cluster is deleted. Valid values:</p>
      * <ul>
-     * <li><strong>ALL</strong>: Retains all backups for long-term retention (LTR).</li>
-     * <li><strong>LATEST</strong>: Retains the latest backup for long-term retention (LTR). An automatic backup is created before you delete the cluster.</li>
-     * <li><strong>NONE</strong>: Does not retain any backups when the cluster is deleted.</li>
+     * <li><strong>ALL</strong>: retains all backups for long-term retention (LTR).</li>
+     * <li><strong>LATEST</strong>: retains the latest backup for long-term retention (LTR). An automatic backup is created before you delete the cluster.</li>
+     * <li><strong>NONE</strong>: does not retain any backup sets when the cluster is deleted.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -47,12 +47,7 @@ public class DeleteDBClusterRequest extends TeaModel {
     public String DBClusterId;
 
     /**
-     * <p>Specifies whether to perform only a dry run. Valid values:</p>
-     * <ul>
-     * <li>true: Performs only a dry run without making actual changes. If the dry run succeeds, DryRunOperation is returned. If the dry run fails, the corresponding error code is returned.</li>
-     * <li>false: Performs normal execution.
-     * Default value: false.</li>
-     * </ul>
+     * <p>Specifies whether to perform only a dry run. Valid values: true and false. Default value: false. If you set this parameter to true, the system checks your identity and permissions, and validates the request parameters, target cluster, deletion lock, billing method, and limits on associated features. If the dry run succeeds, the system returns the DryRunOperation error code and does not perform actual resource changes or tasks. If the dry run fails, the system returns a corresponding error code, such as OperationDenied.DBClusterDeletionLock. For example, if DryRun is set to true and the checks succeed, the system returns Code=DryRunOperation. If the checks fail, the system returns Code=OperationDenied.DBClusterDeletionLock. A dry run does not cover all quota, dependency, or conflict checks in the actual execution phase. A successful dry run does not guarantee that the subsequent actual execution will succeed. If you set this parameter to false, the system performs the actual operation.</p>
      */
     @NameInMap("DryRun")
     public Boolean dryRun;

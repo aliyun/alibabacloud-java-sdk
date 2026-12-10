@@ -14,7 +14,7 @@ public class CheckPolarFsQuotaConsistencyResponseBody extends TeaModel {
     public String polarFsInstanceId;
 
     /**
-     * <p>The quota consistency check.</p>
+     * <p>The quota item.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>

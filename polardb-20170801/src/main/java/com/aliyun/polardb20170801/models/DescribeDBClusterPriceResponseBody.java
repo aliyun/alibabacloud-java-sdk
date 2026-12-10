@@ -20,7 +20,7 @@ public class DescribeDBClusterPriceResponseBody extends TeaModel {
     public String orderType;
 
     /**
-     * <p>The pricing details.</p>
+     * <p>The detailed pricing information.</p>
      */
     @NameInMap("PriceInfo")
     public DescribeDBClusterPriceResponseBodyPriceInfo priceInfo;
@@ -38,7 +38,7 @@ public class DescribeDBClusterPriceResponseBody extends TeaModel {
     public DescribeDBClusterPriceResponseBodyRules rules;
 
     /**
-     * <p>Indicates whether discounts are allowed.</p>
+     * <p>Specifies whether discounts are allowed.</p>
      * 
      * <strong>example:</strong>
      * <p>False</p>
@@ -184,7 +184,7 @@ public class DescribeDBClusterPriceResponseBody extends TeaModel {
         public String currency;
 
         /**
-         * <p>The discount amount.</p>
+         * <p>The discount.</p>
          * 
          * <strong>example:</strong>
          * <p>1978.2</p>

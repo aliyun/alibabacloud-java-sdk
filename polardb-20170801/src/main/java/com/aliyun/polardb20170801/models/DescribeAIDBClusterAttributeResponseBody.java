@@ -7,9 +7,9 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
     /**
      * <p>The node type. Valid values:</p>
      * <ul>
-     * <li>vnode: ACK-managed.</li>
-     * <li>container: Logon-enabled container.</li>
-     * <li>maas: Model service.</li>
+     * <li><strong>vnode</strong>: ACK-managed.</li>
+     * <li><strong>container</strong>: logon-enabled container.</li>
+     * <li><strong>maas</strong>: model service.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -28,6 +28,15 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
     public String apiKey;
 
     /**
+     * <p>The name of the registered foundation model.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>qwen3-32b</p>
+     */
+    @NameInMap("BaseModelName")
+    public String baseModelName;
+
+    /**
      * <p>The startup command currently used by the model service.</p>
      * 
      * <strong>example:</strong>
@@ -37,8 +46,13 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
     public String command;
 
     /**
-     * <p>The time when the cluster was created.</p>
-     * <p>The time is displayed in ISO 8601 format in UTC (YYYY-MM-DDTHH:mm:ssZ).</p>
+     * <p>The container environment variable dictionary. The case of business keys and the nested JSON value types are preserved.</p>
+     */
+    @NameInMap("ContainerEnv")
+    public java.util.Map<String, String> containerEnv;
+
+    /**
+     * <p>The time when the cluster was created. The time is displayed in ISO 8601 format in UTC (YYYY-MM-DDTHH:mm:ssZ).</p>
      * 
      * <strong>example:</strong>
      * <p>2020-08-14T05:58:42Z</p>
@@ -56,7 +70,34 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
     public Long currentCapacity;
 
     /**
-     * <p>The custom OSS path currently used by the instance.</p>
+     * <p>The registered asset name of the custom model.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Qwen3-32B</p>
+     */
+    @NameInMap("CustomModelName")
+    public String customModelName;
+
+    /**
+     * <p>The name of the OSS bucket for weights.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>model-bucket</p>
+     */
+    @NameInMap("CustomOssBucketName")
+    public String customOssBucketName;
+
+    /**
+     * <p>The path within the OSS bucket for weights.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>/models/qwen3</p>
+     */
+    @NameInMap("CustomOssBucketPath")
+    public String customOssBucketPath;
+
+    /**
+     * <p>The custom model OSS path currently used by the instance.</p>
      * 
      * <strong>example:</strong>
      * <p>/my-model-bucket/models/qwen3</p>
@@ -65,7 +106,7 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
     public String customOssPath;
 
     /**
-     * <p>The description of the cluster. Fuzzy match is supported.</p>
+     * <p>The cluster description. Fuzzy match is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -83,14 +124,14 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
     public String DBClusterId;
 
     /**
-     * <p>The status of the cluster. Valid values:</p>
+     * <p>The cluster status. Valid values:</p>
      * <ul>
      * <li><strong>Creating</strong>: The cluster is being created.</li>
      * <li><strong>Running</strong>: The cluster is running.</li>
      * <li><strong>Deleting</strong>: The cluster is being released.</li>
      * <li><strong>DBNodeCreating</strong>: Nodes are being added.</li>
      * <li><strong>DBNodeDeleting</strong>: Nodes are being deleted.</li>
-     * <li><strong>ClassChanging</strong>: The node specifications are being changed.</li>
+     * <li><strong>ClassChanging</strong>: The node specifications are being changed. </li>
      * <li><strong>Deleted</strong>: The cluster is released.</li>
      * </ul>
      * 
@@ -101,7 +142,7 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
     public String DBClusterStatus;
 
     /**
-     * <p>The description of the database instance status. A value of ACTIVATION indicates that the database instance is running.</p>
+     * <p>The database instance status description. ACTIVATION indicates that the instance is running.</p>
      * 
      * <strong>example:</strong>
      * <p>ACTIVATION</p>
@@ -110,7 +151,7 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
     public String DBInstanceStatusDesc;
 
     /**
-     * <p>The detailed node information.</p>
+     * <p>The details of the node information.</p>
      */
     @NameInMap("DBNodes")
     public java.util.List<DescribeAIDBClusterAttributeResponseBodyDBNodes> DBNodes;
@@ -130,13 +171,43 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
     public String DBVersion;
 
     /**
-     * <p>Specifies whether the dedicated host mode is used.</p>
+     * <p>Indicates whether the dedicated host mode is used.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
      */
     @NameInMap("DedicatedHostModel")
     public Boolean dedicatedHostModel;
 
     /**
-     * <p>The security group ID.</p>
+     * <p>The deployment mode. Valid values: shared or dedicated. This field is independent of the ModelType asset type.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>dedicated</p>
+     */
+    @NameInMap("DeployForm")
+    public String deployForm;
+
+    /**
+     * <p>The direct startup command registered for the dedicated model.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>python -m vllm.entrypoints.openai.api_server</p>
+     */
+    @NameInMap("DirectCommand")
+    public String directCommand;
+
+    /**
+     * <p>The current client-facing invocation name of the model instance.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>PFC</p>
+     */
+    @NameInMap("DisplayModelName")
+    public String displayModelName;
+
+    /**
+     * <p>The ID of the security group.</p>
      * 
      * <strong>example:</strong>
      * <p>sg-xxxxxx</p>
@@ -145,15 +216,24 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
     public String ecsSecurityGroupId;
 
     /**
-     * <p>The list of network endpoints for the instance.</p>
+     * <p>The list of network endpoint addresses of the instance.</p>
      */
     @NameInMap("EndpointList")
     public java.util.List<DescribeAIDBClusterAttributeResponseBodyEndpointList> endpointList;
 
     /**
+     * <p>Indicates whether engine metric collection is enabled. This field is not returned if the status is unknown.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
+    @NameInMap("EngineMetricCollectEnabled")
+    public Boolean engineMetricCollectEnabled;
+
+    /**
      * <p>The expiration time of the cluster.</p>
      * <blockquote>
-     * <p>A specific value is returned only for clusters whose billing method is <strong>Prepaid</strong> (subscription). For clusters whose billing method is <strong>Postpaid</strong> (pay-as-you-go), an empty value is returned.</p>
+     * <p>A specific value is returned only for clusters whose billing method is <strong>Prepaid</strong> (subscription). For <strong>Postpaid</strong> (pay-as-you-go) clusters, an empty value is returned.</p>
      * </blockquote>
      * <p>The time is displayed in ISO 8601 format in UTC (YYYY-MM-DDTHH:mm:ssZ).</p>
      * 
@@ -164,10 +244,12 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
     public String expireTime;
 
     /**
-     * <p>Specifies whether the cluster has expired. Valid values:</p>
+     * <p>Indicates whether the cluster has expired. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The cluster has expired.</li>
-     * <li><strong>false</strong>: The cluster has not expired.</li>
+     * <li><p><strong>true</strong></p>
+     * </li>
+     * <li><p><strong>false</strong></p>
+     * </li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -177,13 +259,31 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
     public Boolean expired;
 
     /**
-     * <p>The ID of the AI gateway instance.</p>
+     * <p>The AI gateway instance ID.</p>
      * 
      * <strong>example:</strong>
      * <p>pg-2ze24rr575j5b18cg</p>
      */
     @NameInMap("GatewayId")
     public String gatewayId;
+
+    /**
+     * <p>Indicates whether GPU metric collection is enabled. This field is not returned if the status is unknown.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
+    @NameInMap("GpuMetricCollectEnabled")
+    public Boolean gpuMetricCollectEnabled;
+
+    /**
+     * <p>The current running image of the single model. This field is empty if the image cannot be determined.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>registry.example.com/customer/model:v1</p>
+     */
+    @NameInMap("ImageName")
+    public String imageName;
 
     /**
      * <p>The model inference engine.</p>
@@ -204,7 +304,13 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
     public String internalIp;
 
     /**
-     * <p>The KVCache instance ID.</p>
+     * <p>The list of models returned in the space view, or the list of worker nodes returned in the single model view.</p>
+     */
+    @NameInMap("Items")
+    public java.util.List<DescribeAIDBClusterAttributeResponseBodyItems> items;
+
+    /**
+     * <p>The ID of the KVCache instance.</p>
      * 
      * <strong>example:</strong>
      * <p>pkv-xxxxx</p>
@@ -222,7 +328,7 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
     public String kubeClusterId;
 
     /**
-     * <p>The instance lock mode. A value of <strong>lock</strong> indicates that the instance has automatically expired or has an overdue payment.</p>
+     * <p>The lock mode of the instance. Valid value: <strong>lock</strong>, which indicates that the instance has automatically expired or has an overdue payment.</p>
      * 
      * <strong>example:</strong>
      * <p>Unlock</p>
@@ -249,6 +355,15 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
     public String maxTPM;
 
     /**
+     * <p>The valid registration ID of the custom model. This parameter is empty for public models or when the ID is unknown.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>35</p>
+     */
+    @NameInMap("ModelId")
+    public Object modelId;
+
+    /**
      * <p>The model name.</p>
      * 
      * <strong>example:</strong>
@@ -258,7 +373,16 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
     public String modelName;
 
     /**
-     * <p>The name of the workspace to which the model belongs.</p>
+     * <p>The model parameter dictionary. The case of business keys and the nested JSON value types are preserved.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;--context-length&quot;:&quot;32768&quot;}</p>
+     */
+    @NameInMap("ModelParams")
+    public java.util.Map<String, ?> modelParams;
+
+    /**
+     * <p>The name of the space to which the model belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>my-model-space</p>
@@ -276,6 +400,15 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
     public String modelType;
 
     /**
+     * <p>The OSS weight path of the model.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>/model-bucket/models/qwen3</p>
+     */
+    @NameInMap("OssPath")
+    public String ossPath;
+
+    /**
      * <p>The billing method. Valid values:</p>
      * <ul>
      * <li><strong>Postpaid</strong>: pay-as-you-go.</li>
@@ -289,7 +422,25 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
     public String payType;
 
     /**
-     * <p>The custom model OSS path before the last change.</p>
+     * <p>The ID of the PFS instance for the weight source.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>pfs-example</p>
+     */
+    @NameInMap("PfsInstanceId")
+    public String pfsInstanceId;
+
+    /**
+     * <p>The absolute path of the weights in PFS.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>/weights/qwen3</p>
+     */
+    @NameInMap("PfsPath")
+    public String pfsPath;
+
+    /**
+     * <p>The custom model OSS path used before the last change.</p>
      * 
      * <strong>example:</strong>
      * <p>/my-model-bucket/models/qwen2</p>
@@ -305,6 +456,15 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
      */
     @NameInMap("PublicIp")
     public String publicIp;
+
+    /**
+     * <p>The identifier of the public weight model.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>qwen3-32b</p>
+     */
+    @NameInMap("PublicWeightId")
+    public String publicWeightId;
 
     /**
      * <p>The region ID.</p>
@@ -327,8 +487,8 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
     /**
      * <p>The architecture type. Valid values:</p>
      * <ul>
-     * <li>container: AI container.</li>
-     * <li>ainode: AI node.</li>
+     * <li><strong>container</strong>: AI container.</li>
+     * <li><strong>ainode</strong>: AI node.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -336,6 +496,21 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
      */
     @NameInMap("RunType")
     public String runType;
+
+    /**
+     * <p>The IP address whitelist groups of the model instance.</p>
+     */
+    @NameInMap("SecurityIPGroups")
+    public java.util.List<DescribeAIDBClusterAttributeResponseBodySecurityIPGroups> securityIPGroups;
+
+    /**
+     * <p>The weight source. Valid values: oss, pfs, or public.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>pfs</p>
+     */
+    @NameInMap("Source")
+    public String source;
 
     /**
      * <p>The storage type. Valid values for Enterprise Edition:</p>
@@ -359,7 +534,13 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
     public String storageType;
 
     /**
-     * <p>The configuration of time slices for pay-as-you-go billing.</p>
+     * <p>The list of APIs supported by the model.</p>
+     */
+    @NameInMap("SupportedApis")
+    public java.util.List<DescribeAIDBClusterAttributeResponseBodySupportedApis> supportedApis;
+
+    /**
+     * <p>The time slice configuration for pay-as-you-go billing.</p>
      */
     @NameInMap("TimeSlicesInfo")
     public DescribeAIDBClusterAttributeResponseBodyTimeSlicesInfo timeSlicesInfo;
@@ -374,7 +555,7 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
     public String timeSlicesType;
 
     /**
-     * <p>The ID of the virtual private cloud (VPC) specified for zone switchover.</p>
+     * <p>The ID of the virtual private cloud (VPC) specified for zone switching.</p>
      * 
      * <strong>example:</strong>
      * <p>vpc-*******************</p>
@@ -416,7 +597,7 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
     public String zoneId;
 
     /**
-     * <p>The zone IDs.</p>
+     * <p>The zone ID.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou-i,cn-hangzhou-g</p>
@@ -445,12 +626,28 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
         return this.apiKey;
     }
 
+    public DescribeAIDBClusterAttributeResponseBody setBaseModelName(String baseModelName) {
+        this.baseModelName = baseModelName;
+        return this;
+    }
+    public String getBaseModelName() {
+        return this.baseModelName;
+    }
+
     public DescribeAIDBClusterAttributeResponseBody setCommand(String command) {
         this.command = command;
         return this;
     }
     public String getCommand() {
         return this.command;
+    }
+
+    public DescribeAIDBClusterAttributeResponseBody setContainerEnv(java.util.Map<String, String> containerEnv) {
+        this.containerEnv = containerEnv;
+        return this;
+    }
+    public java.util.Map<String, String> getContainerEnv() {
+        return this.containerEnv;
     }
 
     public DescribeAIDBClusterAttributeResponseBody setCreationTime(String creationTime) {
@@ -467,6 +664,30 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
     }
     public Long getCurrentCapacity() {
         return this.currentCapacity;
+    }
+
+    public DescribeAIDBClusterAttributeResponseBody setCustomModelName(String customModelName) {
+        this.customModelName = customModelName;
+        return this;
+    }
+    public String getCustomModelName() {
+        return this.customModelName;
+    }
+
+    public DescribeAIDBClusterAttributeResponseBody setCustomOssBucketName(String customOssBucketName) {
+        this.customOssBucketName = customOssBucketName;
+        return this;
+    }
+    public String getCustomOssBucketName() {
+        return this.customOssBucketName;
+    }
+
+    public DescribeAIDBClusterAttributeResponseBody setCustomOssBucketPath(String customOssBucketPath) {
+        this.customOssBucketPath = customOssBucketPath;
+        return this;
+    }
+    public String getCustomOssBucketPath() {
+        return this.customOssBucketPath;
     }
 
     public DescribeAIDBClusterAttributeResponseBody setCustomOssPath(String customOssPath) {
@@ -533,6 +754,30 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
         return this.dedicatedHostModel;
     }
 
+    public DescribeAIDBClusterAttributeResponseBody setDeployForm(String deployForm) {
+        this.deployForm = deployForm;
+        return this;
+    }
+    public String getDeployForm() {
+        return this.deployForm;
+    }
+
+    public DescribeAIDBClusterAttributeResponseBody setDirectCommand(String directCommand) {
+        this.directCommand = directCommand;
+        return this;
+    }
+    public String getDirectCommand() {
+        return this.directCommand;
+    }
+
+    public DescribeAIDBClusterAttributeResponseBody setDisplayModelName(String displayModelName) {
+        this.displayModelName = displayModelName;
+        return this;
+    }
+    public String getDisplayModelName() {
+        return this.displayModelName;
+    }
+
     public DescribeAIDBClusterAttributeResponseBody setEcsSecurityGroupId(String ecsSecurityGroupId) {
         this.ecsSecurityGroupId = ecsSecurityGroupId;
         return this;
@@ -547,6 +792,14 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
     }
     public java.util.List<DescribeAIDBClusterAttributeResponseBodyEndpointList> getEndpointList() {
         return this.endpointList;
+    }
+
+    public DescribeAIDBClusterAttributeResponseBody setEngineMetricCollectEnabled(Boolean engineMetricCollectEnabled) {
+        this.engineMetricCollectEnabled = engineMetricCollectEnabled;
+        return this;
+    }
+    public Boolean getEngineMetricCollectEnabled() {
+        return this.engineMetricCollectEnabled;
     }
 
     public DescribeAIDBClusterAttributeResponseBody setExpireTime(String expireTime) {
@@ -573,6 +826,22 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
         return this.gatewayId;
     }
 
+    public DescribeAIDBClusterAttributeResponseBody setGpuMetricCollectEnabled(Boolean gpuMetricCollectEnabled) {
+        this.gpuMetricCollectEnabled = gpuMetricCollectEnabled;
+        return this;
+    }
+    public Boolean getGpuMetricCollectEnabled() {
+        return this.gpuMetricCollectEnabled;
+    }
+
+    public DescribeAIDBClusterAttributeResponseBody setImageName(String imageName) {
+        this.imageName = imageName;
+        return this;
+    }
+    public String getImageName() {
+        return this.imageName;
+    }
+
     public DescribeAIDBClusterAttributeResponseBody setInferenceEngine(String inferenceEngine) {
         this.inferenceEngine = inferenceEngine;
         return this;
@@ -587,6 +856,14 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
     }
     public String getInternalIp() {
         return this.internalIp;
+    }
+
+    public DescribeAIDBClusterAttributeResponseBody setItems(java.util.List<DescribeAIDBClusterAttributeResponseBodyItems> items) {
+        this.items = items;
+        return this;
+    }
+    public java.util.List<DescribeAIDBClusterAttributeResponseBodyItems> getItems() {
+        return this.items;
     }
 
     public DescribeAIDBClusterAttributeResponseBody setKVCacheInstanceId(String KVCacheInstanceId) {
@@ -629,12 +906,28 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
         return this.maxTPM;
     }
 
+    public DescribeAIDBClusterAttributeResponseBody setModelId(Object modelId) {
+        this.modelId = modelId;
+        return this;
+    }
+    public Object getModelId() {
+        return this.modelId;
+    }
+
     public DescribeAIDBClusterAttributeResponseBody setModelName(String modelName) {
         this.modelName = modelName;
         return this;
     }
     public String getModelName() {
         return this.modelName;
+    }
+
+    public DescribeAIDBClusterAttributeResponseBody setModelParams(java.util.Map<String, ?> modelParams) {
+        this.modelParams = modelParams;
+        return this;
+    }
+    public java.util.Map<String, ?> getModelParams() {
+        return this.modelParams;
     }
 
     public DescribeAIDBClusterAttributeResponseBody setModelSpaceName(String modelSpaceName) {
@@ -653,12 +946,36 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
         return this.modelType;
     }
 
+    public DescribeAIDBClusterAttributeResponseBody setOssPath(String ossPath) {
+        this.ossPath = ossPath;
+        return this;
+    }
+    public String getOssPath() {
+        return this.ossPath;
+    }
+
     public DescribeAIDBClusterAttributeResponseBody setPayType(String payType) {
         this.payType = payType;
         return this;
     }
     public String getPayType() {
         return this.payType;
+    }
+
+    public DescribeAIDBClusterAttributeResponseBody setPfsInstanceId(String pfsInstanceId) {
+        this.pfsInstanceId = pfsInstanceId;
+        return this;
+    }
+    public String getPfsInstanceId() {
+        return this.pfsInstanceId;
+    }
+
+    public DescribeAIDBClusterAttributeResponseBody setPfsPath(String pfsPath) {
+        this.pfsPath = pfsPath;
+        return this;
+    }
+    public String getPfsPath() {
+        return this.pfsPath;
     }
 
     public DescribeAIDBClusterAttributeResponseBody setPreviousCustomOssPath(String previousCustomOssPath) {
@@ -675,6 +992,14 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
     }
     public String getPublicIp() {
         return this.publicIp;
+    }
+
+    public DescribeAIDBClusterAttributeResponseBody setPublicWeightId(String publicWeightId) {
+        this.publicWeightId = publicWeightId;
+        return this;
+    }
+    public String getPublicWeightId() {
+        return this.publicWeightId;
     }
 
     public DescribeAIDBClusterAttributeResponseBody setRegionId(String regionId) {
@@ -701,12 +1026,36 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
         return this.runType;
     }
 
+    public DescribeAIDBClusterAttributeResponseBody setSecurityIPGroups(java.util.List<DescribeAIDBClusterAttributeResponseBodySecurityIPGroups> securityIPGroups) {
+        this.securityIPGroups = securityIPGroups;
+        return this;
+    }
+    public java.util.List<DescribeAIDBClusterAttributeResponseBodySecurityIPGroups> getSecurityIPGroups() {
+        return this.securityIPGroups;
+    }
+
+    public DescribeAIDBClusterAttributeResponseBody setSource(String source) {
+        this.source = source;
+        return this;
+    }
+    public String getSource() {
+        return this.source;
+    }
+
     public DescribeAIDBClusterAttributeResponseBody setStorageType(String storageType) {
         this.storageType = storageType;
         return this;
     }
     public String getStorageType() {
         return this.storageType;
+    }
+
+    public DescribeAIDBClusterAttributeResponseBody setSupportedApis(java.util.List<DescribeAIDBClusterAttributeResponseBodySupportedApis> supportedApis) {
+        this.supportedApis = supportedApis;
+        return this;
+    }
+    public java.util.List<DescribeAIDBClusterAttributeResponseBodySupportedApis> getSupportedApis() {
+        return this.supportedApis;
     }
 
     public DescribeAIDBClusterAttributeResponseBody setTimeSlicesInfo(DescribeAIDBClusterAttributeResponseBodyTimeSlicesInfo timeSlicesInfo) {
@@ -784,7 +1133,7 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
         public String mountPath;
 
         /**
-         * <p>The disk name.</p>
+         * <p>The name of the cloud disk.</p>
          * 
          * <strong>example:</strong>
          * <p>jueming</p>
@@ -793,7 +1142,7 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The size of the storage disk.</p>
+         * <p>The size of the cloud disk.</p>
          * 
          * <strong>example:</strong>
          * <p>8192</p>
@@ -811,7 +1160,7 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
         public String storageCategory;
 
         /**
-         * <p>The storage category.</p>
+         * <p>The storage class.</p>
          * 
          * <strong>example:</strong>
          * <p>PL1</p>
@@ -950,13 +1299,19 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
         public java.util.List<DescribeAIDBClusterAttributeResponseBodyDBNodesChildVolumes> childVolumes;
 
         /**
-         * <p>The startup command currently used by the model. If no record exists, an empty string is returned.</p>
+         * <p>The startup command currently used by the model. This field is an empty string if no record exists.</p>
          * 
          * <strong>example:</strong>
          * <p>python -m vllm.entrypoints.openai.api_server</p>
          */
         @NameInMap("Command")
         public String command;
+
+        /**
+         * <p>The container environment variable dictionary. The case of business keys and the nested JSON value types are preserved.</p>
+         */
+        @NameInMap("ContainerEnv")
+        public java.util.Map<String, String> containerEnv;
 
         /**
          * <p>The number of CPU cores of the node.</p>
@@ -968,8 +1323,8 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
         public String cpuCores;
 
         /**
-         * <p>The time when the node was created.</p>
-         * <p>The time is displayed in ISO 8601 format in UTC (YYYY-MM-DDTHH:mm:ssZ).</p>
+         * <p>The creation time.</p>
+         * <p>The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-08-14T05:58:42Z</p>
@@ -978,7 +1333,52 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
         public String creationTime;
 
         /**
-         * <p>The node specifications.</p>
+         * <p>The capacity of the model instance. This field is not returned if the read operation fails.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>8000</p>
+         */
+        @NameInMap("CurrentCapacity")
+        public Long currentCapacity;
+
+        /**
+         * <p>The registered asset name of the custom model.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Qwen3-32B</p>
+         */
+        @NameInMap("CustomModelName")
+        public String customModelName;
+
+        /**
+         * <p>The specification code of the model instance. This parameter is empty when the code cannot be determined.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>polar.ai.g8.2xlarge</p>
+         */
+        @NameInMap("DBInstanceClass")
+        public String DBInstanceClass;
+
+        /**
+         * <p>The model instance status. This uses the same criteria as the single-instance view.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Running</p>
+         */
+        @NameInMap("DBInstanceStatus")
+        public String DBInstanceStatus;
+
+        /**
+         * <p>The description of the model instance status.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Running</p>
+         */
+        @NameInMap("DBInstanceStatusDesc")
+        public String DBInstanceStatusDesc;
+
+        /**
+         * <p>The cluster specifications.</p>
          * 
          * <strong>example:</strong>
          * <p>polar.pg.g8.8xlarge.gu30</p>
@@ -987,7 +1387,7 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
         public String DBNodeClass;
 
         /**
-         * <p>The description of the node.</p>
+         * <p>The node description.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -1005,18 +1405,18 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
         public String DBNodeId;
 
         /**
-         * <p>The status of the node. Valid values:</p>
+         * <p>The node status. Valid values:</p>
          * <ul>
          * <li><strong>Creating</strong>: The node is being created. </li>
          * <li><strong>Running</strong>: The node is running. </li>
          * <li><strong>Deleting</strong>: The node is being deleted.  </li>
-         * <li><strong>Rebooting</strong>: The node is restarting.  </li>
+         * <li><strong>Rebooting</strong>: The node is being restarted.  </li>
          * <li><strong>DBNodeCreating</strong>: Nodes are being added.  </li>
          * <li><strong>DBNodeDeleting</strong>: Nodes are being deleted. </li>
-         * <li><strong>ClassChanging</strong>: The node specifications are being changed.  </li>
+         * <li><strong>ClassChanging</strong>: The node specifications are being modified.  </li>
          * <li><strong>MinorVersionUpgrading</strong>: The minor version is being upgraded.</li>
          * <li><strong>Maintaining</strong>: The instance is being maintained.  </li>
-         * <li><strong>Switching</strong>: A switchover is in progress.</li>
+         * <li><strong>Switching</strong>: The node is being switched.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1026,6 +1426,42 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
         public String DBNodeStatus;
 
         /**
+         * <p>The collection gating identifier of the dedicated model. For the deployment form, see DeployForm. This parameter is not returned when the identifier is unknown.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("DedicatedHostModel")
+        public Boolean dedicatedHostModel;
+
+        /**
+         * <p>The deployment form. Valid values: shared and dedicated. This value is not inferred from DedicatedHostModel.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>dedicated</p>
+         */
+        @NameInMap("DeployForm")
+        public String deployForm;
+
+        /**
+         * <p>The direct startup command registered for the dedicated model.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>python -m vllm.entrypoints.openai.api_server</p>
+         */
+        @NameInMap("DirectCommand")
+        public String directCommand;
+
+        /**
+         * <p>The current client-facing invocation name of the model instance.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PFC</p>
+         */
+        @NameInMap("DisplayModelName")
+        public String displayModelName;
+
+        /**
          * <p>The number of GPUs.</p>
          * 
          * <strong>example:</strong>
@@ -1033,6 +1469,15 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
          */
         @NameInMap("GPU")
         public String GPU;
+
+        /**
+         * <p>The current running image of the single model. This parameter is empty when the image is unknown, and no fallback image is registered.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>registry.example.com/customer/model:v1</p>
+         */
+        @NameInMap("ImageName")
+        public String imageName;
 
         /**
          * <p>The private IP address.</p>
@@ -1062,6 +1507,15 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
         public String memorySize;
 
         /**
+         * <p>The valid registration ID of the custom model. This parameter is empty for public models or when the ID is unknown.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>35</p>
+         */
+        @NameInMap("ModelId")
+        public Object modelId;
+
+        /**
          * <p>The model name.</p>
          * 
          * <strong>example:</strong>
@@ -1071,13 +1525,31 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
         public String modelName;
 
         /**
-         * <p>The name of the workspace to which the model belongs.</p>
+         * <p>The model parameter dictionary. The case of business keys and the nested JSON value types are preserved.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;--context-length&quot;:&quot;32768&quot;}</p>
+         */
+        @NameInMap("ModelParams")
+        public java.util.Map<String, ?> modelParams;
+
+        /**
+         * <p>The name of the space to which the model belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>my-model-space</p>
          */
         @NameInMap("ModelSpaceName")
         public String modelSpaceName;
+
+        /**
+         * <p>The model type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>custom</p>
+         */
+        @NameInMap("ModelType")
+        public String modelType;
 
         /**
          * <p>The public IP address.</p>
@@ -1151,6 +1623,14 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
             return this.command;
         }
 
+        public DescribeAIDBClusterAttributeResponseBodyDBNodes setContainerEnv(java.util.Map<String, String> containerEnv) {
+            this.containerEnv = containerEnv;
+            return this;
+        }
+        public java.util.Map<String, String> getContainerEnv() {
+            return this.containerEnv;
+        }
+
         public DescribeAIDBClusterAttributeResponseBodyDBNodes setCpuCores(String cpuCores) {
             this.cpuCores = cpuCores;
             return this;
@@ -1165,6 +1645,46 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
         }
         public String getCreationTime() {
             return this.creationTime;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyDBNodes setCurrentCapacity(Long currentCapacity) {
+            this.currentCapacity = currentCapacity;
+            return this;
+        }
+        public Long getCurrentCapacity() {
+            return this.currentCapacity;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyDBNodes setCustomModelName(String customModelName) {
+            this.customModelName = customModelName;
+            return this;
+        }
+        public String getCustomModelName() {
+            return this.customModelName;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyDBNodes setDBInstanceClass(String DBInstanceClass) {
+            this.DBInstanceClass = DBInstanceClass;
+            return this;
+        }
+        public String getDBInstanceClass() {
+            return this.DBInstanceClass;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyDBNodes setDBInstanceStatus(String DBInstanceStatus) {
+            this.DBInstanceStatus = DBInstanceStatus;
+            return this;
+        }
+        public String getDBInstanceStatus() {
+            return this.DBInstanceStatus;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyDBNodes setDBInstanceStatusDesc(String DBInstanceStatusDesc) {
+            this.DBInstanceStatusDesc = DBInstanceStatusDesc;
+            return this;
+        }
+        public String getDBInstanceStatusDesc() {
+            return this.DBInstanceStatusDesc;
         }
 
         public DescribeAIDBClusterAttributeResponseBodyDBNodes setDBNodeClass(String DBNodeClass) {
@@ -1199,12 +1719,52 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
             return this.DBNodeStatus;
         }
 
+        public DescribeAIDBClusterAttributeResponseBodyDBNodes setDedicatedHostModel(Boolean dedicatedHostModel) {
+            this.dedicatedHostModel = dedicatedHostModel;
+            return this;
+        }
+        public Boolean getDedicatedHostModel() {
+            return this.dedicatedHostModel;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyDBNodes setDeployForm(String deployForm) {
+            this.deployForm = deployForm;
+            return this;
+        }
+        public String getDeployForm() {
+            return this.deployForm;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyDBNodes setDirectCommand(String directCommand) {
+            this.directCommand = directCommand;
+            return this;
+        }
+        public String getDirectCommand() {
+            return this.directCommand;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyDBNodes setDisplayModelName(String displayModelName) {
+            this.displayModelName = displayModelName;
+            return this;
+        }
+        public String getDisplayModelName() {
+            return this.displayModelName;
+        }
+
         public DescribeAIDBClusterAttributeResponseBodyDBNodes setGPU(String GPU) {
             this.GPU = GPU;
             return this;
         }
         public String getGPU() {
             return this.GPU;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyDBNodes setImageName(String imageName) {
+            this.imageName = imageName;
+            return this;
+        }
+        public String getImageName() {
+            return this.imageName;
         }
 
         public DescribeAIDBClusterAttributeResponseBodyDBNodes setLinkIP(String linkIP) {
@@ -1231,6 +1791,14 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
             return this.memorySize;
         }
 
+        public DescribeAIDBClusterAttributeResponseBodyDBNodes setModelId(Object modelId) {
+            this.modelId = modelId;
+            return this;
+        }
+        public Object getModelId() {
+            return this.modelId;
+        }
+
         public DescribeAIDBClusterAttributeResponseBodyDBNodes setModelName(String modelName) {
             this.modelName = modelName;
             return this;
@@ -1239,12 +1807,28 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
             return this.modelName;
         }
 
+        public DescribeAIDBClusterAttributeResponseBodyDBNodes setModelParams(java.util.Map<String, ?> modelParams) {
+            this.modelParams = modelParams;
+            return this;
+        }
+        public java.util.Map<String, ?> getModelParams() {
+            return this.modelParams;
+        }
+
         public DescribeAIDBClusterAttributeResponseBodyDBNodes setModelSpaceName(String modelSpaceName) {
             this.modelSpaceName = modelSpaceName;
             return this;
         }
         public String getModelSpaceName() {
             return this.modelSpaceName;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyDBNodes setModelType(String modelType) {
+            this.modelType = modelType;
+            return this;
+        }
+        public String getModelType() {
+            return this.modelType;
         }
 
         public DescribeAIDBClusterAttributeResponseBodyDBNodes setPublicIp(String publicIp) {
@@ -1310,9 +1894,9 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
         /**
          * <p>The network type of the connection string. Valid values:</p>
          * <ul>
-         * <li><strong>Public</strong>: Public endpoint.</li>
-         * <li><strong>Private</strong>: Private endpoint.</li>
-         * <li><strong>Inner</strong>: Private endpoint in the classic network.</li>
+         * <li><strong>Public</strong>: public endpoint.</li>
+         * <li><strong>Private</strong>: private endpoint.</li>
+         * <li><strong>Inner</strong>: private endpoint (classic network).</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1363,7 +1947,7 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
 
     public static class DescribeAIDBClusterAttributeResponseBodyEndpointList extends TeaModel {
         /**
-         * <p>The list of network information for the instance.</p>
+         * <p>The list of network information of the instance.</p>
          */
         @NameInMap("NetInfoItems")
         public java.util.List<DescribeAIDBClusterAttributeResponseBodyEndpointListNetInfoItems> netInfoItems;
@@ -1383,9 +1967,902 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
 
     }
 
+    public static class DescribeAIDBClusterAttributeResponseBodyItemsChildVolumes extends TeaModel {
+        /**
+         * <p>The actual mount path.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>/tmp/CrowdStrike</p>
+         */
+        @NameInMap("MountPath")
+        public String mountPath;
+
+        /**
+         * <p>The name of the cloud disk.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>jueming</p>
+         */
+        @NameInMap("Name")
+        public String name;
+
+        /**
+         * <p>The size of the cloud disk.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>8192</p>
+         */
+        @NameInMap("SizeGB")
+        public String sizeGB;
+
+        /**
+         * <p>The storage type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PolarFs</p>
+         */
+        @NameInMap("StorageCategory")
+        public String storageCategory;
+
+        /**
+         * <p>The storage class.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PL1</p>
+         */
+        @NameInMap("StorageType")
+        public String storageType;
+
+        public static DescribeAIDBClusterAttributeResponseBodyItemsChildVolumes build(java.util.Map<String, ?> map) throws Exception {
+            DescribeAIDBClusterAttributeResponseBodyItemsChildVolumes self = new DescribeAIDBClusterAttributeResponseBodyItemsChildVolumes();
+            return TeaModel.build(map, self);
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyItemsChildVolumes setMountPath(String mountPath) {
+            this.mountPath = mountPath;
+            return this;
+        }
+        public String getMountPath() {
+            return this.mountPath;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyItemsChildVolumes setName(String name) {
+            this.name = name;
+            return this;
+        }
+        public String getName() {
+            return this.name;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyItemsChildVolumes setSizeGB(String sizeGB) {
+            this.sizeGB = sizeGB;
+            return this;
+        }
+        public String getSizeGB() {
+            return this.sizeGB;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyItemsChildVolumes setStorageCategory(String storageCategory) {
+            this.storageCategory = storageCategory;
+            return this;
+        }
+        public String getStorageCategory() {
+            return this.storageCategory;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyItemsChildVolumes setStorageType(String storageType) {
+            this.storageType = storageType;
+            return this;
+        }
+        public String getStorageType() {
+            return this.storageType;
+        }
+
+    }
+
+    public static class DescribeAIDBClusterAttributeResponseBodyItemsSupportedApis extends TeaModel {
+        /**
+         * <p>The name of the API supported by the database node.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Completions</p>
+         */
+        @NameInMap("ApiName")
+        public String apiName;
+
+        /**
+         * <p>The generation mode of the API.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>stream</p>
+         */
+        @NameInMap("GenerationMode")
+        public String generationMode;
+
+        /**
+         * <p>The path of the supported API.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>/v1/chat/completions</p>
+         */
+        @NameInMap("Path")
+        public String path;
+
+        /**
+         * <p>The protocol type of the supported API.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>HTTP</p>
+         */
+        @NameInMap("Protocol")
+        public String protocol;
+
+        public static DescribeAIDBClusterAttributeResponseBodyItemsSupportedApis build(java.util.Map<String, ?> map) throws Exception {
+            DescribeAIDBClusterAttributeResponseBodyItemsSupportedApis self = new DescribeAIDBClusterAttributeResponseBodyItemsSupportedApis();
+            return TeaModel.build(map, self);
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyItemsSupportedApis setApiName(String apiName) {
+            this.apiName = apiName;
+            return this;
+        }
+        public String getApiName() {
+            return this.apiName;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyItemsSupportedApis setGenerationMode(String generationMode) {
+            this.generationMode = generationMode;
+            return this;
+        }
+        public String getGenerationMode() {
+            return this.generationMode;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyItemsSupportedApis setPath(String path) {
+            this.path = path;
+            return this;
+        }
+        public String getPath() {
+            return this.path;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyItemsSupportedApis setProtocol(String protocol) {
+            this.protocol = protocol;
+            return this;
+        }
+        public String getProtocol() {
+            return this.protocol;
+        }
+
+    }
+
+    public static class DescribeAIDBClusterAttributeResponseBodyItems extends TeaModel {
+        /**
+         * <p>The list of data cloud disks.</p>
+         */
+        @NameInMap("ChildVolumes")
+        public java.util.List<DescribeAIDBClusterAttributeResponseBodyItemsChildVolumes> childVolumes;
+
+        /**
+         * <p>The startup command currently used by the model. This field is an empty string if no record exists.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>python -m vllm.entrypoints.openai.api_server</p>
+         */
+        @NameInMap("Command")
+        public String command;
+
+        /**
+         * <p>The container environment variable dictionary. The case of business keys and the nested JSON value types are preserved.</p>
+         */
+        @NameInMap("ContainerEnv")
+        public java.util.Map<String, String> containerEnv;
+
+        /**
+         * <p>The number of CPU cores of the node.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
+         */
+        @NameInMap("CpuCores")
+        public String cpuCores;
+
+        /**
+         * <p>The creation time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2020-08-14T05:58:42Z</p>
+         */
+        @NameInMap("CreationTime")
+        public String creationTime;
+
+        /**
+         * <p>The capacity of the model instance. This field is not returned if the read operation fails.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>8000</p>
+         */
+        @NameInMap("CurrentCapacity")
+        public Long currentCapacity;
+
+        /**
+         * <p>The registered asset name of the custom model.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Qwen3-32B</p>
+         */
+        @NameInMap("CustomModelName")
+        public String customModelName;
+
+        /**
+         * <p>The specification code of the model instance. This parameter is empty when the code cannot be determined.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>polar.ai.g8.2xlarge</p>
+         */
+        @NameInMap("DBInstanceClass")
+        public String DBInstanceClass;
+
+        /**
+         * <p>The instance status of the model. This field uses the same criteria as the single instance view.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Running</p>
+         */
+        @NameInMap("DBInstanceStatus")
+        public String DBInstanceStatus;
+
+        /**
+         * <p>The description of the model instance status.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Running</p>
+         */
+        @NameInMap("DBInstanceStatusDesc")
+        public String DBInstanceStatusDesc;
+
+        /**
+         * <p>The cluster specifications.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>polar.pg.g8.8xlarge.gu30</p>
+         */
+        @NameInMap("DBNodeClass")
+        public String DBNodeClass;
+
+        /**
+         * <p>The node description.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test</p>
+         */
+        @NameInMap("DBNodeDescription")
+        public String DBNodeDescription;
+
+        /**
+         * <p>The node ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>pi-****************</p>
+         */
+        @NameInMap("DBNodeId")
+        public String DBNodeId;
+
+        /**
+         * <p>The node status. Valid values:</p>
+         * <ul>
+         * <li><strong>Creating</strong>: The node is being created. </li>
+         * <li><strong>Running</strong>: The node is running. </li>
+         * <li><strong>Deleting</strong>: The node is being deleted.  </li>
+         * <li><strong>Rebooting</strong>: The node is being restarted.  </li>
+         * <li><strong>DBNodeCreating</strong>: Nodes are being added.  </li>
+         * <li><strong>DBNodeDeleting</strong>: Nodes are being deleted. </li>
+         * <li><strong>ClassChanging</strong>: The node specifications are being modified.  </li>
+         * <li><strong>MinorVersionUpgrading</strong>: The minor version is being upgraded.</li>
+         * <li><strong>Maintaining</strong>: The instance is being maintained.  </li>
+         * <li><strong>Switching</strong>: The node is being switched.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>Running</p>
+         */
+        @NameInMap("DBNodeStatus")
+        public String DBNodeStatus;
+
+        /**
+         * <p>The collection gating identifier of the dedicated model. For the deployment form, see DeployForm. This parameter is not returned when the identifier is unknown.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("DedicatedHostModel")
+        public Boolean dedicatedHostModel;
+
+        /**
+         * <p>The deployment form. Valid values: shared and dedicated. This value is not inferred from DedicatedHostModel.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>dedicated</p>
+         */
+        @NameInMap("DeployForm")
+        public String deployForm;
+
+        /**
+         * <p>The direct startup command registered for the dedicated model.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>python -m vllm.entrypoints.openai.api_server</p>
+         */
+        @NameInMap("DirectCommand")
+        public String directCommand;
+
+        /**
+         * <p>The current client-facing invocation name of the model instance.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PFC</p>
+         */
+        @NameInMap("DisplayModelName")
+        public String displayModelName;
+
+        /**
+         * <p>The number of GPUs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
+         */
+        @NameInMap("GPU")
+        public String GPU;
+
+        /**
+         * <p>The current running image of the single model. This parameter is empty when the image is unknown, and no fallback image is registered.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>registry.example.com/customer/model:v1</p>
+         */
+        @NameInMap("ImageName")
+        public String imageName;
+
+        /**
+         * <p>The private IP address.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10.*.*12</p>
+         */
+        @NameInMap("LinkIP")
+        public String linkIP;
+
+        /**
+         * <p>The worker node log indexing.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>worker-0</p>
+         */
+        @NameInMap("LogIndex")
+        public String logIndex;
+
+        /**
+         * <p>The memory size of the node. Unit: MB.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>8192</p>
+         */
+        @NameInMap("MemorySize")
+        public String memorySize;
+
+        /**
+         * <p>The valid registration ID of the custom model. This parameter is empty for public models or when the ID is unknown.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>35</p>
+         */
+        @NameInMap("ModelId")
+        public Object modelId;
+
+        /**
+         * <p>The original name of the model asset. For the invocation name, refer to DisplayModelName.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Qwen3-Embedding-8B</p>
+         */
+        @NameInMap("ModelName")
+        public String modelName;
+
+        /**
+         * <p>The model parameter dictionary. The case of business keys and the nested JSON value types are preserved.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;--context-length&quot;:&quot;32768&quot;}</p>
+         */
+        @NameInMap("ModelParams")
+        public java.util.Map<String, ?> modelParams;
+
+        /**
+         * <p>The name of the space to which the model belongs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>my-model-space</p>
+         */
+        @NameInMap("ModelSpaceName")
+        public String modelSpaceName;
+
+        /**
+         * <p>The model type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>custom</p>
+         */
+        @NameInMap("ModelType")
+        public String modelType;
+
+        /**
+         * <p>The public IP address.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>101.101.101.101</p>
+         */
+        @NameInMap("PublicIp")
+        public String publicIp;
+
+        /**
+         * <p>The supported APIs.</p>
+         */
+        @NameInMap("SupportedApis")
+        public java.util.List<DescribeAIDBClusterAttributeResponseBodyItemsSupportedApis> supportedApis;
+
+        /**
+         * <p>The ID of the Kubernetes virtual node.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>vn-***************</p>
+         */
+        @NameInMap("VNodeId")
+        public String VNodeId;
+
+        /**
+         * <p>The VPC ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>vpc-*******************</p>
+         */
+        @NameInMap("VPCId")
+        public String VPCId;
+
+        /**
+         * <p>The vSwitch ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>vsw-*********************</p>
+         */
+        @NameInMap("VSwitchId")
+        public String vSwitchId;
+
+        /**
+         * <p>The zone.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou-d</p>
+         */
+        @NameInMap("ZoneId")
+        public String zoneId;
+
+        public static DescribeAIDBClusterAttributeResponseBodyItems build(java.util.Map<String, ?> map) throws Exception {
+            DescribeAIDBClusterAttributeResponseBodyItems self = new DescribeAIDBClusterAttributeResponseBodyItems();
+            return TeaModel.build(map, self);
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyItems setChildVolumes(java.util.List<DescribeAIDBClusterAttributeResponseBodyItemsChildVolumes> childVolumes) {
+            this.childVolumes = childVolumes;
+            return this;
+        }
+        public java.util.List<DescribeAIDBClusterAttributeResponseBodyItemsChildVolumes> getChildVolumes() {
+            return this.childVolumes;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyItems setCommand(String command) {
+            this.command = command;
+            return this;
+        }
+        public String getCommand() {
+            return this.command;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyItems setContainerEnv(java.util.Map<String, String> containerEnv) {
+            this.containerEnv = containerEnv;
+            return this;
+        }
+        public java.util.Map<String, String> getContainerEnv() {
+            return this.containerEnv;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyItems setCpuCores(String cpuCores) {
+            this.cpuCores = cpuCores;
+            return this;
+        }
+        public String getCpuCores() {
+            return this.cpuCores;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyItems setCreationTime(String creationTime) {
+            this.creationTime = creationTime;
+            return this;
+        }
+        public String getCreationTime() {
+            return this.creationTime;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyItems setCurrentCapacity(Long currentCapacity) {
+            this.currentCapacity = currentCapacity;
+            return this;
+        }
+        public Long getCurrentCapacity() {
+            return this.currentCapacity;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyItems setCustomModelName(String customModelName) {
+            this.customModelName = customModelName;
+            return this;
+        }
+        public String getCustomModelName() {
+            return this.customModelName;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyItems setDBInstanceClass(String DBInstanceClass) {
+            this.DBInstanceClass = DBInstanceClass;
+            return this;
+        }
+        public String getDBInstanceClass() {
+            return this.DBInstanceClass;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyItems setDBInstanceStatus(String DBInstanceStatus) {
+            this.DBInstanceStatus = DBInstanceStatus;
+            return this;
+        }
+        public String getDBInstanceStatus() {
+            return this.DBInstanceStatus;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyItems setDBInstanceStatusDesc(String DBInstanceStatusDesc) {
+            this.DBInstanceStatusDesc = DBInstanceStatusDesc;
+            return this;
+        }
+        public String getDBInstanceStatusDesc() {
+            return this.DBInstanceStatusDesc;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyItems setDBNodeClass(String DBNodeClass) {
+            this.DBNodeClass = DBNodeClass;
+            return this;
+        }
+        public String getDBNodeClass() {
+            return this.DBNodeClass;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyItems setDBNodeDescription(String DBNodeDescription) {
+            this.DBNodeDescription = DBNodeDescription;
+            return this;
+        }
+        public String getDBNodeDescription() {
+            return this.DBNodeDescription;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyItems setDBNodeId(String DBNodeId) {
+            this.DBNodeId = DBNodeId;
+            return this;
+        }
+        public String getDBNodeId() {
+            return this.DBNodeId;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyItems setDBNodeStatus(String DBNodeStatus) {
+            this.DBNodeStatus = DBNodeStatus;
+            return this;
+        }
+        public String getDBNodeStatus() {
+            return this.DBNodeStatus;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyItems setDedicatedHostModel(Boolean dedicatedHostModel) {
+            this.dedicatedHostModel = dedicatedHostModel;
+            return this;
+        }
+        public Boolean getDedicatedHostModel() {
+            return this.dedicatedHostModel;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyItems setDeployForm(String deployForm) {
+            this.deployForm = deployForm;
+            return this;
+        }
+        public String getDeployForm() {
+            return this.deployForm;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyItems setDirectCommand(String directCommand) {
+            this.directCommand = directCommand;
+            return this;
+        }
+        public String getDirectCommand() {
+            return this.directCommand;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyItems setDisplayModelName(String displayModelName) {
+            this.displayModelName = displayModelName;
+            return this;
+        }
+        public String getDisplayModelName() {
+            return this.displayModelName;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyItems setGPU(String GPU) {
+            this.GPU = GPU;
+            return this;
+        }
+        public String getGPU() {
+            return this.GPU;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyItems setImageName(String imageName) {
+            this.imageName = imageName;
+            return this;
+        }
+        public String getImageName() {
+            return this.imageName;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyItems setLinkIP(String linkIP) {
+            this.linkIP = linkIP;
+            return this;
+        }
+        public String getLinkIP() {
+            return this.linkIP;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyItems setLogIndex(String logIndex) {
+            this.logIndex = logIndex;
+            return this;
+        }
+        public String getLogIndex() {
+            return this.logIndex;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyItems setMemorySize(String memorySize) {
+            this.memorySize = memorySize;
+            return this;
+        }
+        public String getMemorySize() {
+            return this.memorySize;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyItems setModelId(Object modelId) {
+            this.modelId = modelId;
+            return this;
+        }
+        public Object getModelId() {
+            return this.modelId;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyItems setModelName(String modelName) {
+            this.modelName = modelName;
+            return this;
+        }
+        public String getModelName() {
+            return this.modelName;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyItems setModelParams(java.util.Map<String, ?> modelParams) {
+            this.modelParams = modelParams;
+            return this;
+        }
+        public java.util.Map<String, ?> getModelParams() {
+            return this.modelParams;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyItems setModelSpaceName(String modelSpaceName) {
+            this.modelSpaceName = modelSpaceName;
+            return this;
+        }
+        public String getModelSpaceName() {
+            return this.modelSpaceName;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyItems setModelType(String modelType) {
+            this.modelType = modelType;
+            return this;
+        }
+        public String getModelType() {
+            return this.modelType;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyItems setPublicIp(String publicIp) {
+            this.publicIp = publicIp;
+            return this;
+        }
+        public String getPublicIp() {
+            return this.publicIp;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyItems setSupportedApis(java.util.List<DescribeAIDBClusterAttributeResponseBodyItemsSupportedApis> supportedApis) {
+            this.supportedApis = supportedApis;
+            return this;
+        }
+        public java.util.List<DescribeAIDBClusterAttributeResponseBodyItemsSupportedApis> getSupportedApis() {
+            return this.supportedApis;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyItems setVNodeId(String VNodeId) {
+            this.VNodeId = VNodeId;
+            return this;
+        }
+        public String getVNodeId() {
+            return this.VNodeId;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyItems setVPCId(String VPCId) {
+            this.VPCId = VPCId;
+            return this;
+        }
+        public String getVPCId() {
+            return this.VPCId;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyItems setVSwitchId(String vSwitchId) {
+            this.vSwitchId = vSwitchId;
+            return this;
+        }
+        public String getVSwitchId() {
+            return this.vSwitchId;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodyItems setZoneId(String zoneId) {
+            this.zoneId = zoneId;
+            return this;
+        }
+        public String getZoneId() {
+            return this.zoneId;
+        }
+
+    }
+
+    public static class DescribeAIDBClusterAttributeResponseBodySecurityIPGroups extends TeaModel {
+        /**
+         * <p>The attribute of the whitelist group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>default</p>
+         */
+        @NameInMap("DBInstanceIPArrayAttribute")
+        public String DBInstanceIPArrayAttribute;
+
+        /**
+         * <p>The name of the whitelist group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>default</p>
+         */
+        @NameInMap("DBInstanceIPArrayName")
+        public String DBInstanceIPArrayName;
+
+        /**
+         * <p>The list of IP addresses in the whitelist.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>127.0.0.1</p>
+         */
+        @NameInMap("SecurityIps")
+        public String securityIps;
+
+        public static DescribeAIDBClusterAttributeResponseBodySecurityIPGroups build(java.util.Map<String, ?> map) throws Exception {
+            DescribeAIDBClusterAttributeResponseBodySecurityIPGroups self = new DescribeAIDBClusterAttributeResponseBodySecurityIPGroups();
+            return TeaModel.build(map, self);
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodySecurityIPGroups setDBInstanceIPArrayAttribute(String DBInstanceIPArrayAttribute) {
+            this.DBInstanceIPArrayAttribute = DBInstanceIPArrayAttribute;
+            return this;
+        }
+        public String getDBInstanceIPArrayAttribute() {
+            return this.DBInstanceIPArrayAttribute;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodySecurityIPGroups setDBInstanceIPArrayName(String DBInstanceIPArrayName) {
+            this.DBInstanceIPArrayName = DBInstanceIPArrayName;
+            return this;
+        }
+        public String getDBInstanceIPArrayName() {
+            return this.DBInstanceIPArrayName;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodySecurityIPGroups setSecurityIps(String securityIps) {
+            this.securityIps = securityIps;
+            return this;
+        }
+        public String getSecurityIps() {
+            return this.securityIps;
+        }
+
+    }
+
+    public static class DescribeAIDBClusterAttributeResponseBodySupportedApis extends TeaModel {
+        /**
+         * <p>The name of the API supported by the database node.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Completions</p>
+         */
+        @NameInMap("ApiName")
+        public String apiName;
+
+        /**
+         * <p>The generation mode of the API.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>stream</p>
+         */
+        @NameInMap("GenerationMode")
+        public String generationMode;
+
+        /**
+         * <p>The path of the supported API.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>/v1/chat/completions</p>
+         */
+        @NameInMap("Path")
+        public String path;
+
+        /**
+         * <p>The protocol type of the supported API.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>HTTP</p>
+         */
+        @NameInMap("Protocol")
+        public String protocol;
+
+        public static DescribeAIDBClusterAttributeResponseBodySupportedApis build(java.util.Map<String, ?> map) throws Exception {
+            DescribeAIDBClusterAttributeResponseBodySupportedApis self = new DescribeAIDBClusterAttributeResponseBodySupportedApis();
+            return TeaModel.build(map, self);
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodySupportedApis setApiName(String apiName) {
+            this.apiName = apiName;
+            return this;
+        }
+        public String getApiName() {
+            return this.apiName;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodySupportedApis setGenerationMode(String generationMode) {
+            this.generationMode = generationMode;
+            return this;
+        }
+        public String getGenerationMode() {
+            return this.generationMode;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodySupportedApis setPath(String path) {
+            this.path = path;
+            return this;
+        }
+        public String getPath() {
+            return this.path;
+        }
+
+        public DescribeAIDBClusterAttributeResponseBodySupportedApis setProtocol(String protocol) {
+            this.protocol = protocol;
+            return this;
+        }
+        public String getProtocol() {
+            return this.protocol;
+        }
+
+    }
+
     public static class DescribeAIDBClusterAttributeResponseBodyTimeSlicesInfoTimeSlices extends TeaModel {
         /**
-         * <p>The start time of the time slice, in the HH:mm format.</p>
+         * <p>The start time of the time slice, in HH:mm format.</p>
          * 
          * <strong>example:</strong>
          * <p>08:00</p>
@@ -1394,7 +2871,7 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
         public String beginTime;
 
         /**
-         * <p>The end time of the time slice, in the HH:mm format.</p>
+         * <p>The end time of the time slice, in HH:mm format.</p>
          * 
          * <strong>example:</strong>
          * <p>18:00</p>
@@ -1595,7 +3072,7 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
         public String mountPath;
 
         /**
-         * <p>The disk name.</p>
+         * <p>The name of the cloud disk.</p>
          * 
          * <strong>example:</strong>
          * <p>jueming</p>
@@ -1622,7 +3099,7 @@ public class DescribeAIDBClusterAttributeResponseBody extends TeaModel {
         public String storageCategory;
 
         /**
-         * <p>The storage category.</p>
+         * <p>The storage class.</p>
          * 
          * <strong>example:</strong>
          * <p>PolarFs</p>

@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class CreateCronJobPolicyServerlessRequest extends TeaModel {
     /**
-     * <p>Specifies whether to enable no-activity suspension. Valid values:</p>
+     * <p>Specifies whether to enable No-activity Suspension. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: Enables the feature.</p>
+     * <li><p><strong>true</strong>: Enabled.</p>
      * </li>
-     * <li><p><strong>false</strong> (default): Disables the feature.</p>
+     * <li><p><strong>false</strong> (default): Disabled.</p>
      * </li>
      * </ul>
      * 
@@ -20,7 +20,7 @@ public class CreateCronJobPolicyServerlessRequest extends TeaModel {
     public String allowShutDown;
 
     /**
-     * <p>The Cron expression.</p>
+     * <p>The cron expression.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -40,7 +40,7 @@ public class CreateCronJobPolicyServerlessRequest extends TeaModel {
     public String DBClusterId;
 
     /**
-     * <p>The end time of the task. Use the <code>yyyy-MM-ddTHH:mm:ssZ</code> format. The time must be in UTC.</p>
+     * <p>The end time of the task. Specify the time in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format. The time must be in UTC.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -90,7 +90,7 @@ public class CreateCronJobPolicyServerlessRequest extends TeaModel {
     public String scaleApRoNumMin;
 
     /**
-     * <p>The maximum number of PCUs. The value must be from 1 to 32.</p>
+     * <p>The maximum number of PCUs. Valid values: 1 to 32. Unit: PCU.</p>
      * 
      * <strong>example:</strong>
      * <p>3</p>
@@ -99,7 +99,7 @@ public class CreateCronJobPolicyServerlessRequest extends TeaModel {
     public String scaleMax;
 
     /**
-     * <p>The minimum number of PolarDB Capacity Units (PCUs). The value must be from 0.25 to 32 and must be less than or equal to the value of ScaleMax.</p>
+     * <p>The minimum number of PCUs. Valid values: 0.25 to 32. The minimum value must be less than or equal to the maximum value. Unit: PCU.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -108,7 +108,7 @@ public class CreateCronJobPolicyServerlessRequest extends TeaModel {
     public String scaleMin;
 
     /**
-     * <p>The maximum number of read-only nodes. Valid values: 0 to 15. The value must be greater than or equal to the value of ScaleRoNumMin.</p>
+     * <p>The maximum number of read-only nodes for scaling. The value must be greater than or equal to the minimum number of read-only nodes. Valid values: 0 to 15.</p>
      * 
      * <strong>example:</strong>
      * <p>4</p>
@@ -117,7 +117,7 @@ public class CreateCronJobPolicyServerlessRequest extends TeaModel {
     public String scaleRoNumMax;
 
     /**
-     * <p>The minimum number of read-only nodes. Valid values: 0 to 15.</p>
+     * <p>The minimum number of read-only nodes for scaling. Valid values: 0 to 15.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -126,7 +126,7 @@ public class CreateCronJobPolicyServerlessRequest extends TeaModel {
     public String scaleRoNumMin;
 
     /**
-     * <p>The period of inactivity in minutes before the cluster is automatically paused. The value must be a multiple of 5 and range from 5 to 1440.</p>
+     * <p>The detection duration for No-activity Suspension. Valid values: 5 to 1440. Unit: minutes. The value must be a multiple of 5.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -135,7 +135,7 @@ public class CreateCronJobPolicyServerlessRequest extends TeaModel {
     public String secondsUntilAutoPause;
 
     /**
-     * <p>The CPU utilization percentage that triggers a scale-up. Valid values: 40 to 100.</p>
+     * <p>The CPU scale-up threshold. Valid values: 40 to 100. Unit: %.</p>
      * 
      * <strong>example:</strong>
      * <p>60</p>
@@ -144,7 +144,7 @@ public class CreateCronJobPolicyServerlessRequest extends TeaModel {
     public String serverlessRuleCpuEnlargeThreshold;
 
     /**
-     * <p>The CPU utilization percentage that triggers a scale-down. Valid values: 10 to 100. The value of ServerlessRuleCpuEnlargeThreshold minus the value of this parameter must be 30 or greater.</p>
+     * <p>The CPU scale-down threshold. Valid values: 10 to 100. Unit: %. The difference between the scale-up threshold and the scale-down threshold must be greater than or equal to 30.</p>
      * 
      * <strong>example:</strong>
      * <p>30</p>
@@ -155,10 +155,8 @@ public class CreateCronJobPolicyServerlessRequest extends TeaModel {
     /**
      * <p>The scaling sensitivity. Valid values:</p>
      * <ul>
-     * <li><p>normal: standard</p>
-     * </li>
-     * <li><p>flexible: flexible</p>
-     * </li>
+     * <li>normal: Standard.</li>
+     * <li>flexible: Sensitive.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -168,7 +166,7 @@ public class CreateCronJobPolicyServerlessRequest extends TeaModel {
     public String serverlessRuleMode;
 
     /**
-     * <p>The start time of the task. Use the <code>yyyy-MM-ddTHH:mm:ssZ</code> format. The time must be in Coordinated Universal Time (UTC).</p>
+     * <p>The start time of the task. Specify the time in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format. The time must be in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2020-11-14T00:00Z</p>

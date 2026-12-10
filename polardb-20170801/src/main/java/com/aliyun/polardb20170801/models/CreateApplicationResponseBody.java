@@ -29,7 +29,7 @@ public class CreateApplicationResponseBody extends TeaModel {
     public String description;
 
     /**
-     * <p>The ID of the generated order.</p>
+     * <p>The generated order ID.</p>
      * 
      * <strong>example:</strong>
      * <p>2148126708*****</p>
@@ -56,13 +56,22 @@ public class CreateApplicationResponseBody extends TeaModel {
     public Boolean resourceAvailable;
 
     /**
-     * <p>The ID of the resource group.</p>
+     * <p>The resource group ID.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-********************</p>
      */
     @NameInMap("ResourceGroupId")
     public String resourceGroupId;
+
+    /**
+     * <p>Indicates whether the model space is used. This parameter is returned when DryRun is set to true.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
+    @NameInMap("UseModelSpace")
+    public Boolean useModelSpace;
 
     public static CreateApplicationResponseBody build(java.util.Map<String, ?> map) throws Exception {
         CreateApplicationResponseBody self = new CreateApplicationResponseBody();
@@ -123,6 +132,14 @@ public class CreateApplicationResponseBody extends TeaModel {
     }
     public String getResourceGroupId() {
         return this.resourceGroupId;
+    }
+
+    public CreateApplicationResponseBody setUseModelSpace(Boolean useModelSpace) {
+        this.useModelSpace = useModelSpace;
+        return this;
+    }
+    public Boolean getUseModelSpace() {
+        return this.useModelSpace;
     }
 
     public static class CreateApplicationResponseBodyComponents extends TeaModel {

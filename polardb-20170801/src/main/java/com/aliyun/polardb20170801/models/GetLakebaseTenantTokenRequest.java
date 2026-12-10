@@ -14,7 +14,7 @@ public class GetLakebaseTenantTokenRequest extends TeaModel {
     public String DBClusterId;
 
     /**
-     * <p>The PolarFS instance ID. The CreationCategory of the instance must be basic (Basic Edition). Other categories are not supported by this operation.</p>
+     * <p>The ID of the PolarFS instance. The CreationCategory of the instance must be basic (Basic Edition). Other categories are not supported by this operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

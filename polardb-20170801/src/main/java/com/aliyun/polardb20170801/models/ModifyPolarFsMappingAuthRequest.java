@@ -15,17 +15,17 @@ public class ModifyPolarFsMappingAuthRequest extends TeaModel {
     public String bucket;
 
     /**
-     * <p>The AccessKey ID of the storage bucket.</p>
+     * <p>The AccessKey ID of the bucket.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>LTAI5tExampleAccessKeyId</p>
+     * <p>LTAI5tExam****ccessKeyId</p>
      */
     @NameInMap("BucketAccessKeyId")
     public String bucketAccessKeyId;
 
     /**
-     * <p>The AccessKey secret of the storage bucket.</p>
+     * <p>The AccessKey secret of the bucket.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -35,7 +35,7 @@ public class ModifyPolarFsMappingAuthRequest extends TeaModel {
     public String bucketAccessKeySecret;
 
     /**
-     * <p>The cluster ID. This parameter is required. If you do not provide this parameter, the service returns InvalidDBClusterId.Malformed. You can call DescribeDBClusters to query the cluster ID in the destination region.</p>
+     * <p>The cluster ID. This parameter is required. If it is not provided, the service returns InvalidDBClusterId.Malformed. You can call DescribeDBClusters to query the cluster ID in the target region.</p>
      * 
      * <strong>example:</strong>
      * <p>pc-******************</p>

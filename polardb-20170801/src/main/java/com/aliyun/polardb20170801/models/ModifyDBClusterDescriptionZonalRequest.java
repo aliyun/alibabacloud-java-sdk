@@ -14,7 +14,7 @@ public class ModifyDBClusterDescriptionZonalRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The cluster name. The cluster name must meet the following requirements:</p>
+     * <p>The cluster name. The name must meet the following requirements:</p>
      * <ul>
      * <li>It cannot start with <code>http://</code> or <code>https://</code>.</li>
      * <li>It must be 2 to 256 characters in length.</li>
@@ -30,7 +30,7 @@ public class ModifyDBClusterDescriptionZonalRequest extends TeaModel {
     /**
      * <p>The cluster ID.</p>
      * <blockquote>
-     * <p>Note: This API operation applies only to edge clusters. Edge clusters must be created by calling CreateDBCluster(CloudProvider=ENS, EnsRegionId=xxx) and can be queried by calling DescribeDBClustersZonal. For standard clusters, use ModifyDBClusterDescription.</p>
+     * <p>Note: This API operation applies only to edge clusters. You must create an edge cluster by calling CreateDBCluster(CloudProvider=ENS, EnsRegionId=xxx), and you can query it by calling DescribeDBClustersZonal. For standard clusters, use ModifyDBClusterDescription.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

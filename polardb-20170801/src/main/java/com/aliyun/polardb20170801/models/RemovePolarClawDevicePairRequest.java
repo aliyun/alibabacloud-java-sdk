@@ -15,7 +15,7 @@ public class RemovePolarClawDevicePairRequest extends TeaModel {
     public String applicationId;
 
     /**
-     * <p>The ID of the paired device to be removed. The physical device must first initiate pairing through the PolarClaw mobile app and be approved by calling ApprovePolarClawDevicePair. After approval, the device is added to the paired device list returned by ListPolarClawDevicePairs, from which you can obtain the DeviceId. Pairing initiation cannot be completed solely through API calls.</p>
+     * <p>The ID of the paired device to remove. The physical device must first initiate pairing through the PolarClaw mobile app and be approved by calling ApprovePolarClawDevicePair to appear in the Paired list returned by ListPolarClawDevicePairs. You can obtain the DeviceId from this list. Pairing initiation cannot be completed by using API calls alone.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

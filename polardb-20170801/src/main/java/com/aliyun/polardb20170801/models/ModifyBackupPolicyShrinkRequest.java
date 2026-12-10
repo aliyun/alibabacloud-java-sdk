@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class ModifyBackupPolicyShrinkRequest extends TeaModel {
     /**
-     * <p>The advanced backup policies.</p>
+     * <p>The advanced backup policy.</p>
      * <blockquote>
      * <ul>
      * <li>This parameter is not supported by PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL.</li>
-     * <li>This parameter is supported only by clusters whose BackupPolicyLevel is set to Advanced.</li>
+     * <li>This parameter is supported only for clusters whose BackupPolicyLevel is set to Advanced.</li>
      * </ul>
      * </blockquote>
      */
@@ -19,15 +19,15 @@ public class ModifyBackupPolicyShrinkRequest extends TeaModel {
     /**
      * <p>The backup frequency. Valid values:</p>
      * <ul>
-     * <li><strong>Normal</strong> (default): Performs standard backup once a day at a specified time.</li>
-     * <li><strong>2/24H</strong>: Performs high-frequency backup once every 2 hours.</li>
-     * <li><strong>3/24H</strong>: Performs high-frequency backup once every 3 hours.</li>
-     * <li><strong>4/24H</strong>: Performs high-frequency backup once every 4 hours.</li>
+     * <li><strong>Normal</strong> (default): Standard backup. Backups are performed once a day at a scheduled time.</li>
+     * <li><strong>2/24H</strong>: High-frequency backup. Backups are performed once every 2 hours.</li>
+     * <li><strong>3/24H</strong>: High-frequency backup. Backups are performed once every 3 hours.</li>
+     * <li><strong>4/24H</strong>: High-frequency backup. Backups are performed once every 4 hours.</li>
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>After high-frequency backup is enabled, all backups completed within 24 hours are retained. For backups completed more than 24 hours ago, the system retains only the first backup completed after 00:00 each day and deletes the rest.</li>
-     * <li>After high-frequency backup is enabled, the backup epoch <strong>PreferredBackupPeriod</strong> parameter is set to all days of the week (Monday to Sunday) by default.</li>
+     * <li>After high-frequency backup is enabled, all backups completed within 24 hours are retained. For backups older than 24 hours, the system retains only the first backup completed after 00:00 each day and deletes the rest.</li>
+     * <li>After high-frequency backup is enabled, the backup epoch <strong>PreferredBackupPeriod</strong> parameter is automatically set to all days of the week (Monday to Sunday) by default.</li>
      * <li>This parameter is not supported if the region where your PolarDB for MySQL cluster resides supports the cross-region backup feature. For more information about the regions that support cross-region backup, see <a href="https://help.aliyun.com/document_detail/72672.html">Overview</a>.</li>
      * <li>After advanced backup is enabled, this parameter no longer takes effect. Use the AdvancedDataPolicies parameter instead.</li>
      * </ul>
@@ -42,12 +42,12 @@ public class ModifyBackupPolicyShrinkRequest extends TeaModel {
     /**
      * <p>The level of the backup policy. Valid values:</p>
      * <ul>
-     * <li><strong>Normal</strong>: Performs standard backup.</li>
-     * <li><strong>Advanced</strong>: Performs advanced backup.<blockquote>
+     * <li><strong>Normal</strong>: Standard backup.</li>
+     * <li><strong>Advanced</strong>: Advanced backup.<blockquote>
      * <ul>
      * <li>This parameter is not supported by PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL.</li>
      * <li>You can check the AdvancedPolicyOption parameter in the response of the <a href="https://help.aliyun.com/document_detail/2319231.html">DescribeBackupPolicy</a> operation to determine whether the cluster supports advanced backup. If the cluster supports advanced backup, you can apply for this feature by referring to the advanced backup settings documentation.</li>
-     * <li>After advanced backup is enabled, you <strong>cannot</strong> roll back to standard backup.</li>
+     * <li>After advanced backup is enabled, it <strong>cannot</strong> be rolled back to standard backup.</li>
      * </ul>
      * </blockquote>
      * </li>
@@ -80,7 +80,7 @@ public class ModifyBackupPolicyShrinkRequest extends TeaModel {
     public String backupRetentionPolicyOnClusterDeletion;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and is case-sensitive. It can be up to 64 characters in length.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. The token is case-sensitive.</p>
      * 
      * <strong>example:</strong>
      * <p>123e4567-e89b-12d3-a456-426655440000</p>
@@ -91,7 +91,7 @@ public class ModifyBackupPolicyShrinkRequest extends TeaModel {
     /**
      * <p>The cluster ID.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/98094.html">DescribeDBClusters</a> operation to query the information about all clusters in a specified region, including the cluster IDs.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/98094.html">DescribeDBClusters</a> operation to query the information about all clusters in a specific region, including the cluster IDs.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -104,10 +104,10 @@ public class ModifyBackupPolicyShrinkRequest extends TeaModel {
     /**
      * <p>The backup frequency. Valid values:</p>
      * <ul>
-     * <li><strong>Normal</strong> (default): Performs standard backup once a day at a specified time.</li>
-     * <li><strong>2/24H</strong>: Performs high-frequency backup once every 2 hours.</li>
-     * <li><strong>3/24H</strong>: Performs high-frequency backup once every 3 hours.</li>
-     * <li><strong>4/24H</strong>: Performs high-frequency backup once every 4 hours.</li>
+     * <li><strong>Normal</strong> (default): Standard backup. Backups are performed once a day at a scheduled time.</li>
+     * <li><strong>2/24H</strong>: High-frequency backup. Backups are performed once every 2 hours.</li>
+     * <li><strong>3/24H</strong>: High-frequency backup. Backups are performed once every 3 hours.</li>
+     * <li><strong>4/24H</strong>: High-frequency backup. Backups are performed once every 4 hours.</li>
      * </ul>
      * <blockquote>
      * <ul>
@@ -138,7 +138,7 @@ public class ModifyBackupPolicyShrinkRequest extends TeaModel {
      * <ul>
      * <li>You must select at least two days. Separate multiple values with commas (,).</li>
      * <li>This parameter is not supported by PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL.</li>
-     * <li>This parameter is not supported if the region where your PolarDB for MySQL cluster resides does not support the cross-region backup feature. For more information about the regions that support cross-region backup, see <a href="https://help.aliyun.com/document_detail/72672.html">Overview</a>.</li>
+     * <li>This parameter is not supported if the region where your PolarDB for MySQL cluster resides does not support cross-region backup. For more information about the regions that support cross-region backup, see <a href="https://help.aliyun.com/document_detail/72672.html">Overview</a>.</li>
      * <li>After advanced backup is enabled, this parameter no longer takes effect. Use the AdvancedDataPolicies parameter instead.</li>
      * </ul>
      * </blockquote>
@@ -164,7 +164,7 @@ public class ModifyBackupPolicyShrinkRequest extends TeaModel {
     public String dataLevel1BackupRetentionPeriod;
 
     /**
-     * <p>The time period during which automatic backups are performed. The time must be in the <code>hh:mmZ-hh:mmZ</code> format (UTC time). The specified time must be on the hour with a 1-hour interval, such as <code>14:00Z-15:00Z</code>.</p>
+     * <p>The time period during which automatic backups are performed. The time must be in the <code>hh:mmZ-hh:mmZ</code> format (UTC time) and must be on the hour with a 1-hour interval, such as <code>14:00Z-15:00Z</code>.</p>
      * <blockquote>
      * <ul>
      * <li>This parameter is not supported by PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL.</li>
@@ -179,7 +179,7 @@ public class ModifyBackupPolicyShrinkRequest extends TeaModel {
     public String dataLevel1BackupTime;
 
     /**
-     * <p>The destination region for cross-region backup of level-2 backups. For more information about the regions that support cross-region backup, see <a href="https://help.aliyun.com/document_detail/72672.html">Overview</a>.</p>
+     * <p>The destination region for cross-region level-2 backups. For more information about the regions that support cross-region backup, see <a href="https://help.aliyun.com/document_detail/72672.html">Overview</a>.</p>
      * <blockquote>
      * <ul>
      * <li>After advanced backup is enabled, this parameter no longer takes effect. Use the AdvancedDataPolicies parameter instead.</li>
@@ -193,18 +193,18 @@ public class ModifyBackupPolicyShrinkRequest extends TeaModel {
     public String dataLevel2BackupAnotherRegionRegion;
 
     /**
-     * <p>The retention epoch for cross-region backup of level-2 backups. Valid values:</p>
+     * <p>The retention epoch of level-2 cross-region backups. Valid values:</p>
      * <ul>
-     * <li><p><strong>0</strong>: shutdown the cross-region backup feature for level-2 backups.</p>
+     * <li><p><strong>0</strong>: Shutdown of the level-2 backup feature.</p>
      * </li>
-     * <li><p><strong>30 to 7300</strong>: Specifies the retention epoch for cross-region backup of level-2 backups, in days.</p>
+     * <li><p><strong>30 to 7300</strong>: The retention epoch of level-2 backups. Unit: days.</p>
      * </li>
-     * <li><p><strong>-1</strong>: Long-term retention (LTR) of cross-region backups of level-2 backups.</p>
+     * <li><p><strong>-1</strong>: Long-term retention (LTR) of level-2 backups.</p>
      * </li>
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>When a cluster is created, the default value is <strong>0</strong>, which indicates that the cross-region backup feature for level-2 backups is shutdown.</li>
+     * <li>When a cluster is created, the default value is <strong>0</strong>, which indicates the shutdown of the level-2 cross-region backup feature.</li>
      * <li>After advanced backup is enabled, this parameter no longer takes effect. Use the AdvancedDataPolicies parameter instead.</li>
      * </ul>
      * </blockquote>
@@ -230,7 +230,7 @@ public class ModifyBackupPolicyShrinkRequest extends TeaModel {
      * <ul>
      * <li>You must select at least two days. Separate multiple values with commas (,).</li>
      * <li>This parameter is not supported by PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL.</li>
-     * <li>This parameter is not supported if the region where your PolarDB for MySQL cluster resides does not support the cross-region backup feature. For more information about the regions that support cross-region backup, see <a href="https://help.aliyun.com/document_detail/72672.html">Overview</a>.</li>
+     * <li>This parameter is not supported if the region where your PolarDB for MySQL cluster resides does not support cross-region backup. For more information about the regions that support cross-region backup, see <a href="https://help.aliyun.com/document_detail/72672.html">Overview</a>.</li>
      * <li>After advanced backup is enabled, this parameter no longer takes effect. Use the AdvancedDataPolicies parameter instead.</li>
      * </ul>
      * </blockquote>
@@ -244,16 +244,16 @@ public class ModifyBackupPolicyShrinkRequest extends TeaModel {
     /**
      * <p>The retention epoch of level-2 backups. Valid values:</p>
      * <ul>
-     * <li><p><strong>0</strong>: shutdown the level-2 backup feature.</p>
+     * <li><p><strong>0</strong>: Shutdown of the level-2 backup feature.</p>
      * </li>
-     * <li><p><strong>30 to 7300</strong>: Specifies the retention epoch of level-2 backups, in days.</p>
+     * <li><p><strong>30 to 7300</strong>: The retention epoch of level-2 backups. Unit: days.</p>
      * </li>
      * <li><p><strong>-1</strong>: Long-term retention (LTR) of level-2 backups.</p>
      * </li>
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>When a cluster is created, the default value is <strong>0</strong>, which indicates that the level-2 backup feature is shutdown.</li>
+     * <li>When a cluster is created, the default value is <strong>0</strong>, which indicates the shutdown of the level-2 backup feature.</li>
      * <li>After advanced backup is enabled, this parameter no longer takes effect. Use the AdvancedDataPolicies parameter instead.</li>
      * </ul>
      * </blockquote>
@@ -265,11 +265,7 @@ public class ModifyBackupPolicyShrinkRequest extends TeaModel {
     public String dataLevel2BackupRetentionPeriod;
 
     /**
-     * <p>Specifies whether to perform only a dry run. Valid values:</p>
-     * <ul>
-     * <li>true: Performs only a dry run without making actual changes. If the dry run succeeds, DryRunOperation is returned. If the dry run fails, the corresponding error code is returned.</li>
-     * <li>false (default): Performs the actual operation.</li>
-     * </ul>
+     * <p>Specifies whether to perform only a dry run. Valid values: true and false (default). If you set this parameter to true, the system checks your identity and permissions, and validates the request parameters, destination cluster, backup retention period, backup cycle, and specific backup commodity limits. If the dry run succeeds, the system returns the DryRunOperation error code and does not perform actual resource changes or tasks. If the dry run fails, the system returns a corresponding error code, such as InvalidBackupRetentionPeriod.Malformed. For example, if DryRun is set to true and the checks succeed, the returned Code is DryRunOperation. If the checks fail, the returned Code is InvalidBackupRetentionPeriod.Malformed. The dry run does not cover all quota, dependency, or conflict checks in the actual execution phase. A successful dry run does not guarantee that the subsequent actual execution will succeed. If you set this parameter to false, the system performs the actual execution.</p>
      */
     @NameInMap("DryRun")
     public Boolean dryRun;
@@ -306,7 +302,7 @@ public class ModifyBackupPolicyShrinkRequest extends TeaModel {
     public String preferredBackupPeriod;
 
     /**
-     * <p>The time period during which automatic backups are performed. The time must be in the <code>hh:mmZ-hh:mmZ</code> format (UTC time). The specified time must be on the hour with a 1-hour interval, such as <code>14:00Z-15:00Z</code>.</p>
+     * <p>The time period during which automatic backups are performed. The time must be in the <code>hh:mmZ-hh:mmZ</code> format (UTC time) and must be on the hour with a 1-hour interval, such as <code>14:00Z-15:00Z</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>15:00Z-16:00Z</p>

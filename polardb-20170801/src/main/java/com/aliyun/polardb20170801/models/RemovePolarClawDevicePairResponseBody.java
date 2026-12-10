@@ -23,7 +23,7 @@ public class RemovePolarClawDevicePairResponseBody extends TeaModel {
     public Integer code;
 
     /**
-     * <p>The unique identifier of the device.</p>
+     * <p>The unique device ID.</p>
      * 
      * <strong>example:</strong>
      * <p>device-mac-789</p>

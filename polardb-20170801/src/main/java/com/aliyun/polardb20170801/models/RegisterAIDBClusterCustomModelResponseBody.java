@@ -14,7 +14,7 @@ public class RegisterAIDBClusterCustomModelResponseBody extends TeaModel {
     public Boolean created;
 
     /**
-     * <p>The display name and the initial client invocation name.</p>
+     * <p>The display name and the initial name for client invocation.</p>
      * 
      * <strong>example:</strong>
      * <p>my-qwen3</p>
@@ -23,7 +23,7 @@ public class RegisterAIDBClusterCustomModelResponseBody extends TeaModel {
     public String displayModelName;
 
     /**
-     * <p>The import status of the image. The initial value is Importing after the image is registered.</p>
+     * <p>The image import status. The initial value is Importing after registration with an image.</p>
      * 
      * <strong>example:</strong>
      * <p>Importing</p>
@@ -32,7 +32,7 @@ public class RegisterAIDBClusterCustomModelResponseBody extends TeaModel {
     public String imageImportStatus;
 
     /**
-     * <p>The ID of the model registration.</p>
+     * <p>The model registration ID.</p>
      * 
      * <strong>example:</strong>
      * <p>123456</p>
@@ -41,7 +41,7 @@ public class RegisterAIDBClusterCustomModelResponseBody extends TeaModel {
     public Long modelId;
 
     /**
-     * <p>The registration key of the custom model.</p>
+     * <p>The custom model registration key.</p>
      * 
      * <strong>example:</strong>
      * <p>Qwen3-32B</p>
@@ -50,7 +50,7 @@ public class RegisterAIDBClusterCustomModelResponseBody extends TeaModel {
     public String modelName;
 
     /**
-     * <p>The type of the model.</p>
+     * <p>The model type.</p>
      * 
      * <strong>example:</strong>
      * <p>custom</p>
@@ -68,13 +68,49 @@ public class RegisterAIDBClusterCustomModelResponseBody extends TeaModel {
     public String ossPath;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The ID of the AI cache instance for the PFS source.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>pfs-example</p>
+     */
+    @NameInMap("PfsInstanceId")
+    public String pfsInstanceId;
+
+    /**
+     * <p>The absolute weight directory for the PFS source.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>/weights/my-qwen</p>
+     */
+    @NameInMap("PfsPath")
+    public String pfsPath;
+
+    /**
+     * <p>The model name in the public weight directory.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>qwen3.6-plus</p>
+     */
+    @NameInMap("PublicWeightId")
+    public String publicWeightId;
+
+    /**
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>3AA6E0E4-1234-5678-90AB-1234567890AB</p>
      */
     @NameInMap("RequestId")
     public String requestId;
+
+    /**
+     * <p>The effective weight source.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>pfs</p>
+     */
+    @NameInMap("Source")
+    public String source;
 
     public static RegisterAIDBClusterCustomModelResponseBody build(java.util.Map<String, ?> map) throws Exception {
         RegisterAIDBClusterCustomModelResponseBody self = new RegisterAIDBClusterCustomModelResponseBody();
@@ -137,12 +173,44 @@ public class RegisterAIDBClusterCustomModelResponseBody extends TeaModel {
         return this.ossPath;
     }
 
+    public RegisterAIDBClusterCustomModelResponseBody setPfsInstanceId(String pfsInstanceId) {
+        this.pfsInstanceId = pfsInstanceId;
+        return this;
+    }
+    public String getPfsInstanceId() {
+        return this.pfsInstanceId;
+    }
+
+    public RegisterAIDBClusterCustomModelResponseBody setPfsPath(String pfsPath) {
+        this.pfsPath = pfsPath;
+        return this;
+    }
+    public String getPfsPath() {
+        return this.pfsPath;
+    }
+
+    public RegisterAIDBClusterCustomModelResponseBody setPublicWeightId(String publicWeightId) {
+        this.publicWeightId = publicWeightId;
+        return this;
+    }
+    public String getPublicWeightId() {
+        return this.publicWeightId;
+    }
+
     public RegisterAIDBClusterCustomModelResponseBody setRequestId(String requestId) {
         this.requestId = requestId;
         return this;
     }
     public String getRequestId() {
         return this.requestId;
+    }
+
+    public RegisterAIDBClusterCustomModelResponseBody setSource(String source) {
+        this.source = source;
+        return this;
+    }
+    public String getSource() {
+        return this.source;
     }
 
 }

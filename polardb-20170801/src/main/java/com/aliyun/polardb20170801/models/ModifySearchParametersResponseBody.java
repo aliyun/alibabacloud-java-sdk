@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifySearchParametersResponseBody extends TeaModel {
     /**
-     * <p>The request ID. A successful response indicates that the parameter modification task has been accepted, but does not indicate that the parameters have taken effect.</p>
+     * <p>The request ID. A success response indicates that the parameter modification task has been accepted, not that the parameters have taken effect.</p>
      * 
      * <strong>example:</strong>
      * <p>e3a24663-eee5-4009-b635-2e9e8d052e74</p>

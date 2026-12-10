@@ -20,14 +20,11 @@ public class DescribeCronJobPolicyServerlessResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of records on each page. Valid values:</p>
+     * <p>The number of entries per page. Valid values:</p>
      * <ul>
-     * <li><p><strong>30</strong></p>
-     * </li>
-     * <li><p><strong>50</strong></p>
-     * </li>
-     * <li><p><strong>100</strong></p>
-     * </li>
+     * <li><strong>30</strong></li>
+     * <li><strong>50</strong></li>
+     * <li><strong>100</strong></li>
      * </ul>
      * <p>Default value: <strong>30</strong>.</p>
      * 
@@ -38,7 +35,7 @@ public class DescribeCronJobPolicyServerlessResponseBody extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>Id of the request</p>
      * 
      * <strong>example:</strong>
      * <p>9B7BFB11-C077-4FE3-B051-F69CEB******</p>
@@ -102,7 +99,7 @@ public class DescribeCronJobPolicyServerlessResponseBody extends TeaModel {
 
     public static class DescribeCronJobPolicyServerlessResponseBodyItems extends TeaModel {
         /**
-         * <p>A system parameter. Set the value to <strong>ModifyDBClusterServerlessConf</strong>.</p>
+         * <p>The system-defined parameter. The value is <strong>ModifyDBClusterServerlessConf</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>ModifyDBClusterServerlessConf</p>
@@ -111,11 +108,11 @@ public class DescribeCronJobPolicyServerlessResponseBody extends TeaModel {
         public String action;
 
         /**
-         * <p>Specifies whether to enable No-activity Suspension. Valid values:</p>
+         * <p>Specifies whether to enable the no-activity suspension feature. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong>: enabled</p>
+         * <li><p><strong>true</strong>: Enabled.</p>
          * </li>
-         * <li><p><strong>false</strong>: disabled (default)</p>
+         * <li><p><strong>false</strong>: Disabled (default).</p>
          * </li>
          * </ul>
          * 
@@ -126,7 +123,7 @@ public class DescribeCronJobPolicyServerlessResponseBody extends TeaModel {
         public String allowShutDown;
 
         /**
-         * <p>The Cron expression for the scheduled task.</p>
+         * <p>The cron expression of the scheduled task.</p>
          * 
          * <strong>example:</strong>
          * <p>0 0 8 * * ?</p>
@@ -144,7 +141,7 @@ public class DescribeCronJobPolicyServerlessResponseBody extends TeaModel {
         public String DBClusterId;
 
         /**
-         * <p>The end time of the task. The time is in the yyyy-MM-ddTHH:mm:ssZ format and in UTC.</p>
+         * <p>The end time of the task. The time is in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format and displayed in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-12-04T02:25:00Z</p>
@@ -180,7 +177,7 @@ public class DescribeCronJobPolicyServerlessResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The maximum number of read-only IMCI nodes. Valid values: 1 to 15.</p>
+         * <p>The maximum number of read-only column store nodes. Valid values: 1 to 15.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -189,7 +186,7 @@ public class DescribeCronJobPolicyServerlessResponseBody extends TeaModel {
         public String scaleApRoNumMax;
 
         /**
-         * <p>The minimum number of read-only IMCI nodes. Valid values: 0 to 15.</p>
+         * <p>The minimum number of read-only column store nodes. Valid values: 0 to 15.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -198,7 +195,7 @@ public class DescribeCronJobPolicyServerlessResponseBody extends TeaModel {
         public String scaleApRoNumMin;
 
         /**
-         * <p>The maximum capacity. The value must be from 1 to 32. Unit: PCU.</p>
+         * <p>The maximum number of PCUs. Valid values: 1 to 32. Unit: PCU.</p>
          * 
          * <strong>example:</strong>
          * <p>9</p>
@@ -207,7 +204,7 @@ public class DescribeCronJobPolicyServerlessResponseBody extends TeaModel {
         public String scaleMax;
 
         /**
-         * <p>The minimum capacity. The value must be from 0.25 to 32 and less than or equal to the maximum capacity. Unit: PolarDB Capacity Unit (PCU).</p>
+         * <p>The minimum number of PCUs. Valid values: 0.25 to 32. The minimum value must be less than or equal to the maximum value. Unit: PCU.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -216,7 +213,7 @@ public class DescribeCronJobPolicyServerlessResponseBody extends TeaModel {
         public String scaleMin;
 
         /**
-         * <p>The maximum number of read-only nodes. The value must be greater than or equal to the minimum value. Valid values: 0 to 15.</p>
+         * <p>The maximum number of read-only nodes for scaling. Valid values: 0 to 15.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -225,7 +222,7 @@ public class DescribeCronJobPolicyServerlessResponseBody extends TeaModel {
         public String scaleRoNumMax;
 
         /**
-         * <p>The minimum number of read-only nodes. Valid values: 0 to 15.</p>
+         * <p>The minimum number of read-only nodes for scaling. Valid values: 0 to 15.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -234,7 +231,7 @@ public class DescribeCronJobPolicyServerlessResponseBody extends TeaModel {
         public String scaleRoNumMin;
 
         /**
-         * <p>The detection period for No-activity Suspension. The value must be a multiple of 5. Valid values: 5 to 1440. Unit: minutes.</p>
+         * <p>The detection period for no-activity suspension. Valid values: 5 to 1440. Unit: minutes. The value must be a multiple of 5.</p>
          * 
          * <strong>example:</strong>
          * <p>1200</p>
@@ -243,7 +240,7 @@ public class DescribeCronJobPolicyServerlessResponseBody extends TeaModel {
         public String secondsUntilAutoPause;
 
         /**
-         * <p>The CPU utilization threshold for scaling up. Valid values: 40 to 100. Unit: %.</p>
+         * <p>The CPU scale-up threshold. Valid values: 40 to 100. Unit: %.</p>
          * 
          * <strong>example:</strong>
          * <p>70</p>
@@ -252,7 +249,7 @@ public class DescribeCronJobPolicyServerlessResponseBody extends TeaModel {
         public String serverlessRuleCpuEnlargeThreshold;
 
         /**
-         * <p>The CPU utilization threshold for scaling down. Valid values: 10 to 100. Unit: %. The difference between the scale-up threshold and the scale-down threshold must be 30 or greater.</p>
+         * <p>The CPU scale-down threshold. Valid values: 10 to 100. Unit: %. The difference between the maximum value and the minimum value must be greater than or equal to 30.</p>
          * 
          * <strong>example:</strong>
          * <p>40</p>
@@ -261,12 +258,10 @@ public class DescribeCronJobPolicyServerlessResponseBody extends TeaModel {
         public String serverlessRuleCpuShrinkThreshold;
 
         /**
-         * <p>The elasticity sensitivity. Valid values:</p>
+         * <p>The elastic sensitivity. Valid values:</p>
          * <ul>
-         * <li><p>normal: standard</p>
-         * </li>
-         * <li><p>flexible: sensitive</p>
-         * </li>
+         * <li>normal: Standard.</li>
+         * <li>flexible: Sensitive.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -276,7 +271,7 @@ public class DescribeCronJobPolicyServerlessResponseBody extends TeaModel {
         public String serverlessRuleMode;
 
         /**
-         * <p>The start time of the task. The time is in the <code>yyyy-MM-ddTHH:mmZ</code> format and in UTC.</p>
+         * <p>The start time of the task. The time is in the <code>yyyy-MM-ddTHH:mmZ</code> format and displayed in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-06-09T18:00:00Z</p>
@@ -287,10 +282,8 @@ public class DescribeCronJobPolicyServerlessResponseBody extends TeaModel {
         /**
          * <p>The status of the task. Valid values:</p>
          * <ul>
-         * <li><p><strong>working</strong>: The scheduled task is running.</p>
-         * </li>
-         * <li><p><strong>finish</strong>: The scheduled task is complete.</p>
-         * </li>
+         * <li><strong>working</strong>: The periodic task is in effect.</li>
+         * <li><strong>finish</strong>: The periodic task is completed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

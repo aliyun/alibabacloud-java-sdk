@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class EnableSearchServerlessRequest extends TeaModel {
     /**
-     * <p>The ID of the parent PolarDB primary cluster. This ID is used to locate the associated Search cluster and is not the Search cluster ID. This operation only manages Search and does not synchronize with DB Serverless.</p>
+     * <p>The ID of the parent PolarDB primary cluster. This ID is used to locate the associated Search cluster and is not the Search cluster ID. This operation only manages Search Serverless and does not affect DB Serverless.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class EnableSearchServerlessRequest extends TeaModel {
     public String DBClusterId;
 
     /**
-     * <p>The upper limit of additional elastic resources per Search node, in PCUs. This limit does not include the defined specifications. The value must be a non-negative number and a multiple of 0.5, not less than ScaleMin, and not greater than the TraditionalScaleMaxThreshold value returned by DescribeSearchServerlessConf. You must specify this parameter together with ScaleMin. If both are set to 0, the enabling operation is not performed.</p>
+     * <p>The upper limit of additional elastic resources per Search node, in PCUs. This limit does not include the defined specifications. The value must be a non-negative number and a multiple of 0.5, cannot be less than ScaleMin, and cannot exceed the TraditionalScaleMaxThreshold value returned by DescribeSearchServerlessConf. You must specify both ScaleMin and ScaleMax. If both values are 0, the enabling operation is not performed.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class EnableSearchServerlessRequest extends TeaModel {
     public String scaleMax;
 
     /**
-     * <p>The lower limit of additional elastic resources per Search node, in PCUs. This limit does not include the defined specifications. The value must be a non-negative number and a multiple of 0.5, and cannot be greater than ScaleMax. You must specify this parameter together with ScaleMax. If both are set to 0, the enabling operation is not performed.</p>
+     * <p>The lower limit of additional elastic resources per Search node, in PCUs. This limit does not include the defined specifications. The value must be a non-negative number and a multiple of 0.5, and cannot be greater than ScaleMax. You must specify both ScaleMin and ScaleMax. If both values are 0, the enabling operation is not performed.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -35,7 +35,7 @@ public class EnableSearchServerlessRequest extends TeaModel {
     public String scaleMin;
 
     /**
-     * <p>The CPU scale-up threshold, in percentage. The value must be an integer from 0 to 100. The value must be at least 30 percentage points higher than the CPU scale-down threshold. If you do not specify this parameter, the default configurations of the Search enabling flow are used, and the default value is 80. The threshold is evaluated based on the elastic rule window and does not indicate that the scale-up is completed immediately after the threshold is reached.</p>
+     * <p>The CPU scale-up threshold, in percentage. The value must be an integer from 0 to 100. The value must be at least 30 percentage points higher than the CPU scale-down threshold. If you do not specify this parameter, the default configurations of the Search enabling flow are used. The default value is 80. The threshold is evaluated based on the elastic rule window and does not indicate that the scale-up is immediately completed when the threshold is reached.</p>
      * 
      * <strong>example:</strong>
      * <p>80</p>
@@ -44,7 +44,7 @@ public class EnableSearchServerlessRequest extends TeaModel {
     public Integer serverlessRuleCpuEnlargeThreshold;
 
     /**
-     * <p>The CPU scale-down threshold, in percentage. The value must be an integer from 0 to 100. The value must be at least 30 percentage points lower than the CPU scale-up threshold. If you do not specify this parameter, the default configurations of the Search enabling flow are used, and the default value is 50. The threshold is evaluated based on the elastic rule window and does not indicate that the scale-down is completed immediately after the threshold is reached.</p>
+     * <p>The CPU scale-down threshold, in percentage. The value must be an integer from 0 to 100. The value must be at least 30 percentage points lower than the CPU scale-up threshold. If you do not specify this parameter, the default configurations of the Search enabling flow are used. The default value is 50. The threshold is evaluated based on the elastic rule window and does not indicate that the scale-down is immediately completed when the threshold is reached.</p>
      * 
      * <strong>example:</strong>
      * <p>50</p>
@@ -53,7 +53,7 @@ public class EnableSearchServerlessRequest extends TeaModel {
     public Integer serverlessRuleCpuShrinkThreshold;
 
     /**
-     * <p>The elastic sensitivity of Search. Valid values: normal (standard) and flexible (sensitive). If you do not specify this parameter, the default configurations of the Search enabling flow are used. This value is saved independently of the database and is not subject to automatic synchronization with the database.</p>
+     * <p>The elastic sensitivity of Search. Valid values: normal and flexible. If you do not specify this parameter, the default configurations of the Search enabling flow are used. This value is saved independently of the database and is not automatically in synchronization with the database.</p>
      * 
      * <strong>example:</strong>
      * <p>normal</p>

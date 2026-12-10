@@ -11,7 +11,7 @@ public class DescribeDatabasesZonalResponseBody extends TeaModel {
     public java.util.List<DescribeDatabasesZonalResponseBodyDatabases> databases;
 
     /**
-     * <p>The maximum number of entries to return in this call.</p>
+     * <p>The maximum number of entries to return for the current request.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -124,11 +124,11 @@ public class DescribeDatabasesZonalResponseBody extends TeaModel {
         /**
          * <p>The permissions of the account. Valid values:</p>
          * <ul>
-         * <li><strong>ReadWrite</strong>: read and write</li>
-         * <li><strong>ReadOnly</strong>: read-only </li>
-         * <li><strong>DMLOnly</strong>: DML only</li>
-         * <li><strong>DDLOnly</strong>: DDL only</li>
-         * <li><strong>ReadIndex</strong>: read and index</li>
+         * <li><strong>ReadWrite</strong>: read and write permissions</li>
+         * <li><strong>ReadOnly</strong>: read-only permissions </li>
+         * <li><strong>DMLOnly</strong>: DML-only permissions</li>
+         * <li><strong>DDLOnly</strong>: DDL-only permissions</li>
+         * <li><strong>ReadIndex</strong>: read-only and index permissions</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -154,8 +154,8 @@ public class DescribeDatabasesZonalResponseBody extends TeaModel {
         /**
          * <p>The authorization status. Valid values: </p>
          * <ul>
-         * <li><strong>Empowering</strong>: The account is being authorized.</li>
-         * <li><strong>Empowered</strong>: The account is authorized.</li>
+         * <li><strong>Empowering</strong>: The authorization is in progress.</li>
+         * <li><strong>Empowered</strong>: The authorization is complete.</li>
          * <li><strong>Removing</strong>: The permissions are being revoked.</li>
          * </ul>
          * 
@@ -270,7 +270,7 @@ public class DescribeDatabasesZonalResponseBody extends TeaModel {
         public String engine;
 
         /**
-         * <p>The ID of the primary node that corresponds to the database in a Multi-master Cluster (Database/Table) Edition cluster.</p>
+         * <p>The ID of the primary node corresponding to the database in a Multi-master Cluster (Database/Table) cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
