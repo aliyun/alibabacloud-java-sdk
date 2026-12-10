@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateDataSetResponseBody extends TeaModel {
     /**
-     * <p>The dataset creation result.</p>
+     * <p>The result of the dataset creation.</p>
      */
     @NameInMap("DataSetRecordStatistic")
     public CreateDataSetResponseBodyDataSetRecordStatistic dataSetRecordStatistic;

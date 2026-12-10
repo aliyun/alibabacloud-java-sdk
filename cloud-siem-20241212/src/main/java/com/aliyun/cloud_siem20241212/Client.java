@@ -548,6 +548,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             body.put("DataSetFieldKeyName", request.dataSetFieldKeyName);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.dataSetFieldNames)) {
+            body.put("DataSetFieldNames", request.dataSetFieldNames);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.dataSetFileName)) {
             body.put("DataSetFileName", request.dataSetFileName);
         }
@@ -612,6 +616,68 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public CreateDataSetResponse createDataSet(CreateDataSetRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.createDataSetWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Creates a record in a specified dataset.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates a record in a specified dataset.</p>
+     * 
+     * @param request CreateDataSetRecordRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateDataSetRecordResponse
+     */
+    public CreateDataSetRecordResponse createDataSetRecordWithOptions(CreateDataSetRecordRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            body.put("ClientToken", request.clientToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dataSetId)) {
+            body.put("DataSetId", request.dataSetId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dataSetRecordValues)) {
+            body.put("DataSetRecordValues", request.dataSetRecordValues);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.lang)) {
+            body.put("Lang", request.lang);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateDataSetRecord"),
+            new TeaPair("version", "2024-12-12"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateDataSetRecordResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Creates a record in a specified dataset.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates a record in a specified dataset.</p>
+     * 
+     * @param request CreateDataSetRecordRequest
+     * @return CreateDataSetRecordResponse
+     */
+    public CreateDataSetRecordResponse createDataSetRecord(CreateDataSetRecordRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.createDataSetRecordWithOptions(request, runtime);
     }
 
     /**
@@ -4393,6 +4459,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> body = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.dataSetId)) {
             body.put("DataSetId", request.dataSetId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dataSetRecordId)) {
+            body.put("DataSetRecordId", request.dataSetRecordId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.filter)) {

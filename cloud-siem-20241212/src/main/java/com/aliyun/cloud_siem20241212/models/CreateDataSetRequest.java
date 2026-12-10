@@ -24,8 +24,16 @@ public class CreateDataSetRequest extends TeaModel {
     public String dataSetFieldKeyName;
 
     /**
+     * <p>The JSON string array used to create an empty dataset. The array can contain up to 10 unique fields and must include DataSetFieldKeyName. This parameter is required if no file is uploaded.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>[&quot;key&quot;,&quot;value&quot;]</p>
+     */
+    @NameInMap("DataSetFieldNames")
+    public String dataSetFieldNames;
+
+    /**
      * <p>The name of the uploaded dataset file.</p>
-     * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
      * <p>cloudsiem-dataset/1358117679873357_17433*****.csv</p>
@@ -80,7 +88,7 @@ public class CreateDataSetRequest extends TeaModel {
      * <ul>
      * <li><strong>zh</strong> (default): Chinese.</li>
      * <li><strong>en</strong>: English.
-     * Note: This parameter is actually required. If you omit this parameter, the API returns a 400 error with the message &quot;The specified Lang can not be empty.&quot;</li>
+     * Note: This parameter is actually required. If it is omitted, the API returns a 400 error: &quot;The specified Lang can not be empty.&quot;</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -90,7 +98,7 @@ public class CreateDataSetRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</p>
+     * <p>The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</p>
      * <ul>
      * <li>cn-hangzhou: Assets are located in the Chinese mainland.</li>
      * <li>ap-southeast-1: Assets are located outside the Chinese mainland.</li>
@@ -130,6 +138,14 @@ public class CreateDataSetRequest extends TeaModel {
     }
     public String getDataSetFieldKeyName() {
         return this.dataSetFieldKeyName;
+    }
+
+    public CreateDataSetRequest setDataSetFieldNames(String dataSetFieldNames) {
+        this.dataSetFieldNames = dataSetFieldNames;
+        return this;
+    }
+    public String getDataSetFieldNames() {
+        return this.dataSetFieldNames;
     }
 
     public CreateDataSetRequest setDataSetFileName(String dataSetFileName) {
@@ -198,7 +214,7 @@ public class CreateDataSetRequest extends TeaModel {
 
     public static class CreateDataSetRequestIpWhitelistRecognizers extends TeaModel {
         /**
-         * <p>The automatic recognition status. Valid values:</p>
+         * <p>The status of automatic recognition. Valid values:</p>
          * <ul>
          * <li>enabled: Enabled.</li>
          * <li>disabled: Disabled.</li>
@@ -213,15 +229,15 @@ public class CreateDataSetRequest extends TeaModel {
         /**
          * <p>The type of IP address recognized by the recognizer. Valid values:</p>
          * <ul>
-         * <li>sas_vulnerability_scanner_ip: IP addresses of the Security Center vulnerability web scanner.</li>
-         * <li>waf_back_source_ip: Back-to-origin IP addresses of Web Application Firewall (WAF).</li>
-         * <li>ddos_back_source_ip: Back-to-origin IP addresses of Anti-DDoS.</li>
-         * <li>esa_back_source_ip: Back-to-origin node IP addresses of Edge Security Acceleration (ESA).</li>
-         * <li>ecs_public_ip: Public IP addresses of cloud server instances, specifically public IP addresses of Elastic Compute Service (ECS) instances.</li>
-         * <li>slb_public_ip: Public IP addresses of Server Load Balancer (SLB) instances.</li>
-         * <li>vpc_eip: Elastic IP addresses (EIPs).</li>
-         * <li>cdn_back_source_ip: Back-to-origin IP addresses of Content Delivery Network (CDN).</li>
-         * <li>ga_back_source_ip: Back-to-origin IP addresses of Global Accelerator (GA).</li>
+         * <li>sas_vulnerability_scanner_ip: the IP addresses of the Security Center vulnerability web scanner.</li>
+         * <li>waf_back_source_ip: the back-to-origin IP addresses of Web Application Firewall (WAF).</li>
+         * <li>ddos_back_source_ip: the back-to-origin IP addresses of Anti-DDoS.</li>
+         * <li>esa_back_source_ip: the back-to-origin IP addresses of Edge Secure Acceleration (ESA) nodes.</li>
+         * <li>ecs_public_ip: the public IP addresses of Elastic Compute Service (ECS) instances.</li>
+         * <li>slb_public_ip: the public IP addresses of load balancing SLB instances.</li>
+         * <li>vpc_eip: the elastic IP addresses (EIPs).</li>
+         * <li>cdn_back_source_ip: the back-to-origin IP addresses of Alibaba Cloud Content Delivery Network (CDN).</li>
+         * <li>ga_back_source_ip: the back-to-origin IP addresses of Global Accelerator (GA).</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -231,10 +247,10 @@ public class CreateDataSetRequest extends TeaModel {
         public String ipWhitelistRecognizerType;
 
         /**
-         * <p>The recognition scope. Valid values:</p>
+         * <p>The scope of recognition. Valid values:</p>
          * <ul>
-         * <li>current_account: Current account only.</li>
-         * <li>rd_accounts: Multiple accounts.</li>
+         * <li>current_account: Only the current account.</li>
+         * <li>rd_accounts: Accounts in the resource directory.</li>
          * </ul>
          * 
          * <strong>example:</strong>
