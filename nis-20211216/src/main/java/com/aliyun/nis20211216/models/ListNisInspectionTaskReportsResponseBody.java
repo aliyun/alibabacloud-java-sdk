@@ -11,7 +11,7 @@ public class ListNisInspectionTaskReportsResponseBody extends TeaModel {
     public java.util.List<ListNisInspectionTaskReportsResponseBodyInspectionReportList> inspectionReportList;
 
     /**
-     * <p>The number of entries returned per page. Valid values: 1 to 100. Default value: 20.</p>
+     * <p>The number of entries per page. Valid values: 1 to 100. Default value: 20.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -20,7 +20,7 @@ public class ListNisInspectionTaskReportsResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>A pagination token. It can be used in the next request to retrieve a new page of results. If this parameter is not returned, it indicates that no more results are available.</p>
+     * <p>The pagination token for the next query. This field is empty if it is the first query or no more results are available. If more results are available, this field contains the NextToken value returned from the previous API call.</p>
      * 
      * <strong>example:</strong>
      * <p>hKrS+MVXkuOgztXnvdml194Cz/lMNdmr+DEh0th6dVlNEo/F148UPCh2itDku7Qj</p>
@@ -29,7 +29,7 @@ public class ListNisInspectionTaskReportsResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>0D213AF9-7B8A-51A8-B411-2D797A1A447B</p>
@@ -38,7 +38,7 @@ public class ListNisInspectionTaskReportsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of entries returned.</p>
+     * <p>The total number of returned entries.</p>
      * 
      * <strong>example:</strong>
      * <p>34</p>

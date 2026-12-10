@@ -60,7 +60,7 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
         public String asn;
 
         /**
-         * <p>The transit router attachment ID.</p>
+         * <p>The ID of the transit router attachment.</p>
          * 
          * <strong>example:</strong>
          * <p>tr-sample*</p>
@@ -69,7 +69,7 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
         public String attachmentId;
 
         /**
-         * <p>The bandwidth package instance ID.</p>
+         * <p>The bandwidth plan instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>cbwp-sample*</p>
@@ -90,7 +90,7 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
          * <p>The city where the client is located.</p>
          * 
          * <strong>example:</strong>
-         * <p>Chengdu.</p>
+         * <p>Chengdu</p>
          */
         @NameInMap("City")
         public String city;
@@ -99,7 +99,7 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
          * <p>The country where the client is located.</p>
          * 
          * <strong>example:</strong>
-         * <p>China.</p>
+         * <p>China</p>
          */
         @NameInMap("Country")
         public String country;
@@ -117,7 +117,7 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
          * <p>The destination ISP.</p>
          * 
          * <strong>example:</strong>
-         * <p>Alibaba Cloud.</p>
+         * <p>Alibaba Cloud</p>
          */
         @NameInMap("DestinationIsp")
         public String destinationIsp;
@@ -149,9 +149,21 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
         @NameInMap("DestinationZone")
         public String destinationZone;
 
+        /**
+         * <p>The global country code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CHN</p>
+         */
         @NameInMap("GlobalCountryCode")
         public String globalCountryCode;
 
+        /**
+         * <p>The global province code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>330000</p>
+         */
         @NameInMap("GlobalProvinceCode")
         public String globalProvinceCode;
 
@@ -165,7 +177,7 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
         public String IP;
 
         /**
-         * <p>The inbound bandwidth. Unit: bit/s.</p>
+         * <p>The inbound bandwidth, in bit/s.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -174,7 +186,7 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
         public Double inBps;
 
         /**
-         * <p>The inbound packet rate. Unit: packets per second.</p>
+         * <p>The inbound packet rate, in packets per second.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -183,7 +195,7 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
         public Double inPps;
 
         /**
-         * <p>The cloud resource instance ID corresponding to each scenario. For example, in the cross-region network traffic analysis scenario, this represents the CEN ID. In the public network scenario, this represents the EIP ID, ECS instance ID, or CLB ID.</p>
+         * <p>The corresponding cloud resource instance ID in each scenario. For example, it represents the CEN instance ID in the cross-domain network traffic analysis scenario, and the EIP instance ID, ECS instance ID, or CLB instance ID in the public network scenario.</p>
          * 
          * <strong>example:</strong>
          * <p>eip-sample*</p>
@@ -195,11 +207,17 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
          * <p>The ISP of the client.</p>
          * 
          * <strong>example:</strong>
-         * <p>China Mobile.</p>
+         * <p>China Mobile</p>
          */
         @NameInMap("Isp")
         public String isp;
 
+        /**
+         * <p>The line type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>BGP</p>
+         */
         @NameInMap("LineType")
         public String lineType;
 
@@ -213,7 +231,7 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
         public Double newSessionPerSecond;
 
         /**
-         * <p>The outbound bandwidth. Unit: bit/s.</p>
+         * <p>The outbound bandwidth, in bit/s.</p>
          * 
          * <strong>example:</strong>
          * <p>88</p>
@@ -222,7 +240,7 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
         public Double outBps;
 
         /**
-         * <p>The outbound packet rate. Unit: packets per second.</p>
+         * <p>The outbound packet rate, in packets per second.</p>
          * 
          * <strong>example:</strong>
          * <p>8</p>
@@ -231,7 +249,7 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
         public Double outPps;
 
         /**
-         * <p>The number of traffic packets.</p>
+         * <p>The number of packets.</p>
          * 
          * <strong>example:</strong>
          * <p>66</p>
@@ -252,13 +270,13 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
          * <p>The province or state where the client is located.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sichuan.</p>
+         * <p>Sichuan Province</p>
          */
         @NameInMap("Province")
         public String province;
 
         /**
-         * <p>The latency. Unit: ms.</p>
+         * <p>The latency, in <strong>ms</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>23</p>
@@ -294,10 +312,10 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
         public String sourceIp;
 
         /**
-         * <p>The source Internet Service Provider (ISP).</p>
+         * <p>The source ISP.</p>
          * 
          * <strong>example:</strong>
-         * <p>China Mobile.</p>
+         * <p>China Mobile</p>
          */
         @NameInMap("SourceIsp")
         public String sourceIsp;
@@ -311,6 +329,12 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
         @NameInMap("SourcePort")
         public String sourcePort;
 
+        /**
+         * <p>The source region.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
+         */
         @NameInMap("SourceRegion")
         public String sourceRegion;
 
@@ -324,7 +348,7 @@ public class GetNisNetworkRankingResponseBody extends TeaModel {
         public String sourceZone;
 
         /**
-         * <p>The instance ID of the virtual border router (VBR).</p>
+         * <p>The virtual border routing device (VBR) instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>vbr-sample*</p>

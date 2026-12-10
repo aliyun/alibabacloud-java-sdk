@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class StartNisInspectionTaskResponseBody extends TeaModel {
     /**
-     * <p>The inspection report ID.</p>
+     * <p>The ID of the inspection report.</p>
      * 
      * <strong>example:</strong>
      * <p>nir-9923e262c106461d****</p>

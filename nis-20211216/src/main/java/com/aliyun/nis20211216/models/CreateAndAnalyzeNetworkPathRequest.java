@@ -7,13 +7,13 @@ public class CreateAndAnalyzeNetworkPathRequest extends TeaModel {
     /**
      * <p>The protocol type. Valid values:</p>
      * <ul>
-     * <li><p><strong>tcp</strong>: Transmission Control Protocol (TCP)</p>
-     * </li>
-     * <li><p><strong>udp</strong>: User Datagram Protocol (UDP)</p>
-     * </li>
-     * <li><p><strong>icmp</strong>: Internet Control Message Protocol (ICMP)</p>
-     * </li>
+     * <li><strong>tcp</strong>: Transmission Control Protocol (TCP).</li>
+     * <li><strong>udp</strong>: User Datagram Protocol (UDP).</li>
+     * <li><strong>icmp</strong>: Internet Control Message Protocol (ICMP).</li>
      * </ul>
+     * <blockquote>
+     * <p>The Protocol parameter is required when you call this operation.</p>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>tcp</p>
@@ -22,7 +22,7 @@ public class CreateAndAnalyzeNetworkPathRequest extends TeaModel {
     public String protocol;
 
     /**
-     * <p>The ID of the region for which you want to initiate a task for analyzing network reachability.</p>
+     * <p>The ID of the region where you want to initiate the network reachability analysis task.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-shanghai</p>
@@ -59,18 +59,13 @@ public class CreateAndAnalyzeNetworkPathRequest extends TeaModel {
     public Integer sourcePort;
 
     /**
-     * <p>The type of the source resource. Valid values:</p>
+     * <p>The source resource type. Valid values:</p>
      * <ul>
-     * <li><p><strong>ecs</strong>: the Elastic Compute Service (ECS) instance</p>
-     * </li>
-     * <li><p><strong>internetIp</strong>: the public IP address</p>
-     * </li>
-     * <li><p><strong>vsw</strong>: the vSwitch</p>
-     * </li>
-     * <li><p><strong>vpn</strong>: the VPN gateway</p>
-     * </li>
-     * <li><p><strong>vbr</strong>: the virtual border router (VBR)</p>
-     * </li>
+     * <li><strong>ecs</strong>: Elastic Compute Service (ECS) instance.</li>
+     * <li><strong>internetIp</strong>: public IP address.</li>
+     * <li><strong>vsw</strong>: vSwitch.</li>
+     * <li><strong>vpn</strong>: VPN gateway.</li>
+     * <li><strong>vbr</strong>: virtual border router (VBR).</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -82,6 +77,9 @@ public class CreateAndAnalyzeNetworkPathRequest extends TeaModel {
 
     /**
      * <p>The ID of the destination resource.</p>
+     * <blockquote>
+     * <p>The TargetId parameter is required when you call this operation.</p>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>i-m5eactvw7wtpktv5****</p>
@@ -108,21 +106,18 @@ public class CreateAndAnalyzeNetworkPathRequest extends TeaModel {
     public Integer targetPort;
 
     /**
-     * <p>The type of the destination resource. Valid values:</p>
+     * <p>The destination resource type. Valid values:</p>
      * <ul>
-     * <li><p><strong>ecs</strong>: the ECS instance</p>
-     * </li>
-     * <li><p><strong>internetIp</strong>: the public IP address</p>
-     * </li>
-     * <li><p><strong>vsw</strong>: the vSwitch</p>
-     * </li>
-     * <li><p><strong>vpn</strong>: the VPN gateway</p>
-     * </li>
-     * <li><p><strong>vbr</strong>: the VBR</p>
-     * </li>
-     * <li><p><strong>clb</strong>: the Classic Load Balancer (CLB) instance</p>
-     * </li>
+     * <li><strong>ecs</strong>: Elastic Compute Service (ECS) instance. </li>
+     * <li><strong>internetIp</strong>: public IP address.</li>
+     * <li><strong>vsw</strong>: vSwitch.</li>
+     * <li><strong>vpn</strong>: VPN gateway.</li>
+     * <li><strong>vbr</strong>: virtual border router (VBR).</li>
+     * <li><strong>clb</strong>: Classic Load Balancer (CLB).</li>
      * </ul>
+     * <blockquote>
+     * <p>The TargetType parameter is required when you call this operation.</p>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>ecs</p>

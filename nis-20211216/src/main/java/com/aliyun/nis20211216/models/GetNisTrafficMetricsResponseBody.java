@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetNisTrafficMetricsResponseBody extends TeaModel {
     /**
-     * <p>The maximum number of entries returned per page or per query. In VPC scenarios, this represents the paging size. In TR and Internet Shared Bandwidth scenarios, this represents the SQL query limit.</p>
+     * <p>The maximum number of results returned per paging or per query. In VPC scenarios, this indicates the paging size. In transit router and Internet Shared Bandwidth scenarios, this indicates the SQL query limit.</p>
      * 
      * <strong>example:</strong>
      * <p>1440</p>
@@ -20,7 +20,7 @@ public class GetNisTrafficMetricsResponseBody extends TeaModel {
     public java.util.List<GetNisTrafficMetricsResponseBodyMetricStatics> metricStatics;
 
     /**
-     * <p>The paging token for the next page. Paging is supported only in VPC scenarios. An empty value indicates that no more pages exist. This field is typically not returned in TR and Internet Shared Bandwidth scenarios.</p>
+     * <p>The token for the next paging query. Paging is supported only in VPC scenarios. An empty value indicates that there is no next paging. This field is usually not returned in transit router and Internet Shared Bandwidth scenarios.</p>
      * 
      * <strong>example:</strong>
      * <p>qqt9NJ3/AWeMXCntK4Kyhrt0QclAmfbtYB4899hEUzVNEo/F148UPCh2itDku111</p>
@@ -47,18 +47,18 @@ public class GetNisTrafficMetricsResponseBody extends TeaModel {
     public Integer totalCount;
 
     /**
-     * <p><strong>Unit and MetricName mapping</strong></p>
+     * <p><strong>Mapping between Unit and MetricName</strong></p>
      * <ul>
      * <li><p>Bandwidth  </p>
      * <ul>
      * <li>Unit: Bits/Second  </li>
-     * <li>Description: bits per second.</li>
+     * <li>Description: Bits per second.</li>
      * </ul>
      * </li>
      * <li><p>PacketsRate  </p>
      * <ul>
      * <li>Unit: Packets/Second  </li>
-     * <li>Description: packets per second.</li>
+     * <li>Description: Packets per second.</li>
      * </ul>
      * </li>
      * <li><p>RoundTripTime  </p>
@@ -70,25 +70,25 @@ public class GetNisTrafficMetricsResponseBody extends TeaModel {
      * <li><p>BandwidthUtilization  </p>
      * <ul>
      * <li>Unit: Percent  </li>
-     * <li>Description: bandwidth utilization.</li>
+     * <li>Description: Bandwidth utilization.</li>
      * </ul>
      * </li>
      * <li><p>PacketsLostNoRouteRate  </p>
      * <ul>
      * <li>Unit: PacketsLostNoRouteRate  </li>
-     * <li>Description: rate of packets dropped due to no route.</li>
+     * <li>Description: Rate of packets dropped due to no route.</li>
      * </ul>
      * </li>
      * <li><p>PacketsLostBlackholeRate  </p>
      * <ul>
      * <li>Unit: PacketsLostBlackholeRate  </li>
-     * <li>Description: rate of packets dropped due to blackhole routing.</li>
+     * <li>Description: Rate of packets dropped due to blackhole routing.</li>
      * </ul>
      * </li>
      * <li><p>PacketsLostTTLExpiredRate  </p>
      * <ul>
      * <li>Unit: PacketsLostTTLExpiredRate  </li>
-     * <li>Description: rate of packets dropped due to TTL expiration.</li>
+     * <li>Description: Rate of packets dropped due to TTL expiration.</li>
      * </ul>
      * </li>
      * </ul>
@@ -154,7 +154,7 @@ public class GetNisTrafficMetricsResponseBody extends TeaModel {
 
     public static class GetNisTrafficMetricsResponseBodyMetricStatics extends TeaModel {
         /**
-         * <p>The timestamp of the data point, in milliseconds.</p>
+         * <p>The millisecond timestamp of the data.</p>
          * 
          * <strong>example:</strong>
          * <p>1785219000000</p>

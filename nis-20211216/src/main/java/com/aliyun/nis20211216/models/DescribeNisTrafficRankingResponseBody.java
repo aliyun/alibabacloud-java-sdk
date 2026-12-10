@@ -47,7 +47,7 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The task running status.</p>
+     * <p>The status of the task.</p>
      * 
      * <strong>example:</strong>
      * <p>Complete</p>
@@ -56,7 +56,7 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>The total number of entries returned.</p>
+     * <p>The total number of returned entries.</p>
      * 
      * <strong>example:</strong>
      * <p>72</p>
@@ -127,9 +127,9 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
 
     public static class DescribeNisTrafficRankingResponseBodyFlowRankingList extends TeaModel {
         /**
-         * <p>The instance resource to which the EIP is bound.</p>
+         * <p>The instance resource attached to the EIP.</p>
          * <ul>
-         * <li>This field is returned only when Internet Shared Bandwidth metric analysis is queried.</li>
+         * <li>This field is returned only when you query Internet Shared Bandwidth metric analysis.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -139,16 +139,16 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         public String bindingResourceId;
 
         /**
-         * <p>The type of the instance resource to which the EIP is attached.</p>
+         * <p>The type of the instance resource attached to the EIP.</p>
          * <ul>
-         * <li>This field is returned only when Internet Shared Bandwidth metric analysis is queried.</li>
+         * <li>This field is returned only when you query Internet Shared Bandwidth metric analysis.</li>
          * <li>Valid values:<ul>
-         * <li>EIP_ECS: Elastic Compute Service (ECS) instance type.</li>
-         * <li>EIP_ENI: Server Load Balancer (SLB) instance type.</li>
-         * <li>EIP_NAT: NAT gateway instance type.</li>
-         * <li>EIP_SLB: elastic network interface (ENI) instance type.</li>
-         * <li>HAVIP_ECS: high availability (HA) virtual IP address type.</li>
-         * <li>TARGET_IP: IP address type.</li>
+         * <li>EIP_ECS: ECS instance</li>
+         * <li>EIP_ENI: Server Load Balancer (SLB) instance</li>
+         * <li>EIP_NAT: NAT gateway</li>
+         * <li>EIP_SLB: elastic network interface controller (NIC) instance</li>
+         * <li>HAVIP_ECS: high-availability (active) virtual IP</li>
+         * <li>TARGET_IP: IP address</li>
          * </ul>
          * </li>
          * </ul>
@@ -162,7 +162,7 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         /**
          * <p>The bandwidth.</p>
          * <ul>
-         * <li>This field is returned for VPC, TR, or Internet Shared Bandwidth analysis.</li>
+         * <li>This field is returned for VPC, TR, and Internet Shared Bandwidth analysis.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -172,9 +172,9 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         public Double bytes;
 
         /**
-         * <p>The bandwidth increase.</p>
+         * <p>The bandwidth increment.</p>
          * <ul>
-         * <li>This field is returned only when TrafficScenario is set to TRFlowlog and the Order by field is BytesIncrease or BytesIncreaseRatio.</li>
+         * <li>This field is returned only when TrafficScenario is set to TRFlowlog and the Order by field is set to BytesIncrease or BytesIncreaseRatio.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -184,9 +184,9 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         public Double bytesIncrease;
 
         /**
-         * <p>The bandwidth increase ratio.</p>
+         * <p>The bandwidth growth rate.</p>
          * <ul>
-         * <li>This field is returned only when TrafficScenario is set to TRFlowlog and the Order by field is BytesIncrease or BytesIncreaseRatio.</li>
+         * <li>This field is returned only when TrafficScenario is set to TRFlowlog and the Order by field is set to BytesIncrease or BytesIncreaseRatio.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -198,7 +198,7 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         /**
          * <p>The traffic proportion.</p>
          * <ul>
-         * <li>This field is returned only when TR or VPC flow log analysis is performed.</li>
+         * <li>This field is returned only for TR and VPC flow log analysis.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -208,15 +208,18 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         public Double bytesRate;
 
         /**
-         * <p>The CEN instance ID.</p>
+         * <p>The Cloud Enterprise Network (CEN) instance ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cen-ia8kw1zjv4hyal****</p>
          */
         @NameInMap("CenId")
         public String cenId;
 
         /**
-         * <p>The autonomous system number.</p>
+         * <p>The autonomous system number (ASN).</p>
          * <ul>
-         * <li>This field is returned only when VPC flow log analysis is performed for the VPC Internet scenario.</li>
+         * <li>This field is returned only in the VPC public network scenario of VPC flow log analysis.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -226,49 +229,49 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         public String clientAsn;
 
         /**
-         * <p>The city where the client is located.</p>
+         * <p>The city of the client.</p>
          * <ul>
-         * <li>This field is returned only when VPC flow log analysis is performed for the VPC Internet scenario.</li>
+         * <li>This field is returned only in the VPC public network scenario of VPC flow log analysis.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>Kowloon.</p>
+         * <p>Kowloon</p>
          */
         @NameInMap("ClientCity")
         public String clientCity;
 
         /**
-         * <p>The country where the client is located.</p>
+         * <p>The country or region of the client.</p>
          * <ul>
-         * <li>This field is returned only when VPC flow log analysis is performed for the VPC Internet scenario.</li>
+         * <li>This field is returned only in the VPC public network scenario of VPC flow log analysis.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>China.</p>
+         * <p>China</p>
          */
         @NameInMap("ClientCountry")
         public String clientCountry;
 
         /**
-         * <p>The network service provider.</p>
+         * <p>The Internet service provider (ISP).</p>
          * <ul>
-         * <li>This field is returned only when VPC flow log analysis is performed for the VPC Internet scenario.</li>
+         * <li>This field is returned only in the VPC public network scenario of VPC flow log analysis.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>Alibaba Cloud.</p>
+         * <p>Alibaba Cloud</p>
          */
         @NameInMap("ClientIsp")
         public String clientIsp;
 
         /**
-         * <p>The province where the client is located.</p>
+         * <p>The province of the client.</p>
          * <ul>
-         * <li>This field is returned only when VPC flow log analysis is performed for the VPC Internet scenario.</li>
+         * <li>This field is returned only in the VPC public network scenario of VPC flow log analysis.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>Hong Kong Special Administrative Region.</p>
+         * <p>Hong Kong SAR</p>
          */
         @NameInMap("ClientProvince")
         public String clientProvince;
@@ -276,7 +279,7 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         /**
          * <p>The destination IP address.</p>
          * <ul>
-         * <li>This field is returned only when 2-tuple analysis is performed for TR or VPC flow log analysis.</li>
+         * <li>This field is returned only when 2-tuple statistics are collected for TR and VPC flow log analysis.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -288,7 +291,7 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         /**
          * <p>The destination port.</p>
          * <ul>
-         * <li>This field is returned only when 5-tuple analysis is performed for TR or VPC flow log analysis.</li>
+         * <li>This field is returned only when 5-tuple statistics are collected for TR and VPC flow log analysis.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -300,7 +303,7 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         /**
          * <p>The destination region ID.</p>
          * <ul>
-         * <li>This field is returned only when TR flow log analysis is performed.</li>
+         * <li>This field is returned only for TR flow log analysis.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -312,8 +315,8 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         /**
          * <p>The traffic direction based on the Alibaba Cloud network resource instance. Valid values:</p>
          * <ul>
-         * <li><strong>in</strong>: inbound traffic.</li>
-         * <li><strong>out</strong>: outbound traffic.</li>
+         * <li><strong>in</strong>: Inbound traffic.</li>
+         * <li><strong>out</strong>: Outbound traffic.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -323,9 +326,9 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         public String direction;
 
         /**
-         * <p>The Differentiated Services Code Point (DSCP) value.</p>
+         * <p>The differentiated services code point (DSCP).</p>
          * <ul>
-         * <li>This field is returned only when TR flow log analysis is performed.</li>
+         * <li>This field is returned only for TR flow log analysis.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -335,7 +338,7 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         public String dscp;
 
         /**
-         * <p>The ECS instance ID of the management node.</p>
+         * <p>The management node ECS instance ID.</p>
          * <ul>
          * <li>This field is returned only when VPC flow log analysis is performed.</li>
          * </ul>
@@ -347,9 +350,9 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         public String ecsId;
 
         /**
-         * <p>The EIP ID associated with the Internet Shared Bandwidth instance.</p>
+         * <p>The EIP ID attached to the Internet Shared Bandwidth.</p>
          * <ul>
-         * <li>This field is returned only when Internet Shared Bandwidth metric analysis is queried.</li>
+         * <li>This field is returned only when you query Internet Shared Bandwidth metric analysis.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -359,7 +362,7 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>The elastic network interface (ENI) ID.</p>
+         * <p>The elastic network interface controller (NIC) ID.</p>
          * <ul>
          * <li>This field is returned only when VPC flow log analysis is performed.</li>
          * </ul>
@@ -373,7 +376,7 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         /**
          * <p>The number of packets.</p>
          * <ul>
-         * <li>This field is returned for VPC, TR, or CBWP flow log analysis.</li>
+         * <li>This field is returned for VPC, TR, and Common Bandwidth Package (CBWP) flow log analysis.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -382,16 +385,28 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         @NameInMap("Packets")
         public Double packets;
 
+        /**
+         * <p>The packet count increment.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
         @NameInMap("PacketsIncrease")
         public Double packetsIncrease;
 
+        /**
+         * <p>The packet count growth rate.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
         @NameInMap("PacketsIncreaseRatio")
         public Double packetsIncreaseRatio;
 
         /**
-         * <p>The number of packets dropped due to blackhole routing.</p>
+         * <p>The packet loss count due to blackhole routing.</p>
          * <ul>
-         * <li>This field is returned only when TR flow log analysis is performed.</li>
+         * <li>This field is returned only for TR flow log analysis.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -403,7 +418,7 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         /**
          * <p>The number of packets dropped due to no route.</p>
          * <ul>
-         * <li>This field is returned only when TR flow log analysis is performed.</li>
+         * <li>This field is returned only for TR flow log analysis.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -415,7 +430,7 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         /**
          * <p>The number of packets dropped due to TTL expiration.</p>
          * <ul>
-         * <li>This field is returned only when TR flow log analysis is performed.</li>
+         * <li>This field is returned only for TR flow log analysis.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -427,7 +442,7 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         /**
          * <p>The network protocol.</p>
          * <ul>
-         * <li>This field is returned only when 5-tuple analysis is performed for TR or VPC flow log analysis.</li>
+         * <li>This field is returned only when 5-tuple statistics are collected for TR and VPC flow log analysis.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -437,9 +452,9 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         public String protocol;
 
         /**
-         * <p>The public IP address of the associated EIP.</p>
+         * <p>The public IP address of the attached EIP.</p>
          * <ul>
-         * <li>This field is returned only when Internet Shared Bandwidth metric analysis is queried.</li>
+         * <li>This field is returned only when you query Internet Shared Bandwidth metric analysis.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -449,7 +464,7 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         public String publicIpAddress;
 
         /**
-         * <p>The region where the flow log resides.</p>
+         * <p>The region of the flow log.</p>
          * <ul>
          * <li>This field is returned only when VPC flow log analysis is performed.</li>
          * </ul>
@@ -461,9 +476,9 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The TCP RTT.</p>
+         * <p>The TCP round-trip time (RTT).</p>
          * <ul>
-         * <li>This field is returned only when VPC flow log analysis is performed.</li>
+         * <li>This field is returned only for VPC flow log analysis.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -472,13 +487,19 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         @NameInMap("RoundTripTime")
         public Double roundTripTime;
 
+        /**
+         * <p>The round-trip time (RTT) increment.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
         @NameInMap("RoundTripTimeIncrease")
         public Double roundTripTimeIncrease;
 
         /**
          * <p>The source IP address.</p>
          * <ul>
-         * <li>This field is returned only when 2-tuple analysis is performed for TR or VPC flow log analysis.</li>
+         * <li>This field is returned only when 2-tuple statistics are collected for transit router (TR) and VPC flow log analysis.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -490,7 +511,7 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         /**
          * <p>The source port.</p>
          * <ul>
-         * <li>This field is returned only when 5-tuple analysis is performed for TR or VPC flow log analysis.</li>
+         * <li>This field is returned only when 5-tuple statistics are collected for TR and VPC flow log analysis.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -502,7 +523,7 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         /**
          * <p>The source region ID.</p>
          * <ul>
-         * <li>This field is returned only when TR flow log analysis is performed.</li>
+         * <li>This field is returned only for TR flow log analysis.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -514,7 +535,7 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         /**
          * <p>The traffic path.</p>
          * <ul>
-         * <li>This field is returned only when 2-tuple or 5-tuple analysis is performed for VPC flow log analysis.</li>
+         * <li>This field is returned only when 2-tuple and 5-tuple statistics are collected for VPC flow log analysis.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -526,7 +547,7 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         /**
          * <p>The network instance connection ID.</p>
          * <ul>
-         * <li>This field is returned only when TR flow log analysis is performed.</li>
+         * <li>This field is returned only for TR flow log analysis.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -538,7 +559,7 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         /**
          * <p>The account ID of the destination cloud resource instance connected to the transit router.</p>
          * <ul>
-         * <li>This field is returned only when TR flow log analysis is performed.</li>
+         * <li>This field is returned only for TR flow log analysis.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -548,9 +569,9 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         public String transitRouterDestinationAccountId;
 
         /**
-         * <p>The zone of the destination resource connected to the transit router.</p>
+         * <p>The zone ID of the destination resource connected to the transit router.</p>
          * <ul>
-         * <li>This field is returned only for the VPC connection traffic scenario under TR flow log analysis.</li>
+         * <li>This field is returned only in the VPC connection traffic scenario of TR flow log analysis.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -560,9 +581,9 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         public String transitRouterDestinationAvailableZone;
 
         /**
-         * <p>The ENI ID of the destination resource connected to the transit router.</p>
+         * <p>The elastic network interface controller (NIC) ID of the destination resource connected to the transit router used for forward routing.</p>
          * <ul>
-         * <li>This field is returned only for the VPC connection traffic scenario under TR flow log analysis.</li>
+         * <li>This field is returned only in the VPC connection traffic scenario of TR flow log analysis.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -574,7 +595,7 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         /**
          * <p>The ID of the destination cloud resource instance connected to the transit router.</p>
          * <ul>
-         * <li>This field is returned only when TR flow log analysis is performed.</li>
+         * <li>This field is returned only for TR flow log analysis.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -586,7 +607,7 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         /**
          * <p>The vSwitch ID of the destination resource connected to the transit router.</p>
          * <ul>
-         * <li>This field is returned only for the VPC connection traffic scenario under TR flow log analysis.</li>
+         * <li>This field is returned only in the VPC connection traffic scenario of TR flow log analysis.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -596,9 +617,9 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         public String transitRouterDestinationVSwitchId;
 
         /**
-         * <p>The transit router instance ID.</p>
+         * <p>The ID of the transit router instance used for forward routing.</p>
          * <ul>
-         * <li>This field is returned only when TR flow log analysis is performed.</li>
+         * <li>This field is returned only for TR flow log analysis.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -608,9 +629,9 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         public String transitRouterId;
 
         /**
-         * <p>The transit router peering connection instance ID.</p>
+         * <p>The ID of the transit router peering connection.</p>
          * <ul>
-         * <li>This field is returned only when TR flow log analysis is performed.</li>
+         * <li>This field is returned only for TR flow log analysis.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -622,7 +643,7 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         /**
          * <p>The account ID of the source cloud resource instance connected to the transit router.</p>
          * <ul>
-         * <li>This field is returned only when TR flow log analysis is performed.</li>
+         * <li>This field is returned only for TR flow log analysis.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -632,9 +653,9 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         public String transitRouterSourceAccountId;
 
         /**
-         * <p>The zone of the source resource connected to the transit router.</p>
+         * <p>The zone ID of the source resource connected to the transit router.</p>
          * <ul>
-         * <li>This field is returned only for the VPC connection traffic scenario under TR flow log analysis.</li>
+         * <li>This field is returned only in the VPC connection traffic scenario of TR flow log analysis.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -644,9 +665,9 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         public String transitRouterSourceAvailableZone;
 
         /**
-         * <p>The ENI ID of the source resource connected to the transit router.</p>
+         * <p>The elastic network interface controller (NIC) ID of the source resource connected to the transit router used for forward routing.</p>
          * <ul>
-         * <li>This field is returned only for the VPC connection traffic scenario under TR flow log analysis.</li>
+         * <li>This field is returned only in the VPC connection traffic scenario of TR flow log analysis.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -658,7 +679,7 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         /**
          * <p>The ID of the source cloud resource instance connected to the transit router.</p>
          * <ul>
-         * <li>This field is returned only when TR flow log analysis is performed.</li>
+         * <li>This field is returned only for TR flow log analysis.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -670,7 +691,7 @@ public class DescribeNisTrafficRankingResponseBody extends TeaModel {
         /**
          * <p>The vSwitch ID of the source resource connected to the transit router.</p>
          * <ul>
-         * <li>This field is returned only for the VPC connection traffic scenario under TR flow log analysis.</li>
+         * <li>This field is returned only in the VPC connection traffic scenario of TR flow log analysis.</li>
          * </ul>
          * 
          * <strong>example:</strong>

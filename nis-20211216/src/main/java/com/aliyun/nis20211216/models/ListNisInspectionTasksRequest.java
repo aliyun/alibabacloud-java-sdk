@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListNisInspectionTasksRequest extends TeaModel {
     /**
-     * <p>The name of the network inspection task.</p>
+     * <p>The name of the inspection task.</p>
      * 
      * <strong>example:</strong>
      * <p>NIS inspection</p>
@@ -14,7 +14,7 @@ public class ListNisInspectionTasksRequest extends TeaModel {
     public String inspectionName;
 
     /**
-     * <p>The type of inspection solution that the network inspection task uses. Valid values: basic and customized.</p>
+     * <p>The category of the inspection plan used by the inspection task. Valid values: basic and customized.</p>
      * 
      * <strong>example:</strong>
      * <p>basic</p>
@@ -23,7 +23,7 @@ public class ListNisInspectionTasksRequest extends TeaModel {
     public String inspectionProject;
 
     /**
-     * <p>The ID of the network inspection task.</p>
+     * <p>The ID of the inspection task.</p>
      * 
      * <strong>example:</strong>
      * <p>ni-8svm******hzr7fh79</p>
@@ -41,7 +41,7 @@ public class ListNisInspectionTasksRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token that is used to retrieve the next page of results. Set this parameter to the NextToken value returned from a previous call.</p>
+     * <p>The query token. The value is the NextToken value returned by the previous API call.</p>
      * 
      * <strong>example:</strong>
      * <p>hKrS+MVXkuOgztXnvdml1/R9jhHkiH8eW3CfaOYU0CEL7yiT0zae6J8v1zYNg+d1</p>
@@ -52,13 +52,13 @@ public class ListNisInspectionTasksRequest extends TeaModel {
     /**
      * <p>The running status of the task. Valid values:</p>
      * <ul>
-     * <li><p>Creating</p>
+     * <li><p>Creating: The task is being created.</p>
      * </li>
-     * <li><p>Active</p>
+     * <li><p>Active: The task is enabled.</p>
      * </li>
-     * <li><p>Running</p>
+     * <li><p>Running: The task is running.</p>
      * </li>
-     * <li><p>Inactive</p>
+     * <li><p>Inactive: The task is disabled.</p>
      * </li>
      * </ul>
      * 

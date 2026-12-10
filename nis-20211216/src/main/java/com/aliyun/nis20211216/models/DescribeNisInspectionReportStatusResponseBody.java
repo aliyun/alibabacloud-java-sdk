@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class DescribeNisInspectionReportStatusResponseBody extends TeaModel {
     /**
-     * <p>The end time.</p>
+     * <p>The end time in the yyyy-MM-ddTHH:mm:ssZ format, which follows the ISO 8601 standard in UTC.</p>
      * 
      * <strong>example:</strong>
-     * <p>2024-07-18 15:13:07</p>
+     * <p>2026-08-18T04:06:43Z</p>
      */
     @NameInMap("EndTime")
     public String endTime;
 
     /**
-     * <p>The type of inspection plan used for the task.</p>
+     * <p>The category of the inspection plan used by the inspection task.</p>
      * 
      * <strong>example:</strong>
      * <p>basic</p>
@@ -50,7 +50,7 @@ public class DescribeNisInspectionReportStatusResponseBody extends TeaModel {
     public String inspectionTaskName;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>A7F0D6EC-E19E-58AC-AC9F-08036763960F</p>
@@ -59,10 +59,10 @@ public class DescribeNisInspectionReportStatusResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The start time.</p>
+     * <p>The start time in the yyyy-MM-ddTHH:mm:ssZ format, which follows the ISO 8601 standard in UTC.</p>
      * 
      * <strong>example:</strong>
-     * <p>2024-07-18 15:12:28</p>
+     * <p>2026-08-18T04:00:12Z</p>
      */
     @NameInMap("StartTime")
     public String startTime;

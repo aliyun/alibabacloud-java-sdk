@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetNisTrafficMetricsRequest extends TeaModel {
     /**
-     * <p>The start timestamp, in milliseconds. If not specified, the most recent 1 hour is queried by default.</p>
+     * <p>The start timestamp in milliseconds. If not specified, the default query range is the last 1 hour.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,9 +15,11 @@ public class GetNisTrafficMetricsRequest extends TeaModel {
     public Long beginTime;
 
     /**
-     * <p>The network traffic direction based on Alibaba Cloud resources.</p>
-     * <p>In: traffic flowing into the target resource.
-     * Out: traffic flowing out of the target resource.</p>
+     * <p>The direction of network traffic based on Alibaba Cloud resources. Valid values:</p>
+     * <ul>
+     * <li>In: The inbound traffic direction to the target resource.</li>
+     * <li>Out: The outbound traffic direction from the target resource.</li>
+     * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -27,7 +29,7 @@ public class GetNisTrafficMetricsRequest extends TeaModel {
     public String direction;
 
     /**
-     * <p>The end timestamp, in milliseconds. If not specified, the most recent 1 hour is queried by default. If only BeginTime is specified, the 1 hour after BeginTime is queried.</p>
+     * <p>The end timestamp in milliseconds. If not specified, the default query range is the last 1 hour. If only BeginTime is specified, the query range is 1 hour after BeginTime.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -37,13 +39,13 @@ public class GetNisTrafficMetricsRequest extends TeaModel {
     public Long endTime;
 
     /**
-     * <p>Specifies additional filter conditions for the traffic to perform focused network traffic analysis.</p>
+     * <p>Specifies the filter conditions for traffic to perform focused network traffic analysis.</p>
      */
     @NameInMap("Filter")
     public java.util.List<GetNisTrafficMetricsRequestFilter> filter;
 
     /**
-     * <p>In VPC scenarios, this parameter specifies the paging size. In TR and Internet Shared Bandwidth scenarios, this parameter specifies the SQL query limit. If not specified, the backend defaults to 1440.</p>
+     * <p>The maximum number of results to return. In VPC scenarios, this parameter specifies the paging size. In transit router and Internet Shared Bandwidth scenarios, this parameter specifies the SQL query limit. If not specified, the backend Settings default to 1440.</p>
      * 
      * <strong>example:</strong>
      * <p>1440</p>
@@ -53,28 +55,30 @@ public class GetNisTrafficMetricsRequest extends TeaModel {
 
     /**
      * <p>The metric name.
-     * Common parameters supported in network traffic analysis scenarios:
-     *   bps: bits per second.
-     *   pps: packets per second.
-     * Parameters specific to the Internet scenario:
-     *   rtt: round-trip time when establishing a TCP protocol connection.
-     *   RetransmitRate: retransmission rate.
-     * Parameters specific to the area-level bandwidth scenario:
-     *   RatelimitDropPps: rate of packet loss due to rate limiting.
-     *   BandwidthUtilization: bandwidth utilization.
-     * Parameters specific to the NAT scenario:
-     *   ActiveSessionCount: number of concurrent sessions.
-     *   NewSessionPerSecond: number of new sessions per second.</p>
+     * Common parameters supported in network traffic analysis scenarios:</p>
+     * <ul>
+     * <li>bps: Bits per second.</li>
+     * <li>pps: Packets per second.
+     * Parameters specific to the Internet scenario:</li>
+     * <li>rtt: The round-trip time when a TCP protocol connection is established.</li>
+     * <li>RetransmitRate: The retransmission rate.
+     * Parameters specific to the area-level bandwidth scenario:</li>
+     * <li>RatelimitDropPps: The packet loss rate due to throttling.</li>
+     * <li>BandwidthUtilization: The bandwidth utilization.
+     * Parameters specific to the NAT scenario:</li>
+     * <li>ActiveSessionCount: The number of concurrent sessions.</li>
+     * <li>NewSessionPerSecond: The number of new sessions per second.</li>
+     * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>bps</p>
+     * <p>BandwidthUtilization</p>
      */
     @NameInMap("MetricName")
     public String metricName;
 
     /**
-     * <p>The token for the next query. You do not need to specify this parameter for the first query or when no more results exist. If a next page exists, set this parameter to the NextToken value returned by the previous API invoke. This parameter is valid only in VPC scenarios. TR and Internet Shared Bandwidth scenarios do not use this parameter.</p>
+     * <p>The token for the next query. You do not need to specify this parameter for the first query or when no next query is required. If a next query is required, set this parameter to the NextToken value returned by the previous API invoke. This parameter is valid only in VPC scenarios and is not used in transit router and Internet Shared Bandwidth scenarios.</p>
      * 
      * <strong>example:</strong>
      * <p>f7zUd3gArYj/xjPttJo5L5dK0R+gSbfHElLqi8C2IPWMQxtV8XckOg5lk7F2bhC+</p>
@@ -93,9 +97,11 @@ public class GetNisTrafficMetricsRequest extends TeaModel {
     public String regionNo;
 
     /**
-     * <p>The sort order. Valid values:
-     * TimestampAscending: sorts by time in ascending order.
-     * TimestampDescending: sorts by time in descending order.</p>
+     * <p>The sort order. Valid values:</p>
+     * <ul>
+     * <li>TimestampAscending: Sorts in ascending order of time.</li>
+     * <li>TimestampDescending: Sorts in descending order of time.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>TimestampAscending</p>
@@ -104,7 +110,7 @@ public class GetNisTrafficMetricsRequest extends TeaModel {
     public String scanBy;
 
     /**
-     * <p>The aggregation step for time series data, in minutes. The final query granularity is the larger value between StepMinutes and the underlying storage granularity. The number of data points calculated by (EndTime-BeginTime)/StepMinutes cannot exceed 1440.</p>
+     * <p>The time series data aggregation step, in minutes. The final query granularity takes the larger value between StepMinutes and the underlying storage granularity. The number of data points calculated as (EndTime-BeginTime)/StepMinutes cannot exceed 1440.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -114,26 +120,26 @@ public class GetNisTrafficMetricsRequest extends TeaModel {
 
     /**
      * <p>The storage bucket precision property.</p>
-     * <p>The storage bucket precision specifies the storage aggregation epoch to query. Two precision levels are supported: high precision (such as 1 minute) or long epoch (such as 1 day). The specific precision is determined by the network traffic analysis sampling interval configured for high-precision traffic statistics or long-epoch traffic statistics when creating or editing the network traffic analysis analyzer.</p>
+     * <p>The storage bucket precision is used to query a specified storage aggregation epoch. It supports high precision (such as 1 minute) or long epoch (such as 1 day) precision. The specific precision is determined by the network traffic analysis sampling interval of high-precision traffic statistics or long-epoch traffic statistics when creating or editing a network traffic analysis analyzer.</p>
      * <ul>
-     * <li><p>The storage precisions active for the corresponding tuples of the network traffic analysis analyzer are:</p>
+     * <li><p>The storage precisions supported by the tuples corresponding to the network traffic analysis analyzer are:</p>
      * <ul>
-     * <li><code>1</code>: in minutes (1 minute)</li>
-     * <li><code>10</code>: in minutes (10 minutes)</li>
-     * <li><code>60</code>: in minutes (60 minutes, i.e., 1 hour)</li>
-     * <li><code>1440</code>: in minutes (1440 minutes, i.e., 1 day)</li>
+     * <li><code>1</code>: In minutes (1 minute).</li>
+     * <li><code>10</code>: In minutes (10 minutes).</li>
+     * <li><code>60</code>: In minutes (60 minutes, or 1 hour).</li>
+     * <li><code>1440</code>: In minutes (1440 minutes, or 1 day).</li>
      * </ul>
      * </li>
-     * <li><p>The storage bucket precision can be used for two typical purposes:</p>
+     * <li><p>The storage bucket precision can be active for two typical purposes:</p>
      * <ul>
-     * <li>High-precision traffic statistics: such as 1-minute, 10-minute, or 60-minute aggregation</li>
-     * <li>Long-epoch traffic statistics: such as 1440-minute (1-day) aggregation</li>
+     * <li>High-precision traffic statistics: such as 1-minute, 10-minute, or 60-minute aggregation.</li>
+     * <li>Long-epoch traffic statistics: such as 1440-minute (1-day) aggregation.</li>
      * </ul>
      * </li>
-     * <li><p>Specify a value for this field during the query to select the storage aggregation epoch. For example:</p>
+     * <li><p>Pass a value for this field during a query to specify the storage aggregation epoch to query. For example:</p>
      * <ul>
-     * <li>Pass <code>10</code>: queries short-epoch data with a 10-minute aggregation granularity</li>
-     * <li>Pass <code>1440</code>: queries long-epoch data with a 1-day aggregation granularity</li>
+     * <li>Pass <code>10</code>: Queries short-epoch data with a 10-minute aggregation granularity.</li>
+     * <li>Pass <code>1440</code>: Queries long-epoch data with a 1-day aggregation granularity.</li>
      * </ul>
      * </li>
      * </ul>
@@ -159,7 +165,7 @@ public class GetNisTrafficMetricsRequest extends TeaModel {
      * <ul>
      * <li>All VPC flow log analysis</li>
      * <li>Internet VPC flow log analysis</li>
-     * <li>All TR flow log analysis</li>
+     * <li>All transit router flow log analysis</li>
      * <li>Internet Shared Bandwidth metric analysis</li>
      * </ul>
      * <p>This parameter is required.</p>
@@ -174,9 +180,9 @@ public class GetNisTrafficMetricsRequest extends TeaModel {
      * <p>The traffic storage aggregation dimension.</p>
      * <p>Based on the TrafficScenario:</p>
      * <ul>
-     * <li><p>VpcFlowLogAll/VpcFlowLog: required. Specifies the storage aggregation view to query, which corresponds to the storage aggregation property configured in the network traffic analysis analyzer.</p>
+     * <li><p>VpcFlowLogAll/VpcFlowLog: Required. Used to specify a specific storage aggregation view for querying, which corresponds to the storage aggregation property configured in the network traffic analysis analyzer.</p>
      * </li>
-     * <li><p>TRFlowLog/CbwpMetric: optional. Automatically adapts based on the storage aggregation property of the network traffic analysis analyzer.</p>
+     * <li><p>TRFlowLog/CbwpMetric: Optional. Adapts automatically based on the storage aggregation property of the network traffic analysis analyzer.</p>
      * </li>
      * </ul>
      * 
@@ -305,63 +311,63 @@ public class GetNisTrafficMetricsRequest extends TeaModel {
 
     public static class GetNisTrafficMetricsRequestFilter extends TeaModel {
         /**
-         * <p>Based on the TupleDimension field and TrafficScenario field, the supported filter condition label keys are as follows:</p>
+         * <p>Based on the TupleDimension and TrafficScenario fields, the supported filter condition label keys are as follows:</p>
          * <ul>
-         * <li><p><code>TrafficScenario = VpcFlowLogAll</code> / <code>VpcFlowLogInternet</code> (VPC flow log scenario):</p>
+         * <li><p><code>TrafficScenario = VpcFlowLogAll</code> / <code>VpcFlowLogInternet</code> (VPC flow log scenarios):</p>
          * <ul>
-         * <li><p>When <code>TupleDimension</code> is a 1-tuple, the following keys are supported:</p>
+         * <li><p>When <code>TupleDimension</code> is 1-tuple, the following keys are supported:</p>
          * <ul>
-         * <li><code>FlowAction</code>: the action type to execute on traffic after it matches the corresponding rule or policy (required, the corresponding value does not support multiple selections)</li>
-         * <li><code>VpcId</code>: VPC ID (the corresponding value supports multiple selections)</li>
-         * <li><code>VSwitchId</code>: vSwitch ID (the corresponding value supports multiple selections)</li>
-         * <li><code>NetworkInterfaceId</code>: elastic network interfaces (ENIs) ID (the corresponding value supports multiple selections)</li>
-         * <li><code>EcsId</code>: ECS instance ID (the corresponding value supports multiple selections)</li>
-         * <li><code>CloudIp</code>: cloud IP address (the corresponding value supports multiple selections)</li>
+         * <li><code>FlowAction</code>: The action type executed on the traffic after it matches the corresponding rule or policy. Required. Single value only.</li>
+         * <li><code>VpcId</code>: The VPC ID. Multiple values allowed.</li>
+         * <li><code>VSwitchId</code>: The vSwitch ID. Multiple values allowed.</li>
+         * <li><code>NetworkInterfaceId</code>: The network interface controller (NIC) ID. Multiple values allowed.</li>
+         * <li><code>EcsId</code>: The ECS instance ID. Multiple values allowed.</li>
+         * <li><code>CloudIp</code>: The cloud IP address. Multiple values allowed.</li>
          * </ul>
          * </li>
-         * <li><p>When <code>TupleDimension</code> is a 2-tuple, the following keys are supported:</p>
+         * <li><p>When <code>TupleDimension</code> is 2-tuple, the following keys are supported:</p>
          * <ul>
-         * <li><code>FlowAction</code>: the action type to execute on traffic after it matches the corresponding rule or policy (required, the corresponding value does not support multiple selections)</li>
-         * <li><code>VpcId</code>: VPC ID (the corresponding value supports multiple selections)</li>
-         * <li><code>VSwitchId</code>: vSwitch ID (the corresponding value supports multiple selections)</li>
-         * <li><code>NetworkInterfaceId</code>: elastic network interfaces (ENIs) ID (the corresponding value supports multiple selections)</li>
-         * <li><code>EcsId</code>: ECS instance ID (the corresponding value supports multiple selections)</li>
-         * <li><code>SourceIp</code>: source IP address (the corresponding value supports multiple selections)</li>
-         * <li><code>DestinationIp</code>: destination IP address (the corresponding value supports multiple selections)</li>
-         * <li><code>TrafficPath</code>: traffic path (the corresponding value supports multiple selections)</li>
+         * <li><code>FlowAction</code>: The action type executed on the traffic after it matches the corresponding rule or policy. Required. Single value only.</li>
+         * <li><code>VpcId</code>: The VPC ID. Multiple values allowed.</li>
+         * <li><code>VSwitchId</code>: The vSwitch ID. Multiple values allowed.</li>
+         * <li><code>NetworkInterfaceId</code>: The network interface controller (NIC) ID. Multiple values allowed.</li>
+         * <li><code>EcsId</code>: The ECS instance ID. Multiple values allowed.</li>
+         * <li><code>SourceIp</code>: The source IP address. Multiple values allowed.</li>
+         * <li><code>DestinationIp</code>: The destination IP address. Multiple values allowed.</li>
+         * <li><code>TrafficPath</code>: The traffic path. Multiple values allowed.</li>
          * </ul>
          * </li>
-         * <li><p>When <code>TupleDimension</code> is a 5-tuple, the following keys are supported:</p>
+         * <li><p>When <code>TupleDimension</code> is 5-tuple, the following keys are supported:</p>
          * <ul>
-         * <li><code>FlowAction</code>: the action type to execute on traffic after it matches the corresponding rule or policy (required, the corresponding value does not support multiple selections)</li>
-         * <li><code>VpcId</code>: VPC ID (the corresponding value supports multiple selections)</li>
-         * <li><code>VSwitchId</code>: vSwitch ID (the corresponding value supports multiple selections)</li>
-         * <li><code>NetworkInterfaceId</code>: elastic network interfaces (ENIs) ID (the corresponding value supports multiple selections)</li>
-         * <li><code>EcsId</code>: ECS instance ID (the corresponding value supports multiple selections)</li>
-         * <li><code>SourceIp</code>: source IP address</li>
-         * <li><code>DestinationIp</code>: destination IP address</li>
-         * <li><code>TrafficPath</code>: traffic path (the corresponding value supports multiple selections)</li>
-         * <li><code>SourcePort</code>: source port (the corresponding value supports multiple selections)</li>
-         * <li><code>DestinationPort</code>: destination port (the corresponding value supports multiple selections)</li>
-         * <li><code>Protocol</code>: network protocol (the corresponding value supports multiple selections)</li>
+         * <li><code>FlowAction</code>: The action type executed on the traffic after it matches the corresponding rule or policy. Required. Single value only.</li>
+         * <li><code>VpcId</code>: The VPC ID. Multiple values allowed.</li>
+         * <li><code>VSwitchId</code>: The vSwitch ID. Multiple values allowed.</li>
+         * <li><code>NetworkInterfaceId</code>: The network interface controller (NIC) ID. Multiple values allowed.</li>
+         * <li><code>EcsId</code>: The ECS instance ID. Multiple values allowed.</li>
+         * <li><code>SourceIp</code>: The source IP address.</li>
+         * <li><code>DestinationIp</code>: The destination IP address.</li>
+         * <li><code>TrafficPath</code>: The traffic path. Multiple values allowed.</li>
+         * <li><code>SourcePort</code>: The source port. Multiple values allowed.</li>
+         * <li><code>DestinationPort</code>: The destination port. Multiple values allowed.</li>
+         * <li><code>Protocol</code>: The network protocol. Multiple values allowed.</li>
          * </ul>
          * </li>
-         * <li><p>In the VPC Internet scenario (<code>TrafficScenario = VpcFlowLogInternet</code>), the following additional keys are supported for filtering by Internet location:</p>
+         * <li><p>In the VPC Internet scenario (<code>TrafficScenario = VpcFlowLogInternet</code>), when filtering by the Internet location, the following additional keys are supported:</p>
          * <ul>
-         * <li><code>ClientCountry</code>: filters network traffic analysis scope by country (the corresponding value supports multiple selections)</li>
-         * <li><code>ClientCity</code>: filters network traffic analysis scope by city (the corresponding value supports multiple selections)</li>
-         * <li><code>ClientAsn</code>: filters network traffic analysis scope by ASN (the corresponding value supports multiple selections)</li>
-         * <li><code>ClientIsp</code>: filters network traffic analysis scope by client ISP (the corresponding value supports multiple selections)</li>
+         * <li><code>ClientCountry</code>: Filters the network traffic analysis scope by country. Multiple values allowed.</li>
+         * <li><code>ClientCity</code>: Filters the network traffic analysis scope by city. Multiple values allowed.</li>
+         * <li><code>ClientAsn</code>: Filters the network traffic analysis scope by ASN. Multiple values allowed.</li>
+         * <li><code>ClientIsp</code>: Filters the network traffic analysis scope by client ISP. Multiple values allowed.</li>
          * </ul>
          * </li>
-         * <li><p>In VPC scenarios, the following traffic metrics filters are supported:</p>
+         * <li><p>In VPC scenarios, filtering by traffic metrics is supported:</p>
          * <ul>
-         * <li><code>MinBytes</code>: specifies the minimum traffic volume for sorting, in bytes (the corresponding value does not support multiple selections)</li>
-         * <li><code>MaxBytes</code>: specifies the maximum traffic volume for sorting, in bytes (the corresponding value does not support multiple selections)</li>
-         * <li><code>MinRoundTripTime</code>: specifies the minimum RTT for sorting, in ms (the corresponding value does not support multiple selections)</li>
-         * <li><code>MaxRoundTripTime</code>: specifies the maximum RTT for sorting, in ms (the corresponding value does not support multiple selections)</li>
-         * <li><code>MinPackages</code>: specifies the minimum number of packets for sorting (the corresponding value does not support multiple selections)</li>
-         * <li><code>MaxPackages</code>: specifies the maximum number of packets for sorting (the corresponding value does not support multiple selections)</li>
+         * <li><code>MinBytes</code>: The minimum traffic volume for sorting, in bytes. Single value only.</li>
+         * <li><code>MaxBytes</code>: The maximum traffic volume for sorting, in bytes. Single value only.</li>
+         * <li><code>MinRoundTripTime</code>: The minimum RTT for sorting, in milliseconds. Single value only.</li>
+         * <li><code>MaxRoundTripTime</code>: The maximum RTT for sorting, in milliseconds. Single value only.</li>
+         * <li><code>MinPackages</code>: The minimum number of packets for sorting. Single value only.</li>
+         * <li><code>MaxPackages</code>: The maximum number of packets for sorting. Single value only.</li>
          * </ul>
          * </li>
          * </ul>
@@ -369,49 +375,49 @@ public class GetNisTrafficMetricsRequest extends TeaModel {
          * </ul>
          * <hr>
          * <ul>
-         * <li><p><code>TrafficScenario = TRFlowlog</code> (TR flow log scenario):</p>
+         * <li><p><code>TrafficScenario = TRFlowlog</code> (Transit router flow log scenario):</p>
          * <ul>
-         * <li><p>When querying 2-tuples or adaptively using 2-tuples, the following keys are supported:</p>
+         * <li><p>When querying 2-tuple or adaptively using 2-tuple, the following keys are supported:</p>
          * <ul>
-         * <li><code>TransitRouterAttachmentId</code>: network instance connection ID (required, the corresponding value does not support multiple selections)</li>
-         * <li><code>TransitRouterPairAttachmentId</code>: peer TR connection ID (the corresponding value supports multiple selections)</li>
-         * <li><code>TransitRouterId</code>: transit router instance ID (the corresponding value supports multiple selections)</li>
-         * <li><code>SourceIp</code>: source IP address (the corresponding value does not support multiple selections when Operator is like, and supports multiple selections when Operator is not like)</li>
-         * <li><code>DestinationIp</code>: destination IP address (the corresponding value does not support multiple selections when Operator is like, and supports multiple selections when Operator is not like)</li>
-         * <li><code>Dscp</code>: Differentiated Services Code Point (the corresponding value supports multiple selections)</li>
+         * <li><code>TransitRouterAttachmentId</code>: The network instance connection ID. Required. Single value only.</li>
+         * <li><code>TransitRouterPairAttachmentId</code>: The peer transit router connection ID. Multiple values allowed.</li>
+         * <li><code>TransitRouterId</code>: The transit router instance ID. Multiple values allowed.</li>
+         * <li><code>SourceIp</code>: The source IP address. Single value only when Operator is like. Multiple values allowed otherwise.</li>
+         * <li><code>DestinationIp</code>: The destination IP address. Single value only when Operator is like. Multiple values allowed otherwise.</li>
+         * <li><code>Dscp</code>: The differentiated services code point. Multiple values allowed.</li>
          * </ul>
          * </li>
-         * <li><p>When querying 5-tuples or adaptively using 5-tuples, the following additional keys are supported in addition to the 2-tuple keys:</p>
+         * <li><p>When querying 5-tuple or adaptively using 5-tuple, the following additional keys are supported on top of the 2-tuple keys:</p>
          * <ul>
-         * <li><code>Protocol</code>: network protocol (the corresponding value supports multiple selections)</li>
-         * <li><code>SourcePort</code>: source port (the corresponding value supports multiple selections)</li>
-         * <li><code>DestinationPort</code>: destination port (the corresponding value supports multiple selections)</li>
+         * <li><code>Protocol</code>: The network protocol. Multiple values allowed.</li>
+         * <li><code>SourcePort</code>: The source port. Multiple values allowed.</li>
+         * <li><code>DestinationPort</code>: The destination port. Multiple values allowed.</li>
          * </ul>
          * </li>
-         * <li><p>In <code>non-TR cross-region scenarios</code>, the following additional keys are supported:</p>
+         * <li><p>In <code>non-transit router cross-region scenarios</code>, the following additional keys are supported:</p>
          * <ul>
-         * <li><code>TransitRouterSourceResourceId</code>: source network instance ID (the corresponding value supports multiple selections)</li>
-         * <li><code>TransitRouterDestinationResourceId</code>: destination network instance ID (the corresponding value supports multiple selections)</li>
+         * <li><code>TransitRouterSourceResourceId</code>: The source network instance ID. Multiple values allowed.</li>
+         * <li><code>TransitRouterDestinationResourceId</code>: The destination network instance ID. Multiple values allowed.</li>
          * </ul>
          * </li>
          * <li><p>In <code>VPC connection traffic scenarios</code>, the following additional keys are supported:</p>
          * <ul>
-         * <li><code>TransitRouterSourceNetworkInterface</code>: source TR network interface controller (NIC) (the corresponding value supports multiple selections)</li>
-         * <li><code>TransitRouterDestinationNetworkInterface</code>: destination TR network interface controller (NIC) (the corresponding value supports multiple selections)</li>
+         * <li><code>TransitRouterSourceNetworkInterface</code>: The source transit routing network interface controller (NIC). Multiple values allowed.</li>
+         * <li><code>TransitRouterDestinationNetworkInterface</code>: The destination transit routing network interface controller (NIC). Multiple values allowed.</li>
          * </ul>
          * </li>
-         * <li><p>In TR scenarios, the following traffic metrics filters are supported:</p>
+         * <li><p>In transit router scenarios, filtering by traffic metrics is supported:</p>
          * <ul>
-         * <li><code>MinBytes</code>: specifies the minimum traffic volume for sorting, in bytes (the corresponding value does not support multiple selections)</li>
-         * <li><code>MaxBytes</code>: specifies the maximum traffic volume for sorting, in bytes (the corresponding value does not support multiple selections)</li>
-         * <li><code>MinPackages</code>: specifies the minimum number of packets for sorting (the corresponding value does not support multiple selections)</li>
-         * <li><code>MaxPackages</code>: specifies the maximum number of packets for sorting (the corresponding value does not support multiple selections)</li>
-         * <li><code>MinPacketsLostNoRoute</code>: minimum number of packets dropped due to no route (the corresponding value does not support multiple selections)</li>
-         * <li><code>MinPacketsLostBlackhole</code>: minimum number of packets dropped due to blackhole route (the corresponding value does not support multiple selections)</li>
-         * <li><code>MinPacketsLostTTLExpired</code>: minimum number of packets dropped due to TTL timeout (the corresponding value does not support multiple selections)</li>
-         * <li><code>MaxPacketsLostNoRoute</code>: maximum number of packets dropped due to no route (the corresponding value does not support multiple selections)</li>
-         * <li><code>MaxPacketsLostBlackhole</code>: maximum number of packets dropped due to blackhole route (the corresponding value does not support multiple selections)</li>
-         * <li><code>MaxPacketsLostTTLExpired</code>: maximum number of packets dropped due to TTL timeout (the corresponding value does not support multiple selections)</li>
+         * <li><code>MinBytes</code>: The minimum traffic volume for sorting, in bytes. Single value only.</li>
+         * <li><code>MaxBytes</code>: The maximum traffic volume for sorting, in bytes. Single value only.</li>
+         * <li><code>MinPackages</code>: The minimum number of packets for sorting. Single value only.</li>
+         * <li><code>MaxPackages</code>: The maximum number of packets for sorting. Single value only.</li>
+         * <li><code>MinPacketsLostNoRoute</code>: The minimum no-route packet loss count. Single value only.</li>
+         * <li><code>MinPacketsLostBlackhole</code>: The minimum blackhole route packet loss count. Single value only.</li>
+         * <li><code>MinPacketsLostTTLExpired</code>: The minimum TTL timeout packet loss count. Single value only.</li>
+         * <li><code>MaxPacketsLostNoRoute</code>: The maximum no-route packet loss count. Single value only.</li>
+         * <li><code>MaxPacketsLostBlackhole</code>: The maximum blackhole route packet loss count. Single value only.</li>
+         * <li><code>MaxPacketsLostTTLExpired</code>: The maximum TTL timeout packet loss count. Single value only.</li>
          * </ul>
          * </li>
          * </ul>
@@ -421,21 +427,21 @@ public class GetNisTrafficMetricsRequest extends TeaModel {
          * <ul>
          * <li><p><code>TrafficScenario = CbwpMetric</code> (Internet Shared Bandwidth metric analysis scenario):</p>
          * <ul>
-         * <li><p>The following filter condition keys are supported:</p>
+         * <li><p>Filtering by conditions supports the following keys:</p>
          * <ul>
-         * <li><code>PublicIpAddress</code>: the public IP address of the associated EIP (the corresponding value does not support multiple selections when Operator is like, and supports multiple selections when Operator is not like)</li>
-         * <li><code>BindingResourceType</code>: the type of the instance resource to which the EIP is bound (the corresponding value supports multiple selections)</li>
-         * <li><code>BindingResourceId</code>: the ID of the instance resource to which the EIP is bound (the corresponding value supports multiple selections)</li>
-         * <li><code>CbwpId</code>: the Internet Shared Bandwidth instance ID (required, the corresponding value does not support multiple selections)</li>
-         * <li><code>InstanceId</code>: the EIP ID bound to the Internet Shared Bandwidth instance (the corresponding value supports multiple selections)</li>
+         * <li><code>PublicIpAddress</code>: The public IP address of the bound EIP. Single value only when Operator is like. Multiple values allowed otherwise.</li>
+         * <li><code>BindingResourceType</code>: The resource type of the instance bound to the EIP. Multiple values allowed.</li>
+         * <li><code>BindingResourceId</code>: The resource ID of the instance bound to the EIP. Multiple values allowed.</li>
+         * <li><code>CbwpId</code>: The Internet Shared Bandwidth plan ID. Required. Single value only.</li>
+         * <li><code>InstanceId</code>: The EIP ID bound to the Internet Shared Bandwidth plan. Multiple values allowed.</li>
          * </ul>
          * </li>
-         * <li><p>In CBWP scenarios, the following traffic metrics filters are supported:</p>
+         * <li><p>In Internet Shared Bandwidth scenarios, filtering by traffic metrics is supported:</p>
          * <ul>
-         * <li><code>MinBytes</code>: specifies the minimum traffic volume for sorting, in bytes (the corresponding value does not support multiple selections)</li>
-         * <li><code>MaxBytes</code>: specifies the maximum traffic volume for sorting, in bytes (the corresponding value does not support multiple selections)</li>
-         * <li><code>MinPackages</code>: specifies the minimum number of packets for sorting (the corresponding value does not support multiple selections)</li>
-         * <li><code>MaxPackages</code>: specifies the maximum number of packets for sorting (the corresponding value does not support multiple selections)</li>
+         * <li><code>MinBytes</code>: The minimum traffic volume for sorting, in bytes. Single value only.</li>
+         * <li><code>MaxBytes</code>: The maximum traffic volume for sorting, in bytes. Single value only.</li>
+         * <li><code>MinPackages</code>: The minimum number of packets for sorting. Single value only.</li>
+         * <li><code>MaxPackages</code>: The maximum number of packets for sorting. Single value only.</li>
          * </ul>
          * </li>
          * </ul>
@@ -451,12 +457,15 @@ public class GetNisTrafficMetricsRequest extends TeaModel {
         /**
          * <p>The filter operator.</p>
          * <ul>
-         * <li>TR and Internet Shared Bandwidth scenarios:<ul>
+         * <li>Transit router and Internet Shared Bandwidth scenarios:<ul>
          * <li>Defaults to in if not specified.</li>
-         * <li>like performs prefix matching and only one Value can be specified.</li>
+         * <li>like indicates prefix matching and only one Value can be passed.</li>
          * </ul>
          * </li>
-         * <li>VPC scenarios currently ignore this parameter and uniformly process it as IN.</li>
+         * <li>VPC scenarios:<ul>
+         * <li>This parameter is currently ignored and uniformly processed as IN.</li>
+         * </ul>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -466,26 +475,26 @@ public class GetNisTrafficMetricsRequest extends TeaModel {
         public String operator;
 
         /**
-         * <p>The filter value corresponding to the specified key type.</p>
-         * <p>Based on the <code>TupleDimension</code> field and <code>TrafficScenario</code> field, the supported values are as follows:</p>
+         * <p>The filter value corresponding to the filter key type.</p>
+         * <p>Based on the <code>TupleDimension</code> and <code>TrafficScenario</code> fields, the supported values are as follows:</p>
          * <ul>
-         * <li><p><code>TrafficScenario = VpcFlowLogAll</code> / <code>VpcFlowLogInternet</code> (VPC flow log scenario)</p>
+         * <li><p><code>TrafficScenario = VpcFlowLogAll</code> / <code>VpcFlowLogInternet</code> (VPC flow log scenarios)</p>
          * <ul>
-         * <li>When the key is <code>FlowAction</code>, the valid values are:<ul>
-         * <li><code>ACCEPT</code> (pass <code>Accept</code> by default): traffic allowed by security groups and network ACLs</li>
-         * <li><code>REJECT</code>: traffic denied by security groups and network ACLs</li>
+         * <li>When the key is <code>FlowAction</code>, the value enumerations are:<ul>
+         * <li><code>ACCEPT</code> (default is <code>Accept</code>): Traffic allowed by security groups and network ACLs.</li>
+         * <li><code>REJECT</code>: Traffic denied by security groups and network ACLs.</li>
          * </ul>
          * </li>
          * </ul>
          * </li>
-         * <li><p><code>TrafficScenario = TRFlowlog</code> (TR flow log scenario)</p>
+         * <li><p><code>TrafficScenario = TRFlowlog</code> (Transit router flow log scenario)</p>
          * <ul>
-         * <li>When the key is <code>TransitRouterAttachmentId</code>, this is a required field, and the corresponding value is also required (specify the specific VPC connection / VPN connection / VBR connection / ECR connection / inter-region connection or network instance connection ID).</li>
+         * <li>When the key is <code>TransitRouterAttachmentId</code>, it is required, and the corresponding value is also required (specify a specific VPC connection, VPN connection, VBR connection, ECR connection, cross-region connection, or network instance connection ID).</li>
          * </ul>
          * </li>
-         * <li><p><code>TrafficScenario = CbwpMetric</code> (shared bandwidth metric analysis scenario)</p>
+         * <li><p><code>TrafficScenario = CbwpMetric</code> (Internet Shared Bandwidth metric analysis scenario)</p>
          * <ul>
-         * <li>When the key is <code>CbwpId</code>, this is a required field, and the corresponding value is also required (specify the specific Internet Shared Bandwidth instance ID).</li>
+         * <li>When the key is <code>CbwpId</code>, it is required, and the corresponding value is also required (specify a specific Internet Shared Bandwidth plan ID).</li>
          * </ul>
          * </li>
          * </ul>

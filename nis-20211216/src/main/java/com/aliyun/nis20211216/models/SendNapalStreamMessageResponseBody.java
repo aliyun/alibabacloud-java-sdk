@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SendNapalStreamMessageResponseBody extends TeaModel {
     /**
-     * <p>This field is mutually exclusive with Task, TaskStatusUpdate, and TaskArtifactUpdate. When this field is returned, no task is created, and the stream closes after sending one Message. This API does not currently return this type. This field is reserved for protocol compatibility only.</p>
+     * <p>This field is mutually exclusive with Task, TaskStatusUpdate, and TaskArtifactUpdate. When this field is returned, no task is created, and the stream closes after sending one Message. This field is currently not returned by this operation and is reserved for protocol compatibility.</p>
      */
     @NameInMap("Message")
     public SendNapalStreamMessageResponseBodyMessage message;
@@ -194,7 +194,7 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
 
     public static class SendNapalStreamMessageResponseBodyMessage extends TeaModel {
         /**
-         * <p>The session context ID.</p>
+         * <p>The conversation context ID.</p>
          * 
          * <strong>example:</strong>
          * <p>context-07b0**bcc2</p>
@@ -248,7 +248,7 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
         public String role;
 
         /**
-         * <p>Reserved field. A directly returned Message does not create a task, so this field is empty. This API does not currently return a top-level Message.</p>
+         * <p>Reserved field. A directly returned Message does not create a task, so this field is empty. This operation currently does not return a top-level Message.</p>
          * 
          * <strong>example:</strong>
          * <p>task-reserved</p>
@@ -368,7 +368,7 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
          * <p>The report text fragment.</p>
          * 
          * <strong>example:</strong>
-         * <p>Diagnostic results</p>
+         * <p>Diagnostic result</p>
          */
         @NameInMap("Text")
         public String text;
@@ -451,7 +451,7 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
          * <p>The description of the artifact.</p>
          * 
          * <strong>example:</strong>
-         * <p>Instance health inspection results</p>
+         * <p>Instance health inspection result</p>
          */
         @NameInMap("Description")
         public String description;
@@ -653,7 +653,7 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
 
     public static class SendNapalStreamMessageResponseBodyTaskHistory extends TeaModel {
         /**
-         * <p>The session context ID.</p>
+         * <p>The conversation context ID.</p>
          * 
          * <strong>example:</strong>
          * <p>context-07b0**bcc2</p>
@@ -954,17 +954,17 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
 
     public static class SendNapalStreamMessageResponseBodyTaskStatus extends TeaModel {
         /**
-         * <p>The message object defined by the A2A protocol. It contains the sender role, one or more content parts, and optional session and task context. When returned as a top-level field, it indicates a direct reply from the agent and is mutually exclusive with Task, TaskStatusUpdate, and TaskArtifactUpdate. The stream closes immediately after this message is returned. When returned as Status.Message, it represents a descriptive message associated with the task status. This API does not currently return a top-level Message. This field is reserved for protocol compatibility only.</p>
+         * <p>The message object defined by the A2A protocol. It contains the sender role, one or more content parts, and optional session and task context. When returned as a top-level field, it indicates a direct reply from the agent and is mutually exclusive with Task, TaskStatusUpdate, and TaskArtifactUpdate. The stream closes immediately after this field is returned. When returned as Status.Message, it represents a descriptive message associated with the task status. This operation currently does not return a top-level Message. This field is reserved for protocol compatibility only.</p>
          */
         @NameInMap("Message")
         public SendNapalStreamMessageResponseBodyTaskStatusMessage message;
 
         /**
-         * <p>The task state. Valid values:</p>
+         * <p>The task status. Valid values:</p>
          * <ul>
-         * <li>TASK_STATE_SUBMITTED: The task has been submitted.</li>
+         * <li>TASK_STATE_SUBMITTED: The task is submitted.</li>
          * <li>TASK_STATE_WORKING: The task is being executed.</li>
-         * <li>TASK_STATE_COMPLETED: The task has been completed.</li>
+         * <li>TASK_STATE_COMPLETED: The task is completed.</li>
          * <li>TASK_STATE_FAILED: The task has failed.</li>
          * </ul>
          * 
@@ -1022,7 +1022,7 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
         public java.util.List<SendNapalStreamMessageResponseBodyTaskArtifacts> artifacts;
 
         /**
-         * <p>The session context ID. Used to maintain context continuity in multi-turn conversations.</p>
+         * <p>The conversation context ID. This ID is used to maintain context continuity across multi-turn conversations.</p>
          * 
          * <strong>example:</strong>
          * <p>context-07b0**bcc2</p>
@@ -1046,7 +1046,7 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>The extended metadata, used to pass additional context information.</p>
+         * <p>The extended metadata used to pass additional context information.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;usage&quot;:&quot;{totalTokens=327672}&quot;}</p>
@@ -1115,6 +1115,28 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
 
     }
 
+    public static class SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactPartsMetadata extends TeaModel {
+        /**
+         * <p>Indicates whether the content is a thinking process.</p>
+         */
+        @NameInMap("Thought")
+        public Boolean thought;
+
+        public static SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactPartsMetadata build(java.util.Map<String, ?> map) throws Exception {
+            SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactPartsMetadata self = new SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactPartsMetadata();
+            return TeaModel.build(map, self);
+        }
+
+        public SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactPartsMetadata setThought(Boolean thought) {
+            this.thought = thought;
+            return this;
+        }
+        public Boolean getThought() {
+            return this.thought;
+        }
+
+    }
+
     public static class SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactParts extends TeaModel {
         /**
          * <p>Reserved field. This parameter is not returned by the current operation.</p>
@@ -1142,6 +1164,12 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
          */
         @NameInMap("MediaType")
         public String mediaType;
+
+        /**
+         * <p>Metadata</p>
+         */
+        @NameInMap("Metadata")
+        public SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactPartsMetadata metadata;
 
         /**
          * <p>Reserved field. This parameter is not returned by the current operation.</p>
@@ -1197,6 +1225,14 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
         }
         public String getMediaType() {
             return this.mediaType;
+        }
+
+        public SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactParts setMetadata(SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactPartsMetadata metadata) {
+            this.metadata = metadata;
+            return this;
+        }
+        public SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactPartsMetadata getMetadata() {
+            return this.metadata;
         }
 
         public SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactParts setRaw(String raw) {
@@ -1331,7 +1367,7 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
 
     public static class SendNapalStreamMessageResponseBodyTaskArtifactUpdate extends TeaModel {
         /**
-         * <p>Indicates whether the content is appended. A value of <code>true</code> indicates that the current Text is appended to the end of the existing report content. A value of <code>false</code> indicates that the existing content is overwritten.</p>
+         * <p>Specifies whether the content is appended. A value of <code>true</code> indicates that the Text in this update is appended to the end of the existing report content. A value of <code>false</code> indicates that the existing content is overwritten.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -1346,7 +1382,7 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
         public SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifact artifact;
 
         /**
-         * <p>The session context ID.</p>
+         * <p>The conversation context ID.</p>
          * 
          * <strong>example:</strong>
          * <p>context-07b0**bcc2</p>
@@ -1421,7 +1457,7 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
 
     public static class SendNapalStreamMessageResponseBodyTaskStatusUpdateMetadataStep extends TeaModel {
         /**
-         * <p>The execution duration of the step. Unit: milliseconds.</p>
+         * <p>The execution duration of the step. Unit: milliseconds (ms).</p>
          * 
          * <strong>example:</strong>
          * <p>203</p>
@@ -1484,7 +1520,7 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
         public Long retryCount;
 
         /**
-         * <p>The content displayed on the frontend.</p>
+         * <p>The frontend display content.</p>
          * 
          * <strong>example:</strong>
          * <p>load_skill</p>
@@ -1759,13 +1795,7 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
         public SendNapalStreamMessageResponseBodyTaskStatusUpdateStatusMessage message;
 
         /**
-         * <p>The task status. Valid values:</p>
-         * <ul>
-         * <li>TASK_STATE_WORKING: The task is running.</li>
-         * <li>TASK_STATE_COMPLETED: The task is completed.</li>
-         * <li>TASK_STATE_FAILED: The task has failed.</li>
-         * <li>TASK_STATE_CANCELED: The task is canceled.</li>
-         * </ul>
+         * <p>The task status. Valid values: TASK_STATE_WORKING (running), TASK_STATE_COMPLETED (completed), TASK_STATE_FAILED (failed), TASK_STATE_CANCELED (canceled).</p>
          * 
          * <strong>example:</strong>
          * <p>TASK_STATE_WORKING</p>
@@ -1815,7 +1845,7 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
 
     public static class SendNapalStreamMessageResponseBodyTaskStatusUpdate extends TeaModel {
         /**
-         * <p>The session context ID.</p>
+         * <p>The conversation context ID.</p>
          * 
          * <strong>example:</strong>
          * <p>context-07b0**bcc2</p>
@@ -1824,7 +1854,7 @@ public class SendNapalStreamMessageResponseBody extends TeaModel {
         public String contextId;
 
         /**
-         * <p>Indicates whether this is a final event. A value of true indicates that the task has ended (completed or failed) and no more events will be pushed after this.</p>
+         * <p>Indicates whether this is a desired state event. A value of true indicates that the task has ended (completed or failed) and no more events will be pushed.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>

@@ -15,7 +15,7 @@ public class ListNisInspectionTaskReportsRequest extends TeaModel {
     public String inspectionTaskId;
 
     /**
-     * <p>The number of entries to return on each page. Valid values: 1 to 100. Default value: 20.</p>
+     * <p>The number of entries per page. Valid values: 1 to 100. Default value: 20.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -24,7 +24,7 @@ public class ListNisInspectionTaskReportsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token that is used to retrieve the next page of results. You do not need to specify this parameter for the first query.</p>
+     * <p>The pagination token returned from the previous request. Do not specify this parameter for the first request.</p>
      * 
      * <strong>example:</strong>
      * <p>hKrS+MVXkuOgztXnvdml194Cz/lMNdmr+DEh0th6dVlNEo/F148UPCh2itDku7Qj</p>

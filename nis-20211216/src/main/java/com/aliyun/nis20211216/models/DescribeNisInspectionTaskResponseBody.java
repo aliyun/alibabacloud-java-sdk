@@ -5,22 +5,22 @@ import com.aliyun.tea.*;
 
 public class DescribeNisInspectionTaskResponseBody extends TeaModel {
     /**
-     * <p>The configuration of the inspected resources.</p>
+     * <p>The resource configurations for the inspection.</p>
      */
     @NameInMap("CheckResourceList")
     public java.util.List<DescribeNisInspectionTaskResponseBodyCheckResourceList> checkResourceList;
 
     /**
-     * <p>The time when the task was created.</p>
+     * <p>The creation time. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.</p>
      * 
      * <strong>example:</strong>
-     * <p>2024-07-01 10:00:57</p>
+     * <p>2025-04-15T03:20:03Z</p>
      */
     @NameInMap("CreateTime")
     public String createTime;
 
     /**
-     * <p>The inspection interval. The unit is <strong>day</strong>.</p>
+     * <p>The execution interval of the inspection. Unit: <strong>days</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -38,7 +38,7 @@ public class DescribeNisInspectionTaskResponseBody extends TeaModel {
     public String inspectionName;
 
     /**
-     * <p>The type of inspection plan for the task. Valid values: basic and customized.</p>
+     * <p>The category of the inspection plan used by the inspection task. Valid values: basic and customized.</p>
      * 
      * <strong>example:</strong>
      * <p>basic</p>
@@ -56,10 +56,10 @@ public class DescribeNisInspectionTaskResponseBody extends TeaModel {
     public String inspectionTaskId;
 
     /**
-     * <p>The time when the inspection task was triggered.</p>
+     * <p>The time when the inspection task is triggered. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.</p>
      * 
      * <strong>example:</strong>
-     * <p>2024-07-01 15:15:57</p>
+     * <p>2025-04-15T03:20:04Z</p>
      */
     @NameInMap("InspectionTriggerTime")
     public String inspectionTriggerTime;
@@ -74,16 +74,16 @@ public class DescribeNisInspectionTaskResponseBody extends TeaModel {
     public String lastUpdateReportId;
 
     /**
-     * <p>The time when the task was last updated.</p>
+     * <p>The time of the last update. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.</p>
      * 
      * <strong>example:</strong>
-     * <p>2024-07-01 10:00:59</p>
+     * <p>2026-08-18T04:06:42Z</p>
      */
     @NameInMap("LastUpdateTime")
     public String lastUpdateTime;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>A7F0D6EC-E19E-58AC-AC9F-08036763960F</p>
@@ -92,11 +92,17 @@ public class DescribeNisInspectionTaskResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The running status of the task.</p>
-     * <p>Creating</p>
-     * <p>Active</p>
-     * <p>Running</p>
-     * <p>Inactive</p>
+     * <p>The running status of the task. Valid values:</p>
+     * <ul>
+     * <li><p>Creating: The task is being created.</p>
+     * </li>
+     * <li><p>Active: The task is enabled.</p>
+     * </li>
+     * <li><p>Running: The task is running.</p>
+     * </li>
+     * <li><p>Inactive: The task is disabled.</p>
+     * </li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>Active</p>
@@ -199,7 +205,7 @@ public class DescribeNisInspectionTaskResponseBody extends TeaModel {
 
     public static class DescribeNisInspectionTaskResponseBodyCheckResourceList extends TeaModel {
         /**
-         * <p>The inspection rule.</p>
+         * <p>The inspection rules.</p>
          * 
          * <strong>example:</strong>
          * <p>CheckAll</p>
@@ -208,7 +214,7 @@ public class DescribeNisInspectionTaskResponseBody extends TeaModel {
         public String checkScope;
 
         /**
-         * <p>The resource type.</p>
+         * <p>The type of the resource.</p>
          * 
          * <strong>example:</strong>
          * <p>EIP</p>

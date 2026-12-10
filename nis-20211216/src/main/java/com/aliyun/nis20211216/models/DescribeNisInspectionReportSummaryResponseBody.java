@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class DescribeNisInspectionReportSummaryResponseBody extends TeaModel {
     /**
-     * <p>The end time.</p>
+     * <p>The end time. The time is in the yyyy-MM-ddTHH:mm:ssZ format.</p>
      * 
      * <strong>example:</strong>
-     * <p>2024-06-03 09:36:00</p>
+     * <p>2024-06-03T09:36:00Z</p>
      */
     @NameInMap("EndTime")
     public String endTime;
@@ -41,26 +41,20 @@ public class DescribeNisInspectionReportSummaryResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The start time.</p>
+     * <p>The start time. The time is in the yyyy-MM-ddTHH:mm:ssZ format.</p>
      * 
      * <strong>example:</strong>
-     * <p>2024-06-03 09:35:00</p>
+     * <p>2024-06-03T09:35:00Z</p>
      */
     @NameInMap("StartTime")
     public String startTime;
 
     /**
-     * <p>The status of the task. Valid values:</p>
-     * <ul>
-     * <li><p>Creating</p>
-     * </li>
-     * <li><p>Active</p>
-     * </li>
-     * <li><p>Running</p>
-     * </li>
-     * <li><p>Inactive</p>
-     * </li>
-     * </ul>
+     * <p>The running status of the task. Valid values:</p>
+     * <p>Creating: The task is being created.</p>
+     * <p>Active: The task is enabled.</p>
+     * <p>Running: The task is running.</p>
+     * <p>Inactive: The task is disabled.</p>
      * 
      * <strong>example:</strong>
      * <p>Active</p>
@@ -146,7 +140,7 @@ public class DescribeNisInspectionReportSummaryResponseBody extends TeaModel {
         public Double passRate;
 
         /**
-         * <p>The scope of the pass rate.</p>
+         * <p>The pass rate scope.</p>
          * 
          * <strong>example:</strong>
          * <p>Stability</p>
@@ -179,7 +173,7 @@ public class DescribeNisInspectionReportSummaryResponseBody extends TeaModel {
 
     public static class DescribeNisInspectionReportSummaryResponseBodySummaryRiskSummary extends TeaModel {
         /**
-         * <p>The number of resources associated with the risk.</p>
+         * <p>The resource count associated with the risk.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -264,7 +258,7 @@ public class DescribeNisInspectionReportSummaryResponseBody extends TeaModel {
         public Integer checkItemCount;
 
         /**
-         * <p>The number of inspected resources.</p>
+         * <p>The inspected resource count.</p>
          * 
          * <strong>example:</strong>
          * <p>123</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetNisTrafficMetricsShrinkRequest extends TeaModel {
     /**
-     * <p>The start timestamp, in milliseconds. If not specified, the most recent 1 hour is queried by default.</p>
+     * <p>The start timestamp in milliseconds. If not specified, the default query range is the last 1 hour.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,9 +15,11 @@ public class GetNisTrafficMetricsShrinkRequest extends TeaModel {
     public Long beginTime;
 
     /**
-     * <p>The network traffic direction based on Alibaba Cloud resources.</p>
-     * <p>In: traffic flowing into the target resource.
-     * Out: traffic flowing out of the target resource.</p>
+     * <p>The direction of network traffic based on Alibaba Cloud resources. Valid values:</p>
+     * <ul>
+     * <li>In: The inbound traffic direction to the target resource.</li>
+     * <li>Out: The outbound traffic direction from the target resource.</li>
+     * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -27,7 +29,7 @@ public class GetNisTrafficMetricsShrinkRequest extends TeaModel {
     public String direction;
 
     /**
-     * <p>The end timestamp, in milliseconds. If not specified, the most recent 1 hour is queried by default. If only BeginTime is specified, the 1 hour after BeginTime is queried.</p>
+     * <p>The end timestamp in milliseconds. If not specified, the default query range is the last 1 hour. If only BeginTime is specified, the query range is 1 hour after BeginTime.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -37,13 +39,13 @@ public class GetNisTrafficMetricsShrinkRequest extends TeaModel {
     public Long endTime;
 
     /**
-     * <p>Specifies additional filter conditions for the traffic to perform focused network traffic analysis.</p>
+     * <p>Specifies the filter conditions for traffic to perform focused network traffic analysis.</p>
      */
     @NameInMap("Filter")
     public String filterShrink;
 
     /**
-     * <p>In VPC scenarios, this parameter specifies the paging size. In TR and Internet Shared Bandwidth scenarios, this parameter specifies the SQL query limit. If not specified, the backend defaults to 1440.</p>
+     * <p>The maximum number of results to return. In VPC scenarios, this parameter specifies the paging size. In transit router and Internet Shared Bandwidth scenarios, this parameter specifies the SQL query limit. If not specified, the backend Settings default to 1440.</p>
      * 
      * <strong>example:</strong>
      * <p>1440</p>
@@ -53,28 +55,30 @@ public class GetNisTrafficMetricsShrinkRequest extends TeaModel {
 
     /**
      * <p>The metric name.
-     * Common parameters supported in network traffic analysis scenarios:
-     *   bps: bits per second.
-     *   pps: packets per second.
-     * Parameters specific to the Internet scenario:
-     *   rtt: round-trip time when establishing a TCP protocol connection.
-     *   RetransmitRate: retransmission rate.
-     * Parameters specific to the area-level bandwidth scenario:
-     *   RatelimitDropPps: rate of packet loss due to rate limiting.
-     *   BandwidthUtilization: bandwidth utilization.
-     * Parameters specific to the NAT scenario:
-     *   ActiveSessionCount: number of concurrent sessions.
-     *   NewSessionPerSecond: number of new sessions per second.</p>
+     * Common parameters supported in network traffic analysis scenarios:</p>
+     * <ul>
+     * <li>bps: Bits per second.</li>
+     * <li>pps: Packets per second.
+     * Parameters specific to the Internet scenario:</li>
+     * <li>rtt: The round-trip time when a TCP protocol connection is established.</li>
+     * <li>RetransmitRate: The retransmission rate.
+     * Parameters specific to the area-level bandwidth scenario:</li>
+     * <li>RatelimitDropPps: The packet loss rate due to throttling.</li>
+     * <li>BandwidthUtilization: The bandwidth utilization.
+     * Parameters specific to the NAT scenario:</li>
+     * <li>ActiveSessionCount: The number of concurrent sessions.</li>
+     * <li>NewSessionPerSecond: The number of new sessions per second.</li>
+     * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>bps</p>
+     * <p>BandwidthUtilization</p>
      */
     @NameInMap("MetricName")
     public String metricName;
 
     /**
-     * <p>The token for the next query. You do not need to specify this parameter for the first query or when no more results exist. If a next page exists, set this parameter to the NextToken value returned by the previous API invoke. This parameter is valid only in VPC scenarios. TR and Internet Shared Bandwidth scenarios do not use this parameter.</p>
+     * <p>The token for the next query. You do not need to specify this parameter for the first query or when no next query is required. If a next query is required, set this parameter to the NextToken value returned by the previous API invoke. This parameter is valid only in VPC scenarios and is not used in transit router and Internet Shared Bandwidth scenarios.</p>
      * 
      * <strong>example:</strong>
      * <p>f7zUd3gArYj/xjPttJo5L5dK0R+gSbfHElLqi8C2IPWMQxtV8XckOg5lk7F2bhC+</p>
@@ -93,9 +97,11 @@ public class GetNisTrafficMetricsShrinkRequest extends TeaModel {
     public String regionNo;
 
     /**
-     * <p>The sort order. Valid values:
-     * TimestampAscending: sorts by time in ascending order.
-     * TimestampDescending: sorts by time in descending order.</p>
+     * <p>The sort order. Valid values:</p>
+     * <ul>
+     * <li>TimestampAscending: Sorts in ascending order of time.</li>
+     * <li>TimestampDescending: Sorts in descending order of time.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>TimestampAscending</p>
@@ -104,7 +110,7 @@ public class GetNisTrafficMetricsShrinkRequest extends TeaModel {
     public String scanBy;
 
     /**
-     * <p>The aggregation step for time series data, in minutes. The final query granularity is the larger value between StepMinutes and the underlying storage granularity. The number of data points calculated by (EndTime-BeginTime)/StepMinutes cannot exceed 1440.</p>
+     * <p>The time series data aggregation step, in minutes. The final query granularity takes the larger value between StepMinutes and the underlying storage granularity. The number of data points calculated as (EndTime-BeginTime)/StepMinutes cannot exceed 1440.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -114,26 +120,26 @@ public class GetNisTrafficMetricsShrinkRequest extends TeaModel {
 
     /**
      * <p>The storage bucket precision property.</p>
-     * <p>The storage bucket precision specifies the storage aggregation epoch to query. Two precision levels are supported: high precision (such as 1 minute) or long epoch (such as 1 day). The specific precision is determined by the network traffic analysis sampling interval configured for high-precision traffic statistics or long-epoch traffic statistics when creating or editing the network traffic analysis analyzer.</p>
+     * <p>The storage bucket precision is used to query a specified storage aggregation epoch. It supports high precision (such as 1 minute) or long epoch (such as 1 day) precision. The specific precision is determined by the network traffic analysis sampling interval of high-precision traffic statistics or long-epoch traffic statistics when creating or editing a network traffic analysis analyzer.</p>
      * <ul>
-     * <li><p>The storage precisions active for the corresponding tuples of the network traffic analysis analyzer are:</p>
+     * <li><p>The storage precisions supported by the tuples corresponding to the network traffic analysis analyzer are:</p>
      * <ul>
-     * <li><code>1</code>: in minutes (1 minute)</li>
-     * <li><code>10</code>: in minutes (10 minutes)</li>
-     * <li><code>60</code>: in minutes (60 minutes, i.e., 1 hour)</li>
-     * <li><code>1440</code>: in minutes (1440 minutes, i.e., 1 day)</li>
+     * <li><code>1</code>: In minutes (1 minute).</li>
+     * <li><code>10</code>: In minutes (10 minutes).</li>
+     * <li><code>60</code>: In minutes (60 minutes, or 1 hour).</li>
+     * <li><code>1440</code>: In minutes (1440 minutes, or 1 day).</li>
      * </ul>
      * </li>
-     * <li><p>The storage bucket precision can be used for two typical purposes:</p>
+     * <li><p>The storage bucket precision can be active for two typical purposes:</p>
      * <ul>
-     * <li>High-precision traffic statistics: such as 1-minute, 10-minute, or 60-minute aggregation</li>
-     * <li>Long-epoch traffic statistics: such as 1440-minute (1-day) aggregation</li>
+     * <li>High-precision traffic statistics: such as 1-minute, 10-minute, or 60-minute aggregation.</li>
+     * <li>Long-epoch traffic statistics: such as 1440-minute (1-day) aggregation.</li>
      * </ul>
      * </li>
-     * <li><p>Specify a value for this field during the query to select the storage aggregation epoch. For example:</p>
+     * <li><p>Pass a value for this field during a query to specify the storage aggregation epoch to query. For example:</p>
      * <ul>
-     * <li>Pass <code>10</code>: queries short-epoch data with a 10-minute aggregation granularity</li>
-     * <li>Pass <code>1440</code>: queries long-epoch data with a 1-day aggregation granularity</li>
+     * <li>Pass <code>10</code>: Queries short-epoch data with a 10-minute aggregation granularity.</li>
+     * <li>Pass <code>1440</code>: Queries long-epoch data with a 1-day aggregation granularity.</li>
      * </ul>
      * </li>
      * </ul>
@@ -159,7 +165,7 @@ public class GetNisTrafficMetricsShrinkRequest extends TeaModel {
      * <ul>
      * <li>All VPC flow log analysis</li>
      * <li>Internet VPC flow log analysis</li>
-     * <li>All TR flow log analysis</li>
+     * <li>All transit router flow log analysis</li>
      * <li>Internet Shared Bandwidth metric analysis</li>
      * </ul>
      * <p>This parameter is required.</p>
@@ -174,9 +180,9 @@ public class GetNisTrafficMetricsShrinkRequest extends TeaModel {
      * <p>The traffic storage aggregation dimension.</p>
      * <p>Based on the TrafficScenario:</p>
      * <ul>
-     * <li><p>VpcFlowLogAll/VpcFlowLog: required. Specifies the storage aggregation view to query, which corresponds to the storage aggregation property configured in the network traffic analysis analyzer.</p>
+     * <li><p>VpcFlowLogAll/VpcFlowLog: Required. Used to specify a specific storage aggregation view for querying, which corresponds to the storage aggregation property configured in the network traffic analysis analyzer.</p>
      * </li>
-     * <li><p>TRFlowLog/CbwpMetric: optional. Automatically adapts based on the storage aggregation property of the network traffic analysis analyzer.</p>
+     * <li><p>TRFlowLog/CbwpMetric: Optional. Adapts automatically based on the storage aggregation property of the network traffic analysis analyzer.</p>
      * </li>
      * </ul>
      * 

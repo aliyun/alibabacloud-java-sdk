@@ -5,13 +5,10 @@ import com.aliyun.tea.*;
 
 public class DeleteNetworkReachableAnalysisResponseBody extends TeaModel {
     /**
-     * <p>Result of operation.</p>
-     * <ul>
-     * <li><p><strong>true</strong>: Delete Success.</p>
-     * </li>
-     * <li><p><strong>false</strong>: Delete Fail.</p>
-     * </li>
-     * </ul>
+     * <p>The deletion result. A value of true indicates that the deletion was successful.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
      */
     @NameInMap("Data")
     public Boolean data;

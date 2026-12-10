@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteNisInspectionReportResponseBody extends TeaModel {
     /**
-     * <p>The result of the deletion.</p>
+     * <p>The deletion result.</p>
      * 
      * <strong>example:</strong>
      * <p>True</p>

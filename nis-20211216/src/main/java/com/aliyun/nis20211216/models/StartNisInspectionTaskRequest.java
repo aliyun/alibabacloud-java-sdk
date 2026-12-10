@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class StartNisInspectionTaskRequest extends TeaModel {
     /**
-     * <p>The inspection task ID.</p>
+     * <p>The ID of the inspection task.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

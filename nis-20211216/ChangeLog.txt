@@ -1,3 +1,10 @@
+2026-12-10 Version: 2.5.1
+- Update API CreateNetworkPath: add request parameters SourceAliUid.
+- Update API CreateNetworkPath: add request parameters TargetAliUid.
+- Update API CreateNetworkPath: add request parameters UseMultiAccount.
+- Update API SendNapalStreamMessage: add response parameters Body.TaskArtifactUpdate.Artifact.Parts.$.Metadata.
+
+
 2026-08-10 Version: 2.5.0
 - Support API SendNapalStreamMessage.
 

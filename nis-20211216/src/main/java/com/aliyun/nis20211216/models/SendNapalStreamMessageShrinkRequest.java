@@ -11,13 +11,16 @@ public class SendNapalStreamMessageShrinkRequest extends TeaModel {
     public String configurationShrink;
 
     /**
-     * <p>The message object that contains user input and session context information.</p>
+     * <p>The message body object that contains user input and conversation context information.</p>
      */
     @NameInMap("Message")
     public String messageShrink;
 
     /**
      * <p>The additional request information.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;tenantId&quot;:&quot;t-10001&quot;}</p>
      */
     @NameInMap("Metadata")
     public String metadataShrink;

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListNisInspectionTasksResponseBody extends TeaModel {
     /**
-     * <p>The list of network inspection tasks.</p>
+     * <p>The list of inspection tasks.</p>
      */
     @NameInMap("InspectionTaskList")
     public java.util.List<ListNisInspectionTasksResponseBodyInspectionTaskList> inspectionTaskList;
@@ -20,7 +20,7 @@ public class ListNisInspectionTasksResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token to retrieve the next page of results. If the value of this parameter is not empty, it indicates that there are more results to retrieve. If this parameter is empty, all results have been returned.</p>
+     * <p>Indicates whether a token for the next query is available. If NextToken is empty, no subsequent query is available. If NextToken returns a value, the value indicates the token used to start the next query.</p>
      * 
      * <strong>example:</strong>
      * <p>hKrS+MVXkuOgztXnvdml194Cz/lMNdmr+DEh0th6dVlNEo/F148UPCh2itDku7Qj</p>
@@ -38,7 +38,7 @@ public class ListNisInspectionTasksResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of entries returned.</p>
+     * <p>The total number of returned entries.</p>
      * 
      * <strong>example:</strong>
      * <p>5</p>
@@ -93,7 +93,7 @@ public class ListNisInspectionTasksResponseBody extends TeaModel {
 
     public static class ListNisInspectionTasksResponseBodyInspectionTaskList extends TeaModel {
         /**
-         * <p>The time when the task was created.</p>
+         * <p>The creation time.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-06-18 00:14:46</p>
@@ -102,7 +102,7 @@ public class ListNisInspectionTasksResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The name of the network inspection task.</p>
+         * <p>The name of the inspection task.</p>
          * 
          * <strong>example:</strong>
          * <p>NIS inspection</p>
@@ -111,7 +111,7 @@ public class ListNisInspectionTasksResponseBody extends TeaModel {
         public String inspectionName;
 
         /**
-         * <p>The type of inspection solution that the network inspection task uses. Valid values: basic and customized.</p>
+         * <p>The category of the inspection plan used by the inspection task. Valid values: basic and customized.</p>
          * 
          * <strong>example:</strong>
          * <p>basic</p>
@@ -120,7 +120,7 @@ public class ListNisInspectionTasksResponseBody extends TeaModel {
         public String inspectionProject;
 
         /**
-         * <p>The ID of the network inspection task.</p>
+         * <p>The ID of the inspection task.</p>
          * 
          * <strong>example:</strong>
          * <p>ni-8svm******hzr7fh79</p>
@@ -139,13 +139,14 @@ public class ListNisInspectionTasksResponseBody extends TeaModel {
 
         /**
          * <p>The running status of the task. Valid values:</p>
-         * <p>Creating: The task is being created.</p>
          * <ul>
-         * <li><p>Active</p>
+         * <li><p>Creating: The task is being created.</p>
          * </li>
-         * <li><p>Running</p>
+         * <li><p>Active: The task is enabled.</p>
          * </li>
-         * <li><p>Inactive</p>
+         * <li><p>Running: The task is running.</p>
+         * </li>
+         * <li><p>Inactive: The task is disabled.</p>
          * </li>
          * </ul>
          * 

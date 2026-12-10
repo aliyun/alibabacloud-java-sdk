@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class GetNisNetworkMetricsRequest extends TeaModel {
     /**
-     * <p>Explicitly passes member account IDs.</p>
+     * <p>Explicitly passes the member account IDs.</p>
      */
     @NameInMap("AccountIds")
     public java.util.List<String> accountIds;
 
     /**
-     * <p>The start time, in <strong>ms</strong>, in <strong>UNIX</strong> timestamp format. If not specified, the most recent 1 hour is queried by default. The earliest start time can be 7 days ago.</p>
+     * <p>The start time in <strong>ms</strong>, in the <strong>UNIX</strong> timestamp format. If not specified, the last 1 hour is queried by default. The earliest start time can be 7 days ago.</p>
      * 
      * <strong>example:</strong>
      * <p>1638239092000</p>
@@ -20,17 +20,17 @@ public class GetNisNetworkMetricsRequest extends TeaModel {
     public Long beginTime;
 
     /**
-     * <p>The collection of metric query parameters for specific business scenarios. For metric description of each scenario, see <a href="https://help.aliyun.com/document_detail/2833348.html">GetNisNetworkMetrics</a>.</p>
+     * <p>The metric query parameter set for specific services. For metric descriptions in each scenario, see <a href="https://help.aliyun.com/document_detail/2833348.html">GetNisNetworkMetrics</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>bps</p>
+     * <p>[{&quot;name&quot;:&quot;ResourceId&quot;,&quot;value&quot;:&quot;vbr-uf6axy35jnyxbzenr6ai0&quot;},{&quot;name&quot;:&quot;Direction&quot;,&quot;value&quot;:&quot;out&quot;}]</p>
      */
     @NameInMap("Dimensions")
     public java.util.List<GetNisNetworkMetricsRequestDimensions> dimensions;
 
     /**
-     * <p>The end time, in <strong>ms</strong>, in <strong>UNIX</strong> timestamp format. If not specified, the most recent 1 hour is queried by default. If only BeginTime is specified, the 1 hour after BeginTime is queried. The maximum time span between the end time and start time is 24 hours.</p>
+     * <p>The end time in <strong>ms</strong>, in the <strong>UNIX</strong> timestamp format. If not specified, the last 1 hour is queried by default. If only BeginTime is specified, the 1 hour after BeginTime is queried. The end time can be at most 24 hours after the start time.</p>
      * 
      * <strong>example:</strong>
      * <p>1684373700099</p>
@@ -43,14 +43,14 @@ public class GetNisNetworkMetricsRequest extends TeaModel {
      * <ul>
      * <li>bps: bits per second.</li>
      * <li>pps: packets per second.</li>
-     * <li>rtt: round-trip time when establishing a TCP connection.</li>
-     * <li>RetransmitRate: retransmission rate.</li>
-     * <li>RatelimitDropPps: rate of packets dropped due to throttling.</li>
-     * <li>ActiveSessionCount: concurrent session count.</li>
-     * <li>NewSessionPerSecond: new sessions per second.</li>
-     * <li>BandwidthUtilization: bandwidth utilization.</li>
-     * <li>passRate: inspection pass rate.<blockquote>
-     * <p>If no RTT data is available within the selected time range, the connection is a persistent connection and no initial connection was established during that period.</p>
+     * <li>rtt: the round-trip time (RTT) when a TCP connection is established.</li>
+     * <li>RetransmitRate: the retransmission rate.</li>
+     * <li>RatelimitDropPps: the rate of packets dropped due to throttling.</li>
+     * <li>ActiveSessionCount: the number of concurrent sessions.</li>
+     * <li>NewSessionPerSecond: the number of new sessions per second.</li>
+     * <li>BandwidthUtilization: the bandwidth utilization.</li>
+     * <li>passRate: the inspection pass rate.<blockquote>
+     * <p>If no RTT data is available within the selected time range, it is because the connection is a persistent connection and the initial connection establishment was not triggered during this period.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -73,34 +73,34 @@ public class GetNisNetworkMetricsRequest extends TeaModel {
     public String regionNo;
 
     /**
-     * <p>Analyzes traffic by the Alibaba Cloud network resource type used for traffic forwarding. Valid values:</p>
+     * <p>The type of Alibaba Cloud network resource used for traffic forwarding. Valid values:</p>
      * <ul>
      * <li>AccessInternetIpV4: all Alibaba Cloud public IPv4 addresses.</li>
-     * <li>AccessInternetIpV4Limited: all region-throttled Alibaba Cloud public IPv4 addresses.</li>
-     * <li>ElasticIP: Elastic IP Address (EIP) (IPv4).</li>
-     * <li>PublicIpEcs: static public IP address bound to an ECS instance (IPv4).</li>
-     * <li>PublicIpClb: static public IP address bound to a CLB instance (IPv4).</li>
-     * <li>NAT: public network traffic through SNAT.</li>
-     * <li>TR: traffic through Cloud Enterprise Network (CEN) transit routers.</li>
-     * <li>TRAttachment: traffic through CEN connection instances, including intra-region and inter-region connections. Intra-region connections have inbound and outbound directions. Inter-region connections have only the outbound direction.</li>
-     * <li>VBR: traffic through virtual border routers.</li>
-     * <li>GA: traffic through Global Accelerator.</li>
+     * <li>AccessInternetIpV4Limited: all Alibaba Cloud public IPv4 addresses subject to region-based throttling.</li>
+     * <li>ElasticIP: Elastic IP addresses (EIPs) (IPv4).</li>
+     * <li>PublicIpEcs: static public IP addresses assigned to ECS instances (IPv4).</li>
+     * <li>PublicIpClb: static public IP addresses assigned to CLB instances (IPv4).</li>
+     * <li>NAT: Internet access traffic through SNAT.</li>
+     * <li>TR: traffic flowing through Cloud Enterprise Network (CEN) transit routers.</li>
+     * <li>TRAttachment: traffic flowing through CEN network instances, including intra-region and inter-region connections. Intra-region connections have both inbound and outbound directions, while inter-region connections have only the outbound direction.</li>
+     * <li>VBR: traffic flowing through virtual border routers (VBRs).</li>
+     * <li>GA: traffic flowing through Global Accelerator (GA).</li>
      * <li>IntranetProbing: internal network quality probing data.</li>
      * <li>NisInspectionHistoryReportScore: inspection history scores.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>AccessInternetIPV4</p>
+     * <p>IntranetProbing</p>
      */
     @NameInMap("ResourceType")
     public String resourceType;
 
     /**
-     * <p>The sort order. Default value: TimestampAscending. Valid values:</p>
+     * <p>The sorting method. Default value: TimestampAscending. Valid values:</p>
      * <ul>
-     * <li>TimestampAscending: sorts by time in ascending order.</li>
-     * <li>TimestampDescending: sorts by time in descending order.</li>
+     * <li>TimestampAscending: sorts in ascending order of time.</li>
+     * <li>TimestampDescending: sorts in descending order of time.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -109,11 +109,17 @@ public class GetNisNetworkMetricsRequest extends TeaModel {
     @NameInMap("ScanBy")
     public String scanBy;
 
+    /**
+     * <p>The data aggregation granularity in minutes. If not specified, it is automatically selected based on the query time span: 5 minutes for a query time span of less than 1 hour, 1 hour for a query time span of 1 hour to 5 days, and 1 day for a query time span of more than 5 days.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>5</p>
+     */
     @NameInMap("StepMinutes")
     public Integer stepMinutes;
 
     /**
-     * <p>Specifies whether to use multi-account access mode. This is a reserved parameter and is not currently supported.</p>
+     * <p>Specifies whether to use the multi-account access mode. This parameter is reserved and not supported.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>

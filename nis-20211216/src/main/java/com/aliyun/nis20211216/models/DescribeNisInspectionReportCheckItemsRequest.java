@@ -24,7 +24,7 @@ public class DescribeNisInspectionReportCheckItemsRequest extends TeaModel {
     public String inspectionReportId;
 
     /**
-     * <p>The language of the content. Valid values: zh-CN and en-US.</p>
+     * <p>The language. Valid values: zh-CN and en-US.</p>
      * 
      * <strong>example:</strong>
      * <p>zh-CN</p>
@@ -33,7 +33,7 @@ public class DescribeNisInspectionReportCheckItemsRequest extends TeaModel {
     public String language;
 
     /**
-     * <p>The maximum number of entries to return on each page. Maximum value: 100. Default value: 20.</p>
+     * <p>The maximum number of entries per page for a paged query. Maximum value: 100. Default value: 20.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -42,7 +42,7 @@ public class DescribeNisInspectionReportCheckItemsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token that is used in the next request to retrieve a new page of results. Set this parameter to the NextToken value returned from the previous call.</p>
+     * <p>The query token. The value is the NextToken parameter value returned by the previous API call.</p>
      * 
      * <strong>example:</strong>
      * <p>hKrS+MVXkuOgztXnvdml16/uO3mvCyHxSjzdhx9VRUC+8umDTIV2Wg9TTOUrR7ve</p>
@@ -57,7 +57,7 @@ public class DescribeNisInspectionReportCheckItemsRequest extends TeaModel {
     public java.util.List<String> resourceType;
 
     /**
-     * <p>A collection of risk levels.</p>
+     * <p>The risk levels.</p>
      */
     @NameInMap("RiskLevel")
     public java.util.List<String> riskLevel;

@@ -84,7 +84,7 @@ public class GetNisNetworkMetricsResponseBody extends TeaModel {
 
     public static class GetNisNetworkMetricsResponseBodyData extends TeaModel {
         /**
-         * <p>The collection of metric trends data.</p>
+         * <p>The metric trends collection.</p>
          */
         @NameInMap("Metrics")
         public java.util.List<GetNisNetworkMetricsResponseBodyDataMetrics> metrics;

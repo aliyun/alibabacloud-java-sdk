@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetNetworkReachableAnalysisResponseBody extends TeaModel {
     /**
-     * <p>The unique ID (UID) of the Alibaba Cloud account.</p>
+     * <p>The user UID.</p>
      * 
      * <strong>example:</strong>
      * <p>123147627844****</p>
@@ -14,7 +14,7 @@ public class GetNetworkReachableAnalysisResponseBody extends TeaModel {
     public Long aliUid;
 
     /**
-     * <p>The time when the network path was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
+     * <p>The creation time in ISO 8601 format (UTC).</p>
      * 
      * <strong>example:</strong>
      * <p>2023-03-16T07:11:27Z</p>
@@ -23,7 +23,7 @@ public class GetNetworkReachableAnalysisResponseBody extends TeaModel {
     public String createTime;
 
     /**
-     * <p>The network path ID.</p>
+     * <p>The path ID of the created network instance.</p>
      * 
      * <strong>example:</strong>
      * <p>np-2a1332214fa346b6****</p>
@@ -32,7 +32,7 @@ public class GetNetworkReachableAnalysisResponseBody extends TeaModel {
     public String networkPathId;
 
     /**
-     * <p>The parameters of the network path.</p>
+     * <p>The detailed parameters of the network path.</p>
      * 
      * <strong>example:</strong>
      * <p>{
@@ -46,7 +46,7 @@ public class GetNetworkReachableAnalysisResponseBody extends TeaModel {
     public String networkPathParameter;
 
     /**
-     * <p>The ID of the task for analyzing network reachability.</p>
+     * <p>The ID of the network reachability analysis task.</p>
      * 
      * <strong>example:</strong>
      * <p>nra-8607514e71c1484****</p>
@@ -55,7 +55,7 @@ public class GetNetworkReachableAnalysisResponseBody extends TeaModel {
     public String networkReachableAnalysisId;
 
     /**
-     * <p>The result of network reachability analysis, which includes the network topology, error codes of network unreachability, and rules of network unreachability.</p>
+     * <p>The network reachability analysis result, including the network path topology, network unreachable error codes, and network unreachable rules.</p>
      * 
      * <strong>example:</strong>
      * <p>{
@@ -339,16 +339,12 @@ public class GetNetworkReachableAnalysisResponseBody extends TeaModel {
     public String networkReachableAnalysisResult;
 
     /**
-     * <p>The state of the task for analyzing network reachability. Valid values:</p>
+     * <p>The status of the network reachability analysis task. Valid values:</p>
      * <ul>
-     * <li><p><strong>init</strong>: The task is in progress.</p>
-     * </li>
-     * <li><p><strong>finish</strong>: The task is complete.</p>
-     * </li>
-     * <li><p><strong>error</strong>: An analysis error occurred.</p>
-     * </li>
-     * <li><p><strong>timeout</strong>: The task timed out.</p>
-     * </li>
+     * <li><strong>init</strong>: initializing.</li>
+     * <li><strong>finish</strong>: complete.</li>
+     * <li><strong>error</strong>: analysis error.</li>
+     * <li><strong>timeout</strong>: timed out.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -360,10 +356,8 @@ public class GetNetworkReachableAnalysisResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the network path is reachable. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: The network path is reachable.</p>
-     * </li>
-     * <li><p><strong>false</strong>: The network path is unreachable.</p>
-     * </li>
+     * <li><strong>true</strong>: reachable.</li>
+     * <li><strong>false</strong>: not reachable.</li>
      * </ul>
      * 
      * <strong>example:</strong>

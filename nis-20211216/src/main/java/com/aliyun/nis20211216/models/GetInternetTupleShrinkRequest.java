@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class GetInternetTupleShrinkRequest extends TeaModel {
     /**
-     * <p>The IDs of member accounts.</p>
+     * <p>The list of IDs of the member accounts.</p>
      */
     @NameInMap("AccountIds")
     public java.util.List<Long> accountIds;
 
     /**
-     * <p>The beginning of the time range to query. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+     * <p>The start time of the query. The value is a UNIX timestamp in milliseconds.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -21,7 +21,7 @@ public class GetInternetTupleShrinkRequest extends TeaModel {
     public Long beginTime;
 
     /**
-     * <p>The local IP address.</p>
+     * <p>The IP address on the Alibaba Cloud side.</p>
      * 
      * <strong>example:</strong>
      * <p>112.74.XX.XX</p>
@@ -30,27 +30,27 @@ public class GetInternetTupleShrinkRequest extends TeaModel {
     public String cloudIp;
 
     /**
-     * <p>The local IP addresses for filtering.</p>
+     * <p>The list of cloud IP addresses for batch filtering.</p>
      */
     @NameInMap("CloudIpList")
     public String cloudIpListShrink;
 
     /**
-     * <p>The local Internet service provider (ISP).</p>
+     * <p>The ISP on the Alibaba Cloud side.</p>
      * <blockquote>
-     * <p> In most cases, the value is Alibaba or Alibaba Cloud.</p>
+     * <p>Typically, the value is Alibaba or Alibaba Cloud.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>阿里巴巴</p>
+     * <p>Alibaba</p>
      */
     @NameInMap("CloudIsp")
     public String cloudIsp;
 
     /**
-     * <p>The local port.</p>
+     * <p>The port on the Alibaba Cloud side. </p>
      * <blockquote>
-     * <p> This parameter is required only if you set GroupBy to CloudPort.</p>
+     * <p>This parameter is required only when <strong>TupleType</strong> is set to <strong>5</strong>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -60,10 +60,10 @@ public class GetInternetTupleShrinkRequest extends TeaModel {
     public String cloudPort;
 
     /**
-     * <p>The direction of the Internet traffic that you want to query. Valid values:</p>
+     * <p>The traffic direction to query. Valid values:</p>
      * <ul>
-     * <li><strong>in</strong>: inbound</li>
-     * <li><strong>out</strong>: outbound</li>
+     * <li><strong>in</strong>: inbound traffic to Alibaba Cloud.</li>
+     * <li><strong>out</strong>: outbound traffic from Alibaba Cloud.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -74,7 +74,7 @@ public class GetInternetTupleShrinkRequest extends TeaModel {
     public String direction;
 
     /**
-     * <p>The end of the time range to query. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+     * <p>The end time of the query. The value is a UNIX timestamp in milliseconds.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -84,7 +84,7 @@ public class GetInternetTupleShrinkRequest extends TeaModel {
     public Long endTime;
 
     /**
-     * <p>The ID of the Alibaba Cloud instance.</p>
+     * <p>The instance ID on the Alibaba Cloud side.</p>
      * 
      * <strong>example:</strong>
      * <p>eip-sample*</p>
@@ -93,20 +93,13 @@ public class GetInternetTupleShrinkRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The instance IDs for filtering.</p>
+     * <p>The list of instance IDs for batch filtering.</p>
      */
     @NameInMap("InstanceList")
     public String instanceListShrink;
 
     /**
-     * <p>The metric for data ranking. Default value: <strong>ByteCount</strong>. This value indicates that Internet traffic data is ranked by traffic volume.</p>
-     * <p>Valid values:</p>
-     * <ul>
-     * <li>Rtt</li>
-     * <li>ByteCount</li>
-     * <li>PacketCount</li>
-     * <li>RetransmitRate</li>
-     * </ul>
+     * <p>The metric by which to sort the data. Default value: <strong>ByteCount</strong>, which indicates sorting by traffic volume.</p>
      * 
      * <strong>example:</strong>
      * <p>ByteCount</p>
@@ -115,33 +108,33 @@ public class GetInternetTupleShrinkRequest extends TeaModel {
     public String orderBy;
 
     /**
-     * <p>The remote city.</p>
+     * <p>The city of the peer.</p>
      * <blockquote>
-     * <p> This parameter is required only if you set <strong>TupleType</strong> to <strong>2</strong> or <strong>5</strong>.</p>
+     * <p>This parameter is required only when <strong>TupleType</strong> is set to <strong>2</strong> or <strong>5</strong>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>杭州市</p>
+     * <p>Hangzhou</p>
      */
     @NameInMap("OtherCity")
     public String otherCity;
 
     /**
-     * <p>The remote country.</p>
+     * <p>The country of the peer.</p>
      * <blockquote>
-     * <p> This parameter is required only if you set <strong>TupleType</strong> to <strong>2</strong> or <strong>5</strong>.</p>
+     * <p>This parameter is required only when <strong>TupleType</strong> is set to <strong>2</strong> or <strong>5</strong>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>中国</p>
+     * <p>China</p>
      */
     @NameInMap("OtherCountry")
     public String otherCountry;
 
     /**
-     * <p>The remote IP address.</p>
+     * <p>The IP address of the peer.</p>
      * <blockquote>
-     * <p>This parameter is required only when you set <strong>TupleType</strong> to <strong>2</strong> or <strong>5</strong>.</p>
+     * <p>This parameter is required only when <strong>TupleType</strong> is set to <strong>2</strong> or <strong>5</strong>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -151,21 +144,21 @@ public class GetInternetTupleShrinkRequest extends TeaModel {
     public String otherIp;
 
     /**
-     * <p>The remote ISP.</p>
+     * <p>The ISP of the peer. </p>
      * <blockquote>
-     * <p>This parameter is required if you want to view the information about the remote ISP.</p>
+     * <p>Specify this parameter when you want to view ISP information.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>移动</p>
+     * <p>China Mobile</p>
      */
     @NameInMap("OtherIsp")
     public String otherIsp;
 
     /**
-     * <p>The remote port.</p>
+     * <p>The port of the peer.</p>
      * <blockquote>
-     * <p>This parameter is required only when you set <strong>TupleType</strong> to <strong>5</strong>.</p>
+     * <p>This parameter is required only when <strong>TupleType</strong> is set to <strong>5</strong>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -175,9 +168,9 @@ public class GetInternetTupleShrinkRequest extends TeaModel {
     public String otherPort;
 
     /**
-     * <p>The protocol number.</p>
+     * <p>The protocol number. All protocols are supported. </p>
      * <blockquote>
-     * <p>All protocols are supported. This parameter is required only when you set <strong>TupleType</strong> to <strong>5</strong>.</p>
+     * <p>This parameter is required only when <strong>TupleType</strong> is set to <strong>5</strong>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -187,7 +180,7 @@ public class GetInternetTupleShrinkRequest extends TeaModel {
     public String protocol;
 
     /**
-     * <p>The ID of the region for which you want to query the Internet traffic.</p>
+     * <p>The region ID of the public network traffic to query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -197,10 +190,10 @@ public class GetInternetTupleShrinkRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The order in which instances are ranked by Internet traffic. Valid values:</p>
+     * <p>The sort order of the traffic data. Valid values: </p>
      * <ul>
-     * <li><strong>desc</strong>: the descending order</li>
-     * <li><strong>asc</strong>: the ascending order</li>
+     * <li><strong>desc</strong>: descending order. </li>
+     * <li><strong>asc</strong>: ascending order.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -210,7 +203,7 @@ public class GetInternetTupleShrinkRequest extends TeaModel {
     public String sort;
 
     /**
-     * <p>Specifies top-N traffic data to display. Default value: <strong>10</strong>. This value specifies to display top-10 traffic data by default. Max value: <strong>100</strong>.</p>
+     * <p>The number of top-ranked entries to display. Default value: <strong>10</strong>, which indicates that the top 10 entries are displayed. Maximum value: <strong>100</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -219,11 +212,11 @@ public class GetInternetTupleShrinkRequest extends TeaModel {
     public Integer topN;
 
     /**
-     * <p>The type of the tuple. Valid values:</p>
+     * <p>The tuple type to query. Valid values: </p>
      * <ul>
-     * <li><strong>1</strong>: 1-tuple</li>
-     * <li><strong>2</strong>: 2-tuple</li>
-     * <li><strong>5</strong>: 5-tuple</li>
+     * <li><strong>1</strong>: 1-tuple. </li>
+     * <li><strong>2</strong>: 2-tuple. </li>
+     * <li><strong>5</strong>: 5-tuple.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -234,9 +227,9 @@ public class GetInternetTupleShrinkRequest extends TeaModel {
     public Integer tupleType;
 
     /**
-     * <p>Specifies whether to enable the multi-account management feature. Default value: <strong>false</strong>. This value specifies that the multi-account management feature is disabled.</p>
+     * <p>Specifies whether to use the multi-account management feature. Default value: <strong>false</strong>, which indicates that the feature is not used. </p>
      * <blockquote>
-     * <p> By default, the multi-account management feature is not available. If you want to use this feature, contact your account manager to apply for permissions.</p>
+     * <p>The multi-account management feature is disabled by default. To use this feature, contact your account manager to apply for permissions.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

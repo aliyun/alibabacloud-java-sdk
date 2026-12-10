@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetNatTopNRequest extends TeaModel {
     /**
-     * <p>The beginning of the time range to query in milliseconds. If you do not specify <strong>EndTime</strong>, the point in time specified by <strong>BeginTime</strong> is queried.</p>
+     * <p>The start timestamp in milliseconds for the metric query. If <strong>EndTime</strong> is not specified, the query returns data at the point in time specified by <strong>BeginTime</strong>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class GetNatTopNRequest extends TeaModel {
     public Long beginTime;
 
     /**
-     * <p>The end of the time range to query in milliseconds. The time range specified by <strong>BeginTime</strong> and <strong>EndTime</strong> cannot exceed <strong>86400000</strong> milliseconds (24 hours).</p>
+     * <p>The end timestamp in milliseconds for the metric query. The maximum difference between <strong>BeginTime</strong> and <strong>EndTime</strong> cannot exceed 24 hours, which is <strong>86400000</strong> milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1638239093000</p>
@@ -24,7 +24,7 @@ public class GetNatTopNRequest extends TeaModel {
     public Long endTime;
 
     /**
-     * <p>Query ranking statistics for a specific IP address. If you specify this parameter, you do not need to specify <strong>TopN</strong> or <strong>OrderBy</strong>.</p>
+     * <p>The IP address for which to query monitoring metrics. If the Ip parameter is specified, you do not need to specify <strong>TopN</strong> or <strong>OrderBy</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>192.168.156.101</p>
@@ -33,7 +33,7 @@ public class GetNatTopNRequest extends TeaModel {
     public String ip;
 
     /**
-     * <p>The ID of the NAT gateway.</p>
+     * <p>The instance ID of the NAT gateway.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -43,14 +43,14 @@ public class GetNatTopNRequest extends TeaModel {
     public String natGatewayId;
 
     /**
-     * <p>The metric that is used for real-time SNAT performance ranking. Valid values:</p>
+     * <p>The metric used to rank the real-time SNAT forwarding data of the NAT gateway. Valid values:</p>
      * <ul>
-     * <li><strong>InBps</strong>: inbound data transfer. Unit: bit/s.</li>
-     * <li><strong>OutBps</strong>: outbound data transfer. Unit: bit/s.</li>
-     * <li><strong>InPps</strong>: inbound packet forwarding rate. Unit: packets per second.</li>
-     * <li><strong>OutPps</strong>: outbound packet forwarding rate. Unit: packets per second.</li>
-     * <li><strong>NewSessionPerSecond</strong>: new connection creation rate. Unit: connections per second.</li>
-     * <li><strong>ActiveSessionCount</strong>: number of concurrent connections. Unit: connections.</li>
+     * <li><strong>InBps</strong>: inbound traffic. Unit: bit/s.</li>
+     * <li><strong>OutBps</strong>: outbound traffic. Unit: bit/s.</li>
+     * <li><strong>InPps</strong>: inbound packet rate. Unit: packets per second.</li>
+     * <li><strong>OutPps</strong>: outbound packet rate. Unit: packets per second.</li>
+     * <li><strong>NewSessionPerSecond</strong>: New Connections. Unit: connections per second.</li>
+     * <li><strong>ActiveSessionCount</strong>: Concurrent Connections. Unit: connections.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -60,7 +60,7 @@ public class GetNatTopNRequest extends TeaModel {
     public String orderBy;
 
     /**
-     * <p>The ID of the region in which the NAT gateway is deployed.</p>
+     * <p>The region ID of the NAT gateway instance.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-shanghai</p>
@@ -69,7 +69,7 @@ public class GetNatTopNRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The number of entries to return for real-time SNAT performance ranking. Valid values: <strong>1 to 100</strong>. Default value: <strong>10</strong>.</p>
+     * <p>The number of entries to return for the real-time SNAT forwarding data rankings of the NAT gateway. Valid values: <strong>1 to 100</strong>. Default value: <strong>10</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

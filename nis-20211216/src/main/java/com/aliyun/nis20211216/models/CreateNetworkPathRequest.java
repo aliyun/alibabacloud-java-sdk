@@ -8,13 +8,13 @@ public class CreateNetworkPathRequest extends TeaModel {
      * <p>The description of the network path.</p>
      * 
      * <strong>example:</strong>
-     * <p>Analysis ECS to ECS path</p>
+     * <p>Analyze ECS-to-ECS path</p>
      */
     @NameInMap("NetworkPathDescription")
     public String networkPathDescription;
 
     /**
-     * <p>The name of the network path.</p>
+     * <p>The name of the path.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -26,13 +26,13 @@ public class CreateNetworkPathRequest extends TeaModel {
     /**
      * <p>The protocol type. Valid values:</p>
      * <ul>
-     * <li><p><strong>tcp</strong>: Transmission Control Protocol (TCP)</p>
-     * </li>
-     * <li><p><strong>udp</strong>: User Datagram Protocol (UDP)</p>
-     * </li>
-     * <li><p><strong>icmp</strong>: Internet Control Message Protocol (ICMP)</p>
-     * </li>
+     * <li><strong>tcp</strong>: Transmission Control Protocol (TCP).</li>
+     * <li><strong>udp</strong>: User Datagram Protocol (UDP).</li>
+     * <li><strong>icmp</strong>: Internet Control Message Protocol (ICMP).</li>
      * </ul>
+     * <blockquote>
+     * <p>You must specify the Protocol parameter when you call this operation.</p>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>tcp</p>
@@ -41,7 +41,7 @@ public class CreateNetworkPathRequest extends TeaModel {
     public String protocol;
 
     /**
-     * <p>The region ID of the network path that you want to create.</p>
+     * <p>The ID of the region where the network analysis path is created.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -50,13 +50,22 @@ public class CreateNetworkPathRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The resource group ID.</p>
+     * <p>The resource group to which the path belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfm27qsxjj****</p>
      */
     @NameInMap("ResourceGroupId")
     public String resourceGroupId;
+
+    /**
+     * <p>The UID of the Alibaba Cloud account to which the source resource belongs. This parameter takes effect only when the multi-account mode is enabled. If you do not specify this parameter, the UID of the caller&quot;s Alibaba Cloud account is used.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1234567890123456</p>
+     */
+    @NameInMap("SourceAliUid")
+    public Long sourceAliUid;
 
     /**
      * <p>The ID of the source resource.</p>
@@ -72,7 +81,7 @@ public class CreateNetworkPathRequest extends TeaModel {
      * <p>The source IP address.</p>
      * 
      * <strong>example:</strong>
-     * <p>172.17.XX.XX</p>
+     * <p>172.17.0.10</p>
      */
     @NameInMap("SourceIpAddress")
     public String sourceIpAddress;
@@ -89,16 +98,11 @@ public class CreateNetworkPathRequest extends TeaModel {
     /**
      * <p>The type of the source resource. Valid values:</p>
      * <ul>
-     * <li><p><strong>ecs</strong>: the Elastic Compute Service (ECS) instance</p>
-     * </li>
-     * <li><p><strong>internetIp</strong>: the public IP address</p>
-     * </li>
-     * <li><p><strong>vsw</strong>: the vSwitch</p>
-     * </li>
-     * <li><p><strong>vpn</strong>: the VPN gateway</p>
-     * </li>
-     * <li><p><strong>vbr</strong>: the virtual border router (VBR)</p>
-     * </li>
+     * <li><strong>ecs</strong>: Elastic Compute Service (ECS) instance.</li>
+     * <li><strong>internetIp</strong>: public IP address.</li>
+     * <li><strong>vsw</strong>: vSwitch.</li>
+     * <li><strong>vpn</strong>: VPN gateway.</li>
+     * <li><strong>vbr</strong>: Virtual Border Router (VBR).</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -109,13 +113,28 @@ public class CreateNetworkPathRequest extends TeaModel {
     public String sourceType;
 
     /**
-     * <p>The tags to add to the resource.</p>
+     * <p>The list of tags.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>[{&quot;Key&quot;:&quot;role&quot;,&quot;Value&quot;:&quot;ops&quot;}]</p>
      */
     @NameInMap("Tag")
     public java.util.List<CreateNetworkPathRequestTag> tag;
 
     /**
+     * <p>The UID of the Alibaba Cloud account to which the destination resource belongs. This parameter takes effect only when the multi-account mode is enabled. If you do not specify this parameter, the UID of the caller&quot;s Alibaba Cloud account is used.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1234567890123457</p>
+     */
+    @NameInMap("TargetAliUid")
+    public Long targetAliUid;
+
+    /**
      * <p>The ID of the destination resource.</p>
+     * <blockquote>
+     * <p>You must specify the TargetId parameter when you call this operation.</p>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>i-bp13d0e064gubm****</p>
@@ -127,7 +146,7 @@ public class CreateNetworkPathRequest extends TeaModel {
      * <p>The destination IP address.</p>
      * 
      * <strong>example:</strong>
-     * <p>192.168.XX.XX</p>
+     * <p>192.168.0.20</p>
      */
     @NameInMap("TargetIpAddress")
     public String targetIpAddress;
@@ -144,25 +163,31 @@ public class CreateNetworkPathRequest extends TeaModel {
     /**
      * <p>The type of the destination resource. Valid values:</p>
      * <ul>
-     * <li><p><strong>ecs</strong>: the ECS instance</p>
-     * </li>
-     * <li><p><strong>internetIp</strong>: the public IP address</p>
-     * </li>
-     * <li><p><strong>vsw</strong>: the vSwitch</p>
-     * </li>
-     * <li><p><strong>vpn</strong>: the VPN gateway</p>
-     * </li>
-     * <li><p><strong>vbr</strong>: the VBR</p>
-     * </li>
-     * <li><p><strong>clb</strong>: the Classic Load Balancer (CLB) instance</p>
-     * </li>
+     * <li><strong>ecs</strong>: Elastic Compute Service (ECS) instance. </li>
+     * <li><strong>internetIp</strong>: public IP address.</li>
+     * <li><strong>vsw</strong>: vSwitch.</li>
+     * <li><strong>vpn</strong>: VPN gateway.</li>
+     * <li><strong>vbr</strong>: Virtual Border Router (VBR).</li>
+     * <li><strong>clb</strong>: Classic Load Balancer (CLB) instance.</li>
      * </ul>
+     * <blockquote>
+     * <p>You must specify the TargetType parameter when you call this operation.</p>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>ecs</p>
      */
     @NameInMap("TargetType")
     public String targetType;
+
+    /**
+     * <p>Specifies whether to use the multi-account mode. If you set this parameter to true, the management account of the resource directory or the delegated administrator of Network Intelligence Service (NIS) can specify the source and destination accounts within its management scope. Default value: false.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
+    @NameInMap("UseMultiAccount")
+    public Boolean useMultiAccount;
 
     public static CreateNetworkPathRequest build(java.util.Map<String, ?> map) throws Exception {
         CreateNetworkPathRequest self = new CreateNetworkPathRequest();
@@ -209,6 +234,14 @@ public class CreateNetworkPathRequest extends TeaModel {
         return this.resourceGroupId;
     }
 
+    public CreateNetworkPathRequest setSourceAliUid(Long sourceAliUid) {
+        this.sourceAliUid = sourceAliUid;
+        return this;
+    }
+    public Long getSourceAliUid() {
+        return this.sourceAliUid;
+    }
+
     public CreateNetworkPathRequest setSourceId(String sourceId) {
         this.sourceId = sourceId;
         return this;
@@ -249,6 +282,14 @@ public class CreateNetworkPathRequest extends TeaModel {
         return this.tag;
     }
 
+    public CreateNetworkPathRequest setTargetAliUid(Long targetAliUid) {
+        this.targetAliUid = targetAliUid;
+        return this;
+    }
+    public Long getTargetAliUid() {
+        return this.targetAliUid;
+    }
+
     public CreateNetworkPathRequest setTargetId(String targetId) {
         this.targetId = targetId;
         return this;
@@ -281,10 +322,18 @@ public class CreateNetworkPathRequest extends TeaModel {
         return this.targetType;
     }
 
+    public CreateNetworkPathRequest setUseMultiAccount(Boolean useMultiAccount) {
+        this.useMultiAccount = useMultiAccount;
+        return this;
+    }
+    public Boolean getUseMultiAccount() {
+        return this.useMultiAccount;
+    }
+
     public static class CreateNetworkPathRequestTag extends TeaModel {
         /**
-         * <p>The key of tag N to add to the resource. The tag key can be up to 128 characters in length and cannot contain <code>http://</code> or <code>https://</code>. The tag key cannot start with <code>acs:</code> or <code>aliyun</code>.</p>
-         * <p>You can add up to 20 tags in each call.</p>
+         * <p>The tag key. The key can be up to 128 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>You can add up to 20 tags in a single call.</p>
          * 
          * <strong>example:</strong>
          * <p>role</p>
@@ -293,8 +342,8 @@ public class CreateNetworkPathRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The value of tag N to add to the resource. You can specify up to 20 tag values. The tag value can be an empty string.</p>
-         * <p>The tag value can be up to 128 characters in length and cannot contain <code>http://</code> or <code>https://</code>. The tag value cannot start with <code>aliyun</code> or <code>acs:</code>.</p>
+         * <p>The tag value. You can specify up to 20 tag values. The value can be an empty string.</p>
+         * <p>The value can be up to 128 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>ops</p>

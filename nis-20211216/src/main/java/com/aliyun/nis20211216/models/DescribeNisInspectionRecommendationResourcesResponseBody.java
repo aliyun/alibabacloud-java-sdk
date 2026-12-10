@@ -14,7 +14,7 @@ public class DescribeNisInspectionRecommendationResourcesResponseBody extends Te
     public String inspectionReportId;
 
     /**
-     * <p>The maximum number of entries returned on each page. Maximum value: 100. Default value: 20.</p>
+     * <p>The maximum number of entries per page for a paged query. Maximum value: 100. Default value: 20.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -23,7 +23,7 @@ public class DescribeNisInspectionRecommendationResourcesResponseBody extends Te
     public Integer maxResults;
 
     /**
-     * <p>The token to start the next query.</p>
+     * <p>The token used to start the next query.</p>
      * 
      * <strong>example:</strong>
      * <p>qt0DqY2lXxwBt9/ROQoS/7J9p90D1vF2vFbwzb/1oSWr3AxcM6/KpObZ7Z1PZdcV</p>
@@ -110,7 +110,7 @@ public class DescribeNisInspectionRecommendationResourcesResponseBody extends Te
 
     public static class DescribeNisInspectionRecommendationResourcesResponseBodyResourceList extends TeaModel {
         /**
-         * <p>The details of the abnormal item.</p>
+         * <p>The details of the exception information.</p>
          * 
          * <strong>example:</strong>
          * <p>{ResourceId: &quot;ngw-p0wn04hi4****q2us6q7q&quot;}</p>
@@ -119,7 +119,7 @@ public class DescribeNisInspectionRecommendationResourcesResponseBody extends Te
         public String analysisData;
 
         /**
-         * <p>The ID of the abnormal instance.</p>
+         * <p>The instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>ngw-p0wn04hi4****q2us6q7q</p>
@@ -131,7 +131,7 @@ public class DescribeNisInspectionRecommendationResourcesResponseBody extends Te
          * <p>The name of the instance.</p>
          * 
          * <strong>example:</strong>
-         * <p>Public NAT gateway</p>
+         * <p>Internet NAT gateway</p>
          */
         @NameInMap("ResourceName")
         public String resourceName;

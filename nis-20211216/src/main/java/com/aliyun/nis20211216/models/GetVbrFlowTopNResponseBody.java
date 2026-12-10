@@ -14,7 +14,7 @@ public class GetVbrFlowTopNResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The ranking result of hybrid cloud traffic data.</p>
+     * <p>The list of hybrid cloud traffic detail rankings.</p>
      */
     @NameInMap("VirtualBorderRouterFlowlogTopN")
     public java.util.List<GetVbrFlowTopNResponseBodyVirtualBorderRouterFlowlogTopN> virtualBorderRouterFlowlogTopN;
@@ -51,7 +51,7 @@ public class GetVbrFlowTopNResponseBody extends TeaModel {
         public String accountId;
 
         /**
-         * <p>The CEN connection ID.</p>
+         * <p>The ID of the CEN connection.</p>
          * 
          * <strong>example:</strong>
          * <p>tr-attach-u6v1j3jre0fe9h****</p>
@@ -60,7 +60,7 @@ public class GetVbrFlowTopNResponseBody extends TeaModel {
         public String attachmentId;
 
         /**
-         * <p>The total volume of traffic in the specified time range.</p>
+         * <p>The total traffic volume within the specified time period.</p>
          * 
          * <strong>example:</strong>
          * <p>108</p>
@@ -69,7 +69,7 @@ public class GetVbrFlowTopNResponseBody extends TeaModel {
         public Double bytes;
 
         /**
-         * <p>The local IP address.</p>
+         * <p>The cloud IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>120.24.X.X</p>
@@ -78,7 +78,7 @@ public class GetVbrFlowTopNResponseBody extends TeaModel {
         public String cloudIp;
 
         /**
-         * <p>The local port.</p>
+         * <p>The cloud port.</p>
          * 
          * <strong>example:</strong>
          * <p>80</p>
@@ -87,7 +87,7 @@ public class GetVbrFlowTopNResponseBody extends TeaModel {
         public String cloudPort;
 
         /**
-         * <p>The local region where the local IP address resides.</p>
+         * <p>The cloud region corresponding to the cloud IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-shanghai</p>
@@ -96,7 +96,7 @@ public class GetVbrFlowTopNResponseBody extends TeaModel {
         public String cloudRegion;
 
         /**
-         * <p>The remote IP address.</p>
+         * <p>The data center IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>222.85.X.X</p>
@@ -105,7 +105,7 @@ public class GetVbrFlowTopNResponseBody extends TeaModel {
         public String otherIp;
 
         /**
-         * <p>The remote port.</p>
+         * <p>The data center port.</p>
          * 
          * <strong>example:</strong>
          * <p>10965</p>
@@ -114,7 +114,7 @@ public class GetVbrFlowTopNResponseBody extends TeaModel {
         public String otherPort;
 
         /**
-         * <p>The total number of packets in the specified time range.</p>
+         * <p>The total number of packets sent within the specified time period.</p>
          * 
          * <strong>example:</strong>
          * <p>66</p>
@@ -132,7 +132,7 @@ public class GetVbrFlowTopNResponseBody extends TeaModel {
         public String protocol;
 
         /**
-         * <p>The ID of the VBR that is associated with the Express Connect circuit.</p>
+         * <p>The ID of the Virtual Border Router (VBR).</p>
          * 
          * <strong>example:</strong>
          * <p>vbr-k1atj46citwuek42j****</p>

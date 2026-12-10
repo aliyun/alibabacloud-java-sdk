@@ -11,13 +11,16 @@ public class SendNapalStreamMessageRequest extends TeaModel {
     public SendNapalStreamMessageRequestConfiguration configuration;
 
     /**
-     * <p>The message object that contains user input and session context information.</p>
+     * <p>The message body object that contains user input and conversation context information.</p>
      */
     @NameInMap("Message")
     public SendNapalStreamMessageRequestMessage message;
 
     /**
      * <p>The additional request information.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;tenantId&quot;:&quot;t-10001&quot;}</p>
      */
     @NameInMap("Metadata")
     public java.util.Map<String, String> metadata;
@@ -59,7 +62,7 @@ public class SendNapalStreamMessageRequest extends TeaModel {
         public java.util.List<String> acceptedOutputModes;
 
         /**
-         * <p>The history message length. Controls the number of historical messages carried in multi-turn conversations. Default value: 20.</p>
+         * <p>The history message length. Controls the number of historical messages carried during multi-turn conversations. Default value: 20.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -113,7 +116,7 @@ public class SendNapalStreamMessageRequest extends TeaModel {
 
     public static class SendNapalStreamMessageRequestMessageParts extends TeaModel {
         /**
-         * <p>The structured data, used to pass JSON-formatted structured content.</p>
+         * <p>The structured data used to pass JSON-formatted structured content.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;key&quot;:&quot;value&quot;}</p>
@@ -140,7 +143,7 @@ public class SendNapalStreamMessageRequest extends TeaModel {
         public String mediaType;
 
         /**
-         * <p>The raw content, used to pass non-text data.</p>
+         * <p>The raw content used to pass non-text data.</p>
          * 
          * <strong>example:</strong>
          * <p>cmVzZXJ2ZWQ=</p>
@@ -158,7 +161,7 @@ public class SendNapalStreamMessageRequest extends TeaModel {
         public String text;
 
         /**
-         * <p>The file URL, used to pass file-type content.</p>
+         * <p>The file URL used to pass file-type content.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/file.txt">https://example.com/file.txt</a></p>
@@ -223,7 +226,7 @@ public class SendNapalStreamMessageRequest extends TeaModel {
 
     public static class SendNapalStreamMessageRequestMessage extends TeaModel {
         /**
-         * <p>The session context ID. Do not specify this parameter for the first conversation. The server creates a new session. For multi-turn conversations, pass the contextId from the previous response to maintain context continuity.</p>
+         * <p>The conversation context ID. Do not specify this parameter for the first conversation. The server creates a new conversation. For multi-turn conversations, specify the contextId from the previous response to maintain context continuity.</p>
          * 
          * <strong>example:</strong>
          * <p>context-xxx</p>
@@ -247,7 +250,7 @@ public class SendNapalStreamMessageRequest extends TeaModel {
         public String messageId;
 
         /**
-         * <p>The extended metadata, used to pass additional context information.</p>
+         * <p>The extended metadata used to pass additional context information.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -262,7 +265,7 @@ public class SendNapalStreamMessageRequest extends TeaModel {
         public java.util.List<SendNapalStreamMessageRequestMessageParts> parts;
 
         /**
-         * <p>The list of referenced historical task IDs, used for context association.</p>
+         * <p>The list of referenced historical task IDs used for context association.</p>
          */
         @NameInMap("ReferenceTaskIds")
         public java.util.List<String> referenceTaskIds;
@@ -277,7 +280,7 @@ public class SendNapalStreamMessageRequest extends TeaModel {
         public String role;
 
         /**
-         * <p>The task ID. Pass the ID of the previous task in follow-up conversation scenarios.</p>
+         * <p>The task ID. Specify the ID of the previous task for follow-up conversations.</p>
          * 
          * <strong>example:</strong>
          * <p>task-xxx</p>
