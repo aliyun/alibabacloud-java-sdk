@@ -392,6 +392,168 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>The time range is a half-open interval with a time zone. GroupBy, Measures, TimeBucket, Filter, and OrderBy use complete JSON values. Do not pass the Field parameter for COUNT. Other functions must be allowed for the current field. The unit of the execution duration field exec_latency_us is microseconds. The result Records are dynamically decoded based on Columns. NextToken maintains a fixed snapshot and cannot be reused across different conditions. NodeId filters data based on the current topology. Watermarks, scan budgets, and response budgets must be interpreted separately.</p>
+     * <h3>Request example</h3>
+     * <p>The following is a sanitized request structure, not an actual API response. Replace the instance ID, template ID, and time window.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Action&quot;: &quot;AggregateAuditLogs&quot;,
+     *   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+     *   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+     *   &quot;StartTime&quot;: &quot;2026-12-01T00:00:00Z&quot;,
+     *   &quot;EndTime&quot;: &quot;2026-12-01T01:00:00Z&quot;,
+     *   &quot;GroupBy&quot;: [
+     *     &quot;account&quot;
+     *   ],
+     *   &quot;Measures&quot;: [
+     *     {
+     *       &quot;Function&quot;: &quot;COUNT&quot;,
+     *       &quot;Alias&quot;: &quot;execution_count&quot;
+     *     }
+     *   ]
+     * }
+     * </code></pre>
+     * 
+     * <b>summary</b> : 
+     * <p>Aggregates the details of SQL assets.</p>
+     * 
+     * @param tmpReq AggregateAuditLogsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return AggregateAuditLogsResponse
+     */
+    public AggregateAuditLogsResponse aggregateAuditLogsWithOptions(AggregateAuditLogsRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        AggregateAuditLogsShrinkRequest request = new AggregateAuditLogsShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.filter)) {
+            request.filterShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.filter, "Filter", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.groupBy)) {
+            request.groupByShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.groupBy, "GroupBy", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.measures)) {
+            request.measuresShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.measures, "Measures", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.orderBy)) {
+            request.orderByShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.orderBy, "OrderBy", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.timeBucket)) {
+            request.timeBucketShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.timeBucket, "TimeBucket", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.DBInstanceId)) {
+            query.put("DBInstanceId", request.DBInstanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
+            query.put("DryRun", request.dryRun);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.endTime)) {
+            query.put("EndTime", request.endTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.filterShrink)) {
+            query.put("Filter", request.filterShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.groupByShrink)) {
+            query.put("GroupBy", request.groupByShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.limit)) {
+            query.put("Limit", request.limit);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.measuresShrink)) {
+            query.put("Measures", request.measuresShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("NextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nodeId)) {
+            query.put("NodeId", request.nodeId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.orderByShrink)) {
+            query.put("OrderBy", request.orderByShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.requireCommitted)) {
+            query.put("RequireCommitted", request.requireCommitted);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.startTime)) {
+            query.put("StartTime", request.startTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.timeBucketShrink)) {
+            query.put("TimeBucket", request.timeBucketShrink);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "AggregateAuditLogs"),
+            new TeaPair("version", "2014-08-15"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new AggregateAuditLogsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>The time range is a half-open interval with a time zone. GroupBy, Measures, TimeBucket, Filter, and OrderBy use complete JSON values. Do not pass the Field parameter for COUNT. Other functions must be allowed for the current field. The unit of the execution duration field exec_latency_us is microseconds. The result Records are dynamically decoded based on Columns. NextToken maintains a fixed snapshot and cannot be reused across different conditions. NodeId filters data based on the current topology. Watermarks, scan budgets, and response budgets must be interpreted separately.</p>
+     * <h3>Request example</h3>
+     * <p>The following is a sanitized request structure, not an actual API response. Replace the instance ID, template ID, and time window.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Action&quot;: &quot;AggregateAuditLogs&quot;,
+     *   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+     *   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+     *   &quot;StartTime&quot;: &quot;2026-12-01T00:00:00Z&quot;,
+     *   &quot;EndTime&quot;: &quot;2026-12-01T01:00:00Z&quot;,
+     *   &quot;GroupBy&quot;: [
+     *     &quot;account&quot;
+     *   ],
+     *   &quot;Measures&quot;: [
+     *     {
+     *       &quot;Function&quot;: &quot;COUNT&quot;,
+     *       &quot;Alias&quot;: &quot;execution_count&quot;
+     *     }
+     *   ]
+     * }
+     * </code></pre>
+     * 
+     * <b>summary</b> : 
+     * <p>Aggregates the details of SQL assets.</p>
+     * 
+     * @param request AggregateAuditLogsRequest
+     * @return AggregateAuditLogsResponse
+     */
+    public AggregateAuditLogsResponse aggregateAuditLogs(AggregateAuditLogsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.aggregateAuditLogsWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
@@ -2662,6 +2824,126 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public CreateAccountResponse createAccount(CreateAccountRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.createAccountWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Creates an asynchronous export task. For network retries of the same logical request, reuse the ClientToken. If parameters are modified, use a new token. After the ExportId is returned, call DescribeAuditLogExport. The PENDING or RUNNING status does not indicate completion. You can download the file only when the status is SUCCESS and a DownloadUrl is provided. Supported formats include CSV, JSONL, and PARQUET. The actual downloaded file is a compressed artifact and must be decompressed and parsed based on the file content. The scan budget differs from the file size. Narrowing the time window on the same day does not guarantee a decrease in the estimated size. A failure does not result in a false success or a partial download.</p>
+     * <h3>Request example</h3>
+     * <p>The following is a sample request structure, not an actual API response. Replace the instance ID, template ID, and time window.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Action&quot;: &quot;CreateAuditLogExport&quot;,
+     *   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+     *   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+     *   &quot;StartTime&quot;: &quot;2026-12-01T00:00:00Z&quot;,
+     *   &quot;EndTime&quot;: &quot;2026-12-01T01:00:00Z&quot;,
+     *   &quot;ClientToken&quot;: &quot;example-export-request-1&quot;,
+     *   &quot;ExportFormat&quot;: &quot;CSV&quot;
+     * }
+     * </code></pre>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates an export task for SQL asset details.</p>
+     * 
+     * @param tmpReq CreateAuditLogExportRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateAuditLogExportResponse
+     */
+    public CreateAuditLogExportResponse createAuditLogExportWithOptions(CreateAuditLogExportRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        CreateAuditLogExportShrinkRequest request = new CreateAuditLogExportShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.fields)) {
+            request.fieldsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.fields, "Fields", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.filter)) {
+            request.filterShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.filter, "Filter", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.orderBy)) {
+            request.orderByShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.orderBy, "OrderBy", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.DBInstanceId)) {
+            query.put("DBInstanceId", request.DBInstanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.endTime)) {
+            query.put("EndTime", request.endTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.exportFormat)) {
+            query.put("ExportFormat", request.exportFormat);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.fieldsShrink)) {
+            query.put("Fields", request.fieldsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.filterShrink)) {
+            query.put("Filter", request.filterShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.orderByShrink)) {
+            query.put("OrderBy", request.orderByShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.startTime)) {
+            query.put("StartTime", request.startTime);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateAuditLogExport"),
+            new TeaPair("version", "2014-08-15"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateAuditLogExportResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Creates an asynchronous export task. For network retries of the same logical request, reuse the ClientToken. If parameters are modified, use a new token. After the ExportId is returned, call DescribeAuditLogExport. The PENDING or RUNNING status does not indicate completion. You can download the file only when the status is SUCCESS and a DownloadUrl is provided. Supported formats include CSV, JSONL, and PARQUET. The actual downloaded file is a compressed artifact and must be decompressed and parsed based on the file content. The scan budget differs from the file size. Narrowing the time window on the same day does not guarantee a decrease in the estimated size. A failure does not result in a false success or a partial download.</p>
+     * <h3>Request example</h3>
+     * <p>The following is a sample request structure, not an actual API response. Replace the instance ID, template ID, and time window.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Action&quot;: &quot;CreateAuditLogExport&quot;,
+     *   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+     *   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+     *   &quot;StartTime&quot;: &quot;2026-12-01T00:00:00Z&quot;,
+     *   &quot;EndTime&quot;: &quot;2026-12-01T01:00:00Z&quot;,
+     *   &quot;ClientToken&quot;: &quot;example-export-request-1&quot;,
+     *   &quot;ExportFormat&quot;: &quot;CSV&quot;
+     * }
+     * </code></pre>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates an export task for SQL asset details.</p>
+     * 
+     * @param request CreateAuditLogExportRequest
+     * @return CreateAuditLogExportResponse
+     */
+    public CreateAuditLogExportResponse createAuditLogExport(CreateAuditLogExportRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.createAuditLogExportWithOptions(request, runtime);
     }
 
     /**
@@ -9762,6 +10044,290 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>Data freshness indicates the range of data that has been discovered or submitted, which does not prove end-to-end zero loss from the source to the data lake. When CompleteThrough does not cover the end of the request, an empty query cannot be interpreted as an absence of SQL statements in the entire time window. Time is interpreted in the ISO 8601 format with a time zone.</p>
+     * <h3>Request example</h3>
+     * <p>The following is a redacted request structure, not an actual API response. Replace the instance ID, template ID, and time window.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Action&quot;: &quot;DescribeAuditDataFreshness&quot;,
+     *   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+     *   &quot;DBInstanceId&quot;: &quot;rm-example&quot;
+     * }
+     * </code></pre>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the data freshness of SQL assets.</p>
+     * 
+     * @param request DescribeAuditDataFreshnessRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DescribeAuditDataFreshnessResponse
+     */
+    public DescribeAuditDataFreshnessResponse describeAuditDataFreshnessWithOptions(DescribeAuditDataFreshnessRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.DBInstanceId)) {
+            query.put("DBInstanceId", request.DBInstanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DescribeAuditDataFreshness"),
+            new TeaPair("version", "2014-08-15"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DescribeAuditDataFreshnessResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Data freshness indicates the range of data that has been discovered or submitted, which does not prove end-to-end zero loss from the source to the data lake. When CompleteThrough does not cover the end of the request, an empty query cannot be interpreted as an absence of SQL statements in the entire time window. Time is interpreted in the ISO 8601 format with a time zone.</p>
+     * <h3>Request example</h3>
+     * <p>The following is a redacted request structure, not an actual API response. Replace the instance ID, template ID, and time window.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Action&quot;: &quot;DescribeAuditDataFreshness&quot;,
+     *   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+     *   &quot;DBInstanceId&quot;: &quot;rm-example&quot;
+     * }
+     * </code></pre>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the data freshness of SQL assets.</p>
+     * 
+     * @param request DescribeAuditDataFreshnessRequest
+     * @return DescribeAuditDataFreshnessResponse
+     */
+    public DescribeAuditDataFreshnessResponse describeAuditDataFreshness(DescribeAuditDataFreshnessRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.describeAuditDataFreshnessWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Query the ExportId returned by the create operation for the same instance. If the status is PENDING or RUNNING, continue limited polling. Use the short-lived DownloadUrl only when the status is SUCCESS. If the status is FAILED or EXPIRED, read the fault or initiate an appropriate request. Refresh the URL before downloading, and do not persist the URL or write it to logs. FileSize represents the size of the downloaded artifact in bytes, not the audit scan volume or billing storage volume.</p>
+     * <h3>Request example</h3>
+     * <p>The following is a redacted request structure, not an actual invoke receipt. Replace the instance ID, template ID, and time window.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Action&quot;: &quot;DescribeAuditLogExport&quot;,
+     *   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+     *   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+     *   &quot;ExportId&quot;: &quot;example&quot;
+     * }
+     * </code></pre>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the export tasks for SQL asset details.</p>
+     * 
+     * @param request DescribeAuditLogExportRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DescribeAuditLogExportResponse
+     */
+    public DescribeAuditLogExportResponse describeAuditLogExportWithOptions(DescribeAuditLogExportRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.DBInstanceId)) {
+            query.put("DBInstanceId", request.DBInstanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.exportId)) {
+            query.put("ExportId", request.exportId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DescribeAuditLogExport"),
+            new TeaPair("version", "2014-08-15"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DescribeAuditLogExportResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Query the ExportId returned by the create operation for the same instance. If the status is PENDING or RUNNING, continue limited polling. Use the short-lived DownloadUrl only when the status is SUCCESS. If the status is FAILED or EXPIRED, read the fault or initiate an appropriate request. Refresh the URL before downloading, and do not persist the URL or write it to logs. FileSize represents the size of the downloaded artifact in bytes, not the audit scan volume or billing storage volume.</p>
+     * <h3>Request example</h3>
+     * <p>The following is a redacted request structure, not an actual invoke receipt. Replace the instance ID, template ID, and time window.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Action&quot;: &quot;DescribeAuditLogExport&quot;,
+     *   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+     *   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+     *   &quot;ExportId&quot;: &quot;example&quot;
+     * }
+     * </code></pre>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the export tasks for SQL asset details.</p>
+     * 
+     * @param request DescribeAuditLogExportRequest
+     * @return DescribeAuditLogExportResponse
+     */
+    public DescribeAuditLogExportResponse describeAuditLogExport(DescribeAuditLogExportRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.describeAuditLogExportWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Reads the current schema for the same instance and identity before constructing a query. The readability of a field does not imply that it can be filtered, sorted, grouped, or aggregated. Refer to the specific capabilities of each column and the Max* limits. Re-read the schema when the version changes instead of fixing an old schemaVersion. NodeId applies only to QueryAuditLogs and AggregateAuditLogs, attributing based on the current node topology without tracing historical ownership.</p>
+     * <h3>Request example</h3>
+     * <p>The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Action&quot;: &quot;DescribeAuditLogSchema&quot;,
+     *   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+     *   &quot;DBInstanceId&quot;: &quot;rm-example&quot;
+     * }
+     * </code></pre>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries SQL asset fields and capability limits.</p>
+     * 
+     * @param request DescribeAuditLogSchemaRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DescribeAuditLogSchemaResponse
+     */
+    public DescribeAuditLogSchemaResponse describeAuditLogSchemaWithOptions(DescribeAuditLogSchemaRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.DBInstanceId)) {
+            query.put("DBInstanceId", request.DBInstanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.schemaVersion)) {
+            query.put("SchemaVersion", request.schemaVersion);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DescribeAuditLogSchema"),
+            new TeaPair("version", "2014-08-15"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DescribeAuditLogSchemaResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Reads the current schema for the same instance and identity before constructing a query. The readability of a field does not imply that it can be filtered, sorted, grouped, or aggregated. Refer to the specific capabilities of each column and the Max* limits. Re-read the schema when the version changes instead of fixing an old schemaVersion. NodeId applies only to QueryAuditLogs and AggregateAuditLogs, attributing based on the current node topology without tracing historical ownership.</p>
+     * <h3>Request example</h3>
+     * <p>The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Action&quot;: &quot;DescribeAuditLogSchema&quot;,
+     *   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+     *   &quot;DBInstanceId&quot;: &quot;rm-example&quot;
+     * }
+     * </code></pre>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries SQL asset fields and capability limits.</p>
+     * 
+     * @param request DescribeAuditLogSchemaRequest
+     * @return DescribeAuditLogSchemaResponse
+     */
+    public DescribeAuditLogSchemaResponse describeAuditLogSchema(DescribeAuditLogSchemaRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.describeAuditLogSchemaWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>The effective region is determined by the host of the region-specific RDS endpoint. A RegionId parameter with the same name in the query cannot override the host. The SDK must select the endpoint that corresponds to the region of the instance. This operation reads the most recent fully sealed sample and does not trigger a new scan. When the status is PENDING, the capacity and time are unknown and must not be displayed as 0. When the status is STALE, the old value is retained and marked as delayed. StorageBytes and BillableStorageBytes are measured in bytes. Time fields are measured in UNIX seconds. When Billable is false, the billable usage can be an actual 0. The usage is not the billing amount.</p>
+     * <h3>Request example</h3>
+     * <p>The following is a desensitized request structure, not an actual API response. Replace the instance ID, template ID, and time window.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Action&quot;: &quot;DescribeAuditStorageUsage&quot;,
+     *   &quot;DBInstanceId&quot;: &quot;rm-example&quot;
+     * }
+     * </code></pre>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the storage usage of SQL assets.</p>
+     * 
+     * @param request DescribeAuditStorageUsageRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DescribeAuditStorageUsageResponse
+     */
+    public DescribeAuditStorageUsageResponse describeAuditStorageUsageWithOptions(DescribeAuditStorageUsageRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.DBInstanceId)) {
+            query.put("DBInstanceId", request.DBInstanceId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DescribeAuditStorageUsage"),
+            new TeaPair("version", "2014-08-15"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DescribeAuditStorageUsageResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>The effective region is determined by the host of the region-specific RDS endpoint. A RegionId parameter with the same name in the query cannot override the host. The SDK must select the endpoint that corresponds to the region of the instance. This operation reads the most recent fully sealed sample and does not trigger a new scan. When the status is PENDING, the capacity and time are unknown and must not be displayed as 0. When the status is STALE, the old value is retained and marked as delayed. StorageBytes and BillableStorageBytes are measured in bytes. Time fields are measured in UNIX seconds. When Billable is false, the billable usage can be an actual 0. The usage is not the billing amount.</p>
+     * <h3>Request example</h3>
+     * <p>The following is a desensitized request structure, not an actual API response. Replace the instance ID, template ID, and time window.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Action&quot;: &quot;DescribeAuditStorageUsage&quot;,
+     *   &quot;DBInstanceId&quot;: &quot;rm-example&quot;
+     * }
+     * </code></pre>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the storage usage of SQL assets.</p>
+     * 
+     * @param request DescribeAuditStorageUsageRequest
+     * @return DescribeAuditStorageUsageResponse
+     */
+    public DescribeAuditStorageUsageResponse describeAuditStorageUsage(DescribeAuditStorageUsageRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.describeAuditStorageUsageWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <h3>Applicable engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
@@ -16472,6 +17038,84 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>If DBInstanceNames is not specified, the discovery mode for the account and region is used. By default, ACTIVE instances are filtered, and pagination is based on MaxResults and NextToken. In the specified instance mode, up to 100 instances can be queried at a time. PageCount and status counts reflect the results of the current page or the current specified set. The discovery mode does not provide the account-wide TotalCount. Pagination is a dynamic list and does not guarantee a point-in-time snapshot. Changing the query conditions clears the cursor. The ErrorCode for each item must not be ignored.</p>
+     * <h3>Request example</h3>
+     * <p>The following is a desensitized request structure, not an actual call response. Replace the instance ID, template ID, and time window.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Action&quot;: &quot;DescribeIntelligentAuditConfigs&quot;
+     * }
+     * </code></pre>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the SQL asset configurations of instances.</p>
+     * 
+     * @param request DescribeIntelligentAuditConfigsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DescribeIntelligentAuditConfigsResponse
+     */
+    public DescribeIntelligentAuditConfigsResponse describeIntelligentAuditConfigsWithOptions(DescribeIntelligentAuditConfigsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.auditStatus)) {
+            query.put("AuditStatus", request.auditStatus);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.DBInstanceNames)) {
+            query.put("DBInstanceNames", request.DBInstanceNames);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("MaxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("NextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DescribeIntelligentAuditConfigs"),
+            new TeaPair("version", "2014-08-15"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DescribeIntelligentAuditConfigsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>If DBInstanceNames is not specified, the discovery mode for the account and region is used. By default, ACTIVE instances are filtered, and pagination is based on MaxResults and NextToken. In the specified instance mode, up to 100 instances can be queried at a time. PageCount and status counts reflect the results of the current page or the current specified set. The discovery mode does not provide the account-wide TotalCount. Pagination is a dynamic list and does not guarantee a point-in-time snapshot. Changing the query conditions clears the cursor. The ErrorCode for each item must not be ignored.</p>
+     * <h3>Request example</h3>
+     * <p>The following is a desensitized request structure, not an actual call response. Replace the instance ID, template ID, and time window.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Action&quot;: &quot;DescribeIntelligentAuditConfigs&quot;
+     * }
+     * </code></pre>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the SQL asset configurations of instances.</p>
+     * 
+     * @param request DescribeIntelligentAuditConfigsRequest
+     * @return DescribeIntelligentAuditConfigsResponse
+     */
+    public DescribeIntelligentAuditConfigsResponse describeIntelligentAuditConfigs(DescribeIntelligentAuditConfigsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.describeIntelligentAuditConfigsWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
@@ -20652,6 +21296,212 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>Obtain the complete TemplateId from the current instance list. IncludeSQL and IncludeAnomalyEvidence default to false. Request sensitive information only on demand. The 7-day metrics and fact coverage are explained separately. Legacy cumulative, 30-day, and percentile fields may not be returned, and missing values are not padded with zeros. ProfileStatus and ProfileTaskId are used to read back profiling tasks. A profile is not an execution plan or verified business semantics. Dynamic profile container members may be returned as JSON strings.</p>
+     * <h3>Request example</h3>
+     * <p>The following is a desensitized request shape, not an actual call receipt. Replace the instance, template ID, and time window.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Action&quot;: &quot;DescribeSQLCatalogTemplate&quot;,
+     *   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+     *   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+     *   &quot;TemplateId&quot;: &quot;t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;
+     * }
+     * </code></pre>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the details of an SQL asset template.</p>
+     * 
+     * @param request DescribeSQLCatalogTemplateRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DescribeSQLCatalogTemplateResponse
+     */
+    public DescribeSQLCatalogTemplateResponse describeSQLCatalogTemplateWithOptions(DescribeSQLCatalogTemplateRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.DBInstanceId)) {
+            query.put("DBInstanceId", request.DBInstanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.includeAnomalyEvidence)) {
+            query.put("IncludeAnomalyEvidence", request.includeAnomalyEvidence);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.includeSQL)) {
+            query.put("IncludeSQL", request.includeSQL);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.templateId)) {
+            query.put("TemplateId", request.templateId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DescribeSQLCatalogTemplate"),
+            new TeaPair("version", "2014-08-15"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DescribeSQLCatalogTemplateResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Obtain the complete TemplateId from the current instance list. IncludeSQL and IncludeAnomalyEvidence default to false. Request sensitive information only on demand. The 7-day metrics and fact coverage are explained separately. Legacy cumulative, 30-day, and percentile fields may not be returned, and missing values are not padded with zeros. ProfileStatus and ProfileTaskId are used to read back profiling tasks. A profile is not an execution plan or verified business semantics. Dynamic profile container members may be returned as JSON strings.</p>
+     * <h3>Request example</h3>
+     * <p>The following is a desensitized request shape, not an actual call receipt. Replace the instance, template ID, and time window.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Action&quot;: &quot;DescribeSQLCatalogTemplate&quot;,
+     *   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+     *   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+     *   &quot;TemplateId&quot;: &quot;t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;
+     * }
+     * </code></pre>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the details of an SQL asset template.</p>
+     * 
+     * @param request DescribeSQLCatalogTemplateRequest
+     * @return DescribeSQLCatalogTemplateResponse
+     */
+    public DescribeSQLCatalogTemplateResponse describeSQLCatalogTemplate(DescribeSQLCatalogTemplateRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.describeSQLCatalogTemplateWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>In normal mode, this operation returns catalog facts for the current 7 calendar days, with a default page size of 100 and a maximum of 500. The results are interpreted based on generation and watermark. If the NextToken becomes invalid, the query restarts from the first page. When WindowAnalysis is set to true, a specified positive time window of up to 7 days is used, MaxResults ranges from 1 to 10, and NextToken, SQLType, SortOrder, and TableKeyword are prohibited. The WindowMetrics in this mode differ from the 7-day fields. Window trends select a fixed top 5 with up to 1,000 data points. In normal mode, trends are based on existing calendar day facts, and uncovered periods cannot be padded with zeros. The SQL text is not returned by default. For details, call DescribeSQLCatalogTemplate as needed.</p>
+     * <h3>Request example</h3>
+     * <p>The following is a desensitized request shape, not an actual call receipt. Replace the instance ID, template ID, and time window.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Action&quot;: &quot;DescribeSQLCatalogTemplates&quot;,
+     *   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+     *   &quot;DBInstanceId&quot;: &quot;rm-example&quot;
+     * }
+     * </code></pre>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries SQL asset templates.</p>
+     * 
+     * @param request DescribeSQLCatalogTemplatesRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DescribeSQLCatalogTemplatesResponse
+     */
+    public DescribeSQLCatalogTemplatesResponse describeSQLCatalogTemplatesWithOptions(DescribeSQLCatalogTemplatesRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.DBInstanceId)) {
+            query.put("DBInstanceId", request.DBInstanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.databaseName)) {
+            query.put("DatabaseName", request.databaseName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.endTime)) {
+            query.put("EndTime", request.endTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.includeSQL)) {
+            query.put("IncludeSQL", request.includeSQL);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.includeTrend)) {
+            query.put("IncludeTrend", request.includeTrend);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("MaxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("NextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.SQLType)) {
+            query.put("SQLType", request.SQLType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sortBy)) {
+            query.put("SortBy", request.sortBy);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sortOrder)) {
+            query.put("SortOrder", request.sortOrder);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.startTime)) {
+            query.put("StartTime", request.startTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tableKeyword)) {
+            query.put("TableKeyword", request.tableKeyword);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.timeBucketInterval)) {
+            query.put("TimeBucketInterval", request.timeBucketInterval);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.windowAnalysis)) {
+            query.put("WindowAnalysis", request.windowAnalysis);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DescribeSQLCatalogTemplates"),
+            new TeaPair("version", "2014-08-15"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DescribeSQLCatalogTemplatesResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>In normal mode, this operation returns catalog facts for the current 7 calendar days, with a default page size of 100 and a maximum of 500. The results are interpreted based on generation and watermark. If the NextToken becomes invalid, the query restarts from the first page. When WindowAnalysis is set to true, a specified positive time window of up to 7 days is used, MaxResults ranges from 1 to 10, and NextToken, SQLType, SortOrder, and TableKeyword are prohibited. The WindowMetrics in this mode differ from the 7-day fields. Window trends select a fixed top 5 with up to 1,000 data points. In normal mode, trends are based on existing calendar day facts, and uncovered periods cannot be padded with zeros. The SQL text is not returned by default. For details, call DescribeSQLCatalogTemplate as needed.</p>
+     * <h3>Request example</h3>
+     * <p>The following is a desensitized request shape, not an actual call receipt. Replace the instance ID, template ID, and time window.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Action&quot;: &quot;DescribeSQLCatalogTemplates&quot;,
+     *   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+     *   &quot;DBInstanceId&quot;: &quot;rm-example&quot;
+     * }
+     * </code></pre>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries SQL asset templates.</p>
+     * 
+     * @param request DescribeSQLCatalogTemplatesRequest
+     * @return DescribeSQLCatalogTemplatesResponse
+     */
+    public DescribeSQLCatalogTemplatesResponse describeSQLCatalogTemplates(DescribeSQLCatalogTemplatesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.describeSQLCatalogTemplatesWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>This API operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the <a href="https://help.aliyun.com/document_detail/2778837.html">DescribeSqlLogConfig</a> operation instead.</p>
      * 
      * <b>summary</b> : 
@@ -22958,6 +23808,96 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public EvaluateLocalExtendDiskResponse evaluateLocalExtendDisk(EvaluateLocalExtendDiskRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.evaluateLocalExtendDiskWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Submit 1 to 100 templates of the current instance at a time. If Force is set to false and a profile already exists, the system directly returns READY. Otherwise, an asynchronous task is created. Read the Status and TaskId of each item in Tasks[], and then call DescribeSQLCatalogTemplate to retrieve ProfileStatus, ProfileTaskId, and ProfileVersion. The TaskId of a profile task cannot be used in DescribeTaskInfo. If a task fails or the response is uncertain, check the details first instead of blindly creating a new task. AI profiles serve as analytical materials and do not indicate that the SQL statements have been optimized or that changes can be directly applied.</p>
+     * <h3>Request example</h3>
+     * <p>The following is a redacted request structure, not an actual API response. Replace the instance ID, template IDs, and time window.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Action&quot;: &quot;GenerateSQLCatalogProfiles&quot;,
+     *   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+     *   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+     *   &quot;TemplateIds&quot;: [
+     *     &quot;t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;
+     *   ]
+     * }
+     * </code></pre>
+     * 
+     * <b>summary</b> : 
+     * <p>Generates SQL asset template profiles.</p>
+     * 
+     * @param tmpReq GenerateSQLCatalogProfilesRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GenerateSQLCatalogProfilesResponse
+     */
+    public GenerateSQLCatalogProfilesResponse generateSQLCatalogProfilesWithOptions(GenerateSQLCatalogProfilesRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        GenerateSQLCatalogProfilesShrinkRequest request = new GenerateSQLCatalogProfilesShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.templateIds)) {
+            request.templateIdsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.templateIds, "TemplateIds", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.DBInstanceId)) {
+            query.put("DBInstanceId", request.DBInstanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.force)) {
+            query.put("Force", request.force);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.templateIdsShrink)) {
+            query.put("TemplateIds", request.templateIdsShrink);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GenerateSQLCatalogProfiles"),
+            new TeaPair("version", "2014-08-15"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GenerateSQLCatalogProfilesResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Submit 1 to 100 templates of the current instance at a time. If Force is set to false and a profile already exists, the system directly returns READY. Otherwise, an asynchronous task is created. Read the Status and TaskId of each item in Tasks[], and then call DescribeSQLCatalogTemplate to retrieve ProfileStatus, ProfileTaskId, and ProfileVersion. The TaskId of a profile task cannot be used in DescribeTaskInfo. If a task fails or the response is uncertain, check the details first instead of blindly creating a new task. AI profiles serve as analytical materials and do not indicate that the SQL statements have been optimized or that changes can be directly applied.</p>
+     * <h3>Request example</h3>
+     * <p>The following is a redacted request structure, not an actual API response. Replace the instance ID, template IDs, and time window.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Action&quot;: &quot;GenerateSQLCatalogProfiles&quot;,
+     *   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+     *   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+     *   &quot;TemplateIds&quot;: [
+     *     &quot;t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;
+     *   ]
+     * }
+     * </code></pre>
+     * 
+     * <b>summary</b> : 
+     * <p>Generates SQL asset template profiles.</p>
+     * 
+     * @param request GenerateSQLCatalogProfilesRequest
+     * @return GenerateSQLCatalogProfilesResponse
+     */
+    public GenerateSQLCatalogProfilesResponse generateSQLCatalogProfiles(GenerateSQLCatalogProfilesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.generateSQLCatalogProfilesWithOptions(request, runtime);
     }
 
     /**
@@ -29890,6 +30830,88 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>Changes to the switch and retention period are asynchronous operations. Returning a TaskId or PENDING status only indicates that the request is accepted. Use the existing DescribeTaskInfo operation to poll the task status, and then call DescribeIntelligentAuditConfigs to read the configuration. If the retention period is omitted, the current value is retained. The default value for the first time is 7 days. Data disposal after disabling is subject to the actual product policies, and immediate deletion of all data is not guaranteed. Before use, confirm the billing method for SQL assets. Capacity usage is not the billed amount.</p>
+     * <h3>Request example</h3>
+     * <p>The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Action&quot;: &quot;ModifyIntelligentAudit&quot;,
+     *   &quot;DBInstanceName&quot;: &quot;rm-example&quot;,
+     *   &quot;AuditSwitch&quot;: &quot;enable&quot;
+     * }
+     * </code></pre>
+     * 
+     * <b>summary</b> : 
+     * <p>Modifies the SQL asset configuration of an instance.</p>
+     * 
+     * @param request ModifyIntelligentAuditRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ModifyIntelligentAuditResponse
+     */
+    public ModifyIntelligentAuditResponse modifyIntelligentAuditWithOptions(ModifyIntelligentAuditRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.auditRetentionDays)) {
+            query.put("AuditRetentionDays", request.auditRetentionDays);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.auditSwitch)) {
+            query.put("AuditSwitch", request.auditSwitch);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.DBInstanceName)) {
+            query.put("DBInstanceName", request.DBInstanceName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.keepOldAudit)) {
+            query.put("KeepOldAudit", request.keepOldAudit);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ModifyIntelligentAudit"),
+            new TeaPair("version", "2014-08-15"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ModifyIntelligentAuditResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Changes to the switch and retention period are asynchronous operations. Returning a TaskId or PENDING status only indicates that the request is accepted. Use the existing DescribeTaskInfo operation to poll the task status, and then call DescribeIntelligentAuditConfigs to read the configuration. If the retention period is omitted, the current value is retained. The default value for the first time is 7 days. Data disposal after disabling is subject to the actual product policies, and immediate deletion of all data is not guaranteed. Before use, confirm the billing method for SQL assets. Capacity usage is not the billed amount.</p>
+     * <h3>Request example</h3>
+     * <p>The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Action&quot;: &quot;ModifyIntelligentAudit&quot;,
+     *   &quot;DBInstanceName&quot;: &quot;rm-example&quot;,
+     *   &quot;AuditSwitch&quot;: &quot;enable&quot;
+     * }
+     * </code></pre>
+     * 
+     * <b>summary</b> : 
+     * <p>Modifies the SQL asset configuration of an instance.</p>
+     * 
+     * @param request ModifyIntelligentAuditRequest
+     * @return ModifyIntelligentAuditResponse
+     */
+    public ModifyIntelligentAuditResponse modifyIntelligentAudit(ModifyIntelligentAuditRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.modifyIntelligentAuditWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
      * <li>Before you invoke this operation, make sure that the Cloud Hardware Security Module (CloudHSM) column encryption feature is enabled in the DAS Security Center.</li>
@@ -31760,6 +32782,110 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>You must specify TemplateId, ManualProfile, Tags, and ExpectedProfileVersion. Set ManualProfile to {} to clear the manual profile, and set Tags to [] to clear tags. You can specify up to 20 tags. Each tag must be 1 to 64 UTF-8 bytes in length. The manual profile can be up to 16,384 UTF-8 bytes in length. Use the most recently read non-negative version. If a conflict occurs, read the details first. A READY status indicates that the task is complete, whereas PROCESSING indicates that you must read the result back. Do not consider the modification complete simply because a TaskId is returned. Do not blindly overwrite modifications made by others with a new version.</p>
+     * <h3>Request example</h3>
+     * <p>The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Action&quot;: &quot;ModifySQLCatalogProfile&quot;,
+     *   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+     *   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+     *   &quot;TemplateId&quot;: &quot;t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;,
+     *   &quot;ManualProfile&quot;: {},
+     *   &quot;Tags&quot;: [],
+     *   &quot;ExpectedProfileVersion&quot;: 1
+     * }
+     * </code></pre>
+     * 
+     * <b>summary</b> : 
+     * <p>Modifies the profile and tags of an SQL asset template.</p>
+     * 
+     * @param tmpReq ModifySQLCatalogProfileRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ModifySQLCatalogProfileResponse
+     */
+    public ModifySQLCatalogProfileResponse modifySQLCatalogProfileWithOptions(ModifySQLCatalogProfileRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        ModifySQLCatalogProfileShrinkRequest request = new ModifySQLCatalogProfileShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.manualProfile)) {
+            request.manualProfileShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.manualProfile, "ManualProfile", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.tags)) {
+            request.tagsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.tags, "Tags", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.DBInstanceId)) {
+            query.put("DBInstanceId", request.DBInstanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.expectedProfileVersion)) {
+            query.put("ExpectedProfileVersion", request.expectedProfileVersion);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.manualProfileShrink)) {
+            query.put("ManualProfile", request.manualProfileShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tagsShrink)) {
+            query.put("Tags", request.tagsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.templateId)) {
+            query.put("TemplateId", request.templateId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ModifySQLCatalogProfile"),
+            new TeaPair("version", "2014-08-15"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ModifySQLCatalogProfileResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>You must specify TemplateId, ManualProfile, Tags, and ExpectedProfileVersion. Set ManualProfile to {} to clear the manual profile, and set Tags to [] to clear tags. You can specify up to 20 tags. Each tag must be 1 to 64 UTF-8 bytes in length. The manual profile can be up to 16,384 UTF-8 bytes in length. Use the most recently read non-negative version. If a conflict occurs, read the details first. A READY status indicates that the task is complete, whereas PROCESSING indicates that you must read the result back. Do not consider the modification complete simply because a TaskId is returned. Do not blindly overwrite modifications made by others with a new version.</p>
+     * <h3>Request example</h3>
+     * <p>The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Action&quot;: &quot;ModifySQLCatalogProfile&quot;,
+     *   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+     *   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+     *   &quot;TemplateId&quot;: &quot;t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;,
+     *   &quot;ManualProfile&quot;: {},
+     *   &quot;Tags&quot;: [],
+     *   &quot;ExpectedProfileVersion&quot;: 1
+     * }
+     * </code></pre>
+     * 
+     * <b>summary</b> : 
+     * <p>Modifies the profile and tags of an SQL asset template.</p>
+     * 
+     * @param request ModifySQLCatalogProfileRequest
+     * @return ModifySQLCatalogProfileResponse
+     */
+    public ModifySQLCatalogProfileResponse modifySQLCatalogProfile(ModifySQLCatalogProfileRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.modifySQLCatalogProfileWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>This operation is deprecated. You can still call this operation, but Alibaba Cloud no longer maintains it. Use the <a href="https://help.aliyun.com/document_detail/2778835.html">ModifySqlLogConfig</a> operation instead.</p>
      * 
      * <b>summary</b> : 
@@ -32554,6 +33680,130 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public PurgeDBInstanceLogResponse purgeDBInstanceLog(PurgeDBInstanceLogRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.purgeDBInstanceLogWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>The time window is [StartTime, EndTime) with a time zone, and the end time is exclusive. Fields, Filter, and OrderBy are serialized as complete JSON values. Filter supports single conditions or one-level logical scalar sub-conditions, but does not support arbitrary recursive expressions. Records are dynamic objects whose types are interpreted by Columns. NextToken is bound to a fixed snapshot and the original conditions, and pagination only changes the token. NodeId is the current customer-facing RN node of the MySQL cluster, and historical ownership is not traced. The scan budget is independent of the result size; MaxResults or LIMIT does not indicate a small scan size.</p>
+     * <h3>Request example</h3>
+     * <p>The following is a redacted request structure, not an actual call response. Replace the instance ID, template ID, and time window.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Action&quot;: &quot;QueryAuditLogs&quot;,
+     *   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+     *   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+     *   &quot;StartTime&quot;: &quot;2026-12-01T00:00:00Z&quot;,
+     *   &quot;EndTime&quot;: &quot;2026-12-01T01:00:00Z&quot;
+     * }
+     * </code></pre>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the details of SQL assets.</p>
+     * 
+     * @param tmpReq QueryAuditLogsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return QueryAuditLogsResponse
+     */
+    public QueryAuditLogsResponse queryAuditLogsWithOptions(QueryAuditLogsRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        QueryAuditLogsShrinkRequest request = new QueryAuditLogsShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.fields)) {
+            request.fieldsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.fields, "Fields", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.filter)) {
+            request.filterShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.filter, "Filter", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.orderBy)) {
+            request.orderByShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.orderBy, "OrderBy", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.DBInstanceId)) {
+            query.put("DBInstanceId", request.DBInstanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
+            query.put("DryRun", request.dryRun);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.endTime)) {
+            query.put("EndTime", request.endTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.fieldsShrink)) {
+            query.put("Fields", request.fieldsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.filterShrink)) {
+            query.put("Filter", request.filterShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("MaxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("NextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nodeId)) {
+            query.put("NodeId", request.nodeId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.orderByShrink)) {
+            query.put("OrderBy", request.orderByShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.startTime)) {
+            query.put("StartTime", request.startTime);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "QueryAuditLogs"),
+            new TeaPair("version", "2014-08-15"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new QueryAuditLogsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>The time window is [StartTime, EndTime) with a time zone, and the end time is exclusive. Fields, Filter, and OrderBy are serialized as complete JSON values. Filter supports single conditions or one-level logical scalar sub-conditions, but does not support arbitrary recursive expressions. Records are dynamic objects whose types are interpreted by Columns. NextToken is bound to a fixed snapshot and the original conditions, and pagination only changes the token. NodeId is the current customer-facing RN node of the MySQL cluster, and historical ownership is not traced. The scan budget is independent of the result size; MaxResults or LIMIT does not indicate a small scan size.</p>
+     * <h3>Request example</h3>
+     * <p>The following is a redacted request structure, not an actual call response. Replace the instance ID, template ID, and time window.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Action&quot;: &quot;QueryAuditLogs&quot;,
+     *   &quot;RegionId&quot;: &quot;cn-beijing&quot;,
+     *   &quot;DBInstanceId&quot;: &quot;rm-example&quot;,
+     *   &quot;StartTime&quot;: &quot;2026-12-01T00:00:00Z&quot;,
+     *   &quot;EndTime&quot;: &quot;2026-12-01T01:00:00Z&quot;
+     * }
+     * </code></pre>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the details of SQL assets.</p>
+     * 
+     * @param request QueryAuditLogsRequest
+     * @return QueryAuditLogsResponse
+     */
+    public QueryAuditLogsResponse queryAuditLogs(QueryAuditLogsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.queryAuditLogsWithOptions(request, runtime);
     }
 
     /**
