@@ -14,13 +14,13 @@ public class GetAgentFilePreviewResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The business result of previewing the agent text file.</p>
+     * <p>The business result of previewing the text file of the agent.</p>
      */
     @NameInMap("data")
     public GetAgentFilePreviewResponseBodyData data;
 
     /**
-     * <p>The HTTP status code returned for the operation.</p>
+     * <p>The HTTP status code returned by the operation.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -119,7 +119,7 @@ public class GetAgentFilePreviewResponseBody extends TeaModel {
         public String content;
 
         /**
-         * <p>The path of the entry in the selected file space. A directory path ends with a forward slash (/).</p>
+         * <p>The path of the entry in the selected file space. Directory paths end with a forward slash (/).</p>
          * 
          * <strong>example:</strong>
          * <p>/data/notes.txt</p>

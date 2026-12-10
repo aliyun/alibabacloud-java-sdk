@@ -8,7 +8,7 @@ public class CreateAgentFileDownloadHeaders extends TeaModel {
     public java.util.Map<String, String> commonHeaders;
 
     /**
-     * <p>The idempotency key for the operation. When retrying a timed-out request, reuse the original key and parameters.</p>
+     * <p>The idempotency key for the operation. To retry a timed-out request, reuse the original key and parameters.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

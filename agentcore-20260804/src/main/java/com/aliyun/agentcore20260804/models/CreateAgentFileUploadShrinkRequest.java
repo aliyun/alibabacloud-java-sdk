@@ -5,14 +5,14 @@ import com.aliyun.tea.*;
 
 public class CreateAgentFileUploadShrinkRequest extends TeaModel {
     /**
-     * <p>The request parameters for initiating an agent file upload.</p>
+     * <p>The request parameters for the agent file upload request.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("body")
     public String bodyShrink;
 
     /**
-     * <p>The optional service endpoint ID. If omitted, the workspace of the current agent is selected. If provided, the file space of the specified endpoint is selected.</p>
+     * <p>The optional service endpoint ID. If omitted, the workspace of the current agent is selected. If specified, the file space of the endpoint is selected.</p>
      * 
      * <strong>example:</strong>
      * <p>se-example</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetAgentFilePreviewRequest extends TeaModel {
     /**
-     * <p>The path of the entry in the selected file space. A directory path ends with a forward slash (/).</p>
+     * <p>The path of the entry in the selected file space. Directory paths end with a forward slash (/).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

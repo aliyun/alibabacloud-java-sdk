@@ -47,7 +47,7 @@ public class CreateAgentFileDownloadResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call is successful.</p>
+     * <p>Indicates whether the call was successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -192,7 +192,7 @@ public class CreateAgentFileDownloadResponseBody extends TeaModel {
         public CreateAgentFileDownloadResponseBodyDataDownload download;
 
         /**
-         * <p>The download mode. DIRECT indicates that the address is directly returned for a single file. TASK indicates a packaged download.</p>
+         * <p>The download mode. DIRECT indicates that the download URL is returned directly for a single file. TASK indicates that an archive task is returned for packaged downloads.</p>
          * 
          * <strong>example:</strong>
          * <p>DIRECT</p>

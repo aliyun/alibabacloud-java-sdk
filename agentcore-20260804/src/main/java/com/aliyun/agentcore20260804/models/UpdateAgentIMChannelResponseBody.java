@@ -29,7 +29,7 @@ public class UpdateAgentIMChannelResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The message about the request processing result.</p>
+     * <p>The message indicating the request processing result.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -143,7 +143,7 @@ public class UpdateAgentIMChannelResponseBody extends TeaModel {
 
     public static class UpdateAgentIMChannelResponseBodyDataCredentialSummary extends TeaModel {
         /**
-         * <p>The list of configured secret field names. Secret values are not included.</p>
+         * <p>The list of configured secret field names, excluding secret values.</p>
          */
         @NameInMap("configuredSecretFields")
         public java.util.List<String> configuredSecretFields;
@@ -188,18 +188,25 @@ public class UpdateAgentIMChannelResponseBody extends TeaModel {
         public String agentId;
 
         /**
+         * <p>The protocol configured for the channel in AppFlow. The value is null if no connection flow is configured.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>OPENAI_CHAT_COMPLETIONS</p>
+         * 
+         * <strong>if can be null:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("appliedProtocolType")
+        public String appliedProtocolType;
+
+        /**
          * <p>The channel behavior configuration.</p>
          */
         @NameInMap("channelConfig")
         public UpdateAgentIMChannelResponseBodyDataChannelConfig channelConfig;
 
         /**
-         * <p>The IM channel type. Valid values:</p>
-         * <ul>
-         * <li>DINGTALK: DingTalk</li>
-         * <li>FEISHU: Lark</li>
-         * <li>WECOM: WeCom</li>
-         * </ul>
+         * <p>The IM channel type. Valid values: DINGTALK (DingTalk), FEISHU (Lark), and WECOM (WeCom).</p>
          * 
          * <strong>example:</strong>
          * <p>DINGTALK</p>
@@ -229,7 +236,7 @@ public class UpdateAgentIMChannelResponseBody extends TeaModel {
         public Boolean enabled;
 
         /**
-         * <p>The public network access URL of the attached ServiceEndpoint.</p>
+         * <p>The public network access address of the attached ServiceEndpoint.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://agent.example.com">https://agent.example.com</a></p>
@@ -247,7 +254,7 @@ public class UpdateAgentIMChannelResponseBody extends TeaModel {
         public String imChannelId;
 
         /**
-         * <p>The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public IP address.</p>
+         * <p>The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public address.</p>
          * 
          * <strong>example:</strong>
          * <p>se-1</p>
@@ -256,15 +263,7 @@ public class UpdateAgentIMChannelResponseBody extends TeaModel {
         public String serviceEndpointId;
 
         /**
-         * <p>The IM channel status. Valid values:</p>
-         * <ul>
-         * <li>CREATING: Creating</li>
-         * <li>READY: Ready</li>
-         * <li>UPDATING: Updating</li>
-         * <li>FAILED: Failed</li>
-         * <li>DELETING: Deleting</li>
-         * <li>DELETE_FAILED: Deletion failed</li>
-         * </ul>
+         * <p>The IM channel status. Valid values: CREATING (Creating), READY (Ready), UPDATING (Updating), FAILED (Failed), DELETING (Deleting), and DELETE_FAILED (Delete failed).</p>
          * 
          * <strong>example:</strong>
          * <p>READY</p>
@@ -310,6 +309,14 @@ public class UpdateAgentIMChannelResponseBody extends TeaModel {
         }
         public String getAgentId() {
             return this.agentId;
+        }
+
+        public UpdateAgentIMChannelResponseBodyData setAppliedProtocolType(String appliedProtocolType) {
+            this.appliedProtocolType = appliedProtocolType;
+            return this;
+        }
+        public String getAppliedProtocolType() {
+            return this.appliedProtocolType;
         }
 
         public UpdateAgentIMChannelResponseBodyData setChannelConfig(UpdateAgentIMChannelResponseBodyDataChannelConfig channelConfig) {

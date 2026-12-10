@@ -94,7 +94,7 @@ public class CreateAgentIMChannelRequest extends TeaModel {
         public String channelType;
 
         /**
-         * <p>The channel credential. All fields must be provided and their values must be non-empty strings. DingTalk uses clientID and clientSecret, Lark uses appId and appSecret, and WeCom uses botId and secret.</p>
+         * <p>The channel credentials. You must pass all credential fields and ensure that the field values are non-empty strings. For DingTalk, use clientID and clientSecret. For Lark, use appId and appSecret. For WeCom, use botId and secret.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("credential")
@@ -107,7 +107,16 @@ public class CreateAgentIMChannelRequest extends TeaModel {
         public Boolean enabled;
 
         /**
-         * <p>The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public address.</p>
+         * <p>Optional. For high-code agents, you can specify the protocol supported by the selected service endpoint. If you do not specify this parameter, the system automatically selects a protocol. If both protocols are supported, AG-UI is preferred.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>OPENAI_CHAT_COMPLETIONS</p>
+         */
+        @NameInMap("protocolType")
+        public String protocolType;
+
+        /**
+         * <p>The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public address.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -151,6 +160,14 @@ public class CreateAgentIMChannelRequest extends TeaModel {
         }
         public Boolean getEnabled() {
             return this.enabled;
+        }
+
+        public CreateAgentIMChannelRequestBody setProtocolType(String protocolType) {
+            this.protocolType = protocolType;
+            return this;
+        }
+        public String getProtocolType() {
+            return this.protocolType;
         }
 
         public CreateAgentIMChannelRequestBody setServiceEndpointId(String serviceEndpointId) {

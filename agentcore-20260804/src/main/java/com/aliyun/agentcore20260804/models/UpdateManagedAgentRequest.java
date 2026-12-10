@@ -11,7 +11,7 @@ public class UpdateManagedAgentRequest extends TeaModel {
     public UpdateManagedAgentRequestBody body;
 
     /**
-     * <p>The reserved query parameter. The backend does not currently provide idempotency guarantees for deduplication or result recovery based on this token.</p>
+     * <p>The reserved query parameter. The backend currently does not provide idempotency guarantees, such as deduplication or returning the original processing result, based on this token.</p>
      * 
      * <strong>example:</strong>
      * <p>client-token-1</p>
@@ -42,7 +42,7 @@ public class UpdateManagedAgentRequest extends TeaModel {
 
     public static class UpdateManagedAgentRequestBodyAgenticFsMounts extends TeaModel {
         /**
-         * <p>The absolute mount path within the container, such as /data/train. Mount targets must not be duplicated or form parent-child overrides, and must avoid platform reserved directories.</p>
+         * <p>The absolute mount path within the container, such as /data/train. Mount targets must not be duplicated or form parent-child overrides, and must avoid platform-reserved directories.</p>
          * 
          * <strong>example:</strong>
          * <p>/mnt/agenticfs/data</p>
@@ -51,7 +51,7 @@ public class UpdateManagedAgentRequest extends TeaModel {
         public String mountPath;
 
         /**
-         * <p>An existing non-empty relative directory under the AccessPoint. Required and validated by the backend for each mount item. Root directories, absolute paths, or parent directory segments are not allowed.</p>
+         * <p>The existing non-empty relative directory under the AccessPoint. Required and validated by the backend for each mount item. Root directories, absolute paths, or parent directory segments are not allowed.</p>
          * 
          * <strong>example:</strong>
          * <p>workspace/data</p>
@@ -60,7 +60,7 @@ public class UpdateManagedAgentRequest extends TeaModel {
         public String path;
 
         /**
-         * <p>Specifies whether to mount as read-only. The default value is false if omitted. This is not a RAM role read-only policy.</p>
+         * <p>Specifies whether the mount is read-only. The default value is false if omitted. This is not a RAM role read-only policy.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -69,7 +69,7 @@ public class UpdateManagedAgentRequest extends TeaModel {
         public Boolean readOnly;
 
         /**
-         * <p>The AccessPoint domain name. Required and validated by the backend for each mount item. It does not contain a protocol, port, or path, and uses the DomainName from the NAS ListAccessPoints response.</p>
+         * <p>The AccessPoint domain name. Required and validated by the backend for each mount item. It does not contain a protocol, port, or path. Use the DomainName from the NAS ListAccessPoints response.</p>
          * 
          * <strong>example:</strong>
          * <p>ap-0123456789abcdef0.0123456789-vlm36.cn-hangzhou.nas.aliyuncs.com</p>
@@ -127,7 +127,7 @@ public class UpdateManagedAgentRequest extends TeaModel {
         public String resourceId;
 
         /**
-         * <p>Required and validated by the backend for each binding item. Only KNOWLEDGE_BASE (knowledge base) or DATA_CONNECTOR (data connector) is accepted. Case-sensitive. Null or blank values are not accepted.</p>
+         * <p>Required and validated by the backend for each binding item. Only KNOWLEDGE_BASE or DATA_CONNECTOR is accepted. Case-sensitive. Null or blank values are not accepted.</p>
          * 
          * <strong>example:</strong>
          * <p>KNOWLEDGE_BASE</p>
@@ -160,7 +160,7 @@ public class UpdateManagedAgentRequest extends TeaModel {
 
     public static class UpdateManagedAgentRequestBodyContextConfiguration extends TeaModel {
         /**
-         * <p>An optional array. Null or null items are not accepted. Each item only allows type and resourceId. The combination of the same type and normalized resource ID must not be duplicated. Omitting this field during creation indicates no selection. Omitting it during an update retains the original selection, and a non-empty array entirely replaces it. An empty array can only clear the selections when the merged enabled is false. To disable and clear, pass enabled:false and bindings:[] simultaneously. Explicitly submitted non-empty selections validate resource ownership and readiness status, including selections saved when disabled.</p>
+         * <p>The optional array. Null or null items are not accepted. Each item only allows type and resourceId. The combination of the same type and normalized resource ID must not be duplicated. Omitting this field during creation indicates no selection. Omitting it during an update retains the original selection, and a non-empty array entirely replaces it. An empty array can only be cleared when the merged enabled is false. To disable and clear, pass enabled:false and bindings:[] simultaneously. Explicitly submitted non-empty selections validate resource ownership and readiness status, including selections saved when disabled.</p>
          * 
          * <strong>if can be null:</strong>
          * <p>false</p>
@@ -169,7 +169,7 @@ public class UpdateManagedAgentRequest extends TeaModel {
         public java.util.List<UpdateManagedAgentRequestBodyContextConfigurationBindings> bindings;
 
         /**
-         * <p>An optional Boolean value. Null is not accepted. If this field is omitted during creation, the default value is false. If omitted during an update, the current value is retained, and the client must not automatically populate it with false. When updated to true, saved bindings can be reused. The merged enabled configuration must contain at least one resource. When updated to false, it only disables and does not clear the original resource selections.</p>
+         * <p>The optional Boolean value. Null is not accepted. If this field is omitted during creation, the value is false. If it is omitted during an update, the current value is retained, and it cannot be automatically filled with false by the client. When updated to true, saved bindings can be reused. The merged enabled configuration must contain at least one resource. When updated to false, it only disables and does not clear the original resource selections.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -205,7 +205,7 @@ public class UpdateManagedAgentRequest extends TeaModel {
 
     public static class UpdateManagedAgentRequestBodyEnvironmentCredentialReferences extends TeaModel {
         /**
-         * <p>The credential ID.</p>
+         * <p>The ID of the credential.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -231,7 +231,7 @@ public class UpdateManagedAgentRequest extends TeaModel {
 
     public static class UpdateManagedAgentRequestBodyEnvironmentVariables extends TeaModel {
         /**
-         * <p>The environment variable name.</p>
+         * <p>The name of the environment variable.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -241,7 +241,7 @@ public class UpdateManagedAgentRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The environment variable value.</p>
+         * <p>The value of the environment variable.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -311,7 +311,7 @@ public class UpdateManagedAgentRequest extends TeaModel {
 
     public static class UpdateManagedAgentRequestBodyHarnessConfiguration extends TeaModel {
         /**
-         * <p>The account key record ID in the qodercli connector. You can query it through ListConnectors. It is not the original key. This field can be omitted if there is only one record, but must be specified if there are multiple records. Do not specify this field for qwenpaw.</p>
+         * <p>The account key record ID in the qodercli Connector. Queried through ListConnectors. It is not the original key. This field can be omitted if there is only one record, but must be specified if there are multiple records. Do not specify this field for qwenpaw.</p>
          * 
          * <strong>example:</strong>
          * <p>key-example</p>
@@ -359,7 +359,7 @@ public class UpdateManagedAgentRequest extends TeaModel {
         public UpdateManagedAgentRequestBodyHarnessConfiguration configuration;
 
         /**
-         * <p>The runtime framework type. Required when harness is provided, and must be consistent with that specified during creation.</p>
+         * <p>The runtime framework type. Required when harness is provided. It must be consistent with that during creation.</p>
          * 
          * <strong>example:</strong>
          * <p>qodercli</p>
@@ -390,9 +390,59 @@ public class UpdateManagedAgentRequest extends TeaModel {
 
     }
 
+    public static class UpdateManagedAgentRequestBodyHitlAskUser extends TeaModel {
+        /**
+         * <p>Specifies whether to allow the Agent to confirm details or collect required information through forms when executing tasks. A value of true indicates enabled, and false indicates explicitly disabled. Omitting the field or setting it to null indicates unspecified, and it cannot be automatically converted to false.</p>
+         * 
+         * <strong>if can be null:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("enabled")
+        public Boolean enabled;
+
+        public static UpdateManagedAgentRequestBodyHitlAskUser build(java.util.Map<String, ?> map) throws Exception {
+            UpdateManagedAgentRequestBodyHitlAskUser self = new UpdateManagedAgentRequestBodyHitlAskUser();
+            return TeaModel.build(map, self);
+        }
+
+        public UpdateManagedAgentRequestBodyHitlAskUser setEnabled(Boolean enabled) {
+            this.enabled = enabled;
+            return this;
+        }
+        public Boolean getEnabled() {
+            return this.enabled;
+        }
+
+    }
+
+    public static class UpdateManagedAgentRequestBodyHitl extends TeaModel {
+        /**
+         * <p>The optional Agent questioning configuration. Empty objects or null are allowed. The default value of enabled is not automatically filled.</p>
+         * 
+         * <strong>if can be null:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("askUser")
+        public UpdateManagedAgentRequestBodyHitlAskUser askUser;
+
+        public static UpdateManagedAgentRequestBodyHitl build(java.util.Map<String, ?> map) throws Exception {
+            UpdateManagedAgentRequestBodyHitl self = new UpdateManagedAgentRequestBodyHitl();
+            return TeaModel.build(map, self);
+        }
+
+        public UpdateManagedAgentRequestBodyHitl setAskUser(UpdateManagedAgentRequestBodyHitlAskUser askUser) {
+            this.askUser = askUser;
+            return this;
+        }
+        public UpdateManagedAgentRequestBodyHitlAskUser getAskUser() {
+            return this.askUser;
+        }
+
+    }
+
     public static class UpdateManagedAgentRequestBodyModelQuota extends TeaModel {
         /**
-         * <p>Specifies whether to enable the token quota. The default value is true if not specified. Passing false disables the quota and deletes existing quota rules.</p>
+         * <p>Specifies whether to enable the token quota. The default value is true if not specified. Passing false indicates disabling and deleting existing quota rules.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -401,7 +451,7 @@ public class UpdateManagedAgentRequest extends TeaModel {
         public Boolean enabled;
 
         /**
-         * <p>The quota limit type. Required and validated by the backend when the quota is enabled. Fixed value: token.</p>
+         * <p>The quota limit type. Required and validated by the backend when quota is enabled. Fixed value: token.</p>
          * 
          * <strong>example:</strong>
          * <p>token</p>
@@ -410,7 +460,7 @@ public class UpdateManagedAgentRequest extends TeaModel {
         public String limitType;
 
         /**
-         * <p>The quota statistical period. Required and validated by the backend when the quota is enabled. Valid values: day (daily) and month (monthly).</p>
+         * <p>The quota statistical period. Required and validated by the backend when quota is enabled. Valid values: day (daily) and month (monthly).</p>
          * 
          * <strong>example:</strong>
          * <p>day</p>
@@ -419,7 +469,7 @@ public class UpdateManagedAgentRequest extends TeaModel {
         public String periodType;
 
         /**
-         * <p>The maximum number of tokens allowed to be consumed in a single period. Required and validated by the backend when the quota is enabled. The value must be greater than 0.</p>
+         * <p>The maximum number of tokens allowed to be consumed in a single period. Required and validated by the backend when quota is enabled. Must be greater than 0.</p>
          * 
          * <strong>example:</strong>
          * <p>1000000</p>
@@ -493,7 +543,7 @@ public class UpdateManagedAgentRequest extends TeaModel {
         public UpdateManagedAgentRequestBodyModelQuota quota;
 
         /**
-         * <p>Valid values: off, low, medium, high, xhigh, and max. If not passed or set to null during creation, default is used. When updating and submitting the model configuration, if the thinking level is not passed or is null, it reverts to default. Except for off which is converted to none, the value is passed to the runtime framework as is. The system does not validate model support or automatically downgrade the level. If the model does not support the specified level, adjust the level accordingly.</p>
+         * <p>Valid values: off, low, medium, high, xhigh, and max. If not passed or set to null during creation, default is used. When updating and submitting the model configuration, if the thinking level is not passed or is null, it reverts to default. Except for off which is converted to none, it is passed to the runtime framework as is. The model support status is not validated, and no automatic downgrade is performed. If the model does not support it, adjust the level.</p>
          * 
          * <strong>example:</strong>
          * <p>high</p>
@@ -542,7 +592,7 @@ public class UpdateManagedAgentRequest extends TeaModel {
 
     public static class UpdateManagedAgentRequestBodyNetworkAccessInternet extends TeaModel {
         /**
-         * <p>Specifies whether to allow Internet access.</p>
+         * <p>Specifies whether to allow access to the Internet.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -567,7 +617,7 @@ public class UpdateManagedAgentRequest extends TeaModel {
 
     public static class UpdateManagedAgentRequestBodyNetworkAccessVpc extends TeaModel {
         /**
-         * <p>Specifies whether to allow VPC access.</p>
+         * <p>Specifies whether to allow access to the VPC.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -628,7 +678,7 @@ public class UpdateManagedAgentRequest extends TeaModel {
 
     public static class UpdateManagedAgentRequestBodyOssMounts extends TeaModel {
         /**
-         * <p>The name of the OSS bucket. This field is required and validated by the backend for each mount item.</p>
+         * <p>The name of the OSS bucket. This parameter is required and validated by the backend for each mount item.</p>
          * 
          * <strong>example:</strong>
          * <p>bucket-001</p>
@@ -637,7 +687,7 @@ public class UpdateManagedAgentRequest extends TeaModel {
         public String bucketName;
 
         /**
-         * <p>The absolute mount path within the container, such as /data/train. Mount targets must not be duplicated or form parent-child overrides, and must avoid platform reserved directories.</p>
+         * <p>The absolute mount path within the container, such as /data/train. Mount targets must not be duplicated or form parent-child overrides, and must avoid platform-reserved directories.</p>
          * 
          * <strong>example:</strong>
          * <p>/mnt/oss/datasets</p>
@@ -646,7 +696,7 @@ public class UpdateManagedAgentRequest extends TeaModel {
         public String mountPath;
 
         /**
-         * <p>The non-empty relative object directory prefix in the bucket. This field is required for each mount item.</p>
+         * <p>The non-empty relative directory prefix of the object in the bucket. This parameter is required for each mount item.</p>
          * 
          * <strong>example:</strong>
          * <p>datasets</p>
@@ -710,7 +760,7 @@ public class UpdateManagedAgentRequest extends TeaModel {
         public String defaultValue;
 
         /**
-         * <p>The variable description.</p>
+         * <p>The description of the variable.</p>
          * 
          * <strong>example:</strong>
          * <p>desc</p>
@@ -719,7 +769,7 @@ public class UpdateManagedAgentRequest extends TeaModel {
         public String description;
 
         /**
-         * <p>The variable name.</p>
+         * <p>The name of the variable.</p>
          * 
          * <strong>example:</strong>
          * <p>brand</p>
@@ -760,7 +810,7 @@ public class UpdateManagedAgentRequest extends TeaModel {
 
     public static class UpdateManagedAgentRequestBodyRuntimeCompute extends TeaModel {
         /**
-         * <p>The compute specification.</p>
+         * <p>The compute specifications.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -801,7 +851,7 @@ public class UpdateManagedAgentRequest extends TeaModel {
         public Integer maxConcurrentSessionsPerSandbox;
 
         /**
-         * <p>The maximum number of instances. Valid values: 0 to 100. Default value: 10. The value cannot be less than minSandboxCount.</p>
+         * <p>The upper limit of the number of instances. Valid values: 0 to 100. Default value: 10. The value cannot be less than minSandboxCount.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -810,7 +860,7 @@ public class UpdateManagedAgentRequest extends TeaModel {
         public Integer maxSandboxCount;
 
         /**
-         * <p>The minimum number of instances. Valid values: 0 to 100. Default value: 1. The value cannot be greater than maxSandboxCount.</p>
+         * <p>The lower limit of the number of instances. Valid values: 0 to 100. Default value: 1. The value cannot be greater than maxSandboxCount.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -876,7 +926,7 @@ public class UpdateManagedAgentRequest extends TeaModel {
 
     public static class UpdateManagedAgentRequestBodyRuntimeSessionPolicy extends TeaModel {
         /**
-         * <p>The name of the request header for session identification. This parameter is required when type is set to ISOLATED_HEADER_FIELD and must be a valid HTTP request header name. Do not specify this parameter for other policies.</p>
+         * <p>The name of the request header for session identification. Required when type is ISOLATED_HEADER_FIELD, and must be a valid HTTP request header name. Do not specify this field for other policies.</p>
          * 
          * <strong>example:</strong>
          * <p>X-Session-Id</p>
@@ -885,7 +935,7 @@ public class UpdateManagedAgentRequest extends TeaModel {
         public String headerName;
 
         /**
-         * <p>The session policy type.</p>
+         * <p>The type of the session policy.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -971,7 +1021,7 @@ public class UpdateManagedAgentRequest extends TeaModel {
 
     public static class UpdateManagedAgentRequestBodySkillsVersionSelector extends TeaModel {
         /**
-         * <p>The version selector type.</p>
+         * <p>The type of the version selector. LABEL selects by tag, and VERSION selects by specific version.</p>
          * 
          * <strong>example:</strong>
          * <p>LABEL</p>
@@ -980,7 +1030,7 @@ public class UpdateManagedAgentRequest extends TeaModel {
         public String type;
 
         /**
-         * <p>The selector value. When the type is LABEL, this is the tag name, such as latest. When the type is VERSION, this is the specific version number.</p>
+         * <p>The value of the selector. For LABEL, it is the tag name, such as latest. For VERSION, it is the specific version number.</p>
          * 
          * <strong>example:</strong>
          * <p>latest</p>
@@ -1013,7 +1063,7 @@ public class UpdateManagedAgentRequest extends TeaModel {
 
     public static class UpdateManagedAgentRequestBodySkills extends TeaModel {
         /**
-         * <p>The skill name.</p>
+         * <p>The name of the skill.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -1023,7 +1073,7 @@ public class UpdateManagedAgentRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The skill source type.</p>
+         * <p>The source type of the skill. REFERENCE indicates that the skill references the AI Registry. STATIC indicates that the skill is statically provided with the package.</p>
          * 
          * <strong>example:</strong>
          * <p>REFERENCE</p>
@@ -1041,7 +1091,7 @@ public class UpdateManagedAgentRequest extends TeaModel {
         public String version;
 
         /**
-         * <p>The skill reference version selector. Supports LABEL for tags and VERSION for specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.</p>
+         * <p>The version selector for the skill reference. Supports LABEL for tags and VERSION for specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.</p>
          */
         @NameInMap("versionSelector")
         public UpdateManagedAgentRequestBodySkillsVersionSelector versionSelector;
@@ -1087,7 +1137,7 @@ public class UpdateManagedAgentRequest extends TeaModel {
 
     public static class UpdateManagedAgentRequestBodySubAgentsSkills extends TeaModel {
         /**
-         * <p>The skill name.</p>
+         * <p>The name of the skill.</p>
          * 
          * <strong>example:</strong>
          * <p>web-search</p>
@@ -1096,7 +1146,7 @@ public class UpdateManagedAgentRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The skill version.</p>
+         * <p>The version of the skill.</p>
          * 
          * <strong>example:</strong>
          * <p>1.0.0</p>
@@ -1129,7 +1179,7 @@ public class UpdateManagedAgentRequest extends TeaModel {
 
     public static class UpdateManagedAgentRequestBodySubAgents extends TeaModel {
         /**
-         * <p>The sub-agent instruction.</p>
+         * <p>The instruction for the sub-agent.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -1139,7 +1189,7 @@ public class UpdateManagedAgentRequest extends TeaModel {
         public String instruction;
 
         /**
-         * <p>The sub-agent name.</p>
+         * <p>The name of the sub-agent.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -1149,7 +1199,7 @@ public class UpdateManagedAgentRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The list of sub-agent skills.</p>
+         * <p>The list of skills for the sub-agent.</p>
          */
         @NameInMap("skills")
         public java.util.List<UpdateManagedAgentRequestBodySubAgentsSkills> skills;
@@ -1252,7 +1302,7 @@ public class UpdateManagedAgentRequest extends TeaModel {
 
     public static class UpdateManagedAgentRequestBodyTools extends TeaModel {
         /**
-         * <p>The tool name.</p>
+         * <p>The name of the tool.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -1262,7 +1312,7 @@ public class UpdateManagedAgentRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The tool type.</p>
+         * <p>The type of the tool.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -1314,13 +1364,13 @@ public class UpdateManagedAgentRequest extends TeaModel {
         public String accessScope;
 
         /**
-         * <p>The NAS storage mount configuration. Currently, the AgenticFS type is supported, which is used to mount file directories in access points to agent runtime instances. The AgenticFS directory mount list can contain up to 10 items in total with ossMounts. Omitting this field or passing [] during creation indicates no mounts. During an update, omitting this field retains the original configuration, and passing [] clears it. Null is not accepted.</p>
+         * <p>The NAS storage mount configuration. Currently, the AgenticFS type is supported, which is used to mount file directories in access points to Agent runtime instances. The AgenticFS directory mount list. The total number with ossMounts cannot exceed 10. Omitting this field or passing [] during creation indicates no mounts. Omitting it during an update retains the original configuration, and passing [] clears it. Null is not accepted.</p>
          */
         @NameInMap("agenticFsMounts")
         public java.util.List<UpdateManagedAgentRequestBodyAgenticFsMounts> agenticFsMounts;
 
         /**
-         * <p>An optional JSON object. Null, stringified JSON, or the legacy contextSpaceId field is not accepted. Omitting the entire object or passing {} retains the existing configuration. Omitting enabled or bindings within the object retains their original values respectively. Setting enabled to true can reuse existing non-empty selections, while setting enabled to false only disables and retains the selections. If bindings is a non-empty array, it is entirely replaced. If bindings is [], it is cleared only when the final state is disabled. To disable and clear, pass {enabled:false,bindings:[]}. Explicit null at any level is rejected, and default false or empty arrays must not be automatically populated.</p>
+         * <p>The optional JSON object. Null, stringified JSON, or the legacy contextSpaceId field is not accepted. Omitting the entire object or passing {} retains the existing configuration. Omitting enabled or bindings within the object retains their original values respectively. Setting enabled:true can reuse existing non-empty selections, and setting enabled:false only disables and retains the selections. If bindings is a non-empty array, it is entirely replaced. If it is [], it is cleared only in the final disabled state. To disable and clear, pass {enabled:false,bindings:[]}. Explicit null at any level is rejected, and default false or empty arrays must not be automatically filled.</p>
          * 
          * <strong>if can be null:</strong>
          * <p>false</p>
@@ -1344,13 +1394,22 @@ public class UpdateManagedAgentRequest extends TeaModel {
         public UpdateManagedAgentRequestBodyEnvironment environment;
 
         /**
-         * <p>The runtime framework object. If omitted, the original framework is retained. If provided, the type must be the same as that specified during creation. You can update the account binding for the same type of framework.</p>
+         * <p>The runtime framework object. Omitting this field retains the original framework. When provided, the type must be the same as that during creation, and the account binding of the same type of framework can be updated.</p>
          */
         @NameInMap("harness")
         public UpdateManagedAgentRequestBodyHarness harness;
 
         /**
-         * <p>The agent instructions used to guide the behavior of the agent.</p>
+         * <p>The optional HITL configuration. Omitting the entire hitl field retains the original configuration. Setting hitl.askUser.enabled to true enables questioning, and setting it to false explicitly disables it. Explicitly passing hitl:null clears the configuration. Unpassed values must not be automatically filled with false.</p>
+         * 
+         * <strong>if can be null:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("hitl")
+        public UpdateManagedAgentRequestBodyHitl hitl;
+
+        /**
+         * <p>The agent instructions, used to guide the behavior of the agent.</p>
          * 
          * <strong>example:</strong>
          * <p>You are a code review assistant</p>
@@ -1380,7 +1439,7 @@ public class UpdateManagedAgentRequest extends TeaModel {
         public UpdateManagedAgentRequestBodyNetwork network;
 
         /**
-         * <p>The list of OSS directory mounts. A maximum of 10 items in total with agenticFsMounts is allowed. The entire list is replaced during an update. Pass an empty array [] to clear the list.</p>
+         * <p>The list of OSS directory mounts. A maximum of 10 items are allowed in total with agenticFsMounts. This list is completely replaced during updates. Pass an empty array to clear the list.</p>
          */
         @NameInMap("ossMounts")
         public java.util.List<UpdateManagedAgentRequestBodyOssMounts> ossMounts;
@@ -1480,6 +1539,14 @@ public class UpdateManagedAgentRequest extends TeaModel {
         }
         public UpdateManagedAgentRequestBodyHarness getHarness() {
             return this.harness;
+        }
+
+        public UpdateManagedAgentRequestBody setHitl(UpdateManagedAgentRequestBodyHitl hitl) {
+            this.hitl = hitl;
+            return this;
+        }
+        public UpdateManagedAgentRequestBodyHitl getHitl() {
+            return this.hitl;
         }
 
         public UpdateManagedAgentRequestBody setInstruction(String instruction) {

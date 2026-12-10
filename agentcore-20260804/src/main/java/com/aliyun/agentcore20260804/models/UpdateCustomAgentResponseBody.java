@@ -1993,7 +1993,6 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
 
         /**
          * <p>The effective configuration version.</p>
-         * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

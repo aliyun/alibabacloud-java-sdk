@@ -14,7 +14,7 @@ public class CommitAgentFileUploadResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The business result of submitting the agent file upload.</p>
+     * <p>The business result of submitting the Agent file upload.</p>
      */
     @NameInMap("data")
     public CommitAgentFileUploadResponseBodyData data;
@@ -29,7 +29,7 @@ public class CommitAgentFileUploadResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The result description of the call.</p>
+     * <p>The result message of the call.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -119,7 +119,7 @@ public class CommitAgentFileUploadResponseBody extends TeaModel {
         public String state;
 
         /**
-         * <p>The asynchronous task ID. Call GetAgentFileTask in the same file space to query the progress and result.</p>
+         * <p>The ID of the asynchronous task. Call GetAgentFileTask in the same file space to query the progress and result.</p>
          * 
          * <strong>example:</strong>
          * <p>tu1</p>
@@ -128,7 +128,7 @@ public class CommitAgentFileUploadResponseBody extends TeaModel {
         public String taskId;
 
         /**
-         * <p>The upload session ID of a single file, used to submit the publish request or stop the upload.</p>
+         * <p>The upload session ID for a single file, used to submit the publication or stop the upload.</p>
          * 
          * <strong>example:</strong>
          * <p>u1</p>

@@ -1406,6 +1406,15 @@ public class UpdateCustomAgentRequest extends TeaModel {
         @NameInMap("useImageCache")
         public Boolean useImageCache;
 
+        /**
+         * <p>省略时保留原值。true 表示挂载当前工作空间配置的平台或私有 OSS，false 表示关闭挂载并保留已存文件。配置随相应版本部署生效。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("workspaceStorageMountEnabled")
+        public Boolean workspaceStorageMountEnabled;
+
         public static UpdateCustomAgentRequestBody build(java.util.Map<String, ?> map) throws Exception {
             UpdateCustomAgentRequestBody self = new UpdateCustomAgentRequestBody();
             return TeaModel.build(map, self);
@@ -1545,6 +1554,14 @@ public class UpdateCustomAgentRequest extends TeaModel {
         }
         public Boolean getUseImageCache() {
             return this.useImageCache;
+        }
+
+        public UpdateCustomAgentRequestBody setWorkspaceStorageMountEnabled(Boolean workspaceStorageMountEnabled) {
+            this.workspaceStorageMountEnabled = workspaceStorageMountEnabled;
+            return this;
+        }
+        public Boolean getWorkspaceStorageMountEnabled() {
+            return this.workspaceStorageMountEnabled;
         }
 
     }

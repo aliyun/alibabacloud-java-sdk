@@ -110,7 +110,7 @@ public class DeleteAgentFilesResponseBody extends TeaModel {
 
     public static class DeleteAgentFilesResponseBodyDataResults extends TeaModel {
         /**
-         * <p>The business error code when the item fails to be deleted.</p>
+         * <p>The business error code returned when the item fails to be deleted.</p>
          * 
          * <strong>example:</strong>
          * <p>ACCESS_DENIED</p>
@@ -183,7 +183,7 @@ public class DeleteAgentFilesResponseBody extends TeaModel {
 
     public static class DeleteAgentFilesResponseBodyData extends TeaModel {
         /**
-         * <p>The mode. DONE indicates that the deletion is completed, and TASK indicates asynchronous processing.</p>
+         * <p>The deletion mode. Valid values: DONE: indicates that the deletion is completed. TASK: indicates that the deletion is processed asynchronously.</p>
          * 
          * <strong>example:</strong>
          * <p>DONE</p>
@@ -192,7 +192,7 @@ public class DeleteAgentFilesResponseBody extends TeaModel {
         public String mode;
 
         /**
-         * <p>The list of deletion results returned for the selected items.</p>
+         * <p>The list of deletion results returned for each selected item.</p>
          */
         @NameInMap("results")
         public java.util.List<DeleteAgentFilesResponseBodyDataResults> results;

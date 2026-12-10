@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAgentIMChannelsRequest extends TeaModel {
     /**
-     * <p>The IM channel type. Valid values: DINGTALK (DingTalk), FEISHU (Lark), WECOM (WeCom).</p>
+     * <p>The IM channel type. Valid values: DINGTALK (DingTalk), FEISHU (Lark), and WECOM (WeCom).</p>
      * 
      * <strong>example:</strong>
      * <p>DINGTALK</p>
@@ -14,7 +14,7 @@ public class ListAgentIMChannelsRequest extends TeaModel {
     public String channelType;
 
     /**
-     * <p>The maximum number of entries to return per page. Default value: 20. Valid values: 1 to 100.</p>
+     * <p>The maximum number of entries to return on a single page. Default value: 20. Valid values: 1 to 100.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -32,7 +32,7 @@ public class ListAgentIMChannelsRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The IM channel status. Valid values: CREATING (Creating), READY (Ready), UPDATING (Updating), FAILED (Failed), DELETING (Deleting), DELETE_FAILED (Deletion failed).</p>
+     * <p>The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (delete failed).</p>
      * 
      * <strong>example:</strong>
      * <p>READY</p>

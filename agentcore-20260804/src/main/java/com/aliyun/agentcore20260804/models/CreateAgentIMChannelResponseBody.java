@@ -14,7 +14,7 @@ public class CreateAgentIMChannelResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The IM channel information after creation.</p>
+     * <p>The information about the created IM channel.</p>
      */
     @NameInMap("data")
     public CreateAgentIMChannelResponseBodyData data;
@@ -29,7 +29,7 @@ public class CreateAgentIMChannelResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The request processing result message.</p>
+     * <p>The message about the request processing result.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -188,6 +188,18 @@ public class CreateAgentIMChannelResponseBody extends TeaModel {
         public String agentId;
 
         /**
+         * <p>The protocol configured for the channel in AppFlow. The value is null if no connection flow is configured.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>OPENAI_CHAT_COMPLETIONS</p>
+         * 
+         * <strong>if can be null:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("appliedProtocolType")
+        public String appliedProtocolType;
+
+        /**
          * <p>The channel behavior configuration.</p>
          */
         @NameInMap("channelConfig")
@@ -212,7 +224,7 @@ public class CreateAgentIMChannelResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The channel credential summary. Only non-sensitive fields and the names of configured secret fields are returned. Secret values are not returned.</p>
+         * <p>The summary of the channel credentials. Only non-sensitive fields and the names of configured secret fields are returned. Secret values are not returned.</p>
          */
         @NameInMap("credentialSummary")
         public CreateAgentIMChannelResponseBodyDataCredentialSummary credentialSummary;
@@ -224,7 +236,7 @@ public class CreateAgentIMChannelResponseBody extends TeaModel {
         public Boolean enabled;
 
         /**
-         * <p>The public network access URL of the attached ServiceEndpoint.</p>
+         * <p>The public network access URL of the attached service endpoint.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://agent.example.com">https://agent.example.com</a></p>
@@ -242,7 +254,7 @@ public class CreateAgentIMChannelResponseBody extends TeaModel {
         public String imChannelId;
 
         /**
-         * <p>The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public address.</p>
+         * <p>The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public address.</p>
          * 
          * <strong>example:</strong>
          * <p>se-1</p>
@@ -251,7 +263,7 @@ public class CreateAgentIMChannelResponseBody extends TeaModel {
         public String serviceEndpointId;
 
         /**
-         * <p>The IM channel status. Valid values: CREATING (Creating), READY (Ready), UPDATING (Updating), FAILED (Failed), DELETING (Deleting), and DELETE_FAILED (Deletion failed).</p>
+         * <p>The IM channel status. Valid values: CREATING (Creating), READY (Ready), UPDATING (Updating), FAILED (Failed), DELETING (Deleting), and DELETE_FAILED (Delete failed).</p>
          * 
          * <strong>example:</strong>
          * <p>READY</p>
@@ -297,6 +309,14 @@ public class CreateAgentIMChannelResponseBody extends TeaModel {
         }
         public String getAgentId() {
             return this.agentId;
+        }
+
+        public CreateAgentIMChannelResponseBodyData setAppliedProtocolType(String appliedProtocolType) {
+            this.appliedProtocolType = appliedProtocolType;
+            return this;
+        }
+        public String getAppliedProtocolType() {
+            return this.appliedProtocolType;
         }
 
         public CreateAgentIMChannelResponseBodyData setChannelConfig(CreateAgentIMChannelResponseBodyDataChannelConfig channelConfig) {

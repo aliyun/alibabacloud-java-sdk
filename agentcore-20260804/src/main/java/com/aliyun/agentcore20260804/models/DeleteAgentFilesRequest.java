@@ -43,7 +43,7 @@ public class DeleteAgentFilesRequest extends TeaModel {
 
     public static class DeleteAgentFilesRequestBodyItems extends TeaModel {
         /**
-         * <p>The item type. FILE indicates a file, and DIRECTORY indicates a directory.</p>
+         * <p>The type of the item. Valid values: FILE: indicates a file. DIRECTORY: indicates a directory.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -87,7 +87,7 @@ public class DeleteAgentFilesRequest extends TeaModel {
 
     public static class DeleteAgentFilesRequestBody extends TeaModel {
         /**
-         * <p>The items selected for this operation. At least one item is required. If a directory is selected, all its descendants are included.</p>
+         * <p>The selected items for this operation. At least one item is required. If a directory is selected, all its descendants are included.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("items")

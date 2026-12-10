@@ -5,14 +5,14 @@ import com.aliyun.tea.*;
 
 public class CreateAgentFileUploadRequest extends TeaModel {
     /**
-     * <p>The request parameters for initiating an agent file upload.</p>
+     * <p>The request parameters for the agent file upload request.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("body")
     public CreateAgentFileUploadRequestBody body;
 
     /**
-     * <p>The optional service endpoint ID. If omitted, the workspace of the current agent is selected. If provided, the file space of the specified endpoint is selected.</p>
+     * <p>The optional service endpoint ID. If omitted, the workspace of the current agent is selected. If specified, the file space of the endpoint is selected.</p>
      * 
      * <strong>example:</strong>
      * <p>se-example</p>
@@ -43,7 +43,7 @@ public class CreateAgentFileUploadRequest extends TeaModel {
 
     public static class CreateAgentFileUploadRequestBodyFiles extends TeaModel {
         /**
-         * <p>The unique identifier assigned to the file by the caller in this upload batch. This ID is used to match the returned upload session.</p>
+         * <p>The unique identifier assigned to the file by the caller in this batch upload, used to match the returned upload session.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -63,7 +63,7 @@ public class CreateAgentFileUploadRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The size of the file in bytes. A single file can be 0 to 5,000,000,000 bytes.</p>
+         * <p>The size of the file in bytes. The allowed size for a single file is 0 to 5,000,000,000 bytes.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -105,7 +105,7 @@ public class CreateAgentFileUploadRequest extends TeaModel {
 
     public static class CreateAgentFileUploadRequestBody extends TeaModel {
         /**
-         * <p>The path of the parent directory in the selected file space. The root directory is /, and subdirectories must end with /.</p>
+         * <p>The parent directory path in the selected file space. The root directory is /, and subdirectories end with /.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -115,7 +115,7 @@ public class CreateAgentFileUploadRequest extends TeaModel {
         public String directory;
 
         /**
-         * <p>The list of files to upload. Specify one item for a single file or multiple items for batch upload.</p>
+         * <p>The list of files to upload. Pass one item for a single file and multiple items for batch upload.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("files")

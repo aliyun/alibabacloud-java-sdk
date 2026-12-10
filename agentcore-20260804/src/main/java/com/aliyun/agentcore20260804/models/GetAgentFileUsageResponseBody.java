@@ -14,7 +14,7 @@ public class GetAgentFileUsageResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The business result of the agent file space usage query.</p>
+     * <p>The business result of querying the file space usage of the agent.</p>
      */
     @NameInMap("data")
     public GetAgentFileUsageResponseBodyData data;
@@ -29,7 +29,7 @@ public class GetAgentFileUsageResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The description of the call result.</p>
+     * <p>The result description of the call.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -38,7 +38,7 @@ public class GetAgentFileUsageResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The unique identifier of the request, used to locate the call record.</p>
+     * <p>The unique identifier of the request, which can be used to locate the call record.</p>
      * 
      * <strong>example:</strong>
      * <p>req-example</p>
@@ -110,7 +110,7 @@ public class GetAgentFileUsageResponseBody extends TeaModel {
 
     public static class GetAgentFileUsageResponseBodyData extends TeaModel {
         /**
-         * <p>The list of operations allowed based on the current capacity and availability state.</p>
+         * <p>The list of operations allowed under the current capacity and availability state.</p>
          */
         @NameInMap("allowedActions")
         public java.util.List<String> allowedActions;
@@ -134,7 +134,7 @@ public class GetAgentFileUsageResponseBody extends TeaModel {
         public String lastCheckedAt;
 
         /**
-         * <p>The shared byte limit of the current agent.</p>
+         * <p>The byte limit shared by the current agent.</p>
          * 
          * <strong>example:</strong>
          * <p>10000000000</p>
@@ -152,7 +152,7 @@ public class GetAgentFileUsageResponseBody extends TeaModel {
         public String manageUrl;
 
         /**
-         * <p>The identifier of the capacity recheck. You can use this identifier to match the recheck in subsequent usage queries.</p>
+         * <p>The identifier of the capacity recheck, which can be used to match the recheck in subsequent usage queries.</p>
          * 
          * <strong>example:</strong>
          * <p>r1</p>
@@ -179,7 +179,7 @@ public class GetAgentFileUsageResponseBody extends TeaModel {
         public Long reservedBytes;
 
         /**
-         * <p>The number of used bytes in the currently selected space. This value is empty if unknown.</p>
+         * <p>The number of bytes used in the currently selected space. This field is empty if the value is unknown.</p>
          * 
          * <strong>example:</strong>
          * <p>256</p>
@@ -206,7 +206,7 @@ public class GetAgentFileUsageResponseBody extends TeaModel {
         public String storageMode;
 
         /**
-         * <p>The total number of used bytes across all file spaces of the current agent.</p>
+         * <p>The total number of bytes used across all file spaces of the current agent.</p>
          * 
          * <strong>example:</strong>
          * <p>8000000000</p>

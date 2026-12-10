@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateAgentFileDownloadRequest extends TeaModel {
     /**
-     * <p>The request parameters for the agent file download request.</p>
+     * <p>The request parameters for requesting the download of agent files.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("body")
@@ -53,7 +53,7 @@ public class CreateAgentFileDownloadRequest extends TeaModel {
         public String kind;
 
         /**
-         * <p>The path of the item in the selected file space. A directory path must end with a forward slash (/).</p>
+         * <p>The path of the item in the selected file space. Directory paths must end with a forward slash (/).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -23,12 +23,7 @@ public class ListAgentFileEntriesRequest extends TeaModel {
     public String keyword;
 
     /**
-     * <p>The item type. Valid values:</p>
-     * <ul>
-     * <li>FILE: File.</li>
-     * <li>DIRECTORY: Directory.
-     * If omitted, both files and directories are listed.</li>
-     * </ul>
+     * <p>The item type. FILE indicates a file, and DIRECTORY indicates a directory. If omitted, both files and directories are listed.</p>
      * 
      * <strong>example:</strong>
      * <p>FILE</p>

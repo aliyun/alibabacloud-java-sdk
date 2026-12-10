@@ -11,7 +11,7 @@ public class UpdateAgentIMChannelRequest extends TeaModel {
     public UpdateAgentIMChannelRequestBody body;
 
     /**
-     * <p>The reserved idempotence token. The backend does not provide persistent idempotence guarantees in the current phase.</p>
+     * <p>The reserved idempotency token. The backend does not provide persistent idempotency guarantees in the current phase.</p>
      * 
      * <strong>example:</strong>
      * <p>client-token-1</p>
@@ -90,7 +90,7 @@ public class UpdateAgentIMChannelRequest extends TeaModel {
         public Boolean enabled;
 
         /**
-         * <p>The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public IP address.</p>
+         * <p>The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public address.</p>
          * 
          * <strong>example:</strong>
          * <p>se-1</p>

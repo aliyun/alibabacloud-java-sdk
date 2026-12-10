@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateAgentFileDownloadShrinkRequest extends TeaModel {
     /**
-     * <p>The request parameters for the agent file download request.</p>
+     * <p>The request parameters for requesting the download of agent files.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("body")

@@ -14,7 +14,7 @@ public class GetAgentFileTaskResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The business result of querying the agent file task.</p>
+     * <p>The business result of the agent file task query.</p>
      */
     @NameInMap("data")
     public GetAgentFileTaskResponseBodyData data;
@@ -38,7 +38,7 @@ public class GetAgentFileTaskResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The unique identifier of the request, which can be used to locate the call record.</p>
+     * <p>The unique identifier of the request, which is used to locate call records.</p>
      * 
      * <strong>example:</strong>
      * <p>req-example</p>
@@ -47,7 +47,7 @@ public class GetAgentFileTaskResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call was successful.</p>
+     * <p>Indicates whether the call is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -119,7 +119,7 @@ public class GetAgentFileTaskResponseBody extends TeaModel {
         public String expiresAt;
 
         /**
-         * <p>The recommended file name for downloading.</p>
+         * <p>The recommended file name to use when downloading.</p>
          * 
          * <strong>example:</strong>
          * <p>notes.txt</p>
@@ -186,7 +186,7 @@ public class GetAgentFileTaskResponseBody extends TeaModel {
 
     public static class GetAgentFileTaskResponseBodyDataResults extends TeaModel {
         /**
-         * <p>The business error code returned when the deletion of the item fails.</p>
+         * <p>The business error code returned when the item fails to be deleted.</p>
          * 
          * <strong>example:</strong>
          * <p>ACCESS_DENIED</p>
@@ -274,7 +274,7 @@ public class GetAgentFileTaskResponseBody extends TeaModel {
         public String errorCode;
 
         /**
-         * <p>The number of bytes published to the destination space. This parameter is empty when the progress is unknown.</p>
+         * <p>The number of bytes published to the destination space. This value is empty when the progress is unknown.</p>
          * 
          * <strong>example:</strong>
          * <p>128</p>
@@ -289,7 +289,7 @@ public class GetAgentFileTaskResponseBody extends TeaModel {
         public java.util.List<GetAgentFileTaskResponseBodyDataResults> results;
 
         /**
-         * <p>The execution status of the current task.</p>
+         * <p>The execution state of the current task.</p>
          * 
          * <strong>example:</strong>
          * <p>PUBLISHING</p>
@@ -316,7 +316,7 @@ public class GetAgentFileTaskResponseBody extends TeaModel {
         public String taskType;
 
         /**
-         * <p>The total number of bytes of the files in the upload task.</p>
+         * <p>The total number of bytes for the file in the current upload task.</p>
          * 
          * <strong>example:</strong>
          * <p>256</p>
@@ -325,7 +325,7 @@ public class GetAgentFileTaskResponseBody extends TeaModel {
         public Long totalBytes;
 
         /**
-         * <p>The upload session ID of a single file, which is used to commit and publish or stop the upload.</p>
+         * <p>The upload session ID of a single file, which is used to commit or stop the upload.</p>
          * 
          * <strong>example:</strong>
          * <p>u1</p>

@@ -14,7 +14,7 @@ public class CancelAgentFileUploadResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The business result of stopping the agent file upload.</p>
+     * <p>The business result of stopping the file upload for the agent.</p>
      */
     @NameInMap("data")
     public CancelAgentFileUploadResponseBodyData data;
@@ -29,7 +29,7 @@ public class CancelAgentFileUploadResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The description of the call result.</p>
+     * <p>The result description of the call.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -47,7 +47,7 @@ public class CancelAgentFileUploadResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call was successful.</p>
+     * <p>Indicates whether the call is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -119,7 +119,7 @@ public class CancelAgentFileUploadResponseBody extends TeaModel {
         public String state;
 
         /**
-         * <p>The ID of the asynchronous task. You can call the GetAgentFileTask operation in the same file space to query the progress and result.</p>
+         * <p>The ID of the asynchronous task. You can call GetAgentFileTask in the same file space to query the progress and result.</p>
          * 
          * <strong>example:</strong>
          * <p>tu1</p>
@@ -128,7 +128,7 @@ public class CancelAgentFileUploadResponseBody extends TeaModel {
         public String taskId;
 
         /**
-         * <p>The ID of the upload session for a single file, used to submit and publish or stop the upload.</p>
+         * <p>The upload session ID of a single file, which is used to submit and publish or stop the upload.</p>
          * 
          * <strong>example:</strong>
          * <p>u1</p>
