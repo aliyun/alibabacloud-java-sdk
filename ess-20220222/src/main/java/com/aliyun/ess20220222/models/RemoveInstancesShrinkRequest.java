@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RemoveInstancesShrinkRequest extends TeaModel {
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can only contain ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25965.html">How to ensure idempotence</a>.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25965.html">How to ensure idempotence</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>123e4567-e89b-12d3-a456-42665544****</p>
@@ -16,7 +16,7 @@ public class RemoveInstancesShrinkRequest extends TeaModel {
     /**
      * <p>Specifies whether to modify the expected number of instances. Valid values:</p>
      * <ul>
-     * <li>true: After the ECS instances are removed from the scaling group, the expected number of instances is decreased by the number of removed instances.</li>
+     * <li>true: After the ECS instances are removed from the scaling group, the expected number of instances is decreased accordingly.</li>
      * <li>false: After the ECS instances are removed from the scaling group, the expected number of instances remains unchanged.</li>
      * </ul>
      * <p>Default value: true.</p>
@@ -49,7 +49,7 @@ public class RemoveInstancesShrinkRequest extends TeaModel {
     public java.util.List<String> instanceIds;
 
     /**
-     * <p>The context information of the lifecycle hook.</p>
+     * <p>The context information of the lifecycle hooks.</p>
      */
     @NameInMap("LifecycleHookContext")
     public String lifecycleHookContextShrink;
@@ -72,7 +72,7 @@ public class RemoveInstancesShrinkRequest extends TeaModel {
     /**
      * <p>Specifies the action for the removed ECS instances. Valid values:</p>
      * <ul>
-     * <li><p>recycle: The ECS instances are stopped in economical mode.</p>
+     * <li><p>recycle: The ECS instances trigger the economical mode.</p>
      * <blockquote>
      * <p>This value takes effect only when <code>ScalingPolicy</code> is set to <code>recycle</code>.</p>
      * </blockquote>
@@ -82,7 +82,7 @@ public class RemoveInstancesShrinkRequest extends TeaModel {
      * </ul>
      * <p>The ScalingPolicy parameter of CreateScalingGroup specifies the reclaim mode of the scaling group, but the specific action when an instance is removed is determined by the RemovePolicy parameter of RemoveInstances. Examples:</p>
      * <ul>
-     * <li>If ScalingPolicy is set to recycle and RemovePolicy is set to recycle, the ECS instances are stopped in economical mode.</li>
+     * <li>If ScalingPolicy is set to recycle and RemovePolicy is set to recycle, the ECS instances trigger the economical mode.</li>
      * <li>If ScalingPolicy is set to recycle and RemovePolicy is set to release, the ECS instances are released.</li>
      * <li>If ScalingPolicy is set to release and RemovePolicy is set to recycle, the ECS instances are released.</li>
      * <li>If ScalingPolicy is set to release and RemovePolicy is set to release, the ECS instances are released.</li>

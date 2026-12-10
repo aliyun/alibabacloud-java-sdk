@@ -14,11 +14,11 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
     public ModifyScalingConfigurationRequestSystemDisk systemDisk;
 
     /**
-     * <p>Specifies whether the instance on a dedicated host is associated with the dedicated host. Valid values:</p>
+     * <p>Specifies whether to associate the instance on a dedicated host with the dedicated host. Valid values:</p>
      * <ul>
-     * <li><p>default: The instance is not associated with the dedicated host. When an instance that has the economical mode enabled is restarted, the instance may be placed on another dedicated host in the automatic deployment resource pool if the original dedicated host has insufficient resources.</p>
+     * <li><p>default: The instance is not associated with the dedicated host. If an instance in economical mode is stopped and then started, and the available resources of the original dedicated host are insufficient, the instance is automatically deployed to another dedicated host in the resource pool.</p>
      * </li>
-     * <li><p>host: The instance is associated with the dedicated host. When an instance that has the economical mode enabled is restarted, the instance remains on the original dedicated host. If the original dedicated host has insufficient resources, the instance fails to restart.</p>
+     * <li><p>host: The instance is associated with the dedicated host. If an instance in economical mode is stopped and then started, the instance is still deployed on the original dedicated host. If the available resources of the original dedicated host are insufficient, the instance fails to be restarted.</p>
      * </li>
      * </ul>
      * 
@@ -30,9 +30,9 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
 
     /**
      * <p>The number of vCPUs. Unit: cores.</p>
-     * <p>You can specify both CPU and Memory to define the range of instance types. For example, CPU=2 and Memory=16 defines all instance types with 2 vCPUs and 16 GiB of memory. Auto Scaling determines the set of active instance types based on factors such as I/O optimization and zones, and then creates instances of the lowest-priced instance type based on sorting by price.</p>
+     * <p>You can specify both Cpu and Memory to define a range of instance types. For example, if you set Cpu to 2 and Memory to 16, all instance types with 2 vCPUs and 16 GiB of memory are defined. Auto Scaling determines the active instance type collection based on factors such as I/O optimized and zones, and creates instances of the type that has the lowest price based on price sorting.</p>
      * <blockquote>
-     * <p>This configuration takes effect only when the cost optimization mode is enabled and no instance type is specified in the scaling configuration.</p>
+     * <p>This configuration takes effect only when the cost optimization pattern is active and no instance types are specified in the settings of the scaling configuration.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -42,11 +42,11 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
     public Integer cpu;
 
     /**
-     * <p>Modifies the running mode of a burstable instance. Valid values:</p>
+     * <p>The running mode of the burstable instance. Valid values:</p>
      * <ul>
-     * <li><p>Standard: standard mode. For more information, see the performance constrained mode section in <a href="https://help.aliyun.com/document_detail/59977.html">Overview of burstable instances</a>.</p>
+     * <li><p>Standard: standard mode. For more information about instance performance, see the Standard mode section in <a href="https://help.aliyun.com/document_detail/59977.html">Overview of burstable instances</a>.</p>
      * </li>
-     * <li><p>Unlimited: unlimited mode. For more information, see the unlimited mode section in <a href="https://help.aliyun.com/document_detail/59977.html">Overview of burstable instances</a>.</p>
+     * <li><p>Unlimited: unlimited mode. For more information about instance performance, see the Unlimited mode section in <a href="https://help.aliyun.com/document_detail/59977.html">Overview of burstable instances</a>.</p>
      * </li>
      * </ul>
      * 
@@ -57,15 +57,15 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
     public String creditSpecification;
 
     /**
-     * <p>The custom priorities for ECS instance type + vSwitch combinations.</p>
+     * <p>The custom priority of the ECS instance type and vSwitch combination.</p>
      * <blockquote>
-     * <p>Notice: This parameter takes effect only when the scaling policy of the scaling group is set to priority-based policy.</p>
+     * <p>Notice: This parameter takes effect only when the scaling policy of the scaling group is set to the priority-based policy.</notice></p>
      * </blockquote>
-     * <p>When an instance cannot be created based on the instance type and vSwitch combination with a higher priority, Auto Scaling automatically selects the next-priority instance type and vSwitch combination to create the instance.</p>
+     * <p>If an instance cannot be created based on the instance type and vSwitch combination with a higher priority, Auto Scaling automatically selects the combination with the next highest priority to create the instance.</p>
      * <blockquote>
-     * <p>If you specify custom priorities for only some instance type + vSwitch combinations, the unspecified combinations have lower priorities than the specified ones. The unspecified combinations are still prioritized based on the vSwitch order of the scaling group and the instance type order of the scaling configuration.</p>
+     * <p>If you specify custom priorities for only some instance type and vSwitch combinations, the unspecified combinations have lower priorities than the specified ones. The priorities of the unspecified combinations are determined sequentially based on the vSwitch order in the scaling group and the instance type order in the scaling configuration.</p>
      * <ul>
-     * <li>For example, if the vSwitch order of the scaling group is vsw1 and vsw2, the instance type order of the scaling configuration is type1 and type2, and the custom priority order is [&quot;vsw2+type2&quot;, &quot;vsw1+type2&quot;], the final priority is: &quot;vsw2+type2&quot; &gt; &quot;vsw1+type2&quot; &gt; &quot;vsw1+type1&quot; &gt; &quot;vsw2+type1&quot;.</li>
+     * <li>Example: If the vSwitch order in the scaling group is vsw1 and vsw2, the instance type order in the scaling configuration is type1 and type2, and the custom priority order is [&quot;vsw2+type2&quot;, &quot;vsw1+type2&quot;], the final priority order is: &quot;vsw2+type2&quot; &gt; &quot;vsw1+type2&quot; &gt; &quot;vsw1+type1&quot; &gt; &quot;vsw2+type1&quot;.</li>
      * </ul>
      * </blockquote>
      */
@@ -88,8 +88,8 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
     public String dedicatedHostClusterId;
 
     /**
-     * <p>Specifies whether to create the ECS instance on a dedicated host. Because dedicated hosts do not support the creation of spot instances, if you specify the DedicatedHostId parameter, the SpotStrategy and SpotPriceLimit settings in the request are automatically ignored.</p>
-     * <p>You can call the DescribeDedicatedHosts operation to query the list of dedicated host IDs.</p>
+     * <p>Specifies whether to create the ECS instance on a dedicated host. Because dedicated hosts do not support spot instances, if you specify the DedicatedHostId parameter, the SpotStrategy and SpotPriceLimit settings in the request are automatically ignored.</p>
+     * <p>You can invoke the DescribeDedicatedHosts API operation to query the list of dedicated host IDs.</p>
      * 
      * <strong>example:</strong>
      * <p>dh-bp67acfmxazb4p****</p>
@@ -98,15 +98,15 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
     public String dedicatedHostId;
 
     /**
-     * <p>The release protection property of the instance. Specifies whether the instance can be directly released from the ECS console or by calling the DeleteInstance operation, to prevent accidental deletion. Valid values:</p>
+     * <p>The release protection property of the instance. This property specifies whether the instance can be directly released by using the ECS console or the DeleteInstance API operation, which prevents accidental deletion of the instance. Valid values:</p>
      * <ul>
-     * <li><p>true: Enables release protection. The instance cannot be directly released from the ECS console or by calling the DeleteInstance operation.</p>
+     * <li><p>true: enables release protection for the instance. The instance cannot be directly released by using the ECS console or the DeleteInstance API operation.</p>
      * </li>
-     * <li><p>false: Disables release protection. The instance can be directly released from the ECS console or by calling the DeleteInstance operation.</p>
+     * <li><p>false: indicates the shutdown of release protection for the instance. The instance can be directly released by using the ECS console or the DeleteInstance API operation.</p>
      * </li>
      * </ul>
      * <blockquote>
-     * <p>This property applies only to pay-as-you-go instances. It prevents instances created by Auto Scaling scale-out activities from being accidentally deleted, but does not affect normal scale-in activities. Instances with release protection enabled can still be released by scale-in activities.</p>
+     * <p>This property applies only to pay-as-you-go instances to prevent instances created by Auto Scaling during scale-out from being accidentally deleted. It does not affect normal scale-in activities. Instances with release protection enabled can still be released during scale-in activities.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -125,10 +125,10 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
     public String deploymentSetId;
 
     /**
-     * <p>The hostname of the Elastic Compute Service (ECS) server. A period (.) or a hyphen (-) cannot be used as the first or last character, or used consecutively. In addition, the naming conventions for different types of instances are as follows: </p>
+     * <p>The hostname of the Elastic Compute Service (ECS) instance. The hostname cannot start or end with a period (.) or a hyphen (-), and cannot contain consecutive periods (.) or hyphens (-). The naming requirements vary based on the instance type: </p>
      * <ul>
-     * <li>Windows instances: The hostname must be 2 to 15 characters in length and can contain letters, digits, and hyphens (-). It cannot contain periods (.) or consist entirely of digits. </li>
-     * <li>Other instances (such as Linux): The hostname must be 2 to 64 characters in length and can contain multiple periods (.). Each segment between two periods (.) can contain letters, digits, and hyphens (-).</li>
+     * <li>Windows instances: The hostname must be 2 to 15 characters in length, and can contain letters, digits, and hyphens (-). It cannot contain periods (.) or contain only digits. </li>
+     * <li>Other instances such as Linux instances: The hostname must be 2 to 64 characters in length, and can contain multiple periods (.). The string between two periods is considered a segment, and each segment can contain letters, digits, and hyphens (-).</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -138,7 +138,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
     public String hostName;
 
     /**
-     * <p>The ID of the HPC cluster to which the ECS instance belongs.</p>
+     * <p>The ID of the High Performance Computing (HPC) cluster to which the ECS instance belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>hpc-clusterid</p>
@@ -149,12 +149,12 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable the access channel for instance metadata. Valid values:</p>
      * <ul>
-     * <li>enabled: enabled.</li>
-     * <li>disabled: disabled.</li>
+     * <li>enabled: enables the access channel.</li>
+     * <li>disabled: disables the access channel.</li>
      * </ul>
      * <p>Default value: enabled.</p>
      * <blockquote>
-     * <p>For information about instance metadata, see <a href="https://help.aliyun.com/document_detail/108460.html">Overview of instance metadata</a>.</p>
+     * <p>For more information about instance metadata, see <a href="https://help.aliyun.com/document_detail/108460.html">Overview of instance metadata</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -164,14 +164,14 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
     public String httpEndpoint;
 
     /**
-     * <p>Specifies whether to forcefully use the security-hardened mode (IMDSv2) to access instance metadata. Valid values:</p>
+     * <p>Specifies whether to forcibly use the hardened mode (IMDSv2) to access instance metadata. Valid values:</p>
      * <ul>
-     * <li>optional: does not forcefully use the security-hardened mode.</li>
-     * <li>required: forcefully uses the security-hardened mode. After you set this value, instance metadata cannot be accessed in normal mode.</li>
+     * <li>optional: does not forcibly use the hardened mode.</li>
+     * <li>required: forcibly uses the hardened mode. After you set this value, you cannot access instance metadata in normal mode.</li>
      * </ul>
      * <p>Default value: optional.</p>
      * <blockquote>
-     * <p>For more information about the modes for accessing instance metadata, see <a href="https://help.aliyun.com/document_detail/108460.html">Instance metadata access modes</a>.</p>
+     * <p>For more information about the modes for accessing instance metadata, see <a href="https://help.aliyun.com/document_detail/108460.html">Access modes for instance metadata</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -181,7 +181,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
     public String httpTokens;
 
     /**
-     * <p>The name of the image family. You can set this parameter to obtain the latest available image from the specified image family for instance creation. If you have specified the <code>ImageId</code> parameter, you cannot specify this parameter.</p>
+     * <p>The name of the image family. You can set this parameter to obtain the latest available image in the image family to create instances. If <code>ImageId</code> is specified, you cannot specify this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>hangzhou-daily-update</p>
@@ -190,9 +190,9 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
     public String imageFamily;
 
     /**
-     * <p>The ID of the image file used for automatic creation of instances.</p>
+     * <p>The ID of the image file, which is the image resource used during automatic creation of an instance.</p>
      * <blockquote>
-     * <p>If the image previously used in the scaling configuration includes a system cloud disk and data cloud disks, the data cloud disk information is purged after you change the image.</p>
+     * <p>If the image previously used by the scaling configuration includes a system cloud disk and data cloud disks, the original data cloud disk information is purged after you modify this image.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -202,8 +202,8 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
     public String imageId;
 
     /**
-     * <p>The name of the image. Image names must be unique within a region. If you specify ImageId, ImageName is ignored.</p>
-     * <p>You cannot use ImageName to specify images from Alibaba Cloud Marketplace.</p>
+     * <p>The name of the image file. The image name must be unique within the same region. If ImageId is specified, ImageName is ignored.</p>
+     * <p>You cannot use ImageName to specify an Alibaba Cloud Marketplace image.</p>
      * 
      * <strong>example:</strong>
      * <p>suse11sp3_64_20G_aliaegis_2015****.vhd</p>
@@ -221,7 +221,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
     public String instanceDescription;
 
     /**
-     * <p>The name of the ECS instance that is automatically created by using the scaling configuration.</p>
+     * <p>The name of the ECS instance upon automatic creation by using this scaling configuration.</p>
      * 
      * <strong>example:</strong>
      * <p>inst****</p>
@@ -230,35 +230,35 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
     public String instanceName;
 
     /**
-     * <p>The collection of intelligent configuration information used to filter instance types that meet the requirements.</p>
+     * <p>The collection of intelligent configuration information used to filter instance types that meet your requirements.</p>
      */
     @NameInMap("InstancePatternInfos")
     public java.util.List<ModifyScalingConfigurationRequestInstancePatternInfos> instancePatternInfos;
 
     /**
-     * <p>After the fallback mode is enabled, when issues such as insufficient inventory are encountered, similar instance types of the same size are supplemented based on the currently selected instance types, or vSwitches in alternative zones are created and added to the scaling group.</p>
+     * <p>After you enable the fallback mode, if issues such as insufficient stock occur, the system supplements the currently selected instance type with similar instance types of the same size, or creates vSwitches in fallback zones and adds them to the scaling group.</p>
      */
     @NameInMap("InstanceTypeCandidateOptions")
     public ModifyScalingConfigurationRequestInstanceTypeCandidateOptions instanceTypeCandidateOptions;
 
     /**
-     * <p>The information about specified instance types.</p>
+     * <p>The information about the specified instance types.</p>
      */
     @NameInMap("InstanceTypeOverrides")
     public java.util.List<ModifyScalingConfigurationRequestInstanceTypeOverrides> instanceTypeOverrides;
 
     /**
-     * <p>The instance types for multiple instance type support. If InstanceTypes is specified, InstanceType is ignored.</p>
-     * <p>When instances cannot be created by using the instance type with a higher priority, Auto Scaling automatically selects the instance type with the next priority to create instances.</p>
+     * <p>The list of instance types. If you specify InstanceTypes, InstanceType is ignored.</p>
+     * <p>If an instance cannot be created by using an instance type with a higher priority, Auto Scaling automatically selects the next instance type to create the instance.</p>
      */
     @NameInMap("InstanceTypes")
     public java.util.List<String> instanceTypes;
 
     /**
-     * <p>The billing method for network usage. Valid values:</p>
+     * <p>The network billing method. Valid values:</p>
      * <ul>
-     * <li>PayByBandwidth: pay-by-bandwidth. In this case, the value of InternetMaxBandwidthOut specifies the fixed bandwidth value. </li>
-     * <li>PayByTraffic: pay-by-traffic. In this case, the value of InternetMaxBandwidthOut specifies only the maximum bandwidth, and billing is based on the actual network traffic.</li>
+     * <li>PayByBandwidth: You are charged based on the bandwidth. In this case, InternetMaxBandwidthOut specifies the fixed bandwidth value. </li>
+     * <li>PayByTraffic: You are charged based on the traffic. In this case, InternetMaxBandwidthOut specifies only the maximum bandwidth, and you are charged based on the actual network traffic.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -270,8 +270,8 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
     /**
      * <p>The maximum inbound public bandwidth. Unit: Mbit/s. Valid values:</p>
      * <ul>
-     * <li>If the purchased maximum outbound public bandwidth is less than or equal to 10 Mbit/s: 1 to 10. Default value: 10.</li>
-     * <li>If the purchased maximum outbound public bandwidth is greater than 10 Mbit/s: 1 to the value of <code>InternetMaxBandwidthOut</code>. Default value: the value of <code>InternetMaxBandwidthOut</code>.</li>
+     * <li>When the purchased outbound public bandwidth is less than or equal to 10 Mbit/s: 1 to 10. Default value: 10.</li>
+     * <li>When the purchased outbound public bandwidth is greater than 10 Mbit/s: 1 to the value of <code>InternetMaxBandwidthOut</code>. Default value: the value of <code>InternetMaxBandwidthOut</code>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -291,9 +291,9 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
     public Integer internetMaxBandwidthOut;
 
     /**
-     * <p>Specifies whether the instance is an I/O optimized instance. Valid values:</p>
+     * <p>Specifies whether the instance is an I/O optimization instance. Valid values:</p>
      * <ul>
-     * <li>none: The instance is not an I/O optimized instance.</li>
+     * <li>none: The instance is not an I/O optimization instance.</li>
      * <li>optimized: The instance is an I/O optimization instance.</li>
      * </ul>
      * 
@@ -304,7 +304,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
     public String ioOptimized;
 
     /**
-     * <p>The number of randomly generated IPv6 addresses allocated to the elastic network interfaces (ENIs).</p>
+     * <p>The number of IPv6 addresses that are randomly generated for the elastic network interface controller (NIC).</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -313,10 +313,10 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
     public Integer ipv6AddressCount;
 
     /**
-     * <p>The name of the key pair used to log on to the ECS instance. </p>
+     * <p>The name of the key pair that is used to log on to the ECS instance. </p>
      * <ul>
      * <li>For Windows instances, this parameter is ignored and is empty by default. </li>
-     * <li>For Linux instances, password-based logon is disabled during initialization.</li>
+     * <li>For Linux instances, password-based logon is disabled by default.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -326,7 +326,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
     public String keyPairName;
 
     /**
-     * <p>The weight of SLB backend server. Valid values: 1 to 100.</p>
+     * <p>The weight of the SLB backend server. Valid values: 1 to 100.</p>
      * 
      * <strong>example:</strong>
      * <p>50</p>
@@ -336,9 +336,9 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
 
     /**
      * <p>The memory size. Unit: GiB.</p>
-     * <p>You can specify both CPU and Memory to define the range of instance types. For example, CPU=2 and Memory=16 defines all instance types with 2 vCPUs and 16 GiB of memory. Auto Scaling determines the set of active instance types based on factors such as I/O optimization and zones, and then creates instances of the lowest-priced instance type based on sorting by price.</p>
+     * <p>You can specify both Cpu and Memory to define a range of instance types. For example, if you set Cpu to 2 and Memory to 16, all instance types with 2 vCPUs and 16 GiB of memory are defined. Auto Scaling determines the active instance type collection based on factors such as I/O optimized and zones, and creates instances of the type that has the lowest price based on price sorting.</p>
      * <blockquote>
-     * <p>This configuration takes effect only when the cost optimization mode is enabled and no instance type is specified in the scaling configuration.</p>
+     * <p>This configuration takes effect only when the cost optimization pattern is active and no instance types are specified in the settings of the scaling configuration.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -348,16 +348,16 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
     public Integer memory;
 
     /**
-     * <p>The list of elastic network interfaces (ENIs).</p>
+     * <p>The list of elastic network interface controllers (NICs).</p>
      */
     @NameInMap("NetworkInterfaces")
     public java.util.List<ModifyScalingConfigurationRequestNetworkInterfaces> networkInterfaces;
 
     /**
-     * <p>Specifies whether to override existing data. Valid values:</p>
+     * <p>Specifies whether to overwrite the existing configuration. Valid values:</p>
      * <ul>
-     * <li>true: overrides existing data.</li>
-     * <li>false: does not override existing data.</li>
+     * <li>true: Overwrites the existing configuration.</li>
+     * <li>false: Does not overwrite the existing configuration.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -373,11 +373,11 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The password of the ECS instance. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. The following special characters are supported:</p>
-     * <p>`()~!@#$%^&amp;*-_+=|{}[]:;&quot;&lt;&gt;,.?/</p>
-     * <p>For Windows instances, the password cannot start with a forward slash (/).</p>
+     * <p>The password of the ECS instance. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. The special characters can be:</p>
+     * <p><code>()~!@#$%^&amp;*-_+=\|{}[]:;\&quot;&lt;&gt;,.?/</code></p>
+     * <p>The password of a Windows instance cannot start with a forward slash (/).</p>
      * <blockquote>
-     * <p>If you specify the Password parameter, we recommend that you send the request over HTTPS to prevent password leaks.</p>
+     * <p>If you specify the Password parameter, use HTTPS to send the request to prevent password leaks.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -387,7 +387,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
     public String password;
 
     /**
-     * <p>Specifies whether to use the password preset in the image. To use this parameter, ensure that a password is configured for the image.</p>
+     * <p>Specifies whether to use the preset password of the image. When you use this parameter, make sure that a password is preset in the image.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -396,7 +396,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
     public Boolean passwordInherit;
 
     /**
-     * <p>The name of the RAM role associated with the ECS instance. This name is provided and maintained by RAM. You can call the ListRoles operation to query available RAM roles. For more information about how to create a RAM role, see the CreateRole operation.</p>
+     * <p>The name of the Resource Access Management (RAM) role for the ECS instance. RAM roles are provided and maintained by RAM. You can call the ListRoles operation to query available RAM roles. For more information about how to create a RAM role, see the CreateRole operation.</p>
      * 
      * <strong>example:</strong>
      * <p>RamRoleTest</p>
@@ -417,11 +417,11 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
     public String resourceOwnerAccount;
 
     /**
-     * <p>The resource pool policy used when creating instances. After you specify this parameter, note the following items:</p>
+     * <p>The resource pool policy used when creating the instance. Take note of the following items when you configure this parameter:</p>
      * <ul>
-     * <li><p>This parameter takes effect only when pay-as-you-go instances are created.</p>
+     * <li><p>This parameter takes effect only when you create pay-as-you-go instances.</p>
      * </li>
-     * <li><p>This parameter cannot be specified together with PrivatePoolOptions.MatchCriteria or PrivatePoolOptions.Id.</p>
+     * <li><p>You cannot configure this parameter together with PrivatePoolOptions.MatchCriteria or PrivatePoolOptions.Id.</p>
      * </li>
      * </ul>
      */
@@ -429,7 +429,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
     public ModifyScalingConfigurationRequestResourcePoolOptions resourcePoolOptions;
 
     /**
-     * <p>The ID of the scaling configuration that you want to modify.</p>
+     * <p>The ID of the scaling configuration to be modified.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -439,8 +439,8 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
     public String scalingConfigurationId;
 
     /**
-     * <p>The name of the scaling configuration. The name must be 2 to 64 characters in length and can contain letters, digits, underscores (_), hyphens (-), and periods (.). It must start with a letter, digit, or Chinese character.</p>
-     * <p>The name of the scaling configuration must be unique within a scaling group in the same region. If you do not specify this parameter, the ID of the scaling configuration is used by default.</p>
+     * <p>The name of the scaling configuration. The name must be 2 to 64 characters in length, and can contain letters, digits, underscores (_), hyphens (-), and periods (.). It must start with a letter or a digit.</p>
+     * <p>The name must be unique within a scaling group in the same region. If you do not specify this parameter, the ID of the scaling configuration is used by default.</p>
      * 
      * <strong>example:</strong>
      * <p>test-modify</p>
@@ -449,7 +449,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
     public String scalingConfigurationName;
 
     /**
-     * <p>The scheduler options.</p>
+     * <p>The scheduling options.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;managedPrivateSpaceId&quot;:&quot;testManagedPrivateSpaceId****&quot;}</p>
@@ -458,10 +458,11 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
     public java.util.Map<String, ?> schedulerOptions;
 
     /**
-     * <p>Specifies whether a vSwitch must be selected from the VSwitchIds list for the secondary elastic network interfaces (ENIs) when the VSwitchIds parameter is set for the secondary network interface controller (NIC).</p>
+     * <p>Specifies whether a vSwitch available for secondary elastic network interfaces (ENIs) must be selected from the list when the VSwitchIds parameter is specified for secondary ENIs.</p>
+     * <p>Valid values:</p>
      * <ul>
-     * <li>Strict: strict mode. If no vSwitch in VSwitchIds meets the conditional requirements, instance creation fails.</li>
-     * <li>Tolerant: tolerant mode. If no vSwitch in VSwitchIds meets the conditional requirements, no secondary network interface controller (NIC) is configured, but the instance is still created as active.</li>
+     * <li>Strict: Strict mode. If no vSwitch in VSwitchIds meets the requirements, instance creation fails.</li>
+     * <li>Tolerant: Fault-tolerant mode. If no vSwitch in VSwitchIds meets the requirements, no secondary ENIs are configured, and the instance is still created.</li>
      * </ul>
      * <p>Default value: Strict.</p>
      * 
@@ -495,11 +496,11 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
     /**
      * <p>The protection period of the spot instance. Unit: hours. Valid values:</p>
      * <ul>
-     * <li>1: After a spot instance is created, Alibaba Cloud ensures that the instance is not automatically released within 1 hour. After 1 hour, the system compares the bid price with the market price and checks resource availability to determine whether to retain automatic release the instance.</li>
-     * <li>0: After a spot instance is created, Alibaba Cloud does not ensure that the instance runs for 1 hour. The system compares the bid price with the market price and checks resource availability to determine whether to retain automatic release the instance.</li>
+     * <li>1: Alibaba Cloud guarantees that the instance runs for 1 hour after it is created and is not subject to automatic release. After 1 hour, the system automatically compares your bid with the marketplace price and checks resource inventory to determine whether to retain or revoke the instance.</li>
+     * <li>0: Alibaba Cloud does not guarantee that the instance runs for 1 hour after it is created. The system automatically compares your bid with the marketplace price and checks resource inventory to determine whether to retain or revoke the instance.</li>
      * </ul>
      * <blockquote>
-     * <p>Alibaba Cloud sends an ECS system event notification 5 minutes before the instance is released. Spot instances are billed by second. We recommend that you select an appropriate protection period based on the expected task execution duration.</p>
+     * <p>Alibaba Cloud sends you a notification by using ECS system events 5 minutes before the instance is revoked. Spot instances use billing by the second. We recommend that you select an appropriate protection period based on the execution duration of your tasks.</p>
      * </blockquote>
      * <p>Default value: 1.</p>
      * 
@@ -510,7 +511,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
     public Integer spotDuration;
 
     /**
-     * <p>The interruption mode of the spot instance. Currently, only Terminate (default) is supported, which directly releases the instance.</p>
+     * <p>The interruption pattern of the spot instance. Currently, only Terminate (default) is supported, which directly releases the instance.</p>
      * 
      * <strong>example:</strong>
      * <p>Terminate</p>
@@ -519,17 +520,17 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
     public String spotInterruptionBehavior;
 
     /**
-     * <p>The information about spot instance types.</p>
+     * <p>The information about the spot instance types.</p>
      */
     @NameInMap("SpotPriceLimits")
     public java.util.List<ModifyScalingConfigurationRequestSpotPriceLimits> spotPriceLimits;
 
     /**
-     * <p>The preemption policy for pay-as-you-go instances. Valid values:</p>
+     * <p>The preemption policy for the pay-as-you-go instance. Valid values:</p>
      * <ul>
-     * <li>NoSpot: a regular pay-as-you-go instance.</li>
-     * <li>SpotWithPriceLimit: a spot instance with a user-defined maximum hourly price.</li>
-     * <li>SpotAsPriceGo: a spot instance for which the market price at the time of purchase is automatically used as the bid price.</li>
+     * <li>NoSpot: The instance is a regular pay-as-you-go instance.</li>
+     * <li>SpotWithPriceLimit: The instance is a spot instance with a maximum price limit.</li>
+     * <li>SpotAsPriceGo: The system automatically places bids based on the current market price.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -539,7 +540,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
     public String spotStrategy;
 
     /**
-     * <p>The storage set ID.</p>
+     * <p>The ID of the storage set.</p>
      * 
      * <strong>example:</strong>
      * <p>ss-bp67acfmxazb4p****</p>
@@ -548,7 +549,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
     public String storageSetId;
 
     /**
-     * <p>The maximum number of partitions in the storage set. The value must be an integer that is greater than or equal to 2.</p>
+     * <p>The maximum number of partitions in the storage set. The value must be an integer greater than or equal to 2.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -557,25 +558,25 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
     public Integer storageSetPartitionNumber;
 
     /**
-     * <p>The multi-disk types for the system cloud disk. When a disk type with a higher priority is unavailable, Auto Scaling automatically attempts the next-priority disk type to create the system cloud disk. Valid values:</p>
+     * <p>The disk types for the system cloud disk. If a disk type with a higher priority is unavailable, Auto Scaling automatically attempts to use the disk type with the next highest priority to create the system cloud disk. Valid values:</p>
      * <ul>
      * <li>cloud: basic cloud disk.</li>
      * <li>cloud_efficiency: ultra cloud disk.</li>
-     * <li>cloud_ssd: standard SSD.</li>
-     * <li>cloud_essd: Enterprise SSD (ESSD).</li>
+     * <li>cloud_ssd: standard SSD cloud disk.</li>
+     * <li>cloud_essd: ESSD cloud disk.</li>
      * </ul>
      * <blockquote>
-     * <p>If you specify this parameter, you cannot specify <code>SystemDisk.Category</code> at the same time.</p>
+     * <p>You cannot specify both this parameter and <code>SystemDisk.Category</code>.</p>
      * </blockquote>
      */
     @NameInMap("SystemDiskCategories")
     public java.util.List<String> systemDiskCategories;
 
     /**
-     * <p>The tags of the ECS instance. Tags are specified as key-value pairs. You can specify up to 20 tags. The following limits apply to Key and Value: </p>
+     * <p>The tags of the ECS instance. Tags are passed in as key-value pairs. You can add up to 20 tags. The requirements for keys and values are as follows: </p>
      * <ul>
-     * <li>Key can be up to 64 characters in length and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>. Key cannot be an empty string. </li>
-     * <li>Value can be up to 128 characters in length and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>. Value can be an empty string.</li>
+     * <li>A key can be up to 64 characters in length, cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>. A key cannot be an empty string. </li>
+     * <li>A value can be up to 128 characters in length, cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>. A value can be an empty string.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -587,9 +588,9 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
     /**
      * <p>Specifies whether to create the instance on a dedicated host. Valid values:</p>
      * <ul>
-     * <li><p>default: creates an instance that is not on a dedicated host.</p>
+     * <li><p>default: The instance is created on a shared host.</p>
      * </li>
-     * <li><p>host: creates an instance on a dedicated host. If you do not specify DedicatedHostId, Alibaba Cloud automatically selects a dedicated host for the instance.</p>
+     * <li><p>host: The instance is created on a dedicated host. If you do not specify DedicatedHostId, Alibaba Cloud automatically selects a dedicated host for the instance.</p>
      * </li>
      * </ul>
      * 
@@ -600,7 +601,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
     public String tenancy;
 
     /**
-     * <p>The user data of the ECS instance. The data must be encoded in Base64. The maximum size of the raw data before encoding is 32 KB.</p>
+     * <p>The user data of the ECS instance. The user data must be encoded in Base64. The maximum size of the raw data before encoding is 32 KB.</p>
      * 
      * <strong>example:</strong>
      * <p>ZWNobyBoZWxsbyBlY3Mh</p>
@@ -1112,13 +1113,9 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
 
     public static class ModifyScalingConfigurationRequestImageOptions extends TeaModel {
         /**
-         * <p>Specifies whether the ECS instance uses the ecs-user account to log on. For more information, see <a href="https://help.aliyun.com/document_detail/388447.html">Manage the logon name of an ECS instance</a>. Valid values:</p>
-         * <ul>
-         * <li><p>true: The ecs-user account is used.</p>
-         * </li>
-         * <li><p>false: The ecs-user account is not used.</p>
-         * </li>
-         * </ul>
+         * <p>Specifies whether to log on to the ECS instance as the ecs-user user. For more information, see <a href="https://help.aliyun.com/document_detail/388447.html">Manage the logon username of an ECS instance</a>. Valid values:</p>
+         * <p>true: yes.</p>
+         * <p>false: no.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -1143,7 +1140,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
 
     public static class ModifyScalingConfigurationRequestPrivatePoolOptions extends TeaModel {
         /**
-         * <p>The private pool ID, which is the ID of the elasticity assurance or capacity reservation.</p>
+         * <p>The ID of the private pool, which is the ID of the Elasticity Assurance or Capacity Reservation.</p>
          * 
          * <strong>example:</strong>
          * <p>eap-bp67acfmxazb4****</p>
@@ -1152,13 +1149,13 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
         public String id;
 
         /**
-         * <p>The private pool option for instance startup. A private pool is generated after an elasticity assurance or capacity reservation takes effect. You can select a private pool when you start an instance. Valid values:</p>
+         * <p>The private pool matching criteria for instance startup. After Elasticity Assurance or Capacity Reservation takes effect, a private pool is generated for you to select when you start an instance. Valid values:</p>
          * <ul>
-         * <li><p>Open: open mode. The system automatically matches an open private pool. If no matching private pool is available, the public pool is used to start the instance. You do not need to specify PrivatePoolOptions.Id in this mode.</p>
+         * <li><p>Open: open mode. The system automatically matches an open private pool. If no matching private pool is available, the system uses resources from the public pool to start the instance. In this mode, you do not need to specify the PrivatePoolOptions.Id parameter.</p>
          * </li>
-         * <li><p>Target: specified mode. A specified private pool is used to start the instance. If the specified private pool is unavailable, the instance fails to start. In this mode, you must specify the private pool ID, which means PrivatePoolOptions.Id is required.</p>
+         * <li><p>Target: specified mode. The system uses the specified private pool to start the instance. If the specified private pool is unavailable, the instance fails to be started. In this mode, you must specify the private pool ID, which means the PrivatePoolOptions.Id parameter is required.</p>
          * </li>
-         * <li><p>None: no private pool is used. The instance does not use any private pool capacity for startup.</p>
+         * <li><p>None: no private pool. The system does not use a private pool to start the instance.</p>
          * </li>
          * </ul>
          * 
@@ -1193,7 +1190,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
 
     public static class ModifyScalingConfigurationRequestSystemDisk extends TeaModel {
         /**
-         * <p>The ID of the automatic snapshot policy applied to the system cloud disk.</p>
+         * <p>The ID of the automatic snapshot policy that is applied to the system cloud disk.</p>
          * 
          * <strong>example:</strong>
          * <p>sp-bp12m37ccmxvbmi5****</p>
@@ -1204,14 +1201,13 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
         /**
          * <p>Specifies whether to enable the burst feature for the system cloud disk. Valid values:</p>
          * <ul>
-         * <li>true: enables the burst feature.</li>
-         * <li>false: does not enable the burst feature.<blockquote>
+         * <li>true: enables the feature.</li>
+         * <li>false: disables the feature. <blockquote>
          * <p>This parameter is supported only when <code>SystemDisk.Category</code> is set to <code>cloud_auto</code>.</p>
          * </blockquote>
          * </li>
          * </ul>
-         * <p>&lt;props=&quot;china&quot;&gt;For more information, see [ESSD AutoPL disks](
-         * <a href="https://help.aliyun.com/document_detail/368372.html">ESSD AutoPL cloud disks</a></p>
+         * <p>&lt;props=&quot;china&quot;&gt;For more information, see <a href="https://help.aliyun.com/document_detail/368372.html">ESSD AutoPL cloud disks</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -1222,13 +1218,13 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
         /**
          * <p>The category of the system cloud disk. Valid values:</p>
          * <ul>
-         * <li>cloud: basic cloud disk.</li>
-         * <li>cloud_efficiency: ultra cloud disk.</li>
-         * <li>cloud_ssd: standard SSD.</li>
-         * <li>cloud_essd: Enterprise SSD (ESSD).</li>
-         * <li>ephemeral_ssd: local SSD.</li>
+         * <li>cloud: basic cloud disk</li>
+         * <li>cloud_efficiency: ultra disk</li>
+         * <li>cloud_ssd: standard SSD</li>
+         * <li>cloud_essd: ESSD</li>
+         * <li>ephemeral_ssd: local SSD</li>
          * </ul>
-         * <p>This parameter cannot be specified together with <code>SystemDiskCategories</code>. If neither this parameter nor <code>SystemDiskCategories</code> is specified, a default value is used. If the instance type belongs to Generation I instance families and the instance is not an I/O optimization instance, the default value is cloud. Otherwise, the default value is cloud_efficiency.</p>
+         * <p>You cannot specify this parameter and SystemDiskCategories at the same time. If neither this parameter nor SystemDiskCategories is specified, this parameter has a default value. If InstanceType is set to a Generation I instance type and the instance is a non-I/O optimization instance, the default value is cloud. Otherwise, the default value is cloud_efficiency.</p>
          * 
          * <strong>example:</strong>
          * <p>cloud_efficiency</p>
@@ -1246,7 +1242,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the system cloud disk. The name must be 2 to 128 characters in length and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter or Chinese character and cannot start with http:// or https://. Default value: empty.</p>
+         * <p>The name of the system cloud disk. The name must be 2 to 128 characters in length, and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with http:// or https://. Default value: empty.</p>
          * 
          * <strong>example:</strong>
          * <p>cloud_ssdSystem</p>
@@ -1255,7 +1251,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
         public String diskName;
 
         /**
-         * <p>The encryption algorithm for the system cloud disk. Valid values:</p>
+         * <p>The encryption algorithm used for the system cloud disk. Valid values:</p>
          * <ul>
          * <li>AES-256.</li>
          * <li>SM4-128.</li>
@@ -1292,7 +1288,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
         public String KMSKeyId;
 
         /**
-         * <p>The performance level (PL) of the system cloud disk when the disk is an ESSD. Valid values:</p>
+         * <p>When the system cloud disk is an ESSD (standard SSD), configure the settings for the performance level of the cloud disk. Valid values:</p>
          * <ul>
          * <li>PL0: A single ESSD can deliver up to 10,000 random read/write IOPS.</li>
          * <li>PL1: A single ESSD can deliver up to 50,000 random read/write IOPS.</li>
@@ -1300,7 +1296,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
          * <li>PL3: A single ESSD can deliver up to 1,000,000 random read/write IOPS.</li>
          * </ul>
          * <blockquote>
-         * <p>For more information about how to select an ESSD performance level, see <a href="https://help.aliyun.com/document_detail/122389.html">ESSDs</a>.</p>
+         * <p>For more information about how to select the performance level of an ESSD, see <a href="https://help.aliyun.com/document_detail/122389.html">ESSDs</a>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1312,7 +1308,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
         /**
          * <p>The provisioned IOPS (Input/Output Operations Per Second) performance metrics for the system cloud disk.</p>
          * <blockquote>
-         * <p>IOPS (Input/Output Operations Per Second) refers to the number of I/O operations that can be processed per second, representing the read/write (output/input) capability of block storage. Unit: operations per second.</p>
+         * <p>IOPS refers to the number of I/O operations that can be processed per second. It indicates the read and write processing capability of block storage. Unit: operations per second.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1325,7 +1321,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
          * <p>The size of the system cloud disk. Unit: GiB. Valid values:</p>
          * <ul>
          * <li>Basic cloud disk: 20 to 500.</li>
-         * <li>ESSD:<ul>
+         * <li>ESSD (standard SSD):<ul>
          * <li>PL0: 1 to 2048.</li>
          * <li>PL1: 20 to 2048.</li>
          * <li>PL2: 461 to 2048.</li>
@@ -1488,7 +1484,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
 
     public static class ModifyScalingConfigurationRequestDataDisks extends TeaModel {
         /**
-         * <p>The ID of the automatic snapshot policy applied to the data cloud disk.</p>
+         * <p>The ID of the automatic snapshot policy that is applied to the data cloud disk.</p>
          * 
          * <strong>example:</strong>
          * <p>sp-bp19nq9enxqkomib****</p>
@@ -1499,13 +1495,13 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
         /**
          * <p>Specifies whether to enable the burst feature for the data cloud disk. Valid values:</p>
          * <ul>
-         * <li>true: enables the burst feature.</li>
-         * <li>false: does not enable the burst feature.<blockquote>
-         * <p>This parameter is supported only when <code>SystemDisk.Category</code> is set to <code>cloud_auto</code>.</p>
+         * <li>true: Enables the burst feature.</li>
+         * <li>false: Disables the burst feature.<blockquote>
+         * <p>You can set this parameter only when <code>SystemDisk.Category</code> is set to <code>cloud_auto</code>.</p>
          * </blockquote>
          * </li>
          * </ul>
-         * <p>&lt;props=&quot;china&quot;&gt;For more information, see <a href="https://help.aliyun.com/document_detail/368372.html">ESSD AutoPL disks</a>.</p>
+         * <p>&lt;props=&quot;china&quot;&gt;For more information, see <a href="https://help.aliyun.com/document_detail/368372.html">ESSD AutoPLs</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -1514,10 +1510,10 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
         public Boolean burstingEnabled;
 
         /**
-         * <p>The multiple disk types of the data cloud disk. Valid values:</p>
+         * <p>The disk type of the data cloud disk. Valid values:</p>
          * <ul>
          * <li>cloud: basic cloud disk. The DeleteWithInstance property of a basic cloud disk created along with the instance is set to true.</li>
-         * <li>cloud_efficiency: ultra cloud disk.</li>
+         * <li>cloud_efficiency: ultra disk.</li>
          * <li>cloud_ssd: standard SSD.</li>
          * <li>cloud_essd: ESSD.</li>
          * <li>ephemeral_ssd: local SSD.</li>
@@ -1525,7 +1521,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
          * <li>cloud_regional_disk_auto: regional ESSD.</li>
          * </ul>
          * <blockquote>
-         * <p>You cannot specify this parameter together with <code>DataDisk.Category</code>.</p>
+         * <p>If you specify this parameter, you cannot specify <code>DataDisk.Category</code> at the same time.</p>
          * </blockquote>
          */
         @NameInMap("Categories")
@@ -1535,14 +1531,14 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
          * <p>The category of the data cloud disk. Valid values:</p>
          * <ul>
          * <li>cloud: basic cloud disk. The DeleteWithInstance attribute of a basic cloud disk created along with the instance is set to true.</li>
-         * <li>cloud_efficiency: ultra cloud disk.</li>
+         * <li>cloud_efficiency: ultra disk.</li>
          * <li>cloud_ssd: standard SSD.</li>
          * <li>cloud_essd: ESSD.</li>
          * <li>ephemeral_ssd: local SSD.</li>
          * <li>cloud_auto: ESSD AutoPL.</li>
          * <li>cloud_regional_disk_auto: regional ESSD.</li>
          * </ul>
-         * <p>This parameter cannot be specified together with <code>DataDisk.Categories</code>. If neither this parameter nor <code>DataDisk.Categories</code> is specified, the default value is used:</p>
+         * <p>You cannot specify this parameter and <code>DataDisk.Categories</code> at the same time. If neither this parameter nor <code>DataDisk.Categories</code> is specified, the default value is used:</p>
          * <ul>
          * <li><p>For I/O optimized instances, the default value is cloud_efficiency.</p>
          * </li>
@@ -1557,12 +1553,12 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
         public String category;
 
         /**
-         * <p>Specifies whether the data cloud disk is released when the instance is released. Valid values:</p>
+         * <p>Specifies whether to release the data cloud disk when the instance is released. Valid values:</p>
          * <ul>
          * <li>true: The data cloud disk is released when the instance is released.</li>
          * <li>false: The data cloud disk is retained when the instance is released.</li>
          * </ul>
-         * <p>This parameter can be set only for independent cloud disks (DataDisk.Category is set to cloud, cloud_efficiency, cloud_ssd, cloud_essd, or cloud_auto). Otherwise, an error is returned.</p>
+         * <p>You can set this parameter only for independent cloud disks (when DataDisk.Category is set to cloud, cloud_efficiency, cloud_ssd, cloud_essd, or cloud_auto). Otherwise, an error is reported.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -1580,7 +1576,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
         public String description;
 
         /**
-         * <p>The mount point of the data cloud disk. If you do not specify this parameter, the system uses the default behavior to allocate a mount point during automatic creation of the ECS instance. The mount points range from /dev/xvdb to /dev/xvdz.</p>
+         * <p>The mount point of the data cloud disk. If you do not specify this parameter, the default is that the system will allocate a mount point during the automatic creation of the ECS instance. The mount point starts from /dev/xvdb and ends at /dev/xvdz.</p>
          * 
          * <strong>example:</strong>
          * <p>/dev/xvdd</p>
@@ -1589,7 +1585,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
         public String device;
 
         /**
-         * <p>The name of the data cloud disk. The name must be 2 to 128 characters in length and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter or Chinese character and cannot start with <code>http://</code> or <code>https://</code>.</p>
+         * <p>The name of the system cloud disk. It must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with <code>http://</code> or <code>https://</code>. It can contain digits, colons (:), underscores (_), and hyphens (-).</p>
          * 
          * <strong>example:</strong>
          * <p>cloud_ssdData</p>
@@ -1600,8 +1596,8 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
         /**
          * <p>Specifies whether to encrypt the data cloud disk. Valid values:</p>
          * <ul>
-         * <li>true: encrypts the data cloud disk.</li>
-         * <li>false: does not encrypt the data cloud disk.</li>
+         * <li>true: Encrypts the data cloud disk.</li>
+         * <li>false: Does not encrypt the data cloud disk.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1611,7 +1607,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
         public String encrypted;
 
         /**
-         * <p>The ID of the KMS key for the data cloud disk.</p>
+         * <p>The ID of the Key Management Service (KMS) key that is used to encrypt the data cloud disk.</p>
          * 
          * <strong>example:</strong>
          * <p>0e478b7a-4262-4802-b8cb-00d3fb40****</p>
@@ -1620,7 +1616,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
         public String KMSKeyId;
 
         /**
-         * <p>The performance level of the data cloud disk when the disk is an ESSD. Valid values:</p>
+         * <p>When the data cloud disk is an ESSD (standard SSD), configure the settings for the performance level of the cloud disk. Valid values:</p>
          * <ul>
          * <li>PL0: A single ESSD can deliver up to 10,000 random read/write IOPS.</li>
          * <li>PL1: A single ESSD can deliver up to 50,000 random read/write IOPS.</li>
@@ -1628,7 +1624,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
          * <li>PL3: A single ESSD can deliver up to 1,000,000 random read/write IOPS.</li>
          * </ul>
          * <blockquote>
-         * <p>For more information about how to select an ESSD performance level, see <a href="https://help.aliyun.com/document_detail/122389.html">ESSDs</a>.</p>
+         * <p>For more information about how to select the performance level of an ESSD, see <a href="https://help.aliyun.com/document_detail/122389.html">ESSDs</a>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1640,7 +1636,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
         /**
          * <p>The provisioned IOPS (Input/Output Operations Per Second) performance metrics of the data cloud disk.</p>
          * <blockquote>
-         * <p>IOPS (Input/Output Operations Per Second) measures the number of read and write operations that a block storage device can process per second.</p>
+         * <p>IOPS refers to the number of I/O operations that can be processed per second. It indicates the read and write capability of the block storage. Unit: IOPS.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1658,7 +1654,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
          * <li>cloud_essd: 20 to 32768.</li>
          * <li>ephemeral_ssd: 5 to 800.</li>
          * </ul>
-         * <p>After you specify this parameter, the disk size must be greater than or equal to the size of the snapshot specified by SnapshotId.</p>
+         * <p>If you specify this parameter, the disk size must be greater than or equal to the snapshot size specified by SnapshotId.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -1667,8 +1663,8 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
         public Integer size;
 
         /**
-         * <p>The ID of the snapshot used to create the data cloud disk. After this parameter is specified, DataDisk.Size is ignored, and the size of the created disk is the size of the specified snapshot.</p>
-         * <p>If the snapshot was created on or before July 15, 2013, the request is rejected and the error message InvalidSnapshot.TooOld is returned.</p>
+         * <p>The ID of the snapshot that is used to create the data cloud disk. If you specify this parameter, DataDisk.Size is ignored, and the actual size of the created disk is the same as the size of the specified snapshot.</p>
+         * <p>If the snapshot was created on or before July 15, 2013, the call is rejected and the InvalidSnapshot.TooOld error code is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>s-snapshot****</p>
@@ -1797,20 +1793,20 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
 
     public static class ModifyScalingConfigurationRequestInstancePatternInfos extends TeaModel {
         /**
-         * <p>The architecture types of the instance type. Valid values:</p>
+         * <p>The architecture type of the instance family. Valid values:</p>
          * <ul>
          * <li>X86: x86 computing.</li>
          * <li>Heterogeneous: heterogeneous computing, such as GPU or FPGA.</li>
-         * <li>BareMental: ECS Bare Metal Instance.</li>
+         * <li>BareMental: ECS Bare Metal server.</li>
          * <li>Arm: Arm computing.</li>
          * </ul>
-         * <p>Default value: all architecture types are included.</p>
+         * <p>Default value: all architecture types.</p>
          */
         @NameInMap("Architectures")
         public java.util.List<String> architectures;
 
         /**
-         * <p>Specifies whether to include burstable instance types. Valid values:</p>
+         * <p>Specifies whether the instance type is a burstable instance type. Valid values:</p>
          * <ul>
          * <li>Exclude: excludes burstable instance types.</li>
          * <li>Include: includes burstable instance types.</li>
@@ -1825,14 +1821,14 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
         public String burstablePerformance;
 
         /**
-         * <p>The number of vCPU cores of the instance type in intelligent configuration mode, used to filter instance types that meet the requirements. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance families</a>.</p>
+         * <p>The number of vCPU cores for the instance type in intelligent configuration mode, used to filter instance types that meet your requirements. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance families</a>.</p>
          * <p>Note the following information:</p>
          * <ul>
-         * <li><p>The InstancePatternInfo parameter applies only to scaling groups whose network type is VPC.</p>
+         * <li><p>The InstancePatternInfo parameter is applicable only when the network type of the scaling group is VPC.</p>
          * </li>
-         * <li><p>You must specify both InstancePatternInfo.Cores and InstancePatternInfo.Memory.</p>
+         * <li><p>You must configure both InstancePatternInfo.Cores and InstancePatternInfo.Memory for the InstancePatternInfo parameter.</p>
          * </li>
-         * <li><p>If you have specified instance types by using the InstanceType or InstanceTypes parameter, Auto Scaling preferentially uses the specified instance types for scale-out. When the specified instance types are out of stock, Auto Scaling selects the lowest-priced instance type from those that match the InstancePatternInfo parameter values.</p>
+         * <li><p>If you have already specified instance types by using the InstanceType or InstanceTypes parameter, Auto Scaling preferentially uses the specified instance types for scale-out. If the specified instance types are out of stock, Auto Scaling preferentially uses the instance type with the lowest price among those that match the InstancePatternInfo parameter values for scale-out.</p>
          * </li>
          * </ul>
          * 
@@ -1843,7 +1839,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
         public Integer cores;
 
         /**
-         * <p>The CPU architectures of the instance. Valid values:</p>
+         * <p>The CPU architecture of the instance. Valid values:</p>
          * <blockquote>
          * <p>N indicates that you can specify multiple CPU architectures. Valid values of N: 1 to 2.</p>
          * </blockquote>
@@ -1856,17 +1852,17 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
         public java.util.List<String> cpuArchitectures;
 
         /**
-         * <p>The instance types to exclude. You can use wildcard characters (*) to exclude a single instance type or an entire instance family. Examples:</p>
+         * <p>The instance types to be excluded. You can use a wildcard (*) to exclude a single instance type or an entire instance family. Examples:</p>
          * <ul>
          * <li>ecs.c6.large: excludes the ecs.c6.large instance type.</li>
-         * <li>ecs.c6.*: excludes the entire c6 instance family.</li>
+         * <li>ecs.c6.*: excludes all instance types in the c6 instance family.</li>
          * </ul>
          */
         @NameInMap("ExcludedInstanceTypes")
         public java.util.List<String> excludedInstanceTypes;
 
         /**
-         * <p>The GPU types.</p>
+         * <p>The GPU type.</p>
          */
         @NameInMap("GpuSpecs")
         public java.util.List<String> gpuSpecs;
@@ -1885,9 +1881,9 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
          * <li>Compute-optimized with GPU: GPU-accelerated compute-optimized.</li>
          * <li>Visual Compute-optimized: visual compute-optimized.</li>
          * <li>Heterogeneous Service: heterogeneous service.</li>
-         * <li>Compute-optimized with FPGA: FPGA compute-optimized.</li>
-         * <li>Compute-optimized with NPU: NPU compute-optimized.</li>
-         * <li>ECS Bare Metal: ECS Bare Metal Instance.</li>
+         * <li>Compute-optimized with FPGA: FPGA-accelerated compute-optimized.</li>
+         * <li>Compute-optimized with NPU: NPU-accelerated compute-optimized.</li>
+         * <li>ECS Bare Metal: ECS Bare Metal server.</li>
          * <li>High Performance Compute: high-performance computing (HPC).</li>
          * </ul>
          */
@@ -1895,11 +1891,11 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
         public java.util.List<String> instanceCategories;
 
         /**
-         * <p>The level of the instance family, used to filter instance types that meet the requirements. This parameter takes effect when <code>CostOptimization</code> is enabled. Valid values:</p>
+         * <p>The level of the instance family used to filter instance types that meet your requirements. This parameter takes effect only when <code>CostOptimization</code> is enabled. Valid values:</p>
          * <ul>
-         * <li>EntryLevel: entry level, which refers to shared instance types. These instance types are more cost-effective but cannot guarantee stable computing performance. They are suitable for scenarios with low CPU utilization. For more information, see <a href="https://help.aliyun.com/document_detail/108489.html">Shared instance families</a>.</li>
-         * <li>EnterpriseLevel: enterprise level. These instance types provide stable performance and dedicated resources. They are suitable for scenarios that require high stability. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance families</a>.</li>
-         * <li>CreditEntryLevel: credit entry level, which refers to burstable instances. These instance types use CPU credits to ensure computing performance. They are suitable for scenarios with low average CPU utilization and occasional bursts. For more information, see <a href="https://help.aliyun.com/document_detail/59977.html">Overview of burstable instances</a>.</li>
+         * <li>EntryLevel: entry-level, which refers to shared instance types. These instance types are more cost-effective but cannot guarantee stable computing performance. They are suitable for business scenarios with low CPU utilization. For more information, see <a href="https://help.aliyun.com/document_detail/108489.html">Shared instance families</a>.</li>
+         * <li>EnterpriseLevel: enterprise-level. These instance types provide stable performance and dedicated resources, and are suitable for business scenarios that require high stability. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance families</a>.</li>
+         * <li>CreditEntryLevel: credit entry-level, which refers to burstable instances. These instance types ensure computing performance by using CPU credits and are suitable for business scenarios with low CPU utilization but occasional CPU spikes. For more information, see <a href="https://help.aliyun.com/document_detail/59977.html">Overview of burstable instances</a>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1909,13 +1905,13 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
         public String instanceFamilyLevel;
 
         /**
-         * <p>The instance families to query. N indicates that you can specify multiple instance families. Valid values of N: 1 to 10.</p>
+         * <p>The instance families to be queried. N indicates that you can specify multiple instance families. Valid values of N: 1 to 10.</p>
          */
         @NameInMap("InstanceTypeFamilies")
         public java.util.List<String> instanceTypeFamilies;
 
         /**
-         * <p>The maximum hourly price for pay-as-you-go or spot instances in intelligent configuration mode, used to filter instance types that meet the requirements.</p>
+         * <p>The maximum acceptable hourly price for pay-as-you-go or spot instances in intelligent configuration mode, used to filter instance types that meet your requirements.</p>
          * <blockquote>
          * <p>This parameter is required when SpotStrategy is set to SpotWithPriceLimit. In other cases, this parameter is optional.</p>
          * </blockquote>
@@ -1927,9 +1923,9 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
         public Float maxPrice;
 
         /**
-         * <p>The maximum number of vCPU cores of the instance type.</p>
+         * <p>The maximum number of vCPU cores for the instance type.</p>
          * <blockquote>
-         * <p>MaximumCpuCoreCount cannot exceed 4 times the value of MinimumCpuCoreCount.</p>
+         * <p>The value of MaximumCpuCoreCount cannot exceed four times the value of MinimumCpuCoreCount.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1939,7 +1935,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
         public Integer maximumCpuCoreCount;
 
         /**
-         * <p>The maximum number of GPUs of the instance. Valid values: positive integers.</p>
+         * <p>The maximum number of GPUs for the instance. Valid values: positive integers.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -1957,7 +1953,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
         public Float maximumMemorySize;
 
         /**
-         * <p>The memory size of the instance type in intelligent configuration mode. Unit: GiB. This parameter is used to filter instance types that meet the requirements.</p>
+         * <p>The memory size of the instance type in GiB in intelligent configuration mode, used to filter instance types that meet your requirements.</p>
          * 
          * <strong>example:</strong>
          * <p>4</p>
@@ -1966,7 +1962,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
         public Float memory;
 
         /**
-         * <p>The minimum baseline vCPU computing performance (sum of all vCPUs) for burstable instances (t5 and t6).</p>
+         * <p>The minimum baseline vCPU computing performance (the sum of all vCPUs) for burstable instances of the t5 and t6 instance families.</p>
          * 
          * <strong>example:</strong>
          * <p>12</p>
@@ -1975,7 +1971,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
         public Integer minimumBaselineCredit;
 
         /**
-         * <p>The minimum number of vCPU cores of the instance.</p>
+         * <p>The minimum number of vCPU cores for the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -1984,7 +1980,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
         public Integer minimumCpuCoreCount;
 
         /**
-         * <p>The minimum upper limit of IPv6 addresses on a single elastic network interfaces (ENIs) of the instance.</p>
+         * <p>The minimum value for the maximum number of IPv6 addresses per elastic network interface controller (NIC) supported by the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1993,8 +1989,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
         public Integer minimumEniIpv6AddressQuantity;
 
         /**
-         * <p>The minimum number of IPv4 addresses per ENI supported by the instance.
-         * [_single.</p>
+         * <p>The minimum value for the maximum number of IPv4 addresses per elastic network interface controller (NIC) supported by the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -2003,7 +1998,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
         public Integer minimumEniPrivateIpAddressQuantity;
 
         /**
-         * <p>The minimum number of elastic network interfaces (ENIs) supported by the instance.</p>
+         * <p>The minimum value for the maximum number of elastic network interfaces (ENIs) that can be attached to the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -2012,7 +2007,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
         public Integer minimumEniQuantity;
 
         /**
-         * <p>The minimum number of GPUs of the instance. Valid values: positive integers.</p>
+         * <p>The minimum number of GPUs for the instance. Valid values: positive integers.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -2021,7 +2016,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
         public Integer minimumGpuAmount;
 
         /**
-         * <p>The minimum initial vCPU credits for burstable instances (t5 and t6).</p>
+         * <p>The minimum initial vCPU credit value for burstable instances of the t5 and t6 instance families.</p>
          * 
          * <strong>example:</strong>
          * <p>12</p>
@@ -2039,7 +2034,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
         public Float minimumMemorySize;
 
         /**
-         * <p>The processor models of the instance. N indicates that you can specify multiple processor models. Valid values of N: 1 to 10.</p>
+         * <p>The physical processor model of the instance. N indicates that you can specify multiple processor models. Valid values of N: 1 to 10.</p>
          */
         @NameInMap("PhysicalProcessorModels")
         public java.util.List<String> physicalProcessorModels;
@@ -2237,7 +2232,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
 
     public static class ModifyScalingConfigurationRequestInstanceTypeCandidateOptions extends TeaModel {
         /**
-         * <p>The CIDR blocks for optional vSwitches when supplementing vSwitches in other zones.</p>
+         * <p>The CIDR blocks of the optional vSwitches to specify when supplementing vSwitches in other zones is allowed.</p>
          */
         @NameInMap("AllowCidrBlocks")
         public java.util.List<String> allowCidrBlocks;
@@ -2245,8 +2240,8 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
         /**
          * <p>Specifies whether to allow supplementing vSwitches in other zones.</p>
          * <blockquote>
-         * <p>The instance type remains unchanged. Only alternative zones are selected. When all selected zones of the scaling group cannot be used for scale-out due to issues such as insufficient inventory, new zone vSwitches are automatically added to the scaling group based on this configuration.
-         * For example, if the scaling group is configured with the cn-hangzhou-h and cn-hangzhou-g zones, and neither zone can be used for scale-out, Auto Scaling may create a vSwitch in cn-hangzhou-k based on real-time inventory and add it to the scaling group.</p>
+         * <p>The instance type remains unchanged, and only new zones are used as fallbacks. If the scaling group cannot scale out in any of the selected zones due to issues such as insufficient stock, the system automatically adds vSwitches in new zones to the scaling group based on this configuration.
+         * For example, if the scaling group is configured with the cn-hangzhou-h and cn-hangzhou-g zones, and scale-out fails in both zones, Auto Scaling may create a vSwitch in the cn-hangzhou-k zone and add it to the scaling group based on real-time stock availability.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -2256,9 +2251,9 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
         public Boolean allowCrossAz;
 
         /**
-         * <p>Specifies whether to allow supplementing instance types from other generations.</p>
+         * <p>Specifies whether to allow supplementing instance types of other generations.</p>
          * <ul>
-         * <li>For example, if the current instance type is ecs.c7.large, enabling this option allows fallback to instance types such as ecs.c6.large and ecs.c8.large.</li>
+         * <li>For example, if the current instance type is ecs.c7.large, instance types such as ecs.c6.large and ecs.c8.large can be used as fallbacks after this feature is enabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -2277,7 +2272,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
         public Boolean enabled;
 
         /**
-         * <p>The maximum price for fallback instance types.</p>
+         * <p>The maximum price for the fallback instance types.</p>
          * 
          * <strong>example:</strong>
          * <p>1.5</p>
@@ -2334,12 +2329,12 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
 
     public static class ModifyScalingConfigurationRequestInstanceTypeOverrides extends TeaModel {
         /**
-         * <p>To specify the capacity of an instance type in the scaling configuration, specify both this parameter and InstanceTypeOverride.WeightedCapacity.</p>
-         * <p>This parameter specifies the instance type. You can specify multiple instance types and use the InstanceTypeOverride.WeightedCapacity parameter to extend multi-instance-type support with custom weights.</p>
+         * <p>The instance type. If you want to specify the capacity of the instance type in the scaling configuration, specify this parameter and InstanceTypeOverride.WeightedCapacity at the same time.</p>
+         * <p>You can specify multiple instance types and use this parameter together with InstanceTypeOverride.WeightedCapacity to support custom weights for multiple instance types.</p>
          * <blockquote>
-         * <p>You cannot specify this parameter together with instanceTypes.</p>
+         * <p>If you specify this parameter, you cannot specify instanceTypes at the same time.</p>
          * </blockquote>
-         * <p>Valid values of InstanceType: ECS instance types that are available for purchase.</p>
+         * <p>Valid values of InstanceType: available ECS instance types.</p>
          * 
          * <strong>example:</strong>
          * <p>ecs.c5.xlarge</p>
@@ -2348,18 +2343,19 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
         public String instanceType;
 
         /**
-         * <p>To scale the scaling group based on instance type capacity, specify this parameter after specifying LaunchTemplateOverride.InstanceType.</p>
-         * <p>This parameter specifies the weight of the instance type, which represents the capacity of a single instance of this type in the scaling group. A larger weight means fewer instances of this type are required to meet the expected capacity.</p>
-         * <p>Because instance types differ in vCPUs, memory, and other performance metrics, you can assign different weights to different instance types based on your requirements.</p>
+         * <p>The weight of the instance type. If you want the scaling group to scale based on the capacity of the instance type, specify this parameter after you specify LaunchTemplateOverride.InstanceType.</p>
+         * <p>This parameter specifies the weight of the instance type, which indicates the capacity that a single instance of the instance type provides in the scaling group.
+         * A greater weight indicates that fewer instances of the instance type are required to meet the expected capacity.</p>
+         * <p>Because instance types have different performance metrics such as the number of vCPUs and memory size, you can configure different weights for different instance types based on your business requirements.</p>
          * <p>Example:</p>
          * <ul>
          * <li>Current capacity: 0.</li>
-         * <li>Expected number of instances: 6.</li>
-         * <li>Capacity of ecs.c5.xlarge: 4.</li>
+         * <li>Expected capacity: 6.</li>
+         * <li>Capacity of the ecs.c5.xlarge instance type: 4.</li>
          * </ul>
-         * <p>To meet the expected capacity, the scaling group scales out 2 ecs.c5.xlarge instances.</p>
+         * <p>To meet the expected capacity, Auto Scaling scales out two ecs.c5.xlarge instances for you.</p>
          * <blockquote>
-         * <p>During scale-out, the capacity of the scaling group cannot exceed the sum of the maximum capacity (MaxSize) and the maximum weight of the instance types.</p>
+         * <p>When a scale-out activity is performed, the capacity of the scaling group cannot exceed the sum of the maximum capacity (MaxSize) and the maximum weight of the instance type.</p>
          * </blockquote>
          * <p>Valid values of WeightedCapacity: 1 to 500.</p>
          * 
@@ -2394,7 +2390,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
 
     public static class ModifyScalingConfigurationRequestNetworkInterfaces extends TeaModel {
         /**
-         * <p>The type of the elastic network interfaces (ENIs). When you use this parameter, you must use NetworkInterfaces to set the primary network interface controller (NIC). You cannot set SecurityGroupId or SecurityGroupIds at the same time. Valid values:</p>
+         * <p>The type of the elastic network interface controller (NIC). When you use this parameter, you must use the NetworkInterfaces Settings for the primary network interface controller (NIC), and you cannot configure the SecurityGroupId or SecurityGroupIds Settings. Valid values:</p>
          * <ul>
          * <li>Primary: primary network interface controller (NIC).</li>
          * <li>Secondary: secondary network interface controller (NIC).</li>
@@ -2408,9 +2404,9 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
         public String instanceType;
 
         /**
-         * <p>The number of randomly generated IPv6 addresses for the primary ENI. Note the following items:</p>
-         * <p>This parameter takes effect only when NetworkInterface.InstanceType is set to Primary. If NetworkInterface.InstanceType is set to Secondary or left empty, you cannot specify this parameter.</p>
-         * <p>After you specify this parameter, you cannot specify Ipv6AddressCount.</p>
+         * <p>The number of randomly generated IPv6 addresses for the primary ENI. Take note of the following items:</p>
+         * <p>This parameter takes effect only when NetworkInterface.InstanceType is set to Primary. If NetworkInterface.InstanceType is set to Secondary or left empty, you cannot configure this parameter.</p>
+         * <p>After you configure this parameter, you cannot configure Ipv6AddressCount.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -2421,12 +2417,12 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
         /**
          * <p>The communication mode of the network interface controller (NIC). Valid values:</p>
          * <ul>
-         * <li>Standard: uses the TCP communication mode.</li>
-         * <li>HighPerformance: enables the Elastic RDMA Interface (ERI) and uses the RDMA communication mode.</li>
+         * <li>Standard: uses the TCP communication pattern.</li>
+         * <li>HighPerformance: enables the Elastic RDMA Interface (ERI) and uses the RDMA communication pattern.</li>
          * </ul>
          * <p>Default value: Standard.</p>
          * <blockquote>
-         * <p>The number of elastic network interfaces (ENIs) in RDMA mode cannot exceed the limit of the instance family. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance families</a>.</p>
+         * <p>The number of elastic network interfaces (ENIs) in RDMA pattern cannot exceed the limit of the instance family. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance families</a>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -2440,7 +2436,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
          * <ul>
          * <li><p>The value cannot exceed the limit on the number of IP addresses for the instance type. For more information, see <a href="https://www.alibabacloud.com/help/en/ecs/user-guide/overview-of-instance-families">Instance families</a>.</p>
          * </li>
-         * <li><p>NetworkInterface.N.SecondaryPrivateIpAddressCount specifies the number of secondary private IPv4 addresses to assign to the ENI (excluding the primary private IP address of the ENI). The system randomly assigns IP addresses from the available CIDR block of the vSwitch (NetworkInterface.N.VSwitchId) to which the ENI belongs.</p>
+         * <li><p>NetworkInterface.N.SecondaryPrivateIpAddressCount specifies the number of secondary private IPv4 addresses to assign to the ENI, excluding the primary private IP address of the ENI. The system randomly assigns these addresses from the available CIDR block of the vSwitch (NetworkInterface.N.VSwitchId) to which the ENI belongs.</p>
          * </li>
          * </ul>
          * 
@@ -2451,18 +2447,18 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
         public Integer secondaryPrivateIpAddressCount;
 
         /**
-         * <p>The IDs of one or more security groups to which the elastic network interfaces (ENIs) belongs.</p>
+         * <p>The IDs of one or more security groups to which the network interface controller (NIC) belongs.</p>
          */
         @NameInMap("SecurityGroupIds")
         public java.util.List<String> securityGroupIds;
 
         /**
-         * <p>The IDs of the vSwitches to which the elastic network interfaces (ENIs) belongs. N specifies that you can set multiple vSwitches. Valid values of N: 1 to 10.</p>
-         * <p>Note the following items:</p>
+         * <p>The IDs of the vSwitches to which the elastic network interfaces (ENIs) belong. N indicates that you can set multiple vSwitches. Valid values of N: 1 to 10.</p>
+         * <p>Take note of the following items:</p>
          * <ul>
-         * <li>If InstanceType is set to Primary, you cannot set this parameter. The default value is the vSwitch of the instance.</li>
+         * <li>If InstanceType is set to Primary, you cannot configure the Settings for this parameter. The default value is the vSwitch to which the instance belongs.</li>
          * <li>If InstanceType is set to Secondary or left empty, this parameter is optional.</li>
-         * <li>The system selects a vSwitch that is in the same zone as the primary network interface controller (NIC) and has the most available IP addresses.</li>
+         * <li>The system selects a vSwitch that is in the same zone as the primary network interface controller (NIC) and has the most active IP addresses.</li>
          * </ul>
          */
         @NameInMap("VSwitchIds")
@@ -2567,33 +2563,33 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
 
     public static class ModifyScalingConfigurationRequestResourcePoolOptions extends TeaModel {
         /**
-         * <p>The private pool IDs, which are the elasticity assurance IDs or capacity reservation IDs. Only Target-type private pool IDs can be specified for this parameter. This parameter cannot be specified together with the PrivatePoolTags parameter.</p>
+         * <p>The ID of the private pool, which is the ID of the elasticity assurance or capacity reservation service. You can only specify the ID of a private pool in Target mode, and you cannot specify this parameter together with PrivatePoolTags.</p>
          */
         @NameInMap("PrivatePoolIds")
         public java.util.List<String> privatePoolIds;
 
         /**
-         * <p>Filters available Target private pools by tags. Valid values of N: 1 to 20.
+         * <p>Filters available Target private pools by tag. Valid values of N: 1 to 20.
          * Note:</p>
          * <ul>
-         * <li>When this parameter is specified, the system filters only the Target private pools associated with the account that match the tags and satisfy the scaling group constraints (such as zone and instance type).</li>
-         * <li>Tag matching rule: A private pool must match all specified tags.</li>
-         * <li>This parameter cannot be specified together with the PrivatePoolIds parameter.</li>
+         * <li>When you configure this parameter, the system filters private pools that match the tags and meet the scaling group constraints (such as zone and instance type) only from the Target private pools associated with your account.</li>
+         * <li>Tag matching rule: The private pool must match all specified tags.</li>
+         * <li>You cannot specify this parameter together with PrivatePoolIds.</li>
          * </ul>
          */
         @NameInMap("PrivatePoolTags")
         public java.util.List<ModifyScalingConfigurationRequestResourcePoolOptionsPrivatePoolTags> privatePoolTags;
 
         /**
-         * <p>Resource pools include private pools generated after elasticity assurance or capacity reservation takes effect, and public pools, which are available for instance startup. Valid values:</p>
+         * <p>Resource pools include private pools generated after the elasticity assurance or capacity reservation service takes effect, as well as public pools, which are available for selection during instance startup. Valid values:</p>
          * <ul>
-         * <li><p>PrivatePoolFirst: private pool first. When this strategy is selected, if ResourcePoolOptions.PrivatePoolIds is specified or PrivatePoolTags conditions are met, the corresponding private pools are used first. If no private pool is specified or the specified private pool has insufficient capacity, open-type private pools are automatically matched. If no eligible private pool is available, the public pool is used to create instances.</p>
+         * <li><p>PrivatePoolFirst: private pool first. When you select this policy, if ResourcePoolOptions.PrivatePoolIds is specified or the PrivatePoolTags condition is met, the corresponding private pool is preferentially used. If no private pool is specified or the specified private pool has insufficient capacity, the system automatically matches an open private pool. If no eligible private pool is available, the public pool is used to create the instance.</p>
          * </li>
-         * <li><p>PrivatePoolOnly: private pool only. When this strategy is selected, you must specify ResourcePoolOptions.PrivatePoolIds. If the specified private pool has insufficient capacity, the instance fails to start.</p>
+         * <li><p>PrivatePoolOnly: private pool only. When you select this policy, you must specify ResourcePoolOptions.PrivatePoolIds. If the specified private pool has insufficient capacity, the instance fails to start.</p>
          * </li>
-         * <li><p>PublicPoolFirst: public pool first. The public pool is used first to create instances. When public pool resources are insufficient, private pool resources are used as a supplement. Open-type private pools are automatically matched first. If no eligible private pool is available, the Target-type private pools specified by ResourcePoolOptions.PrivatePoolIds or matching PrivatePoolTags conditions are used. (This strategy is in invitational preview and is not available for use.)</p>
+         * <li><p>PublicPoolFirst: public pool first. The public pool is preferentially used to create the instance. When public pool resources are insufficient, private pool resources are used as a supplement. The system preferentially and automatically matches an open private pool. If no eligible private pool is available, the specified ResourcePoolOptions.PrivatePoolIds or a Target private pool that meets the PrivatePoolTags condition is used. (This policy is in invitational preview and is not supported yet.)</p>
          * </li>
-         * <li><p>None: does not use a resource pool strategy.</p>
+         * <li><p>None: does not use a resource pool policy.</p>
          * </li>
          * </ul>
          * <p>Default value: None.</p>
@@ -2649,6 +2645,29 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
         @NameInMap("ConfidentialComputingMode")
         public String confidentialComputingMode;
 
+        /**
+         * <p>The trusted system pattern. Valid value: vTPM. 
+         * Currently, the trusted system pattern supports the following instance families: </p>
+         * <ul>
+         * <li>g7, c7, and r7.  </li>
+         * <li>security-enhanced instance family (g7t, c7t, and r7t).</li>
+         * </ul>
+         * <p>When you create an ECS instance of the preceding instance families, you must configure the Settings for this parameter. Details:  </p>
+         * <ul>
+         * <li>If you use the Alibaba Cloud trusted system, set this parameter to vTPM. This allows the instance to complete trusted verification through the Alibaba Cloud trusted system upon startup.  </li>
+         * <li>If you do not use the Alibaba Cloud trusted system, you can leave this parameter unconfigured. However, note that if the ECS instance you create uses the Enclave confidential computing pattern (SecurityOptions.ConfidentialComputingMode=Enclave), the trusted system is also enabled for the instance.</li>
+         * </ul>
+         * <blockquote>
+         * <p>Note: If you specify an instance as a trusted instance when you create it, you can only use images that support the trusted system when you replace the system cloud disk. </p>
+         * </blockquote>
+         * <p>For more information about the trusted system, see <a href="https://www.alibabacloud.com/help/en/ecs/user-guide/overview-of-trusted-computing-capabilities">Overview of the trusted feature for security-enhanced instances</a>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>vTPM</p>
+         */
+        @NameInMap("TrustedSystemMode")
+        public String trustedSystemMode;
+
         public static ModifyScalingConfigurationRequestSecurityOptions build(java.util.Map<String, ?> map) throws Exception {
             ModifyScalingConfigurationRequestSecurityOptions self = new ModifyScalingConfigurationRequestSecurityOptions();
             return TeaModel.build(map, self);
@@ -2660,6 +2679,14 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
         }
         public String getConfidentialComputingMode() {
             return this.confidentialComputingMode;
+        }
+
+        public ModifyScalingConfigurationRequestSecurityOptions setTrustedSystemMode(String trustedSystemMode) {
+            this.trustedSystemMode = trustedSystemMode;
+            return this;
+        }
+        public String getTrustedSystemMode() {
+            return this.trustedSystemMode;
         }
 
     }
@@ -2675,7 +2702,7 @@ public class ModifyScalingConfigurationRequest extends TeaModel {
         public String instanceType;
 
         /**
-         * <p>The bid price for the spot instance. This parameter takes effect only when SpotStrategy is set to SpotWithPriceLimit.</p>
+         * <p>The maximum hourly price for the spot instance. This parameter takes effect only when SpotStrategy is set to SpotWithPriceLimit.</p>
          * 
          * <strong>example:</strong>
          * <p>0.125</p>
