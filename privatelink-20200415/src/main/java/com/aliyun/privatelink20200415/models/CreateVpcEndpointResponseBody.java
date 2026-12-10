@@ -29,17 +29,17 @@ public class CreateVpcEndpointResponseBody extends TeaModel {
     /**
      * <p>The endpoint connection status. Valid values:</p>
      * <ul>
-     * <li><p><strong>Pending</strong>: Updating.</p>
+     * <li><p><strong>Pending</strong>: being modified.</p>
      * </li>
-     * <li><p><strong>Connecting</strong>: Connecting.</p>
+     * <li><p><strong>Connecting</strong>: being connected.</p>
      * </li>
-     * <li><p><strong>Connected</strong>: Connected.</p>
+     * <li><p><strong>Connected</strong>: connected.</p>
      * </li>
-     * <li><p><strong>Disconnecting</strong>: Disconnecting.</p>
+     * <li><p><strong>Disconnecting</strong>: being disconnected.</p>
      * </li>
-     * <li><p><strong>Disconnected</strong>: Disconnected.</p>
+     * <li><p><strong>Disconnected</strong>: disconnected.</p>
      * </li>
-     * <li><p><strong>Deleting</strong>: Deleting.</p>
+     * <li><p><strong>Deleting</strong>: being deleted.</p>
      * </li>
      * </ul>
      * 
@@ -50,7 +50,7 @@ public class CreateVpcEndpointResponseBody extends TeaModel {
     public String connectionStatus;
 
     /**
-     * <p>The time when the endpoint was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</p>
+     * <p>The time when the endpoint was created. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format. The time is displayed in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2022-01-02T19:11:12Z</p>
@@ -72,7 +72,7 @@ public class CreateVpcEndpointResponseBody extends TeaModel {
      * <ul>
      * <li><p><strong>Normal</strong>: Normal.</p>
      * </li>
-     * <li><p><strong>FinancialLocked</strong>: Locked due to overdue payment.</p>
+     * <li><p><strong>FinancialLocked</strong>: Locked due to overdue payments.</p>
      * </li>
      * </ul>
      * 
@@ -121,13 +121,13 @@ public class CreateVpcEndpointResponseBody extends TeaModel {
     /**
      * <p>The status of the endpoint. Valid values:</p>
      * <ul>
-     * <li><p><strong>Creating</strong>: Creating.</p>
+     * <li><p><strong>Creating</strong>: being created.</p>
      * </li>
-     * <li><p><strong>Active</strong>: Active.</p>
+     * <li><p><strong>Active</strong>: available.</p>
      * </li>
-     * <li><p><strong>Pending</strong>: Updating.</p>
+     * <li><p><strong>Pending</strong>: being modified.</p>
      * </li>
-     * <li><p><strong>Deleting</strong>: Deleting.</p>
+     * <li><p><strong>Deleting</strong>: being deleted.</p>
      * </li>
      * </ul>
      * 
@@ -174,7 +174,7 @@ public class CreateVpcEndpointResponseBody extends TeaModel {
     public String serviceRegionId;
 
     /**
-     * <p>The VPC to which the endpoint belongs.</p>
+     * <p>The ID of the VPC to which the endpoint belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>vpc-hp356stwkxg3fn2xe****</p>
@@ -183,11 +183,11 @@ public class CreateVpcEndpointResponseBody extends TeaModel {
     public String vpcId;
 
     /**
-     * <p>Indicates whether nearest resolution is supported for the endpoint domain name of the connected service. Valid values:</p>
+     * <p>Indicates whether nearest access resolution is supported for the endpoint domain name of the connected service. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: Yes.</p>
+     * <li><p><strong>true</strong>: yes.</p>
      * </li>
-     * <li><p><strong>false</strong>: No.</p>
+     * <li><p><strong>false</strong>: no.</p>
      * </li>
      * </ul>
      * 

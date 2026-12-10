@@ -15,7 +15,7 @@ public class GetVpcEndpointAttributeRequest extends TeaModel {
     public String endpointId;
 
     /**
-     * <p>The region ID of the endpoint whose attributes you want to retrieve.</p>
+     * <p>The ID of the region to which the endpoint belongs.</p>
      * <p>You can call the <a href="https://help.aliyun.com/document_detail/448570.html">DescribeRegions</a> operation to query the region ID.</p>
      * <p>This parameter is required.</p>
      * 

@@ -31,17 +31,17 @@ public class GetVpcEndpointAttributeResponseBody extends TeaModel {
     /**
      * <p>The endpoint connection status. Valid values:</p>
      * <ul>
-     * <li><p><strong>Pending</strong>: The endpoint is being modified.</p>
+     * <li><p><strong>Pending</strong>: Updating.</p>
      * </li>
-     * <li><p><strong>Connecting</strong>: The endpoint is being connected.</p>
+     * <li><p><strong>Connecting</strong>: Connecting.</p>
      * </li>
-     * <li><p><strong>Connected</strong>: The endpoint is connected.</p>
+     * <li><p><strong>Connected</strong>: Connected.</p>
      * </li>
-     * <li><p><strong>Disconnecting</strong>: The endpoint is being disconnected.</p>
+     * <li><p><strong>Disconnecting</strong>: Disconnecting.</p>
      * </li>
-     * <li><p><strong>Disconnected</strong>: The endpoint is disconnected.</p>
+     * <li><p><strong>Disconnected</strong>: Disconnected.</p>
      * </li>
-     * <li><p><strong>Deleting</strong>: The endpoint is being deleted.</p>
+     * <li><p><strong>Deleting</strong>: Deleting.</p>
      * </li>
      * <li><p><strong>ServiceDeleted</strong>: The associated endpoint service is deleted.</p>
      * </li>
@@ -76,7 +76,7 @@ public class GetVpcEndpointAttributeResponseBody extends TeaModel {
      * <ul>
      * <li><p><strong>Normal</strong>: Normal.</p>
      * </li>
-     * <li><p><strong>FinancialLocked</strong>: Locked due to overdue payments.</p>
+     * <li><p><strong>FinancialLocked</strong>: Locked due to an overdue payment.</p>
      * </li>
      * </ul>
      * 
@@ -96,7 +96,7 @@ public class GetVpcEndpointAttributeResponseBody extends TeaModel {
     public String endpointDescription;
 
     /**
-     * <p>The domain name of the endpoint.</p>
+     * <p>The endpoint domain name.</p>
      * 
      * <strong>example:</strong>
      * <p>ep-hp33b2e43fays7s8****.epsrv-hp3xdsq46ael67lo****.cn-huhehaote.privatelink.aliyuncs.com</p>
@@ -105,7 +105,7 @@ public class GetVpcEndpointAttributeResponseBody extends TeaModel {
     public String endpointDomain;
 
     /**
-     * <p>The ID of the endpoint.</p>
+     * <p>The endpoint ID.</p>
      * 
      * <strong>example:</strong>
      * <p>ep-hp33b2e43fays7s8****</p>
@@ -125,13 +125,13 @@ public class GetVpcEndpointAttributeResponseBody extends TeaModel {
     /**
      * <p>The status of the endpoint. Valid values:</p>
      * <ul>
-     * <li><p><strong>Creating</strong>: The endpoint is being created.</p>
+     * <li><p><strong>Creating</strong>: Creating.</p>
      * </li>
-     * <li><p><strong>Active</strong>: The endpoint is active.</p>
+     * <li><p><strong>Active</strong>: Active.</p>
      * </li>
-     * <li><p><strong>Pending</strong>: The endpoint is being modified.</p>
+     * <li><p><strong>Pending</strong>: Updating.</p>
      * </li>
-     * <li><p><strong>Deleting</strong>: The endpoint is being deleted.</p>
+     * <li><p><strong>Deleting</strong>: Deleting.</p>
      * </li>
      * </ul>
      * 
@@ -148,7 +148,7 @@ public class GetVpcEndpointAttributeResponseBody extends TeaModel {
      * </li>
      * <li><p><strong>Reverse</strong>: Reverse endpoint.</p>
      * </li>
-     * <li><p><strong>GatewayLoadBalancer</strong>: Gateway Load Balancer (GWLB) endpoint.</p>
+     * <li><p><strong>GatewayLoadBalancer</strong>: Gateway Load Balancer endpoint.</p>
      * </li>
      * </ul>
      * 
@@ -157,6 +157,21 @@ public class GetVpcEndpointAttributeResponseBody extends TeaModel {
      */
     @NameInMap("EndpointType")
     public String endpointType;
+
+    /**
+     * <p>The link type of the cross-region bandwidth for the endpoint. This parameter takes effect only for cross-region endpoints. Valid values:</p>
+     * <ul>
+     * <li><p><strong>Platinum</strong>: Platinum.</p>
+     * </li>
+     * <li><p><strong>Gold</strong>: Gold.</p>
+     * </li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>Gold</p>
+     */
+    @NameInMap("LinkType")
+    public String linkType;
 
     /**
      * <p>The payer. Valid values:</p>
@@ -174,7 +189,7 @@ public class GetVpcEndpointAttributeResponseBody extends TeaModel {
     public String payer;
 
     /**
-     * <p>The RAM access policy. For more information about policy definitions, see <a href="https://help.aliyun.com/document_detail/93738.html">Policy elements</a>.</p>
+     * <p>The Resource Access Management (RAM) access policy. For more information about access policy definitions, see <a href="https://help.aliyun.com/document_detail/93738.html">Access policy elements</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>{
@@ -203,7 +218,7 @@ public class GetVpcEndpointAttributeResponseBody extends TeaModel {
     public String policyDocument;
 
     /**
-     * <p>Indicates whether managed protection is enabled for STS calls. Valid values:</p>
+     * <p>Indicates whether managed protection is enabled. This takes effect only for Security Token Service (STS) calls. Valid values:</p>
      * <ul>
      * <li><p><strong>true</strong>: Enabled. After managed protection is enabled, only the user who created the endpoint can modify or delete the endpoint by using STS.</p>
      * </li>
@@ -216,7 +231,7 @@ public class GetVpcEndpointAttributeResponseBody extends TeaModel {
     public Boolean protectedEnabled;
 
     /**
-     * <p>The region ID of the endpoint.</p>
+     * <p>The ID of the region to which the endpoint belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-huhehaote</p>
@@ -234,7 +249,16 @@ public class GetVpcEndpointAttributeResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The ID of the resource group.</p>
+     * <p>The ID of the resource configuration associated with the endpoint.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>rcfg-ec1gw8vn30u2kkpr6i3r****</p>
+     */
+    @NameInMap("ResourceConfigurationId")
+    public String resourceConfigurationId;
+
+    /**
+     * <p>The resource group ID.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfmz7nocpei***</p>
@@ -276,7 +300,7 @@ public class GetVpcEndpointAttributeResponseBody extends TeaModel {
     public String serviceName;
 
     /**
-     * <p>The region ID of the endpoint service associated with the endpoint.</p>
+     * <p>The ID of the region to which the endpoint service associated with the endpoint belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -294,7 +318,7 @@ public class GetVpcEndpointAttributeResponseBody extends TeaModel {
     public String vpcId;
 
     /**
-     * <p>Indicates whether nearest resolution is supported for the domain name of the endpoint service. Valid values:</p>
+     * <p>Indicates whether nearest resolution is supported for the endpoint domain name. Valid values:</p>
      * <ul>
      * <li><p><strong>true</strong>: Yes.</p>
      * </li>
@@ -309,7 +333,7 @@ public class GetVpcEndpointAttributeResponseBody extends TeaModel {
     public Boolean zoneAffinityEnabled;
 
     /**
-     * <p>The number of private IP addresses of the elastic network interface (ENI) in each zone. Valid value: <strong>1</strong>.</p>
+     * <p>The number of private IP addresses for the elastic network interface (ENI) in each zone. Valid value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -418,6 +442,14 @@ public class GetVpcEndpointAttributeResponseBody extends TeaModel {
         return this.endpointType;
     }
 
+    public GetVpcEndpointAttributeResponseBody setLinkType(String linkType) {
+        this.linkType = linkType;
+        return this;
+    }
+    public String getLinkType() {
+        return this.linkType;
+    }
+
     public GetVpcEndpointAttributeResponseBody setPayer(String payer) {
         this.payer = payer;
         return this;
@@ -456,6 +488,14 @@ public class GetVpcEndpointAttributeResponseBody extends TeaModel {
     }
     public String getRequestId() {
         return this.requestId;
+    }
+
+    public GetVpcEndpointAttributeResponseBody setResourceConfigurationId(String resourceConfigurationId) {
+        this.resourceConfigurationId = resourceConfigurationId;
+        return this;
+    }
+    public String getResourceConfigurationId() {
+        return this.resourceConfigurationId;
     }
 
     public GetVpcEndpointAttributeResponseBody setResourceGroupId(String resourceGroupId) {

@@ -460,10 +460,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The <strong>CreateVpcEndpoint</strong> operation is asynchronous. The system returns an instance ID, but the endpoint is not yet created and background tasks are still in progress. You can call the <a href="https://help.aliyun.com/document_detail/469349.html">GetVpcEndpointAttribute</a> operation to query the creation status of the endpoint:</p>
+     * <p>The <strong>CreateVpcEndpoint</strong> operation is asynchronous. The system returns an instance ID, but the endpoint is not yet created and background tasks are still running. You can call the <a href="https://help.aliyun.com/document_detail/469349.html">GetVpcEndpointAttribute</a> operation to query the creation status of the endpoint:</p>
      * <ul>
-     * <li>If the endpoint is in the <strong>Creating</strong> state, the endpoint is being created.</li>
-     * <li>If the endpoint is in the <strong>Active</strong> state, the endpoint is created.</li>
+     * <li>When the endpoint is in the <strong>Creating</strong> state, the endpoint is being created.</li>
+     * <li>When the endpoint is in the <strong>Active</strong> state, the endpoint is created.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -504,6 +504,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("EndpointType", request.endpointType);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.linkType)) {
+            query.put("LinkType", request.linkType);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.policyDocument)) {
             query.put("PolicyDocument", request.policyDocument);
         }
@@ -518,6 +522,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
             query.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceConfigurationId)) {
+            query.put("ResourceConfigurationId", request.resourceConfigurationId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.resourceGroupId)) {
@@ -579,10 +587,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The <strong>CreateVpcEndpoint</strong> operation is asynchronous. The system returns an instance ID, but the endpoint is not yet created and background tasks are still in progress. You can call the <a href="https://help.aliyun.com/document_detail/469349.html">GetVpcEndpointAttribute</a> operation to query the creation status of the endpoint:</p>
+     * <p>The <strong>CreateVpcEndpoint</strong> operation is asynchronous. The system returns an instance ID, but the endpoint is not yet created and background tasks are still running. You can call the <a href="https://help.aliyun.com/document_detail/469349.html">GetVpcEndpointAttribute</a> operation to query the creation status of the endpoint:</p>
      * <ul>
-     * <li>If the endpoint is in the <strong>Creating</strong> state, the endpoint is being created.</li>
-     * <li>If the endpoint is in the <strong>Active</strong> state, the endpoint is created.</li>
+     * <li>When the endpoint is in the <strong>Creating</strong> state, the endpoint is being created.</li>
+     * <li>When the endpoint is in the <strong>Active</strong> state, the endpoint is created.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -2277,6 +2285,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("RegionId", request.regionId);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceConfigurationId)) {
+            query.put("ResourceConfigurationId", request.resourceConfigurationId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.resourceGroupId)) {
             query.put("ResourceGroupId", request.resourceGroupId);
         }
@@ -2698,10 +2710,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The <strong>UpdateVpcEndpointAttribute</strong> operation does not support concurrent modification of endpoint attributes under the same Alibaba Cloud account.</p>
+     * <p>The <strong>UpdateVpcEndpointAttribute</strong> operation does not support concurrent updates to endpoint attributes within the same Alibaba Cloud account.</p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the attributes of an endpoint.</p>
+     * <p>Updates the attributes of an endpoint.</p>
      * 
      * @param request UpdateVpcEndpointAttributeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2736,6 +2748,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.endpointName)) {
             query.put("EndpointName", request.endpointName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.linkType)) {
+            query.put("LinkType", request.linkType);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.policyDocument)) {
@@ -2777,10 +2793,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The <strong>UpdateVpcEndpointAttribute</strong> operation does not support concurrent modification of endpoint attributes under the same Alibaba Cloud account.</p>
+     * <p>The <strong>UpdateVpcEndpointAttribute</strong> operation does not support concurrent updates to endpoint attributes within the same Alibaba Cloud account.</p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the attributes of an endpoint.</p>
+     * <p>Updates the attributes of an endpoint.</p>
      * 
      * @param request UpdateVpcEndpointAttributeRequest
      * @return UpdateVpcEndpointAttributeResponse
