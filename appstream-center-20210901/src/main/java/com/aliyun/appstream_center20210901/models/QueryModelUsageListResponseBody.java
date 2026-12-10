@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueryModelUsageListResponseBody extends TeaModel {
     /**
-     * <p>The model usage details on the current page. If no models match or the page number exceeds the result range, an empty list is returned. For 24h or 1d queries without specified start and end dates, an empty list is also returned when no statistical results are available. For other windows or custom date ranges, no valid list data is provided when no statistical results are available. The absence of statistical results does not directly indicate that no actual calls were made.</p>
+     * <p>The model usage details on the current page. An empty list is returned if no models match or the page number exceeds the result range. An empty list is also returned for 24h or 1d queries without specified start and end dates when no statistical results are available. For other windows or custom date ranges, no valid list data is provided when no statistical results are available. The absence of statistical results does not directly indicate that no actual calls were made.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;LlmCode&quot;:&quot;qwen3-max-2026-01-23&quot;,&quot;ModelName&quot;:&quot;Qwen3 Max&quot;,&quot;CallCount&quot;:12480,&quot;FailureCount&quot;:180,&quot;PointsConsumption&quot;:100,&quot;InputPointsRate&quot;:0.739,&quot;OutputPointsRate&quot;:0.261,&quot;SuccessRate&quot;:0.98557692,&quot;AvgTtftMs&quot;:620,&quot;CacheHitRate&quot;:0.86}]</p>
@@ -14,7 +14,7 @@ public class QueryModelUsageListResponseBody extends TeaModel {
     public java.util.List<QueryModelUsageListResponseBodyData> data;
 
     /**
-     * <p>The page number for this query, starting from 1.</p>
+     * <p>The page number of this query, starting from 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -32,7 +32,7 @@ public class QueryModelUsageListResponseBody extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The unique identifier for this request, used to locate and troubleshoot request issues.</p>
+     * <p>The unique identifier of this request, used to locate and troubleshoot request issues.</p>
      * 
      * <strong>example:</strong>
      * <p>1CBAFFAB-B697-4049-A9B1-67E1FC5F****</p>
@@ -41,7 +41,7 @@ public class QueryModelUsageListResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of models used for pagination. When statistical results are available, this field returns the number of models that meet the model type and keyword conditions. This may include models with 0 calls within the selected date range, so it is not necessarily equal to ActiveModelCount.</p>
+     * <p>The total number of models used for pagination. When statistical results are available, it returns the number of models that meet the model type and keyword conditions. This may include models with 0 calls within the selected date range, so it is not necessarily equal to ActiveModelCount.</p>
      * <p><strong>When no statistical results are available within the query range, this value returns 0. You cannot determine that the business has no models or no actual calls based solely on TotalCount=0.</strong></p>
      * 
      * <strong>example:</strong>
@@ -97,7 +97,7 @@ public class QueryModelUsageListResponseBody extends TeaModel {
 
     public static class QueryModelUsageListResponseBodyDataCreditMultiplier extends TeaModel {
         /**
-         * <p>The upper limit of the credit multiplier, in multiples. If it is empty, it indicates that the multiplier starts from Min and no maximum multiplier is specified.</p>
+         * <p>The upper limit of the credit multiplier, in multiples. If it is empty, it indicates that the multiplier starts from Min without a specified upper limit.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -139,7 +139,7 @@ public class QueryModelUsageListResponseBody extends TeaModel {
 
     public static class QueryModelUsageListResponseBodyData extends TeaModel {
         /**
-         * <p>The average time to first token (TTFT) latency, which is the total duration of valid TTFT samples divided by the number of samples, in milliseconds, rounded to the nearest integer. This field is empty when no valid samples are available. It does not represent the total time taken for a complete response.</p>
+         * <p>The average time to first token (TTFT), which is the total duration of valid TTFT samples divided by the number of samples, in milliseconds, rounded to the nearest integer. This field is empty when no valid samples are available. It does not represent the total time taken for a complete response.</p>
          * 
          * <strong>example:</strong>
          * <p>620</p>
@@ -148,7 +148,7 @@ public class QueryModelUsageListResponseBody extends TeaModel {
         public Long avgTtftMs;
 
         /**
-         * <p>The proportion of cached input usage to the total input usage, expressed as a decimal between 0 and 1. For example, 0.86 indicates 86%. It is not the proportion of requests that hit the cache. This field is empty when the base usage is incomplete or the total input usage is 0. The return value is rounded to a maximum of 8 decimal places.</p>
+         * <p>The proportion of cached input usage to the total input usage, expressed as a decimal between 0 and 1. For example, 0.86 indicates 86%. It is not the proportion of requests that hit the cache. This field is empty when the basic usage is incomplete or the total input usage is 0. The return value is rounded to a maximum of 8 decimal places.</p>
          * 
          * <strong>example:</strong>
          * <p>0.86</p>
@@ -177,10 +177,10 @@ public class QueryModelUsageListResponseBody extends TeaModel {
         /**
          * <p>The display range of the credit consumption multiplier, in multiples. It is used to display price hints and is not used to recalculate the PointsConsumption returned by this API operation.</p>
          * <ul>
-         * <li>If Min and Max are equal: fixed multiplier.</li>
-         * <li>If Max is greater than Min: multiplier range.</li>
-         * <li>If Max is empty: starts from the Min multiplier.</li>
-         * <li>If the entire object is empty: the model does not participate in credit billing, or no multiplier information is available. An empty value for this field alone cannot determine whether actual charges apply.</li>
+         * <li>If Min and Max are equal, it indicates a fixed multiplier.</li>
+         * <li>If Max is greater than Min, it indicates a multiplier range.</li>
+         * <li>If Max is empty, it indicates a starting multiplier of Min.</li>
+         * <li>If the entire object is empty, it indicates that the model does not participate in credit billing or no multiplier information is available. An empty value for this field alone cannot determine whether actual charges apply.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -226,7 +226,7 @@ public class QueryModelUsageListResponseBody extends TeaModel {
         public Long failureCount;
 
         /**
-         * <p>The list of model capability tags. The display language is affected by Language. Capabilities without a configured display name retain their original codes. An empty list is returned when no capability information is available. Tags are extensible, not a fixed enumeration, and do not imply that all capabilities can be called through this API operation.</p>
+         * <p>The list of model capability tags. The display language is affected by Language. Capabilities without a configured display name retain their original codes. An empty list is returned when no capability information is available. The tags are extensible, not a fixed enumeration, and do not imply that all capabilities can be called through this API operation.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;Text generation&quot;,&quot;Tool calling&quot;]</p>
@@ -253,8 +253,7 @@ public class QueryModelUsageListResponseBody extends TeaModel {
         public Double implicitCacheHitPointsRate;
 
         /**
-         * <p>The proportion of input credits to the total consumed credits, expressed as a decimal between 0 and 1. For example, 0.739 indicates 73.9%. This field is provided only when the input and output credit details are complete, the values are valid, and the total credits are greater than 0. Otherwise, it is empty.</p>
-         * <p>The proportion is rounded to a maximum of 8 decimal places. The sum of input and output credits may be less than the total credits. Additionally, adding this value to OutputPointsRate may result in minor rounding errors. Do not calculate other credits or verify bills based solely on the sum of the proportions.</p>
+         * <p>The proportion of input credits to the total consumed credits, expressed as a decimal between 0 and 1. For example, 0.739 indicates 73.9%. This field is provided only when the input and output credit details are complete, the values are valid, and the total credits are greater than 0. Otherwise, it is empty. The proportion is rounded to a maximum of 8 decimal places. The sum of input and output credits may be less than the total credits. Additionally, a minor rounding error may occur when adding this value to OutputPointsRate. Do not calculate other credits or verify bills based solely on the sum of the proportions.</p>
          * 
          * <strong>example:</strong>
          * <p>0.739</p>
@@ -266,7 +265,7 @@ public class QueryModelUsageListResponseBody extends TeaModel {
          * <p>The new model tag. The current version does not provide this tag. Ignore this field and do not use it to determine whether a model is newly released.</p>
          * 
          * <strong>example:</strong>
-         * <p>null</p>
+         * <p>false</p>
          */
         @NameInMap("IsNew")
         public Boolean isNew;
@@ -299,7 +298,7 @@ public class QueryModelUsageListResponseBody extends TeaModel {
         public String modelBrandName;
 
         /**
-         * <p>The display name of the model. The display language is affected by Language. If no name is available, LlmCode is returned. The name may change, so the model code should be used when associating data.</p>
+         * <p>The display name of the model. The display language is affected by Language. LlmCode is returned when no name is available. The name is subject to change, so the model code should be used when associating data.</p>
          * 
          * <strong>example:</strong>
          * <p>Qwen3 Max</p>
@@ -317,7 +316,7 @@ public class QueryModelUsageListResponseBody extends TeaModel {
         public Double normalInputPointsRate;
 
         /**
-         * <p>The proportion of output credits to the total consumed credits, expressed as a decimal between 0 and 1. For example, 0.261 indicates 26.1%. This field is provided only when the input and output credit details are complete, the values are valid, and the total credits are greater than 0. Otherwise, it is empty. The proportion is rounded to a maximum of 8 decimal places, and adding this value to InputPointsRate may result in minor rounding errors.</p>
+         * <p>The proportion of output credits to the total consumed credits, expressed as a decimal between 0 and 1. For example, 0.261 indicates 26.1%. This field is provided only when the input and output credit details are complete, the values are valid, and the total credits are greater than 0. Otherwise, it is empty. The proportion is rounded to a maximum of 8 decimal places, and a minor rounding error may occur when adding this value to InputPointsRate.</p>
          * 
          * <strong>example:</strong>
          * <p>0.261</p>
@@ -353,7 +352,7 @@ public class QueryModelUsageListResponseBody extends TeaModel {
         public Double toolCallPointsRate;
 
         /**
-         * <p>The 95th percentile value of the time to first token (TTFT) latency, in milliseconds. This field is provided only when corresponding data exists within a fixed statistical window. <strong>It is empty when custom start and end dates are passed, even if the start and end dates are the same.</strong> The value 700 in the field table is an example under a fixed statistical window and does not apply to custom date ranges.</p>
+         * <p>The 95th percentile value of the time to first token (TTFT), in milliseconds. This field is provided only when corresponding data exists in a fixed statistical window. <strong>It is empty when custom start and end dates are passed, even if the start and end dates are the same.</strong> The value 700 in the field table is an example under a fixed statistical window and does not apply to custom date ranges.</p>
          * 
          * <strong>example:</strong>
          * <p>700</p>

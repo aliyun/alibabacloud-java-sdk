@@ -11,7 +11,7 @@ public class ListModelTemplatesResponseBody extends TeaModel {
     public java.util.List<ListModelTemplatesResponseBodyData> data;
 
     /**
-     * <p>The page number of the current query results.</p>
+     * <p>The current page number of the query results.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -93,7 +93,7 @@ public class ListModelTemplatesResponseBody extends TeaModel {
 
     public static class ListModelTemplatesResponseBodyData extends TeaModel {
         /**
-         * <p>The Agent platform (such as ENTERPRISE or ENTERPRISE_JVS).</p>
+         * <p>The Agent platform, such as ENTERPRISE or ENTERPRISE_JVS.</p>
          * 
          * <strong>example:</strong>
          * <p>ENTERPRISE_AGENTIC_COMPUTER</p>
@@ -102,7 +102,7 @@ public class ListModelTemplatesResponseBody extends TeaModel {
         public String agentPlatform;
 
         /**
-         * <p>The Agent provider name.</p>
+         * <p>The name of the agent provider.</p>
          * 
          * <strong>example:</strong>
          * <p>OpenClaw</p>
@@ -111,7 +111,7 @@ public class ListModelTemplatesResponseBody extends TeaModel {
         public String agentProvider;
 
         /**
-         * <p>The model group configuration JSON object.</p>
+         * <p>The JSON object for the model group configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>{
@@ -126,7 +126,7 @@ public class ListModelTemplatesResponseBody extends TeaModel {
         public String config;
 
         /**
-         * <p>The template group description.</p>
+         * <p>The description of the template group.</p>
          * 
          * <strong>example:</strong>
          * <p>Test model group</p>
@@ -135,7 +135,7 @@ public class ListModelTemplatesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>Specifies whether models are configured in the group.</p>
+         * <p>Specifies whether a model is configured in the group.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -144,7 +144,7 @@ public class ListModelTemplatesResponseBody extends TeaModel {
         public Boolean hasModel;
 
         /**
-         * <p>The number of models in the model group, including referenced system provider models.</p>
+         * <p>The number of models in the model group, including the number of referenced system provider models.</p>
          * 
          * <strong>example:</strong>
          * <p>8</p>
@@ -153,7 +153,7 @@ public class ListModelTemplatesResponseBody extends TeaModel {
         public Integer modelCount;
 
         /**
-         * <p>The model group ID.</p>
+         * <p>The ID of the model group.</p>
          * 
          * <strong>example:</strong>
          * <p>mt-xxxx</p>
@@ -162,7 +162,7 @@ public class ListModelTemplatesResponseBody extends TeaModel {
         public String modelTemplateId;
 
         /**
-         * <p>The template group name.</p>
+         * <p>The name of the template group.</p>
          * 
          * <strong>example:</strong>
          * <p>model-template-001</p>
@@ -171,7 +171,7 @@ public class ListModelTemplatesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The group authorization scope. Valid values: ALL_USER (all users) and USER_MIXED (a mix of user groups and users, only for Common groups).</p>
+         * <p>The authorization scope of the group. Valid values: ALL_USER: all users. USER_MIXED: a mix of user groups and users, which applies only to Common groups.</p>
          * 
          * <strong>example:</strong>
          * <p>ALL_USER</p>
@@ -180,7 +180,16 @@ public class ListModelTemplatesResponseBody extends TeaModel {
         public String refScope;
 
         /**
-         * <p>The number of authorized users in the group. This value is returned only when ListModelTemplates is called and refScope is USER_MIXED. Otherwise, the value is null.</p>
+         * <p>The source of the group. A value of User indicates a custom group, and a value of System indicates a system group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>System</p>
+         */
+        @NameInMap("Source")
+        public String source;
+
+        /**
+         * <p>The number of authorized users in the group. This parameter is returned only when ListModelTemplates is called and refScope is set to USER_MIXED. Otherwise, null is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -189,7 +198,7 @@ public class ListModelTemplatesResponseBody extends TeaModel {
         public Integer userCount;
 
         /**
-         * <p>The number of authorized user groups in the group. This value is returned only when ListModelTemplates is called and refScope is USER_MIXED. Otherwise, the value is null.</p>
+         * <p>The number of authorized user groups in the group. This parameter is returned only when ListModelTemplates is called and refScope is set to USER_MIXED. Otherwise, null is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -272,6 +281,14 @@ public class ListModelTemplatesResponseBody extends TeaModel {
         }
         public String getRefScope() {
             return this.refScope;
+        }
+
+        public ListModelTemplatesResponseBodyData setSource(String source) {
+            this.source = source;
+            return this;
+        }
+        public String getSource() {
+            return this.source;
         }
 
         public ListModelTemplatesResponseBodyData setUserCount(Integer userCount) {

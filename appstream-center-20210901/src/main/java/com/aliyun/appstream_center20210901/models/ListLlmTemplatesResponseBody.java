@@ -93,7 +93,7 @@ public class ListLlmTemplatesResponseBody extends TeaModel {
 
     public static class ListLlmTemplatesResponseBodyDataCreditMultiplier extends TeaModel {
         /**
-         * <p>The upper limit of the multiplier. An empty value indicates no upper limit. For example, if Min=1 and Max is empty, it is displayed as starting from 1x.</p>
+         * <p>The upper limit of the multiplier. If this field is empty, there is no upper limit. For example, if Min is 1 and Max is empty, it is displayed as starting from 1x.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -102,7 +102,7 @@ public class ListLlmTemplatesResponseBody extends TeaModel {
         public Float max;
 
         /**
-         * <p>The lower limit of the multiplier. When it is equal to the maximum value, it is a fixed multiplier. For example, if Min=Max=2, it is displayed as 2x.</p>
+         * <p>The lower limit of the multiplier. When this value is equal to the maximum multiplier, it is a fixed multiplier. For example, if Min and Max are both 2, it is displayed as 2x.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -294,7 +294,7 @@ public class ListLlmTemplatesResponseBody extends TeaModel {
         public String config;
 
         /**
-         * <p>The credit consumption multiplier. An empty value indicates that the model is not billed by credits.</p>
+         * <p>The credit consumption multiplier. If this field is empty, the model does not participate in credit billing.</p>
          */
         @NameInMap("CreditMultiplier")
         public ListLlmTemplatesResponseBodyDataCreditMultiplier creditMultiplier;
@@ -366,13 +366,13 @@ public class ListLlmTemplatesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The list of price information.</p>
+         * <p>The list of pricing information.</p>
          */
         @NameInMap("Prices")
         public java.util.List<ListLlmTemplatesResponseBodyDataPrices> prices;
 
         /**
-         * <p>The model provider template ID.</p>
+         * <p>The ID of the parent model provider template.</p>
          * 
          * <strong>example:</strong>
          * <p>mpt-xxxx</p>
@@ -390,7 +390,7 @@ public class ListLlmTemplatesResponseBody extends TeaModel {
         public String publishedTime;
 
         /**
-         * <p>The authorization scope of the associated model group. Valid values: ALL_USER (all users), USER_MIXED (specified users and user groups), and RESOURCE_MIXED (specified resources). This parameter is returned only when SmartModel is true.</p>
+         * <p>The authorization scope of the associated model group. This field is returned only when SmartModel is set to true. Valid values: ALL_USER (all users), USER_MIXED (specified users and user groups), and RESOURCE_MIXED (specified resources).</p>
          * 
          * <strong>example:</strong>
          * <p>ALL_USER</p>
@@ -399,13 +399,22 @@ public class ListLlmTemplatesResponseBody extends TeaModel {
         public String refScope;
 
         /**
-         * <p>The number of route policies. This is the number of route policies configured for the model tier. This parameter is returned only when SmartModel is true. If no policies are configured for the tier, 0 is returned.</p>
+         * <p>The number of route policies configured for the model tier. This field is returned only when SmartModel is set to true. If no policies are configured for the tier, 0 is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
          */
         @NameInMap("RoutePolicyCount")
         public Integer routePolicyCount;
+
+        /**
+         * <p>The listing status of the model in the associated provider directory when you query common groups by ModelTemplateId. Enabled indicates that the model is listed. Disabled indicates that the model is explicitly delisted. This field is omitted when no authoritative basis is available.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Enabled</p>
+         */
+        @NameInMap("Status")
+        public String status;
 
         public static ListLlmTemplatesResponseBodyData build(java.util.Map<String, ?> map) throws Exception {
             ListLlmTemplatesResponseBodyData self = new ListLlmTemplatesResponseBodyData();
@@ -530,6 +539,14 @@ public class ListLlmTemplatesResponseBody extends TeaModel {
         }
         public Integer getRoutePolicyCount() {
             return this.routePolicyCount;
+        }
+
+        public ListLlmTemplatesResponseBodyData setStatus(String status) {
+            this.status = status;
+            return this;
+        }
+        public String getStatus() {
+            return this.status;
         }
 
     }

@@ -11,7 +11,7 @@ public class ListModelProviderTemplatesResponseBody extends TeaModel {
     public java.util.List<ListModelProviderTemplatesResponseBodyData> data;
 
     /**
-     * <p>The page number of the current returned page.</p>
+     * <p>The current page number of the query results.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -38,7 +38,7 @@ public class ListModelProviderTemplatesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of returned entries.</p>
+     * <p>The total number of query results.</p>
      * 
      * <strong>example:</strong>
      * <p>30</p>
@@ -91,9 +91,51 @@ public class ListModelProviderTemplatesResponseBody extends TeaModel {
         return this.totalCount;
     }
 
+    public static class ListModelProviderTemplatesResponseBodyDataModelTemplates extends TeaModel {
+        /**
+         * <p>The model group ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>mt-123456</p>
+         */
+        @NameInMap("ModelTemplateId")
+        public String modelTemplateId;
+
+        /**
+         * <p>The current name of the model group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>R&amp;D group</p>
+         */
+        @NameInMap("ModelTemplateName")
+        public String modelTemplateName;
+
+        public static ListModelProviderTemplatesResponseBodyDataModelTemplates build(java.util.Map<String, ?> map) throws Exception {
+            ListModelProviderTemplatesResponseBodyDataModelTemplates self = new ListModelProviderTemplatesResponseBodyDataModelTemplates();
+            return TeaModel.build(map, self);
+        }
+
+        public ListModelProviderTemplatesResponseBodyDataModelTemplates setModelTemplateId(String modelTemplateId) {
+            this.modelTemplateId = modelTemplateId;
+            return this;
+        }
+        public String getModelTemplateId() {
+            return this.modelTemplateId;
+        }
+
+        public ListModelProviderTemplatesResponseBodyDataModelTemplates setModelTemplateName(String modelTemplateName) {
+            this.modelTemplateName = modelTemplateName;
+            return this;
+        }
+        public String getModelTemplateName() {
+            return this.modelTemplateName;
+        }
+
+    }
+
     public static class ListModelProviderTemplatesResponseBodyData extends TeaModel {
         /**
-         * <p>The JSON object for the model provider configuration.</p>
+         * <p>The JSON object of the model provider configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>{
@@ -106,7 +148,7 @@ public class ListModelProviderTemplatesResponseBody extends TeaModel {
         public String config;
 
         /**
-         * <p>The model provider template description.</p>
+         * <p>The description of the model provider template.</p>
          * 
          * <strong>example:</strong>
          * <p>Alibaba Cloud Model Studio provider</p>
@@ -115,7 +157,7 @@ public class ListModelProviderTemplatesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>Specifies whether the Wuying security gateway proxy is enabled.</p>
+         * <p>Indicates whether the Wuying security gateway proxy is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -124,7 +166,27 @@ public class ListModelProviderTemplatesResponseBody extends TeaModel {
         public Boolean enableWuyingProxy;
 
         /**
-         * <p>The model provider template name.</p>
+         * <p>The number of added models visible to the caller under this configuration. If the configuration is empty, 0 is returned.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
+         */
+        @NameInMap("ModelCount")
+        public Integer modelCount;
+
+        /**
+         * <p>The visible model groups that the provider configuration has joined. The groups are sorted by group ID in ascending order. If no groups are joined, an empty array is returned.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[{&quot;ModelTemplateId&quot;:&quot;mt-123456&quot;,&quot;ModelTemplateName&quot;:&quot;研发组&quot;}]</p>
+         */
+        @NameInMap("ModelTemplates")
+        public java.util.List<ListModelProviderTemplatesResponseBodyDataModelTemplates> modelTemplates;
+
+        /**
+         * <p>The name of the model provider template.</p>
          * 
          * <strong>example:</strong>
          * <p>Alibaba Cloud Model Studio</p>
@@ -133,7 +195,7 @@ public class ListModelProviderTemplatesResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The model provider name.</p>
+         * <p>The name of the model provider.</p>
          * 
          * <strong>example:</strong>
          * <p>bailian</p>
@@ -158,6 +220,16 @@ public class ListModelProviderTemplatesResponseBody extends TeaModel {
          */
         @NameInMap("ProviderType")
         public String providerType;
+
+        /**
+         * <p>Indicates whether the platform supports connection tests for the provider configuration. A value of true indicates that connection tests are supported. A value of false indicates that connection tests are not supported. This field does not indicate whether the current credentials are valid.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("SupportConnectionTest")
+        public Boolean supportConnectionTest;
 
         /**
          * <p>The ProviderKey of the Wuying security gateway proxy.</p>
@@ -197,6 +269,22 @@ public class ListModelProviderTemplatesResponseBody extends TeaModel {
             return this.enableWuyingProxy;
         }
 
+        public ListModelProviderTemplatesResponseBodyData setModelCount(Integer modelCount) {
+            this.modelCount = modelCount;
+            return this;
+        }
+        public Integer getModelCount() {
+            return this.modelCount;
+        }
+
+        public ListModelProviderTemplatesResponseBodyData setModelTemplates(java.util.List<ListModelProviderTemplatesResponseBodyDataModelTemplates> modelTemplates) {
+            this.modelTemplates = modelTemplates;
+            return this;
+        }
+        public java.util.List<ListModelProviderTemplatesResponseBodyDataModelTemplates> getModelTemplates() {
+            return this.modelTemplates;
+        }
+
         public ListModelProviderTemplatesResponseBodyData setName(String name) {
             this.name = name;
             return this;
@@ -227,6 +315,14 @@ public class ListModelProviderTemplatesResponseBody extends TeaModel {
         }
         public String getProviderType() {
             return this.providerType;
+        }
+
+        public ListModelProviderTemplatesResponseBodyData setSupportConnectionTest(Boolean supportConnectionTest) {
+            this.supportConnectionTest = supportConnectionTest;
+            return this;
+        }
+        public Boolean getSupportConnectionTest() {
+            return this.supportConnectionTest;
         }
 
         public ListModelProviderTemplatesResponseBodyData setWuyingProviderKey(String wuyingProviderKey) {

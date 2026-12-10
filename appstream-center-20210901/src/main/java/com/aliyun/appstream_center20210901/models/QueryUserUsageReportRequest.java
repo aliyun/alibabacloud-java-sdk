@@ -38,8 +38,8 @@ public class QueryUserUsageReportRequest extends TeaModel {
     public String connectionStatus;
 
     /**
-     * <p>The end time of the statistics. <strong>This parameter is required. You must specify both <code>StartDate</code> and <code>EndDate</code></strong>. Format: <code>yyyy-MM-dd HH:mm:ss</code>. The time is in Beijing time (UTC+8). Specify the time in Beijing time without appending <code>Z</code> or a time zone offset. The operation filters calendar day data based on the provided calendar dates without time zone conversion. The hour, minute, and second parts are not involved in day-level filtering.</p>
-     * <p>The interval between the start and end times calculated by full months must not exceed 60 months. Make sure that <code>EndDate</code> is not earlier than <code>StartDate</code>. The current operation does not independently verify the chronological order of the times. A reversed date range may return empty data. Do not rely on parameter errors to identify this situation.</p>
+     * <p>The end time of the statistics. <strong>This parameter is required. You must specify both <code>StartDate</code> and <code>EndDate</code></strong>. Format: <code>yyyy-MM-dd HH:mm:ss</code>. The time must be in Beijing time (UTC+8). Specify the time in Beijing time without appending <code>Z</code> or a time zone offset. The API filters natural day data based on the calendar dates provided and does not perform time zone conversion. The hours, minutes, and seconds are not involved in day-level filtering.</p>
+     * <p>The interval between the start and end times calculated by full months must not exceed 60 months. We recommend that you ensure <code>EndDate</code> is not earlier than <code>StartDate</code>. The current API does not independently verify the chronological order of the times. A reversed date range may return empty data. Do not rely on parameter errors to identify this situation.</p>
      * <p>If either time parameter is missing, the format is incorrect, or the range exceeds the limit, <code>InvalidParameter.StartDate/EndDate</code> (HTTP status code: 400) is returned.</p>
      * 
      * <strong>example:</strong>
@@ -49,7 +49,7 @@ public class QueryUserUsageReportRequest extends TeaModel {
     public String endDate;
 
     /**
-     * <p>The page number to query. Specify a value starting from <code>1</code>. If you do not specify this parameter, the service processes the request as the first page, but the response may echo <code>0</code>.</p>
+     * <p>The page number to query. We recommend that you explicitly specify a value starting from <code>1</code>. If you do not specify this parameter, the service processes the request as the first page, but the response may echo <code>0</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -58,7 +58,7 @@ public class QueryUserUsageReportRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of records per page. Default value: <code>200</code>. If the value is greater than <code>1500</code>, the actual query processes it as <code>1500</code>. Specify a value from 1 to 1,500. The <code>PageSize</code> field in the response returns the echo request value, which does not necessarily mean that this value is adopted or that this number of records is actually returned.</p>
+     * <p>The number of records per page. Default value: <code>200</code>. If the value is greater than <code>1500</code>, the actual query processes it as <code>1500</code>. We recommend that you specify a value from 1 to 1,500. The <code>PageSize</code> field in the response returns the echo request value, which does not necessarily mean that this value was adopted or that this exact number of records was returned.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -84,11 +84,11 @@ public class QueryUserUsageReportRequest extends TeaModel {
      * <li><code>GpuCache</code>: GPU remote rendering cache.</li>
      * <li><code>AIAgent</code>: AI agent service.</li>
      * <li><code>HostedDesktop</code>: Hosted computer.</li>
-     * <li><code>WuyingWorkstation</code>: Personal Edition container workstation.</li>
-     * <li><code>WuyingWorkstationBusiness</code>: Business Edition container workstation.</li>
-     * <li><code>WuyingWorkstationTeam</code>: Team Edition container workstation.</li>
+     * <li><code>WuyingWorkstation</code>: Personal container workstation.</li>
+     * <li><code>WuyingWorkstationBusiness</code>: Business container workstation.</li>
+     * <li><code>WuyingWorkstationTeam</code>: Team container workstation.</li>
      * </ul>
-     * <p>The query returns only existing statistical records for the current account within the specified product and time range. Specifying a recognized type does not necessarily mean that report data is available.</p>
+     * <p>The query returns only existing statistical records for the current account within the specified product and time range. Specifying a recognized type does not guarantee that report data is available.</p>
      * 
      * <strong>example:</strong>
      * <p>CloudApp</p>
@@ -97,8 +97,8 @@ public class QueryUserUsageReportRequest extends TeaModel {
     public String productType;
 
     /**
-     * <p>The start time of the statistics. <strong>This parameter is required. You must specify both <code>StartDate</code> and <code>EndDate</code></strong>. Format: <code>yyyy-MM-dd HH:mm:ss</code>. The time is in Beijing time (UTC+8). Specify the time in Beijing time without appending <code>Z</code> or a time zone offset. The operation filters calendar day data based on the provided calendar dates without time zone conversion. The hour, minute, and second parts are not involved in day-level filtering.</p>
-     * <p>The interval between the start and end times calculated by full months must not exceed 60 months. Make sure that <code>EndDate</code> is not earlier than <code>StartDate</code>. The current operation does not independently verify the chronological order of the times. A reversed date range may return empty data. Do not rely on parameter errors to identify this situation.</p>
+     * <p>The start time of the statistics. <strong>This parameter is required. You must specify both <code>StartDate</code> and <code>EndDate</code></strong>. Format: <code>yyyy-MM-dd HH:mm:ss</code>. The time must be in Beijing time (UTC+8). Specify the time in Beijing time without appending <code>Z</code> or a time zone offset. The API filters natural day data based on the calendar dates provided and does not perform time zone conversion. The hours, minutes, and seconds are not involved in day-level filtering.</p>
+     * <p>The interval between the start and end times calculated by full months must not exceed 60 months. We recommend that you ensure <code>EndDate</code> is not earlier than <code>StartDate</code>. The current API does not independently verify the chronological order of the times. A reversed date range may return empty data. Do not rely on parameter errors to identify this situation.</p>
      * <p>If either time parameter is missing, the format is incorrect, or the range exceeds the limit, <code>InvalidParameter.StartDate/EndDate</code> (HTTP status code: 400) is returned.</p>
      * 
      * <strong>example:</strong>

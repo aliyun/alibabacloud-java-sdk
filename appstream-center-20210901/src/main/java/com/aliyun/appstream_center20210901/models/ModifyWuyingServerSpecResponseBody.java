@@ -42,7 +42,7 @@ public class ModifyWuyingServerSpecResponseBody extends TeaModel {
 
     public static class ModifyWuyingServerSpecResponseBodyModifyWuyingServerSpecModel extends TeaModel {
         /**
-         * <p>The ID of the order generated for this specification change. Returning an order ID does not indicate that the specification change is complete.</p>
+         * <p>The ID of the order generated for the specification change. Returning an order ID does not indicate that the specification change is complete.</p>
          * 
          * <strong>example:</strong>
          * <p>23429322113****</p>

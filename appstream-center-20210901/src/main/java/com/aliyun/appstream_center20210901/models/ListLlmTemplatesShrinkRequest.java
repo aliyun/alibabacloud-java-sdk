@@ -14,7 +14,14 @@ public class ListLlmTemplatesShrinkRequest extends TeaModel {
     public Integer bizType;
 
     /**
-     * <p>The display language of the model. Valid values: zh-CN (Simplified Chinese), en-US (English), ja-JP (Japanese), and zh-TW (Traditional Chinese). Default value: zh-CN. Currently, zh-TW returns Simplified Chinese, and ja-JP returns English. If the model is not recorded in Model Studio or the English copy is missing, the original source copy is retained without automatic translation.</p>
+     * <p>The display language of the model. Valid values:</p>
+     * <ul>
+     * <li>zh-CN: Simplified Chinese.</li>
+     * <li>en-US: English.</li>
+     * <li>ja-JP: Japanese.</li>
+     * <li>zh-TW: Traditional Chinese.
+     * Default value: zh-CN. Currently, zh-TW returns Simplified Chinese, and ja-JP returns English. If the text is not included in Model Studio or the English text is missing, the original source text is retained without automatic translation.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>en-US</p>
@@ -23,7 +30,7 @@ public class ListLlmTemplatesShrinkRequest extends TeaModel {
     public String language;
 
     /**
-     * <p>The model code for filtering. Fuzzy match is supported.</p>
+     * <p>The filter for model codes. Fuzzy match is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>qwen3.6-plus</p>
@@ -32,13 +39,13 @@ public class ListLlmTemplatesShrinkRequest extends TeaModel {
     public String llmCode;
 
     /**
-     * <p>The model template IDs for filtering.</p>
+     * <p>The filter for model template IDs.</p>
      */
     @NameInMap("LlmTemplateIds")
     public String llmTemplateIdsShrink;
 
     /**
-     * <p>The associated model group ID.</p>
+     * <p>The ID of the associated model group.</p>
      * 
      * <strong>example:</strong>
      * <p>mt-xxxx</p>
@@ -47,7 +54,7 @@ public class ListLlmTemplatesShrinkRequest extends TeaModel {
     public String modelTemplateId;
 
     /**
-     * <p>The page number. Pages start from page 1. If you set this parameter to 0, the system returns the same result as when you set it to 1.</p>
+     * <p>The page number. Pages start from page 1. If you set this parameter to 0, the system returns the same result as page 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -65,7 +72,7 @@ public class ListLlmTemplatesShrinkRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The model provider template ID.</p>
+     * <p>The ID of the parent model provider template.</p>
      * 
      * <strong>example:</strong>
      * <p>mpt-xxxx</p>

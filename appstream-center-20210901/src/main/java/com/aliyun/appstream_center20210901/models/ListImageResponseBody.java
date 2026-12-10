@@ -29,7 +29,7 @@ public class ListImageResponseBody extends TeaModel {
     public java.util.List<ListImageResponseBodyData> data;
 
     /**
-     * <p>The message returned by the API request.</p>
+     * <p>The message returned in the response.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -65,7 +65,7 @@ public class ListImageResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call is successful.</p>
+     * <p>Indicates whether the call was successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -278,24 +278,93 @@ public class ListImageResponseBody extends TeaModel {
     }
 
     public static class ListImageResponseBodyDataSnapshotList extends TeaModel {
+        /**
+         * <p>The object type to which the disk associated with the snapshot is attached.</p>
+         * <ul>
+         * <li><code>user</code>: Attached to a user.</li>
+         * <li><code>node</code>: Attached to a resource node.</li>
+         * <li><code>appInstancePersistent</code>: Attached to a persistent session.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>node</p>
+         */
         @NameInMap("BindType")
         public String bindType;
 
+        /**
+         * <p>The cloud disk type of the disk corresponding to the snapshot. Valid values:</p>
+         * <ul>
+         * <li><code>cloud</code>: Standard cloud disk.</li>
+         * <li><code>cloud_efficiency</code>: Ultra disk.</li>
+         * <li><code>cloud_ssd</code>: Standard SSD.</li>
+         * <li><code>cloud_essd</code>: ESSD.</li>
+         * <li><code>cloud_auto</code>: ESSD AutoPL.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>cloud_essd</p>
+         */
         @NameInMap("DiskCategory")
         public String diskCategory;
 
+        /**
+         * <p>The specific purpose classification of the cloud disk. Valid values:</p>
+         * <ul>
+         * <li><code>COMPONENT_WY</code>: WUYING component disk.</li>
+         * <li><code>COMPONENT_BIZ</code>: business component disk.</li>
+         * <li><code>COMPONENT_GPU</code>: GPU component disk.</li>
+         * <li><code>USER_SYSTEM</code>: user system cloud disk.</li>
+         * <li><code>USER_DATA</code>: user data cloud disk.</li>
+         * <li><code>CONTAINER_IMAGE</code>: container image disk.</li>
+         * <li><code>CACHE_OSS</code>: Object Storage Service (OSS) cache disk.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>CONTAINER_IMAGE</p>
+         */
         @NameInMap("DiskSubType")
         public String diskSubType;
 
+        /**
+         * <p>The purpose of the cloud disk corresponding to the snapshot. Valid values:</p>
+         * <ul>
+         * <li><code>SYSTEM</code>: system cloud disk.</li>
+         * <li><code>DATA</code>: data cloud disk that retains data.</li>
+         * <li><code>IMMUTABLE_DATA</code>: read-only data cloud disk that does not retain data.</li>
+         * <li><code>COMPONENT</code>: component disk used to provide runtime components.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>DATA</p>
+         */
         @NameInMap("DiskType")
         public String diskType;
 
+        /**
+         * <p>The size of the disk corresponding to the snapshot, in GB.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>50</p>
+         */
         @NameInMap("Size")
         public Integer size;
 
+        /**
+         * <p>The snapshot ID, which is used together with VersionId to identify the snapshot and its version.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>snap-WuyingW****</p>
+         */
         @NameInMap("SnapshotId")
         public String snapshotId;
 
+        /**
+         * <p>The snapshot version identifier, which is used together with SnapshotId.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sv-0aae4rg****</p>
+         */
         @NameInMap("VersionId")
         public String versionId;
 
@@ -510,7 +579,7 @@ public class ListImageResponseBody extends TeaModel {
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>FOTA channel supported by the image, currently disabled</p>
+         * <p>The FOTA channel supported by the image. Not enabled</p>
          */
         @NameInMap("FotaChannel")
         public String fotaChannel;
@@ -553,6 +622,9 @@ public class ListImageResponseBody extends TeaModel {
 
         /**
          * <p>The URL of the image icon.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://img.alicdn.com/imgextra/i1/O1CN01no88qo****-4096-4096.png">https://img.alicdn.com/imgextra/i1/O1CN01no88qo****-4096-4096.png</a></p>
          */
         @NameInMap("ImageIconUrl")
         public String imageIconUrl;
@@ -576,7 +648,7 @@ public class ListImageResponseBody extends TeaModel {
         public String imageName;
 
         /**
-         * <p>The effective region information.</p>
+         * <p>The layered valid region information.</p>
          */
         @NameInMap("ImageRegionDistributeList")
         public java.util.List<ListImageResponseBodyDataImageRegionDistributeList> imageRegionDistributeList;
@@ -597,7 +669,7 @@ public class ListImageResponseBody extends TeaModel {
         public String imageType;
 
         /**
-         * <p>The image language. If the package type is VHD or Container, this property is inherited from the image with the ECS package type in the same image combination.</p>
+         * <p>The image language. If the package type is VHD or Container, this property is inherited from the image whose package type is ECS in the same image combination.</p>
          * 
          * <strong>example:</strong>
          * <p>zh-CN</p>
@@ -615,7 +687,7 @@ public class ListImageResponseBody extends TeaModel {
         public String latestVersionId;
 
         /**
-         * <p>Indicates whether the current version is the active version.</p>
+         * <p>Specifies whether the current version is the active version.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -651,7 +723,7 @@ public class ListImageResponseBody extends TeaModel {
         public String packageType;
 
         /**
-         * <p>The parent image ID. This ID only indicates an inheritance relationship. System images do not have parent images.</p>
+         * <p>The parent image ID. This ID only indicates the inheritance relationship. System images do not have parent images.</p>
          * 
          * <strong>example:</strong>
          * <p>imgc-xxx</p>
@@ -671,11 +743,11 @@ public class ListImageResponseBody extends TeaModel {
         /**
          * <p>The operating system platform of the image.</p>
          * <blockquote>
-         * <p>If the package type is VHD or Container, this property is inherited from the image with the ECS package type in the same image combination.</p>
+         * <p>If the package type is VHD or Container, this property is inherited from the image whose package type is ECS in the same image combination.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>Windows</p>
+         * <p>33</p>
          */
         @NameInMap("Platform")
         public Integer platform;
@@ -708,7 +780,7 @@ public class ListImageResponseBody extends TeaModel {
         public String protocolType;
 
         /**
-         * <p>The rating of the image, with a maximum score of 100.</p>
+         * <p>The image rating out of 100.</p>
          * 
          * <strong>example:</strong>
          * <p>95</p>
@@ -717,7 +789,7 @@ public class ListImageResponseBody extends TeaModel {
         public Integer rating;
 
         /**
-         * <p>The supported resource type for the image.</p>
+         * <p>The supported resource type of the image.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;eds.cpu.category&quot;]</p>
@@ -726,7 +798,7 @@ public class ListImageResponseBody extends TeaModel {
         public String resourceInstanceCategory;
 
         /**
-         * <p>The usage scenario of the image.</p>
+         * <p>The scenario description.</p>
          * 
          * <strong>example:</strong>
          * <p>AIGC</p>
@@ -743,6 +815,9 @@ public class ListImageResponseBody extends TeaModel {
         @NameInMap("SessionType")
         public String sessionType;
 
+        /**
+         * <p>The list of cloud disk snapshots associated with the image, including the version, purpose, binding type, disk medium, and capacity of each snapshot. This field may be omitted or return an empty list if the image has no associated snapshots or if the snapshots have no available region distribution information.</p>
+         */
         @NameInMap("SnapshotList")
         public java.util.List<ListImageResponseBodyDataSnapshotList> snapshotList;
 
@@ -764,7 +839,7 @@ public class ListImageResponseBody extends TeaModel {
         /**
          * <p>The size of the system cloud disk. Unit: GiB.</p>
          * <blockquote>
-         * <p>The size of the system cloud disk cannot be smaller than the image file.</p>
+         * <p>The system cloud disk size cannot be smaller than the image file.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -798,7 +873,7 @@ public class ListImageResponseBody extends TeaModel {
         public String versionName;
 
         /**
-         * <p>Indicates whether disk encryption is enabled.</p>
+         * <p>Indicates whether cloud disk encryption is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -807,7 +882,7 @@ public class ListImageResponseBody extends TeaModel {
         public Boolean volumeEncryptionEnabled;
 
         /**
-         * <p>The KMS key ID used when disk encryption is enabled.</p>
+         * <p>The ID of the Key Management Service (KMS) key used when cloud disk encryption is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>a7b3c0c8-xxxx</p>

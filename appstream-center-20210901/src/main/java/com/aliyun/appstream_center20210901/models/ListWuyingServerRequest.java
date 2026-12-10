@@ -8,7 +8,7 @@ public class ListWuyingServerRequest extends TeaModel {
      * <p>The list of statuses for joining a virtual node pool.</p>
      * 
      * <strong>example:</strong>
-     * <p>RUNNING</p>
+     * <p>[&quot;RUNNING&quot;]</p>
      */
     @NameInMap("AddVirtualNodePoolStatusList")
     public java.util.List<String> addVirtualNodePoolStatusList;
@@ -41,7 +41,7 @@ public class ListWuyingServerRequest extends TeaModel {
     public String chargeType;
 
     /**
-     * <p>The end time of the creation time range. The time is in ISO 8601 format and exclusive.</p>
+     * <p>The end time of the creation time range in ISO 8601 format, exclusive.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-08-01T00:00:00Z</p>
@@ -50,7 +50,7 @@ public class ListWuyingServerRequest extends TeaModel {
     public String createTimeEnd;
 
     /**
-     * <p>The start time of the creation time range. The time is in ISO 8601 format and inclusive.</p>
+     * <p>The start time of the creation time range in ISO 8601 format, inclusive.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-07-01T00:00:00Z</p>
@@ -59,7 +59,7 @@ public class ListWuyingServerRequest extends TeaModel {
     public String createTimeStart;
 
     /**
-     * <p>The end time of the expiration time range. The time is in ISO 8601 format and exclusive.</p>
+     * <p>The end time of the expiration time range in ISO 8601 format, exclusive.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-08-01T00:00:00Z</p>
@@ -68,7 +68,7 @@ public class ListWuyingServerRequest extends TeaModel {
     public String expiredTimeEnd;
 
     /**
-     * <p>The start time of the expiration time range. The time is in ISO 8601 format and inclusive.</p>
+     * <p>The start time of the expiration time range in ISO 8601 format, inclusive.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-07-01T00:00:00Z</p>
@@ -86,8 +86,10 @@ public class ListWuyingServerRequest extends TeaModel {
     public String imageId;
 
     /**
+     * <p>The substring of the model display name. This parameter is used for filtering only when ProductType is set to WuyingModelServer.</p>
+     * 
      * <strong>example:</strong>
-     * <p>示例</p>
+     * <p>Example</p>
      */
     @NameInMap("ModelName")
     public String modelName;
@@ -159,7 +161,7 @@ public class ListWuyingServerRequest extends TeaModel {
      * <p>The list of authorized users.</p>
      * 
      * <strong>example:</strong>
-     * <p>user1</p>
+     * <p>[&quot;user1&quot;]</p>
      */
     @NameInMap("Users")
     public java.util.List<String> users;
@@ -177,7 +179,7 @@ public class ListWuyingServerRequest extends TeaModel {
      * <p>The list of workstation IDs.</p>
      * 
      * <strong>example:</strong>
-     * <p>1</p>
+     * <p>[&quot;ws-0bydg****2lwi&quot;]</p>
      */
     @NameInMap("WuyingServerIdList")
     public java.util.List<String> wuyingServerIdList;

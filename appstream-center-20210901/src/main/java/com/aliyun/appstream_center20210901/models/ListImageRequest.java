@@ -25,6 +25,12 @@ public class ListImageRequest extends TeaModel {
     @NameInMap("BizTypeList")
     public java.util.List<Integer> bizTypeList;
 
+    /**
+     * <p>The image distribution identifier. Used to filter images by inclusion relationship. Fuzzy match is supported. Example: AgenticComputer. If this parameter is omitted, images are not filtered by distribution. It can be used together with other query conditions.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>AgenticComputer</p>
+     */
     @NameInMap("Distro")
     public String distro;
 
@@ -107,7 +113,7 @@ public class ListImageRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page for a paging query. Maximum value: 100. Default value: 10.</p>
+     * <p>The number of entries per page for paging in a paged query. Maximum value: 100. Default value: 10.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -155,7 +161,7 @@ public class ListImageRequest extends TeaModel {
     public String protocolType;
 
     /**
-     * <p>Queries images with specific defined specifications.</p>
+     * <p>The defined specifications of the images to query.</p>
      * 
      * <strong>example:</strong>
      * <p>eds.enterprise_office.2c4g</p>
@@ -164,7 +170,7 @@ public class ListImageRequest extends TeaModel {
     public String resourceInstanceType;
 
     /**
-     * <p>The image status. Specifies the status of the images to query. By default, all images that are not deleted are queried.</p>
+     * <p>The image status. Specifies the status of the images to query. By default, all non-deleted images are queried.</p>
      * 
      * <strong>example:</strong>
      * <p>INIT</p>
@@ -173,7 +179,7 @@ public class ListImageRequest extends TeaModel {
     public String status;
 
     /**
-     * <p>The tags used for querying.</p>
+     * <p>The tags used for the query.</p>
      */
     @NameInMap("TagList")
     public java.util.List<ListImageRequestTagList> tagList;

@@ -5,7 +5,10 @@ import com.aliyun.tea.*;
 
 public class QueryUserUsageReportResponseBody extends TeaModel {
     /**
-     * <p>The business processing status code. <strong>A successful response may not contain this field. Do not use <code>Code=200</code> as a necessary condition for success.</strong> This field is not equivalent to the HTTP status code. If the request fails, handle it based on the HTTP status code, error code, and error message.</p>
+     * <p>The business processing status code. <strong>A successful response may not contain this field. Do not use <code>Code=200</code> as a necessary condition for success.</strong> This field is not equivalent to the HTTP status code. If a request fails, handle it based on the HTTP status code, error code, and error message.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>200</p>
      */
     @NameInMap("Code")
     public String code;
@@ -20,7 +23,10 @@ public class QueryUserUsageReportResponseBody extends TeaModel {
     public Integer count;
 
     /**
-     * <p>The description of the business processing result. <strong>A successful response may not contain this field. Do not rely on the fixed <code>success</code> text.</strong> If the request fails, read the specific error message based on the error code.</p>
+     * <p>The description of the business processing result. <strong>A successful response may not contain this field. Do not rely on the fixed <code>success</code> text.</strong> If a request fails, read the specific error message based on the error code.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>success</p>
      */
     @NameInMap("Message")
     public String message;
@@ -35,7 +41,7 @@ public class QueryUserUsageReportResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of records per page in the request. If this parameter is not specified, the default value <code>200</code> is returned. If the requested value exceeds <code>1500</code>, this field still returns the echo request value, but the actual query uses a maximum of <code>1500</code>. Refer to the length of the data list for the actual number of returned records.</p>
+     * <p>The number of records per page in the request. If this parameter is not specified, the echo request is the default value <code>200</code>. If the requested value exceeds <code>1500</code>, this field still returns the echo request value, but the actual query uses a maximum of <code>1500</code>. Refer to the length of the data list for the actual number of returned records.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -44,7 +50,7 @@ public class QueryUserUsageReportResponseBody extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The unique identifier of the request, which can be used to troubleshoot the request.</p>
+     * <p>The unique identifier of the request, which can be used to troubleshoot request issues.</p>
      * 
      * <strong>example:</strong>
      * <p>1CBAFFAB-B697-4049-A9B1-67E1FC5F****</p>
@@ -154,8 +160,8 @@ public class QueryUserUsageReportResponseBody extends TeaModel {
         public String connectionStatus;
 
         /**
-         * <p>The last connection time. Format: <code>yyyy-MM-dd HH:mm:ss</code>. If a current session binding record exists, the connection time of this record is used. Otherwise, the historical connection record is used. If no available connection time exists, <code>-</code> is returned. This time is not limited by the statistical date range in the request.</p>
-         * <p>The time is in Beijing time (UTC+8). The returned string does not carry <code>Z</code> or a time zone offset. For example, <code>2026-09-01 10:00:00</code> indicates 10:00:00 on September 1, 2026, Beijing time. Do not parse it as UTC time.</p>
+         * <p>The time of the last connection. Format: <code>yyyy-MM-dd HH:mm:ss</code>. If a current session binding record exists, the connection time of that record is used. Otherwise, the historical connection record is used. If no connection time is available, <code>-</code> is returned. This time is not limited by the statistical date range in the request.</p>
+         * <p>The time is in Beijing time (UTC+8). The returned string does not carry <code>Z</code> or a time zone offset. For example, <code>2026-09-01 10:00:00</code> indicates 10:00 on September 1, 2026, Beijing time. Do not parse it as UTC time.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-09-01 10:00:00</p>
@@ -173,7 +179,7 @@ public class QueryUserUsageReportResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The cumulative session persistence duration within the query range, which is the duration that the user occupies the session from attach to session release. Multiple sessions under the same app instance group are accumulated. Unit: hours.</p>
+         * <p>The cumulative session persistence duration within the query range, which is the duration a user occupies a session from attach to session release. Multiple sessions under the same app instance group are accumulated. Unit: hours.</p>
          * 
          * <strong>example:</strong>
          * <p>3.5</p>
@@ -182,7 +188,7 @@ public class QueryUserUsageReportResponseBody extends TeaModel {
         public Double sessionsHoldDuration;
 
         /**
-         * <p>The cumulative user usage duration within the query range. The usage duration of the same user under the same app instance group is aggregated by day. Unit: hours.</p>
+         * <p>The cumulative user usage duration within the query range. Data for the same user under the same app instance group is aggregated by day. Unit: hours.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>

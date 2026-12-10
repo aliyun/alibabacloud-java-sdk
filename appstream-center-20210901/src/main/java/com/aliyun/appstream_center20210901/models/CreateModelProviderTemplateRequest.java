@@ -105,7 +105,6 @@ public class CreateModelProviderTemplateRequest extends TeaModel {
 
     /**
      * <p>The ID of the associated model group.</p>
-     * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
      * <p>mt-xxxx</p>

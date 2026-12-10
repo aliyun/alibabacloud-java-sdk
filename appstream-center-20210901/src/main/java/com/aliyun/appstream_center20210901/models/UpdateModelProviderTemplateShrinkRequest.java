@@ -14,13 +14,13 @@ public class UpdateModelProviderTemplateShrinkRequest extends TeaModel {
      * <p>The description of the model provider template.</p>
      * 
      * <strong>example:</strong>
-     * <p>阿里云百炼服务商</p>
+     * <p>Alibaba Cloud Model Studio provider</p>
      */
     @NameInMap("Description")
     public String description;
 
     /**
-     * <p>Specifies whether to enable the WUYING security gateway proxy.</p>
+     * <p>Specifies whether to enable the Wuying secure gateway proxy.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -32,7 +32,7 @@ public class UpdateModelProviderTemplateShrinkRequest extends TeaModel {
      * <p>The name of the model provider template.</p>
      * 
      * <strong>example:</strong>
-     * <p>阿里云百炼</p>
+     * <p>Alibaba Cloud Model Studio</p>
      */
     @NameInMap("Name")
     public String name;

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RunAppInstanceCommandRequest extends TeaModel {
     /**
-     * <p>The ID of the delivery group, which is used to execute commands in a single delivery group. You can call <a href="~~ListAppInstanceGroup~~">ListAppInstanceGroup</a> to obtain the ID. This parameter is required if AppInstanceGroupIds is not specified. Otherwise, a parameter error is returned. This parameter does not take effect if AppInstanceGroupIds is specified.</p>
+     * <p>The ID of the delivery group, used to execute commands within a single delivery group. You can call <a href="~~ListAppInstanceGroup~~">ListAppInstanceGroup</a> to obtain it. This parameter must be specified if AppInstanceGroupIds is not specified. Otherwise, a parameter error is returned. This parameter does not take effect if AppInstanceGroupIds is specified at the same time.</p>
      * 
      * <strong>example:</strong>
      * <p>aig-9ciijz60n4xsv****</p>
@@ -14,13 +14,13 @@ public class RunAppInstanceCommandRequest extends TeaModel {
     public String appInstanceGroupId;
 
     /**
-     * <p>The list of delivery group IDs, which is used to issue commands in batches to multiple delivery groups in the same region. The commands are executed on all persistent sessions in each delivery group in the list, and only one command execution ID is returned. A maximum of 100 delivery group IDs are supported, and duplicate IDs are deduplicated. All delivery groups must belong to the same region. Otherwise, InvalidRegion.NotMatch is returned. If any delivery group does not exist, InvalidAppInstanceGroup.NotFound is returned. When this parameter is specified, AppInstanceGroupId and AppInstancePersistentIds do not take effect.</p>
+     * <p>The list of delivery group IDs, used to issue commands in batches to multiple delivery groups in the same region. The command is executed on all persistent sessions in each delivery group in the list, and only one command execution ID is returned. A maximum of 100 delivery group IDs are supported, and duplicate IDs are deduplicated. All delivery groups must belong to the same region. Otherwise, InvalidRegion.NotMatch is returned. If any delivery group does not exist, InvalidAppInstanceGroup.NotFound is returned. When this parameter is specified, AppInstanceGroupId and AppInstancePersistentIds do not take effect.</p>
      */
     @NameInMap("AppInstanceGroupIds")
     public java.util.List<String> appInstanceGroupIds;
 
     /**
-     * <p>The ID of the persistent session, which is used to select a single persistent session in the delivery group specified by AppInstanceGroupId to execute commands. The session must belong to the specified delivery group. Otherwise, an error is returned.</p>
+     * <p>The ID of the persistent session, used to select a single persistent session in the delivery group specified by AppInstanceGroupId to execute the command. The session must belong to the specified delivery group. Otherwise, an error is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>p-0cc7s3mw2fg4j****</p>
@@ -29,7 +29,7 @@ public class RunAppInstanceCommandRequest extends TeaModel {
     public String appInstancePersistentId;
 
     /**
-     * <p>The list of persistent session IDs, which is used to select multiple persistent sessions in the delivery group specified by AppInstanceGroupId to execute commands. A maximum of 100 IDs are supported. This parameter does not take effect when AppInstanceGroupIds is specified, and the commands are executed on all persistent sessions in each delivery group.</p>
+     * <p>The list of persistent session IDs, used to select multiple persistent sessions in the delivery group specified by AppInstanceGroupId to execute commands. A maximum of 100 IDs are supported. This parameter does not take effect when AppInstanceGroupIds is specified, and the command is executed on all persistent sessions in each delivery group.</p>
      */
     @NameInMap("AppInstancePersistentIds")
     public java.util.List<String> appInstancePersistentIds;
@@ -45,7 +45,7 @@ public class RunAppInstanceCommandRequest extends TeaModel {
     public String commandContent;
 
     /**
-     * <p>The command parameters, which are passed through to the session execution end along with the command content. Whether to pass them and the specific format depend on the command content. You can leave this parameter empty if it is not required.</p>
+     * <p>The command parameters, which are passed through to the session execution environment along with the command content. Whether to pass them and the specific format depend on the command content. You can leave it empty if it is not required.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;name&quot;:&quot;value&quot;}</p>
@@ -54,7 +54,7 @@ public class RunAppInstanceCommandRequest extends TeaModel {
     public String commandParam;
 
     /**
-     * <p>The command type. Currently, only CloudAssistantCmd (Cloud Assistant command) is supported. Specifying other values returns a parameter error.</p>
+     * <p>The command type. Currently, only CloudAssistantCmd (Cloud Assistant command) is supported. Passing other values returns a parameter error.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -64,7 +64,7 @@ public class RunAppInstanceCommandRequest extends TeaModel {
     public String commandType;
 
     /**
-     * <p>The command description, which is used to describe the purpose of the issued command for subsequent identification.</p>
+     * <p>The command description, used to describe the purpose of the issued command for subsequent identification.</p>
      * 
      * <strong>example:</strong>
      * <p>Clean up temporary files</p>
@@ -73,7 +73,7 @@ public class RunAppInstanceCommandRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The product type. Currently, only WuyingServer (WUYING Workspace) is supported. Specifying other values returns a parameter error.</p>
+     * <p>The product type. Currently, only WuyingServer (WUYING Workspace) is supported. Passing other values returns a parameter error.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -87,7 +87,7 @@ public class RunAppInstanceCommandRequest extends TeaModel {
      * <ul>
      * <li>RunBatScript: bat script</li>
      * <li>RunPowerShellScript: PowerShell script</li>
-     * <li>RunShellScript: shell script</li>
+     * <li>RunShellScript: Shell script</li>
      * <li>RunAIAgentScript: AI Agent script</li>
      * </ul>
      * 
@@ -98,7 +98,7 @@ public class RunAppInstanceCommandRequest extends TeaModel {
     public String runScriptType;
 
     /**
-     * <p>The timeout period for command execution, in seconds. Default value: 60.</p>
+     * <p>The timeout period for command execution, in seconds. If you do not specify this parameter, the default value is 60 seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>60</p>

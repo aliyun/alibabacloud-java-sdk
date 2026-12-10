@@ -23,7 +23,7 @@ public class ImportImageRequest extends TeaModel {
     public Integer bizType;
 
     /**
-     * <p>The image boot mode. Valid values:</p>
+     * <p>The boot mode of the image. Valid values:</p>
      * <ul>
      * <li>BIOS: Legacy BIOS boot.</li>
      * <li>UEFI: UEFI boot.</li>
@@ -39,7 +39,7 @@ public class ImportImageRequest extends TeaModel {
      * <p>The description of the image.</p>
      * 
      * <strong>example:</strong>
-     * <p>Custom Cloud Desktop image</p>
+     * <p>Custom image for Cloud Desktop</p>
      */
     @NameInMap("Description")
     public String description;
@@ -112,13 +112,13 @@ public class ImportImageRequest extends TeaModel {
     public String osType;
 
     /**
-     * <p>The complete OSS object URL of the image file to be imported, including the bucket domain name and file path. The file must be uploaded before you call this operation. Example: <a href="https://BucketName.oss-cn-hangzhou.aliyuncs.com/FilePath">https://BucketName.oss-cn-hangzhou.aliyuncs.com/FilePath</a>.</p>
+     * <p>The complete OSS object address of the image file to be imported, including the bucket domain name and file path. The file must be uploaded before you call this operation. You can obtain this address in the OSS console.</p>
      */
     @NameInMap("OssObjectPath")
     public String ossObjectPath;
 
     /**
-     * <p>The product type. Currently, only CloudDesktop (Cloud Desktop) is supported.</p>
+     * <p>The product type. Currently, only CloudDesktop is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>CloudDesktop</p>
@@ -127,7 +127,7 @@ public class ImportImageRequest extends TeaModel {
     public String productType;
 
     /**
-     * <p>The image connection protocol. Valid values: ASP and HDX. Default value: ASP.</p>
+     * <p>The connection protocol of the image. Valid values: ASP and HDX. Default value: ASP.</p>
      * 
      * <strong>example:</strong>
      * <p>ASP</p>

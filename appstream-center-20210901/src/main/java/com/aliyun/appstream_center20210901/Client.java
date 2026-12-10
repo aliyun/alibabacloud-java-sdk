@@ -31,6 +31,54 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Adds a third-party access configuration of the current tenant to a self-managed model group for the same business. Supports managed and custom access. All existing and subsequently added models under this configuration are added to the group along with the configuration.</p>
+     * 
+     * @param request AddProviderTemplateToModelTemplateRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return AddProviderTemplateToModelTemplateResponse
+     */
+    public AddProviderTemplateToModelTemplateResponse addProviderTemplateToModelTemplateWithOptions(AddProviderTemplateToModelTemplateRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.modelTemplateId)) {
+            query.put("ModelTemplateId", request.modelTemplateId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.providerTemplateId)) {
+            query.put("ProviderTemplateId", request.providerTemplateId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "AddProviderTemplateToModelTemplate"),
+            new TeaPair("version", "2021-09-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new AddProviderTemplateToModelTemplateResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Adds a third-party access configuration of the current tenant to a self-managed model group for the same business. Supports managed and custom access. All existing and subsequently added models under this configuration are added to the group along with the configuration.</p>
+     * 
+     * @param request AddProviderTemplateToModelTemplateRequest
+     * @return AddProviderTemplateToModelTemplateResponse
+     */
+    public AddProviderTemplateToModelTemplateResponse addProviderTemplateToModelTemplate(AddProviderTemplateToModelTemplateRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.addProviderTemplateToModelTemplateWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Sets the execution time settings for an OTA upgrade.</p>
      * 
      * @param request ApproveOtaTaskRequest
@@ -362,7 +410,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Configures third-party channels for multiple agent runtimes in batches, supports delivering different channel configurations to different runtimes, and returns the configuration result for each configuration item.</p>
+     * <p>Configures third-party channels for multiple agent runtimes in batches, delivers different channel configurations to different runtimes, and returns the configuration result for each configuration item.</p>
      * 
      * @param request BatchConfigRuntimeChannelRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -406,7 +454,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Configures third-party channels for multiple agent runtimes in batches, supports delivering different channel configurations to different runtimes, and returns the configuration result for each configuration item.</p>
+     * <p>Configures third-party channels for multiple agent runtimes in batches, delivers different channel configurations to different runtimes, and returns the configuration result for each configuration item.</p>
      * 
      * @param request BatchConfigRuntimeChannelRequest
      * @return BatchConfigRuntimeChannelResponse
@@ -418,10 +466,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can create model templates in batches under a model provider template in the Wuying Agent Management Center. This allows you to add multiple models at a time and specify one of them as the default model. Existing models are automatically skipped to prevent duplicate model creation. Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you use this API.</p>
+     * <p>You can perform batch model creation for model templates under a model provider template in the Wuying Agent Management Center. You can add multiple models at a time and specify one of them as the default model. Existing models are automatically skipped and are not created again.
+     * Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates LLM templates in batches.</p>
+     * <p>Creates multiple LLM templates.</p>
      * 
      * @param request BatchCreateLlmTemplatesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -436,6 +485,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.modelTemplateId)) {
             body.put("ModelTemplateId", request.modelTemplateId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.providerName)) {
+            body.put("ProviderName", request.providerName);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.providerTemplateId)) {
@@ -461,10 +514,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can create model templates in batches under a model provider template in the Wuying Agent Management Center. This allows you to add multiple models at a time and specify one of them as the default model. Existing models are automatically skipped to prevent duplicate model creation. Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you use this API.</p>
+     * <p>You can perform batch model creation for model templates under a model provider template in the Wuying Agent Management Center. You can add multiple models at a time and specify one of them as the default model. Existing models are automatically skipped and are not created again.
+     * Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates LLM templates in batches.</p>
+     * <p>Creates multiple LLM templates.</p>
      * 
      * @param request BatchCreateLlmTemplatesRequest
      * @return BatchCreateLlmTemplatesResponse
@@ -1169,23 +1223,23 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h2>Prerequisites</h2>
      * <ul>
      * <li>Prepare an available office network, image, and specifications in the target business region, and ensure that the account has the corresponding browser configurations and resource quotas.</li>
-     * <li>Specify <code>CloudBrowserName</code> and <code>BizRegionId</code>. You must set <code>OsType</code> to <code>Windows</code>.</li>
-     * <li>Authorized users must be created in advance and match the account type. Authorized user groups must belong to the current account and match the account type of the office network.</li>
-     * <li><strong><code>Users</code> and <code>UserGroupIds</code> cannot be both non-empty.</strong></li>
+     * <li>Specify CloudBrowserName and BizRegionId. You must set OsType to Windows.</li>
+     * <li>The authorized users must be created in advance and match the account type. The authorized user groups must belong to the current account and match the account type of the office network.</li>
+     * <li><strong>Users and UserGroupIds cannot be specified at the same time.</strong></li>
      * </ul>
      * <h2>MAU billing parameters</h2>
      * <ul>
-     * <li>Set <code>ChargeType</code> to <code>PostPaid</code>.</li>
-     * <li><strong>You must explicitly set <code>SubPayType</code> to <code>mau</code>. Omitting this field does not enable MAU billing.</strong></li>
-     * <li>Set <code>ChargeResourceMode</code> to <code>AppInstance</code>.</li>
-     * <li>You do not need to specify <code>Period</code>, <code>PeriodUnit</code>, <code>AppPackageType</code>, <code>AutoPay</code>, <code>AutoRenew</code>, or <code>NodePool</code>.</li>
+     * <li>Set ChargeType to PostPaid.</li>
+     * <li><strong>You must explicitly set SubPayType to mau. Omitting this parameter does not enable MAU billing.</strong></li>
+     * <li>Set ChargeResourceMode to AppInstance.</li>
+     * <li>You do not need to specify Period, PeriodUnit, AppPackageType, AutoPay, AutoRenew, or NodePool.</li>
      * </ul>
      * <h2>Post-call processing</h2>
      * <p><strong>A successful API response does not indicate that the browser resources are ready.</strong> After creation, query the status of the browser group and use it only after confirming that it is connectable.
-     * This operation creates a new cloud browser group and does not require a delivery group to be created in advance.</p>
+     * This operation creates a new cloud browser group. You do not need to create a delivery group in advance.</p>
      * <h2>Example descriptions</h2>
-     * <p>Field examples are used to demonstrate how to specify values. Replace resource identifiers with the actual values under the current account. Capacity examples do not represent default values or upper limits.
-     * An example value of <code>-</code> indicates that the field is not required. When calling the API, omit the corresponding parameter and do not pass the <code>-</code> character.</p>
+     * <p>Field examples are provided only to demonstrate data formats. They do not indicate that the parameter is required or supported in the current invoke scenario, nor do they represent default values or upper limits.
+     * <strong>For parameters and sub-fields annotated as &quot;You do not need to specify&quot; or &quot;Not supported&quot; in the metric descriptions, omit them when you invoke this operation, even if example values are listed.</strong> Do not include these examples in your request, and do not pass the hyphen (-) character. For parameters that are supported in the current scenario, replace the resource identity with the actual values under the current account.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a cloud browser group billed by monthly active users (MAU).</p>
@@ -1369,23 +1423,23 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h2>Prerequisites</h2>
      * <ul>
      * <li>Prepare an available office network, image, and specifications in the target business region, and ensure that the account has the corresponding browser configurations and resource quotas.</li>
-     * <li>Specify <code>CloudBrowserName</code> and <code>BizRegionId</code>. You must set <code>OsType</code> to <code>Windows</code>.</li>
-     * <li>Authorized users must be created in advance and match the account type. Authorized user groups must belong to the current account and match the account type of the office network.</li>
-     * <li><strong><code>Users</code> and <code>UserGroupIds</code> cannot be both non-empty.</strong></li>
+     * <li>Specify CloudBrowserName and BizRegionId. You must set OsType to Windows.</li>
+     * <li>The authorized users must be created in advance and match the account type. The authorized user groups must belong to the current account and match the account type of the office network.</li>
+     * <li><strong>Users and UserGroupIds cannot be specified at the same time.</strong></li>
      * </ul>
      * <h2>MAU billing parameters</h2>
      * <ul>
-     * <li>Set <code>ChargeType</code> to <code>PostPaid</code>.</li>
-     * <li><strong>You must explicitly set <code>SubPayType</code> to <code>mau</code>. Omitting this field does not enable MAU billing.</strong></li>
-     * <li>Set <code>ChargeResourceMode</code> to <code>AppInstance</code>.</li>
-     * <li>You do not need to specify <code>Period</code>, <code>PeriodUnit</code>, <code>AppPackageType</code>, <code>AutoPay</code>, <code>AutoRenew</code>, or <code>NodePool</code>.</li>
+     * <li>Set ChargeType to PostPaid.</li>
+     * <li><strong>You must explicitly set SubPayType to mau. Omitting this parameter does not enable MAU billing.</strong></li>
+     * <li>Set ChargeResourceMode to AppInstance.</li>
+     * <li>You do not need to specify Period, PeriodUnit, AppPackageType, AutoPay, AutoRenew, or NodePool.</li>
      * </ul>
      * <h2>Post-call processing</h2>
      * <p><strong>A successful API response does not indicate that the browser resources are ready.</strong> After creation, query the status of the browser group and use it only after confirming that it is connectable.
-     * This operation creates a new cloud browser group and does not require a delivery group to be created in advance.</p>
+     * This operation creates a new cloud browser group. You do not need to create a delivery group in advance.</p>
      * <h2>Example descriptions</h2>
-     * <p>Field examples are used to demonstrate how to specify values. Replace resource identifiers with the actual values under the current account. Capacity examples do not represent default values or upper limits.
-     * An example value of <code>-</code> indicates that the field is not required. When calling the API, omit the corresponding parameter and do not pass the <code>-</code> character.</p>
+     * <p>Field examples are provided only to demonstrate data formats. They do not indicate that the parameter is required or supported in the current invoke scenario, nor do they represent default values or upper limits.
+     * <strong>For parameters and sub-fields annotated as &quot;You do not need to specify&quot; or &quot;Not supported&quot; in the metric descriptions, omit them when you invoke this operation, even if example values are listed.</strong> Do not include these examples in your request, and do not pass the hyphen (-) character. For parameters that are supported in the current scenario, replace the resource identity with the actual values under the current account.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a cloud browser group billed by monthly active users (MAU).</p>
@@ -1761,23 +1815,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Creates one or more workstations.</p>
      * <h3>Before you begin</h3>
      * <ol>
-     * <li>Determine the region where the workstation is located and specify BizRegionId. You can call ListZones to query the zones in the region. This operation does not return the office network ID.</li>
-     * <li>Call ListImage to query the images applicable to the target workstation and obtain the ImageId.</li>
-     * <li>Call ListNodeInstanceType to query the workstation specifications available for purchase in the target region, obtain the ServerInstanceType, and confirm that the specification supports the selected billing method.</li>
-     * <li>To specify an office network, specify the OfficeSiteId available for the current account in the target region. If this parameter is not specified, the service attempts to reuse or create a default office network. Prepare a workstation logon password Password that meets the requirements. The image ID, specification, and office network ID cannot be used interchangeably.
-     * <a href="~~ListZones~~">ListZones</a>
-     * <a href="~~ListImage~~">ListImage</a>
-     * <a href="~~ListNodeInstanceType~~">ListNodeInstanceType</a></li>
+     * <li>Determine the region where the workstation is located and specify <code>BizRegionId</code>. You can call <a href="~~ListZones~~">ListZones</a> to query the zones in the region. This operation does not return the office network ID.</li>
+     * <li>Call <a href="~~ListImage~~">ListImage</a> to query the images applicable to the target workstation and obtain the <code>ImageId</code>.</li>
+     * <li>Call <a href="~~ListNodeInstanceType~~">ListNodeInstanceType</a> to query the workstation specifications available for purchase in the target region, obtain the <code>ServerInstanceType</code>, and confirm that the specification supports the selected billing method.</li>
+     * <li>To specify an office network, specify an available <code>OfficeSiteId</code> for the current account in the target region. If this parameter is not specified, the service attempts to reuse or create a default office network. Prepare a workstation logon password <code>Password</code> that meets the requirements. The image ID, specification, and office network ID cannot be used interchangeably.</li>
      * </ol>
      * <h3>Billing parameters</h3>
      * <ul>
-     * <li>To use the subscription billing method, set ChargeType to PrePaid and specify both Period and PeriodUnit. Set SubPayType to prePaid. If SubPayType is not specified, the system selects the corresponding value based on the billing method.</li>
-     * <li>The combination of Period and PeriodUnit specifies the subscription duration. For example, 1 and Month indicate a subscription duration of one month. The available subscription periods must comply with the sales rules of the target workstation specification.</li>
+     * <li>To use the subscription billing method, set <code>ChargeType</code> to <code>PrePaid</code> and specify both <code>Period</code> and <code>PeriodUnit</code>. Set <code>SubPayType</code> to <code>prePaid</code>. If <code>SubPayType</code> is not specified, the corresponding value is selected based on the billing method.</li>
+     * <li>The combination of <code>Period</code> and <code>PeriodUnit</code> indicates the subscription duration. For example, <code>1</code> and <code>Month</code> indicate a subscription duration of one month. The available subscription periods must comply with the sales rules of the target workstation specification.</li>
      * </ul>
      * <h3>Creation results and subsequent operations</h3>
-     * <p><strong>A returned workstation ID does not indicate that the resource has been created.</strong> If AutoPay is set to false and the order is unpaid, the returned WuyingServerIdList contains the workstation IDs pre-allocated for this order, and the actual workstations are not yet created. Pay the order corresponding to the returned OrderId first, and then call ListWuyingServer to query the resources and their status. Do not use these IDs to perform deletion or other resource operations before the resources are actually created.
-     * To associate the workstation with a virtual node pool, you must prepare an existing VirtualNodePoolId under the current account. This operation only associates existing node pools and does not create virtual node pools.
-     * <a href="~~ListWuyingServer~~">ListWuyingServer</a></p>
+     * <p><strong>A returned workstation ID does not indicate that the resource has been created.</strong> If <code>AutoPay</code> is set to <code>false</code> and the order is unpaid, the returned <code>WuyingServerIdList</code> contains the workstation IDs pre-allocated for this order, and the actual workstations have not been created. Pay the order corresponding to <code>OrderId</code> first, and then call <a href="~~ListWuyingServer~~">ListWuyingServer</a> to query the resources and their status. Do not use the IDs to perform deletion or other resource operations before the resources are actually created.
+     * To associate the workstation with a virtual node pool, you must prepare an existing <code>VirtualNodePoolId</code> under the current account. This operation only associates existing node pools and does not create virtual node pools.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates one or more workstations.</p>
@@ -1946,23 +1996,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Creates one or more workstations.</p>
      * <h3>Before you begin</h3>
      * <ol>
-     * <li>Determine the region where the workstation is located and specify BizRegionId. You can call ListZones to query the zones in the region. This operation does not return the office network ID.</li>
-     * <li>Call ListImage to query the images applicable to the target workstation and obtain the ImageId.</li>
-     * <li>Call ListNodeInstanceType to query the workstation specifications available for purchase in the target region, obtain the ServerInstanceType, and confirm that the specification supports the selected billing method.</li>
-     * <li>To specify an office network, specify the OfficeSiteId available for the current account in the target region. If this parameter is not specified, the service attempts to reuse or create a default office network. Prepare a workstation logon password Password that meets the requirements. The image ID, specification, and office network ID cannot be used interchangeably.
-     * <a href="~~ListZones~~">ListZones</a>
-     * <a href="~~ListImage~~">ListImage</a>
-     * <a href="~~ListNodeInstanceType~~">ListNodeInstanceType</a></li>
+     * <li>Determine the region where the workstation is located and specify <code>BizRegionId</code>. You can call <a href="~~ListZones~~">ListZones</a> to query the zones in the region. This operation does not return the office network ID.</li>
+     * <li>Call <a href="~~ListImage~~">ListImage</a> to query the images applicable to the target workstation and obtain the <code>ImageId</code>.</li>
+     * <li>Call <a href="~~ListNodeInstanceType~~">ListNodeInstanceType</a> to query the workstation specifications available for purchase in the target region, obtain the <code>ServerInstanceType</code>, and confirm that the specification supports the selected billing method.</li>
+     * <li>To specify an office network, specify an available <code>OfficeSiteId</code> for the current account in the target region. If this parameter is not specified, the service attempts to reuse or create a default office network. Prepare a workstation logon password <code>Password</code> that meets the requirements. The image ID, specification, and office network ID cannot be used interchangeably.</li>
      * </ol>
      * <h3>Billing parameters</h3>
      * <ul>
-     * <li>To use the subscription billing method, set ChargeType to PrePaid and specify both Period and PeriodUnit. Set SubPayType to prePaid. If SubPayType is not specified, the system selects the corresponding value based on the billing method.</li>
-     * <li>The combination of Period and PeriodUnit specifies the subscription duration. For example, 1 and Month indicate a subscription duration of one month. The available subscription periods must comply with the sales rules of the target workstation specification.</li>
+     * <li>To use the subscription billing method, set <code>ChargeType</code> to <code>PrePaid</code> and specify both <code>Period</code> and <code>PeriodUnit</code>. Set <code>SubPayType</code> to <code>prePaid</code>. If <code>SubPayType</code> is not specified, the corresponding value is selected based on the billing method.</li>
+     * <li>The combination of <code>Period</code> and <code>PeriodUnit</code> indicates the subscription duration. For example, <code>1</code> and <code>Month</code> indicate a subscription duration of one month. The available subscription periods must comply with the sales rules of the target workstation specification.</li>
      * </ul>
      * <h3>Creation results and subsequent operations</h3>
-     * <p><strong>A returned workstation ID does not indicate that the resource has been created.</strong> If AutoPay is set to false and the order is unpaid, the returned WuyingServerIdList contains the workstation IDs pre-allocated for this order, and the actual workstations are not yet created. Pay the order corresponding to the returned OrderId first, and then call ListWuyingServer to query the resources and their status. Do not use these IDs to perform deletion or other resource operations before the resources are actually created.
-     * To associate the workstation with a virtual node pool, you must prepare an existing VirtualNodePoolId under the current account. This operation only associates existing node pools and does not create virtual node pools.
-     * <a href="~~ListWuyingServer~~">ListWuyingServer</a></p>
+     * <p><strong>A returned workstation ID does not indicate that the resource has been created.</strong> If <code>AutoPay</code> is set to <code>false</code> and the order is unpaid, the returned <code>WuyingServerIdList</code> contains the workstation IDs pre-allocated for this order, and the actual workstations have not been created. Pay the order corresponding to <code>OrderId</code> first, and then call <a href="~~ListWuyingServer~~">ListWuyingServer</a> to query the resources and their status. Do not use the IDs to perform deletion or other resource operations before the resources are actually created.
+     * To associate the workstation with a virtual node pool, you must prepare an existing <code>VirtualNodePoolId</code> under the current account. This operation only associates existing node pools and does not create virtual node pools.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates one or more workstations.</p>
@@ -2295,20 +2341,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Deletes a model template created under a model provider template. After the model template is deleted, the system triggers a configuration refresh for the associated model groups.</p>
+     * <p>Deletes a created model template under a model provider template. After the deletion succeeds, the system triggers a configuration refresh for the associated model groups.</p>
      * <h3>Before you begin</h3>
-     * <p><strong>The model to be deleted cannot be the default model of any associated model group.</strong> If it is still set as the default model, the invocation failed and LlmTemplate.IsDefaultModel is returned.
-     * For model groups that allow modifying the default model, proceed as follows:</p>
+     * <p><strong>The model to be deleted cannot be the default model of any associated model group.</strong> If the Settings still specify it as the default model, the attempt to invoke the operation failed and <code>LlmTemplate.IsDefaultModel</code> is returned.
+     * For model groups that allow modifying the default model, follow these steps:</p>
      * <ol>
-     * <li>Confirm the ProviderTemplateId of the model to be deleted and the ModelTemplateId that sets it as the default model.</li>
-     * <li>Invoke <a href="~~BatchCreateLlmTemplates~~">BatchCreateLlmTemplates</a> to create another active model under the same provider template and set IsDefaultModel to true for the new model. Specify the model group for which you want to switch the default model by using ModelTemplateId.</li>
-     * <li>Confirm that the default model has been switched for all relevant model groups, and then invoke this operation by using the LlmTemplateId of the original model. Switching the default model for only one group does not remove the restriction on the original default model for other groups.
-     * When you invoke BatchCreateLlmTemplates, if a model group does not have default model Settings and you do not explicitly specify one in the current request, the service sets the first model in the list as the default model. Therefore, if you create only one model for the first time, it may become the default model even if you set IsDefaultModel to false, and it cannot be directly deleted. The default model for the Common model group is fixed and cannot be modified by using the preceding method.
-     * Models that are under system administration and cannot be modified, as well as models that are not available to customers, cannot be deleted by invoking this operation. A model is not necessarily deletable just because it is not the default model.</li>
+     * <li>Confirm the <code>ProviderTemplateId</code> to which the model to be deleted belongs, and the <code>ModelTemplateId</code> of the model group that sets it as the default model.</li>
+     * <li>You can invoke <a href="~~BatchCreateLlmTemplates~~">BatchCreateLlmTemplates</a> to create another active model under the same provider template, and set the <code>IsDefaultModel</code> parameter of the new model to <code>true</code>. Specify the model group for which you want to switch the default model by using the <code>ModelTemplateId</code> parameter.</li>
+     * <li>Confirm that you switch the default model for all relevant model groups, and then invoke this operation by using the <code>LlmTemplateId</code> of the original model. If you switch the default model for only one group, it does not remove the restriction on the original default model imposed by other groups.
+     * When you invoke <code>BatchCreateLlmTemplates</code>, if the model group Settings do not yet specify a default model and you do not explicitly specify one in the current request, the service sets the first model in the list as the default model. Therefore, when you create only one model for the first time, the model may still become the default model even if you pass <code>IsDefaultModel=false</code>, and it cannot be directly deleted. The default model for the <code>Common</code> model group is fixed and cannot be modified by using the preceding method.
+     * Models that are under system administration and cannot be modified, as well as models that are not available to customers, cannot be deleted when you invoke this operation. Even if a model is not the default model, it does not necessarily mean that it can be deleted.</li>
      * </ol>
      * 
      * <b>summary</b> : 
-     * <p>Deletes an LLM template.</p>
+     * <p>Deletes a large language model (LLM) template.</p>
      * 
      * @param request DeleteLlmTemplateRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2319,6 +2365,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.llmTemplateId)) {
             query.put("LlmTemplateId", request.llmTemplateId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.modelTemplateId)) {
+            query.put("ModelTemplateId", request.modelTemplateId);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
@@ -2340,20 +2390,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Deletes a model template created under a model provider template. After the model template is deleted, the system triggers a configuration refresh for the associated model groups.</p>
+     * <p>Deletes a created model template under a model provider template. After the deletion succeeds, the system triggers a configuration refresh for the associated model groups.</p>
      * <h3>Before you begin</h3>
-     * <p><strong>The model to be deleted cannot be the default model of any associated model group.</strong> If it is still set as the default model, the invocation failed and LlmTemplate.IsDefaultModel is returned.
-     * For model groups that allow modifying the default model, proceed as follows:</p>
+     * <p><strong>The model to be deleted cannot be the default model of any associated model group.</strong> If the Settings still specify it as the default model, the attempt to invoke the operation failed and <code>LlmTemplate.IsDefaultModel</code> is returned.
+     * For model groups that allow modifying the default model, follow these steps:</p>
      * <ol>
-     * <li>Confirm the ProviderTemplateId of the model to be deleted and the ModelTemplateId that sets it as the default model.</li>
-     * <li>Invoke <a href="~~BatchCreateLlmTemplates~~">BatchCreateLlmTemplates</a> to create another active model under the same provider template and set IsDefaultModel to true for the new model. Specify the model group for which you want to switch the default model by using ModelTemplateId.</li>
-     * <li>Confirm that the default model has been switched for all relevant model groups, and then invoke this operation by using the LlmTemplateId of the original model. Switching the default model for only one group does not remove the restriction on the original default model for other groups.
-     * When you invoke BatchCreateLlmTemplates, if a model group does not have default model Settings and you do not explicitly specify one in the current request, the service sets the first model in the list as the default model. Therefore, if you create only one model for the first time, it may become the default model even if you set IsDefaultModel to false, and it cannot be directly deleted. The default model for the Common model group is fixed and cannot be modified by using the preceding method.
-     * Models that are under system administration and cannot be modified, as well as models that are not available to customers, cannot be deleted by invoking this operation. A model is not necessarily deletable just because it is not the default model.</li>
+     * <li>Confirm the <code>ProviderTemplateId</code> to which the model to be deleted belongs, and the <code>ModelTemplateId</code> of the model group that sets it as the default model.</li>
+     * <li>You can invoke <a href="~~BatchCreateLlmTemplates~~">BatchCreateLlmTemplates</a> to create another active model under the same provider template, and set the <code>IsDefaultModel</code> parameter of the new model to <code>true</code>. Specify the model group for which you want to switch the default model by using the <code>ModelTemplateId</code> parameter.</li>
+     * <li>Confirm that you switch the default model for all relevant model groups, and then invoke this operation by using the <code>LlmTemplateId</code> of the original model. If you switch the default model for only one group, it does not remove the restriction on the original default model imposed by other groups.
+     * When you invoke <code>BatchCreateLlmTemplates</code>, if the model group Settings do not yet specify a default model and you do not explicitly specify one in the current request, the service sets the first model in the list as the default model. Therefore, when you create only one model for the first time, the model may still become the default model even if you pass <code>IsDefaultModel=false</code>, and it cannot be directly deleted. The default model for the <code>Common</code> model group is fixed and cannot be modified by using the preceding method.
+     * Models that are under system administration and cannot be modified, as well as models that are not available to customers, cannot be deleted when you invoke this operation. Even if a model is not the default model, it does not necessarily mean that it can be deleted.</li>
      * </ol>
      * 
      * <b>summary</b> : 
-     * <p>Deletes an LLM template.</p>
+     * <p>Deletes a large language model (LLM) template.</p>
      * 
      * @param request DeleteLlmTemplateRequest
      * @return DeleteLlmTemplateResponse
@@ -2365,8 +2415,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can delete model provider templates that are created under model templates in the Wuying Agent Management Center. Before you delete a template, make sure that the model provider is not the provider of the default model and is not a system-preset provider, such as the Wuying credit package. After the template is deleted, its associated models and key configurations are also cleared.
-     * Make sure that you fully understand the operations and usage of the Wuying Agent Management Center before you call this operation.</p>
+     * <p>You can delete a created model provider template under model templates in the Wuying Agent Management Center. Before deletion, make sure that the model provider is not the provider of the default model and is not a system-preset provider (such as the Wuying credit package). After deletion, the associated models and key configurations are also cleared.
+     * Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes a model provider template.</p>
@@ -2401,8 +2451,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can delete model provider templates that are created under model templates in the Wuying Agent Management Center. Before you delete a template, make sure that the model provider is not the provider of the default model and is not a system-preset provider, such as the Wuying credit package. After the template is deleted, its associated models and key configurations are also cleared.
-     * Make sure that you fully understand the operations and usage of the Wuying Agent Management Center before you call this operation.</p>
+     * <p>You can delete a created model provider template under model templates in the Wuying Agent Management Center. Before deletion, make sure that the model provider is not the provider of the default model and is not a system-preset provider (such as the Wuying credit package). After deletion, the associated models and key configurations are also cleared.
+     * Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes a model provider template.</p>
@@ -2417,8 +2467,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can delete a model group created in the Wuying Agent Management Center. Before deletion, ensure that the template is not authorized for any resources. Otherwise, the deletion fails. After the model group is deleted, the model providers and models in the model group are also removed.
-     * Before you use this API operation, ensure that you fully understand the operations and usage of the Wuying Agent Management Center.</p>
+     * <p>You can delete a model group created in the Wuying Agent Management Center. Before deletion, make sure that the template is not authorized for any resources. Otherwise, the deletion fails. After the model group is deleted, the model service providers and models in the model group are also deleted. Make sure that you fully understand the operations and usage of the Wuying Agent Management Center before you call this API operation.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes a model template.</p>
@@ -2453,8 +2502,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can delete a model group created in the Wuying Agent Management Center. Before deletion, ensure that the template is not authorized for any resources. Otherwise, the deletion fails. After the model group is deleted, the model providers and models in the model group are also removed.
-     * Before you use this API operation, ensure that you fully understand the operations and usage of the Wuying Agent Management Center.</p>
+     * <p>You can delete a model group created in the Wuying Agent Management Center. Before deletion, make sure that the template is not authorized for any resources. Otherwise, the deletion fails. After the model group is deleted, the model service providers and models in the model group are also deleted. Make sure that you fully understand the operations and usage of the Wuying Agent Management Center before you call this API operation.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes a model template.</p>
@@ -2850,9 +2898,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Query description</h2>
      * <ul>
-     * <li>Queries existing delivery configurations under the current account. This operation does not create or modify configurations.</li>
-     * <li>You can filter configurations by SLS region, project name, Logstore name, and product type. If multiple conditions are specified, they take effect together.</li>
-     * <li>If no filter conditions are specified, all delivery configurations under the current account are queried. If no configurations match the conditions, an empty list is returned.</li>
+     * <li>Queries existing delivery configurations under the current account without creating or modifying configurations.</li>
+     * <li>You can filter by SLS region, project name, Logstore name, and product type. If multiple conditions are specified, they take effect together.</li>
+     * <li>If no filter conditions are specified, all delivery configurations under the current account are queried. If no configurations match, an empty list is returned.</li>
      * <li>The returned results are displayed hierarchically by project, Logstore, and delivery scope.</li>
      * </ul>
      * <h2>Example description</h2>
@@ -2912,9 +2960,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Query description</h2>
      * <ul>
-     * <li>Queries existing delivery configurations under the current account. This operation does not create or modify configurations.</li>
-     * <li>You can filter configurations by SLS region, project name, Logstore name, and product type. If multiple conditions are specified, they take effect together.</li>
-     * <li>If no filter conditions are specified, all delivery configurations under the current account are queried. If no configurations match the conditions, an empty list is returned.</li>
+     * <li>Queries existing delivery configurations under the current account without creating or modifying configurations.</li>
+     * <li>You can filter by SLS region, project name, Logstore name, and product type. If multiple conditions are specified, they take effect together.</li>
+     * <li>If no filter conditions are specified, all delivery configurations under the current account are queried. If no configurations match, an empty list is returned.</li>
      * <li>The returned results are displayed hierarchically by project, Logstore, and delivery scope.</li>
      * </ul>
      * <h2>Example description</h2>
@@ -3657,7 +3705,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Visitor information is filled in by visitors on the lead capture page when they execute a cloud flow. Therefore, the usage of cloud applications does not generate visitor information.</p>
+     * <p>Visitor information is entered by visitors on the lead capture page when executing a cloud flow. Therefore, using cloud applications does not generate visitor information.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves file upload information.</p>
@@ -3692,7 +3740,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Visitor information is filled in by visitors on the lead capture page when they execute a cloud flow. Therefore, the usage of cloud applications does not generate visitor information.</p>
+     * <p>Visitor information is entered by visitors on the lead capture page when executing a cloud flow. Therefore, using cloud applications does not generate visitor information.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves file upload information.</p>
@@ -4784,7 +4832,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Currently, only ProductType=CloudDesktop is supported. Upload the image file first, and then pass its OSS object path to initiate the import. You can call GetUploadInfo to obtain upload credentials. After the API returns the image and version IDs, you can call GetImageById or GetImageDistributeInfo to query the creation and distribution status. A successful response indicates that the import request has been accepted, not that the image is already available.</p>
      * 
      * <b>summary</b> : 
-     * <p>Imports an image file from Object Storage Service (OSS) as a custom Cloud Desktop image and returns the image ID and version ID.</p>
+     * <p>Imports an image file from Object Storage Service (OSS) as a custom image for Cloud Desktop and returns the image ID and version ID.</p>
      * 
      * @param request ImportImageRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4871,7 +4919,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Currently, only ProductType=CloudDesktop is supported. Upload the image file first, and then pass its OSS object path to initiate the import. You can call GetUploadInfo to obtain upload credentials. After the API returns the image and version IDs, you can call GetImageById or GetImageDistributeInfo to query the creation and distribution status. A successful response indicates that the import request has been accepted, not that the image is already available.</p>
      * 
      * <b>summary</b> : 
-     * <p>Imports an image file from Object Storage Service (OSS) as a custom Cloud Desktop image and returns the image ID and version ID.</p>
+     * <p>Imports an image file from Object Storage Service (OSS) as a custom image for Cloud Desktop and returns the image ID and version ID.</p>
      * 
      * @param request ImportImageRequest
      * @return ImportImageResponse
@@ -6330,9 +6378,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Call this operation to query the execution results of a command invocation (InvocationId) across persistent sessions. This allows you to track the execution status and obtain the command output. The InvocationId is the command execution ID returned when you call RunAppInstanceCommand to deliver a command.
-     * Currently, only WuyingServer is supported for ProductType. You must specify at least one of AppInstanceGroupIds and AppInstanceGroupId. If both are specified, AppInstanceGroupIds takes precedence. When AppInstanceGroupIds is specified, you can pass up to 200 delivery group IDs, and these delivery groups must be in the same region. If any delivery group does not exist, a delivery group not found error is returned. If the delivery groups are in different regions, a region mismatch error is returned. When only AppInstanceGroupId is specified, the command execution results under this delivery group are queried.
-     * You can use AppInstancePersistentIds to query the execution results of only specified persistent sessions. When AppInstanceGroupIds is specified, only persistent sessions that belong to these delivery groups are retained. If no matching persistent sessions are found, an empty list is returned and TotalCount is 0. For pagination, use PageNumber and PageSize. MaxResults and NextToken do not take effect currently.</p>
+     * <p>You can call this operation to query the execution results of a command invocation (InvocationId) across persistent sessions to track the command execution status and obtain the command output. The InvocationId is the command execution ID returned when you call RunAppInstanceCommand to deliver a command.
+     * Currently, only WuyingServer is supported for ProductType. Specify at least one of AppInstanceGroupIds and AppInstanceGroupId. If both are specified, AppInstanceGroupIds takes precedence. If you specify AppInstanceGroupIds, you can pass up to 200 app instance group IDs, and all groups must reside in the same region. If any specified group does not exist, an error indicating that the app instance group does not exist is returned. If the groups span multiple regions, a region mismatch error is returned. If you specify only AppInstanceGroupId, the command execution results under that app instance group are queried.
+     * You can use AppInstancePersistentIds to query the execution results of only specified persistent sessions. When AppInstanceGroupIds is specified, only persistent sessions belonging to these app instance groups are retained. If no matching persistent sessions are found, an empty list is returned and TotalCount is 0. For pagination, use PageNumber and PageSize. MaxResults and NextToken do not take effect in the current version.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the execution results of commands delivered by RunAppInstanceCommand in persistent sessions, including the execution status, start and end times, and command output.</p>
@@ -6401,9 +6449,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Call this operation to query the execution results of a command invocation (InvocationId) across persistent sessions. This allows you to track the execution status and obtain the command output. The InvocationId is the command execution ID returned when you call RunAppInstanceCommand to deliver a command.
-     * Currently, only WuyingServer is supported for ProductType. You must specify at least one of AppInstanceGroupIds and AppInstanceGroupId. If both are specified, AppInstanceGroupIds takes precedence. When AppInstanceGroupIds is specified, you can pass up to 200 delivery group IDs, and these delivery groups must be in the same region. If any delivery group does not exist, a delivery group not found error is returned. If the delivery groups are in different regions, a region mismatch error is returned. When only AppInstanceGroupId is specified, the command execution results under this delivery group are queried.
-     * You can use AppInstancePersistentIds to query the execution results of only specified persistent sessions. When AppInstanceGroupIds is specified, only persistent sessions that belong to these delivery groups are retained. If no matching persistent sessions are found, an empty list is returned and TotalCount is 0. For pagination, use PageNumber and PageSize. MaxResults and NextToken do not take effect currently.</p>
+     * <p>You can call this operation to query the execution results of a command invocation (InvocationId) across persistent sessions to track the command execution status and obtain the command output. The InvocationId is the command execution ID returned when you call RunAppInstanceCommand to deliver a command.
+     * Currently, only WuyingServer is supported for ProductType. Specify at least one of AppInstanceGroupIds and AppInstanceGroupId. If both are specified, AppInstanceGroupIds takes precedence. If you specify AppInstanceGroupIds, you can pass up to 200 app instance group IDs, and all groups must reside in the same region. If any specified group does not exist, an error indicating that the app instance group does not exist is returned. If the groups span multiple regions, a region mismatch error is returned. If you specify only AppInstanceGroupId, the command execution results under that app instance group are queried.
+     * You can use AppInstancePersistentIds to query the execution results of only specified persistent sessions. When AppInstanceGroupIds is specified, only persistent sessions belonging to these app instance groups are retained. If no matching persistent sessions are found, an empty list is returned and TotalCount is 0. For pagination, use PageNumber and PageSize. MaxResults and NextToken do not take effect in the current version.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the execution results of commands delivered by RunAppInstanceCommand in persistent sessions, including the execution status, start and end times, and command output.</p>
@@ -6838,11 +6886,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can use paging to query the list of model templates under a model provider template in the Wuying Agent Management Center. You can filter the results by model group ID, model provider template ID, model template ID, and model encoding. When you query by model group, the default model is automatically pinned to the top.
-     * Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.</p>
+     * <p>You can use paging to perform a paged query to retrieve the model template list under a model provider template in the Wuying Agent Management Center. You can filter the results by model group ID, model provider template ID, model template ID, and model encoding. When you query by the model group dimension, the default model is automatically pinned to the top.
+     * Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of LLM templates.</p>
+     * <p>Queries the list of LLM templates.</p>
      * 
      * @param tmpReq ListLlmTemplatesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6912,11 +6960,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can use paging to query the list of model templates under a model provider template in the Wuying Agent Management Center. You can filter the results by model group ID, model provider template ID, model template ID, and model encoding. When you query by model group, the default model is automatically pinned to the top.
-     * Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.</p>
+     * <p>You can use paging to perform a paged query to retrieve the model template list under a model provider template in the Wuying Agent Management Center. You can filter the results by model group ID, model provider template ID, model template ID, and model encoding. When you query by the model group dimension, the default model is automatically pinned to the top.
+     * Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of LLM templates.</p>
+     * <p>Queries the list of LLM templates.</p>
      * 
      * @param request ListLlmTemplatesRequest
      * @return ListLlmTemplatesResponse
@@ -6947,6 +6995,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.bizType)) {
             query.put("BizType", request.bizType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.language)) {
+            query.put("Language", request.language);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.providerName)) {
@@ -6984,7 +7036,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of available LLM model codes for a specified model provider. Supports filtering by LLM code, model brand, recommended tier, and recommendation status, and returns model information such as the model name, description, release time, features, inference modality, pricing, credit multiplier, and risk type.</p>
+     * <p>Queries a list of available LLM model codes for a specified model provider. Supports filtering by LLM code, model brand, recommendation level, and recommendation status, and returns model information such as the model name, description, release time, features, inference modality, pricing, credit multiplier, and risk type.</p>
      * 
      * @param request ListModelProviderLlmCodesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6993,6 +7045,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ListModelProviderLlmCodesResponse listModelProviderLlmCodesWithOptions(ListModelProviderLlmCodesRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.capabilities)) {
+            query.put("Capabilities", request.capabilities);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.language)) {
             query.put("Language", request.language);
         }
@@ -7048,7 +7104,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of available LLM model codes for a specified model provider. Supports filtering by LLM code, model brand, recommended tier, and recommendation status, and returns model information such as the model name, description, release time, features, inference modality, pricing, credit multiplier, and risk type.</p>
+     * <p>Queries a list of available LLM model codes for a specified model provider. Supports filtering by LLM code, model brand, recommendation level, and recommendation status, and returns model information such as the model name, description, release time, features, inference modality, pricing, credit multiplier, and risk type.</p>
      * 
      * @param request ListModelProviderLlmCodesRequest
      * @return ListModelProviderLlmCodesResponse
@@ -7060,10 +7116,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can use paging to query the list of model provider templates under a specified model group in the Wuying Agent Management Center. You can filter the templates by provider name, model group ID, and provider template ID. Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.</p>
+     * <p>You can perform a paged query for the list of model provider templates under a specified model group in the Wuying Agent Management Center. The paging feature supports filtering by provider name, model group ID, and provider template ID.
+     * Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of model provider templates.</p>
+     * <p>Queries model provider templates.</p>
      * 
      * @param tmpReq ListModelProviderTemplatesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7110,6 +7167,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("ProviderTemplateIds", request.providerTemplateIdsShrink);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.providerTypes)) {
+            query.put("ProviderTypes", request.providerTypes);
+        }
+
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
         ));
@@ -7129,10 +7190,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can use paging to query the list of model provider templates under a specified model group in the Wuying Agent Management Center. You can filter the templates by provider name, model group ID, and provider template ID. Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.</p>
+     * <p>You can perform a paged query for the list of model provider templates under a specified model group in the Wuying Agent Management Center. The paging feature supports filtering by provider name, model group ID, and provider template ID.
+     * Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of model provider templates.</p>
+     * <p>Queries model provider templates.</p>
      * 
      * @param request ListModelProviderTemplatesRequest
      * @return ListModelProviderTemplatesResponse
@@ -7140,6 +7202,50 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ListModelProviderTemplatesResponse listModelProviderTemplates(ListModelProviderTemplatesRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.listModelProviderTemplatesWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries available third-party model providers based on the routing scenario. You can call ListModelsForRouting by using the returned provider code to query candidate models for the provider.</p>
+     * 
+     * @param request ListModelProvidersForRoutingRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListModelProvidersForRoutingResponse
+     */
+    public ListModelProvidersForRoutingResponse listModelProvidersForRoutingWithOptions(ListModelProvidersForRoutingRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.routingScene)) {
+            query.put("RoutingScene", request.routingScene);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListModelProvidersForRouting"),
+            new TeaPair("version", "2021-09-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListModelProvidersForRoutingResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries available third-party model providers based on the routing scenario. You can call ListModelsForRouting by using the returned provider code to query candidate models for the provider.</p>
+     * 
+     * @param request ListModelProvidersForRoutingRequest
+     * @return ListModelProvidersForRoutingResponse
+     */
+    public ListModelProvidersForRoutingResponse listModelProvidersForRouting(ListModelProvidersForRoutingRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listModelProvidersForRoutingWithOptions(request, runtime);
     }
 
     /**
@@ -7208,11 +7314,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can use paged query to retrieve the list of model groups created in the Wuying Agent Management Center. You can filter results by Agent provider, Agent platform, template group ID, and whether models have been configured. Paging is supported.
-     * Before using this operation, make sure that you are familiar with the operations and usage of the Wuying Agent Management Center.</p>
+     * <p>You can use paging to query the list of created model groups in the Wuying Agent Management Center. You can filter the results by conditions such as the agent provider, agent platform, template group ID, and whether a model is configured.
+     * Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of model templates.</p>
+     * <p>Queries the list of model templates.</p>
      * 
      * @param tmpReq ListModelTemplatesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7249,6 +7355,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.hasModel)) {
             query.put("HasModel", request.hasModel);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.includeSystemDefaultGroup)) {
+            query.put("IncludeSystemDefaultGroup", request.includeSystemDefaultGroup);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.language)) {
+            query.put("Language", request.language);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.modelTemplateIdListShrink)) {
@@ -7294,11 +7408,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can use paged query to retrieve the list of model groups created in the Wuying Agent Management Center. You can filter results by Agent provider, Agent platform, template group ID, and whether models have been configured. Paging is supported.
-     * Before using this operation, make sure that you are familiar with the operations and usage of the Wuying Agent Management Center.</p>
+     * <p>You can use paging to query the list of created model groups in the Wuying Agent Management Center. You can filter the results by conditions such as the agent provider, agent platform, template group ID, and whether a model is configured.
+     * Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of model templates.</p>
+     * <p>Queries the list of model templates.</p>
      * 
      * @param request ListModelTemplatesRequest
      * @return ListModelTemplatesResponse
@@ -7310,7 +7424,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the resource specifications available for selection when creating a delivery group.</p>
+     * <p>Queries the resource specifications available for purchase when creating a delivery group.</p>
      * 
      * @param request ListNodeInstanceTypeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7418,7 +7532,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the resource specifications available for selection when creating a delivery group.</p>
+     * <p>Queries the resource specifications available for purchase when creating a delivery group.</p>
      * 
      * @param request ListNodeInstanceTypeRequest
      * @return ListNodeInstanceTypeResponse
@@ -9213,7 +9327,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Shares an image with other WUYING users or cancels the sharing of an image.</p>
+     * <p>Shares an image with other WUYING Workspace users or cancels image sharing.</p>
      * 
      * @param request ModifyShareImageRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9261,7 +9375,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Shares an image with other WUYING users or cancels the sharing of an image.</p>
+     * <p>Shares an image with other WUYING Workspace users or cancels image sharing.</p>
      * 
      * @param request ModifyShareImageRequest
      * @return ModifyShareImageResponse
@@ -9442,11 +9556,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h2>Before you begin</h2>
      * <ul>
      * <li>The workstation is created and belongs to the current account.</li>
-     * <li>When you modify the specifications, the resource must be in the Deployed, Published Successfully, or Maintenance Failed state. The target specifications must be available in the region where the resource is located and compatible with the operating system and existing resource configurations.</li>
+     * <li>When you change the specifications, the resource must be in the Deployed, Published, or Maintenance Failed state. The target specifications must be available in the region where the resource resides and must be compatible with the operating system and existing resource configurations.</li>
      * <li>Conversion between CPU specifications and GPU specifications is not supported.</li>
      * </ul>
-     * <h2>Post-processing</h2>
-     * <p>A successful response does not indicate that the specification change is complete. If the generated order is unpaid, complete the payment first, and then query the workstation status and specifications to confirm the change result.</p>
+     * <h2>Post-call processing</h2>
+     * <p>A successful API response does not indicate that the specification change is complete. If the generated order is unpaid, complete the payment first, and then query the workstation status and specifications to confirm the change result.</p>
      * 
      * <b>summary</b> : 
      * <p>Modifies the specifications of an existing WUYING workstation.</p>
@@ -9500,11 +9614,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h2>Before you begin</h2>
      * <ul>
      * <li>The workstation is created and belongs to the current account.</li>
-     * <li>When you modify the specifications, the resource must be in the Deployed, Published Successfully, or Maintenance Failed state. The target specifications must be available in the region where the resource is located and compatible with the operating system and existing resource configurations.</li>
+     * <li>When you change the specifications, the resource must be in the Deployed, Published, or Maintenance Failed state. The target specifications must be available in the region where the resource resides and must be compatible with the operating system and existing resource configurations.</li>
      * <li>Conversion between CPU specifications and GPU specifications is not supported.</li>
      * </ul>
-     * <h2>Post-processing</h2>
-     * <p>A successful response does not indicate that the specification change is complete. If the generated order is unpaid, complete the payment first, and then query the workstation status and specifications to confirm the change result.</p>
+     * <h2>Post-call processing</h2>
+     * <p>A successful API response does not indicate that the specification change is complete. If the generated order is unpaid, complete the payment first, and then query the workstation status and specifications to confirm the change result.</p>
      * 
      * <b>summary</b> : 
      * <p>Modifies the specifications of an existing WUYING workstation.</p>
@@ -9888,15 +10002,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h2>Prerequisites</h2>
-     * <p>The caller must have the RAM permissions for the corresponding API operation. The query scope is limited to the model usage of the specified business for the current account. The returned results depend on the generated statistical data and do not indicate that every call is counted in real time.</p>
+     * <p>The caller must have the RAM permissions for the corresponding API operation. The query scope is limited to the model usage of the specified business for the current account. The returned results depend on the generated statistical data and do not indicate that every call has been counted in real time.</p>
      * <h2>Time and missing data</h2>
-     * <p>Time boundaries are uniformly based on Asia/Shanghai (UTC+8). For a custom range, set <code>StatDateType</code> to <code>1d</code> and specify both <code>StartDate</code> and <code>EndDate</code>. The range includes both the start and end dates, and the maximum span is 90 days. If statistical data is unavailable for some dates, only the existing data within the range is aggregated.
-     * If no statistical results are available for <code>24h</code> or <code>1d</code> queries without specified dates, the summary API returns zero values and the list API returns an empty list. <strong>This does not mean that no actual calls were made.</strong> If no statistical results are available for other windows or custom date ranges, metrics or lists may be empty. Do not treat empty values as zeros.</p>
+     * <p>Time boundaries are uniformly based on Asia/Shanghai (UTC+8). For a custom range, set StatDateType to 1d and specify both StartDate and EndDate. The range includes both the start and end dates, and the maximum span is 90 days. If statistical data is unavailable for some dates, only the existing data within the range is aggregated.
+     * If no statistical results are available for 24h or 1d queries without specified dates, the summary API returns zero values and the list API returns an empty list. <strong>This does not mean that no actual calls were made.</strong> If no statistical results are available for other windows or custom date ranges, metrics or lists may be empty. Do not treat empty values as zeros.</p>
      * <h2>Combined calls</h2>
-     * <p>You can call <a href="~~QueryModelUsageInfo~~">QueryModelUsageInfo</a> to obtain summary metrics and <a href="~~QueryModelUsageList~~">QueryModelUsageList</a> to obtain model details. Both API operations can be called independently. When comparing summary and detail data, <code>BizType</code>, <code>StatDateType</code>, <code>StartDate</code>, <code>EndDate</code>, and <code>ModelType</code> must be consistent. <code>Keyword</code> applies only to the detail API. Details filtered by keywords cannot be directly compared with unfiltered summary results.</p>
+     * <p>You can call QueryModelUsageInfo to obtain summary metrics and QueryModelUsageList to obtain model details. Both API operations can be called independently. When comparing summary and detail data, BizType, StatDateType, StartDate, EndDate, and ModelType must be consistent. Keyword applies only to the detail API. Details filtered by keyword cannot be directly compared with unfiltered summary results.
+     * <a href="~~QueryModelUsageInfo~~">QueryModelUsageInfo</a>
+     * <a href="~~QueryModelUsageList~~">QueryModelUsageList</a></p>
      * <h2>Request example combinations</h2>
-     * <p>In the parameter table, <code>StatDateType=1d</code>, <code>StartDate=2026-08-01</code>, and <code>EndDate=2026-08-07</code> indicate querying the cumulative usage from August 1 to August 7, 2026 (inclusive), in the Asia/Shanghai (UTC+8) time zone. To query the last 7 days, change the value to <code>StatDateType=1w</code> and omit both date parameters.
-     * The number of calls, points, and model information in the examples are used to illustrate field meanings. They do not represent the actual usage of the current account and do not constitute a commitment to model specifications or pricing. The actual usage and available model information are subject to the API response.</p>
+     * <p>In the parameter table, StatDateType=1d, StartDate=2026-08-01, and EndDate=2026-08-07 indicate querying the cumulative usage from August 1 to August 7, 2026 (inclusive), in the Asia/Shanghai (UTC+8) time zone. To query the usage for the last 7 days, change the value to StatDateType=1w and omit both date parameters.
+     * The number of calls, points, and model information in the examples are used to illustrate the meaning of the fields. They do not represent the actual usage of the current account and do not constitute a commitment to model specifications or pricing. The actual usage and available model information are subject to the API response.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the number of invoked models, total number of calls, and consumed points by business type, statistical window, and model type.</p>
@@ -9948,15 +10064,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h2>Prerequisites</h2>
-     * <p>The caller must have the RAM permissions for the corresponding API operation. The query scope is limited to the model usage of the specified business for the current account. The returned results depend on the generated statistical data and do not indicate that every call is counted in real time.</p>
+     * <p>The caller must have the RAM permissions for the corresponding API operation. The query scope is limited to the model usage of the specified business for the current account. The returned results depend on the generated statistical data and do not indicate that every call has been counted in real time.</p>
      * <h2>Time and missing data</h2>
-     * <p>Time boundaries are uniformly based on Asia/Shanghai (UTC+8). For a custom range, set <code>StatDateType</code> to <code>1d</code> and specify both <code>StartDate</code> and <code>EndDate</code>. The range includes both the start and end dates, and the maximum span is 90 days. If statistical data is unavailable for some dates, only the existing data within the range is aggregated.
-     * If no statistical results are available for <code>24h</code> or <code>1d</code> queries without specified dates, the summary API returns zero values and the list API returns an empty list. <strong>This does not mean that no actual calls were made.</strong> If no statistical results are available for other windows or custom date ranges, metrics or lists may be empty. Do not treat empty values as zeros.</p>
+     * <p>Time boundaries are uniformly based on Asia/Shanghai (UTC+8). For a custom range, set StatDateType to 1d and specify both StartDate and EndDate. The range includes both the start and end dates, and the maximum span is 90 days. If statistical data is unavailable for some dates, only the existing data within the range is aggregated.
+     * If no statistical results are available for 24h or 1d queries without specified dates, the summary API returns zero values and the list API returns an empty list. <strong>This does not mean that no actual calls were made.</strong> If no statistical results are available for other windows or custom date ranges, metrics or lists may be empty. Do not treat empty values as zeros.</p>
      * <h2>Combined calls</h2>
-     * <p>You can call <a href="~~QueryModelUsageInfo~~">QueryModelUsageInfo</a> to obtain summary metrics and <a href="~~QueryModelUsageList~~">QueryModelUsageList</a> to obtain model details. Both API operations can be called independently. When comparing summary and detail data, <code>BizType</code>, <code>StatDateType</code>, <code>StartDate</code>, <code>EndDate</code>, and <code>ModelType</code> must be consistent. <code>Keyword</code> applies only to the detail API. Details filtered by keywords cannot be directly compared with unfiltered summary results.</p>
+     * <p>You can call QueryModelUsageInfo to obtain summary metrics and QueryModelUsageList to obtain model details. Both API operations can be called independently. When comparing summary and detail data, BizType, StatDateType, StartDate, EndDate, and ModelType must be consistent. Keyword applies only to the detail API. Details filtered by keyword cannot be directly compared with unfiltered summary results.
+     * <a href="~~QueryModelUsageInfo~~">QueryModelUsageInfo</a>
+     * <a href="~~QueryModelUsageList~~">QueryModelUsageList</a></p>
      * <h2>Request example combinations</h2>
-     * <p>In the parameter table, <code>StatDateType=1d</code>, <code>StartDate=2026-08-01</code>, and <code>EndDate=2026-08-07</code> indicate querying the cumulative usage from August 1 to August 7, 2026 (inclusive), in the Asia/Shanghai (UTC+8) time zone. To query the last 7 days, change the value to <code>StatDateType=1w</code> and omit both date parameters.
-     * The number of calls, points, and model information in the examples are used to illustrate field meanings. They do not represent the actual usage of the current account and do not constitute a commitment to model specifications or pricing. The actual usage and available model information are subject to the API response.</p>
+     * <p>In the parameter table, StatDateType=1d, StartDate=2026-08-01, and EndDate=2026-08-07 indicate querying the cumulative usage from August 1 to August 7, 2026 (inclusive), in the Asia/Shanghai (UTC+8) time zone. To query the usage for the last 7 days, change the value to StatDateType=1w and omit both date parameters.
+     * The number of calls, points, and model information in the examples are used to illustrate the meaning of the fields. They do not represent the actual usage of the current account and do not constitute a commitment to model specifications or pricing. The actual usage and available model information are subject to the API response.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the number of invoked models, total number of calls, and consumed points by business type, statistical window, and model type.</p>
@@ -9972,23 +10090,23 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h2>Prerequisites</h2>
-     * <p>The calling identity must have the RAM permissions for the corresponding API operation. The query scope is limited to the model usage of the specified business under the current account. The returned results depend on the generated statistical data and do not represent that every call has been counted in real time.</p>
+     * <p>The caller must have the RAM permissions for the corresponding API operation. The query scope is limited to the model usage of the specified business for the current account. The returned results depend on the generated statistical data and do not indicate that every call is counted in real time.</p>
      * <h2>Time and missing data</h2>
-     * <p>Time boundaries are uniformly based on Asia/Shanghai (UTC+8). To use a custom range, set StatDateType to 1d and specify both StartDate and EndDate. The range includes both the start and end dates, with a maximum span of 90 days. If statistical data is unavailable for some dates, only the existing data within the range is aggregated.
-     * When no date is specified for 24h or 1d queries and no statistical results are available, the aggregation API returns zero values and the list API returns an empty list. <strong>This does not mean that no actual calls were made.</strong> For other windows or custom date ranges where no statistical results are available, metrics or lists may be empty. Do not treat empty values as zeros.</p>
+     * <p>Time boundaries are uniformly based on Asia/Shanghai (UTC+8). To specify a custom range, set StatDateType=1d and specify both StartDate and EndDate. The range includes the start and end dates and can span up to 90 days. If statistical data is unavailable for some dates, only the existing data within the range is aggregated.
+     * If no statistical results are available for 24h or 1d queries without specified dates, the aggregation API operation returns zero values and the list API operation returns an empty list. <strong>This does not mean that no actual calls were made.</strong> If no statistical results are available for other windows or custom date ranges, metrics or lists may be empty. Do not treat empty values as zeros.</p>
      * <h2>Combined calls</h2>
-     * <p>You can call <a href="~~QueryModelUsageInfo~~">QueryModelUsageInfo</a> to obtain aggregated metrics and <a href="~~QueryModelUsageList~~">QueryModelUsageList</a> to obtain model details. Both API operations can be called independently. When comparing aggregated and detailed data, BizType, StatDateType, StartDate, EndDate, and ModelType must remain consistent. Keyword applies only to the detail API. Details filtered by keyword cannot be directly compared with unfiltered aggregated results.</p>
+     * <p>You can call <a href="~~QueryModelUsageInfo~~">QueryModelUsageInfo</a> to obtain aggregated metrics and <a href="~~QueryModelUsageList~~">QueryModelUsageList</a> to obtain model details. Both API operations can be called independently. When comparing aggregated metrics with details, you must keep BizType, StatDateType, StartDate, EndDate, and ModelType consistent. Keyword applies only to the detail API operation. Details filtered by keyword cannot be directly compared with unfiltered aggregated results.</p>
      * <h2>Pagination and metrics</h2>
-     * <p>Start with PageNumber=1 and increment the page number as needed, keeping other filter conditions and sorting methods consistent. The model list may include models that have historical usage but zero calls within the current query range. All ratio fields are returned as decimals between 0 and 1. An empty metric indicates that it is incalculable or the data is unavailable, which is not equivalent to zero.
-     * When new statistical data is continuously generated, the count and sorting of different pagination requests may change. When comparing totals and details, ensure that the query conditions are consistent and consider the data update time difference between the two requests.</p>
+     * <p>Start with PageNumber=1 and increment the page number as needed. Keep other filter conditions and sorting methods consistent. The model list may include models that have historical usage but zero calls in the current query range. All ratio fields are returned as decimals between 0 and 1. An empty metric indicates that the value is incalculable or the data is unavailable, which is not equivalent to zero.
+     * When new statistical data is continuously generated, the count and sorting of different pagination requests may change. When comparing totals with details, ensure that the query conditions are consistent and consider the data update time difference between the two requests.</p>
      * <h2>Request example combinations</h2>
-     * <p>In the parameter table, StatDateType=1d, StartDate=2026-08-01, and EndDate=2026-08-07 indicate querying the cumulative usage from August 1 to August 7, 2026 (inclusive), in the Asia/Shanghai (UTC+8) time zone. To query the last 7 days, change to StatDateType=1w and omit both date parameters.
-     * The call counts, points, and model information in the examples are used to illustrate field meanings. They do not represent the actual usage of the current account and do not constitute a commitment to model specifications or pricing. Actual usage and available model information are subject to the API response. Custom date queries do not provide TtftP95Ms. The example details show only some fields. Unshown fields do not necessarily return empty values.</p>
+     * <p>In the parameter table, StatDateType=1d, StartDate=2026-08-01, and EndDate=2026-08-07 indicate querying the cumulative usage from August 1 to August 7, 2026 (inclusive), in the Asia/Shanghai (UTC+8) time zone. To query the usage for the last 7 days, change the value to StatDateType=1w and omit both date parameters.
+     * The call counts, points, and model information in the examples are used to illustrate field meanings. They do not represent the actual usage of the current account and do not constitute a commitment to model specifications or pricing. The actual usage and available model information are subject to the API response. Custom date queries do not provide TtftP95Ms. The example details show only some fields. Unshown fields do not necessarily return empty values.</p>
      * <h2>Missing statistical records for a single model</h2>
-     * <p>If a model already in the model list has no active statistical records within the selected statistical range, CallCount, FailureCount, and PointsConsumption return 0. The input and output point ratios, success rate, cache hit rate, and time to first token latency are empty. In this case, you cannot determine that the model has no actual invoke operations based solely on the zero values.</p>
+     * <p>If an existing model in the model list has no active statistical records in the selected statistical range, CallCount, FailureCount, and PointsConsumption return 0. The input and output point ratios, success rate, cache hit rate, and time to first token latency are empty. In this case, you cannot determine that the model has no actual invokes based solely on the zero values.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the invoke count, consumed points, success rate, and time to first token latency for each model by using paging, filtered by business type, statistical window, and model type.</p>
+     * <p>Performs a paging query to retrieve the invoke count, consumed points, success rate, and time to first token (TTFT) latency for each model by business type, statistical window, and model type.</p>
      * 
      * @param request QueryModelUsageListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10057,23 +10175,23 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h2>Prerequisites</h2>
-     * <p>The calling identity must have the RAM permissions for the corresponding API operation. The query scope is limited to the model usage of the specified business under the current account. The returned results depend on the generated statistical data and do not represent that every call has been counted in real time.</p>
+     * <p>The caller must have the RAM permissions for the corresponding API operation. The query scope is limited to the model usage of the specified business for the current account. The returned results depend on the generated statistical data and do not indicate that every call is counted in real time.</p>
      * <h2>Time and missing data</h2>
-     * <p>Time boundaries are uniformly based on Asia/Shanghai (UTC+8). To use a custom range, set StatDateType to 1d and specify both StartDate and EndDate. The range includes both the start and end dates, with a maximum span of 90 days. If statistical data is unavailable for some dates, only the existing data within the range is aggregated.
-     * When no date is specified for 24h or 1d queries and no statistical results are available, the aggregation API returns zero values and the list API returns an empty list. <strong>This does not mean that no actual calls were made.</strong> For other windows or custom date ranges where no statistical results are available, metrics or lists may be empty. Do not treat empty values as zeros.</p>
+     * <p>Time boundaries are uniformly based on Asia/Shanghai (UTC+8). To specify a custom range, set StatDateType=1d and specify both StartDate and EndDate. The range includes the start and end dates and can span up to 90 days. If statistical data is unavailable for some dates, only the existing data within the range is aggregated.
+     * If no statistical results are available for 24h or 1d queries without specified dates, the aggregation API operation returns zero values and the list API operation returns an empty list. <strong>This does not mean that no actual calls were made.</strong> If no statistical results are available for other windows or custom date ranges, metrics or lists may be empty. Do not treat empty values as zeros.</p>
      * <h2>Combined calls</h2>
-     * <p>You can call <a href="~~QueryModelUsageInfo~~">QueryModelUsageInfo</a> to obtain aggregated metrics and <a href="~~QueryModelUsageList~~">QueryModelUsageList</a> to obtain model details. Both API operations can be called independently. When comparing aggregated and detailed data, BizType, StatDateType, StartDate, EndDate, and ModelType must remain consistent. Keyword applies only to the detail API. Details filtered by keyword cannot be directly compared with unfiltered aggregated results.</p>
+     * <p>You can call <a href="~~QueryModelUsageInfo~~">QueryModelUsageInfo</a> to obtain aggregated metrics and <a href="~~QueryModelUsageList~~">QueryModelUsageList</a> to obtain model details. Both API operations can be called independently. When comparing aggregated metrics with details, you must keep BizType, StatDateType, StartDate, EndDate, and ModelType consistent. Keyword applies only to the detail API operation. Details filtered by keyword cannot be directly compared with unfiltered aggregated results.</p>
      * <h2>Pagination and metrics</h2>
-     * <p>Start with PageNumber=1 and increment the page number as needed, keeping other filter conditions and sorting methods consistent. The model list may include models that have historical usage but zero calls within the current query range. All ratio fields are returned as decimals between 0 and 1. An empty metric indicates that it is incalculable or the data is unavailable, which is not equivalent to zero.
-     * When new statistical data is continuously generated, the count and sorting of different pagination requests may change. When comparing totals and details, ensure that the query conditions are consistent and consider the data update time difference between the two requests.</p>
+     * <p>Start with PageNumber=1 and increment the page number as needed. Keep other filter conditions and sorting methods consistent. The model list may include models that have historical usage but zero calls in the current query range. All ratio fields are returned as decimals between 0 and 1. An empty metric indicates that the value is incalculable or the data is unavailable, which is not equivalent to zero.
+     * When new statistical data is continuously generated, the count and sorting of different pagination requests may change. When comparing totals with details, ensure that the query conditions are consistent and consider the data update time difference between the two requests.</p>
      * <h2>Request example combinations</h2>
-     * <p>In the parameter table, StatDateType=1d, StartDate=2026-08-01, and EndDate=2026-08-07 indicate querying the cumulative usage from August 1 to August 7, 2026 (inclusive), in the Asia/Shanghai (UTC+8) time zone. To query the last 7 days, change to StatDateType=1w and omit both date parameters.
-     * The call counts, points, and model information in the examples are used to illustrate field meanings. They do not represent the actual usage of the current account and do not constitute a commitment to model specifications or pricing. Actual usage and available model information are subject to the API response. Custom date queries do not provide TtftP95Ms. The example details show only some fields. Unshown fields do not necessarily return empty values.</p>
+     * <p>In the parameter table, StatDateType=1d, StartDate=2026-08-01, and EndDate=2026-08-07 indicate querying the cumulative usage from August 1 to August 7, 2026 (inclusive), in the Asia/Shanghai (UTC+8) time zone. To query the usage for the last 7 days, change the value to StatDateType=1w and omit both date parameters.
+     * The call counts, points, and model information in the examples are used to illustrate field meanings. They do not represent the actual usage of the current account and do not constitute a commitment to model specifications or pricing. The actual usage and available model information are subject to the API response. Custom date queries do not provide TtftP95Ms. The example details show only some fields. Unshown fields do not necessarily return empty values.</p>
      * <h2>Missing statistical records for a single model</h2>
-     * <p>If a model already in the model list has no active statistical records within the selected statistical range, CallCount, FailureCount, and PointsConsumption return 0. The input and output point ratios, success rate, cache hit rate, and time to first token latency are empty. In this case, you cannot determine that the model has no actual invoke operations based solely on the zero values.</p>
+     * <p>If an existing model in the model list has no active statistical records in the selected statistical range, CallCount, FailureCount, and PointsConsumption return 0. The input and output point ratios, success rate, cache hit rate, and time to first token latency are empty. In this case, you cannot determine that the model has no actual invokes based solely on the zero values.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the invoke count, consumed points, success rate, and time to first token latency for each model by using paging, filtered by business type, statistical window, and model type.</p>
+     * <p>Performs a paging query to retrieve the invoke count, consumed points, success rate, and time to first token (TTFT) latency for each model by business type, statistical window, and model type.</p>
      * 
      * @param request QueryModelUsageListRequest
      * @return QueryModelUsageListResponse
@@ -10524,9 +10642,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <p>Queries user usage reports. <strong><code>ProductType</code>, <code>StartDate</code>, and <code>EndDate</code> are all required.</strong> The interval between the start and end times calculated by full months must not exceed 60 months.
-     * The query aggregates data within the closed interval of calendar days between the start and end dates. Statistics for the same user under the same app instance group are merged. The results are paginated in descending order of cumulative usage duration, with a maximum of 1,500 records per page. You can combine <code>ConnectionStatus</code>, <code>UserId</code>, <code>BizRegionId</code>, and <code>AppInstanceGroupId</code> for filtering.</p>
+     * The query aggregates data within the closed interval of natural days specified by the start and end dates. Records for the same user under the same app instance group are merged and counted. The results are paginated in descending order of cumulative usage duration, with a maximum of 1,500 records per page. You can combine <code>ConnectionStatus</code>, <code>UserId</code>, <code>BizRegionId</code>, and <code>AppInstanceGroupId</code> for filtering.</p>
      * <h3>Response handling</h3>
-     * <p>A successful response may not contain <code>Code</code> and <code>Message</code>. Do not require these two fields to be <code>200</code> and <code>success</code> respectively. When no matching records are found, the response can normally return <code>Count=0</code> and an empty <code>UserUsageReportDataModel</code> list. This does not indicate a request failure.
+     * <p>A successful response may not contain <code>Code</code> and <code>Message</code>. Do not require these two fields to be <code>200</code> and <code>success</code> respectively. When no matching records are found, the API can normally return <code>Count=0</code> and an empty <code>UserUsageReportDataModel</code> list. This does not indicate a request failure.
      * Example of a successful response when no matching records are found (HTTP status code: 200):</p>
      * <pre><code class="language-json">{
      *   &quot;RequestId&quot;: &quot;01A1F2C3-572F-544E-880D-B0E347E3DCB3&quot;,
@@ -10603,9 +10721,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <p>Queries user usage reports. <strong><code>ProductType</code>, <code>StartDate</code>, and <code>EndDate</code> are all required.</strong> The interval between the start and end times calculated by full months must not exceed 60 months.
-     * The query aggregates data within the closed interval of calendar days between the start and end dates. Statistics for the same user under the same app instance group are merged. The results are paginated in descending order of cumulative usage duration, with a maximum of 1,500 records per page. You can combine <code>ConnectionStatus</code>, <code>UserId</code>, <code>BizRegionId</code>, and <code>AppInstanceGroupId</code> for filtering.</p>
+     * The query aggregates data within the closed interval of natural days specified by the start and end dates. Records for the same user under the same app instance group are merged and counted. The results are paginated in descending order of cumulative usage duration, with a maximum of 1,500 records per page. You can combine <code>ConnectionStatus</code>, <code>UserId</code>, <code>BizRegionId</code>, and <code>AppInstanceGroupId</code> for filtering.</p>
      * <h3>Response handling</h3>
-     * <p>A successful response may not contain <code>Code</code> and <code>Message</code>. Do not require these two fields to be <code>200</code> and <code>success</code> respectively. When no matching records are found, the response can normally return <code>Count=0</code> and an empty <code>UserUsageReportDataModel</code> list. This does not indicate a request failure.
+     * <p>A successful response may not contain <code>Code</code> and <code>Message</code>. Do not require these two fields to be <code>200</code> and <code>success</code> respectively. When no matching records are found, the API can normally return <code>Count=0</code> and an empty <code>UserUsageReportDataModel</code> list. This does not indicate a request failure.
      * Example of a successful response when no matching records are found (HTTP status code: 200):</p>
      * <pre><code class="language-json">{
      *   &quot;RequestId&quot;: &quot;01A1F2C3-572F-544E-880D-B0E347E3DCB3&quot;,
@@ -10625,6 +10743,54 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public QueryUserUsageReportResponse queryUserUsageReport(QueryUserUsageReportRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.queryUserUsageReportWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Removes third-party integration configurations from the current model group. The source configuration, models, and associations with other groups are retained after the removal. If the default model of the current group uses these configurations, change the default model first.</p>
+     * 
+     * @param request RemoveProviderTemplateFromModelTemplateRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return RemoveProviderTemplateFromModelTemplateResponse
+     */
+    public RemoveProviderTemplateFromModelTemplateResponse removeProviderTemplateFromModelTemplateWithOptions(RemoveProviderTemplateFromModelTemplateRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.modelTemplateId)) {
+            query.put("ModelTemplateId", request.modelTemplateId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.providerTemplateId)) {
+            query.put("ProviderTemplateId", request.providerTemplateId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "RemoveProviderTemplateFromModelTemplate"),
+            new TeaPair("version", "2021-09-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new RemoveProviderTemplateFromModelTemplateResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Removes third-party integration configurations from the current model group. The source configuration, models, and associations with other groups are retained after the removal. If the default model of the current group uses these configurations, change the default model first.</p>
+     * 
+     * @param request RemoveProviderTemplateFromModelTemplateRequest
+     * @return RemoveProviderTemplateFromModelTemplateResponse
+     */
+    public RemoveProviderTemplateFromModelTemplateResponse removeProviderTemplateFromModelTemplate(RemoveProviderTemplateFromModelTemplateRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.removeProviderTemplateFromModelTemplateWithOptions(request, runtime);
     }
 
     /**
@@ -10991,10 +11157,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation expands the disks of a WUYING workstation.</p>
+     * <p>This operation expands the disks of a WUYING Workspace.</p>
      * 
      * <b>summary</b> : 
-     * <p>Expands the system cloud disk or user data cloud disk of an Enterprise Edition WUYING workstation and returns the related order information.</p>
+     * <p>Expands the system cloud disk or user data cloud disk of a WUYING Workspace Enterprise Edition instance and returns the related order information.</p>
      * 
      * @param tmpReq ResizeWuyingServerDiskRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11044,10 +11210,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation expands the disks of a WUYING workstation.</p>
+     * <p>This operation expands the disks of a WUYING Workspace.</p>
      * 
      * <b>summary</b> : 
-     * <p>Expands the system cloud disk or user data cloud disk of an Enterprise Edition WUYING workstation and returns the related order information.</p>
+     * <p>Expands the system cloud disk or user data cloud disk of a WUYING Workspace Enterprise Edition instance and returns the related order information.</p>
      * 
      * @param request ResizeWuyingServerDiskRequest
      * @return ResizeWuyingServerDiskResponse
@@ -11118,17 +11284,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Issues Cloud Assistant commands to persistent sessions in WUYING Workspace delivery groups. Currently, ProductType supports only WuyingServer and CommandType supports only CloudAssistantCmd. Specifying other values returns a parameter error.
-     * The delivery scope supports two methods:</p>
+     * <p>Call this operation to issue Cloud Assistant commands to persistent sessions in WUYING Workspace delivery groups. Currently, ProductType only supports WuyingServer, and CommandType only supports CloudAssistantCmd. Passing other values returns a parameter error.
+     * You can specify the delivery scope in two ways:</p>
      * <ul>
-     * <li>Single delivery group: Specify the delivery group by using AppInstanceGroupId. You can also specify persistent sessions in the delivery group by using AppInstancePersistentId or AppInstancePersistentIds.</li>
+     * <li>Single delivery group: Specify the delivery group by using AppInstanceGroupId. You can also specify the persistent sessions in the delivery group by using AppInstancePersistentId or AppInstancePersistentIds.</li>
      * <li>Multiple delivery groups in the same region: Specify a list of delivery groups by using AppInstanceGroupIds. The command is executed on all persistent sessions in each delivery group in the list. All delivery groups must belong to the same region. Otherwise, InvalidRegion.NotMatch is returned. If any delivery group does not exist or none of the delivery groups have persistent sessions, InvalidAppInstanceGroup.NotFound is returned.
      * You must specify at least one of AppInstanceGroupIds and AppInstanceGroupId. If both are specified, AppInstanceGroupIds takes precedence.
      * This operation only issues commands, which are executed asynchronously in sessions. Regardless of whether the command is issued to one or multiple delivery groups, only one command execution ID (InvocationId) is returned. You can use this ID to call ListCommandInvocationResults to query the execution status and output on each session.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Issues Cloud Assistant commands to persistent sessions in WUYING Workspace delivery groups, supports batch issuance to a single delivery group or multiple delivery groups in the same region, and returns the command execution ID.</p>
+     * <p>Issues Cloud Assistant commands to persistent sessions in WUYING Workspace delivery groups, supports batch delivery to a single delivery group or multiple delivery groups in the same region, and returns the command execution ID.</p>
      * 
      * @param request RunAppInstanceCommandRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11200,17 +11366,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Issues Cloud Assistant commands to persistent sessions in WUYING Workspace delivery groups. Currently, ProductType supports only WuyingServer and CommandType supports only CloudAssistantCmd. Specifying other values returns a parameter error.
-     * The delivery scope supports two methods:</p>
+     * <p>Call this operation to issue Cloud Assistant commands to persistent sessions in WUYING Workspace delivery groups. Currently, ProductType only supports WuyingServer, and CommandType only supports CloudAssistantCmd. Passing other values returns a parameter error.
+     * You can specify the delivery scope in two ways:</p>
      * <ul>
-     * <li>Single delivery group: Specify the delivery group by using AppInstanceGroupId. You can also specify persistent sessions in the delivery group by using AppInstancePersistentId or AppInstancePersistentIds.</li>
+     * <li>Single delivery group: Specify the delivery group by using AppInstanceGroupId. You can also specify the persistent sessions in the delivery group by using AppInstancePersistentId or AppInstancePersistentIds.</li>
      * <li>Multiple delivery groups in the same region: Specify a list of delivery groups by using AppInstanceGroupIds. The command is executed on all persistent sessions in each delivery group in the list. All delivery groups must belong to the same region. Otherwise, InvalidRegion.NotMatch is returned. If any delivery group does not exist or none of the delivery groups have persistent sessions, InvalidAppInstanceGroup.NotFound is returned.
      * You must specify at least one of AppInstanceGroupIds and AppInstanceGroupId. If both are specified, AppInstanceGroupIds takes precedence.
      * This operation only issues commands, which are executed asynchronously in sessions. Regardless of whether the command is issued to one or multiple delivery groups, only one command execution ID (InvocationId) is returned. You can use this ID to call ListCommandInvocationResults to query the execution status and output on each session.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Issues Cloud Assistant commands to persistent sessions in WUYING Workspace delivery groups, supports batch issuance to a single delivery group or multiple delivery groups in the same region, and returns the command execution ID.</p>
+     * <p>Issues Cloud Assistant commands to persistent sessions in WUYING Workspace delivery groups, supports batch delivery to a single delivery group or multiple delivery groups in the same region, and returns the command execution ID.</p>
      * 
      * @param request RunAppInstanceCommandRequest
      * @return RunAppInstanceCommandResponse
@@ -11222,18 +11388,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can use this API operation to initiate the third-party channel QR code configuration process in batches for managed cloud desktop runtimes in the Wuying Agent Management Center. The system generates a QR code configuration page URL for each runtime and notifies the authorized user of the runtime by email and SMS. The user can complete the channel configuration by opening the page and scanning the QR code.
+     * <p>You can call this operation to initiate the third-party channel QR code configuration process in batches for cloud desktop runtimes managed in the Wuying Agent Management Center. The system generates a QR code configuration page URL for each runtime and notifies the authorized user of the runtime by email and SMS. The user can complete the channel configuration by opening the page and scanning the QR code.
      * Usage notes:</p>
      * <ul>
-     * <li>Currently, only CloudDesktop is supported for RuntimeType. You can specify up to 200 runtime IDs in a single request.</li>
-     * <li>Each runtime must have one and only one authorized user. Otherwise, the sending result for the runtime returns the error code Runtime.UserNotSupported.</li>
-     * <li>The taskId in the QR code configuration page URL is valid for 1 hour. After it expires, you must call this API operation again to initiate the process.</li>
-     * <li>If the sending fails for some runtimes, the API operation still returns a success response overall. Check the Success, Code, and Message fields for each runtime in Data. If the sending fails for all runtimes, the API operation returns a failure response. If the error codes for all runtimes are the same, that error code is returned. Otherwise, SendQrCodeConfigMessage.SendFailed is returned.</li>
-     * <li>Email and SMS notifications are sent on a best-effort basis. Notification failures do not affect the API response. After initiation, you can call GetRuntimeChannelQrCodeDetail to query the details of the QR code configuration process.</li>
+     * <li>Only CloudDesktop (cloud desktop) is supported for RuntimeType. You can specify up to 200 runtime IDs in a single request.</li>
+     * <li>Each runtime must have exactly one authorized user. Otherwise, the sending result for the runtime returns the error code Runtime.UserNotSupported.</li>
+     * <li>The taskId in the QR code configuration page URL is valid for 1 hour. After it expires, you must call this operation again to initiate the process.</li>
+     * <li>If the sending fails for some runtimes, the operation still returns a success response. Check the Success, Code, and Message fields for each runtime in Data. If the sending fails for all runtimes, the operation returns a failure response. If the error codes for all runtimes are the same, the operation returns that error code. Otherwise, the operation returns SendQrCodeConfigMessage.SendFailed.</li>
+     * <li>Email and SMS notifications are sent on a best-effort basis. Notification failures do not affect the operation response. After initiation, you can call GetRuntimeChannelQrCodeDetail to query the details of the QR code configuration process.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Initiates the third-party channel QR code configuration process in batches for specified cloud desktop runtimes, generates QR code configuration page URLs, and notifies the authorized users of the runtimes by email and SMS.</p>
+     * <p>Initiates the third-party channel QR code configuration process for the specified cloud desktop runtimes in batches, generates the QR code configuration page URLs, and notifies the authorized users of the runtimes by email and SMS.</p>
      * 
      * @param request SendRuntimeQrCodeConfigChannelMessageRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11281,18 +11447,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can use this API operation to initiate the third-party channel QR code configuration process in batches for managed cloud desktop runtimes in the Wuying Agent Management Center. The system generates a QR code configuration page URL for each runtime and notifies the authorized user of the runtime by email and SMS. The user can complete the channel configuration by opening the page and scanning the QR code.
+     * <p>You can call this operation to initiate the third-party channel QR code configuration process in batches for cloud desktop runtimes managed in the Wuying Agent Management Center. The system generates a QR code configuration page URL for each runtime and notifies the authorized user of the runtime by email and SMS. The user can complete the channel configuration by opening the page and scanning the QR code.
      * Usage notes:</p>
      * <ul>
-     * <li>Currently, only CloudDesktop is supported for RuntimeType. You can specify up to 200 runtime IDs in a single request.</li>
-     * <li>Each runtime must have one and only one authorized user. Otherwise, the sending result for the runtime returns the error code Runtime.UserNotSupported.</li>
-     * <li>The taskId in the QR code configuration page URL is valid for 1 hour. After it expires, you must call this API operation again to initiate the process.</li>
-     * <li>If the sending fails for some runtimes, the API operation still returns a success response overall. Check the Success, Code, and Message fields for each runtime in Data. If the sending fails for all runtimes, the API operation returns a failure response. If the error codes for all runtimes are the same, that error code is returned. Otherwise, SendQrCodeConfigMessage.SendFailed is returned.</li>
-     * <li>Email and SMS notifications are sent on a best-effort basis. Notification failures do not affect the API response. After initiation, you can call GetRuntimeChannelQrCodeDetail to query the details of the QR code configuration process.</li>
+     * <li>Only CloudDesktop (cloud desktop) is supported for RuntimeType. You can specify up to 200 runtime IDs in a single request.</li>
+     * <li>Each runtime must have exactly one authorized user. Otherwise, the sending result for the runtime returns the error code Runtime.UserNotSupported.</li>
+     * <li>The taskId in the QR code configuration page URL is valid for 1 hour. After it expires, you must call this operation again to initiate the process.</li>
+     * <li>If the sending fails for some runtimes, the operation still returns a success response. Check the Success, Code, and Message fields for each runtime in Data. If the sending fails for all runtimes, the operation returns a failure response. If the error codes for all runtimes are the same, the operation returns that error code. Otherwise, the operation returns SendQrCodeConfigMessage.SendFailed.</li>
+     * <li>Email and SMS notifications are sent on a best-effort basis. Notification failures do not affect the operation response. After initiation, you can call GetRuntimeChannelQrCodeDetail to query the details of the QR code configuration process.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Initiates the third-party channel QR code configuration process in batches for specified cloud desktop runtimes, generates QR code configuration page URLs, and notifies the authorized users of the runtimes by email and SMS.</p>
+     * <p>Initiates the third-party channel QR code configuration process for the specified cloud desktop runtimes in batches, generates the QR code configuration page URLs, and notifies the authorized users of the runtimes by email and SMS.</p>
      * 
      * @param request SendRuntimeQrCodeConfigChannelMessageRequest
      * @return SendRuntimeQrCodeConfigChannelMessageResponse
@@ -11846,6 +12012,50 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Tests whether the model list of a provider can be accessed using the saved endpoint and key. Select a configuration with SupportConnectionTest set to true from the results of ListModelProviderTemplates.</p>
+     * 
+     * @param request TestModelProviderConnectionRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return TestModelProviderConnectionResponse
+     */
+    public TestModelProviderConnectionResponse testModelProviderConnectionWithOptions(TestModelProviderConnectionRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.providerTemplateId)) {
+            query.put("ProviderTemplateId", request.providerTemplateId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "TestModelProviderConnection"),
+            new TeaPair("version", "2021-09-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new TestModelProviderConnectionResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Tests whether the model list of a provider can be accessed using the saved endpoint and key. Select a configuration with SupportConnectionTest set to true from the results of ListModelProviderTemplates.</p>
+     * 
+     * @param request TestModelProviderConnectionRequest
+     * @return TestModelProviderConnectionResponse
+     */
+    public TestModelProviderConnectionResponse testModelProviderConnection(TestModelProviderConnectionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.testModelProviderConnectionWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Disassociates secondary private IP addresses from a development host.</p>
      * 
      * @param request UnassignWuyingServerPrivateAddressesRequest
@@ -12267,14 +12477,29 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <h2>Before you begin</h2>
+     * <p>Before you call UpdateAppInstanceGroupImage, the target app instance group must be in one of the following states:</p>
+     * <ul>
+     * <li><code>PUBLISHED</code> (Published successfully).</li>
+     * <li><code>DEPLOYED</code> (Deployed successfully, pending publish).</li>
+     * <li><code>MAINTAIN_FAILED</code> (Update failed).
+     * Other states such as <code>DEPLOYING</code> do not meet the state requirements for updating the image. This operation cannot be used to transition an app instance group from the <code>DEPLOYING</code> state to any of the preceding updatable states.</li>
+     * </ul>
+     * <h2>Call sequence and state exception handling</h2>
+     * <ol>
+     * <li>Call <a href="~~GetAppInstanceGroup~~">GetAppInstanceGroup</a> and pass the <code>AppInstanceGroupId</code> and <code>ProductType</code> of the target app instance group to query the <code>AppInstanceGroupModels.Status</code> in the response.</li>
+     * <li>Call this operation to update the image only when the state is <code>PUBLISHED</code>, <code>DEPLOYED</code>, or <code>MAINTAIN_FAILED</code>.</li>
+     * <li>If <code>InvalidAppInstanceGroup.StatusInvalid</code> (HTTP 400) is returned, it indicates that the current state of the app instance group does not meet the update conditions. Query the state of the same app instance group again and try the update after the state meets the preceding conditions.</li>
+     * <li>If the app instance group remains in the <code>DEPLOYING</code> state, pause the current image update and troubleshoot the publish process of the app instance group. Do not repeatedly call this operation when the state does not meet the conditions, and do not repeatedly create new app instance groups just to bypass this error.</li>
+     * </ol>
+     * <h2>Precautions</h2>
      * <blockquote>
-     * <p>Warning: After the image update starts, sessions of end users who are accessing cloud applications will be disconnected. Proceed with caution to avoid data loss for end users.
-     * Before calling this API, the delivery group must be in the PUBLISHED, DEPLOYED, or MAINTAIN_FAILED state. You can call GetAppInstanceGroup to query the current state of the delivery group.
-     * After the update is published, you typically need to wait about 2 minutes for the changes to take effect on the client.</p>
+     * <p>Warning: After the image update starts, the sessions of end users accessing cloud applications are disconnected. Proceed with caution to avoid data loss for end users.
+     * After the update is published, it generally takes about 2 minutes for the changes to take effect on the terminals.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Updates the image of a delivery group.</p>
+     * <p>Updates the image of an app instance group.</p>
      * 
      * @param request UpdateAppInstanceGroupImageRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12318,14 +12543,29 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <h2>Before you begin</h2>
+     * <p>Before you call UpdateAppInstanceGroupImage, the target app instance group must be in one of the following states:</p>
+     * <ul>
+     * <li><code>PUBLISHED</code> (Published successfully).</li>
+     * <li><code>DEPLOYED</code> (Deployed successfully, pending publish).</li>
+     * <li><code>MAINTAIN_FAILED</code> (Update failed).
+     * Other states such as <code>DEPLOYING</code> do not meet the state requirements for updating the image. This operation cannot be used to transition an app instance group from the <code>DEPLOYING</code> state to any of the preceding updatable states.</li>
+     * </ul>
+     * <h2>Call sequence and state exception handling</h2>
+     * <ol>
+     * <li>Call <a href="~~GetAppInstanceGroup~~">GetAppInstanceGroup</a> and pass the <code>AppInstanceGroupId</code> and <code>ProductType</code> of the target app instance group to query the <code>AppInstanceGroupModels.Status</code> in the response.</li>
+     * <li>Call this operation to update the image only when the state is <code>PUBLISHED</code>, <code>DEPLOYED</code>, or <code>MAINTAIN_FAILED</code>.</li>
+     * <li>If <code>InvalidAppInstanceGroup.StatusInvalid</code> (HTTP 400) is returned, it indicates that the current state of the app instance group does not meet the update conditions. Query the state of the same app instance group again and try the update after the state meets the preceding conditions.</li>
+     * <li>If the app instance group remains in the <code>DEPLOYING</code> state, pause the current image update and troubleshoot the publish process of the app instance group. Do not repeatedly call this operation when the state does not meet the conditions, and do not repeatedly create new app instance groups just to bypass this error.</li>
+     * </ol>
+     * <h2>Precautions</h2>
      * <blockquote>
-     * <p>Warning: After the image update starts, sessions of end users who are accessing cloud applications will be disconnected. Proceed with caution to avoid data loss for end users.
-     * Before calling this API, the delivery group must be in the PUBLISHED, DEPLOYED, or MAINTAIN_FAILED state. You can call GetAppInstanceGroup to query the current state of the delivery group.
-     * After the update is published, you typically need to wait about 2 minutes for the changes to take effect on the client.</p>
+     * <p>Warning: After the image update starts, the sessions of end users accessing cloud applications are disconnected. Proceed with caution to avoid data loss for end users.
+     * After the update is published, it generally takes about 2 minutes for the changes to take effect on the terminals.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Updates the image of a delivery group.</p>
+     * <p>Updates the image of an app instance group.</p>
      * 
      * @param request UpdateAppInstanceGroupImageRequest
      * @return UpdateAppInstanceGroupImageResponse
@@ -12491,8 +12731,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can update a model provider template that has been created in the WUYING Agent Management Center, including the template name, description, model service connection configuration, and WUYING security proxy switch. Partial field updates are supported. You only need to pass in the fields that you want to modify.
-     * Before using this operation, make sure that you are familiar with the operations and usage of the WUYING Agent Management Center.</p>
+     * <p>You can update a model provider template created in the Wuying Agent Management Center, including the template name, description, model service connection configuration, and Wuying secure proxy switch. Partial updates are supported. Simply pass the fields that you want to modify.
+     * Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates a model provider template.</p>
@@ -12551,8 +12791,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can update a model provider template that has been created in the WUYING Agent Management Center, including the template name, description, model service connection configuration, and WUYING security proxy switch. Partial field updates are supported. You only need to pass in the fields that you want to modify.
-     * Before using this operation, make sure that you are familiar with the operations and usage of the WUYING Agent Management Center.</p>
+     * <p>You can update a model provider template created in the Wuying Agent Management Center, including the template name, description, model service connection configuration, and Wuying secure proxy switch. Partial updates are supported. Simply pass the fields that you want to modify.
+     * Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates a model provider template.</p>

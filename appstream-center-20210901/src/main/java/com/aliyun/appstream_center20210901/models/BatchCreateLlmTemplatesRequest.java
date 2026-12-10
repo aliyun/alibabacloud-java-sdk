@@ -20,8 +20,16 @@ public class BatchCreateLlmTemplatesRequest extends TeaModel {
     public String modelTemplateId;
 
     /**
+     * <p>To add an intelligent tier to the target business model group, set this parameter to wuying-preset. To add a configured route, set this parameter to wuying-routing, where the LlmCode of each item is RouterModelId. In this case, ModelTemplateId is required and is mutually exclusive with ProviderTemplateId.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>wuying-routing</p>
+     */
+    @NameInMap("ProviderName")
+    public String providerName;
+
+    /**
      * <p>The ID of the associated model provider template.</p>
-     * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
      * <p>mpt-xxxx</p>
@@ -50,6 +58,14 @@ public class BatchCreateLlmTemplatesRequest extends TeaModel {
         return this.modelTemplateId;
     }
 
+    public BatchCreateLlmTemplatesRequest setProviderName(String providerName) {
+        this.providerName = providerName;
+        return this;
+    }
+    public String getProviderName() {
+        return this.providerName;
+    }
+
     public BatchCreateLlmTemplatesRequest setProviderTemplateId(String providerTemplateId) {
         this.providerTemplateId = providerTemplateId;
         return this;
@@ -60,7 +76,7 @@ public class BatchCreateLlmTemplatesRequest extends TeaModel {
 
     public static class BatchCreateLlmTemplatesRequestLlmTemplateItems extends TeaModel {
         /**
-         * <p>The JSON object for model configuration.</p>
+         * <p>The JSON object for the model configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>{
@@ -85,7 +101,7 @@ public class BatchCreateLlmTemplatesRequest extends TeaModel {
         public String config;
 
         /**
-         * <p>The model description.</p>
+         * <p>The description of the model.</p>
          * 
          * <strong>example:</strong>
          * <p>Qwen Plus series models</p>
@@ -103,7 +119,7 @@ public class BatchCreateLlmTemplatesRequest extends TeaModel {
         public Boolean isDefaultModel;
 
         /**
-         * <p>The model code. The code must be unique under the same provider.</p>
+         * <p>The model code, which must be unique under the same provider.</p>
          * 
          * <strong>example:</strong>
          * <p>qwen3.6-plus</p>
@@ -112,7 +128,7 @@ public class BatchCreateLlmTemplatesRequest extends TeaModel {
         public String llmCode;
 
         /**
-         * <p>The model name.</p>
+         * <p>The name of the model.</p>
          * 
          * <strong>example:</strong>
          * <p>Qwen3.6-Plus</p>

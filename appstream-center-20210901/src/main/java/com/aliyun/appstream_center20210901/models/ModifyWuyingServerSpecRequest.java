@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class ModifyWuyingServerSpecRequest extends TeaModel {
     /**
-     * <p>The status of the workstation after the specification change is complete.</p>
+     * <p>The status after the specification change is complete.</p>
      * <ul>
      * <li><code>stopped</code>: Shuts down the workstation after the specification change is complete.</li>
      * </ul>
-     * <p>This option is applicable to Enterprise Edition or container workstations that support this setting.</p>
+     * <p>This option applies to Enterprise Edition or container workstations that support this setting.</p>
      * 
      * <strong>example:</strong>
      * <p>stopped</p>
@@ -18,7 +18,7 @@ public class ModifyWuyingServerSpecRequest extends TeaModel {
     public String afterStatus;
 
     /**
-     * <p>The product type of the target workstation, which must be consistent with the actual type of the resource. For Enterprise Edition workstations, use <code>WuyingServer</code>. If this parameter is omitted, <code>WuyingServer</code> is used by default.</p>
+     * <p>The product type of the target workstation, which must match the actual type of the resource. For Enterprise Edition workstations, use <code>WuyingServer</code>. If this parameter is omitted, <code>WuyingServer</code> is used by default.</p>
      * 
      * <strong>example:</strong>
      * <p>WuyingServer</p>
@@ -36,7 +36,7 @@ public class ModifyWuyingServerSpecRequest extends TeaModel {
     public String promotionId;
 
     /**
-     * <p>The ID of the target workstation specification. This parameter is required when you call the operation. Select a specification that is available in the region where the workstation is located and compatible with existing resources.</p>
+     * <p>The ID of the target workstation specification. This parameter is required when you call the operation. Select a specification that is available in the region where the workstation resides and is compatible with existing resources.</p>
      * <p><strong>Limits:</strong> Conversion between CPU specifications and GPU specifications is not supported.</p>
      * 
      * <strong>example:</strong>
@@ -46,7 +46,7 @@ public class ModifyWuyingServerSpecRequest extends TeaModel {
     public String serverInstanceType;
 
     /**
-     * <p>The ID of the workstation whose specifications you want to modify. This parameter is required.</p>
+     * <p>The ID of the workstation whose specifications you want to change. This parameter is required.</p>
      * 
      * <strong>example:</strong>
      * <p>ws-0bw2f11****dial</p>

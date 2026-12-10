@@ -24,7 +24,7 @@ public class ListModelProviderTemplatesShrinkRequest extends TeaModel {
     public String agentProvider;
 
     /**
-     * <p>The business type. Not all business types are supported. Only specific BizType values are supported. Refer to the valid values for the supported scope.</p>
+     * <p>The business type. Not all business types are supported. Only specific BizType values are supported. Refer to the valid values for details.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -34,7 +34,7 @@ public class ListModelProviderTemplatesShrinkRequest extends TeaModel {
     public Integer bizType;
 
     /**
-     * <p>The model group ID.</p>
+     * <p>The filter for the model group ID.</p>
      * 
      * <strong>example:</strong>
      * <p>mt-xxxx</p>
@@ -43,7 +43,7 @@ public class ListModelProviderTemplatesShrinkRequest extends TeaModel {
     public String modelTemplateId;
 
     /**
-     * <p>The page number. The value starts from 1. Entering 0 or 1 returns the same result.</p>
+     * <p>The page number. Pages start from 1. Entering 0 or 1 returns the same result.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -61,7 +61,7 @@ public class ListModelProviderTemplatesShrinkRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The model provider name.</p>
+     * <p>The filter for the model provider name.</p>
      * 
      * <strong>example:</strong>
      * <p>bailian</p>
@@ -70,10 +70,19 @@ public class ListModelProviderTemplatesShrinkRequest extends TeaModel {
     public String providerName;
 
     /**
-     * <p>The model provider template IDs.</p>
+     * <p>The filter for the model provider template IDs.</p>
      */
     @NameInMap("ProviderTemplateIds")
     public String providerTemplateIdsShrink;
+
+    /**
+     * <p>Filters by provider type. Valid values: WuyingPlan, WuyingCredit, Managed, Custom, WuyingPreset, and WuyingRouting. The results match any of the selected types. If this parameter is not specified or is an empty array, no filtering by type is applied. If only WuyingPlan is selected and no filtering by model group or configuration ID is applied, only the latest matching configuration is displayed, and TotalCount is 0 or 1.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>[&quot;Managed&quot;,&quot;Custom&quot;]</p>
+     */
+    @NameInMap("ProviderTypes")
+    public java.util.List<String> providerTypes;
 
     public static ListModelProviderTemplatesShrinkRequest build(java.util.Map<String, ?> map) throws Exception {
         ListModelProviderTemplatesShrinkRequest self = new ListModelProviderTemplatesShrinkRequest();
@@ -142,6 +151,14 @@ public class ListModelProviderTemplatesShrinkRequest extends TeaModel {
     }
     public String getProviderTemplateIdsShrink() {
         return this.providerTemplateIdsShrink;
+    }
+
+    public ListModelProviderTemplatesShrinkRequest setProviderTypes(java.util.List<String> providerTypes) {
+        this.providerTypes = providerTypes;
+        return this;
+    }
+    public java.util.List<String> getProviderTypes() {
+        return this.providerTypes;
     }
 
 }

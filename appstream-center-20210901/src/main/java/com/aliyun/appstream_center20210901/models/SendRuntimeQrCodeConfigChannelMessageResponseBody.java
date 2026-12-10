@@ -11,7 +11,7 @@ public class SendRuntimeQrCodeConfigChannelMessageResponseBody extends TeaModel 
     public java.util.List<SendRuntimeQrCodeConfigChannelMessageResponseBodyData> data;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID, which is a unique identifier for the request.</p>
      * 
      * <strong>example:</strong>
      * <p>1CBAFFAB-B697-4049-A9B1-67E1FC5F****</p>
@@ -59,7 +59,7 @@ public class SendRuntimeQrCodeConfigChannelMessageResponseBody extends TeaModel 
 
     public static class SendRuntimeQrCodeConfigChannelMessageResponseBodyData extends TeaModel {
         /**
-         * <p>The error code when the sending fails, such as Runtime.NotFound (the runtime does not exist) or Runtime.UserNotSupported (the runtime has no authorized users or has multiple authorized users). This parameter is not returned when the sending is successful.</p>
+         * <p>The error code when the sending fails, such as Runtime.NotFound (the runtime does not exist) or Runtime.UserNotSupported (the runtime has no authorized user or has multiple authorized users). This parameter is not returned when the sending is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>Runtime.UserNotSupported</p>
@@ -77,7 +77,7 @@ public class SendRuntimeQrCodeConfigChannelMessageResponseBody extends TeaModel 
         public String message;
 
         /**
-         * <p>The access URL of the QR code configuration channel page. It carries the taskId, channel code, and region parameters for the current process, and has been sent to the authorized user of the runtime by email and SMS. This parameter is returned only when the sending is successful. The taskId is valid for 1 hour.</p>
+         * <p>The access URL of the QR code configuration channel page. The URL contains the taskId, channel code, and region parameters for the current process, and has been sent to the authorized user of the runtime by email and SMS. This parameter is returned only when the sending is successful. The taskId is valid for 1 hour.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://eds.console.aliyun.com/public/scan-pair?taskId=8f14e45f-ceea-4672-9f6e-3c5b2a1d****&code=feishu&region=cn-shanghai">https://eds.console.aliyun.com/public/scan-pair?taskId=8f14e45f-ceea-4672-9f6e-3c5b2a1d****&amp;code=feishu&amp;region=cn-shanghai</a></p>
@@ -95,7 +95,7 @@ public class SendRuntimeQrCodeConfigChannelMessageResponseBody extends TeaModel 
         public String runtimeId;
 
         /**
-         * <p>Indicates whether the QR code configuration channel message for the runtime was initiated successfully. If the value is false, you can check the Code and Message fields for the cause of the failure.</p>
+         * <p>Indicates whether the QR code configuration channel message for the runtime is successfully initiated. If the value is false, you can check Code and Message for the cause of the failure.</p>
          */
         @NameInMap("Success")
         public Boolean success;

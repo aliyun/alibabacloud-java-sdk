@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeWuyingServerResponseBody extends TeaModel {
     /**
-     * <p>The details of the development host.</p>
+     * <p>The development host details.</p>
      */
     @NameInMap("Data")
     public DescribeWuyingServerResponseBodyData data;
@@ -42,7 +42,7 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
 
     public static class DescribeWuyingServerResponseBodyDataPrivateIpSets extends TeaModel {
         /**
-         * <p>Indicates whether the IP address is the primary private IP address. Valid values: true: The IP address is the primary private IP address. false: The IP address is a secondary private IP address.</p>
+         * <p>Specifies whether the IP address is the primary private IP address. A value of true indicates that the IP address is the primary private IP address. A value of false indicates that the IP address is a secondary private IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -84,6 +84,8 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
 
     public static class DescribeWuyingServerResponseBodyDataServerInstanceTypeInfo extends TeaModel {
         /**
+         * <p>The number of CPU cores.</p>
+         * 
          * <strong>example:</strong>
          * <p>4</p>
          */
@@ -91,6 +93,8 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
         public String cpu;
 
         /**
+         * <p>The number of GPUs, represented as a string.</p>
+         * 
          * <strong>example:</strong>
          * <p>1.00</p>
          */
@@ -98,6 +102,8 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
         public String gpu;
 
         /**
+         * <p>The GPU memory size of the instance type, in MB.</p>
+         * 
          * <strong>example:</strong>
          * <p>16384</p>
          */
@@ -105,6 +111,8 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
         public Integer gpuMemory;
 
         /**
+         * <p>The description of the GPU specifications.</p>
+         * 
          * <strong>example:</strong>
          * <p>NVIDIA T4</p>
          */
@@ -112,6 +120,8 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
         public String gpuSpec;
 
         /**
+         * <p>The memory size. Unit: MB.</p>
+         * 
          * <strong>example:</strong>
          * <p>8192</p>
          */
@@ -119,6 +129,8 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
         public Integer memory;
 
         /**
+         * <p>The instance type.</p>
+         * 
          * <strong>example:</strong>
          * <p>appstreaming.general.4c8g</p>
          */
@@ -182,6 +194,8 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
 
     public static class DescribeWuyingServerResponseBodyDataServerModelInfo extends TeaModel {
         /**
+         * <p>The default inference engine in the deployment configuration.</p>
+         * 
          * <strong>example:</strong>
          * <p>vLLM</p>
          */
@@ -189,6 +203,8 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
         public String inferenceEngine;
 
         /**
+         * <p>The list of input modalities for the model.</p>
+         * 
          * <strong>example:</strong>
          * <p>[&quot;text&quot;]</p>
          */
@@ -196,6 +212,8 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
         public java.util.List<String> inputModalities;
 
         /**
+         * <p>The maximum context length in the runtime configuration. Unit: tokens.</p>
+         * 
          * <strong>example:</strong>
          * <p>16384</p>
          */
@@ -203,6 +221,8 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
         public Long maxModelLen;
 
         /**
+         * <p>The maximum concurrency in the runtime configuration.</p>
+         * 
          * <strong>example:</strong>
          * <p>4</p>
          */
@@ -210,6 +230,8 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
         public Integer maxNumSeqs;
 
         /**
+         * <p>The model access method. Valid values: Normal (standard access) and Lan (LAN access).</p>
+         * 
          * <strong>example:</strong>
          * <p>Lan</p>
          */
@@ -217,6 +239,8 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
         public String modelAccessMethod;
 
         /**
+         * <p>The real model ID associated with the workstation.</p>
+         * 
          * <strong>example:</strong>
          * <p>demo-model</p>
          */
@@ -224,13 +248,17 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
         public String modelId;
 
         /**
+         * <p>The display name of the model.</p>
+         * 
          * <strong>example:</strong>
-         * <p>示例模型</p>
+         * <p>Sample model</p>
          */
         @NameInMap("ModelName")
         public String modelName;
 
         /**
+         * <p>The model service inference status reported by the unique persistent session of the workstation. This parameter is omitted when no status is available.</p>
+         * 
          * <strong>example:</strong>
          * <p>Running</p>
          */
@@ -238,6 +266,8 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
         public String modelServiceInferenceStatus;
 
         /**
+         * <p>The list of output modalities for the model.</p>
+         * 
          * <strong>example:</strong>
          * <p>[&quot;text&quot;]</p>
          */
@@ -245,6 +275,8 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
         public java.util.List<String> outputModalities;
 
         /**
+         * <p>The custom model ID used when integrating with the model service.</p>
+         * 
          * <strong>example:</strong>
          * <p>demo-model</p>
          */
@@ -367,7 +399,7 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
         public String chargeType;
 
         /**
-         * <p>The creation time. The time is displayed in the 12-hour US English date and time format.</p>
+         * <p>The creation time in the US English date and time format, using the 12-hour clock.</p>
          * 
          * <strong>example:</strong>
          * <p>Sep 2, 2026 1:46:41 PM</p>
@@ -385,7 +417,7 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
         public Integer eniPrivateIpAddressQuantity;
 
         /**
-         * <p>The expiration time. The time is displayed in the 12-hour US English date and time format.</p>
+         * <p>The expiration time in the US English date and time format, using the 12-hour clock.</p>
          * 
          * <strong>example:</strong>
          * <p>Oct 3, 2026 12:00:00 AM</p>
@@ -462,9 +494,15 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
         @NameInMap("PrivateIpSets")
         public java.util.List<DescribeWuyingServerResponseBodyDataPrivateIpSets> privateIpSets;
 
+        /**
+         * <p>The instance type information.</p>
+         */
         @NameInMap("ServerInstanceTypeInfo")
         public DescribeWuyingServerResponseBodyDataServerInstanceTypeInfo serverInstanceTypeInfo;
 
+        /**
+         * <p>The model workstation information. This parameter is returned when a real model ID is configured for the delivery group.</p>
+         */
         @NameInMap("ServerModelInfo")
         public DescribeWuyingServerResponseBodyDataServerModelInfo serverModelInfo;
 
@@ -487,7 +525,7 @@ public class DescribeWuyingServerResponseBody extends TeaModel {
         public Boolean supportASP;
 
         /**
-         * <p>The category of the system cloud disk.</p>
+         * <p>The type of the system cloud disk.</p>
          * 
          * <strong>example:</strong>
          * <p>cloud_essd</p>

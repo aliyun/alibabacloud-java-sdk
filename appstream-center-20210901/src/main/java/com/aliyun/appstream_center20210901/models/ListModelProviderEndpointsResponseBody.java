@@ -11,7 +11,7 @@ public class ListModelProviderEndpointsResponseBody extends TeaModel {
     public java.util.List<ListModelProviderEndpointsResponseBodyData> data;
 
     /**
-     * <p>The unique ID of the request.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX</p>
@@ -60,7 +60,7 @@ public class ListModelProviderEndpointsResponseBody extends TeaModel {
         public String baseUrl;
 
         /**
-         * <p>The description of the endpoint, such as Coding Plan - OpenAI-compatible protocol.</p>
+         * <p>The description of the endpoint, such as Coding Plan - OpenAI compatible protocol.</p>
          * 
          * <strong>example:</strong>
          * <p>Coding Plan - OpenAI</p>
@@ -78,7 +78,7 @@ public class ListModelProviderEndpointsResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The provider URL.</p>
+         * <p>The URL of the provider.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://test">https://test</a></p>
@@ -158,7 +158,7 @@ public class ListModelProviderEndpointsResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The list of all endpoints under this provider.</p>
+         * <p>The list of all endpoints under the provider.</p>
          */
         @NameInMap("Endpoints")
         public java.util.List<ListModelProviderEndpointsResponseBodyDataEndpoints> endpoints;
@@ -173,7 +173,7 @@ public class ListModelProviderEndpointsResponseBody extends TeaModel {
         public String providerName;
 
         /**
-         * <p>The URL of the provider&quot;s official website, which directs users to obtain an API key.</p>
+         * <p>The URL of the provider&quot;s official website, used to prompt users to obtain an API key.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://test">https://test</a></p>

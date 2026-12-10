@@ -45,7 +45,7 @@ public class GetRuntimeChannelQrCodeDetailRequest extends TeaModel {
     public String runtimeId;
 
     /**
-     * <p>The runtime environment type of the runtime resource.</p>
+     * <p>The runtime environment type.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

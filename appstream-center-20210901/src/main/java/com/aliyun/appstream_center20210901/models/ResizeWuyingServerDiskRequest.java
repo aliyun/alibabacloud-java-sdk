@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ResizeWuyingServerDiskRequest extends TeaModel {
     /**
-     * <p>The size and specifications of the data cloud disks.</p>
+     * <p>The size and specification configurations of the data cloud disks.</p>
      */
     @NameInMap("DataDiskList")
     public java.util.List<ResizeWuyingServerDiskRequestDataDiskList> dataDiskList;

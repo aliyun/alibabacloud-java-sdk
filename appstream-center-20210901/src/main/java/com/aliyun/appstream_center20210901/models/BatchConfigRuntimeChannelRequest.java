@@ -17,9 +17,9 @@ public class BatchConfigRuntimeChannelRequest extends TeaModel {
     /**
      * <p>The agent provider.</p>
      * <ul>
-     * <li>JVS Computer: Specify OpenClaw.</li>
-     * <li>OpenClaw: Specify OpenClaw.</li>
-     * <li>Hermes Agent: Specify HermesAgent.</li>
+     * <li>JVS Computer: Enter OpenClaw.</li>
+     * <li>OpenClaw: Enter OpenClaw.</li>
+     * <li>Hermes Agent: Enter HermesAgent.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -30,14 +30,14 @@ public class BatchConfigRuntimeChannelRequest extends TeaModel {
     public String agentProvider;
 
     /**
-     * <p>The list of channel configurations. A maximum of 200 items are supported. Each configuration item specifies an agent runtime and the third-party channel to be configured for it. Different channel configurations can be delivered to different runtimes. Multiple configuration items for the same runtime are processed sequentially.</p>
+     * <p>The list of channel configurations. Maximum: 200 items. Each configuration item specifies an agent runtime and the third-party channel to be configured. You can deliver different channel configurations to different runtimes. Multiple configuration items for the same runtime are processed sequentially.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("ChannelConfigs")
     public java.util.List<BatchConfigRuntimeChannelRequestChannelConfigs> channelConfigs;
 
     /**
-     * <p>The agent runtime type, such as CloudDesktop (Cloud Desktop).</p>
+     * <p>The agent runtime type, such as CloudDesktop (cloud desktop).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -125,7 +125,7 @@ public class BatchConfigRuntimeChannelRequest extends TeaModel {
 
         /**
          * <p>The channel name.</p>
-         * <p>If this parameter is not specified, the system automatically uses the code as the name.</p>
+         * <p>If you do not specify this parameter, the system automatically uses the code as the name.</p>
          * 
          * <strong>example:</strong>
          * <p>DingTalk</p>
