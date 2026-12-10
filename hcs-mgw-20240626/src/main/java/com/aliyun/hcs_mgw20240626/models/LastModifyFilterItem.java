@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class LastModifyFilterItem extends TeaModel {
     /**
-     * <p>The time filters.</p>
+     * <p>The time filter list.</p>
      */
     @NameInMap("TimeFilter")
     public java.util.List<TimeFilter> timeFilter;

@@ -104,8 +104,7 @@ public class GetReportResp extends TeaModel {
     public String skippedListPrefix;
 
     /**
-     * <p>The state of the migration report.\
-     * Valid values: Running, NotExist, Finished, and Failed.</p>
+     * <p>The state of the migration report.<br>Valid values: Running, NotExist, Finished, and Failed.</p>
      * 
      * <strong>example:</strong>
      * <p>Running</p>

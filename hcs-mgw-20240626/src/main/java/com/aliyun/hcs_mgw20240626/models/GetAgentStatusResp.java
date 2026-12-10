@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class GetAgentStatusResp extends TeaModel {
     /**
+     * <p>The internal IP address of the user agent.</p>
+     * 
      * <strong>example:</strong>
      * <p>192.168.0.2</p>
      */
@@ -12,6 +14,8 @@ public class GetAgentStatusResp extends TeaModel {
     public String agentIP;
 
     /**
+     * <p>The user agent version.</p>
+     * 
      * <strong>example:</strong>
      * <p>1.5.0</p>
      */
@@ -19,8 +23,12 @@ public class GetAgentStatusResp extends TeaModel {
     public String agentVersion;
 
     /**
-     * <p>The agent state.\
-     * Valid values: OK, Disconnected, and NoResponse.</p>
+     * <p>The agent status. Valid values:</p>
+     * <ul>
+     * <li>OK: Normal.</li>
+     * <li>Disconnected: The agent is disconnected.</li>
+     * <li>NoResponse: The agent does not respond.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>OK</p>

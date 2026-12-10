@@ -5,7 +5,12 @@ import com.aliyun.tea.*;
 
 public class Audit extends TeaModel {
     /**
-     * <p>Specifies whether to push migration logs to Simple Log Service (SLS). To push migration logs to SLS, you must create the AliyunOSSImportSlsAuditRole role and grant the required permissions to the role. Valid values: off, basic, and detail. off: does not push migration logs. basic: pushes only migration failure logs. detail: pushes migration success logs and migration failure logs.</p>
+     * <p>The log delivery. To deliver migration logs to Simple Log Service (SLS), you must create the AliyunOSSImportSlsAuditRole role and grant permissions to the role. Valid values:</p>
+     * <ul>
+     * <li>off: Logs are not delivered.</li>
+     * <li>basic: Only file migration failure logs are delivered.</li>
+     * <li>detail: Both file migration success and failure logs are delivered.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>off</p>

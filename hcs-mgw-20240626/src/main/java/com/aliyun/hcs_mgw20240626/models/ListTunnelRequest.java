@@ -5,22 +5,19 @@ import com.aliyun.tea.*;
 
 public class ListTunnelRequest extends TeaModel {
     /**
-     * <p>Specifies the number of tunnels to be returned.\
-     * Valid values: 0 - 1000.\
-     * Default value: 1000.</p>
+     * <p>Specifies the number of tunnels to return.<br>Valid values: 1 to 1000.<br>Default value: 1000.</p>
      * 
      * <strong>example:</strong>
-     * <p>2</p>
+     * <p>100</p>
      */
     @NameInMap("count")
     public Integer count;
 
     /**
-     * <p>The marker after which tunnels are listed.\
-     * By default, this parameter is left empty.</p>
+     * <p>The marker after which tunnels are listed.<br>Default value: none.</p>
      * 
      * <strong>example:</strong>
-     * <p>1</p>
+     * <p>test_marker</p>
      */
     @NameInMap("marker")
     public String marker;

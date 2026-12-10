@@ -14,7 +14,7 @@ public class ListJobRequest extends TeaModel {
     public Boolean all;
 
     /**
-     * <p>Specifies the number of migration tasks to return.<br>Valid values: 1 to 1000.<br>Default value: 1000.</p>
+     * <p>Specifies the number of migration tasks to return.<br>Valid values: greater than 0 and less than or equal to 1000.<br>Default value: 1000.</p>
      * 
      * <strong>example:</strong>
      * <p>1000</p>
@@ -23,7 +23,7 @@ public class ListJobRequest extends TeaModel {
     public Integer count;
 
     /**
-     * <p>Specifies the marker after which migration tasks are listed.<br>Default value: None.</p>
+     * <p>Specifies the marker after which to list migration tasks.<br>Default value: None.</p>
      * 
      * <strong>example:</strong>
      * <p>test_marker</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class KeyFilterItem extends TeaModel {
     /**
-     * <p>The regular expressions.</p>
+     * <p>The list of regular expressions.</p>
      */
     @NameInMap("Regex")
     public java.util.List<String> regex;

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AddressDetail extends TeaModel {
     /**
-     * <p>The AccessKey ID used to access the bucket.</p>
+     * <p>The AccessKey ID of the storage space.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class AddressDetail extends TeaModel {
     public String accessId;
 
     /**
-     * <p>The AccessKey Secret used to access the bucket.</p>
+     * <p>The AccessKey secret of the storage space.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,20 +25,22 @@ public class AddressDetail extends TeaModel {
     public String accessSecret;
 
     /**
-     * <p>The address type. Valid values:</p>
-     * <p>Object storage: <code>oss</code>, <code>s3</code>, <code>qiniu</code>, <code>cos</code>, <code>bos</code>, <code>obs</code>, <code>ks3</code>, <code>ucloud</code>, <code>upyun</code>, <code>azure</code>, <code>gcp</code>, and <code>tos</code>.</p>
-     * <p>File storage: <code>local</code>, <code>obsfs</code>, and <code>ftp</code>.</p>
-     * <p>Inventory: <code>inv</code>.</p>
+     * <p>The data address type. Valid values:</p>
+     * <ul>
+     * <li>Object storage: oss, s3, qiniu, cos, bos, obs, ks3, ucloud, upyun, azure, gcp, and tos</li>
+     * <li>File storage: local, obsfs, and ftp</li>
+     * <li>Inventory: inv</li>
+     * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>ossinv</p>
+     * <p>oss</p>
      */
     @NameInMap("AddressType")
     public String addressType;
 
     /**
-     * <p>A list of agents required to access data over a leased line or a VPN connection.</p>
+     * <p>The associated agent. To access data through Express Connect circuits or VPNs, you must associate an agent.</p>
      * 
      * <strong>example:</strong>
      * <p>agent1,agent2</p>
@@ -47,7 +49,7 @@ public class AddressDetail extends TeaModel {
     public String agentList;
 
     /**
-     * <p>The name of the bucket.</p>
+     * <p>The storage space.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -57,7 +59,7 @@ public class AddressDetail extends TeaModel {
     public String bucket;
 
     /**
-     * <p>Specifies the underlying storage type, such as <code>oss</code>, <code>s3</code>, or <code>obs</code>, when <code>AddressType</code> is <code>inv</code>.</p>
+     * <p>The data type used for general inventory. When AddressType is set to inv, DataType specifies the actual storage type. Valid values: oss, s3, and obs.</p>
      * 
      * <strong>example:</strong>
      * <p>oss</p>
@@ -66,7 +68,7 @@ public class AddressDetail extends TeaModel {
     public String dataType;
 
     /**
-     * <p>The domain of the bucket.</p>
+     * <p>The domain name of the storage space.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -79,7 +81,7 @@ public class AddressDetail extends TeaModel {
     public HdfsAuthConfig hdfsAuthConfig;
 
     /**
-     * <p>The AccessKey ID used to access the inventory bucket.</p>
+     * <p>The AccessKey ID of the inventory storage space.</p>
      * 
      * <strong>example:</strong>
      * <p>test_inv_access_id</p>
@@ -88,7 +90,7 @@ public class AddressDetail extends TeaModel {
     public String invAccessId;
 
     /**
-     * <p>The AccessKey Secret used to access the inventory bucket.</p>
+     * <p>The AccessKey secret of the inventory storage space.</p>
      * 
      * <strong>example:</strong>
      * <p>test_inv_secret_key</p>
@@ -97,7 +99,7 @@ public class AddressDetail extends TeaModel {
     public String invAccessSecret;
 
     /**
-     * <p>The name of the inventory bucket.</p>
+     * <p>The inventory storage space.</p>
      * 
      * <strong>example:</strong>
      * <p>test_inv_bucket</p>
@@ -106,7 +108,7 @@ public class AddressDetail extends TeaModel {
     public String invBucket;
 
     /**
-     * <p>The domain of the inventory bucket.</p>
+     * <p>The domain name of the inventory storage space.</p>
      * 
      * <strong>example:</strong>
      * <p>test_inv_domain</p>
@@ -115,8 +117,7 @@ public class AddressDetail extends TeaModel {
     public String invDomain;
 
     /**
-     * <p>The type of the inventory bucket.<br>
-     * Valid values: <code>oss</code> and <code>s3</code>.<br></p>
+     * <p>The type of the inventory storage space. Valid values: oss and s3.</p>
      * 
      * <strong>example:</strong>
      * <p>oss</p>
@@ -125,7 +126,7 @@ public class AddressDetail extends TeaModel {
     public String invLocation;
 
     /**
-     * <p>The path to the manifest file, which lists the objects and their format.</p>
+     * <p>The inventory manifest file. Specifies the inventory list and format.</p>
      * 
      * <strong>example:</strong>
      * <p>manifest.json</p>
@@ -134,16 +135,16 @@ public class AddressDetail extends TeaModel {
     public String invPath;
 
     /**
-     * <p>The region of the inventory bucket. This parameter is required for OSS inventory buckets and eliminates the need to specify a domain. Use the OSS-specific region ID format.</p>
+     * <p>The region of the inventory storage space. If the inventory storage space is OSS, you must specify the region of the inventory storage space by using the OSS-specific region ID format, and you do not need to specify the domain name of the inventory storage space.</p>
      * 
      * <strong>example:</strong>
-     * <p>test_inv_region_id</p>
+     * <p>oss-cn-hangzhou</p>
      */
     @NameInMap("InvRegionId")
     public String invRegionId;
 
     /**
-     * <p>The authorization role for the inventory bucket. If the inventory bucket is an OSS bucket, you can use this role to grant access instead of an AccessKey.</p>
+     * <p>The authorized role of the inventory storage space. If the inventory storage space is OSS, you can specify an authorized role instead of specifying the AccessKey pair of the inventory storage space.</p>
      * 
      * <strong>example:</strong>
      * <p>test_inv_role</p>
@@ -152,7 +153,7 @@ public class AddressDetail extends TeaModel {
     public String invRole;
 
     /**
-     * <p>The object prefix in the bucket.</p>
+     * <p>The prefix of the storage space.</p>
      * 
      * <strong>example:</strong>
      * <p>test_prefix</p>
@@ -161,16 +162,22 @@ public class AddressDetail extends TeaModel {
     public String prefix;
 
     /**
-     * <p>The region of the bucket. This parameter is required for OSS buckets and eliminates the need to specify a domain. Use the OSS-specific region ID format.</p>
+     * <p>The MSMQ configuration. The source data address for creating a synchronization node must have this configuration.</p>
+     */
+    @NameInMap("QueueConfig")
+    public QueueConfig queueConfig;
+
+    /**
+     * <p>The region of the storage space. If the storage space is OSS, you must specify the region of the storage space by using the OSS-specific region ID format, and you do not need to specify the domain name of the storage space.</p>
      * 
      * <strong>example:</strong>
-     * <p>test_region_id</p>
+     * <p>oss-cn-hangzhou</p>
      */
     @NameInMap("RegionId")
     public String regionId;
 
     /**
-     * <p>The authorization role. If the bucket is an OSS bucket, you can use this role to grant access instead of an AccessKey.</p>
+     * <p>The authorized role. If the storage space is OSS, you can specify an authorized role instead of specifying the AccessKey pair of the storage space.</p>
      * 
      * <strong>example:</strong>
      * <p>test_role</p>
@@ -317,6 +324,14 @@ public class AddressDetail extends TeaModel {
     }
     public String getPrefix() {
         return this.prefix;
+    }
+
+    public AddressDetail setQueueConfig(QueueConfig queueConfig) {
+        this.queueConfig = queueConfig;
+        return this;
+    }
+    public QueueConfig getQueueConfig() {
+        return this.queueConfig;
     }
 
     public AddressDetail setRegionId(String regionId) {

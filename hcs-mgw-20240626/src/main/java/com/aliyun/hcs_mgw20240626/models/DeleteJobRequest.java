@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteJobRequest extends TeaModel {
     /**
-     * <p>Specifies whether to force delete the subtask. If the task has subtasks and you set this parameter to true, the task and its subtasks are forcibly deleted. If this parameter is set to false, the task and its subtasks fail to be deleted.</p>
+     * <p>Specifies whether to force delete child nodes. If the node has child nodes and you set this parameter to true, the node and its child nodes are force deleted. If you set this parameter to false, the deletion failed.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

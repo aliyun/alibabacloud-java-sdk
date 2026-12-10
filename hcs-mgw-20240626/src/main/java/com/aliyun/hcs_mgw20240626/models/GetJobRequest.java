@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetJobRequest extends TeaModel {
     /**
-     * <p>Specifies whether to retrieve the task by task ID.</p>
+     * <p>Specifies whether to retrieve the job by job ID.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>

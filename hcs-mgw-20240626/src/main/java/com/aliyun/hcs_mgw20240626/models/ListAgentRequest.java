@@ -5,9 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAgentRequest extends TeaModel {
     /**
-     * <p>Specifies the number of agents to be returned.\
-     * Valid values: 0 - 1000.\
-     * Default value: 1000.</p>
+     * <p>Specifies the number of agents to return.<br>Valid values: greater than 0 and less than or equal to 1000.<br>Default value: 1000.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -16,8 +14,7 @@ public class ListAgentRequest extends TeaModel {
     public Integer count;
 
     /**
-     * <p>The marker after which the agents are listed.\
-     * By default, this parameter is left empty.</p>
+     * <p>Specifies the marker after which to list agents.<br>Default value: None.</p>
      * 
      * <strong>example:</strong>
      * <p>test_agent</p>

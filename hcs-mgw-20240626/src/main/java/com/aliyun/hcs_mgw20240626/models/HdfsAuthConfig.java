@@ -5,13 +5,19 @@ import com.aliyun.tea.*;
 
 public class HdfsAuthConfig extends TeaModel {
     /**
-     * <p>The authentication type for HDFS.</p>
+     * <p>The HDFS authentication type.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>simple</p>
      */
     @NameInMap("AuthType")
     public String authType;
 
     /**
-     * <p>The username for HDFS authentication.</p>
+     * <p>The HDFS username.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>hdfs</p>
      */
     @NameInMap("UserName")
     public String userName;

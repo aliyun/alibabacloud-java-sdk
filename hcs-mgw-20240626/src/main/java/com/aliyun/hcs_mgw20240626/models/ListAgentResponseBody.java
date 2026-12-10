@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAgentResponseBody extends TeaModel {
     /**
-     * <p>The details of the agents.</p>
+     * <p>The details of the agent list.</p>
      */
     @NameInMap("ImportAgentList")
     public ListAgentResp importAgentList;

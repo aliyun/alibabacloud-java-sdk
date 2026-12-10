@@ -20,7 +20,7 @@ public class CreateJobInfo extends TeaModel {
     public Audit audit;
 
     /**
-     * <p>Specifies whether to transform the target of a symbolic link. When migrating data from OSS to a local server, from a local server to OSS, or between two local servers, set this parameter to \<code>true\\</code> to ensure that symbolic links can be accessed after migration.</p>
+     * <p>Specifies whether to convert the symbolic link target. When the source and destination data addresses are OSS to local, local to OSS, or local to local, you can specify this parameter to convert the symbolic link target so that the migrated symbolic links can be accessed normally.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -38,7 +38,7 @@ public class CreateJobInfo extends TeaModel {
     public Boolean createReport;
 
     /**
-     * <p>The name of the destination data address.</p>
+     * <p>The destination data address name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -48,7 +48,13 @@ public class CreateJobInfo extends TeaModel {
     public String destAddress;
 
     /**
-     * <p>Specifies whether to migrate multiple object versions. Multi-version migration is not supported.</p>
+     * <p>Specifies whether the task is an incremental synchronization task. Set this parameter to true for synchronization tasks. If this is an incremental task, the source data address must have QueueConfig configured. Default value: false.</p>
+     */
+    @NameInMap("EnableIncrement")
+    public Boolean enableIncrement;
+
+    /**
+     * <p>Specifies whether to migrate multiple versions. Multi-version migration is not supported.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -63,14 +69,13 @@ public class CreateJobInfo extends TeaModel {
     public FilterRule filterRule;
 
     /**
-     * <p>The task throttling settings.</p>
+     * <p>The task throttling.</p>
      */
     @NameInMap("ImportQos")
     public ImportQos importQos;
 
     /**
-     * <p>The task name.<br>
-     * The name must be 3 to 63 characters in length and can contain lowercase letters, digits, hyphens (-), and underscores (<em>). The name is case-sensitive and must be UTF-8 encoded. It cannot start with a hyphen (-) or an underscore (</em>). This parameter cannot be empty.<br></p>
+     * <p>The task name. Valid values: lowercase letters, digits, and special characters such as hyphens (-) and underscores (<em>). The name must be 3 to 63 characters in length, case-sensitive, and UTF-8 encoded. It cannot start with a hyphen (-) or an underscore (</em>), and cannot be empty.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -80,8 +85,11 @@ public class CreateJobInfo extends TeaModel {
     public String name;
 
     /**
-     * <p>The file overwrite mode.<br>
-     * Valid values: \<code>never\\</code> and \<code>always\\</code>. \<code>never\\</code>: Does not overwrite existing files. \<code>always\\</code>: Overwrites existing files.<br></p>
+     * <p>The file overwrite mode. Valid values:</p>
+     * <ul>
+     * <li>never: Do not overwrite.</li>
+     * <li>always: Overwrite.</li>
+     * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -91,7 +99,7 @@ public class CreateJobInfo extends TeaModel {
     public String overwriteMode;
 
     /**
-     * <p>The parent task ID. Specify this ID when you create a subtask to retry failed file transfers.</p>
+     * <p>The parent task ID. You can specify the parent task ID when you create a subtask to retry failed files.</p>
      * 
      * <strong>example:</strong>
      * <p>6af62558-970d-4f44-8663-4e297170fd6a</p>
@@ -106,7 +114,7 @@ public class CreateJobInfo extends TeaModel {
     public ScheduleRule scheduleRule;
 
     /**
-     * <p>The name of the source data address.</p>
+     * <p>The source data address name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -116,8 +124,7 @@ public class CreateJobInfo extends TeaModel {
     public String srcAddress;
 
     /**
-     * <p>The tags, in key-value format.<br>
-     * Allowed characters include uppercase and lowercase letters, digits, hyphens (-), and underscores (_). The maximum length is 1024 characters.<br></p>
+     * <p>The tags in key-value format. Allowed characters: uppercase and lowercase letters, digits, and special characters such as hyphens (-), underscores (_), and commas (,). Maximum length: 1,024 characters.</p>
      * 
      * <strong>example:</strong>
      * <p>K1:V1,K2:V2</p>
@@ -126,7 +133,7 @@ public class CreateJobInfo extends TeaModel {
     public String tags;
 
     /**
-     * <p>Specifies the StorageClass for destination files. The destination address can only be OSS. Valid values: Standard, IA, Archive, ColdArchive, DeepColdArchive.</p>
+     * <p>The storage class of the destination file. The destination address must be OSS. Valid values: Standard, IA, Archive, ColdArchive, and DeepColdArchive.</p>
      * 
      * <strong>example:</strong>
      * <p>Standard</p>
@@ -135,16 +142,14 @@ public class CreateJobInfo extends TeaModel {
     public String targetStorageClass;
 
     /**
-     * <p>The file transfer mode.<br>
-     * Valid values: \<code>all\\</code> (full transfer) and \<code>lastmodified\\</code> (incremental transfer).<br>
-     * \<code>OverwriteMode\\</code> and \<code>TransferMode\\</code> are used together:<br><br></p>
+     * <p>The file transfer mode. Valid values:</p>
      * <ul>
-     * <li><p>\<code>always\\</code> and \<code>all\\</code>: Forces a full overwrite.</p>
-     * </li>
-     * <li><p>\<code>always\\</code> and \<code>lastmodified\\</code>: Overwrites files based on their last modified time.</p>
-     * </li>
-     * <li><p>\<code>never\\</code> and an empty value for \<code>TransferMode\\</code>: Does not overwrite files with the same name.</p>
-     * </li>
+     * <li>all: Full transfer.</li>
+     * <li>lastmodified: Incremental transfer.
+     * You can combine OverwriteMode and TransferMode as follows:</li>
+     * <li>always and all: Force overwrite.</li>
+     * <li>always and lastmodified: Overwrite based on the last modified time of the file.</li>
+     * <li>never and empty value: Do not overwrite files with the same name.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -155,7 +160,7 @@ public class CreateJobInfo extends TeaModel {
     public String transferMode;
 
     /**
-     * <p>Specifies whether to preserve the lastModifyTime. Default value: true.</p>
+     * <p>Specifies whether to retain the last modified time. Default value: true.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -164,7 +169,7 @@ public class CreateJobInfo extends TeaModel {
     public Boolean withLastModifyTime;
 
     /**
-     * <p>Specifies whether to migrate the StorageClass property. This is allowed only for OSS-to-OSS migration.</p>
+     * <p>Specifies whether to migrate the storage class property. This is only allowed for OSS-to-OSS migration.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -215,6 +220,14 @@ public class CreateJobInfo extends TeaModel {
     }
     public String getDestAddress() {
         return this.destAddress;
+    }
+
+    public CreateJobInfo setEnableIncrement(Boolean enableIncrement) {
+        this.enableIncrement = enableIncrement;
+        return this;
+    }
+    public Boolean getEnableIncrement() {
+        return this.enableIncrement;
     }
 
     public CreateJobInfo setEnableMultiVersioning(Boolean enableMultiVersioning) {

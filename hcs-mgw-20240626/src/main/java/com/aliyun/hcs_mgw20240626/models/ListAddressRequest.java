@@ -5,9 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAddressRequest extends TeaModel {
     /**
-     * <p>Specifies the number of migration addresses to be returned.<br>
-     * Valid values: 0 - 1000 (excluding 0).<br>
-     * Default value: 1000.</p>
+     * <p>Specifies the number of migration addresses to return.<br>Valid values: greater than 0 and less than or equal to 1000.<br>Default value: 1000.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -16,8 +14,7 @@ public class ListAddressRequest extends TeaModel {
     public Integer count;
 
     /**
-     * <p>The marker after which the migration addresses are listed.<br>
-     * By default, this parameter is left empty.</p>
+     * <p>Specifies the marker after which migration addresses are listed.<br>Default value: none.</p>
      * 
      * <strong>example:</strong>
      * <p>test_marker</p>

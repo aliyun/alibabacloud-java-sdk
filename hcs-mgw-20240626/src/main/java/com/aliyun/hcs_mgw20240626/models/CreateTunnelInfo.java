@@ -5,8 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateTunnelInfo extends TeaModel {
     /**
-     * <p>The tags in the key:value format.\
-     * The value can contain letters, digits, hyphens (-), underscores (_), and commas (,). The value can be up to 1,024 characters in length.</p>
+     * <p>The tags in the key:value format.<br>The value can contain letters, digits, hyphens (-), underscores (_), and commas (,). The value can be up to 1,024 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>a:a</p>

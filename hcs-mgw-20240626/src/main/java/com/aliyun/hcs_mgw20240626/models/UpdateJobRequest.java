@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateJobRequest extends TeaModel {
     /**
-     * <p>The details for updating the task.</p>
+     * <p>The details of the task to update.</p>
      */
     @NameInMap("ImportJob")
     public UpdateJobInfo importJob;

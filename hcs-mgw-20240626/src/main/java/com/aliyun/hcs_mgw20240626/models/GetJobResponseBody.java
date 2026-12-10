@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetJobResponseBody extends TeaModel {
     /**
-     * <p>The task details.</p>
+     * <p>The details of the migration job.</p>
      */
     @NameInMap("ImportJob")
     public GetJobResp importJob;

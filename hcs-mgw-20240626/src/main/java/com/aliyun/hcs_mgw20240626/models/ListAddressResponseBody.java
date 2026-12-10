@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAddressResponseBody extends TeaModel {
     /**
-     * <p>The details of migration addresses.</p>
+     * <p>The details of the address list.</p>
      */
     @NameInMap("ImportAddressList")
     public ListAddressResp importAddressList;

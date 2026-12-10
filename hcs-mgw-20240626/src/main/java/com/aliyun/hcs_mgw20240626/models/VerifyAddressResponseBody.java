@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class VerifyAddressResponseBody extends TeaModel {
     /**
-     * <p>The details for verifying the data address.</p>
+     * <p>The details of the data address verification.</p>
      */
     @NameInMap("VerifyAddressResponse")
     public VerifyAddressResp verifyAddressResponse;

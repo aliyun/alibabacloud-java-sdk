@@ -60,7 +60,7 @@ public class JobHistory extends TeaModel {
 
     /**
      * <p>The data listing status.<br>
-     * Valid values: \<code>Listing\\</code> (Listing in progress) and \<code>Finished\\</code> (Listing complete).<br><br></p>
+     * Valid values: `Listing` (Listing in progress) and `Finished` (Listing complete).<br><br></p>
      * 
      * <strong>example:</strong>
      * <p>Listing</p>
@@ -88,7 +88,7 @@ public class JobHistory extends TeaModel {
 
     /**
      * <p>The operator.<br>
-     * Valid values: \<code>user\\</code> and \<code>system\\</code>.<br><br></p>
+     * Valid values: `user` and `system`.<br><br></p>
      * 
      * <strong>example:</strong>
      * <p>user</p>
@@ -107,7 +107,7 @@ public class JobHistory extends TeaModel {
 
     /**
      * <p>The running status.<br>
-     * Valid values: \<code>Normal\\</code> (Normal) and \<code>Interrupt\\</code> (Abnormal interruption).<br><br></p>
+     * Valid values: `Normal` (Normal) and `Interrupt` (Abnormal interruption).<br><br></p>
      * 
      * <strong>example:</strong>
      * <p>Normal</p>

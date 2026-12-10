@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListTunnelResponseBody extends TeaModel {
     /**
-     * <p>The details of the tunnels.</p>
+     * <p>The details of the tunnel list.</p>
      */
     @NameInMap("ImportTunnelList")
     public ListTunnelResp importTunnelList;

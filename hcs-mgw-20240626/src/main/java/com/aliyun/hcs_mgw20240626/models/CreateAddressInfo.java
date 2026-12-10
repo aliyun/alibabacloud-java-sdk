@@ -12,8 +12,7 @@ public class CreateAddressInfo extends TeaModel {
     public AddressDetail addressDetail;
 
     /**
-     * <p>The name of the data address.\
-     * The name can contain lowercase letters, digits, hyphens (-), and underscores (<em>). The name must be 3 to 63 characters in length. The name is case-sensitive and encoded in UTF-8. The name cannot start with a hyphen (-) or an underscore (</em>). You must specify a name.</p>
+     * <p>The name of the data address.<br>The name can contain lowercase letters, digits, hyphens (-), and underscores (<em>). The name must be 3 to 63 characters in length. The name is case-sensitive and encoded in UTF-8. The name cannot start with a hyphen (-) or an underscore (</em>). You must specify a name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -23,8 +22,7 @@ public class CreateAddressInfo extends TeaModel {
     public String name;
 
     /**
-     * <p>The tags in the key:value format.\
-     * The value can contain letters, digits, hyphens (-), underscores (_), and commas (,). The value can be up to 1,024 characters in length.</p>
+     * <p>The tags in the key:value format.<br>The value can contain letters, digits, hyphens (-), underscores (_), and commas (,). The value can be up to 1,024 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>K1:V1,K2:V2</p>

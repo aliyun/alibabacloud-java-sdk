@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListJobHistoryResponseBody extends TeaModel {
     /**
-     * <p>The list of task run history entries.</p>
+     * <p>The list of task history records.</p>
      */
     @NameInMap("JobHistoryList")
     public ListJobHistoryResp jobHistoryList;

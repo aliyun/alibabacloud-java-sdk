@@ -22,18 +22,24 @@ public class Client extends com.aliyun.teaopenapi.Client {
             new TeaPair("cn-hongkong", "cn-hongkong.mgw.aliyuncs.com"),
             new TeaPair("ap-northeast-1", "ap-northeast-1.mgw.aliyuncs.com"),
             new TeaPair("ap-southeast-1", "ap-southeast-1.mgw.aliyuncs.com"),
+            new TeaPair("ap-southeast-5", "ap-southeast-5.mgw.aliyuncs.com"),
+            new TeaPair("cn-zhangjiakou", "cn-zhangjiakou.mgw.aliyuncs.com"),
+            new TeaPair("cn-guangzhou", "cn-guangzhou.mgw.aliyuncs.com"),
+            new TeaPair("us-southeast-1", "us-southeast-1.mgw.aliyuncs.com"),
+            new TeaPair("sa-east-1", "sa-east-1.mgw.aliyuncs.com"),
+            new TeaPair("us-west-1", "us-west-1.mgw.aliyuncs.com"),
             new TeaPair("eu-central-1", "eu-central-1.mgw.aliyuncs.com"),
             new TeaPair("us-east-1", "us-east-1.mgw.aliyuncs.com"),
-            new TeaPair("us-west-1", "us-west-1.mgw.aliyuncs.com")
+            new TeaPair("me-east-1", "me-east-1.mgw.aliyuncs.com")
         );
     }
 
 
     /**
      * <b>description</b> :
-     * <p>  To create a data address, you must have the permission on mgw:CreateImportAddress.</p>
      * <ul>
-     * <li>If you want to use an agent to migrate data, you must create an agent first and then associate the agent with a data address when you create the data address.</li>
+     * <li>To create a data address, you must have the mgw:CreateImportAddress permission.</li>
+     * <li>If you use an agent to migrate data, you must first create the agent and associate it when creating the data address.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -74,9 +80,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  To create a data address, you must have the permission on mgw:CreateImportAddress.</p>
      * <ul>
-     * <li>If you want to use an agent to migrate data, you must create an agent first and then associate the agent with a data address when you create the data address.</li>
+     * <li>To create a data address, you must have the mgw:CreateImportAddress permission.</li>
+     * <li>If you use an agent to migrate data, you must first create the agent and associate it when creating the data address.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -157,14 +163,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  To create a migration task, you must have the permission on mgw:CreateImportJob.</p>
      * <ul>
-     * <li>Before you create a migration task, you must create data addresses.</li>
-     * <li>A migration task can run multiple rounds. Each round has an execution ID.</li>
+     * <li>To create a migration job, you must have the mgw:CreateImportJob permission.</li>
+     * <li>Before creating a migration job, you must create a data address.</li>
+     * <li>A migration job can run in multiple rounds, and each round has an execution ID.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a migration task.</p>
+     * <p>Creates a migration job.</p>
      * 
      * @param request CreateJobRequest
      * @param headers map
@@ -201,14 +207,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  To create a migration task, you must have the permission on mgw:CreateImportJob.</p>
      * <ul>
-     * <li>Before you create a migration task, you must create data addresses.</li>
-     * <li>A migration task can run multiple rounds. Each round has an execution ID.</li>
+     * <li>To create a migration job, you must have the mgw:CreateImportJob permission.</li>
+     * <li>Before creating a migration job, you must create a data address.</li>
+     * <li>A migration job can run in multiple rounds, and each round has an execution ID.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a migration task.</p>
+     * <p>Creates a migration job.</p>
      * 
      * @param request CreateJobRequest
      * @return CreateJobResponse
@@ -347,7 +353,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  To delete a data address, you must have the permission on mgw:DeleteImportAddress.</p>
+     * <ul>
+     * <li>To delete a data address, you must have the mgw:DeleteImportAddress permission.</li>
+     * </ul>
      * 
      * <b>summary</b> : 
      * <p>Deletes a data address.</p>
@@ -379,7 +387,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  To delete a data address, you must have the permission on mgw:DeleteImportAddress.</p>
+     * <ul>
+     * <li>To delete a data address, you must have the mgw:DeleteImportAddress permission.</li>
+     * </ul>
      * 
      * <b>summary</b> : 
      * <p>Deletes a data address.</p>
@@ -439,9 +449,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  To delete a migration task, you must have the permission on mgw:DeleteImportJob.</p>
      * <ul>
-     * <li>The operation to delete a migration task is asynchronous. The migration task remains in the Deleting state until it is deleted.</li>
+     * <li>To delete a migration task, you must have the mgw:DeleteImportJob permission.</li>
+     * <li>The deletion of a migration task is asynchronous. The task status is first set to Deleting.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -482,9 +492,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  To delete a migration task, you must have the permission on mgw:DeleteImportJob.</p>
      * <ul>
-     * <li>The operation to delete a migration task is asynchronous. The migration task remains in the Deleting state until it is deleted.</li>
+     * <li>To delete a migration task, you must have the mgw:DeleteImportJob permission.</li>
+     * <li>The deletion of a migration task is asynchronous. The task status is first set to Deleting.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -548,11 +558,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>To query the information about a data address, you must have the permission on mgw:GetImportAddress.</li>
+     * <li>To retrieve a data address, you must have the mgw:GetImportAddress permission.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Obtains the details of a data address.</p>
+     * <p>Retrieves the details of a data address.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -582,11 +592,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>To query the information about a data address, you must have the permission on mgw:GetImportAddress.</li>
+     * <li>To retrieve a data address, you must have the mgw:GetImportAddress permission.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Obtains the details of a data address.</p>
+     * <p>Retrieves the details of a data address.</p>
      * @return GetAddressResponse
      */
     public GetAddressResponse getAddress(String userid, String addressName) throws Exception {
@@ -690,11 +700,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>To retrieve a migration task, you must have the mgw:GetImportJob permission.</li>
+     * <li>To retrieve a migration job, you must have the mgw:GetImportJob permission.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the details of a migration task.</p>
+     * <p>Retrieves the details of a migration job.</p>
      * 
      * @param request GetJobRequest
      * @param headers map
@@ -732,11 +742,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>To retrieve a migration task, you must have the mgw:GetImportJob permission.</li>
+     * <li>To retrieve a migration job, you must have the mgw:GetImportJob permission.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the details of a migration task.</p>
+     * <p>Retrieves the details of a migration job.</p>
      * 
      * @param request GetJobRequest
      * @return GetJobResponse
@@ -751,11 +761,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>To retrieve task retry information, you must have the mgw:GetImportJobResult permission.</li>
-     * <li>If a task has failed files, the migration service generates a list of these failed files. Call this operation to retrieve the details of the list. You can then create a new data address and a subtask to remigrate the failed files.</li>
+     * <li>When a task has failed files, the migration service generates a list of failed files. Call this operation to obtain the details of the list. You can then create a new data address and a subtask based on the details. This way, you can migrate these failed files again.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the retry information for failed files in a migration task.</p>
+     * <p>Queries the retry information for failed files in a migration task.</p>
      * 
      * @param request GetJobResultRequest
      * @param headers map
@@ -794,11 +804,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>To retrieve task retry information, you must have the mgw:GetImportJobResult permission.</li>
-     * <li>If a task has failed files, the migration service generates a list of these failed files. Call this operation to retrieve the details of the list. You can then create a new data address and a subtask to remigrate the failed files.</li>
+     * <li>When a task has failed files, the migration service generates a list of failed files. Call this operation to obtain the details of the list. You can then create a new data address and a subtask based on the details. This way, you can migrate these failed files again.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the retry information for failed files in a migration task.</p>
+     * <p>Queries the retry information for failed files in a migration task.</p>
      * 
      * @param request GetJobResultRequest
      * @return GetJobResultResponse
@@ -924,11 +934,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>To query a list of data addresses, you must have the permission on mgw:ListImportAddress.</li>
+     * <li>To list data addresses, you must have the mgw:ListImportAddress permission.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Lists the data addresses created by a user in the specific region.</p>
+     * <p>Lists the data addresses of the user in the region.</p>
      * 
      * @param request ListAddressRequest
      * @param headers map
@@ -970,11 +980,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>To query a list of data addresses, you must have the permission on mgw:ListImportAddress.</li>
+     * <li>To list data addresses, you must have the mgw:ListImportAddress permission.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Lists the data addresses created by a user in the specific region.</p>
+     * <p>Lists the data addresses of the user in the region.</p>
      * 
      * @param request ListAddressRequest
      * @return ListAddressResponse
@@ -987,10 +997,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  To query a list of agents, you must have the permission on mgw:ListImportAgent.</p>
+     * <ul>
+     * <li>To list agents, you must have the mgw:ListImportAgent permission.</li>
+     * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Lists the agents created by a user in the specific region.</p>
+     * <p>Lists the agents in the specified region.</p>
      * 
      * @param request ListAgentRequest
      * @param headers map
@@ -1031,10 +1043,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  To query a list of agents, you must have the permission on mgw:ListImportAgent.</p>
+     * <ul>
+     * <li>To list agents, you must have the mgw:ListImportAgent permission.</li>
+     * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Lists the agents created by a user in the specific region.</p>
+     * <p>Lists the agents in the specified region.</p>
      * 
      * @param request ListAgentRequest
      * @return ListAgentResponse
@@ -1120,12 +1134,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Call this operation to retrieve the run history of a specified migration task. A migration task can have multiple runs, each identified by a unique execution ID. The run history records status changes that occur during each execution.</li>
-     * <li>Required permission: mgw:ListImportJobHistory</li>
+     * <li>To list the task execution history, you must have the mgw:ListImportJobHistory permission.</li>
+     * <li>A migration task can be executed in multiple rounds. Each round has a unique execution ID.</li>
+     * <li>The task execution history records the status changes of the task.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Lists the run history of a migration task.</p>
+     * <p>Lists the execution history of migration tasks.</p>
      * 
      * @param request ListJobHistoryRequest
      * @param headers map
@@ -1171,12 +1186,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Call this operation to retrieve the run history of a specified migration task. A migration task can have multiple runs, each identified by a unique execution ID. The run history records status changes that occur during each execution.</li>
-     * <li>Required permission: mgw:ListImportJobHistory</li>
+     * <li>To list the task execution history, you must have the mgw:ListImportJobHistory permission.</li>
+     * <li>A migration task can be executed in multiple rounds. Each round has a unique execution ID.</li>
+     * <li>The task execution history records the status changes of the task.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Lists the run history of a migration task.</p>
+     * <p>Lists the execution history of migration tasks.</p>
      * 
      * @param request ListJobHistoryRequest
      * @return ListJobHistoryResponse
@@ -1189,7 +1205,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  To query a list of tunnels, you must have the permission on mgw:ListImportTunnel.</p>
+     * <ul>
+     * <li>To list tunnels, you must have the mgw:ListImportTunnel permission.</li>
+     * </ul>
      * 
      * <b>summary</b> : 
      * <p>Lists tunnels.</p>
@@ -1233,7 +1251,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  To query a list of tunnels, you must have the permission on mgw:ListImportTunnel.</p>
+     * <ul>
+     * <li>To list tunnels, you must have the mgw:ListImportTunnel permission.</li>
+     * </ul>
      * 
      * <b>summary</b> : 
      * <p>Lists tunnels.</p>
@@ -1311,13 +1331,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  To update a migration task, you must have the permission on mgw:UpdateImportJob.</p>
      * <ul>
-     * <li>You can update only the status or throttling settings of a task in a single request.</li>
+     * <li>To update a migration task, you must have the mgw:UpdateImportJob permission.</li>
+     * <li>A single request can update either the task status or the task throttling settings, but not both.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Updates the status or throttling of a task.</p>
+     * <p>Updates a task. After creating a task, you can use this operation to start, pause, or stop the task, or adjust its throttling settings.</p>
      * 
      * @param request UpdateJobRequest
      * @param headers map
@@ -1354,13 +1374,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  To update a migration task, you must have the permission on mgw:UpdateImportJob.</p>
      * <ul>
-     * <li>You can update only the status or throttling settings of a task in a single request.</li>
+     * <li>To update a migration task, you must have the mgw:UpdateImportJob permission.</li>
+     * <li>A single request can update either the task status or the task throttling settings, but not both.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Updates the status or throttling of a task.</p>
+     * <p>Updates a task. After creating a task, you can use this operation to start, pause, or stop the task, or adjust its throttling settings.</p>
      * 
      * @param request UpdateJobRequest
      * @return UpdateJobResponse
@@ -1429,9 +1449,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  To verify a data address, you must have the permission on mgw:VerifyImportAddress.</p>
      * <ul>
-     * <li>A data address may not be available even if the data address passes the availability verification. The data migration results prevail.</li>
+     * <li>To verify a data address, you must have the mgw:VerifyImportAddress permission.</li>
+     * <li>Even if a data address is verified as available, it is not guaranteed to be available. The actual availability is subject to the migration task result.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -1464,9 +1484,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>  To verify a data address, you must have the permission on mgw:VerifyImportAddress.</p>
      * <ul>
-     * <li>A data address may not be available even if the data address passes the availability verification. The data migration results prevail.</li>
+     * <li>To verify a data address, you must have the mgw:VerifyImportAddress permission.</li>
+     * <li>Even if a data address is verified as available, it is not guaranteed to be available. The actual availability is subject to the migration task result.</li>
      * </ul>
      * 
      * <b>summary</b> : 

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateAddressRequest extends TeaModel {
     /**
-     * <p>The details for creating the data address.</p>
+     * <p>The details of the data address to be created.</p>
      */
     @NameInMap("ImportAddress")
     public CreateAddressInfo importAddress;

@@ -5,11 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetAddressResponseBody extends TeaModel {
     /**
-     * <p>The details for obtaining the data address.</p>
-     * <p>Valid values:</p>
-     * <ul>
-     * <li>1:1</li>
-     * </ul>
+     * <p>The details of the data address.</p>
      */
     @NameInMap("ImportAddress")
     public GetAddressResp importAddress;

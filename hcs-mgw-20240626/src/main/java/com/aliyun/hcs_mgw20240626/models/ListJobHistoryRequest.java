@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListJobHistoryRequest extends TeaModel {
     /**
-     * <p>The maximum number of history entries to return.<br> Valid values: 1 to 1000.<br> Default value: 1000.<br><br></p>
+     * <p>The number of migration task history records to return.<br>Valid values: 1 to 1000.<br>Default value: 1000.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -14,7 +14,7 @@ public class ListJobHistoryRequest extends TeaModel {
     public Integer count;
 
     /**
-     * <p>The pagination token. Set this parameter to the marker value returned in the previous response to retrieve the next page of results. If not specified, results are returned from the beginning.</p>
+     * <p>The marker after which the task execution history is listed.<br>Default value: none.</p>
      * 
      * <strong>example:</strong>
      * <p>test_marker</p>
@@ -23,7 +23,7 @@ public class ListJobHistoryRequest extends TeaModel {
     public String marker;
 
     /**
-     * <p>The execution ID of a specific run. Specify this parameter to retrieve the run history for only that execution.</p>
+     * <p>The execution ID of the task. If you specify an execution ID, only the execution history of the specified execution ID is listed.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
