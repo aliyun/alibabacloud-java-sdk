@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeAutoScalingHistoryRequest extends TeaModel {
     /**
-     * <p>The type of elastic scaling task to query. Currently, only <strong>SPEC</strong> is supported, which indicates querying the automatic performance scaling history.</p>
+     * <p>The elastic scaling business type to query. Only <strong>SPEC</strong> is supported, which indicates that only the history of automatic scaling for performance optimization is queried.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class DescribeAutoScalingHistoryRequest extends TeaModel {
     public String autoScalingTaskType;
 
     /**
-     * <p>The end time of the query task. Specify the value as a UNIX timestamp. Unit: milliseconds.</p>
+     * <p>The end time of the query task. The time is a UNIX timestamp in milliseconds.</p>
      * <blockquote>
      * <p>The end time must be later than the start time.</p>
      * </blockquote>
@@ -30,7 +30,7 @@ public class DescribeAutoScalingHistoryRequest extends TeaModel {
     /**
      * <p>The instance ID.</p>
      * <blockquote>
-     * <p>Currently, only ApsaraDB RDS for MySQL instances are supported.</p>
+     * <p>Only ApsaraDB RDS for MySQL instances are supported.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -41,9 +41,9 @@ public class DescribeAutoScalingHistoryRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The start time of the query task. Specify the value as a UNIX timestamp. Unit: milliseconds.</p>
+     * <p>The start time of the query task. The time is a UNIX timestamp in milliseconds.</p>
      * <blockquote>
-     * <p>The start time cannot be earlier than 45 days before the current time.</p>
+     * <p>The start time cannot be more than 45 days earlier than the current time.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

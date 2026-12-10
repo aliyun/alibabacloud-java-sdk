@@ -19,7 +19,7 @@ public class GetDasSQLLogHotDataRequest extends TeaModel {
     /**
      * <p>The node ID.</p>
      * <blockquote>
-     * <p>For PolarDB for MySQL instances, you must specify the node ID.</p>
+     * <p>For a PolarDB for MySQL instance, you must specify the node ID.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -41,7 +41,7 @@ public class GetDasSQLLogHotDataRequest extends TeaModel {
     public String DBName;
 
     /**
-     * <p>The end time of the query. The time is a UNIX timestamp in milliseconds.</p>
+     * <p>The end time of the query. The time is in the UNIX timestamp format. Unit: milliseconds.</p>
      * <blockquote>
      * <p>The end time must be later than the start time, and the interval between the start time and the end time cannot exceed 1 day.</p>
      * </blockquote>
@@ -54,13 +54,19 @@ public class GetDasSQLLogHotDataRequest extends TeaModel {
     public Long end;
 
     /**
-     * <p>The error code returned for the SQL execution. You can call the <a href="https://help.aliyun.com/document_detail/409804.html">GetAsyncErrorRequestStatByCode</a> operation to obtain the error code.</p>
+     * <p>The error code of the SQL execution. You can call the <a href="https://help.aliyun.com/document_detail/409804.html">GetAsyncErrorRequestStatByCode</a> operation to obtain the error code.</p>
      * 
      * <strong>example:</strong>
      * <p>1064</p>
      */
     @NameInMap("Fail")
     public String fail;
+
+    /**
+     * <p>The list of filter conditions that use the same criteria as DescribeSqlLogRecords. The keys are not case-sensitive. If this parameter and flat filter parameters are specified at the same time, the flat filter parameters take precedence.</p>
+     */
+    @NameInMap("Filters")
+    public java.util.List<GetDasSQLLogHotDataRequestFilters> filters;
 
     /**
      * <p>The IP address of the client.</p>
@@ -98,7 +104,7 @@ public class GetDasSQLLogHotDataRequest extends TeaModel {
     public String logicalOperator;
 
     /**
-     * <p>The maximum execution duration, in microseconds. This parameter is used to query SQL statements whose execution duration is less than the specified value.</p>
+     * <p>The maximum execution duration. Unit: microseconds. This parameter is used to query SQL statements whose execution duration is less than the specified value.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -107,7 +113,7 @@ public class GetDasSQLLogHotDataRequest extends TeaModel {
     public Long maxLatancy;
 
     /**
-     * <p>The maximum number of records per page for the paging query. Valid values: 5 to 100.</p>
+     * <p>The maximum number of records per page for the paged query. Valid values: 5 to 100.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -143,7 +149,7 @@ public class GetDasSQLLogHotDataRequest extends TeaModel {
     public Long maxSpillCnt;
 
     /**
-     * <p>The minimum execution duration, in microseconds. This parameter is used to query SQL statements whose execution duration is greater than or equal to the specified value.</p>
+     * <p>The minimum execution duration. Unit: microseconds. This parameter is used to query SQL statements whose execution duration is greater than or equal to the specified value.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -179,7 +185,7 @@ public class GetDasSQLLogHotDataRequest extends TeaModel {
     public Long minSpillCnt;
 
     /**
-     * <p>The page number for the paging query. Pages start from 1. Default value: 1.</p>
+     * <p>The page number for the paged query. Pages start from 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -190,7 +196,7 @@ public class GetDasSQLLogHotDataRequest extends TeaModel {
     /**
      * <p>The keyword.</p>
      * <blockquote>
-     * <p>Fuzzy queries are supported. You can specify a maximum of 10 keywords for a combined query. Separate multiple keywords with spaces. Example: a1 b2 c3.</p>
+     * <p>Fuzzy match is supported. You can specify a maximum of 10 keywords for a combined query. Separate multiple keywords with spaces. Example: a1 b2 c3.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -252,7 +258,7 @@ public class GetDasSQLLogHotDataRequest extends TeaModel {
     public String sqlType;
 
     /**
-     * <p>The start time of the query. The time is a UNIX timestamp in milliseconds.</p>
+     * <p>The start time of the query. The time is in the UNIX timestamp format. Unit: milliseconds.</p>
      * <blockquote>
      * <p>You can only query data generated after DAS Enterprise Edition is enabled. The start time cannot be earlier than 7 days before the current time.</p>
      * </blockquote>
@@ -265,7 +271,7 @@ public class GetDasSQLLogHotDataRequest extends TeaModel {
     public Long start;
 
     /**
-     * <p>The execution result. Enter <strong>0</strong> to query SQL statements that were successfully executed. You can also enter a specific error code to query the corresponding SQL statements.</p>
+     * <p>The execution result. Enter <strong>0</strong> to query successfully executed SQL statements. You can also enter a specific error code to query the corresponding SQL statements.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -346,6 +352,14 @@ public class GetDasSQLLogHotDataRequest extends TeaModel {
     }
     public String getFail() {
         return this.fail;
+    }
+
+    public GetDasSQLLogHotDataRequest setFilters(java.util.List<GetDasSQLLogHotDataRequestFilters> filters) {
+        this.filters = filters;
+        return this;
+    }
+    public java.util.List<GetDasSQLLogHotDataRequestFilters> getFilters() {
+        return this.filters;
     }
 
     public GetDasSQLLogHotDataRequest setHostAddress(String hostAddress) {
@@ -530,6 +544,48 @@ public class GetDasSQLLogHotDataRequest extends TeaModel {
     }
     public String getTransactionId() {
         return this.transactionId;
+    }
+
+    public static class GetDasSQLLogHotDataRequestFilters extends TeaModel {
+        /**
+         * <p>The key of the filter condition. The key is not case-sensitive. Examples: sqlType and state.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sqlType</p>
+         */
+        @NameInMap("Key")
+        public String key;
+
+        /**
+         * <p>The value of the filter condition. The value must match the corresponding key.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>select</p>
+         */
+        @NameInMap("Value")
+        public String value;
+
+        public static GetDasSQLLogHotDataRequestFilters build(java.util.Map<String, ?> map) throws Exception {
+            GetDasSQLLogHotDataRequestFilters self = new GetDasSQLLogHotDataRequestFilters();
+            return TeaModel.build(map, self);
+        }
+
+        public GetDasSQLLogHotDataRequestFilters setKey(String key) {
+            this.key = key;
+            return this;
+        }
+        public String getKey() {
+            return this.key;
+        }
+
+        public GetDasSQLLogHotDataRequestFilters setValue(String value) {
+            this.value = value;
+            return this;
+        }
+        public String getValue() {
+            return this.value;
+        }
+
     }
 
 }

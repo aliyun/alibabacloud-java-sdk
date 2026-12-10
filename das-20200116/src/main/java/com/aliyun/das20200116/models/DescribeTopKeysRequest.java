@@ -5,6 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeTopKeysRequest extends TeaModel {
     /**
+     * <p>The end time of the query. It is a UNIX timestamp in milliseconds. It must be at least 1 second later than StartTime, and the interval between it and StartTime cannot exceed 7 days.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -13,10 +14,14 @@ public class DescribeTopKeysRequest extends TeaModel {
     @NameInMap("EndTime")
     public Long endTime;
 
+    /**
+     * <p>The list of optional filter conditions. The key must be the same as the returned field name, and the value is the filter value. Keys irrelevant to the current type are ignored.</p>
+     */
     @NameInMap("Filters")
     public java.util.List<DescribeTopKeysRequestFilters> filters;
 
     /**
+     * <p>The ID of the Lindorm instance.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -26,6 +31,8 @@ public class DescribeTopKeysRequest extends TeaModel {
     public String instanceId;
 
     /**
+     * <p>The page number. Pages start from 1. Default value: 1.</p>
+     * 
      * <strong>example:</strong>
      * <p>1</p>
      */
@@ -33,6 +40,8 @@ public class DescribeTopKeysRequest extends TeaModel {
     public Integer pageNo;
 
     /**
+     * <p>The number of entries to return on each page. Default value: 10. Maximum value: 100.</p>
+     * 
      * <strong>example:</strong>
      * <p>10</p>
      */
@@ -40,6 +49,7 @@ public class DescribeTopKeysRequest extends TeaModel {
     public Integer pageSize;
 
     /**
+     * <p>The start time of the query. It is a UNIX timestamp in milliseconds. The earliest time can be traced back to 30 days before the current time.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -49,6 +59,11 @@ public class DescribeTopKeysRequest extends TeaModel {
     public Long startTime;
 
     /**
+     * <p>The detail type. Valid values:</p>
+     * <ul>
+     * <li>hotkey: hotkey details</li>
+     * <li>bigcall: big call details</li>
+     * </ul>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -120,6 +135,12 @@ public class DescribeTopKeysRequest extends TeaModel {
 
     public static class DescribeTopKeysRequestFilters extends TeaModel {
         /**
+         * <p>The filter key, which must be the same as the returned field name.</p>
+         * <ul>
+         * <li>For hotkey, exact match filtering is supported for tableName, rowKey, and operation, and integer range filtering is supported for qpsMin, qpsMax, throughputMin, throughputMax, rtMin, and rtMax.</li>
+         * <li>For bigcall, exact match filtering is supported for tableName and method, and integer range filtering is supported for blocksReadMin and blocksReadMax.</li>
+         * </ul>
+         * 
          * <strong>example:</strong>
          * <p>rowKey</p>
          */
@@ -127,6 +148,8 @@ public class DescribeTopKeysRequest extends TeaModel {
         public String key;
 
         /**
+         * <p>The filter value. Exact match filtering performs exact string matching. Range filtering requires integers, and the lower limit cannot be greater than the upper limit.</p>
+         * 
          * <strong>example:</strong>
          * <p>user:1001</p>
          */

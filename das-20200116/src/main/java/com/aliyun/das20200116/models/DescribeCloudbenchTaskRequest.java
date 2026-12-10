@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeCloudbenchTaskRequest extends TeaModel {
     /**
-     * <p>The task ID. You can call the <a href="https://help.aliyun.com/document_detail/230670.html">DescribeCloudBenchTasks</a> operation to obtain the task ID.</p>
+     * <p>The task ID. You can obtain the task ID by calling the <a href="https://help.aliyun.com/document_detail/230670.html">DescribeCloudBenchTasks</a> operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

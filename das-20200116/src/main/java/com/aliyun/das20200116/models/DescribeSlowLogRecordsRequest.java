@@ -7,8 +7,8 @@ public class DescribeSlowLogRecordsRequest extends TeaModel {
     /**
      * <p>Specifies whether to sort the results in ascending order. Default value: <strong>true</strong>.</p>
      * <ul>
-     * <li><strong>true</strong>: Sort in ascending order.</li>
-     * <li><strong>false</strong>: Sort in descending order.</li>
+     * <li><strong>true</strong>: Yes.</li>
+     * <li><strong>false</strong>: No.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,7 +18,7 @@ public class DescribeSlowLogRecordsRequest extends TeaModel {
     public Boolean asc;
 
     /**
-     * <p>The end time.</p>
+     * <p>The end time of the query. The time is a UNIX timestamp in milliseconds.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -56,39 +56,39 @@ public class DescribeSlowLogRecordsRequest extends TeaModel {
      * <ul>
      * <li><p><strong>Common to all engines</strong> </p>
      * <ul>
-     * <li>QueryTimeSeconds: query duration (seconds).</li>
-     * <li>Timestamp: timestamp.</li>
+     * <li>QueryTimeSeconds: the query duration in seconds.</li>
+     * <li>Timestamp: the timestamp.</li>
      * </ul>
      * </li>
-     * <li><p><strong>SQL-based engines (MySQL / PolarDB for MySQL / PostgreSQL / PolarDB for PostgreSQL / PolarDB for Oracle / PolarDB-X DN)</strong></p>
+     * <li><p><strong>SQL-based engines (MySQL, PolarDB for MySQL, PostgreSQL, PolarDB for PostgreSQL, PolarDB for Oracle, and PolarDB-X DN)</strong></p>
      * <ul>
-     * <li>LockTimeSeconds: lock time (seconds).</li>
-     * <li>RowsExamined: rows examined.</li>
-     * <li>RowsSent: rows returned.</li>
+     * <li>LockTimeSeconds: the lock duration in seconds.</li>
+     * <li>RowsExamined: the number of examined rows.</li>
+     * <li>RowsSent: the number of returned rows.</li>
      * </ul>
      * </li>
      * <li><p><strong>MongoDB</strong></p>
      * <ul>
-     * <li>KeysExamined: number of indexes scanned.</li>
-     * <li>DocExamined: number of documents scanned.</li>
-     * <li>ReturnNum: rows returned.</li>
+     * <li>KeysExamined: the number of scanned index entries.</li>
+     * <li>DocExamined: the number of scanned documents.</li>
+     * <li>ReturnNum: the number of returned rows.</li>
      * </ul>
      * </li>
      * <li><p><strong>SQL Server</strong></p>
      * <ul>
-     * <li>CPUTimeSeconds: CPU time.</li>
-     * <li>IOWrites: number of I/O writes.</li>
-     * <li>LastRowsCountAffected: last rows affected.</li>
-     * <li>LogicalIOReads: logical I/O reads.</li>
-     * <li>PhysicalIOReads: physical I/O reads.</li>
-     * <li>RowsCountAffected: rows affected.</li>
+     * <li>CPUTimeSeconds: the CPU time.</li>
+     * <li>IOWrites: the number of I/O writes.</li>
+     * <li>LastRowsCountAffected: the number of rows affected by the last operation.</li>
+     * <li>LogicalIOReads: the number of logical I/O reads.</li>
+     * <li>PhysicalIOReads: the number of physical I/O reads.</li>
+     * <li>RowsCountAffected: the number of affected rows.</li>
      * </ul>
      * </li>
      * <li><p><strong>PolarDB-X CN</strong></p>
      * <ul>
-     * <li>RowsSent: rows returned or updated.</li>
-     * <li>Frows: rows fetched.</li>
-     * <li>Scnt: number of physical SQL statements.</li>
+     * <li>RowsSent: the number of returned or updated rows.</li>
+     * <li>Frows: the number of fetched rows.</li>
+     * <li>Scnt: the number of physical SQL statements.</li>
      * </ul>
      * </li>
      * </ul>
@@ -100,7 +100,7 @@ public class DescribeSlowLogRecordsRequest extends TeaModel {
     public String orderBy;
 
     /**
-     * <p>The page number. Pages start from page 1.</p>
+     * <p>The page number. Pages start from 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -118,7 +118,7 @@ public class DescribeSlowLogRecordsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The start time.</p>
+     * <p>The start time of the query. The time is a UNIX timestamp in milliseconds.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -208,7 +208,7 @@ public class DescribeSlowLogRecordsRequest extends TeaModel {
         /**
          * <p>The filter parameter.</p>
          * <blockquote>
-         * <p>For more information, refer to the supplementary description.</p>
+         * <p>For more information, see the supplementary notes.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

@@ -33,7 +33,7 @@ public class GetPfsSqlSampleRequest extends TeaModel {
     /**
      * <p>The node ID.</p>
      * <blockquote>
-     * <p>For an ApsaraDB RDS for MySQL Cluster Edition instance or a PolarDB for MySQL cluster, you must specify the node ID.</p>
+     * <p>For an ApsaraDB RDS for MySQL Cluster Edition instance or a PolarDB for MySQL cluster, the node ID is required.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -43,7 +43,7 @@ public class GetPfsSqlSampleRequest extends TeaModel {
     public String nodeId;
 
     /**
-     * <p>The SQL ID.</p>
+     * <p>The SQL statement ID.</p>
      * 
      * <strong>example:</strong>
      * <p>651b56fe9418d48edb8fdf0980ec****</p>

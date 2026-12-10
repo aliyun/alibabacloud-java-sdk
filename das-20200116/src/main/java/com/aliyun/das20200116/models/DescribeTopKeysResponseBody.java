@@ -5,16 +5,23 @@ import com.aliyun.tea.*;
 
 public class DescribeTopKeysResponseBody extends TeaModel {
     /**
+     * <p>The response code.</p>
+     * 
      * <strong>example:</strong>
      * <p>200</p>
      */
     @NameInMap("Code")
     public String code;
 
+    /**
+     * <p>The TopKey detail query result, which includes the total number of entries, pagination information, and the detail list.</p>
+     */
     @NameInMap("Data")
     public DescribeTopKeysResponseBodyData data;
 
     /**
+     * <p>The response message.</p>
+     * 
      * <strong>example:</strong>
      * <p>Successful</p>
      */
@@ -22,6 +29,8 @@ public class DescribeTopKeysResponseBody extends TeaModel {
     public String message;
 
     /**
+     * <p>The request ID, which is used to troubleshoot issues.</p>
+     * 
      * <strong>example:</strong>
      * <p>A1B2C3D4-5678-9012-3456-7890ABCDEF12</p>
      */
@@ -29,6 +38,8 @@ public class DescribeTopKeysResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>Indicates whether the request is successful. The value is true if the request is successful.</p>
+     * 
      * <strong>example:</strong>
      * <p>true</p>
      */
@@ -82,6 +93,8 @@ public class DescribeTopKeysResponseBody extends TeaModel {
 
     public static class DescribeTopKeysResponseBodyDataList extends TeaModel {
         /**
+         * <p>The number of data blocks read by the big call detail.</p>
+         * 
          * <strong>example:</strong>
          * <p>4</p>
          */
@@ -89,6 +102,8 @@ public class DescribeTopKeysResponseBody extends TeaModel {
         public Long blocksRead;
 
         /**
+         * <p>The client address of the big call detail.</p>
+         * 
          * <strong>example:</strong>
          * <p>192.0.2.10:52341</p>
          */
@@ -96,6 +111,8 @@ public class DescribeTopKeysResponseBody extends TeaModel {
         public String clientAddress;
 
         /**
+         * <p>The client version of the big call detail.</p>
+         * 
          * <strong>example:</strong>
          * <p>2.7.0</p>
          */
@@ -103,6 +120,8 @@ public class DescribeTopKeysResponseBody extends TeaModel {
         public String clientVersion;
 
         /**
+         * <p>The UTC time string of the time when the event occurred. The format follows RFC 3339, such as 2026-12-06T10:13:20Z.</p>
+         * 
          * <strong>example:</strong>
          * <p>2026-12-06T10:13:20Z</p>
          */
@@ -110,6 +129,8 @@ public class DescribeTopKeysResponseBody extends TeaModel {
         public String executeTime;
 
         /**
+         * <p>The request method of the big call detail.</p>
+         * 
          * <strong>example:</strong>
          * <p>Get</p>
          */
@@ -117,6 +138,8 @@ public class DescribeTopKeysResponseBody extends TeaModel {
         public String method;
 
         /**
+         * <p>The operation type of the hotkey detail.</p>
+         * 
          * <strong>example:</strong>
          * <p>GET</p>
          */
@@ -124,6 +147,8 @@ public class DescribeTopKeysResponseBody extends TeaModel {
         public String operation;
 
         /**
+         * <p>The time when the event occurred. It is a UNIX timestamp in milliseconds.</p>
+         * 
          * <strong>example:</strong>
          * <p>1796552000000</p>
          */
@@ -131,6 +156,8 @@ public class DescribeTopKeysResponseBody extends TeaModel {
         public Long originTime;
 
         /**
+         * <p>The primary key-value information of the hotkey detail.</p>
+         * 
          * <strong>example:</strong>
          * <p>userId,1001</p>
          */
@@ -138,6 +165,8 @@ public class DescribeTopKeysResponseBody extends TeaModel {
         public String primaryKeys;
 
         /**
+         * <p>The number of accesses per second for the hotkey detail.</p>
+         * 
          * <strong>example:</strong>
          * <p>12.5</p>
          */
@@ -145,6 +174,8 @@ public class DescribeTopKeysResponseBody extends TeaModel {
         public Double qps;
 
         /**
+         * <p>The request content of the big call detail.</p>
+         * 
          * <strong>example:</strong>
          * <p>Get {&quot;row&quot;:&quot;user:1001&quot;}</p>
          */
@@ -152,6 +183,8 @@ public class DescribeTopKeysResponseBody extends TeaModel {
         public String request;
 
         /**
+         * <p>The row primary key value of the hotkey detail. This field is not returned for big call details.</p>
+         * 
          * <strong>example:</strong>
          * <p>user:1001</p>
          */
@@ -159,6 +192,8 @@ public class DescribeTopKeysResponseBody extends TeaModel {
         public String rowKey;
 
         /**
+         * <p>The response time of the hotkey detail, in milliseconds.</p>
+         * 
          * <strong>example:</strong>
          * <p>3.2</p>
          */
@@ -166,6 +201,8 @@ public class DescribeTopKeysResponseBody extends TeaModel {
         public Double rt;
 
         /**
+         * <p>The name of the data table, in the format of namespace.table.</p>
+         * 
          * <strong>example:</strong>
          * <p>default.users</p>
          */
@@ -173,6 +210,8 @@ public class DescribeTopKeysResponseBody extends TeaModel {
         public String tableName;
 
         /**
+         * <p>The throughput of the hotkey detail, in KB/s.</p>
+         * 
          * <strong>example:</strong>
          * <p>64.0</p>
          */
@@ -299,10 +338,15 @@ public class DescribeTopKeysResponseBody extends TeaModel {
     }
 
     public static class DescribeTopKeysResponseBodyData extends TeaModel {
+        /**
+         * <p>The detail list, sorted in descending order of the time when the events occurred.</p>
+         */
         @NameInMap("List")
         public java.util.List<DescribeTopKeysResponseBodyDataList> list;
 
         /**
+         * <p>The current page number.</p>
+         * 
          * <strong>example:</strong>
          * <p>1</p>
          */
@@ -310,6 +354,8 @@ public class DescribeTopKeysResponseBody extends TeaModel {
         public Integer pageNo;
 
         /**
+         * <p>The number of entries returned on each page.</p>
+         * 
          * <strong>example:</strong>
          * <p>10</p>
          */
@@ -317,6 +363,8 @@ public class DescribeTopKeysResponseBody extends TeaModel {
         public Integer pageSize;
 
         /**
+         * <p>The total number of details that meet the filter conditions.</p>
+         * 
          * <strong>example:</strong>
          * <p>128</p>
          */

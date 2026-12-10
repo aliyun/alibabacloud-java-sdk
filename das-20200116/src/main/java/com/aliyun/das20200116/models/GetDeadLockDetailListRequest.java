@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetDeadLockDetailListRequest extends TeaModel {
     /**
-     * <p>The name of the database. When you specify multiple databases, you must separate the database names with commas (,).</p>
+     * <p>The names of the databases. Separate multiple database names with commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>testdb1,testdb2</p>
@@ -14,7 +14,7 @@ public class GetDeadLockDetailListRequest extends TeaModel {
     public String dbNameList;
 
     /**
-     * <p>The end of the time range to query. Set this parameter to a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+     * <p>The end time of the query. The time is a UNIX timestamp in milliseconds.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class GetDeadLockDetailListRequest extends TeaModel {
     public String endTime;
 
     /**
-     * <p>The ID of the database instance.</p>
+     * <p>The database instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -34,7 +34,7 @@ public class GetDeadLockDetailListRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The page number. The value must be an integer that is greater than 0. Default value: 1.</p>
+     * <p>The page number. Valid values: any integer greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -43,7 +43,7 @@ public class GetDeadLockDetailListRequest extends TeaModel {
     public String pageNo;
 
     /**
-     * <p>The number of entries per page. Default value: 10.</p>
+     * <p>The maximum number of entries per page. Default value: 10.</p>
      * 
      * <strong>example:</strong>
      * <p>5</p>
@@ -52,7 +52,7 @@ public class GetDeadLockDetailListRequest extends TeaModel {
     public String pageSize;
 
     /**
-     * <p>The beginning of the time range to query. Set this parameter to a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+     * <p>The start time of the query. The time is a UNIX timestamp in milliseconds.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

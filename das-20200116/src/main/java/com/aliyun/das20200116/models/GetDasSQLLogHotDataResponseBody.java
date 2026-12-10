@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetDasSQLLogHotDataResponseBody extends TeaModel {
     /**
-     * <p>The returned status code.</p>
+     * <p>The returned HTTP status code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -22,7 +22,7 @@ public class GetDasSQLLogHotDataResponseBody extends TeaModel {
     /**
      * <p>The returned message.</p>
      * <blockquote>
-     * <p>If the request is successful, <strong>Successful</strong> is returned. If the request fails, an error message, such as an error code, is returned.</p>
+     * <p>If the request is successful, <strong>Successful</strong> is returned. If the request fails, an error message such as an error code is returned.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -32,7 +32,7 @@ public class GetDasSQLLogHotDataResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>0A74B755-98B7-59DB-8724-1321B394****</p>
@@ -118,7 +118,7 @@ public class GetDasSQLLogHotDataResponseBody extends TeaModel {
         public String DBName;
 
         /**
-         * <p>The execution time in UTC. Format: <code>yyyy-MM-ddTHH:mm:ssZ</code>.</p>
+         * <p>The execution time. The time is in the UTC format: <code>yyyy-MM-ddTHH:mm:ssZ</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-05-23 T12:11:20Z</p>
@@ -145,7 +145,7 @@ public class GetDasSQLLogHotDataResponseBody extends TeaModel {
         public String hostAddress;
 
         /**
-         * <p>The execution duration, in microseconds.</p>
+         * <p>The execution duration. Unit: microseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>10000</p>
@@ -154,7 +154,7 @@ public class GetDasSQLLogHotDataResponseBody extends TeaModel {
         public Long latancy;
 
         /**
-         * <p>The lock wait time, in microseconds.</p>
+         * <p>The lock wait time. Unit: microseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -181,7 +181,7 @@ public class GetDasSQLLogHotDataResponseBody extends TeaModel {
         public String nodeId;
 
         /**
-         * <p>The execution time in UTC. Format: <code>yyyy-MM-ddTHH:mm:ss.SSSZ</code>.</p>
+         * <p>The execution time. The time is in the UTC format: <code>yyyy-MM-ddTHH:mm:ss.SSSZ</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-05-23 T12:11:20.999Z</p>

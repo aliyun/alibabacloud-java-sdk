@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class DescribeCloudBenchTasksRequest extends TeaModel {
     /**
-     * <p>The end time of the query task. Specify the value as a UNIX timestamp. Unit: milliseconds.</p>
+     * <p>The end time of the query. The value is a UNIX timestamp in milliseconds.</p>
      * <blockquote>
-     * <p>The end time of the query task must be later than the start time.</p>
+     * <p>The end time of the query must be later than the start time.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -17,7 +17,7 @@ public class DescribeCloudBenchTasksRequest extends TeaModel {
     public String endTime;
 
     /**
-     * <p>The page number. The value must be greater than 0 and cannot exceed the maximum value of the Integer data type. Default value: 1.</p>
+     * <p>The page number. Valid values: greater than 0 and up to the maximum value of the INTEGER data type. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -26,7 +26,7 @@ public class DescribeCloudBenchTasksRequest extends TeaModel {
     public String pageNo;
 
     /**
-     * <p>The maximum number of records per page. The value must be greater than 0 and cannot exceed the maximum value of the Integer data type. Default value: 10.</p>
+     * <p>The maximum number of entries per page. Valid values: greater than 0 and up to the maximum value of the INTEGER data type. Default value: 10.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -35,7 +35,7 @@ public class DescribeCloudBenchTasksRequest extends TeaModel {
     public String pageSize;
 
     /**
-     * <p>The start time of the query task. Specify the value as a UNIX timestamp. Unit: milliseconds.</p>
+     * <p>The start time of the query. The value is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1596177993000</p>
@@ -61,8 +61,8 @@ public class DescribeCloudBenchTasksRequest extends TeaModel {
     /**
      * <p>The type of the stress testing task. Valid values:</p>
      * <ul>
-     * <li><strong>pressure test</strong> (default): intelligent stress testing. Traffic captured from the target instance is replayed on the destination instance at the maximum speed supported by the destination instance specifications.</li>
-     * <li><strong>smart pressure test</strong>: generated stress testing. By analyzing and learning from traffic captured from the target instance within a short period, traffic that is consistent with the business model and traffic distribution of the original traffic is generated for continuous stress testing. This reduces the time required to collect data from the target instance and lowers storage costs and performance overhead.</li>
+     * <li><strong>pressure test</strong> (default): Intelligent stress testing. Traffic captured from the target instance is replayed on the destination instance at the maximum speed supported by the destination instance specifications.</li>
+     * <li><strong>smart pressure test</strong>: Generated stress testing. Traffic captured from the target instance within a short period is analyzed and learned to generate traffic that is basically consistent with the business model and traffic distribution of the original traffic for continuous stress testing. This reduces the time required to collect data from the target instance and lowers storage costs and performance overhead.</li>
      * </ul>
      * 
      * <strong>example:</strong>

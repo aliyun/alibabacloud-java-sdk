@@ -14,7 +14,7 @@ public class DescribeSlowLogStatisticRequest extends TeaModel {
     public Boolean asc;
 
     /**
-     * <p>The end time of the query. The time is a UNIX timestamp in UTC. Unit: milliseconds.</p>
+     * <p>The end time of the query. Specify the time as a UNIX timestamp in UTC. Unit: milliseconds.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -42,8 +42,8 @@ public class DescribeSlowLogStatisticRequest extends TeaModel {
     /**
      * <p>The node ID.</p>
      * <ul>
-     * <li>For ApsaraDB RDS for MySQL and PolarDB for MySQL, this parameter applies only to Cluster Edition instances. If you do not specify this parameter, the slow query logs of the primary node are queried by default.</li>
-     * <li>For PolarDB-X 2.0, set this parameter to <strong>polarx_cn</strong> for compute nodes or <strong>polarx_dn</strong> for data nodes.</li>
+     * <li>For ApsaraDB RDS for MySQL and PolarDB for MySQL, this parameter applies only to Cluster Edition instances. If you do not specify this parameter, the log details of the primary node are queried by default.</li>
+     * <li>For PolarDB-X 2.0, set this parameter to <strong>polarx_cn</strong> (compute node) or <strong>polarx_dn</strong> (data node).</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -76,7 +76,7 @@ public class DescribeSlowLogStatisticRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The maximum number of entries per page. Default value: 10.</p>
+     * <p>The number of entries per page. Default value: 10.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -85,7 +85,7 @@ public class DescribeSlowLogStatisticRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The start time of the query task. The time is a UNIX timestamp in UTC. Unit: milliseconds.</p>
+     * <p>The start time of the query task. Specify the time as a UNIX timestamp in UTC. Unit: milliseconds.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -220,7 +220,7 @@ public class DescribeSlowLogStatisticRequest extends TeaModel {
 
     public static class DescribeSlowLogStatisticRequestFilters extends TeaModel {
         /**
-         * <p>The filter key.</p>
+         * <p>The filter parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>KeyWords</p>
@@ -229,7 +229,7 @@ public class DescribeSlowLogStatisticRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The value of the filter key.</p>
+         * <p>The value of the filter parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>select</p>
