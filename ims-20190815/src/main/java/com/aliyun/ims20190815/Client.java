@@ -8,6 +8,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "Ims";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "central";
         this.checkConfig(config);
         this._endpoint = this.getEndpoint("ims", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -29,10 +32,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h3>Usage notes</h3>
-     * <p>This topic provides an example on how to add client ID <code>598469743454717****</code> to the OIDC IdP named <code>TestOIDCProvider</code>.</p>
+     * <p>This topic provides an example of adding the client ID <code>598469743454717****</code> to the OIDC IdP named <code>TestOIDCProvider</code>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Calls AddClientIdToOIDCProvider to add a specified client ID to an OIDC IdP.</p>
+     * <p>Adds a specified client ID to an OIDC IdP.</p>
      * 
      * @param request AddClientIdToOIDCProviderRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -69,10 +72,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h3>Usage notes</h3>
-     * <p>This topic provides an example on how to add client ID <code>598469743454717****</code> to the OIDC IdP named <code>TestOIDCProvider</code>.</p>
+     * <p>This topic provides an example of adding the client ID <code>598469743454717****</code> to the OIDC IdP named <code>TestOIDCProvider</code>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Calls AddClientIdToOIDCProvider to add a specified client ID to an OIDC IdP.</p>
+     * <p>Adds a specified client ID to an OIDC IdP.</p>
      * 
      * @param request AddClientIdToOIDCProviderRequest
      * @return AddClientIdToOIDCProviderResponse
@@ -84,11 +87,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3></h3>
-     * <p>This topic provides an example on how to add the fingerprint <code>902ef2deeb3c5b13ea4c3d5193629309e231****</code> to the OIDC IdP named <code>TestOIDCProvider</code>.</p>
+     * <h3>Usage notes</h3>
+     * <p>This topic provides an example of adding a verification fingerprint <code>902ef2deeb3c5b13ea4c3d5193629309e231****</code> to an OIDC IdP named <code>TestOIDCProvider</code>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Adds a fingerprint to an OpenID Connect (OIDC) identity provider (IdP).</p>
+     * <p>Adds a verification fingerprint to an OIDC IdP.</p>
      * 
      * @param request AddFingerprintToOIDCProviderRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -124,11 +127,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3></h3>
-     * <p>This topic provides an example on how to add the fingerprint <code>902ef2deeb3c5b13ea4c3d5193629309e231****</code> to the OIDC IdP named <code>TestOIDCProvider</code>.</p>
+     * <h3>Usage notes</h3>
+     * <p>This topic provides an example of adding a verification fingerprint <code>902ef2deeb3c5b13ea4c3d5193629309e231****</code> to an OIDC IdP named <code>TestOIDCProvider</code>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Adds a fingerprint to an OpenID Connect (OIDC) identity provider (IdP).</p>
+     * <p>Adds a verification fingerprint to an OIDC IdP.</p>
      * 
      * @param request AddFingerprintToOIDCProviderRequest
      * @return AddFingerprintToOIDCProviderResponse
@@ -482,7 +485,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an application assignment record to grant a specified principal the permissions to use a specified application.</p>
+     * <p>Creates an application assignment record to assign the access permissions of a specified application to a specified principal.</p>
      * 
      * @param request CreateApplicationAssignmentRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -522,7 +525,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an application assignment record to grant a specified principal the permissions to use a specified application.</p>
+     * <p>Creates an application assignment record to assign the access permissions of a specified application to a specified principal.</p>
      * 
      * @param request CreateApplicationAssignmentRequest
      * @return CreateApplicationAssignmentResponse
@@ -646,19 +649,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a>Prerequisites</h3>
-     * <p>Before you call this operation, make sure that the information such as the URL of the issuer, the fingerprints of HTTPS certificate authority (CA) certificates, and the client IDs are obtained from an external IdP, such as Google Workspace or Okta.</p>
-     * <h3><a href="#"></a>Limits</h3>
+     * <h3>Before you begin</h3>
+     * <p>Before you call this operation, obtain the issuer URL, the verification fingerprint of the HTTPS CA certificate, and the client ID from an OIDC IdP such as Google G Suite or Okta.</p>
+     * <h3>Limits</h3>
      * <ul>
-     * <li>You can create a maximum of 100 OIDC IdPs in an Alibaba Cloud account.</li>
-     * <li>You can add a maximum of 50 client IDs to an OIDC IdP.</li>
-     * <li>You can add a maximum of five fingerprints to an OIDC IdP.</li>
+     * <li>Maximum number of OIDC identity providers per Alibaba Cloud account: 100.</li>
+     * <li>Maximum number of client IDs per OIDC identity provider: 50.</li>
+     * <li>Maximum number of verification fingerprints per OIDC identity provider: 5.</li>
      * </ul>
-     * <h3><a href="#"></a>Operation description</h3>
-     * <p>This topic provides an example on how to create an IdP named <code>TestOIDCProvider</code> to configure a trust relationship between the external IdP and Alibaba Cloud.</p>
+     * <h3>Usage notes</h3>
+     * <p>This topic provides an example on how to create an identity provider named <code>TestOIDCProvider</code> and configure the trust relationship between an OIDC IdP and Alibaba Cloud.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates an OpenID Connect (OIDC) identity provider (IdP) to configure a trust relationship between Alibaba Cloud and an external IdP. This topic provides an example on how to create an IdP named TestOIDCProvider to configure a trust relationship between the external IdP Okta and Alibaba Cloud.</p>
+     * <p>Invokes CreateOIDCProvider to create an OIDC IdP and configure the trust relationship between Alibaba Cloud and an external IdP.</p>
      * 
      * @param request CreateOIDCProviderRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -669,6 +672,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.clientIds)) {
             query.put("ClientIds", request.clientIds);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.customConditionClaims)) {
+            query.put("CustomConditionClaims", request.customConditionClaims);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.description)) {
@@ -710,19 +717,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a>Prerequisites</h3>
-     * <p>Before you call this operation, make sure that the information such as the URL of the issuer, the fingerprints of HTTPS certificate authority (CA) certificates, and the client IDs are obtained from an external IdP, such as Google Workspace or Okta.</p>
-     * <h3><a href="#"></a>Limits</h3>
+     * <h3>Before you begin</h3>
+     * <p>Before you call this operation, obtain the issuer URL, the verification fingerprint of the HTTPS CA certificate, and the client ID from an OIDC IdP such as Google G Suite or Okta.</p>
+     * <h3>Limits</h3>
      * <ul>
-     * <li>You can create a maximum of 100 OIDC IdPs in an Alibaba Cloud account.</li>
-     * <li>You can add a maximum of 50 client IDs to an OIDC IdP.</li>
-     * <li>You can add a maximum of five fingerprints to an OIDC IdP.</li>
+     * <li>Maximum number of OIDC identity providers per Alibaba Cloud account: 100.</li>
+     * <li>Maximum number of client IDs per OIDC identity provider: 50.</li>
+     * <li>Maximum number of verification fingerprints per OIDC identity provider: 5.</li>
      * </ul>
-     * <h3><a href="#"></a>Operation description</h3>
-     * <p>This topic provides an example on how to create an IdP named <code>TestOIDCProvider</code> to configure a trust relationship between the external IdP and Alibaba Cloud.</p>
+     * <h3>Usage notes</h3>
+     * <p>This topic provides an example on how to create an identity provider named <code>TestOIDCProvider</code> and configure the trust relationship between an OIDC IdP and Alibaba Cloud.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates an OpenID Connect (OIDC) identity provider (IdP) to configure a trust relationship between Alibaba Cloud and an external IdP. This topic provides an example on how to create an IdP named TestOIDCProvider to configure a trust relationship between the external IdP Okta and Alibaba Cloud.</p>
+     * <p>Invokes CreateOIDCProvider to create an OIDC IdP and configure the trust relationship between Alibaba Cloud and an external IdP.</p>
      * 
      * @param request CreateOIDCProviderRequest
      * @return CreateOIDCProviderResponse
@@ -1142,7 +1149,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes an application assignment record and revokes the access of a specified principal to a specified application.</p>
+     * <p>Deletes an application assignment record and revokes the permissions of a specified principal to use a specified application.</p>
      * 
      * @param request DeleteApplicationAssignmentRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1182,7 +1189,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes an application assignment record and revokes the access of a specified principal to a specified application.</p>
+     * <p>Deletes an application assignment record and revokes the permissions of a specified principal to use a specified application.</p>
      * 
      * @param request DeleteApplicationAssignmentRequest
      * @return DeleteApplicationAssignmentResponse
@@ -1432,8 +1439,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>使用说明</h3>
-     * <p>删除服务凭证前，必须先调用 <code>UpdateServiceCredential</code> 将目标服务凭证的 <code>Status</code> 设置为 <code>Inactive</code>，再调用本接口。<code>Active</code> 状态的服务凭证不能直接删除。</p>
+     * <h3>Usage notes</h3>
+     * <p>Before you delete a service credential, you must call <code>UpdateServiceCredential</code> to set the <code>Status</code> of the target service credential to <code>Inactive</code>, and then call this operation. Service credentials in the <code>Active</code> state cannot be directly deleted.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes the service credential of a Resource Access Management (RAM) user.</p>
@@ -1472,8 +1479,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>使用说明</h3>
-     * <p>删除服务凭证前，必须先调用 <code>UpdateServiceCredential</code> 将目标服务凭证的 <code>Status</code> 设置为 <code>Inactive</code>，再调用本接口。<code>Active</code> 状态的服务凭证不能直接删除。</p>
+     * <h3>Usage notes</h3>
+     * <p>Before you delete a service credential, you must call <code>UpdateServiceCredential</code> to set the <code>Status</code> of the target service credential to <code>Inactive</code>, and then call this operation. Service credentials in the <code>Active</code> state cannot be directly deleted.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes the service credential of a Resource Access Management (RAM) user.</p>
@@ -1926,7 +1933,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the network access restriction policy of an access key for an Alibaba Cloud account or a Resource Access Management (RAM) user.</p>
+     * <p>Queries the network access restriction policy of the access key for an Alibaba Cloud account or a Resource Access Management (RAM) user.</p>
      * 
      * @param request GetAccessKeyPolicyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1962,7 +1969,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the network access restriction policy of an access key for an Alibaba Cloud account or a Resource Access Management (RAM) user.</p>
+     * <p>Queries the network access restriction policy of the access key for an Alibaba Cloud account or a Resource Access Management (RAM) user.</p>
      * 
      * @param request GetAccessKeyPolicyRequest
      * @return GetAccessKeyPolicyResponse
@@ -2568,8 +2575,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3></h3>
-     * <p>This topic provides an example on how to query the information about an OpenID Connect (OIDC) identity provider (IdP) named <code>TestOIDCProvider</code>.</p>
+     * <h3>Usage notes</h3>
+     * <p>This topic provides an example of querying the information about an OIDC IdP named <code>TestOIDCProvider</code>.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the information about an OIDC IdP.</p>
@@ -2604,8 +2611,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3></h3>
-     * <p>This topic provides an example on how to query the information about an OpenID Connect (OIDC) identity provider (IdP) named <code>TestOIDCProvider</code>.</p>
+     * <h3>Usage notes</h3>
+     * <p>This topic provides an example of querying the information about an OIDC IdP named <code>TestOIDCProvider</code>.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the information about an OIDC IdP.</p>
@@ -2730,7 +2737,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a specific service credential of a Resource Access Management (RAM) user.</p>
+     * <p>Retrieves a service credential for a Resource Access Management (RAM) user.</p>
      * 
      * @param request GetServiceCredentialRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2766,7 +2773,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a specific service credential of a Resource Access Management (RAM) user.</p>
+     * <p>Retrieves a service credential for a Resource Access Management (RAM) user.</p>
      * 
      * @param request GetServiceCredentialRequest
      * @return GetServiceCredentialResponse
@@ -3183,7 +3190,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the application assignment records for a specified identity principal.</p>
+     * <p>Lists the application assignment records for a specified principal.</p>
      * 
      * @param request ListApplicationAssignmentsForPrincipalRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3227,7 +3234,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the application assignment records for a specified identity principal.</p>
+     * <p>Lists the application assignment records for a specified principal.</p>
      * 
      * @param request ListApplicationAssignmentsForPrincipalRequest
      * @return ListApplicationAssignmentsForPrincipalResponse
@@ -3447,11 +3454,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3></h3>
-     * <p>This topic provides an example on how to query all OpenID Connect (OIDC) identity providers (IdPs) within your Alibaba Cloud account. The response shows that your Alibaba Cloud account has only one OIDC IdP named <code>TestOIDCProvider</code>.</p>
+     * <h3>Usage notes</h3>
+     * <p>This topic provides an example to query all OIDC IdPs under the current Alibaba Cloud account. The response shows that there is only one OIDC IdP named <code>TestOIDCProvider</code>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries OIDC IdPs.</p>
+     * <p>Queries the list of OIDC IdPs.</p>
      * 
      * @param request ListOIDCProvidersRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3487,11 +3494,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3></h3>
-     * <p>This topic provides an example on how to query all OpenID Connect (OIDC) identity providers (IdPs) within your Alibaba Cloud account. The response shows that your Alibaba Cloud account has only one OIDC IdP named <code>TestOIDCProvider</code>.</p>
+     * <h3>Usage notes</h3>
+     * <p>This topic provides an example to query all OIDC IdPs under the current Alibaba Cloud account. The response shows that there is only one OIDC IdP named <code>TestOIDCProvider</code>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries OIDC IdPs.</p>
+     * <p>Queries the list of OIDC IdPs.</p>
      * 
      * @param request ListOIDCProvidersRequest
      * @return ListOIDCProvidersResponse
@@ -3503,7 +3510,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about the passkeys that are bound to a Resource Access Management (RAM) user.</p>
+     * <p>Queries the passkeys bound to a user.</p>
      * 
      * @param request ListPasskeysRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3535,7 +3542,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about the passkeys that are bound to a Resource Access Management (RAM) user.</p>
+     * <p>Queries the passkeys bound to a user.</p>
      * 
      * @param request ListPasskeysRequest
      * @return ListPasskeysResponse
@@ -3672,7 +3679,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the list of service credentials for a Resource Access Management (RAM) user or all Resource Access Management (RAM) users under an Alibaba Cloud account.</p>
+     * <p>Retrieves the service credentials of a Resource Access Management (RAM) user or all Resource Access Management (RAM) users under an Alibaba Cloud account.</p>
      * 
      * @param request ListServiceCredentialsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3720,7 +3727,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the list of service credentials for a Resource Access Management (RAM) user or all Resource Access Management (RAM) users under an Alibaba Cloud account.</p>
+     * <p>Retrieves the service credentials of a Resource Access Management (RAM) user or all Resource Access Management (RAM) users under an Alibaba Cloud account.</p>
      * 
      * @param request ListServiceCredentialsRequest
      * @return ListServiceCredentialsResponse
@@ -4208,7 +4215,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>This topic provides an example on how to remove the client ID <code>498469743454717****</code> from an OIDC IdP named <code>TestOIDCProvider</code>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invokes RemoveClientIdFromOIDCProvider to remove a specified client ID from an OIDC IdP.</p>
+     * <p>Removes a specified client ID from an OIDC IdP.</p>
      * 
      * @param request RemoveClientIdFromOIDCProviderRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4248,7 +4255,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>This topic provides an example on how to remove the client ID <code>498469743454717****</code> from an OIDC IdP named <code>TestOIDCProvider</code>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invokes RemoveClientIdFromOIDCProvider to remove a specified client ID from an OIDC IdP.</p>
+     * <p>Removes a specified client ID from an OIDC IdP.</p>
      * 
      * @param request RemoveClientIdFromOIDCProviderRequest
      * @return RemoveClientIdFromOIDCProviderResponse
@@ -4260,11 +4267,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3></h3>
-     * <p>This topic provides an example on how to remove the fingerprint <code>6938fd4d98bab03faadb97b34396831e3780****</code> from the OIDC IdP named <code>TestOIDCProvider</code>.</p>
+     * <h3>Usage notes</h3>
+     * <p>This topic provides an example on how to remove the fingerprint used to authenticate <code>6938fd4d98bab03faadb97b34396831e3780****</code> from an OIDC IdP named <code>TestOIDCProvider</code>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Removes a fingerprint from an OpenID Connect (OIDC) identity provider (IdP).</p>
+     * <p>Invokes RemoveFingerprintFromOIDCProvider to remove a specified fingerprint used to authenticate from an OIDC IdP.</p>
      * 
      * @param request RemoveFingerprintFromOIDCProviderRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4300,11 +4307,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3></h3>
-     * <p>This topic provides an example on how to remove the fingerprint <code>6938fd4d98bab03faadb97b34396831e3780****</code> from the OIDC IdP named <code>TestOIDCProvider</code>.</p>
+     * <h3>Usage notes</h3>
+     * <p>This topic provides an example on how to remove the fingerprint used to authenticate <code>6938fd4d98bab03faadb97b34396831e3780****</code> from an OIDC IdP named <code>TestOIDCProvider</code>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Removes a fingerprint from an OpenID Connect (OIDC) identity provider (IdP).</p>
+     * <p>Invokes RemoveFingerprintFromOIDCProvider to remove a specified fingerprint used to authenticate from an OIDC IdP.</p>
      * 
      * @param request RemoveFingerprintFromOIDCProviderRequest
      * @return RemoveFingerprintFromOIDCProviderResponse
@@ -4456,7 +4463,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Settings the network access restriction policy for an access key of an Alibaba Cloud account or a Resource Access Management (RAM) user.</p>
+     * <p>Configures the network access restriction policy for the access key of an Alibaba Cloud account or a Resource Access Management (RAM) user.</p>
      * 
      * @param request SetAccessKeyPolicyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4496,7 +4503,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Settings the network access restriction policy for an access key of an Alibaba Cloud account or a Resource Access Management (RAM) user.</p>
+     * <p>Configures the network access restriction policy for the access key of an Alibaba Cloud account or a Resource Access Management (RAM) user.</p>
      * 
      * @param request SetAccessKeyPolicyRequest
      * @return SetAccessKeyPolicyResponse
@@ -4906,7 +4913,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds tags to resources.</p>
+     * <p>Tags resources.</p>
      * 
      * @param request TagResourcesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4950,7 +4957,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds tags to resources.</p>
+     * <p>Tags resources.</p>
      * 
      * @param request TagResourcesRequest
      * @return TagResourcesResponse
@@ -5062,7 +5069,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Removes tags from a resource.</p>
+     * <p>Removes tags from resources.</p>
      * 
      * @param request UntagResourcesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5110,7 +5117,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Removes tags from a resource.</p>
+     * <p>Removes tags from resources.</p>
      * 
      * @param request UntagResourcesRequest
      * @return UntagResourcesResponse
@@ -5374,11 +5381,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3></h3>
-     * <p>This topic provides an example on how to change the description of the OIDC IdP named <code>TestOIDCProvider</code> to <code>This is a new OIDC Provider.</code></p>
+     * <h3>Usage notes</h3>
+     * <p>This topic provides an example on how to update the description of an OIDC IdP named <code>TestOIDCProvider</code> to <code>This is a new OIDC Provider.</code>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the description and client IDs of an OpenID Connect (OIDC) identity provider (IdP).</p>
+     * <p>Invokes UpdateOIDCProvider to update the description and client IDs of an OIDC IdP.</p>
      * 
      * @param request UpdateOIDCProviderRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5389,6 +5396,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.clientIds)) {
             query.put("ClientIds", request.clientIds);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.customConditionClaims)) {
+            query.put("CustomConditionClaims", request.customConditionClaims);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.issuanceLimitTime)) {
@@ -5422,11 +5433,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3></h3>
-     * <p>This topic provides an example on how to change the description of the OIDC IdP named <code>TestOIDCProvider</code> to <code>This is a new OIDC Provider.</code></p>
+     * <h3>Usage notes</h3>
+     * <p>This topic provides an example on how to update the description of an OIDC IdP named <code>TestOIDCProvider</code> to <code>This is a new OIDC Provider.</code>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the description and client IDs of an OpenID Connect (OIDC) identity provider (IdP).</p>
+     * <p>Invokes UpdateOIDCProvider to update the description and client IDs of an OIDC IdP.</p>
      * 
      * @param request UpdateOIDCProviderRequest
      * @return UpdateOIDCProviderResponse
@@ -5552,7 +5563,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the status or name of a service credential for a Resource Access Management (RAM) user.</p>
+     * <p>Modifies the status or name of a service credential for a Resource Access Management (RAM) user.</p>
      * 
      * @param request UpdateServiceCredentialRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5596,7 +5607,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the status or name of a service credential for a Resource Access Management (RAM) user.</p>
+     * <p>Modifies the status or name of a service credential for a Resource Access Management (RAM) user.</p>
      * 
      * @param request UpdateServiceCredentialRequest
      * @return UpdateServiceCredentialResponse

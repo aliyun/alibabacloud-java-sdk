@@ -5,12 +5,11 @@ import com.aliyun.tea.*;
 
 public class ListOIDCProvidersResponseBody extends TeaModel {
     /**
-     * <p>Indicates whether the response is truncated. Valid values:</p>
+     * <p>Specifies whether the response is truncated.</p>
+     * <p>Valid values:</p>
      * <ul>
-     * <li><p>true</p>
-     * </li>
-     * <li><p>false</p>
-     * </li>
+     * <li>true: The response is truncated.</li>
+     * <li>false: The response is not truncated.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,7 +19,7 @@ public class ListOIDCProvidersResponseBody extends TeaModel {
     public Boolean isTruncated;
 
     /**
-     * <p>The <code>marker</code>. This parameter is returned only if the value of <code>IsTruncated</code> is <code>true</code>. If the parameter is returned, you can call this operation again and set this parameter to obtain the truncated part.\<code>\\</code></p>
+     * <p>The marker for the next page of results. This parameter is returned only when <code>IsTruncated</code> is set to <code>true</code>. If this parameter is returned, you must call this operation again and use the <code>Marker</code> value to retrieve the remaining results.</p>
      * 
      * <strong>example:</strong>
      * <p>EXAMPLE</p>
@@ -32,7 +31,7 @@ public class ListOIDCProvidersResponseBody extends TeaModel {
     public ListOIDCProvidersResponseBodyOIDCProviders OIDCProviders;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>D2148337-B86A-57F0-8B31-EB7BE0125226</p>
@@ -87,6 +86,9 @@ public class ListOIDCProvidersResponseBody extends TeaModel {
         @NameInMap("CreateDate")
         public String createDate;
 
+        @NameInMap("CustomConditionClaims")
+        public String customConditionClaims;
+
         @NameInMap("Description")
         public String description;
 
@@ -138,6 +140,14 @@ public class ListOIDCProvidersResponseBody extends TeaModel {
         }
         public String getCreateDate() {
             return this.createDate;
+        }
+
+        public ListOIDCProvidersResponseBodyOIDCProvidersOIDCProvider setCustomConditionClaims(String customConditionClaims) {
+            this.customConditionClaims = customConditionClaims;
+            return this;
+        }
+        public String getCustomConditionClaims() {
+            return this.customConditionClaims;
         }
 
         public ListOIDCProvidersResponseBodyOIDCProvidersOIDCProvider setDescription(String description) {

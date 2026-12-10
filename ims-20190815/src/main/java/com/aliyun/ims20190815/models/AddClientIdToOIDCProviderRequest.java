@@ -6,7 +6,7 @@ import com.aliyun.tea.*;
 public class AddClientIdToOIDCProviderRequest extends TeaModel {
     /**
      * <p>The specified client ID.</p>
-     * <p>Format: letters, digits, and the special characters <code>.-_:/</code> are allowed. The value cannot start with the special characters <code>.-_:/</code>.</p>
+     * <p>Format: The value can contain letters, digits, and the following special characters: <code>.-_:/</code>. It cannot start with a special character.</p>
      * <p>Length: up to 128 characters.</p>
      * 
      * <strong>example:</strong>

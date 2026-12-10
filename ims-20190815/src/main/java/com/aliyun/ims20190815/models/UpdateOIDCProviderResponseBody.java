@@ -42,7 +42,7 @@ public class UpdateOIDCProviderResponseBody extends TeaModel {
 
     public static class UpdateOIDCProviderResponseBodyOIDCProvider extends TeaModel {
         /**
-         * <p>The Alibaba Cloud Resource Name (ARN) of the OIDC IdP.</p>
+         * <p>The ARN of the OIDC IdP.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:ram::177242285274****:oidc-provider/TestOIDCProvider</p>
@@ -51,7 +51,7 @@ public class UpdateOIDCProviderResponseBody extends TeaModel {
         public String arn;
 
         /**
-         * <p>The ID of the client. If multiple client IDs are returned, the client IDs are separated by commas (,).</p>
+         * <p>The client IDs. Separate multiple client IDs with commas (,).</p>
          * 
          * <strong>example:</strong>
          * <p>498469743454717****</p>
@@ -60,13 +60,24 @@ public class UpdateOIDCProviderResponseBody extends TeaModel {
         public String clientIds;
 
         /**
-         * <p>The time when the OIDC IdP was created. The time is displayed in UTC.</p>
+         * <p>The time when the OIDC identity provider was created. The time is in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-11-11T06:56:03Z</p>
          */
         @NameInMap("CreateDate")
         public String createDate;
+
+        /**
+         * <p>The custom claims used as conditions for the RAM access policy during subsequent role assumption. The value is a JSON array. Each element contains the Name (claim name) and Format (claim format) fields. Valid values for Format: string and array. You can specify up to 10 claims, and the claim names must be unique.</p>
+         * <p>Claim name: The name can contain letters, digits, and the special characters <code>.</code>, <code>_</code>, and <code>-</code>. The name can be up to 128 characters in length. The following reserved names are not supported: iss, aud, sub, exp, iat, nbf, and nonce.</p>
+         * <p>Claim format: Valid values are string and array.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[{&quot;Name&quot;:&quot;groups&quot;,&quot;Format&quot;:&quot;array&quot;},{&quot;Name&quot;:&quot;department&quot;,&quot;Format&quot;:&quot;string&quot;}]</p>
+         */
+        @NameInMap("CustomConditionClaims")
+        public String customConditionClaims;
 
         /**
          * <p>The description of the OIDC IdP.</p>
@@ -78,7 +89,7 @@ public class UpdateOIDCProviderResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The fingerprint of the HTTPS certificate. If multiple fingerprints are returned, the fingerprints are separated by commas (,).</p>
+         * <p>The verification fingerprints of the HTTPS CA certificate. Separate multiple fingerprints with commas (,).</p>
          * 
          * <strong>example:</strong>
          * <p>902ef2deeb3c5b13ea4c3d5193629309e231****</p>
@@ -87,7 +98,7 @@ public class UpdateOIDCProviderResponseBody extends TeaModel {
         public String fingerprints;
 
         /**
-         * <p>The timestamp when the OIDC IdP was created.</p>
+         * <p>The time when the OIDC identity provider was created. The value is a UNIX timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1636613763000</p>
@@ -96,7 +107,7 @@ public class UpdateOIDCProviderResponseBody extends TeaModel {
         public String gmtCreate;
 
         /**
-         * <p>The timestamp when the OIDC IdP was modified.</p>
+         * <p>The time when the OIDC identity provider was updated. The value is a UNIX timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1636706309000</p>
@@ -105,7 +116,8 @@ public class UpdateOIDCProviderResponseBody extends TeaModel {
         public String gmtModified;
 
         /**
-         * <p>The earliest time when an external IdP can issue an ID token. If the value of the iat field in the ID token is later than the current time, the request is rejected. Unit: hours. Valid values: 1 to 168.</p>
+         * <p>The earliest allowed issuance time for ID tokens issued by the external IdP. If the time elapsed since the value of the <code>iat</code> field in the ID token exceeds this value, the request is rejected.
+         * Unit: hours. Valid values: 1 to 168.</p>
          * 
          * <strong>example:</strong>
          * <p>6</p>
@@ -132,7 +144,7 @@ public class UpdateOIDCProviderResponseBody extends TeaModel {
         public String OIDCProviderName;
 
         /**
-         * <p>The time when the OIDC IdP was modified. The time is displayed in UTC.</p>
+         * <p>The time when the OIDC identity provider was updated. The time is in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-11-12T08:38:29Z</p>
@@ -167,6 +179,14 @@ public class UpdateOIDCProviderResponseBody extends TeaModel {
         }
         public String getCreateDate() {
             return this.createDate;
+        }
+
+        public UpdateOIDCProviderResponseBodyOIDCProvider setCustomConditionClaims(String customConditionClaims) {
+            this.customConditionClaims = customConditionClaims;
+            return this;
+        }
+        public String getCustomConditionClaims() {
+            return this.customConditionClaims;
         }
 
         public UpdateOIDCProviderResponseBodyOIDCProvider setDescription(String description) {

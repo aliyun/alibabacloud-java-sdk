@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class CreateOIDCProviderRequest extends TeaModel {
     /**
-     * <p>The ID of the client, which is provided by the external IdP. If you want to specify multiple client IDs, separate the client IDs with commas (,).</p>
-     * <p>The client ID can contain letters, digits, and special characters and cannot start with the special characters. The special characters are <code>periods (.), hyphens (-), underscores (_), colons (:), and forward slashes (/)</code>.\<code>\\</code></p>
-     * <p>The client ID can be up to 128 characters in length.</p>
+     * <p>The client IDs. The IDs are provided by the external IdP. Separate multiple client IDs with commas (,).</p>
+     * <p>Format: A client ID can contain letters, digits, and special characters such as periods (.), hyphens (-), underscores (_), colons (:), and forward slashes (/). It cannot start with a special character.</p>
+     * <p>Length: A single client ID can be up to 128 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>498469743454717****</p>
@@ -16,8 +16,19 @@ public class CreateOIDCProviderRequest extends TeaModel {
     public String clientIds;
 
     /**
+     * <p>The custom claims that are used as conditions for the Resource Access Management (RAM) access policy during subsequent role assumption. The value is a JSON array. Each element contains the Name (claim name) and Format (claim format) fields. You can specify up to 10 claims, and the claim names must be unique.</p>
+     * <p>Claim name: The name can contain letters, digits, and special characters such as periods (.), underscores (_), and hyphens (-). The name can be up to 128 characters in length. The following reserved names are not supported: iss, aud, sub, exp, iat, nbf, and nonce.</p>
+     * <p>Claim format: Valid values: string and array.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>[{&quot;Name&quot;:&quot;groups&quot;,&quot;Format&quot;:&quot;array&quot;},{&quot;Name&quot;:&quot;department&quot;,&quot;Format&quot;:&quot;string&quot;}]</p>
+     */
+    @NameInMap("CustomConditionClaims")
+    public String customConditionClaims;
+
+    /**
      * <p>The description of the OIDC IdP.</p>
-     * <p>The description can be up to 256 characters in length.</p>
+     * <p>Length: The description can be up to 256 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>This is an OIDC Provider.</p>
@@ -26,9 +37,9 @@ public class CreateOIDCProviderRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The fingerprint of the HTTPS CA certificate, which is provided by the external IdP. If you want to specify multiple fingerprints, separate the fingerprints with commas (,).</p>
-     * <p>The fingerprint can contain letters and digits.</p>
-     * <p>The fingerprint can be up to 128 characters in length.</p>
+     * <p>The verification fingerprints of the HTTPS CA certificate. The fingerprints are provided by the external IdP. Separate multiple fingerprints with commas (,).</p>
+     * <p>Format: A fingerprint can contain only letters and digits.</p>
+     * <p>Length: A single fingerprint can be up to 128 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>902ef2deeb3c5b13ea4c3d5193629309e231****</p>
@@ -37,7 +48,8 @@ public class CreateOIDCProviderRequest extends TeaModel {
     public String fingerprints;
 
     /**
-     * <p>The earliest time when an external IdP can issue an ID token. If the value of the iat field in the ID token is later than the current time, the request is rejected. Unit: hours. Valid values: 1 to 168.</p>
+     * <p>The earliest allowed issuance time for the external IdP to issue an ID token. If the difference between the current time and the <code>iat</code> field in the ID token exceeds this value, the request is rejected.
+     * Unit: hours. Valid values: 1 to 168.</p>
      * 
      * <strong>example:</strong>
      * <p>6</p>
@@ -46,9 +58,9 @@ public class CreateOIDCProviderRequest extends TeaModel {
     public Long issuanceLimitTime;
 
     /**
-     * <p>The URL of the issuer, which is provided by the external IdP. The URL of the issuer must be unique within an Alibaba Cloud account.</p>
-     * <p>The URL of the issuer must start with <code>https</code> and be in the valid URL format. The URL cannot contain query parameters that follow a question mark (<code>?</code>) or logon information that is identified by at signs (<code>@</code>). The URL cannot be a fragment URL that contains number signs (<code>#</code>).</p>
-     * <p>The URL can be up to 255 characters in length.</p>
+     * <p>The issuer URL. The URL is provided by the external IdP and must be unique within the same Alibaba Cloud account.</p>
+     * <p>Format: The URL must start with <code>https</code> and conform to the standard URL format. It cannot contain query parameters (identified by <code>?</code>), fragments (identified by <code>#</code>), or logon information (identified by <code>@</code>).</p>
+     * <p>Length: The URL can be up to 255 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://xxxxxx.example.com">https://xxxxxx.example.com</a></p>
@@ -58,8 +70,8 @@ public class CreateOIDCProviderRequest extends TeaModel {
 
     /**
      * <p>The name of the OIDC IdP.</p>
-     * <p>The name can contain letters, digits, and special characters and cannot start or end with the special characters. The special characters are <code>periods, (.), hyphens (-), and underscores (_)</code>.\<code>\\</code></p>
-     * <p>The name can be up to 128 characters in length.</p>
+     * <p>Format: The name can contain letters, digits, and special characters such as periods (.), hyphens (-), and underscores (_). It cannot start or end with a special character.</p>
+     * <p>Length: The name can be up to 128 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>TestOIDCProvider</p>
@@ -78,6 +90,14 @@ public class CreateOIDCProviderRequest extends TeaModel {
     }
     public String getClientIds() {
         return this.clientIds;
+    }
+
+    public CreateOIDCProviderRequest setCustomConditionClaims(String customConditionClaims) {
+        this.customConditionClaims = customConditionClaims;
+        return this;
+    }
+    public String getCustomConditionClaims() {
+        return this.customConditionClaims;
     }
 
     public CreateOIDCProviderRequest setDescription(String description) {

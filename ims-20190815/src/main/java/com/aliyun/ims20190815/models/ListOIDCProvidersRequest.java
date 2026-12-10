@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListOIDCProvidersRequest extends TeaModel {
     /**
-     * <p>The <code>marker</code>. If part of a previous response is truncated, you can use this parameter to obtain the truncated part.</p>
+     * <p>The marker used to retrieve the remaining results when the response is truncated.</p>
      * 
      * <strong>example:</strong>
      * <p>EXAMPLE</p>
@@ -14,7 +14,7 @@ public class ListOIDCProvidersRequest extends TeaModel {
     public String marker;
 
     /**
-     * <p>The number of entries per page. If a response is truncated because it reaches the value of <code>MaxItems</code>, the value of <code>IsTruncated</code> will be <code>true</code>.</p>
+     * <p>The maximum number of entries to return. If the number of entries exceeds this limit, the response is truncated and the <code>IsTruncated</code> parameter is set to <code>true</code>.</p>
      * <p>Valid values: 1 to 100. Default value: 100.</p>
      * 
      * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AddClientIdToOIDCProviderResponseBody extends TeaModel {
     /**
-     * <p>The information about the OIDC IdP.</p>
+     * <p>The OIDC IdP information.</p>
      */
     @NameInMap("OIDCProvider")
     public AddClientIdToOIDCProviderResponseBodyOIDCProvider OIDCProvider;
@@ -42,7 +42,7 @@ public class AddClientIdToOIDCProviderResponseBody extends TeaModel {
 
     public static class AddClientIdToOIDCProviderResponseBodyOIDCProvider extends TeaModel {
         /**
-         * <p>The Alibaba Cloud Resource Name (ARN) of the OIDC IdP.</p>
+         * <p>The ARN of the OIDC IdP.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:ram::177242285274****:oidc-provider/TestOIDCProvider</p>
@@ -60,13 +60,24 @@ public class AddClientIdToOIDCProviderResponseBody extends TeaModel {
         public String clientIds;
 
         /**
-         * <p>The time when the OIDC IdP was created. The time is displayed in UTC.</p>
+         * <p>The creation time in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-11-11T06:56:03Z</p>
          */
         @NameInMap("CreateDate")
         public String createDate;
+
+        /**
+         * <p>The custom claims specified as conditions for the RAM access policy during subsequent role assumption. The value is a JSON array. Each element contains the Name (claim name) and Format (claim format) fields. You can specify up to 10 claims, and the claim names must be unique.</p>
+         * <p>Claim name: The value can contain letters, digits, and the following special characters: <code>._-</code>. The value can be up to 128 characters in length. The following reserved names are not supported: iss, aud, sub, exp, iat, nbf, and nonce.</p>
+         * <p>Claim format: Valid values: string and array.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[{&quot;Name&quot;:&quot;groups&quot;,&quot;Format&quot;:&quot;array&quot;},{&quot;Name&quot;:&quot;department&quot;,&quot;Format&quot;:&quot;string&quot;}]</p>
+         */
+        @NameInMap("CustomConditionClaims")
+        public String customConditionClaims;
 
         /**
          * <p>The description of the OIDC IdP.</p>
@@ -87,7 +98,7 @@ public class AddClientIdToOIDCProviderResponseBody extends TeaModel {
         public String fingerprints;
 
         /**
-         * <p>The time when the OIDC IdP was created. The value is a UNIX timestamp.</p>
+         * <p>The creation timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1636613763000</p>
@@ -96,7 +107,7 @@ public class AddClientIdToOIDCProviderResponseBody extends TeaModel {
         public String gmtCreate;
 
         /**
-         * <p>The time when the OIDC IdP was modified. The value is a UNIX timestamp.</p>
+         * <p>The update timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1636706309000</p>
@@ -105,7 +116,8 @@ public class AddClientIdToOIDCProviderResponseBody extends TeaModel {
         public String gmtModified;
 
         /**
-         * <p>The earliest time when an external IdP is allowed to issue an ID token. If the value of the iat field in the ID token is greater than the current time by more than this value, the request is rejected. Unit: hours. Valid values: 1 to 168.</p>
+         * <p>The earliest issuance time allowed for an external IdP to issue an ID token. If the time difference between the <code>iat</code> field in the ID token and the current time is greater than this value, the request is rejected.
+         * Unit: hours. Valid values: 1 to 168.</p>
          * 
          * <strong>example:</strong>
          * <p>12</p>
@@ -132,7 +144,7 @@ public class AddClientIdToOIDCProviderResponseBody extends TeaModel {
         public String OIDCProviderName;
 
         /**
-         * <p>The time when the OIDC IdP was modified. The time is displayed in UTC.</p>
+         * <p>The update time in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-11-12T08:38:29Z</p>
@@ -167,6 +179,14 @@ public class AddClientIdToOIDCProviderResponseBody extends TeaModel {
         }
         public String getCreateDate() {
             return this.createDate;
+        }
+
+        public AddClientIdToOIDCProviderResponseBodyOIDCProvider setCustomConditionClaims(String customConditionClaims) {
+            this.customConditionClaims = customConditionClaims;
+            return this;
+        }
+        public String getCustomConditionClaims() {
+            return this.customConditionClaims;
         }
 
         public AddClientIdToOIDCProviderResponseBodyOIDCProvider setDescription(String description) {

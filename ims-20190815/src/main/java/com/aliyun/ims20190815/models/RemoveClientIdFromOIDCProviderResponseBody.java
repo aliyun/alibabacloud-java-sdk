@@ -69,6 +69,17 @@ public class RemoveClientIdFromOIDCProviderResponseBody extends TeaModel {
         public String createDate;
 
         /**
+         * <p>The custom claims specified as conditions for the RAM access policy during subsequent role assumption. The value is a JSON array. Each element contains the Name (claim name) and Format (claim format, valid values: string and array) fields. You can specify up to 10 claims, and the claim names must be unique.</p>
+         * <p>Claim name: The name can contain letters, digits, and the following special characters: <code>._-</code>. The name can be up to 128 characters in length. The following reserved names are not supported: iss, aud, sub, exp, iat, nbf, and nonce.</p>
+         * <p>Claim format: The format can be a string (string) or a string array (array).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[{&quot;Name&quot;:&quot;groups&quot;,&quot;Format&quot;:&quot;array&quot;},{&quot;Name&quot;:&quot;department&quot;,&quot;Format&quot;:&quot;string&quot;}]</p>
+         */
+        @NameInMap("CustomConditionClaims")
+        public String customConditionClaims;
+
+        /**
          * <p>The description of the OIDC IdP.</p>
          * 
          * <strong>example:</strong>
@@ -87,7 +98,7 @@ public class RemoveClientIdFromOIDCProviderResponseBody extends TeaModel {
         public String fingerprints;
 
         /**
-         * <p>The creation time as a UNIX timestamp.</p>
+         * <p>The creation timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1636613763000</p>
@@ -96,7 +107,7 @@ public class RemoveClientIdFromOIDCProviderResponseBody extends TeaModel {
         public String gmtCreate;
 
         /**
-         * <p>The update time as a UNIX timestamp.</p>
+         * <p>The update timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1636706309000</p>
@@ -105,7 +116,7 @@ public class RemoveClientIdFromOIDCProviderResponseBody extends TeaModel {
         public String gmtModified;
 
         /**
-         * <p>The earliest issuance time allowed for the external IdP to issue an ID token. If the time difference between the <code>iat</code> field in the ID token and the current time is greater than this value, the request is rejected.
+         * <p>The earliest issuance time allowed for an external IdP to issue an ID token. If the time difference between the <code>iat</code> field in the ID token and the current time is greater than this value, the request is rejected.
          * Unit: hours. Valid values: 1 to 168.</p>
          * 
          * <strong>example:</strong>
@@ -168,6 +179,14 @@ public class RemoveClientIdFromOIDCProviderResponseBody extends TeaModel {
         }
         public String getCreateDate() {
             return this.createDate;
+        }
+
+        public RemoveClientIdFromOIDCProviderResponseBodyOIDCProvider setCustomConditionClaims(String customConditionClaims) {
+            this.customConditionClaims = customConditionClaims;
+            return this;
+        }
+        public String getCustomConditionClaims() {
+            return this.customConditionClaims;
         }
 
         public RemoveClientIdFromOIDCProviderResponseBodyOIDCProvider setDescription(String description) {

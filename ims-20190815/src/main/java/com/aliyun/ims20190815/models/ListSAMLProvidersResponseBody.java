@@ -20,7 +20,7 @@ public class ListSAMLProvidersResponseBody extends TeaModel {
     public Boolean isTruncated;
 
     /**
-     * <p>The <code>marker</code>. This parameter is returned only if the value of <code>IsTruncated</code> is <code>true</code>. If the parameter is returned, you can call this operation again and set this parameter to obtain the truncated part.\<code>\\</code></p>
+     * <p>The <code>marker</code>. This parameter is returned only if the value of <code>IsTruncated</code> is <code>true</code>. If the parameter is returned, you can call this operation again and set this parameter to obtain the truncated part.``</p>
      * 
      * <strong>example:</strong>
      * <p>EXAMPLE</p>

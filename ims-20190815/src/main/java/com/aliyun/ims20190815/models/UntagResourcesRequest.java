@@ -5,15 +5,13 @@ import com.aliyun.tea.*;
 
 public class UntagResourcesRequest extends TeaModel {
     /**
-     * <p>Specifies whether to remove all tags from the resource. Valid values:</p>
+     * <p>Specifies whether to remove all tags from the resources. Valid values:</p>
      * <ul>
-     * <li><p>true: remove all tags from the resources.</p>
-     * </li>
-     * <li><p>false (default): does not remove all tags from the resources.</p>
-     * </li>
+     * <li>true: removes all tags.</li>
+     * <li>false: does not remove all tags. This is the default value.</li>
      * </ul>
      * <blockquote>
-     * <p>This parameter takes effect only when TagKey.N is not set in the request.</p>
+     * <p>This parameter takes effect only when TagKey is not specified in the request.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -23,32 +21,29 @@ public class UntagResourcesRequest extends TeaModel {
     public Boolean all;
 
     /**
-     * <p>The IDs of resources.</p>
-     * <p>Valid values of N: 1 to 50. If the ResourceType parameter is set to user, the resource ID is the ID of the RAM user.</p>
+     * <p>The resource ID.</p>
+     * <p>Valid values of N: 1 to 50. If the resource type is user, the resource ID is the Resource Access Management (RAM) user ID.</p>
      * <blockquote>
-     * <p>You must specify only one of the following parameters: ResourceId and ResourcePrincipalName.</p>
+     * <p>You must specify one of the ResourceId and ResourcePrincipalName parameters, but you cannot specify both.</p>
      * </blockquote>
-     * 
-     * <strong>example:</strong>
-     * <p>UntagResources</p>
      */
     @NameInMap("ResourceId")
     public java.util.List<String> resourceId;
 
     /**
-     * <p>The names of resources.</p>
-     * <p>Valid values of N: 1 to 50. If the ResourceType parameter is set to user, the resource name is the name of the RAM user.</p>
+     * <p>The resource name.</p>
+     * <p>Valid values of N: 1 to 50. If the resource type is user, the resource name is the Resource Access Management (RAM) username.</p>
      * <blockquote>
-     * <p>You must specify only one of the following parameters: ResourceId and ResourcePrincipalName.</p>
+     * <p>You must specify one of the ResourceId and ResourcePrincipalName parameters, but you cannot specify both.</p>
      * </blockquote>
      */
     @NameInMap("ResourcePrincipalName")
     public java.util.List<String> resourcePrincipalName;
 
     /**
-     * <p>The type of the resource. Valid value:</p>
+     * <p>The resource type. Valid values:</p>
      * <ul>
-     * <li>user: a RAM user</li>
+     * <li>user: Resource Access Management (RAM) user.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -58,8 +53,8 @@ public class UntagResourcesRequest extends TeaModel {
     public String resourceType;
 
     /**
-     * <p>The tag keys of resources.</p>
-     * <p>Valid values of N: 1 to 20. N must be consecutive.</p>
+     * <p>The tag key of the resources.</p>
+     * <p>Valid values of N: 1 to 20. The value of N must be consecutive.</p>
      */
     @NameInMap("TagKey")
     public java.util.List<String> tagKey;

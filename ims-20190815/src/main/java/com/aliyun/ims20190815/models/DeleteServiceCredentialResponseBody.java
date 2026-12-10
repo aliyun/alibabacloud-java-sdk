@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteServiceCredentialResponseBody extends TeaModel {
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>492E130C-76D3-55D5-BE5C-C023E431369A</p>

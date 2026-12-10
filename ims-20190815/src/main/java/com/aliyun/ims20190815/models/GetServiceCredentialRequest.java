@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetServiceCredentialRequest extends TeaModel {
     /**
-     * <p>The service credential ID.</p>
+     * <p>The ID of the service credential.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,8 +15,7 @@ public class GetServiceCredentialRequest extends TeaModel {
     public String serviceCredentialId;
 
     /**
-     * <p>The logon name of the Resource Access Management (RAM) user.
-     * If not specified, the service credential of the current identity that invokes this operation is retrieved.</p>
+     * <p>The logon name of the Resource Access Management (RAM) user. If you do not specify this parameter, the service credential for the identity that invokes the API is retrieved.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="mailto:test@example.onaliyun.com">test@example.onaliyun.com</a></p>

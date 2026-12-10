@@ -6,9 +6,9 @@ import com.aliyun.tea.*;
 public class RemoveClientIdFromOIDCProviderRequest extends TeaModel {
     /**
      * <p>The specified client ID.</p>
-     * <p>Format: The client ID can contain letters, digits, and the following special characters: <code>.-_:/</code>. It cannot start with a special character.</p>
-     * <p>Length: The client ID can be up to 128 characters in length.</p>
-     * <p>The <code>ClientId</code> must be bound to the OIDC IdP specified by <code>OIDCProviderName</code>. If it is not bound, you can first call <code>CreateOIDCProvider</code> by setting <code>ClientIds</code> or call <code>AddClientIdToOIDCProvider</code> to bind it.</p>
+     * <p>Format: The value can contain letters, digits, and the following special characters: <code>.-_:/</code>. It cannot start with a special character.</p>
+     * <p>Length: The value can be up to 128 characters in length.</p>
+     * <p>The <code>ClientId</code> must be bound to the OIDC IdP specified by <code>OIDCProviderName</code>. If the client ID is not bound, call <code>CreateOIDCProvider</code> and set <code>ClientIds</code>, or call <code>AddClientIdToOIDCProvider</code> to bind the client ID.</p>
      * 
      * <strong>example:</strong>
      * <p>498469743454717****</p>
@@ -17,7 +17,7 @@ public class RemoveClientIdFromOIDCProviderRequest extends TeaModel {
     public String clientId;
 
     /**
-     * <p>The name of the OIDC IdP that exists and is bound to the target <code>ClientId</code>. If the OIDC IdP has not been created or the client ID has not been bound, you can first call <code>CreateOIDCProvider</code> by setting <code>ClientIds</code> or call <code>AddClientIdToOIDCProvider</code>.</p>
+     * <p>The name of the existing OIDC IdP to which the target <code>ClientId</code> is bound. If the OIDC IdP is not created or the client ID is not bound, call <code>CreateOIDCProvider</code> and set <code>ClientIds</code>, or call <code>AddClientIdToOIDCProvider</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>TestOIDCProvider</p>

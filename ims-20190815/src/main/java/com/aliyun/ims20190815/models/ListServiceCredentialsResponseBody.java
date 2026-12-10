@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListServiceCredentialsResponseBody extends TeaModel {
     /**
-     * <p>Indicates whether there is a next page.</p>
+     * <p>Indicates whether more results are available.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -93,8 +93,7 @@ public class ListServiceCredentialsResponseBody extends TeaModel {
 
     public static class ListServiceCredentialsResponseBodyServiceCredentials extends TeaModel {
         /**
-         * <p>The time when the service credential was created.</p>
-         * <p>Format: RFC 3339 (UTC). Example: 2026-05-07T05:49:57Z.</p>
+         * <p>The creation time. The time follows the RFC 3339 standard in UTC, for example, 2026-05-07T05:49:57Z.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-05-07T05:49:57Z</p>
@@ -103,8 +102,7 @@ public class ListServiceCredentialsResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The expiration time. This field is not returned for permanent service credentials.</p>
-         * <p>Format: RFC 3339 (UTC). Example: 2026-06-07T05:49:57Z.</p>
+         * <p>The expiration time. This field is not returned for service credentials that never expire. The time follows the RFC 3339 standard in UTC, for example, 2026-06-07T05:49:57Z.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-06-07T05:49:57Z</p>

@@ -15,7 +15,7 @@ public class SetAccessKeyPolicyResponseBody extends TeaModel {
 
     /**
      * <p>The network access restriction policy.</p>
-     * <p>A JSON-formatted string. For more information, see the AccessKeyPolicy structure description.</p>
+     * <p>The value is a JSON string. For more information, see the AccessKeyPolicy structure description.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;Status&quot;:&quot;Inactive&quot;,&quot;Statements&quot;:[{&quot;Value&quot;:&quot;AllowAllVPC&quot;,&quot;Type&quot;:&quot;VPCWhiteList&quot;,&quot;IPList&quot;:[&quot;::/0&quot;,&quot;0.0.0.0/0&quot;]}]}</p>

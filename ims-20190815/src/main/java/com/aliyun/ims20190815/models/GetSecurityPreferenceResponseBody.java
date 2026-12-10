@@ -288,7 +288,7 @@ public class GetSecurityPreferenceResponseBody extends TeaModel {
 
     public static class GetSecurityPreferenceResponseBodySecurityPreferenceMaxIdleDays extends TeaModel {
         /**
-         * <p>The maximum idle period, in days, for a RAM user\&quot;s AccessKey. If an AccessKey remains unused for this period, it is automatically disabled on the following day. The default value is 730.</p>
+         * <p>The maximum idle period, in days, for a RAM user&quot;s AccessKey. If an AccessKey remains unused for this period, it is automatically disabled on the following day. The default value is 730.</p>
          * 
          * <strong>example:</strong>
          * <p>730</p>

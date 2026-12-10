@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RemoveFingerprintFromOIDCProviderRequest extends TeaModel {
     /**
-     * <p>The fingerprint that you want to remove.</p>
+     * <p>The verification fingerprint to remove.</p>
      * 
      * <strong>example:</strong>
      * <p>6938fd4d98bab03faadb97b34396831e3780****</p>

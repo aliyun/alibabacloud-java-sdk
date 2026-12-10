@@ -8,7 +8,7 @@ public class ListApplicationAssignmentsForPrincipalResponseBody extends TeaModel
     public ListApplicationAssignmentsForPrincipalResponseBodyApplicationAssignment applicationAssignment;
 
     /**
-     * <p>The maximum number of entries per page.</p>
+     * <p>The maximum number of results per page.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -17,7 +17,7 @@ public class ListApplicationAssignmentsForPrincipalResponseBody extends TeaModel
     public Integer maxResults;
 
     /**
-     * <p>This parameter is returned only when the results are truncated. To retrieve the subsequent results, use NextToken in the next call.</p>
+     * <p>This parameter is returned only when the results are truncated. To retrieve the remaining results, use the NextToken value in the subsequent call.</p>
      * 
      * <strong>example:</strong>
      * <p>caeba0bbb2be03f84eb48b699f0a****</p>

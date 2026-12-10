@@ -5,32 +5,31 @@ import com.aliyun.tea.*;
 
 public class TagResourcesRequest extends TeaModel {
     /**
-     * <p>The ID of resource N.</p>
-     * <p>Valid values of N: 1 to 50. If the ResourceType parameter is set to user, the resource ID is the ID of the RAM user.</p>
+     * <p>The resource ID.</p>
+     * <p>Valid values of N: 1 to 50.
+     * If the resource type is user, the resource ID is the Resource Access Management (RAM) user ID.</p>
      * <blockquote>
-     * <p>You must specify only one of the following parameters: <code>ResourceId</code> and <code>ResourcePrincipalName</code>.</p>
+     * <p>You must specify either the ResourceId or ResourcePrincipalName parameter, but not both.</p>
      * </blockquote>
      */
     @NameInMap("ResourceId")
     public java.util.List<String> resourceId;
 
     /**
-     * <p>The name of resource N.</p>
-     * <p>Valid values of N: 1 to 50. If the ResourceType parameter is set to user, the resource name is the name of the RAM user.</p>
+     * <p>The resource name.</p>
+     * <p>Valid values of N: 1 to 50.
+     * If the resource type is user, the resource name is the username of the Resource Access Management (RAM) user.</p>
      * <blockquote>
-     * <p>You must specify only one of the following parameters: <code>ResourceId</code> and <code>ResourcePrincipalName</code>.</p>
+     * <p>You must specify either the ResourceId or ResourcePrincipalName parameter, but not both.</p>
      * </blockquote>
-     * 
-     * <strong>example:</strong>
-     * <p>TagResources</p>
      */
     @NameInMap("ResourcePrincipalName")
     public java.util.List<String> resourcePrincipalName;
 
     /**
-     * <p>The type of the resource. Valid value:</p>
+     * <p>The resource type. Valid values:</p>
      * <ul>
-     * <li>user: a Resource Access Management (RAM) user.</li>
+     * <li>user: Resource Access Management (RAM) user.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -40,8 +39,8 @@ public class TagResourcesRequest extends TeaModel {
     public String resourceType;
 
     /**
-     * <p>The key of tag N.</p>
-     * <p>Valid values of N: 1 to 20. You cannot specify empty strings as tag keys. The tag key can be up to 128 characters in length. The tag key cannot start with aliyun or acs: and cannot contain <code>http://</code> or <code>https://</code>.</p>
+     * <p>The tag key of the resource.</p>
+     * <p>Valid values of N: 1 to 20. If specified, the value cannot be an empty string. The value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain <code>http://</code> or <code>https://</code>.</p>
      */
     @NameInMap("Tag")
     public java.util.List<TagResourcesRequestTag> tag;
@@ -85,8 +84,8 @@ public class TagResourcesRequest extends TeaModel {
 
     public static class TagResourcesRequestTag extends TeaModel {
         /**
-         * <p>The key of tag N.</p>
-         * <p>Valid values of N: 1 to 20. You cannot specify empty strings as tag keys. The tag key can be up to 128 characters in length. The tag key cannot start with <code>aliyun</code> or <code>acs:</code> and cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>The tag key of the resource.</p>
+         * <p>Valid values of N: 1 to 20. The value cannot be an empty string. It can be up to 128 characters in length, and cannot start with aliyun or acs:. It cannot contain http:// or https://.</p>
          * 
          * <strong>example:</strong>
          * <p>operator</p>
@@ -95,8 +94,8 @@ public class TagResourcesRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The value of tag N.</p>
-         * <p>Valid values of N: 1 to 20. The tag value can be an empty string. The tag value can be up to 128 characters in length and cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>The tag value of the resource.</p>
+         * <p>Valid values of N: 1 to 20. The value can be an empty string. It can be up to 128 characters in length, and cannot contain http:// or https://.</p>
          * 
          * <strong>example:</strong>
          * <p>alice</p>

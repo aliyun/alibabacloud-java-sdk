@@ -15,7 +15,7 @@ public class ListApplicationAssignmentsRequest extends TeaModel {
     public String appId;
 
     /**
-     * <p>The maximum number of items per page.</p>
+     * <p>The maximum number of entries per page.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -24,7 +24,7 @@ public class ListApplicationAssignmentsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token used to retrieve the next page of results. This field is not required for the first API call.</p>
+     * <p>The token used to retrieve the next page of results. You do not need to specify this parameter for the first call.</p>
      * 
      * <strong>example:</strong>
      * <p>caeba0bbb2be03f84eb48b699f0a****</p>

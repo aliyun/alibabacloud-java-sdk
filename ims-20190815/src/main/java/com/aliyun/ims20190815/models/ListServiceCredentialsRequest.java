@@ -5,8 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListServiceCredentialsRequest extends TeaModel {
     /**
-     * <p>Specifies whether to query service credentials for all Resource Access Management (RAM) users under the Alibaba Cloud account.</p>
-     * <p>When the value is true, you cannot specify UserPrincipalName at the same time.</p>
+     * <p>Specifies whether to query the service credentials of all Resource Access Management (RAM) users under the Alibaba Cloud account. If you set this parameter to true, you cannot specify UserPrincipalName.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -30,7 +29,7 @@ public class ListServiceCredentialsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token used to retrieve the next page of results. This parameter is not required for the first API call.</p>
+     * <p>The token used to retrieve the next page of results. You do not need to specify this parameter for the first API call.</p>
      * 
      * <strong>example:</strong>
      * <p>EXAMPLE*******</p>
@@ -51,8 +50,7 @@ public class ListServiceCredentialsRequest extends TeaModel {
     public String serviceName;
 
     /**
-     * <p>The logon name of the Resource Access Management (RAM) user.</p>
-     * <p>Queries the service credentials of the specified RAM user.</p>
+     * <p>The logon name of the Resource Access Management (RAM) user. Specify this parameter to query the service credentials of a specific Resource Access Management (RAM) user.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="mailto:test@example.onaliyun.com">test@example.onaliyun.com</a></p>

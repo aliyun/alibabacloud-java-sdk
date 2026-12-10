@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListPasskeysResponseBody extends TeaModel {
     /**
-     * <p>The information about the passkeys.</p>
+     * <p>The list of passkeys.</p>
      */
     @NameInMap("Passkeys")
     public java.util.List<ListPasskeysResponseBodyPasskeys> passkeys;
@@ -42,7 +42,7 @@ public class ListPasskeysResponseBody extends TeaModel {
 
     public static class ListPasskeysResponseBodyPasskeys extends TeaModel {
         /**
-         * <p>The time when the passkey was created. The value is a timestamp.</p>
+         * <p>The creation timestamp of the passkey.</p>
          * 
          * <strong>example:</strong>
          * <p>1737450279</p>
@@ -51,7 +51,7 @@ public class ListPasskeysResponseBody extends TeaModel {
         public String createDate;
 
         /**
-         * <p>The time when the passkey was last used. The value is a timestamp.</p>
+         * <p>The timestamp when the passkey was last used.</p>
          * 
          * <strong>example:</strong>
          * <p>1737450390</p>

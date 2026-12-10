@@ -6,7 +6,7 @@ import com.aliyun.tea.*;
 public class DeletePasskeyRequest extends TeaModel {
     /**
      * <p>The ID of the passkey.</p>
-     * <p>This parameter is actually required. If you do not specify this parameter, the call fails and the error code <code>MissingPasskeyId</code> is returned.</p>
+     * <p>This parameter is required. If you do not specify this parameter, the call fails and the <code>MissingPasskeyId</code> error code is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>PASSKEY-CuZjEHhWcr7GIQOMGvkS</p>
@@ -16,6 +16,7 @@ public class DeletePasskeyRequest extends TeaModel {
 
     /**
      * <p>The logon name of the Resource Access Management (RAM) user.</p>
+     * <p>This parameter is required. If you do not specify this parameter, the call fails and the <code>MissingUserIdOrUserPrincipalName</code> error code is returned.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="mailto:test@example.onaliyun.com">test@example.onaliyun.com</a></p>

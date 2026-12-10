@@ -42,7 +42,7 @@ public class AddFingerprintToOIDCProviderResponseBody extends TeaModel {
 
     public static class AddFingerprintToOIDCProviderResponseBodyOIDCProvider extends TeaModel {
         /**
-         * <p>The Alibaba Cloud Resource Name (ARN) of the OIDC IdP.</p>
+         * <p>The ARN of the OIDC IdP.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:ram::177242285274****:oidc-provider/OIDCProvider</p>
@@ -51,7 +51,7 @@ public class AddFingerprintToOIDCProviderResponseBody extends TeaModel {
         public String arn;
 
         /**
-         * <p>The ID of the client. If multiple client IDs are returned, the client IDs are separated by commas (,).</p>
+         * <p>The client IDs. Multiple client IDs are separated by commas (,).</p>
          * 
          * <strong>example:</strong>
          * <p>498469743454717****</p>
@@ -60,13 +60,24 @@ public class AddFingerprintToOIDCProviderResponseBody extends TeaModel {
         public String clientIds;
 
         /**
-         * <p>The time when the OIDC IdP was created. The time is displayed in UTC.</p>
+         * <p>The creation time in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-11-11T06:56:03Z</p>
          */
         @NameInMap("CreateDate")
         public String createDate;
+
+        /**
+         * <p>The custom claims specified as conditions for the RAM access policy during subsequent role assumption. The value is a JSON array. Each element contains the Name (claim name) and Format (claim format. Valid values: string and array) fields. A maximum of 10 claims can be specified, and claim names must be unique.</p>
+         * <p>Claim name: Letters, digits, and special characters such as periods (.), underscores (_), and hyphens (-) are allowed. Maximum length: 128 characters. The following reserved names are not supported: iss, aud, sub, exp, iat, nbf, and nonce.</p>
+         * <p>Claim format: string or array.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[{&quot;Name&quot;:&quot;groups&quot;,&quot;Format&quot;:&quot;array&quot;},{&quot;Name&quot;:&quot;department&quot;,&quot;Format&quot;:&quot;string&quot;}]</p>
+         */
+        @NameInMap("CustomConditionClaims")
+        public String customConditionClaims;
 
         /**
          * <p>The description of the OIDC IdP.</p>
@@ -78,7 +89,7 @@ public class AddFingerprintToOIDCProviderResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The fingerprint of the HTTPS certificate. If multiple fingerprints are returned, the fingerprints are separated by commas (,).</p>
+         * <p>The verification fingerprints of the HTTPS CA certificate. Multiple fingerprints are separated by commas (,).</p>
          * 
          * <strong>example:</strong>
          * <p>502ef2deeb3c5b13ea4c3d5193629309e231****,902ef2deeb3c5b13ea4c3d5193629309e231****</p>
@@ -87,7 +98,7 @@ public class AddFingerprintToOIDCProviderResponseBody extends TeaModel {
         public String fingerprints;
 
         /**
-         * <p>The timestamp when the OIDC IdP was created.</p>
+         * <p>The creation time in UNIX timestamp format.</p>
          * 
          * <strong>example:</strong>
          * <p>1636613763000</p>
@@ -96,7 +107,7 @@ public class AddFingerprintToOIDCProviderResponseBody extends TeaModel {
         public String gmtCreate;
 
         /**
-         * <p>The timestamp when the OIDC IdP was modified.</p>
+         * <p>The update time in UNIX timestamp format.</p>
          * 
          * <strong>example:</strong>
          * <p>1636706309000</p>
@@ -105,7 +116,8 @@ public class AddFingerprintToOIDCProviderResponseBody extends TeaModel {
         public String gmtModified;
 
         /**
-         * <p>The earliest time when an external IdP can issue an ID token. If the value of the iat field in the ID token is later than the current time, the request is rejected. Unit: hours. Valid values: 1 to 168.</p>
+         * <p>The earliest issuance time allowed for an ID token issued by an external IdP. If the difference between the current time and the value of the iat field in the ID token is greater than this value, the request is rejected.
+         * Unit: hours. Valid values: 1 to 168.</p>
          * 
          * <strong>example:</strong>
          * <p>12</p>
@@ -114,7 +126,7 @@ public class AddFingerprintToOIDCProviderResponseBody extends TeaModel {
         public Long issuanceLimitTime;
 
         /**
-         * <p>The URL of the issuer.</p>
+         * <p>The issuer URL of the OIDC IdP.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://xxxxxx.example.com">https://xxxxxx.example.com</a></p>
@@ -132,7 +144,7 @@ public class AddFingerprintToOIDCProviderResponseBody extends TeaModel {
         public String OIDCProviderName;
 
         /**
-         * <p>The time when the OIDC IdP was modified. The time is displayed in UTC.</p>
+         * <p>The update time in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-11-12T08:38:29Z</p>
@@ -167,6 +179,14 @@ public class AddFingerprintToOIDCProviderResponseBody extends TeaModel {
         }
         public String getCreateDate() {
             return this.createDate;
+        }
+
+        public AddFingerprintToOIDCProviderResponseBodyOIDCProvider setCustomConditionClaims(String customConditionClaims) {
+            this.customConditionClaims = customConditionClaims;
+            return this;
+        }
+        public String getCustomConditionClaims() {
+            return this.customConditionClaims;
         }
 
         public AddFingerprintToOIDCProviderResponseBodyOIDCProvider setDescription(String description) {

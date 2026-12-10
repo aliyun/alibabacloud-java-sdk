@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateServiceCredentialRequest extends TeaModel {
     /**
-     * <p>The ID of the service credential.</p>
+     * <p>The service credential ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class UpdateServiceCredentialRequest extends TeaModel {
     public String serviceCredentialName;
 
     /**
-     * <p>The status of the service credential. Valid values: Active, Inactive. You must specify at least one of Status and ServiceCredentialName.</p>
+     * <p>The status of the service credential. Valid values: Active and Inactive. You must specify at least one of Status and ServiceCredentialName.</p>
      * 
      * <strong>example:</strong>
      * <p>Active</p>
@@ -33,7 +33,7 @@ public class UpdateServiceCredentialRequest extends TeaModel {
     public String status;
 
     /**
-     * <p>The logon name of the Resource Access Management (RAM) user. If not specified, the service credential of the current invoke identity is updated.</p>
+     * <p>The logon name of the RAM user. If you do not specify this parameter, the service credential of the current identity used to invoke the API is modified.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="mailto:test@example.onaliyun.com">test@example.onaliyun.com</a></p>

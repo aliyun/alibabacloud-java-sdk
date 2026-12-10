@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateServiceCredentialRequest extends TeaModel {
     /**
-     * <p>The expiration period of the service credential, in days. Valid values: 1 to 36600. If this parameter is not specified, the service credential never expires.</p>
+     * <p>The expiration time of the service credential, in days. Valid values: 1 to 36600. If this parameter is not specified, the service credential never expires.</p>
      * 
      * <strong>example:</strong>
      * <p>30</p>
@@ -27,7 +27,7 @@ public class CreateServiceCredentialRequest extends TeaModel {
     public String serviceCredentialName;
 
     /**
-     * <p>The service name of the Alibaba Cloud service.</p>
+     * <p>The Alibaba Cloud service name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -37,7 +37,7 @@ public class CreateServiceCredentialRequest extends TeaModel {
     public String serviceName;
 
     /**
-     * <p>The logon name of the RAM user. If this parameter is left empty, the service credential is created for the current user by default.</p>
+     * <p>The logon name of the RAM user. If this parameter is left empty, a service credential is created for the current user by default.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="mailto:test@example.onaliyun.com">test@example.onaliyun.com</a></p>
