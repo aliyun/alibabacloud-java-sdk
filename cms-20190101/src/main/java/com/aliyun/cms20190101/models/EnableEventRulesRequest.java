@@ -8,7 +8,7 @@ public class EnableEventRulesRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The names of the event rules to enable.</p>
+     * <p>The list of event rule names to enable.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("RuleNames")

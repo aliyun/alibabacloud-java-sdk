@@ -19,7 +19,7 @@ public class DescribeAlertLogHistogramRequest extends TeaModel {
      * <blockquote>
      * <ul>
      * <li>You can only query the alert history of the last year.</li>
-     * <li>The time interval between the start time (<code>StartTime</code>) and the end time (<code>EndTime</code>) must be less than or equal to 15 days.</li>
+     * <li>The interval between the start time (<code>StartTime</code>) and the end time (<code>EndTime</code>) must be less than or equal to 15 days.</li>
      * </ul>
      * </blockquote>
      * 
@@ -30,7 +30,7 @@ public class DescribeAlertLogHistogramRequest extends TeaModel {
     public Long endTime;
 
     /**
-     * <p>The alert type. Valid values:</p>
+     * <p>The Alarm Metric. Valid values:</p>
      * <ul>
      * <li>TRIGGERED: The alert is triggered.</li>
      * <li>RESOLVED: The alert recovers.</li>
@@ -43,13 +43,13 @@ public class DescribeAlertLogHistogramRequest extends TeaModel {
     public String eventType;
 
     /**
-     * <p>The dimension for data aggregation, which is equivalent to the GROUP BY clause in SQL. Valid values:</p>
+     * <p>Aggregates data by dimension, which is equivalent to the GROUP BY clause in SQL. Valid values:</p>
      * <ul>
-     * <li><code>product</code>: Aggregates data by cloud service.</li>
-     * <li><code>level</code>: Aggregates data by alert level.</li>
-     * <li><code>groupId</code>: Aggregates data by application group.</li>
-     * <li><code>contactGroup</code>: Aggregates data by alert contact group.</li>
-     * <li><code>product,metricName</code>: Aggregates data by cloud service and metric.</li>
+     * <li><code>product</code>: Statistics by cloud service.</li>
+     * <li><code>level</code>: Statistics by alert level.</li>
+     * <li><code>groupId</code>: Statistics by application group.</li>
+     * <li><code>contactGroup</code>: Statistics by alert contact group.</li>
+     * <li><code>product,metricName</code>: Statistics by cloud service and metric.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -68,7 +68,7 @@ public class DescribeAlertLogHistogramRequest extends TeaModel {
     public String groupId;
 
     /**
-     * <p>The period for retrieving logs. Unit: minutes.</p>
+     * <p>The time period for retrieving logs. Unit: minutes.</p>
      * 
      * <strong>example:</strong>
      * <p>360</p>
@@ -96,7 +96,7 @@ public class DescribeAlertLogHistogramRequest extends TeaModel {
     /**
      * <p>The name of the metric.</p>
      * <blockquote>
-     * <p>For more information about the metrics of cloud services, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service metrics</a>.</p>
+     * <p>For more information about the metrics of cloud services, see <a href="https://help.aliyun.com/document_detail/163515.html">Metrics for cloud services</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -108,7 +108,7 @@ public class DescribeAlertLogHistogramRequest extends TeaModel {
     /**
      * <p>The namespace of the cloud service.</p>
      * <blockquote>
-     * <p>For more information about the namespaces of cloud services, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service metrics</a>.</p>
+     * <p>For more information about the namespaces of cloud services, see <a href="https://help.aliyun.com/document_detail/163515.html">Metrics for cloud services</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -184,11 +184,11 @@ public class DescribeAlertLogHistogramRequest extends TeaModel {
      * <li>1: Outside the effective period.</li>
      * <li>2: Mute epoch.</li>
      * <li>3: The host is restarting.</li>
-     * <li>4: Does not send alert notifications.</li>
+     * <li>4: Do not send alerts.</li>
      * </ul>
-     * <p>&lt;props=&quot;china&quot;&gt;If the alert status is 0 and the value of Level is P2, P3, or P4, an alert is triggered. If the value of Level is OK, the alert recovers to Normal.
-     * &lt;props=&quot;intl&quot;&gt;If the alert status is 0 and the value of Level is P4, an alert is triggered. If the value of Level is OK, the alert recovers to Normal.
-     * &lt;props=&quot;partner&quot;&gt;If the alert status is 0 and the value of Level is P4, an alert is triggered. If the value of Level is OK, the alert recovers to Normal.</p>
+     * <p>&lt;props=&quot;china&quot;&gt;When the alert status is 0, if the value of Level is P2, P3, or P4, an alert is triggered. If the value of Level is OK, the alert recovers to Normal.
+     * &lt;props=&quot;intl&quot;&gt;When the alert status is 0, if the value of Level is P4, an alert is triggered. If the value of Level is OK, the alert recovers to Normal.
+     * &lt;props=&quot;partner&quot;&gt;When the alert status is 0, if the value of Level is P4, an alert is triggered. If the value of Level is OK, the alert recovers to Normal.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -197,7 +197,7 @@ public class DescribeAlertLogHistogramRequest extends TeaModel {
     public String sendStatus;
 
     /**
-     * <p><strong>[Deprecated]</strong> This parameter is deprecated. You do not need to specify this parameter.</p>
+     * <p><strong>[Deprecated]</strong> This parameter is deprecated and can be ignored.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -212,7 +212,7 @@ public class DescribeAlertLogHistogramRequest extends TeaModel {
      * <blockquote>
      * <ul>
      * <li>You can only query the alert history of the last year.</li>
-     * <li>The time interval between the start time (<code>StartTime</code>) and the end time (<code>EndTime</code>) must be less than or equal to 15 days.</li>
+     * <li>The interval between the start time (<code>StartTime</code>) and the end time (<code>EndTime</code>) must be less than or equal to 15 days.</li>
      * </ul>
      * </blockquote>
      * 

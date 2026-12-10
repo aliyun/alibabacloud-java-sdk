@@ -37,7 +37,7 @@ public class PutCustomEventRequest extends TeaModel {
 
     public static class PutCustomEventRequestEventInfo extends TeaModel {
         /**
-         * <p>The event content. Valid values of N: 1 to 50.</p>
+         * <p>The content of the event. Valid values of N: 1 to 50.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -47,7 +47,7 @@ public class PutCustomEventRequest extends TeaModel {
         public String content;
 
         /**
-         * <p>The event name. Valid values of N: 1 to 50.</p>
+         * <p>The name of the event. Valid values of N: 1 to 50.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -58,7 +58,7 @@ public class PutCustomEventRequest extends TeaModel {
 
         /**
          * <p>The ID of the application group. Valid values of N: 0 to 50.</p>
-         * <p>Default value: 0. A value of 0 indicates that the reported event does not belong to any application group.</p>
+         * <p>Default value: 0.0. A value of 0.0 indicates that the reported event does not belong to any application group.</p>
          * 
          * <strong>example:</strong>
          * <p>123456</p>

@@ -5,11 +5,8 @@ import com.aliyun.tea.*;
 
 public class RemoveTagsRequest extends TeaModel {
     /**
-     * <p>The ID of the application group.</p>
+     * <p>The IDs of the application groups.</p>
      * <p>This parameter is required.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>12345</p>
      */
     @NameInMap("GroupIds")
     public java.util.List<String> groupIds;

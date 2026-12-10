@@ -17,7 +17,7 @@ public class DescribeMetricLastResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The monitoring data list.</p>
+     * <p>The list of monitoring data.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;timestamp&quot;:1548777660000,&quot;userId&quot;:&quot;123456789876****&quot;,&quot;instanceId&quot;:&quot;i-abcdefgh12****&quot;,&quot;Minimum&quot;:93.1,&quot;Average&quot;:99.52,&quot;Maximum&quot;:100}]</p>
@@ -35,10 +35,10 @@ public class DescribeMetricLastResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The pagination cursor.</p>
+     * <p>The pagination token.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxxxxx</p>
+     * <p>15761432850009dd70bb64cff1f0fff6c0b08ffff073be5fb1e785e2b020f7fed9b5e137bd810a6d6cff5ae****</p>
      */
     @NameInMap("NextToken")
     public String nextToken;

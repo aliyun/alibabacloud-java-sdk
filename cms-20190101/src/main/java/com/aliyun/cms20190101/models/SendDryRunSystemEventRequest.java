@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class SendDryRunSystemEventRequest extends TeaModel {
     /**
-     * <p>The content of the system event.</p>
+     * <p>The content of the event.</p>
      * <blockquote>
-     * <p>The value of this parameter is a JSON object. We recommend that you include the <code>product</code>, <code>resourceId</code>, and <code>regionId</code> fields in the JSON object.</p>
+     * <p>The value of this parameter can be any valid JSON string. We recommend that the JSON string include the <code>product</code>, <code>resourceId</code>, and <code>regionId</code> keys.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -17,7 +17,7 @@ public class SendDryRunSystemEventRequest extends TeaModel {
     public String eventContent;
 
     /**
-     * <p>The name of the system event.</p>
+     * <p>The name of the event.</p>
      * <blockquote>
      * <p>For more information, see <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a>.</p>
      * </blockquote>
@@ -39,9 +39,9 @@ public class SendDryRunSystemEventRequest extends TeaModel {
     public String groupId;
 
     /**
-     * <p>The name of the cloud service.</p>
+     * <p>The name of the Alibaba Cloud service.</p>
      * <blockquote>
-     * <p>For information about the Alibaba Cloud services that are supported by CloudMonitor, see <a href="https://help.aliyun.com/document_detail/167388.html">Supported cloud services and their system events</a>.</p>
+     * <p>For more information about the Alibaba Cloud services that support events, see <a href="https://help.aliyun.com/document_detail/167388.html">System events for Alibaba Cloud services</a>.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

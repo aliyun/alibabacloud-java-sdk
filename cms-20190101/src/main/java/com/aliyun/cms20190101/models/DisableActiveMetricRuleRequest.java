@@ -5,30 +5,19 @@ import com.aliyun.tea.*;
 
 public class DisableActiveMetricRuleRequest extends TeaModel {
     /**
-     * <p>The cloud service for which you want to disable proactive alerting. Valid values:</p>
+     * <p>The name of the Alibaba Cloud service that supports one-click alert rules. Valid values:</p>
      * <ul>
-     * <li><p>ECS: Elastic Compute Service (ECS)</p>
-     * </li>
-     * <li><p>rds: ApsaraDB RDS</p>
-     * </li>
-     * <li><p>slb: Server Load Balancer (SLB)</p>
-     * </li>
-     * <li><p>redis_standard: Redis Open-Source Edition (standard architecture)</p>
-     * </li>
-     * <li><p>redis_sharding: Redis Open-Source Edition (cluster architecture)</p>
-     * </li>
-     * <li><p>redis_splitrw: Redis Open-Source Edition (read/write splitting architecture)</p>
-     * </li>
-     * <li><p>mongodb: ApsaraDB for MongoDB of the replica set architecture</p>
-     * </li>
-     * <li><p>mongodb_sharding: ApsaraDB for MongoDB of the sharded cluster architecture</p>
-     * </li>
-     * <li><p>hbase: ApsaraDB for HBase</p>
-     * </li>
-     * <li><p>elasticsearch: Elasticsearch</p>
-     * </li>
-     * <li><p>opensearch: OpenSearch</p>
-     * </li>
+     * <li>ecs: cloud server.</li>
+     * <li>rds: ApsaraDB RDS.</li>
+     * <li>slb: load balancing.</li>
+     * <li>redis_standard: open-source Redis standard architecture.</li>
+     * <li>redis_sharding: open-source Redis cluster architecture.</li>
+     * <li>redis_splitrw: open-source Redis read/write splitting architecture.</li>
+     * <li>mongodb: ApsaraDB for MongoDB (replica set).</li>
+     * <li>mongodb_sharding: ApsaraDB for MongoDB (sharded cluster).</li>
+     * <li>hbase: ApsaraDB for HBase.</li>
+     * <li>elasticsearch: Elasticsearch.</li>
+     * <li>opensearch: OpenSearch.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

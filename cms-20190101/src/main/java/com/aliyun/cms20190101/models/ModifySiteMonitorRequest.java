@@ -14,7 +14,7 @@ public class ModifySiteMonitorRequest extends TeaModel {
     public String address;
 
     /**
-     * <p>The ID of the alert rule. The alert rule must already exist in CloudMonitor. You can call the DescribeMetricRuleList operation to query the alert rule ID. For more information, see <a href="https://help.aliyun.com/document_detail/114941.html">DescribeMetricRuleList</a>.</p>
+     * <p>The ID of the alert rule. This is the ID of an existing alert rule in CloudMonitor. You can call the DescribeMetricRuleList operation to query the ID. For more information, see <a href="https://help.aliyun.com/document_detail/114941.html">DescribeMetricRuleList</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>49f7c317-7645-4cc9-94fd-ea42e122****</p>
@@ -23,7 +23,7 @@ public class ModifySiteMonitorRequest extends TeaModel {
     public String alertIds;
 
     /**
-     * <p>The custom detection period. You can only select a specific time period from Monday to Sunday for detection.</p>
+     * <p>The custom probing cycle. You can only select a specific time period from Monday to Sunday for probing.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;start_hour&quot;:0,&quot;end_hour&quot;:24, &quot;days&quot;:[0], &quot;time_zone&quot;:&quot;Local&quot;}</p>
@@ -32,12 +32,7 @@ public class ModifySiteMonitorRequest extends TeaModel {
     public String customSchedule;
 
     /**
-     * <p>Specifies whether to perform only a dry run. Valid values:</p>
-     * <ul>
-     * <li>true: Performs a dry run. The system checks parameters, permissions, resources, quotas, and dependencies without creating or modifying resources, and does not trigger probing, billing, or notifications. If the check passes, an HTTP 400 error and DryRunOperation are returned. If the check fails, the actual business error is returned.</li>
-     * <li>false: Performs the actual operation.
-     * Default value: false.</li>
-     * </ul>
+     * <p>Specifies whether to perform a dry run. Valid values: true: The system validates parameters, permissions, resources, quotas, and dependencies without creating or modifying resources, and does not trigger probing, billing, or notifications. If the validation passes, HTTP 400 and DryRunOperation are returned. If the validation fails, an actual business error is returned. false: The system performs the actual operation. Default value: false.</p>
      */
     @NameInMap("DryRun")
     public Boolean dryRun;

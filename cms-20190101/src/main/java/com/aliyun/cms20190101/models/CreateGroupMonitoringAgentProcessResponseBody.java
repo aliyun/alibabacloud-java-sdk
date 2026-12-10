@@ -43,9 +43,9 @@ public class CreateGroupMonitoringAgentProcessResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the operation was successful. Valid values:</p>
      * <ul>
-     * <li><p>true: The operation was successful.</p>
+     * <li><p>true: Successful.</p>
      * </li>
-     * <li><p>false: The operation failed.</p>
+     * <li><p>false: Failed.</p>
      * </li>
      * </ul>
      * 
@@ -102,7 +102,7 @@ public class CreateGroupMonitoringAgentProcessResponseBody extends TeaModel {
 
     public static class CreateGroupMonitoringAgentProcessResponseBodyResource extends TeaModel {
         /**
-         * <p>The group process ID.</p>
+         * <p>The ID of the group process.</p>
          * 
          * <strong>example:</strong>
          * <p>7F2B0024-4F21-48B9-A764-211CEC48****</p>

@@ -30,7 +30,7 @@ public class ModifyHybridMonitorTaskRequest extends TeaModel {
      * <p>The description of the monitoring task.</p>
      * 
      * <strong>example:</strong>
-     * <p>SLS Log Monitoring data.</p>
+     * <p>SLS log monitoring data</p>
      */
     @NameInMap("Description")
     public String description;
@@ -39,14 +39,14 @@ public class ModifyHybridMonitorTaskRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The SLS log configuration.</p>
+     * <p>The SLS log configuration. This parameter is required when you modify a task of the <code>aliyun_sls</code> type, and at least one valid statistical rule must be configured in <code>Statistics</code>. If the SLS log configuration is missing, an HTTP 400 error is returned with the error code <code>Invalid.SLSConfig</code>.</p>
      */
     @NameInMap("SLSProcessConfig")
     public ModifyHybridMonitorTaskRequestSLSProcessConfig SLSProcessConfig;
 
     /**
      * <p>The ID of the monitoring task.</p>
-     * <p>For information about how to obtain the monitoring task ID, see <a href="https://help.aliyun.com/document_detail/428624.html">DescribeHybridMonitorTaskList</a>.</p>
+     * <p>For more information about how to obtain the ID of a monitoring task, see <a href="https://help.aliyun.com/document_detail/428624.html">DescribeHybridMonitorTaskList</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -57,7 +57,7 @@ public class ModifyHybridMonitorTaskRequest extends TeaModel {
 
     /**
      * <p>The name of the monitoring task.</p>
-     * <p>For information about how to obtain the monitoring task ID, see <a href="https://help.aliyun.com/document_detail/428624.html">DescribeHybridMonitorTaskList</a>.</p>
+     * <p>For more information about how to obtain the ID of a monitoring task, see <a href="https://help.aliyun.com/document_detail/428624.html">DescribeHybridMonitorTaskList</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>SLS_task</p>
@@ -128,7 +128,7 @@ public class ModifyHybridMonitorTaskRequest extends TeaModel {
 
     public static class ModifyHybridMonitorTaskRequestAttachLabels extends TeaModel {
         /**
-         * <p>The key of the metric label.</p>
+         * <p>The key of the label for the metric.</p>
          * 
          * <strong>example:</strong>
          * <p>app_service</p>
@@ -137,7 +137,7 @@ public class ModifyHybridMonitorTaskRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The value of the metric label.</p>
+         * <p>The value of the label for the metric.</p>
          * 
          * <strong>example:</strong>
          * <p>testValue</p>
@@ -170,7 +170,7 @@ public class ModifyHybridMonitorTaskRequest extends TeaModel {
 
     public static class ModifyHybridMonitorTaskRequestSLSProcessConfigExpress extends TeaModel {
         /**
-         * <p>The alias for the result of arithmetic operations on the extended fields of the SLS log statistics.</p>
+         * <p>The alias of the arithmetic operation result of the extended fields for the SLS log statistical results.</p>
          * 
          * <strong>example:</strong>
          * <p>SuccRate</p>
@@ -179,7 +179,7 @@ public class ModifyHybridMonitorTaskRequest extends TeaModel {
         public String alias;
 
         /**
-         * <p>The result of arithmetic operations on the extended fields of the SLS log statistics.</p>
+         * <p>The arithmetic operation result of the extended fields for the SLS log statistical results.</p>
          * 
          * <strong>example:</strong>
          * <p>success_count</p>
@@ -214,8 +214,8 @@ public class ModifyHybridMonitorTaskRequest extends TeaModel {
         /**
          * <p>The filter method for parameter values in SLS logs. Valid values:</p>
          * <ul>
-         * <li><code>contain</code>: includes</li>
-         * <li><code>notContain</code>: does not include</li>
+         * <li><code>contain</code>: contains</li>
+         * <li><code>notContain</code>: does not contain</li>
          * <li><code>&gt;</code>: greater than</li>
          * <li><code>&lt;</code>: less than</li>
          * <li><code>=</code>: equal to</li>
@@ -231,7 +231,7 @@ public class ModifyHybridMonitorTaskRequest extends TeaModel {
         public String operator;
 
         /**
-         * <p>The name of the parameter to be filtered in SLS logs.</p>
+         * <p>The name of the parameter to filter in SLS logs.</p>
          * 
          * <strong>example:</strong>
          * <p>code</p>
@@ -287,10 +287,10 @@ public class ModifyHybridMonitorTaskRequest extends TeaModel {
         public java.util.List<ModifyHybridMonitorTaskRequestSLSProcessConfigFilterFilters> filters;
 
         /**
-         * <p>The relationship between multiple filter conditions for parameters. Valid values:</p>
+         * <p>The relationship between multiple parameter filter conditions. Valid values:</p>
          * <ul>
-         * <li>and: logs are processed only when all filter conditions are met. This is the default value.</li>
-         * <li>or: logs are processed when any filter condition is met.</li>
+         * <li>and (default value): The logs are processed only when all filter conditions are met.</li>
+         * <li>or: The logs are processed when any filter condition is met.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -324,7 +324,7 @@ public class ModifyHybridMonitorTaskRequest extends TeaModel {
 
     public static class ModifyHybridMonitorTaskRequestSLSProcessConfigGroupBy extends TeaModel {
         /**
-         * <p>The alias for the SLS log statistics result.</p>
+         * <p>The alias of the SLS log statistical result.</p>
          * 
          * <strong>example:</strong>
          * <p>ApiResult</p>
@@ -366,7 +366,7 @@ public class ModifyHybridMonitorTaskRequest extends TeaModel {
 
     public static class ModifyHybridMonitorTaskRequestSLSProcessConfigStatistics extends TeaModel {
         /**
-         * <p>The alias for the SLS log statistics result.</p>
+         * <p>The alias of the SLS log statistical result.</p>
          * 
          * <strong>example:</strong>
          * <p>level_count</p>
@@ -375,19 +375,19 @@ public class ModifyHybridMonitorTaskRequest extends TeaModel {
         public String alias;
 
         /**
-         * <p>The aggregation method used to process log data within the calculation period. Valid values:</p>
+         * <p>The aggregation method used to process log data based on the selected statistical method within the calculation period. Valid values:</p>
          * <ul>
-         * <li>count: count</li>
-         * <li>sum: sum</li>
-         * <li>avg: average value</li>
-         * <li>max: maximum value</li>
-         * <li>min: minimum value</li>
-         * <li>value: sampling within the period</li>
-         * <li>countps: average count per second of the specified field within the statistical period</li>
-         * <li>sumps: average sum per second of the specified field within the statistical period</li>
-         * <li>distinct: count of occurrences of the specified field after deduplication within the statistical period</li>
-         * <li>distribution: count of occurrences of field values within a specified range</li>
-         * <li>percentile: percentile of field values, such as P50</li>
+         * <li>count: counts the occurrences</li>
+         * <li>sum: calculates the sum</li>
+         * <li>avg: calculates the average value</li>
+         * <li>max: calculates the maximum value</li>
+         * <li>min: calculates the minimum value</li>
+         * <li>value: samples data within the period</li>
+         * <li>countps: calculates the average count per second of the specified field within the statistical period</li>
+         * <li>sumps: calculates the average sum per second of the specified field within the statistical period</li>
+         * <li>distinct: counts the occurrences of the specified field within the statistical period after deduplication</li>
+         * <li>distribution: calculates the number of occurrences of field values within a specific range</li>
+         * <li>percentile: calculates the percentile of field values, such as P50</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -399,7 +399,7 @@ public class ModifyHybridMonitorTaskRequest extends TeaModel {
         /**
          * <p>The statistical value of SLS logs.</p>
          * <ul>
-         * <li><p>If <code>Function</code> is set to <code>distribution</code>, this parameter specifies the lower limit of the statistical range. For example, to count the number of 2XX <code>HttpCode</code> status codes, enter 200.</p>
+         * <li><p>If <code>Function</code> is set to <code>distribution</code>, this parameter specifies the lower limit of the statistical range. For example, to count the number of 2XX HTTP status codes, enter 200.</p>
          * </li>
          * <li><p>If <code>Function</code> is set to <code>percentile</code>, this parameter specifies the percentile of the statistical distribution. For example, 0.5 indicates P50.</p>
          * </li>
@@ -414,7 +414,7 @@ public class ModifyHybridMonitorTaskRequest extends TeaModel {
         /**
          * <p>The statistical value of SLS logs.</p>
          * <blockquote>
-         * <p>This parameter is required only when <code>Function</code> is set to <code>distribution</code>. It specifies the upper limit of the statistical range. For example, to count the number of 2XX <code>HttpCode</code> status codes, enter 299.</p>
+         * <p>This parameter is required only when <code>Function</code> is set to <code>distribution</code>. It specifies the upper limit of the statistical range. For example, to count the number of 2XX HTTP status codes, enter 299.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -481,7 +481,7 @@ public class ModifyHybridMonitorTaskRequest extends TeaModel {
 
     public static class ModifyHybridMonitorTaskRequestSLSProcessConfig extends TeaModel {
         /**
-         * <p>The result of arithmetic operations on the extended fields of the SLS log statistics.</p>
+         * <p>The arithmetic operation result of the extended fields for the SLS log statistical results.</p>
          */
         @NameInMap("Express")
         public java.util.List<ModifyHybridMonitorTaskRequestSLSProcessConfigExpress> express;
@@ -493,7 +493,7 @@ public class ModifyHybridMonitorTaskRequest extends TeaModel {
         public ModifyHybridMonitorTaskRequestSLSProcessConfigFilter filter;
 
         /**
-         * <p>The spatial dimension for data aggregation, equivalent to the GROUP BY clause in SQL.</p>
+         * <p>The dimensional aggregation of data, equivalent to GROUP BY in SQL.</p>
          */
         @NameInMap("GroupBy")
         public java.util.List<ModifyHybridMonitorTaskRequestSLSProcessConfigGroupBy> groupBy;

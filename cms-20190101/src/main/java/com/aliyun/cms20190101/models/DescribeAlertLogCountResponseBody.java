@@ -5,15 +5,15 @@ import com.aliyun.tea.*;
 
 public class DescribeAlertLogCountResponseBody extends TeaModel {
     /**
-     * <p>The statistics of the alert history count.</p>
+     * <p>The alert history statistics.</p>
      */
     @NameInMap("AlertLogCount")
     public java.util.List<DescribeAlertLogCountResponseBodyAlertLogCount> alertLogCount;
 
     /**
-     * <p>The status code.</p>
+     * <p>The HTTP status code.</p>
      * <blockquote>
-     * <p>200 indicates success.</p>
+     * <p>A status code of 200 indicates that the request is successful.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -43,9 +43,9 @@ public class DescribeAlertLogCountResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the operation is successful. Valid values:</p>
      * <ul>
-     * <li><p>true: Successful.</p>
+     * <li><p>true: The operation is successful.</p>
      * </li>
-     * <li><p>false: Failed.</p>
+     * <li><p>false: The operation fails.</p>
      * </li>
      * </ul>
      * 
@@ -144,7 +144,7 @@ public class DescribeAlertLogCountResponseBody extends TeaModel {
 
     public static class DescribeAlertLogCountResponseBodyAlertLogCount extends TeaModel {
         /**
-         * <p>The number of alert history records.</p>
+         * <p>The total number of alert history records.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

@@ -35,11 +35,11 @@ public class DisableEventRulesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the operation is successful. Valid values:</p>
+     * <p>Indicates whether the operation was successful. Valid values:</p>
      * <ul>
-     * <li><p>true: Successful.</p>
+     * <li><p>true: Success.</p>
      * </li>
-     * <li><p>false: Failed.</p>
+     * <li><p>false: Failure.</p>
      * </li>
      * </ul>
      * 

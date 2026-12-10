@@ -23,7 +23,7 @@ public class DeleteSiteMonitorsResponseBody extends TeaModel {
     public DeleteSiteMonitorsResponseBodyData data;
 
     /**
-     * <p>The returned message. If the request succeeds, a success message is returned. If the request fails, the cause of the failure is returned, such as <code>TaskId not found</code>.</p>
+     * <p>The returned message. If the request is successful, a success message is returned. If the request fails, the cause of the failure is returned, such as <code>TaskId not found</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>Request succeeded</p>
@@ -32,7 +32,7 @@ public class DeleteSiteMonitorsResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>123BCC5D-8B63-48EA-B747-9A8995BE7AA6</p>

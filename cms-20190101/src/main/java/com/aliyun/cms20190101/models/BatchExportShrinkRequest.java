@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class BatchExportShrinkRequest extends TeaModel {
     /**
-     * <p>The value of Cursor. This parameter is required when you repeatedly call this operation to export data. You can obtain the value of Cursor by using one of the following methods:</p>
+     * <p>When you call this operation in a loop to export data, you must specify the <code>Cursor</code> value. You can obtain the <code>Cursor</code> value by using one of the following methods:</p>
      * <ul>
-     * <li><p>When you call this operation for the first time, you must call the Cursor operation to obtain the value of Cursor. For more information, see <a href="https://help.aliyun.com/document_detail/2330730.html">Cursor</a>.</p>
+     * <li><p>If you call this operation for the first time, you must first call the Cursor operation to obtain the <code>Cursor</code> value. For more information, see <a href="https://help.aliyun.com/document_detail/2330730.html">Cursor</a>.</p>
      * </li>
-     * <li><p>When you call this operation again, you can obtain the value of Cursor from the response of the previous call.</p>
+     * <li><p>If you call this operation again, you can obtain the <code>Cursor</code> value from the response of the previous call.</p>
      * </li>
      * </ul>
      * <p>This parameter is required.</p>
@@ -22,7 +22,7 @@ public class BatchExportShrinkRequest extends TeaModel {
 
     /**
      * <p>The maximum number of data records to return each time.</p>
-     * <p>Valid values: 1 to 10000.</p>
+     * <p>Valid values: 1 to 10,000.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -33,17 +33,17 @@ public class BatchExportShrinkRequest extends TeaModel {
 
     /**
      * <p>The measurements used to customize the returned data. By default, all measurements are returned.</p>
-     * <p>For example, the cpu_idle monitoring metric of the acs_ecs_dashboard cloud service has three measurement columns: Average, Maximum, and Minimum. If you want to return only the Average and Maximum columns, you can apply the following Settings to this parameter: [&quot;Average&quot;, &quot;Maximum&quot;].</p>
-     * <p>For more information about how to obtain the measurements of a cloud service monitoring metric, see the statistics column in <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</p>
+     * <p>For example, the <code>cpu_idle</code> monitoring metric of the <code>acs_ecs_dashboard</code> Alibaba Cloud service has three measurement columns: <code>Average</code>, <code>Maximum</code>, and <code>Minimum</code>. If you only need to return the <code>Average</code> and <code>Maximum</code> columns, the Settings of this parameter should be the <code>[&quot;Average&quot;, &quot;Maximum&quot;]</code> array.</p>
+     * <p>For more information about how to obtain the measurements of a monitoring metric for an Alibaba Cloud service, see the <code>statistics</code> column in <a href="https://help.aliyun.com/document_detail/163515.html">cloud service monitoring metrics</a>.</p>
      */
     @NameInMap("Measurements")
     public String measurementsShrink;
 
     /**
-     * <p>The name of the cloud service monitoring metric.</p>
-     * <p>For more information about how to obtain the name of a cloud service monitoring metric, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</p>
+     * <p>The name of the metric for the Alibaba Cloud service.</p>
+     * <p>For more information about how to obtain the metric name of an Alibaba Cloud service, see <a href="https://help.aliyun.com/document_detail/163515.html">cloud service monitoring metrics</a>.</p>
      * <blockquote>
-     * <p>This parameter must be the same as the Metric request parameter in the Cursor operation.</p>
+     * <p>This parameter must be the same as the <code>Metric</code> request parameter in the Cursor operation.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -54,10 +54,10 @@ public class BatchExportShrinkRequest extends TeaModel {
     public String metric;
 
     /**
-     * <p>The data namespace of the cloud service.</p>
-     * <p>For more information about how to obtain the data namespace of a cloud service, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</p>
+     * <p>The data namespace of the Alibaba Cloud service.</p>
+     * <p>For more information about how to obtain the data namespace of an Alibaba Cloud service, see <a href="https://help.aliyun.com/document_detail/163515.html">cloud service monitoring metrics</a>.</p>
      * <blockquote>
-     * <p>This parameter must be the same as the Namespace request parameter in the Cursor operation.</p>
+     * <p>This parameter must be the same as the <code>Namespace</code> request parameter in the Cursor operation.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

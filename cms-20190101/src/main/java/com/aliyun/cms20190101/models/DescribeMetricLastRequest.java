@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class DescribeMetricLastRequest extends TeaModel {
     /**
-     * <p>The monitoring dimensions of the specified resource.</p>
-     * <p>Format: a collection of <code>key:value</code> pairs. Example: <code>{&quot;userId&quot;:&quot;120886317861****&quot;}</code> or <code>{&quot;instanceId&quot;:&quot;i-2ze2d6j5uhg20x47****&quot;}</code>.</p>
+     * <p>The monitoring dimensions of the specified resources.</p>
+     * <p>Format: a set of <code>key:value</code> pairs, such as <code>{&quot;userId&quot;:&quot;120886317861****&quot;}</code> and <code>{&quot;instanceId&quot;:&quot;i-2ze2d6j5uhg20x47****&quot;}</code>.</p>
      * <blockquote>
-     * <p>A maximum of 50 instances can be queried in a single request.</p>
+     * <p>A single request supports batch queries for up to 50 instances.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -18,15 +18,15 @@ public class DescribeMetricLastRequest extends TeaModel {
     public String dimensions;
 
     /**
-     * <p>The end time for querying the metric.</p>
-     * <p>The system automatically limits the query start time (query window size) based on data granularity:</p>
+     * <p>The end time of the query for the metric.</p>
+     * <p>The system automatically limits the start time of the query (the query window size) based on the data precision:</p>
      * <ol>
      * <li>Second-level data: The maximum query span is 20 minutes (start time = Max(startTime, EndTime - 20min)).</li>
      * <li>Minute-level data: The maximum query span is 2 hours (start time = Max(startTime, EndTime - 2h)).</li>
      * <li>Hour-level data: The maximum query span is 2 days (start time = Max(startTime, EndTime - 2d)).</li>
      * </ol>
      * <blockquote>
-     * <p>If the specified startTime is earlier than the limit, the system automatically uses the limit as the actual query start time.</p>
+     * <p>If the specified startTime is earlier than the limited time, the system automatically uses the limited time as the actual start time of the query.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -36,7 +36,7 @@ public class DescribeMetricLastRequest extends TeaModel {
     public String endTime;
 
     /**
-     * <p>The expression for real-time computation on existing query results.</p>
+     * <p>The expression used for real-time computation on existing query results.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;groupby&quot;:[&quot;userId&quot;,&quot;instanceId&quot;]}</p>
@@ -45,10 +45,10 @@ public class DescribeMetricLastRequest extends TeaModel {
     public String express;
 
     /**
-     * <p>The number of entries per page for monitoring data. This parameter is used for paged query.</p>
-     * <p>Default value: 1000, which indicates 1000 entries of monitoring data per page.</p>
+     * <p>The number of entries to return on each page for a paged query. This parameter is used for paging.</p>
+     * <p>Default value: 1000, which means 1,000 entries of monitoring data per page.</p>
      * <blockquote>
-     * <p>The maximum value of Length in a single request is 1440.</p>
+     * <p>The maximum value of Length for a single request is 1440.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -58,8 +58,8 @@ public class DescribeMetricLastRequest extends TeaModel {
     public String length;
 
     /**
-     * <p>The metric name of the cloud service.</p>
-     * <p>For information about metric names, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</p>
+     * <p>The name of the metric for the cloud service.</p>
+     * <p>For more information about metric names, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -69,8 +69,8 @@ public class DescribeMetricLastRequest extends TeaModel {
     public String metricName;
 
     /**
-     * <p>The namespace of the cloud service.</p>
-     * <p>For information about namespaces of cloud services, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</p>
+     * <p>The data namespace of the cloud service.</p>
+     * <p>For more information about the data namespaces of cloud services, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -80,10 +80,10 @@ public class DescribeMetricLastRequest extends TeaModel {
     public String namespace;
 
     /**
-     * <p>The pagination cursor.</p>
+     * <p>The pagination token.</p>
      * <ul>
-     * <li>If the query results that match the filter conditions exceed the page size, a pagination cursor is returned.</li>
-     * <li>To retrieve the next page of data, use the returned cursor value as the request parameter until no cursor value is returned, which indicates that all data has been retrieved.</li>
+     * <li>If the number of returned results that match the query conditions exceeds the page size, this pagination token is returned.</li>
+     * <li>To obtain the next page of data, use the returned token as a request parameter. Repeat this process until no token is returned, which indicates that all data has been retrieved.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -98,8 +98,8 @@ public class DescribeMetricLastRequest extends TeaModel {
      * <p>Unit: seconds.</p>
      * <blockquote>
      * <ul>
-     * <li>If you do not set the statistical period, monitoring data is queried based on the reporting period that was specified when the metric was registered.<ul>
-     * <li>The statistical period varies by metric (<code>MetricName</code>) for each cloud service. For more information, see the <code>Min Periods</code> column on the metric list page of the target cloud service in <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</li>
+     * <li>If you do not specify the statistical period, the monitoring data is queried based on the reporting period applied for when the metric was registered.<ul>
+     * <li>The statistical period varies with the metric (<code>MetricName</code>) of each cloud service. For more information, see the <code>Min Periods</code> column on the <strong>Metric list</strong> page of the target cloud service in <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</li>
      * </ul>
      * </li>
      * </ul>
@@ -116,9 +116,9 @@ public class DescribeMetricLastRequest extends TeaModel {
 
     /**
      * <p>The start time.</p>
-     * <p>Two formats are supported: 1. A UNIX timestamp string in milliseconds (ms), which represents the number of milliseconds elapsed since 1970-01-01 00:00:00 UTC. 2. A time string in the ISO 8601 format of YYYY-MM-DDThh:mm:ssZ in UTC.</p>
+     * <p>Two formats are supported: 1. UNIX timestamp string in milliseconds, which is the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970; 2. ISO 8601 standard time string in the YYYY-MM-DDThh:mm:ssZ format, in UTC.</p>
      * <blockquote>
-     * <p>The query range uses a left-exclusive and right-inclusive mode. StartTime cannot be equal to or greater than EndTime, and the interval between them must be less than or equal to 31 days.</p>
+     * <p>The query range uses a left-open and right-closed interval. StartTime cannot be equal to or greater than EndTime, and the interval between them must be less than or equal to 31 days.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

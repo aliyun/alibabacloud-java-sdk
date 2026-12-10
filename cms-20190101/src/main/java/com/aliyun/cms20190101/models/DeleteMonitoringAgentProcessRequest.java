@@ -17,7 +17,7 @@ public class DeleteMonitoringAgentProcessRequest extends TeaModel {
     /**
      * <p>The process ID.</p>
      * <blockquote>
-     * <p>You must specify either ProcessId or ProcessName.</p>
+     * <p>You must specify either <code>ProcessId</code> or <code>ProcessName</code>. Obtain the ProcessId from the returned records of DescribeMonitoringAgentProcesses for the target InstanceId. Do not guess based on the operating system process name or records from other hosts.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -29,7 +29,7 @@ public class DeleteMonitoringAgentProcessRequest extends TeaModel {
     /**
      * <p>The process name.</p>
      * <blockquote>
-     * <p>You must specify either ProcessId or ProcessName.</p>
+     * <p>You must specify either <code>ProcessId</code> or <code>ProcessName</code>. Obtain the ProcessName from the returned records of DescribeMonitoringAgentProcesses for the target InstanceId. Do not guess based on the operating system process name or records from other hosts.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

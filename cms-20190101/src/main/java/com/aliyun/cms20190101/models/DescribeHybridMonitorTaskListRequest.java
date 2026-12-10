@@ -6,7 +6,7 @@ import com.aliyun.tea.*;
 public class DescribeHybridMonitorTaskListRequest extends TeaModel {
     /**
      * <p>The ID of the application group.</p>
-     * <p>For information about how to obtain the ID of an application group, see <a href="https://help.aliyun.com/document_detail/115032.html">DescribeMonitorGroups</a>.</p>
+     * <p>For more information about how to obtain the ID of an application group, see <a href="https://help.aliyun.com/document_detail/115032.html">DescribeMonitorGroups</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>3607****</p>
@@ -15,12 +15,10 @@ public class DescribeHybridMonitorTaskListRequest extends TeaModel {
     public String groupId;
 
     /**
-     * <p>Specifies whether the returned result includes metric import tasks for Alibaba Cloud services. Valid values:</p>
+     * <p>Specifies whether the response includes data import tasks for Alibaba Cloud services. Valid values:</p>
      * <ul>
-     * <li><p>true (default): The returned result includes metric import tasks for Alibaba Cloud services.</p>
-     * </li>
-     * <li><p>false: The returned result excludes metric import tasks for Alibaba Cloud services.</p>
-     * </li>
+     * <li>true: The response includes data import tasks for Alibaba Cloud services. This is the default value.</li>
+     * <li>false: The response does not include data import tasks for Alibaba Cloud services.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -30,7 +28,7 @@ public class DescribeHybridMonitorTaskListRequest extends TeaModel {
     public Boolean includeAliyunTask;
 
     /**
-     * <p>The keyword that is used for the search.</p>
+     * <p>The search keyword.</p>
      * 
      * <strong>example:</strong>
      * <p>task</p>
@@ -40,7 +38,7 @@ public class DescribeHybridMonitorTaskListRequest extends TeaModel {
 
     /**
      * <p>The name of the namespace.</p>
-     * <p>For information about how to obtain the name of a namespace, see <a href="https://help.aliyun.com/document_detail/428880.html">DescribeHybridMonitorNamespaceList</a>.</p>
+     * <p>For more information about how to obtain the name of a namespace, see <a href="https://help.aliyun.com/document_detail/428880.html">DescribeHybridMonitorNamespaceList</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>aliyun</p>
@@ -50,7 +48,7 @@ public class DescribeHybridMonitorTaskListRequest extends TeaModel {
 
     /**
      * <p>The page number.</p>
-     * <p>Pages start from page 1. Default value: 1.</p>
+     * <p>Minimum value: 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -59,8 +57,8 @@ public class DescribeHybridMonitorTaskListRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page.</p>
-     * <p>Pages start from page 1. Default value: 10.</p>
+     * <p>The number of entries to return on each page.</p>
+     * <p>Minimum value: 1. Default value: 10.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -72,9 +70,9 @@ public class DescribeHybridMonitorTaskListRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the member account.</p>
+     * <p>The ID of the member.</p>
      * <blockquote>
-     * <p>This parameter is required only if you use a management account to call this operation to delete the metric import tasks that belong to a member in a resource directory. In this case, the <code>TaskType</code> parameter is set to <code>aliyun_fc</code>.</p>
+     * <p>This parameter is required only when you use a management account to call this operation to delete an Alibaba Cloud data import task (where TaskType is aliyun_fc) of a member.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -84,7 +82,7 @@ public class DescribeHybridMonitorTaskListRequest extends TeaModel {
     public Long targetUserId;
 
     /**
-     * <p>The ID of the metric import task.</p>
+     * <p>The ID of the monitoring task.</p>
      * 
      * <strong>example:</strong>
      * <p>36****</p>
@@ -93,12 +91,10 @@ public class DescribeHybridMonitorTaskListRequest extends TeaModel {
     public String taskId;
 
     /**
-     * <p>The type of the metric import task. Valid values:</p>
+     * <p>The type of the monitoring task. Valid values:</p>
      * <ul>
-     * <li><p>aliyun_fc: metric import tasks for Alibaba Cloud services</p>
-     * </li>
-     * <li><p>aliyun_sls: metrics for logs imported from Log Service</p>
-     * </li>
+     * <li>aliyun_fc: data import tasks for Alibaba Cloud services.</li>
+     * <li>aliyun_sls: metrics for Simple Log Service (SLS) logs.</li>
      * </ul>
      * 
      * <strong>example:</strong>

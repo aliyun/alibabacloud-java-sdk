@@ -16,9 +16,9 @@ public class DescribeEventRuleListRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable the event-triggered alert rule. Valid values:</p>
      * <ul>
-     * <li><p>true: enabled. This is the default value.</p>
+     * <li><p>true (default): The rule is enabled.</p>
      * </li>
-     * <li><p>false: disabled.</p>
+     * <li><p>false: The rule is disabled.</p>
      * </li>
      * </ul>
      * 
@@ -38,7 +38,8 @@ public class DescribeEventRuleListRequest extends TeaModel {
     public String namePrefix;
 
     /**
-     * <p>The page number. Minimum value: 1. Default value: 1.</p>
+     * <p>The page number.</p>
+     * <p>Starting value: 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -47,7 +48,8 @@ public class DescribeEventRuleListRequest extends TeaModel {
     public String pageNumber;
 
     /**
-     * <p>The number of entries to return on each page. Minimum value: 1. Default value: 10.</p>
+     * <p>The number of entries to return on each page.</p>
+     * <p>Starting value: 1. Default value: 10.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

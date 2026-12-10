@@ -35,11 +35,7 @@ public class DescribeUnhealthyHostAvailabilityResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the operation is successful. Valid values:</p>
-     * <ul>
-     * <li>true: Successful.</li>
-     * <li>false: Failed.</li>
-     * </ul>
+     * <p>Indicates whether the operation is successful. Valid values: - true: Successful. - false: Failed.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

@@ -14,11 +14,11 @@ public class DescribeAlertLogCountRequest extends TeaModel {
     public String contactGroup;
 
     /**
-     * <p>The end timestamp for querying alert history.</p>
+     * <p>The end timestamp of the time range to query the alert history.</p>
      * <p>Unit: milliseconds.</p>
      * <p>You can only query the alert history within the last year. If the query time range exceeds one year, the return value of the <code>AlertLogCount</code> parameter is empty.</p>
      * <blockquote>
-     * <p>The interval between the start time (StartTime) and the end time (EndTime) must be less than or equal to 15 days. You must specify both parameters or neither. If you do not specify these parameters, the alert history within the last 15 minutes is queried by default.</p>
+     * <p>The interval between the start time (StartTime) and the end time (EndTime) must be less than or equal to 15 days. You must specify both parameters or neither of them. If you do not specify these parameters, the alert history of the last 15 minutes is queried by default.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -28,11 +28,11 @@ public class DescribeAlertLogCountRequest extends TeaModel {
     public Long endTime;
 
     /**
-     * <p>The Alarm Metric. Valid values:</p>
+     * <p>The alert type. Valid values:</p>
      * <ul>
-     * <li><p>TRIGGERED: Alert triggered.</p>
+     * <li><p>TRIGGERED: The alert is triggered.</p>
      * </li>
-     * <li><p>RESOLVED: Alert recovered.</p>
+     * <li><p>RESOLVED: The alert is resolved.</p>
      * </li>
      * </ul>
      * 
@@ -43,13 +43,13 @@ public class DescribeAlertLogCountRequest extends TeaModel {
     public String eventType;
 
     /**
-     * <p>Aggregates data by spatial dimension, which is equivalent to the GROUP BY clause in SQL. Valid values:</p>
+     * <p>The dimension by which data is aggregated. This parameter is equivalent to the GROUP BY clause in SQL. Valid values:</p>
      * <ul>
-     * <li><code>product</code>: Aggregates by Alibaba Cloud service.</li>
-     * <li><code>level</code>: Aggregates by alert level.</li>
-     * <li><code>groupId</code>: Aggregates by application group.</li>
-     * <li><code>contactGroup</code>: Aggregates by alert contact group.</li>
-     * <li><code>product,metricName</code>: Aggregates by Alibaba Cloud service and metric.</li>
+     * <li><code>product</code>: Aggregates data by cloud service.</li>
+     * <li><code>level</code>: Aggregates data by alert level.</li>
+     * <li><code>groupId</code>: Aggregates data by application group.</li>
+     * <li><code>contactGroup</code>: Aggregates data by alert contact group.</li>
+     * <li><code>product,metricName</code>: Aggregates data by cloud service and metric.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -69,7 +69,7 @@ public class DescribeAlertLogCountRequest extends TeaModel {
     public String groupId;
 
     /**
-     * <p>The time range for retrieving logs. Unit: minutes.</p>
+     * <p>The time period for querying logs. Unit: minutes.</p>
      * 
      * <strong>example:</strong>
      * <p>360</p>
@@ -79,14 +79,14 @@ public class DescribeAlertLogCountRequest extends TeaModel {
 
     /**
      * <p>The alert level and notification method. Valid values:</p>
-     * <p>&lt;props=&quot;china&quot;&gt;- P2: Phone call, text message, email, and DingTalk chatbot.</p>
-     * <p>&lt;props=&quot;china&quot;&gt;- P3: Text message, email, and DingTalk chatbot.</p>
-     * <p>&lt;props=&quot;china&quot;&gt;- P4: Email and DingTalk chatbot.</p>
-     * <p>&lt;props=&quot;china&quot;&gt;- OK: No alerts.</p>
-     * <p>&lt;props=&quot;intl&quot;&gt;- P4: Email and DingTalk chatbot.</p>
-     * <p>&lt;props=&quot;intl&quot;&gt;- OK: No alerts.</p>
-     * <p>&lt;props=&quot;partner&quot;&gt;- P4: Email and DingTalk chatbot.</p>
-     * <p>&lt;props=&quot;partner&quot;&gt;- OK: No alerts.</p>
+     * <p>&lt;props=&quot;china&quot;&gt;- P2: Phone call + text message + email + DingTalk chatbot.</p>
+     * <p>&lt;props=&quot;china&quot;&gt;- P3: Text message + email + DingTalk chatbot.</p>
+     * <p>&lt;props=&quot;china&quot;&gt;- P4: Email + DingTalk chatbot.</p>
+     * <p>&lt;props=&quot;china&quot;&gt;- OK: No alert.</p>
+     * <p>&lt;props=&quot;intl&quot;&gt;- P4: Email + DingTalk chatbot.</p>
+     * <p>&lt;props=&quot;intl&quot;&gt;- OK: No alert.</p>
+     * <p>&lt;props=&quot;partner&quot;&gt;- P4: Email + DingTalk chatbot.</p>
+     * <p>&lt;props=&quot;partner&quot;&gt;- OK: No alert.</p>
      * 
      * <strong>example:</strong>
      * <p>P4</p>
@@ -97,7 +97,7 @@ public class DescribeAlertLogCountRequest extends TeaModel {
     /**
      * <p>The name of the metric.</p>
      * <blockquote>
-     * <p>For more information about the metrics of Alibaba Cloud services, see <a href="https://help.aliyun.com/document_detail/163515.html">Metrics of Alibaba Cloud services</a>.</p>
+     * <p>For more information about the metrics of cloud services, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service metrics</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -107,9 +107,9 @@ public class DescribeAlertLogCountRequest extends TeaModel {
     public String metricName;
 
     /**
-     * <p>The namespace of the Alibaba Cloud service.</p>
+     * <p>The namespace of the cloud service.</p>
      * <blockquote>
-     * <p>For more information about the namespaces of Alibaba Cloud services, see <a href="https://help.aliyun.com/document_detail/163515.html">Metrics of Alibaba Cloud services</a>.</p>
+     * <p>For more information about the namespaces of cloud services, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service metrics</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -137,7 +137,7 @@ public class DescribeAlertLogCountRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The abbreviation of the Alibaba Cloud service name.</p>
+     * <p>The abbreviation of the cloud service name.</p>
      * 
      * <strong>example:</strong>
      * <p>ECS</p>
@@ -179,15 +179,15 @@ public class DescribeAlertLogCountRequest extends TeaModel {
     /**
      * <p>The alert status. Valid values:</p>
      * <ul>
-     * <li>0: Alert triggered or recovered to Normal.</li>
-     * <li>1: Not in the effective period.</li>
-     * <li>2: mute for epoch.</li>
-     * <li>3: Host restarting.</li>
-     * <li>4: Do not send alerts.</li>
+     * <li>0: An alert is triggered or the alert returns to Normal.</li>
+     * <li>1: Outside the effective period.</li>
+     * <li>2: Mute for.</li>
+     * <li>3: The host is restarting.</li>
+     * <li>4: Alerts are not sent.</li>
      * </ul>
-     * <p>&lt;props=&quot;china&quot;&gt;When the alert status is 0, if the value of Level is P2, P3, or P4, an alert is triggered. If the value of Level is OK, the alert is recovered to Normal.
-     * &lt;props=&quot;intl&quot;&gt;When the alert status is 0, if the value of Level is P4, an alert is triggered. If the value of Level is OK, the alert is recovered to Normal.
-     * &lt;props=&quot;partner&quot;&gt;When the alert status is 0, if the value of Level is P4, an alert is triggered. If the value of Level is OK, the alert is recovered to Normal.</p>
+     * <p>&lt;props=&quot;china&quot;&gt;When the alert status is 0, if the value of Level is P2, P3, or P4, an alert is triggered. If the value of Level is OK, the alert returns to Normal.
+     * &lt;props=&quot;intl&quot;&gt;When the alert status is 0, if the value of Level is P4, an alert is triggered. If the value of Level is OK, the alert returns to Normal.
+     * &lt;props=&quot;partner&quot;&gt;When the alert status is 0, if the value of Level is P4, an alert is triggered. If the value of Level is OK, the alert returns to Normal.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -196,7 +196,7 @@ public class DescribeAlertLogCountRequest extends TeaModel {
     public String sendStatus;
 
     /**
-     * <p><strong>[Deprecated]</strong> This parameter is deprecated. You can ignore this parameter.</p>
+     * <p><strong>[Deprecated]</strong> This parameter is deprecated and can be ignored.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -206,11 +206,11 @@ public class DescribeAlertLogCountRequest extends TeaModel {
     public String sourceType;
 
     /**
-     * <p>The start timestamp for querying alert history.</p>
+     * <p>The start timestamp of the time range to query the alert history.</p>
      * <p>Unit: milliseconds.</p>
      * <p>You can only query the alert history within the last year. If the query time range exceeds one year, the return value of the <code>AlertLogCount</code> parameter is empty.</p>
      * <blockquote>
-     * <p>The interval between the start time (StartTime) and the end time (EndTime) must be less than or equal to 15 days. You must specify both parameters or neither. If you do not specify these parameters, the alert history within the last 15 minutes is queried by default.</p>
+     * <p>The interval between the start time (StartTime) and the end time (EndTime) must be less than or equal to 15 days. You must specify both parameters or neither of them. If you do not specify these parameters, the alert history of the last 15 minutes is queried by default.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

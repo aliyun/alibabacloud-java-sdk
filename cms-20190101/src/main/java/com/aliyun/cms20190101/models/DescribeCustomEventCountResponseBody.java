@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class DescribeCustomEventCountResponseBody extends TeaModel {
     /**
-     * <p>The status code.</p>
+     * <p>The HTTP status code.</p>
      * <blockquote>
-     * <p>The status code 200 indicates that the request was successful.</p>
+     * <p>A status code of 200 indicates success.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -20,7 +20,7 @@ public class DescribeCustomEventCountResponseBody extends TeaModel {
     public DescribeCustomEventCountResponseBodyCustomEventCounts customEventCounts;
 
     /**
-     * <p>The returned message. If the request was successful, a success message is returned. If the request failed, an error message is returned.</p>
+     * <p>The returned message. A success message is returned if the request is successful. The cause of the failure is returned if the request fails.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -29,7 +29,7 @@ public class DescribeCustomEventCountResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>60912C8D-B340-4253-ADE7-61ACDFD25CFC</p>
@@ -38,7 +38,7 @@ public class DescribeCustomEventCountResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values: true and false.</p>
+     * <p>Indicates whether the operation was successful. A value of true indicates success. A value of false indicates failure.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

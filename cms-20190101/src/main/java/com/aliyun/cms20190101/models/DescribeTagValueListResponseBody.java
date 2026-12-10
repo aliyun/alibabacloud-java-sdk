@@ -5,10 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeTagValueListResponseBody extends TeaModel {
     /**
-     * <p>The status code.</p>
-     * <blockquote>
-     * <p>A status code of 200 indicates a successful response.</p>
-     * </blockquote>
+     * <p>The status code. 200 indicates success.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -37,9 +34,9 @@ public class DescribeTagValueListResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the operation was successful. Valid values:</p>
      * <ul>
-     * <li><p>true: The operation was successful.</p>
+     * <li><p>true: Successful.</p>
      * </li>
-     * <li><p>false: The operation failed.</p>
+     * <li><p>false: Failed.</p>
      * </li>
      * </ul>
      * 

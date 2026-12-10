@@ -9,12 +9,12 @@ public class CursorRequest extends TeaModel {
      * <p>Unit: milliseconds.</p>
      * <blockquote>
      * <ul>
-     * <li>UNIX timestamp: the number of milliseconds that have elapsed since January 1, 1970. The ISO 8601 format (YYYY-MM-DDThh:mm:ssZ) is also supported. Example: 2023-01-01T00:00:00Z, which specifies 00:00:00 on January 1, 2023 (UTC).</li>
+     * <li>UNIX timestamp: the number of milliseconds that have elapsed since January 1, 1970. The ISO 8601 standard format (YYYY-MM-DDThh:mm:ssZ) is supported. Example: 2023-01-01T00:00:00Z, which specifies 00:00:00 on January 1, 2023 (UTC).</li>
      * </ul>
      * </blockquote>
      * <ul>
      * <li>If you do not specify the end time, the end time is infinite. In real-time export scenarios, you can leave this parameter empty.</li>
-     * <li>The TTL of monitoring data in CloudMonitor varies with the time granularity. Refer to the data TTL corresponding to the <code>Period</code> request parameter to set a reasonable time interval.</li>
+     * <li>The TTL of monitoring data in CloudMonitor varies based on the time granularity. Refer to the data TTL corresponding to the <code>Period</code> request parameter to set an appropriate time interval.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -30,8 +30,8 @@ public class CursorRequest extends TeaModel {
     public java.util.List<Matcher> matchers;
 
     /**
-     * <p>The name of the metric for cloud service monitoring.</p>
-     * <p>For more information about how to obtain the metric name for cloud service monitoring, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</p>
+     * <p>The name of the metric for the cloud service.</p>
+     * <p>For more information about how to obtain the metric name of a cloud service, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -67,9 +67,9 @@ public class CursorRequest extends TeaModel {
 
     /**
      * <p>The start timestamp.</p>
-     * <p>The ISO 8601 format (YYYY-MM-DDThh:mm:ssZ) is supported. Example: 2023-01-01T00:00:00Z, which specifies 00:00:00 on January 1, 2023 (UTC).</p>
+     * <p>The ISO 8601 standard format (YYYY-MM-DDThh:mm:ssZ) is supported. Example: 2023-01-01T00:00:00Z, which specifies 00:00:00 on January 1, 2023 (UTC).</p>
      * <blockquote>
-     * <p>The time-to-live (TTL) of monitoring data in CloudMonitor varies with the time granularity. Refer to the data TTL corresponding to the <code>Period</code> request parameter to set a reasonable time interval.</p>
+     * <p>The time-to-live (TTL) of monitoring data in CloudMonitor varies based on the time granularity. Refer to the data TTL corresponding to the <code>Period</code> request parameter to set an appropriate time interval.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

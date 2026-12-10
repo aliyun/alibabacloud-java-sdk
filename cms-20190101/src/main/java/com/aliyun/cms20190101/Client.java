@@ -73,7 +73,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This topic provides an example of attaching a tag to the application group <code>7301****</code>. The tag key is <code>key1</code> and the tag value is <code>value1</code>.</p>
+     * <p>This topic provides an example to attach a tag to the application group <code>7301****</code>. The tag key is <code>key1</code> and the tag value is <code>value1</code>.</p>
      * 
      * <b>summary</b> : 
      * <p>Attaches tags to a specified application group.</p>
@@ -112,7 +112,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This topic provides an example of attaching a tag to the application group <code>7301****</code>. The tag key is <code>key1</code> and the tag value is <code>value1</code>.</p>
+     * <p>This topic provides an example to attach a tag to the application group <code>7301****</code>. The tag key is <code>key1</code> and the tag value is <code>value1</code>.</p>
      * 
      * <b>summary</b> : 
      * <p>Attaches tags to a specified application group.</p>
@@ -127,7 +127,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This topic provides an example to show how to apply the alert template <code>700****</code> to the application group <code>123456</code>. The ID of the generated alert rule is <code>applyTemplate8ab74c6b-9f27-47ab-8841-de01dc08****</code>, and the name is <code>test123</code>.</p>
+     * <p>This topic provides an example of applying the alert template <code>700****</code> to the application group <code>123456</code>. The ID of the generated alert rule is <code>applyTemplate8ab74c6b-9f27-47ab-8841-de01dc08****</code>, and the name is <code>test123</code>.</p>
      * 
      * <b>summary</b> : 
      * <p>Applies an alert template to an application group to generate alert rules.</p>
@@ -202,7 +202,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This topic provides an example to show how to apply the alert template <code>700****</code> to the application group <code>123456</code>. The ID of the generated alert rule is <code>applyTemplate8ab74c6b-9f27-47ab-8841-de01dc08****</code>, and the name is <code>test123</code>.</p>
+     * <p>This topic provides an example of applying the alert template <code>700****</code> to the application group <code>123456</code>. The ID of the generated alert rule is <code>applyTemplate8ab74c6b-9f27-47ab-8841-de01dc08****</code>, and the name is <code>test123</code>.</p>
      * 
      * <b>summary</b> : 
      * <p>Applies an alert template to an application group to generate alert rules.</p>
@@ -268,9 +268,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h3>Before you begin</h3>
-     * <p>Make sure that you have called the <a href="https://help.aliyun.com/document_detail/2330730.html">Cursor</a> operation to obtain the initial Cursor.</p>
+     * <p>Make sure that you have called the <a href="https://help.aliyun.com/document_detail/2330730.html">Cursor</a> operation to obtain the initial <code>Cursor</code>.</p>
      * <h3>Usage notes</h3>
-     * <p>This topic provides an example on how to export the monitoring data of the cpu_idle metric for the acs_ecs_dashboard cloud service based on an initial Cursor. A maximum of 1,000 data records are returned each time.</p>
+     * <p>This topic provides an example on how to export the monitoring data of the <code>cpu_idle</code> metric for the <code>acs_ecs_dashboard</code> Alibaba Cloud service by using an initial <code>Cursor</code>. A maximum of 1,000 data records are returned each time.</p>
      * 
      * <b>summary</b> : 
      * <p>Exports the monitoring data defined in the Cursor operation.</p>
@@ -328,9 +328,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h3>Before you begin</h3>
-     * <p>Make sure that you have called the <a href="https://help.aliyun.com/document_detail/2330730.html">Cursor</a> operation to obtain the initial Cursor.</p>
+     * <p>Make sure that you have called the <a href="https://help.aliyun.com/document_detail/2330730.html">Cursor</a> operation to obtain the initial <code>Cursor</code>.</p>
      * <h3>Usage notes</h3>
-     * <p>This topic provides an example on how to export the monitoring data of the cpu_idle metric for the acs_ecs_dashboard cloud service based on an initial Cursor. A maximum of 1,000 data records are returned each time.</p>
+     * <p>This topic provides an example on how to export the monitoring data of the <code>cpu_idle</code> metric for the <code>acs_ecs_dashboard</code> Alibaba Cloud service by using an initial <code>Cursor</code>. A maximum of 1,000 data records are returned each time.</p>
      * 
      * <b>summary</b> : 
      * <p>Exports the monitoring data defined in the Cursor operation.</p>
@@ -345,11 +345,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation supports the following Alibaba Cloud services: Elastic Compute Service (ECS) cloud servers, ApsaraDB RDS, and Server Load Balancer (SLB).
-     * This topic provides an example of automatically creating an application group for resources attached with the <code>ecs_instance</code> tag key. The alert contact group for the application group is <code>ECS_Group</code>.</p>
+     * <p>This operation supports the following Alibaba Cloud services: Elastic Computing Service (ECS) servers, ApsaraDB RDS databases, and Server Load Balancer (SLB).
+     * This topic provides an example of automatically creating an application group for resources that are attached with the <code>ecs_instance</code> tag key. The alert contact group of the application group is <code>ECS_Group</code>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Automatically creates an application group based on tags.</p>
+     * <p>Invokes the CreateDynamicTagGroup operation to automatically create an application group based on tags.</p>
      * 
      * @param request CreateDynamicTagGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -417,11 +417,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation supports the following Alibaba Cloud services: Elastic Compute Service (ECS) cloud servers, ApsaraDB RDS, and Server Load Balancer (SLB).
-     * This topic provides an example of automatically creating an application group for resources attached with the <code>ecs_instance</code> tag key. The alert contact group for the application group is <code>ECS_Group</code>.</p>
+     * <p>This operation supports the following Alibaba Cloud services: Elastic Computing Service (ECS) servers, ApsaraDB RDS databases, and Server Load Balancer (SLB).
+     * This topic provides an example of automatically creating an application group for resources that are attached with the <code>ecs_instance</code> tag key. The alert contact group of the application group is <code>ECS_Group</code>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Automatically creates an application group based on tags.</p>
+     * <p>Invokes the CreateDynamicTagGroup operation to automatically create an application group based on tags.</p>
      * 
      * @param request CreateDynamicTagGroupRequest
      * @return CreateDynamicTagGroupResponse
@@ -487,7 +487,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a group process monitoring task.</p>
+     * <p>Creates a group process monitoring configuration.</p>
      * 
      * @param request CreateGroupMonitoringAgentProcessRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -535,7 +535,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a group process monitoring task.</p>
+     * <p>Creates a group process monitoring configuration.</p>
      * 
      * @param request CreateGroupMonitoringAgentProcessRequest
      * @return CreateGroupMonitoringAgentProcessResponse
@@ -547,7 +547,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This topic provides an example of creating an availability monitoring task named task1 with the probe type set to HTTP in the application group 123456. Alert notifications are sent to you by email and DingTalk chatbot.</p>
+     * <p>This topic provides an example of creating an availability monitoring task named <code>task1</code> with the <code>HTTP</code> probe type in the application group <code>123456</code>. Alert notifications are sent to you by email and DingTalk chatbot.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates an availability monitoring task.</p>
@@ -614,7 +614,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This topic provides an example of creating an availability monitoring task named task1 with the probe type set to HTTP in the application group 123456. Alert notifications are sent to you by email and DingTalk chatbot.</p>
+     * <p>This topic provides an example of creating an availability monitoring task named <code>task1</code> with the <code>HTTP</code> probe type in the application group <code>123456</code>. Alert notifications are sent to you by email and DingTalk chatbot.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates an availability monitoring task.</p>
@@ -632,10 +632,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h2>Before you begin</h2>
      * <p>Make sure that you have activated Hybrid Cloud Monitoring. For more information, see <a href="https://help.aliyun.com/document_detail/250773.html">Activate Hybrid Cloud Monitoring</a>.</p>
      * <h2>Usage notes</h2>
-     * <p>This topic provides an example of creating a metric namespace named <code>aliyun</code> with a data storage duration of <code>cms.s1.3xlarge</code>. The response indicates that the metric namespace is created.</p>
+     * <p>This topic provides an example of creating a metric repository named <code>aliyun</code> with a data storage duration of <code>cms.s1.3xlarge</code>. The response indicates that the metric repository was created.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a metric namespace.</p>
+     * <p>Creates a metric repository.</p>
      * 
      * @param request CreateHybridMonitorNamespaceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -686,10 +686,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h2>Before you begin</h2>
      * <p>Make sure that you have activated Hybrid Cloud Monitoring. For more information, see <a href="https://help.aliyun.com/document_detail/250773.html">Activate Hybrid Cloud Monitoring</a>.</p>
      * <h2>Usage notes</h2>
-     * <p>This topic provides an example of creating a metric namespace named <code>aliyun</code> with a data storage duration of <code>cms.s1.3xlarge</code>. The response indicates that the metric namespace is created.</p>
+     * <p>This topic provides an example of creating a metric repository named <code>aliyun</code> with a data storage duration of <code>cms.s1.3xlarge</code>. The response indicates that the metric repository was created.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a metric namespace.</p>
+     * <p>Creates a metric repository.</p>
      * 
      * @param request CreateHybridMonitorNamespaceRequest
      * @return CreateHybridMonitorNamespaceResponse
@@ -704,7 +704,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h3>Before you begin</h3>
      * <p>Make sure that Simple Log Service is activated, and a project and a Logstore are created. For more information, see <a href="https://help.aliyun.com/document_detail/54604.html">Quick Start</a>.</p>
      * <h3>Usage notes</h3>
-     * <p>This topic provides an example of creating a Logstore group named <code>Logstore_test</code>. The region is <code>cn-hangzhou</code>, the project is <code>aliyun-project</code>, and the Logstore is <code>Logstore-ECS</code>. The response shows that the Logstore group is created.</p>
+     * <p>This topic provides an example of creating a Logstore group named <code>Logstore_test</code>. The region is <code>cn-hangzhou</code>, the project is <code>aliyun-project</code>, and the Logstore is <code>Logstore-ECS</code>. The response indicates that the Logstore group is created.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a Logstore group for Hybrid Cloud Monitoring.</p>
@@ -750,7 +750,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h3>Before you begin</h3>
      * <p>Make sure that Simple Log Service is activated, and a project and a Logstore are created. For more information, see <a href="https://help.aliyun.com/document_detail/54604.html">Quick Start</a>.</p>
      * <h3>Usage notes</h3>
-     * <p>This topic provides an example of creating a Logstore group named <code>Logstore_test</code>. The region is <code>cn-hangzhou</code>, the project is <code>aliyun-project</code>, and the Logstore is <code>Logstore-ECS</code>. The response shows that the Logstore group is created.</p>
+     * <p>This topic provides an example of creating a Logstore group named <code>Logstore_test</code>. The region is <code>cn-hangzhou</code>, the project is <code>aliyun-project</code>, and the Logstore is <code>Logstore-ECS</code>. The response indicates that the Logstore group is created.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a Logstore group for Hybrid Cloud Monitoring.</p>
@@ -768,13 +768,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h2>Request description</h2>
      * <ul>
      * <li>Before you call this operation, make sure that Hybrid Cloud Monitoring is activated.</li>
-     * <li>To create a metric for SLS logs, make sure that Simple Log Service is activated, and a project and a Logstore are created.</li>
-     * <li>Some parameters are required based on the TaskType. For example, if TaskType is set to aliyun_fc, you must configure YARMConfig. If TaskType is set to aliyun_sls, you must configure parameters such as CollectInterval.</li>
-     * <li>For cross-account operations, you can specify TargetUserId or TargetUserIdList to import resources of other members to Hybrid Cloud Monitoring.</li>
+     * <li>If you want to create a metric for SLS logs, make sure that Simple Log Service is activated, and a project and a Logstore are created.</li>
+     * <li>Some parameters are required based on the TaskType. For example, if TaskType is set to aliyun_fc, you must specify YARMConfig. If TaskType is set to aliyun_sls, you must specify parameters such as CollectInterval.</li>
+     * <li>For cross-account operations, you can specify TargetUserId or TargetUserIdList to import the resources of other members to Hybrid Cloud Monitoring.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a monitoring task for Alibaba Cloud services or Simple Log Service (SLS) logs.</p>
+     * <p>Creates a metric import task for Alibaba Cloud services or Simple Log Service (SLS) logs.</p>
      * 
      * @param request CreateHybridMonitorTaskRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -857,13 +857,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h2>Request description</h2>
      * <ul>
      * <li>Before you call this operation, make sure that Hybrid Cloud Monitoring is activated.</li>
-     * <li>To create a metric for SLS logs, make sure that Simple Log Service is activated, and a project and a Logstore are created.</li>
-     * <li>Some parameters are required based on the TaskType. For example, if TaskType is set to aliyun_fc, you must configure YARMConfig. If TaskType is set to aliyun_sls, you must configure parameters such as CollectInterval.</li>
-     * <li>For cross-account operations, you can specify TargetUserId or TargetUserIdList to import resources of other members to Hybrid Cloud Monitoring.</li>
+     * <li>If you want to create a metric for SLS logs, make sure that Simple Log Service is activated, and a project and a Logstore are created.</li>
+     * <li>Some parameters are required based on the TaskType. For example, if TaskType is set to aliyun_fc, you must specify YARMConfig. If TaskType is set to aliyun_sls, you must specify parameters such as CollectInterval.</li>
+     * <li>For cross-account operations, you can specify TargetUserId or TargetUserIdList to import the resources of other members to Hybrid Cloud Monitoring.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a monitoring task for Alibaba Cloud services or Simple Log Service (SLS) logs.</p>
+     * <p>Creates a metric import task for Alibaba Cloud services or Simple Log Service (SLS) logs.</p>
      * 
      * @param request CreateHybridMonitorTaskRequest
      * @return CreateHybridMonitorTaskResponse
@@ -876,7 +876,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <p>Only Alibaba Cloud accounts that have activated Network Analysis and Monitoring can create one-time detection tasks.
-     * This topic provides an example on how to create a one-time detection task. The name of the detection task is <code>task1</code>, the detection address is <code>http://www.aliyun.com</code>, the detection type is <code>HTTP</code>, and the number of detection points is <code>1</code>.</p>
+     * This topic provides an example of creating a one-time detection task. The name of the detection task is <code>task1</code>, the detection address is <code>http://www.aliyun.com</code>, the detection type is <code>HTTP</code>, and the number of detection points is <code>1</code>.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a one-time detection task.</p>
@@ -936,7 +936,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <p>Only Alibaba Cloud accounts that have activated Network Analysis and Monitoring can create one-time detection tasks.
-     * This topic provides an example on how to create a one-time detection task. The name of the detection task is <code>task1</code>, the detection address is <code>http://www.aliyun.com</code>, the detection type is <code>HTTP</code>, and the number of detection points is <code>1</code>.</p>
+     * This topic provides an example of creating a one-time detection task. The name of the detection task is <code>task1</code>, the detection address is <code>http://www.aliyun.com</code>, the detection type is <code>HTTP</code>, and the number of detection points is <code>1</code>.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a one-time detection task.</p>
@@ -953,8 +953,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Background information</h3>
      * <ul>
-     * <li>An alert blacklist allows CloudMonitor to block alert notifications based on an alert blacklist policy. If you do not need to receive alert notifications for a specific metric of an instance of an Alibaba Cloud service in a threshold alert rule, you can configure an alert blacklist policy to block the alert notifications.</li>
-     * <li>Currently, CloudMonitor supports alert blacklist policies only for threshold metrics, not for system events. For more information about the Alibaba Cloud services and threshold metrics supported by CloudMonitor, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service metrics</a>.</li>
+     * <li>An alert blacklist allows CloudMonitor to block alert notifications based on an alert blacklist policy. If you do not need to receive alert notifications for a specific metric of an instance that belongs to an Alibaba Cloud service in a threshold alert rule, you can configure an alert blacklist policy to block the alert notifications.</li>
+     * <li>CloudMonitor supports alert blacklist policies only for threshold metrics, not for system events. For more information about the Alibaba Cloud services and threshold metrics supported by CloudMonitor, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service metrics</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -1028,8 +1028,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Background information</h3>
      * <ul>
-     * <li>An alert blacklist allows CloudMonitor to block alert notifications based on an alert blacklist policy. If you do not need to receive alert notifications for a specific metric of an instance of an Alibaba Cloud service in a threshold alert rule, you can configure an alert blacklist policy to block the alert notifications.</li>
-     * <li>Currently, CloudMonitor supports alert blacklist policies only for threshold metrics, not for system events. For more information about the Alibaba Cloud services and threshold metrics supported by CloudMonitor, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service metrics</a>.</li>
+     * <li>An alert blacklist allows CloudMonitor to block alert notifications based on an alert blacklist policy. If you do not need to receive alert notifications for a specific metric of an instance that belongs to an Alibaba Cloud service in a threshold alert rule, you can configure an alert blacklist policy to block the alert notifications.</li>
+     * <li>CloudMonitor supports alert blacklist policies only for threshold metrics, not for system events. For more information about the Alibaba Cloud services and threshold metrics supported by CloudMonitor, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service metrics</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -1045,7 +1045,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Calls the CreateMetricRuleResources operation to create a resource associated with an alert rule.</p>
+     * <p>Creates a resource associated with an alert rule.</p>
      * 
      * @param request CreateMetricRuleResourcesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1085,7 +1085,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Calls the CreateMetricRuleResources operation to create a resource associated with an alert rule.</p>
+     * <p>Creates a resource associated with an alert rule.</p>
      * 
      * @param request CreateMetricRuleResourcesRequest
      * @return CreateMetricRuleResourcesResponse
@@ -1149,7 +1149,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a task to monitor a process.</p>
+     * <p>Creates process monitoring.</p>
      * 
      * @param request CreateMonitorAgentProcessRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1189,7 +1189,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a task to monitor a process.</p>
+     * <p>Creates process monitoring.</p>
      * 
      * @param request CreateMonitorAgentProcessRequest
      * @return CreateMonitorAgentProcessResponse
@@ -1266,7 +1266,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>This topic provides an example of creating an application group for the <code>CloudMonitor</code> resource group in the <code>cn-hangzhou</code> region. The alert contact group for the application group is <code>ECS_Group</code>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates an application group by using a resource group.</p>
+     * <p>Creates an application group based on a resource group.</p>
      * 
      * @param request CreateMonitorGroupByResourceGroupIdRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1321,7 +1321,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>This topic provides an example of creating an application group for the <code>CloudMonitor</code> resource group in the <code>cn-hangzhou</code> region. The alert contact group for the application group is <code>ECS_Group</code>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates an application group by using a resource group.</p>
+     * <p>Creates an application group based on a resource group.</p>
      * 
      * @param request CreateMonitorGroupByResourceGroupIdRequest
      * @return CreateMonitorGroupByResourceGroupIdResponse
@@ -1334,10 +1334,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <p>In an application group, you can add up to 3,000 resources for a single Alibaba Cloud service, and up to 1,000 resources per request. There is no limit on the total number of resources in an application group.
-     * This topic provides an example to show how to add a cloud server (ECS) instance in the <code>cn-hangzhou</code> region (instance ID: <code>i-2ze26xj5wwy12****</code>, instance name: <code>test-instance-ecs</code>) to the application group <code>3607****</code>.</p>
+     * This topic provides an example on how to add a cloud server (ECS) instance (instance ID: <code>i-2ze26xj5wwy12****</code>, instance name: <code>test-instance-ecs</code>) in the <code>cn-hangzhou</code> region to the application group <code>3607****</code>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Adds specified resources to a specified application group.</p>
+     * <p>Adds the specified resources to the specified application group.</p>
      * 
      * @param request CreateMonitorGroupInstancesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1382,10 +1382,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <p>In an application group, you can add up to 3,000 resources for a single Alibaba Cloud service, and up to 1,000 resources per request. There is no limit on the total number of resources in an application group.
-     * This topic provides an example to show how to add a cloud server (ECS) instance in the <code>cn-hangzhou</code> region (instance ID: <code>i-2ze26xj5wwy12****</code>, instance name: <code>test-instance-ecs</code>) to the application group <code>3607****</code>.</p>
+     * This topic provides an example on how to add a cloud server (ECS) instance (instance ID: <code>i-2ze26xj5wwy12****</code>, instance name: <code>test-instance-ecs</code>) in the <code>cn-hangzhou</code> region to the application group <code>3607****</code>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Adds specified resources to a specified application group.</p>
+     * <p>Adds the specified resources to the specified application group.</p>
      * 
      * @param request CreateMonitorGroupInstancesRequest
      * @return CreateMonitorGroupInstancesResponse
@@ -1459,7 +1459,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a task to monitor a process.</p>
+     * <p>Creates a process monitoring task.</p>
      * 
      * @param request CreateMonitoringAgentProcessRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1499,7 +1499,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a task to monitor a process.</p>
+     * <p>Creates a process monitoring task.</p>
      * 
      * @param request CreateMonitoringAgentProcessRequest
      * @return CreateMonitoringAgentProcessResponse
@@ -1606,10 +1606,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h3>Background information</h3>
      * <p>Call this operation to obtain an initial cursor, and then call the <a href="https://help.aliyun.com/document_detail/2329847.html">BatchExport</a> operation to export monitoring data.</p>
      * <h3>Usage notes</h3>
-     * <p>This topic provides an example to define the export scope for the <code>cpu_idle</code> metric of the <code>acs_ecs_dashboard</code> cloud service at a 60-second interval from <code>1641627000000</code> (2022-01-08 15:30:00) to <code>1641645000000</code> (2022-01-08 20:30:00). The response displays the <code>Cursor</code> information.</p>
+     * <p>This topic provides an example to define the data export scope for the <code>cpu_idle</code> metric of the <code>acs_ecs_dashboard</code> cloud service at a 60-second interval from <code>1641627000000</code> (2022-01-08 15:30:00) to <code>1641645000000</code> (2022-01-08 20:30:00). The response shows the <code>Cursor</code> information.</p>
      * 
      * <b>summary</b> : 
-     * <p>Defines the scope of monitoring data to export and returns the cursor value for the initial call to the BatchExport operation.</p>
+     * <p>Defines the scope of monitoring data to export and returns a cursor value for the initial call to the BatchExport operation.</p>
      * 
      * @param tmpReq CursorRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1672,10 +1672,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h3>Background information</h3>
      * <p>Call this operation to obtain an initial cursor, and then call the <a href="https://help.aliyun.com/document_detail/2329847.html">BatchExport</a> operation to export monitoring data.</p>
      * <h3>Usage notes</h3>
-     * <p>This topic provides an example to define the export scope for the <code>cpu_idle</code> metric of the <code>acs_ecs_dashboard</code> cloud service at a 60-second interval from <code>1641627000000</code> (2022-01-08 15:30:00) to <code>1641645000000</code> (2022-01-08 20:30:00). The response displays the <code>Cursor</code> information.</p>
+     * <p>This topic provides an example to define the data export scope for the <code>cpu_idle</code> metric of the <code>acs_ecs_dashboard</code> cloud service at a 60-second interval from <code>1641627000000</code> (2022-01-08 15:30:00) to <code>1641645000000</code> (2022-01-08 20:30:00). The response shows the <code>Cursor</code> information.</p>
      * 
      * <b>summary</b> : 
-     * <p>Defines the scope of monitoring data to export and returns the cursor value for the initial call to the BatchExport operation.</p>
+     * <p>Defines the scope of monitoring data to export and returns a cursor value for the initial call to the BatchExport operation.</p>
      * 
      * @param request CursorRequest
      * @return CursorResponse
@@ -2819,10 +2819,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>删除前请先调用 <a href="https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocess">DescribeMonitoringAgentProcesses</a>，查询目标 <code>InstanceId</code> 下已配置的进程监控，并从同一主机的返回记录取得进程标识。若尚未配置进程监控，可先调用 <a href="https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess">CreateMonitoringAgentProcess</a> 创建。进程名本身不能证明对应的监控配置存在。</p>
+     * <p>Before deleting a process monitoring task, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocess">DescribeMonitoringAgentProcesses</a> to query the configured process monitoring tasks for the target <code>InstanceId</code> and obtain the process identifier from the returned records for the same host. If no process monitoring task is configured, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess">CreateMonitoringAgentProcess</a> to create one first. A process name alone does not indicate that a corresponding monitoring configuration exists.</p>
      * 
      * <b>summary</b> : 
-     * <p>Calls the DeleteMonitoringAgentProcess operation to delete the specified process monitoring from a specified host.</p>
+     * <p>Deletes a specified process monitoring task on a specified host.</p>
      * 
      * @param request DeleteMonitoringAgentProcessRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2862,10 +2862,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>删除前请先调用 <a href="https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocess">DescribeMonitoringAgentProcesses</a>，查询目标 <code>InstanceId</code> 下已配置的进程监控，并从同一主机的返回记录取得进程标识。若尚未配置进程监控，可先调用 <a href="https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess">CreateMonitoringAgentProcess</a> 创建。进程名本身不能证明对应的监控配置存在。</p>
+     * <p>Before deleting a process monitoring task, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocess">DescribeMonitoringAgentProcesses</a> to query the configured process monitoring tasks for the target <code>InstanceId</code> and obtain the process identifier from the returned records for the same host. If no process monitoring task is configured, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess">CreateMonitoringAgentProcess</a> to create one first. A process name alone does not indicate that a corresponding monitoring configuration exists.</p>
      * 
      * <b>summary</b> : 
-     * <p>Calls the DeleteMonitoringAgentProcess operation to delete the specified process monitoring from a specified host.</p>
+     * <p>Deletes a specified process monitoring task on a specified host.</p>
      * 
      * @param request DeleteMonitoringAgentProcessRequest
      * @return DeleteMonitoringAgentProcessResponse
@@ -2877,7 +2877,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>本接口操作已创建的站点监控任务。请先调用 <a href="https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist">DescribeSiteMonitorList</a> 查询目标账号下的任务并取得 <code>TaskId</code>；没有任务时先使用 CreateSiteMonitor 创建。创建前请调用 <a href="https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute">DescribeMonitorResourceQuotaAttribute</a> 核对 <code>ResourceQuota.SiteMonitorTask</code> 的配额和使用量，以及 <code>SuitInfo</code> 套餐信息；没有可用创建配额时先调整套餐或配额。</p>
+     * <p>This operation manages existing site monitoring tasks. Call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist">DescribeSiteMonitorList</a> to query the tasks within the target account and obtain the <code>TaskId</code>. If no tasks exist, use CreateSiteMonitor to create one. Before creating a task, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute">DescribeMonitorResourceQuotaAttribute</a> to verify the quota and usage of <code>ResourceQuota.SiteMonitorTask</code> and the <code>SuitInfo</code> plan information. If the available quota is insufficient, adjust the plan or quota first.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes site monitoring tasks.</p>
@@ -2916,7 +2916,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>本接口操作已创建的站点监控任务。请先调用 <a href="https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist">DescribeSiteMonitorList</a> 查询目标账号下的任务并取得 <code>TaskId</code>；没有任务时先使用 CreateSiteMonitor 创建。创建前请调用 <a href="https://help.aliyun.com/zh/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute">DescribeMonitorResourceQuotaAttribute</a> 核对 <code>ResourceQuota.SiteMonitorTask</code> 的配额和使用量，以及 <code>SuitInfo</code> 套餐信息；没有可用创建配额时先调整套餐或配额。</p>
+     * <p>This operation manages existing site monitoring tasks. Call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist">DescribeSiteMonitorList</a> to query the tasks within the target account and obtain the <code>TaskId</code>. If no tasks exist, use CreateSiteMonitor to create one. Before creating a task, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute">DescribeMonitorResourceQuotaAttribute</a> to verify the quota and usage of <code>ResourceQuota.SiteMonitorTask</code> and the <code>SuitInfo</code> plan information. If the available quota is insufficient, adjust the plan or quota first.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes site monitoring tasks.</p>
@@ -3077,11 +3077,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation can only query the statistics of alert history within the last year.
-     * This topic provides an example to query the alert history statistics of Elastic Compute Service (ECS) by the <code>product</code> dimension of Alibaba Cloud services.</p>
+     * <p>This operation queries only the alert history within the last year.
+     * This topic provides an example of querying the alert history statistics of Elastic Compute Service (ECS) by the <code>product</code> dimension of cloud services.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the statistics of alert history.</p>
+     * <p>Queries the alert history statistics.</p>
      * 
      * @param request DescribeAlertLogCountRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3181,11 +3181,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation can only query the statistics of alert history within the last year.
-     * This topic provides an example to query the alert history statistics of Elastic Compute Service (ECS) by the <code>product</code> dimension of Alibaba Cloud services.</p>
+     * <p>This operation queries only the alert history within the last year.
+     * This topic provides an example of querying the alert history statistics of Elastic Compute Service (ECS) by the <code>product</code> dimension of cloud services.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the statistics of alert history.</p>
+     * <p>Queries the alert history statistics.</p>
      * 
      * @param request DescribeAlertLogCountRequest
      * @return DescribeAlertLogCountResponse
@@ -3197,7 +3197,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This topic provides an example of querying the histogram list of Elastic Compute Service (ECS) alert history by the <code>product</code> dimension of cloud services.</p>
+     * <p>This topic provides an example of querying the histogram list of alert history for Elastic Compute Service (ECS) based on the <code>product</code> dimension.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the histogram list of alert history.</p>
@@ -3300,7 +3300,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This topic provides an example of querying the histogram list of Elastic Compute Service (ECS) alert history by the <code>product</code> dimension of cloud services.</p>
+     * <p>This topic provides an example of querying the histogram list of alert history for Elastic Compute Service (ECS) based on the <code>product</code> dimension.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the histogram list of alert history.</p>
@@ -3315,11 +3315,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation can query the alert history only within the last year.
-     * This topic provides an example to show how to query the alert history of Elastic Compute Service (ECS) from the cloud service <code>product</code> dimension.</p>
+     * <p>This operation queries only the alert history within the last year.
+     * This topic provides an example to query the alert history of Elastic Compute Service (ECS) servers by the <code>product</code> dimension of the Alibaba Cloud service.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the alert history by calling the DescribeAlertLogList operation.</p>
+     * <p>Queries the alert history.</p>
      * 
      * @param request DescribeAlertLogListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3419,11 +3419,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation can query the alert history only within the last year.
-     * This topic provides an example to show how to query the alert history of Elastic Compute Service (ECS) from the cloud service <code>product</code> dimension.</p>
+     * <p>This operation queries only the alert history within the last year.
+     * This topic provides an example to query the alert history of Elastic Compute Service (ECS) servers by the <code>product</code> dimension of the Alibaba Cloud service.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the alert history by calling the DescribeAlertLogList operation.</p>
+     * <p>Queries the alert history.</p>
      * 
      * @param request DescribeAlertLogListRequest
      * @return DescribeAlertLogListResponse
@@ -3435,13 +3435,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This topic provides an example to show how to set a threshold-based alert rule for the metric <code>cpu_total</code> of the Elastic Compute Service (ECS) instance <code>i-uf6j91r34rnwawoo****</code> in the <code>acs_ecs_dashboard</code> namespace. The alert contact group is <code>ECS_Group</code>, the alert rule name is <code>test123</code>, the alert rule ID is <code>a151cd6023eacee2f0978e03863cc1697c89508****</code>, the statistical method for the Critical level is <code>Average</code>, the comparison operator for the Critical level is <code>GreaterThanOrEqualToThreshold</code>, the threshold for the Critical level is <code>90</code>, and the retry count for the Critical level is <code>3</code>.</p>
+     * <p>This topic provides an example of configuring a threshold-based alert rule for the <code>cpu_total</code> metric of the instance <code>i-uf6j91r34rnwawoo****</code> in the <code>acs_ecs_dashboard</code> namespace of Elastic Compute Service (ECS). The alert contact group is <code>ECS_Group</code>, the alert rule name is <code>test123</code>, the alert rule ID is <code>a151cd6023eacee2f0978e03863cc1697c89508****</code>, the statistical method for the Critical level is <code>Average</code>, the comparison operator is <code>GreaterThanOrEqualToThreshold</code>, the threshold is <code>90</code>, and the number of alert retries is <code>3</code>.</p>
      * <blockquote>
-     * <p>On August 15, 2024, Statistics validation was increased. The statistical value must correspond to the Statistics of the metric. For more information about how to obtain the value of this parameter, see <a href="https://www.alibabacloud.com/help/en/cms/support/appendix-1-metrics">Alibaba Cloud service monitoring metrics</a>.</p>
+     * <p>2024-08-15: Added Statistics validation. The statistical value must be the Statistics value corresponding to the metric. For more information about how to obtain the value of this parameter, see <a href="https://www.alibabacloud.com/help/en/cms/support/appendix-1-metrics">Alibaba Cloud service metrics</a>.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Queries the list of resources that are triggering alerts for a specified alert rule.</p>
+     * <p>Queries the resources that are triggering alerts for a specified alert rule.</p>
      * 
      * @param request DescribeAlertingMetricRuleResourcesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3469,13 +3469,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This topic provides an example to show how to set a threshold-based alert rule for the metric <code>cpu_total</code> of the Elastic Compute Service (ECS) instance <code>i-uf6j91r34rnwawoo****</code> in the <code>acs_ecs_dashboard</code> namespace. The alert contact group is <code>ECS_Group</code>, the alert rule name is <code>test123</code>, the alert rule ID is <code>a151cd6023eacee2f0978e03863cc1697c89508****</code>, the statistical method for the Critical level is <code>Average</code>, the comparison operator for the Critical level is <code>GreaterThanOrEqualToThreshold</code>, the threshold for the Critical level is <code>90</code>, and the retry count for the Critical level is <code>3</code>.</p>
+     * <p>This topic provides an example of configuring a threshold-based alert rule for the <code>cpu_total</code> metric of the instance <code>i-uf6j91r34rnwawoo****</code> in the <code>acs_ecs_dashboard</code> namespace of Elastic Compute Service (ECS). The alert contact group is <code>ECS_Group</code>, the alert rule name is <code>test123</code>, the alert rule ID is <code>a151cd6023eacee2f0978e03863cc1697c89508****</code>, the statistical method for the Critical level is <code>Average</code>, the comparison operator is <code>GreaterThanOrEqualToThreshold</code>, the threshold is <code>90</code>, and the number of alert retries is <code>3</code>.</p>
      * <blockquote>
-     * <p>On August 15, 2024, Statistics validation was increased. The statistical value must correspond to the Statistics of the metric. For more information about how to obtain the value of this parameter, see <a href="https://www.alibabacloud.com/help/en/cms/support/appendix-1-metrics">Alibaba Cloud service monitoring metrics</a>.</p>
+     * <p>2024-08-15: Added Statistics validation. The statistical value must be the Statistics value corresponding to the metric. For more information about how to obtain the value of this parameter, see <a href="https://www.alibabacloud.com/help/en/cms/support/appendix-1-metrics">Alibaba Cloud service metrics</a>.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Queries the list of resources that are triggering alerts for a specified alert rule.</p>
+     * <p>Queries the resources that are triggering alerts for a specified alert rule.</p>
      * 
      * @param request DescribeAlertingMetricRuleResourcesRequest
      * @return DescribeAlertingMetricRuleResourcesResponse
@@ -3487,7 +3487,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of alert contact groups by calling the DescribeContactGroupList operation.</p>
+     * <p>Queries alert contact groups.</p>
      * 
      * @param request DescribeContactGroupListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3523,7 +3523,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of alert contact groups by calling the DescribeContactGroupList operation.</p>
+     * <p>Queries alert contact groups.</p>
      * 
      * @param request DescribeContactGroupListRequest
      * @return DescribeContactGroupListResponse
@@ -3535,7 +3535,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Calls the DescribeContactList operation to query a list of alert contacts.</p>
+     * <p>Queries alert contacts.</p>
      * 
      * @param request DescribeContactListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3583,7 +3583,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Calls the DescribeContactList operation to query a list of alert contacts.</p>
+     * <p>Queries alert contacts.</p>
      * 
      * @param request DescribeContactListRequest
      * @return DescribeContactListResponse
@@ -3712,11 +3712,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>This operation queries the number of times that a custom event occurred for each service.</p>
+     * <p>This API operation counts the number of custom events for each Alibaba Cloud service.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Queries the number of times that a custom event occurred within a period of time.</p>
+     * <p>Queries the statistics of custom events.</p>
      * 
      * @param request DescribeCustomEventCountRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3769,11 +3769,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>This operation queries the number of times that a custom event occurred for each service.</p>
+     * <p>This API operation counts the number of custom events for each Alibaba Cloud service.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Queries the number of times that a custom event occurred within a period of time.</p>
+     * <p>Queries the statistics of custom events.</p>
      * 
      * @param request DescribeCustomEventCountRequest
      * @return DescribeCustomEventCountResponse
@@ -3785,7 +3785,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the number of times that a custom event occurred during each interval within a period of time.</p>
+     * <p>Queries the time-segmented count distribution of custom reported events.</p>
      * 
      * @param request DescribeCustomEventHistogramRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3841,7 +3841,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the number of times that a custom event occurred during each interval within a period of time.</p>
+     * <p>Queries the time-segmented count distribution of custom reported events.</p>
      * 
      * @param request DescribeCustomEventHistogramRequest
      * @return DescribeCustomEventHistogramResponse
@@ -3927,10 +3927,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This topic provides an example of how to query the rules for the tag key <code>tagkey1</code>. The response shows that two rules are returned. The rule IDs are <code>1536df65-a719-429d-8813-73cc40d7****</code> and <code>56e8cebb-b3d7-4a91-9880-78a8c84f****</code>.</p>
+     * <p>This topic provides an example of querying the rule list for the tag key <code>tagkey1</code>. The response shows that two rules exist, and their rule IDs are <code>1536df65-a719-429d-8813-73cc40d7****</code> and <code>56e8cebb-b3d7-4a91-9880-78a8c84f****</code>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Call the DescribeDynamicTagRuleList operation to query the rules for dynamic tags.</p>
+     * <p>Queries the list of dynamic tag rules.</p>
      * 
      * @param request DescribeDynamicTagRuleListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3982,10 +3982,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This topic provides an example of how to query the rules for the tag key <code>tagkey1</code>. The response shows that two rules are returned. The rule IDs are <code>1536df65-a719-429d-8813-73cc40d7****</code> and <code>56e8cebb-b3d7-4a91-9880-78a8c84f****</code>.</p>
+     * <p>This topic provides an example of querying the rule list for the tag key <code>tagkey1</code>. The response shows that two rules exist, and their rule IDs are <code>1536df65-a719-429d-8813-73cc40d7****</code> and <code>56e8cebb-b3d7-4a91-9880-78a8c84f****</code>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Call the DescribeDynamicTagRuleList operation to query the rules for dynamic tags.</p>
+     * <p>Queries the list of dynamic tag rules.</p>
      * 
      * @param request DescribeDynamicTagRuleListRequest
      * @return DescribeDynamicTagRuleListResponse
@@ -4216,8 +4216,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This topic provides an example of querying all alert rules in the alert rule list under the current Alibaba Cloud account. The response shows that the alert rule list contains only one alert rule. The name of the alert rule is <code>Rule_01</code> and the ID is <code>applyTemplate344cfd42-0f32-4fd6-805a-88d7908a****</code>.</p>
+     * 
      * <b>summary</b> : 
-     * <p>exporterrule</p>
+     * <p>Queries the list of data export rules.</p>
      * 
      * @deprecated OpenAPI DescribeExporterRuleList is deprecated
      * 
@@ -4256,8 +4259,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This topic provides an example of querying all alert rules in the alert rule list under the current Alibaba Cloud account. The response shows that the alert rule list contains only one alert rule. The name of the alert rule is <code>Rule_01</code> and the ID is <code>applyTemplate344cfd42-0f32-4fd6-805a-88d7908a****</code>.</p>
+     * 
      * <b>summary</b> : 
-     * <p>exporterrule</p>
+     * <p>Queries the list of data export rules.</p>
      * 
      * @deprecated OpenAPI DescribeExporterRuleList is deprecated
      * 
@@ -4609,10 +4615,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This topic provides an example on how to query all metric import tasks that belong to the current Alibaba Cloud account. The returned result indicates that the current account has only one metric import task. The metric import task is named <code>aliyun_task</code>.</p>
+     * <p>This topic provides an example of querying all data import tasks under the current account. The response shows that there is only one data import task named aliyun_task under the current account.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries metric import tasks.</p>
+     * <p>Queries the list of data import tasks.</p>
      * 
      * @param request DescribeHybridMonitorTaskListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4676,10 +4682,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This topic provides an example on how to query all metric import tasks that belong to the current Alibaba Cloud account. The returned result indicates that the current account has only one metric import task. The metric import task is named <code>aliyun_task</code>.</p>
+     * <p>This topic provides an example of querying all data import tasks under the current account. The response shows that there is only one data import task named aliyun_task under the current account.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries metric import tasks.</p>
+     * <p>Queries the list of data import tasks.</p>
      * 
      * @param request DescribeHybridMonitorTaskListRequest
      * @return DescribeHybridMonitorTaskListResponse
@@ -4889,23 +4895,23 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Before you begin</h3>
+     * <h3>Limits</h3>
      * <ul>
-     * <li>Invocations of DescribeMetricLast, DescribeMetricList, DescribeMetricData, and DescribeMetricTop share a combined free quota of 1,000,000 calls per month. After the free quota is exhausted, if you have not activated CloudMonitor Basic pay-as-you-go billing method, you cannot use this API normally. If you have activated CloudMonitor Basic pay-as-you-go billing method, the API continues to work after the free quota is exhausted, and usage beyond the free quota is automatically billed. For the method to activate pay-as-you-go billing, see <a href="https://common-buy.aliyun.com/?spm=a2c4g.11186623.0.0.6c8f3481IbSHgG&commodityCode=cms_basic_public_cn&from_biz_channel=help_bill">Activate pay-as-you-go billing</a>.</li>
-     * <li>The rate limit for a single API operation is 50 calls per second. This limit is shared by an Alibaba Cloud account and all Resource Access Management (RAM) users under the account.<blockquote>
-     * <p>When you invoke an API operation, if the response contains <code>Throttling.User</code> or <code>Request was denied due to user flow control</code>, the API is being throttled. For the handling method, see <a href="https://help.aliyun.com/document_detail/2615031.html">How do I handle query API throttling</a>.</p>
+     * <li>You have a total free quota of 1,000,000 invocations per month for the DescribeMetricLast, DescribeMetricList, DescribeMetricData, and DescribeMetricTop operations. If the free quota is exhausted and you have not enabled the pay-as-you-go billing method for CloudMonitor Basic, you cannot invoke these operations in a Normal state. If you have enabled the pay-as-you-go billing method for CloudMonitor Basic, you can still invoke these operations after the free quota is exhausted. The excess invocations are automatically billed based on your usage. For more information, see <a href="https://common-buy.aliyun.com/?spm=a2c4g.11186623.0.0.6c8f3481IbSHgG&commodityCode=cms_basic_public_cn&from_biz_channel=help_bill">Enable pay-as-you-go billing</a>.</li>
+     * <li>The rate limit for a single API operation is 50 invocations per second. This limit is shared among an Alibaba Cloud account and all Resource Access Management (RAM) users under the account.<blockquote>
+     * <p>If the <code>Throttling.User</code> or <code>Request was denied due to user flow control</code> message is returned when you invoke the API operation, the API operation is throttled. For more information about how to handle this issue, see <a href="https://help.aliyun.com/document_detail/2615031.html">How to handle API throttling issues</a>.</p>
      * </blockquote>
      * </li>
      * </ul>
-     * <h3>Notes</h3>
-     * <p>The storage duration of cloud service monitoring data depends on the <code>Period</code> (statistical period). A larger <code>Period</code> value results in sparser monitoring data and a longer storage duration. The relationships are as follows:</p>
+     * <h3>Precautions</h3>
+     * <p>The storage duration of cloud service monitoring data depends on the <code>Period</code> (statistical period). A larger <code>Period</code> results in sparser monitoring data and a longer storage duration. The specific relationships are as follows:</p>
      * <ul>
      * <li>If <code>Period</code> is less than 60 seconds, the storage duration is 7 days.</li>
-     * <li>If <code>Period</code> is equal to 60 seconds, the storage duration is 31 days.</li>
+     * <li>If <code>Period</code> is 60 seconds, the storage duration is 31 days.</li>
      * <li>If <code>Period</code> is greater than or equal to 300 seconds, the storage duration is 91 days.</li>
      * </ul>
-     * <h3>Operation description</h3>
-     * <p>This topic provides an example of how to query the latest monitoring data of the <code>CPUUtilization</code> metric for the cloud service <code>acs_ecs_dashboard</code>. The response shows that for instance <code>i-abcdefgh12****</code> under account <code>123456789876****</code>, the maximum value is 100, the minimum value is 93.1, and the average value is 99.52 at a 60-second interval.</p>
+     * <h3>Usage notes</h3>
+     * <p>This topic provides an example of querying the latest monitoring data of the <code>CPUUtilization</code> metric for the <code>acs_ecs_dashboard</code> cloud service. The response shows that for the instance <code>i-abcdefgh12****</code> under the account <code>123456789876****</code>, the maximum value is 100, the minimum value is 93.1, and the average value is 99.52 at a 60-second interval.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the latest monitoring data of a specified metric.</p>
@@ -4972,23 +4978,23 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Before you begin</h3>
+     * <h3>Limits</h3>
      * <ul>
-     * <li>Invocations of DescribeMetricLast, DescribeMetricList, DescribeMetricData, and DescribeMetricTop share a combined free quota of 1,000,000 calls per month. After the free quota is exhausted, if you have not activated CloudMonitor Basic pay-as-you-go billing method, you cannot use this API normally. If you have activated CloudMonitor Basic pay-as-you-go billing method, the API continues to work after the free quota is exhausted, and usage beyond the free quota is automatically billed. For the method to activate pay-as-you-go billing, see <a href="https://common-buy.aliyun.com/?spm=a2c4g.11186623.0.0.6c8f3481IbSHgG&commodityCode=cms_basic_public_cn&from_biz_channel=help_bill">Activate pay-as-you-go billing</a>.</li>
-     * <li>The rate limit for a single API operation is 50 calls per second. This limit is shared by an Alibaba Cloud account and all Resource Access Management (RAM) users under the account.<blockquote>
-     * <p>When you invoke an API operation, if the response contains <code>Throttling.User</code> or <code>Request was denied due to user flow control</code>, the API is being throttled. For the handling method, see <a href="https://help.aliyun.com/document_detail/2615031.html">How do I handle query API throttling</a>.</p>
+     * <li>You have a total free quota of 1,000,000 invocations per month for the DescribeMetricLast, DescribeMetricList, DescribeMetricData, and DescribeMetricTop operations. If the free quota is exhausted and you have not enabled the pay-as-you-go billing method for CloudMonitor Basic, you cannot invoke these operations in a Normal state. If you have enabled the pay-as-you-go billing method for CloudMonitor Basic, you can still invoke these operations after the free quota is exhausted. The excess invocations are automatically billed based on your usage. For more information, see <a href="https://common-buy.aliyun.com/?spm=a2c4g.11186623.0.0.6c8f3481IbSHgG&commodityCode=cms_basic_public_cn&from_biz_channel=help_bill">Enable pay-as-you-go billing</a>.</li>
+     * <li>The rate limit for a single API operation is 50 invocations per second. This limit is shared among an Alibaba Cloud account and all Resource Access Management (RAM) users under the account.<blockquote>
+     * <p>If the <code>Throttling.User</code> or <code>Request was denied due to user flow control</code> message is returned when you invoke the API operation, the API operation is throttled. For more information about how to handle this issue, see <a href="https://help.aliyun.com/document_detail/2615031.html">How to handle API throttling issues</a>.</p>
      * </blockquote>
      * </li>
      * </ul>
-     * <h3>Notes</h3>
-     * <p>The storage duration of cloud service monitoring data depends on the <code>Period</code> (statistical period). A larger <code>Period</code> value results in sparser monitoring data and a longer storage duration. The relationships are as follows:</p>
+     * <h3>Precautions</h3>
+     * <p>The storage duration of cloud service monitoring data depends on the <code>Period</code> (statistical period). A larger <code>Period</code> results in sparser monitoring data and a longer storage duration. The specific relationships are as follows:</p>
      * <ul>
      * <li>If <code>Period</code> is less than 60 seconds, the storage duration is 7 days.</li>
-     * <li>If <code>Period</code> is equal to 60 seconds, the storage duration is 31 days.</li>
+     * <li>If <code>Period</code> is 60 seconds, the storage duration is 31 days.</li>
      * <li>If <code>Period</code> is greater than or equal to 300 seconds, the storage duration is 91 days.</li>
      * </ul>
-     * <h3>Operation description</h3>
-     * <p>This topic provides an example of how to query the latest monitoring data of the <code>CPUUtilization</code> metric for the cloud service <code>acs_ecs_dashboard</code>. The response shows that for instance <code>i-abcdefgh12****</code> under account <code>123456789876****</code>, the maximum value is 100, the minimum value is 93.1, and the average value is 99.52 at a 60-second interval.</p>
+     * <h3>Usage notes</h3>
+     * <p>This topic provides an example of querying the latest monitoring data of the <code>CPUUtilization</code> metric for the <code>acs_ecs_dashboard</code> cloud service. The response shows that for the instance <code>i-abcdefgh12****</code> under the account <code>123456789876****</code>, the maximum value is 100, the minimum value is 93.1, and the average value is 99.52 at a 60-second interval.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the latest monitoring data of a specified metric.</p>
@@ -5117,10 +5123,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Use this operation together with DescribeMetricList and DescribeMetricLast. For more information, see <a href="https://help.aliyun.com/document_detail/51936.html">DescribeMetricList</a> and <a href="https://help.aliyun.com/document_detail/51939.html">DescribeMetricLast</a>.</p>
+     * <p>This operation is typically used together with the <a href="https://help.aliyun.com/document_detail/51936.html">DescribeMetricList</a> and <a href="https://help.aliyun.com/document_detail/51939.html">DescribeMetricLast</a> operations to query monitoring data.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries metrics that are supported in CloudMonitor.</p>
+     * <p>Queries the details of metrics available in CloudMonitor.</p>
      * 
      * @param request DescribeMetricMetaListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5168,10 +5174,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Use this operation together with DescribeMetricList and DescribeMetricLast. For more information, see <a href="https://help.aliyun.com/document_detail/51936.html">DescribeMetricList</a> and <a href="https://help.aliyun.com/document_detail/51939.html">DescribeMetricLast</a>.</p>
+     * <p>This operation is typically used together with the <a href="https://help.aliyun.com/document_detail/51936.html">DescribeMetricList</a> and <a href="https://help.aliyun.com/document_detail/51939.html">DescribeMetricLast</a> operations to query monitoring data.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries metrics that are supported in CloudMonitor.</p>
+     * <p>Queries the details of metrics available in CloudMonitor.</p>
      * 
      * @param request DescribeMetricMetaListRequest
      * @return DescribeMetricMetaListResponse
@@ -6063,7 +6069,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the quotas of various CloudMonitor resources.</p>
+     * <p>Queries the quotas of various resources in CloudMonitor.</p>
      * 
      * @param request DescribeMonitorResourceQuotaAttributeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6095,7 +6101,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the quotas of various CloudMonitor resources.</p>
+     * <p>Queries the quotas of various resources in CloudMonitor.</p>
      * 
      * @param request DescribeMonitorResourceQuotaAttributeRequest
      * @return DescribeMonitorResourceQuotaAttributeResponse
@@ -6144,7 +6150,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the configurations of the CloudMonitor agent.</p>
+     * <p>Queries the configuration information of the CloudMonitor agent.</p>
      * 
      * @param request DescribeMonitoringAgentConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6169,7 +6175,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the configurations of the CloudMonitor agent.</p>
+     * <p>Queries the configuration information of the CloudMonitor agent.</p>
      * 
      * @param request DescribeMonitoringAgentConfigRequest
      * @return DescribeMonitoringAgentConfigResponse
@@ -6320,7 +6326,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>This topic describes how to query the status of the CloudMonitor agent that is installed on the <code>i-hp3dunahluwajv6f****</code> instance. The result indicates that the CloudMonitor agent is in the <code>running</code> state.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the running status of the CloudMonitor agent by calling the DescribeMonitoringAgentStatuses operation.</p>
+     * <p>Queries the status of the CloudMonitor agent.</p>
      * 
      * @param request DescribeMonitoringAgentStatusesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6359,7 +6365,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>This topic describes how to query the status of the CloudMonitor agent that is installed on the <code>i-hp3dunahluwajv6f****</code> instance. The result indicates that the CloudMonitor agent is in the <code>running</code> state.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the running status of the CloudMonitor agent by calling the DescribeMonitoringAgentStatuses operation.</p>
+     * <p>Queries the status of the CloudMonitor agent.</p>
      * 
      * @param request DescribeMonitoringAgentStatusesRequest
      * @return DescribeMonitoringAgentStatusesResponse
@@ -6547,7 +6553,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This topic provides an example of querying the details of the site monitoring task <code>cc641dff-c19d-45f3-ad0a-818a0c4f****</code>. The response shows that the name of the site monitoring task is <code>test123</code>, the probe address is <code>https://aliyun.com</code>, and the carrier is <code>Alibaba</code>.</p>
+     * <p>This topic provides an example of querying the details of the site monitoring task <code>cc641dff-c19d-45f3-ad0a-818a0c4f****</code>. The response shows that the task name is <code>test123</code>, the probe address is <code>https://aliyun.com</code>, and the carrier is <code>Alibaba</code>.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the details of a site monitoring task.</p>
@@ -6586,7 +6592,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This topic provides an example of querying the details of the site monitoring task <code>cc641dff-c19d-45f3-ad0a-818a0c4f****</code>. The response shows that the name of the site monitoring task is <code>test123</code>, the probe address is <code>https://aliyun.com</code>, and the carrier is <code>Alibaba</code>.</p>
+     * <p>This topic provides an example of querying the details of the site monitoring task <code>cc641dff-c19d-45f3-ad0a-818a0c4f****</code>. The response shows that the task name is <code>test123</code>, the probe address is <code>https://aliyun.com</code>, and the carrier is <code>Alibaba</code>.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the details of a site monitoring task.</p>
@@ -6601,7 +6607,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the fine-grained monitoring data of a site monitoring task.</p>
+     * <p>Queries the fine-grained monitoring data of a task.</p>
      * 
      * @param request DescribeSiteMonitorDataRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6661,7 +6667,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the fine-grained monitoring data of a site monitoring task.</p>
+     * <p>Queries the fine-grained monitoring data of a task.</p>
      * 
      * @param request DescribeSiteMonitorDataRequest
      * @return DescribeSiteMonitorDataResponse
@@ -6946,10 +6952,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This topic provides an example on how to query the average statistics of the <code>Availability</code> metric in the site monitoring task whose ID is <code>ef4cdc8b-9dc7-43e7-810e-f950e56c****</code>. The returned result shows that the availability is <code>100</code>.</p>
+     * <p>This topic provides an example to query the average statistics of the <code>Availability</code> (availability) metric in the site monitoring task <code>ef4cdc8b-9dc7-43e7-810e-f950e56c****</code>. The response shows that the availability is <code>100</code>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the average statistics of a specified metric in a specified site monitoring task by calling the DescribeSiteMonitorStatistics operation.</p>
+     * <p>Queries the average statistics of a specified metric in a specified site monitoring task.</p>
      * 
      * @param request DescribeSiteMonitorStatisticsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6993,10 +6999,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This topic provides an example on how to query the average statistics of the <code>Availability</code> metric in the site monitoring task whose ID is <code>ef4cdc8b-9dc7-43e7-810e-f950e56c****</code>. The returned result shows that the availability is <code>100</code>.</p>
+     * <p>This topic provides an example to query the average statistics of the <code>Availability</code> (availability) metric in the site monitoring task <code>ef4cdc8b-9dc7-43e7-810e-f950e56c****</code>. The response shows that the availability is <code>100</code>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the average statistics of a specified metric in a specified site monitoring task by calling the DescribeSiteMonitorStatistics operation.</p>
+     * <p>Queries the average statistics of a specified metric in a specified site monitoring task.</p>
      * 
      * @param request DescribeSiteMonitorStatisticsRequest
      * @return DescribeSiteMonitorStatisticsResponse
@@ -7171,9 +7177,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h3>Background information</h3>
-     * <p>You can call <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a> to obtain the Alibaba Cloud services and their system events supported by CloudMonitor.</p>
-     * <h3>Operation description</h3>
-     * <p>This topic provides an example of how to query the number of events that occurred for Elastic Compute Service (<code>ECS</code>) under the current account. The response shows that a total of 3 events occurred.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a> operation to obtain the Alibaba Cloud services supported by CloudMonitor and their system events.</p>
+     * <h3>Instructions</h3>
+     * <p>This topic provides an example on how to query the number of events that occurred for Elastic Compute Service (ECS) under the current account. The response indicates that a total of three events occurred.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the number of events that occurred for each Alibaba Cloud service under the current account.</p>
@@ -7241,9 +7247,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h3>Background information</h3>
-     * <p>You can call <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a> to obtain the Alibaba Cloud services and their system events supported by CloudMonitor.</p>
-     * <h3>Operation description</h3>
-     * <p>This topic provides an example of how to query the number of events that occurred for Elastic Compute Service (<code>ECS</code>) under the current account. The response shows that a total of 3 events occurred.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a> operation to obtain the Alibaba Cloud services supported by CloudMonitor and their system events.</p>
+     * <h3>Instructions</h3>
+     * <p>This topic provides an example on how to query the number of events that occurred for Elastic Compute Service (ECS) under the current account. The response indicates that a total of three events occurred.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the number of events that occurred for each Alibaba Cloud service under the current account.</p>
@@ -7258,7 +7264,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the number of times a system event occurred during each interval within a period of time.</p>
+     * <p>Queries the histogram of system event counts by time period.</p>
      * 
      * @param request DescribeSystemEventHistogramRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7322,7 +7328,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the number of times a system event occurred during each interval within a period of time.</p>
+     * <p>Queries the histogram of system event counts by time period.</p>
      * 
      * @param request DescribeSystemEventHistogramRequest
      * @return DescribeSystemEventHistogramResponse
@@ -7334,7 +7340,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the meta information of system events by calling the DescribeSystemEventMetaList operation.</p>
+     * <p>Queries the metadata of system events.</p>
      * 
      * @param request DescribeSystemEventMetaListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7359,7 +7365,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the meta information of system events by calling the DescribeSystemEventMetaList operation.</p>
+     * <p>Queries the metadata of system events.</p>
      * 
      * @param request DescribeSystemEventMetaListRequest
      * @return DescribeSystemEventMetaListResponse
@@ -7371,7 +7377,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Calls the DescribeTagKeyList operation to query a list of tag keys.</p>
+     * <p>Queries a list of tag keys.</p>
      * 
      * @param request DescribeTagKeyListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7407,7 +7413,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Calls the DescribeTagKeyList operation to query a list of tag keys.</p>
+     * <p>Queries a list of tag keys.</p>
      * 
      * @param request DescribeTagKeyListRequest
      * @return DescribeTagKeyListResponse
@@ -7515,7 +7521,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Disables the initiative alert feature for a cloud service.</p>
+     * <p>Disables one-click alert rules.</p>
      * 
      * @param request DisableActiveMetricRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7547,7 +7553,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Disables the initiative alert feature for a cloud service.</p>
+     * <p>Disables one-click alert rules.</p>
      * 
      * @param request DisableActiveMetricRuleRequest
      * @return DisableActiveMetricRuleResponse
@@ -7855,7 +7861,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Enables a specified availability monitoring task.</p>
+     * <p>Enables the specified availability monitoring task.</p>
      * 
      * @param request EnableHostAvailabilityRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7887,7 +7893,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Enables a specified availability monitoring task.</p>
+     * <p>Enables the specified availability monitoring task.</p>
      * 
      * @param request EnableHostAvailabilityRequest
      * @return EnableHostAvailabilityResponse
@@ -8044,15 +8050,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h2>Before you begin</h2>
-     * <p>Make sure that Cloud Assistant is installed on the Alibaba Cloud hosts. For more information about how to install Cloud Assistant, see <a href="https://help.aliyun.com/document_detail/64601.html">Cloud Assistant overview</a>.</p>
+     * <p>Make sure that the Cloud Assistant agent is installed on the Alibaba Cloud host. For more information about how to install the Cloud Assistant agent, see <a href="https://help.aliyun.com/document_detail/64601.html">Cloud Assistant overview</a>.</p>
      * <h2>Background information</h2>
      * <p>This operation applies only to Alibaba Cloud hosts, which are ECS instances.
-     * The success rate of installing the CloudMonitor agent by calling this API operation is about 95%. If the installation fails, install the agent manually. For more information about how to install the CloudMonitor agent, see <a href="https://help.aliyun.com/document_detail/183482.html">Install and uninstall the CloudMonitor agent for C++</a>.</p>
+     * The success rate of installing the CloudMonitor agent by calling this API operation is approximately 95%. If the installation fails, install the agent manually. For more information about how to install the CloudMonitor agent, see <a href="https://help.aliyun.com/document_detail/183482.html">Install and uninstall the C++ agent</a>.</p>
      * <h2>Usage notes</h2>
-     * <p>This topic provides an example on how to forcibly install the latest version of the CloudMonitor agent on the Alibaba Cloud host i-m5e0k0bexac8tykr****.</p>
+     * <p>This topic provides an example to show how to forcibly install the latest version of the CloudMonitor agent on the Alibaba Cloud host <code>i-m5e0k0bexac8tykr****</code>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Installs the CloudMonitor agent on specified Alibaba Cloud hosts.</p>
+     * <p>Installs the CloudMonitor agent on a specified Alibaba Cloud host.</p>
      * 
      * @param request InstallMonitoringAgentRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8101,15 +8107,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h2>Before you begin</h2>
-     * <p>Make sure that Cloud Assistant is installed on the Alibaba Cloud hosts. For more information about how to install Cloud Assistant, see <a href="https://help.aliyun.com/document_detail/64601.html">Cloud Assistant overview</a>.</p>
+     * <p>Make sure that the Cloud Assistant agent is installed on the Alibaba Cloud host. For more information about how to install the Cloud Assistant agent, see <a href="https://help.aliyun.com/document_detail/64601.html">Cloud Assistant overview</a>.</p>
      * <h2>Background information</h2>
      * <p>This operation applies only to Alibaba Cloud hosts, which are ECS instances.
-     * The success rate of installing the CloudMonitor agent by calling this API operation is about 95%. If the installation fails, install the agent manually. For more information about how to install the CloudMonitor agent, see <a href="https://help.aliyun.com/document_detail/183482.html">Install and uninstall the CloudMonitor agent for C++</a>.</p>
+     * The success rate of installing the CloudMonitor agent by calling this API operation is approximately 95%. If the installation fails, install the agent manually. For more information about how to install the CloudMonitor agent, see <a href="https://help.aliyun.com/document_detail/183482.html">Install and uninstall the C++ agent</a>.</p>
      * <h2>Usage notes</h2>
-     * <p>This topic provides an example on how to forcibly install the latest version of the CloudMonitor agent on the Alibaba Cloud host i-m5e0k0bexac8tykr****.</p>
+     * <p>This topic provides an example to show how to forcibly install the latest version of the CloudMonitor agent on the Alibaba Cloud host <code>i-m5e0k0bexac8tykr****</code>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Installs the CloudMonitor agent on specified Alibaba Cloud hosts.</p>
+     * <p>Installs the CloudMonitor agent on a specified Alibaba Cloud host.</p>
      * 
      * @param request InstallMonitoringAgentRequest
      * @return InstallMonitoringAgentResponse
@@ -8121,7 +8127,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies process monitoring in an application group.</p>
+     * <p>Modifies the process monitoring in an application group.</p>
      * 
      * @param request ModifyGroupMonitoringAgentProcessRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8165,7 +8171,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies process monitoring in an application group.</p>
+     * <p>Modifies the process monitoring in an application group.</p>
      * 
      * @param request ModifyGroupMonitoringAgentProcessRequest
      * @return ModifyGroupMonitoringAgentProcessResponse
@@ -8262,7 +8268,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <hr>
      * 
      * <b>summary</b> : 
-     * <p>Calls the ModifyHostInfo operation to modify the display information of a non-Alibaba Cloud host.</p>
+     * <p>Modifies the display information of a non-Alibaba Cloud host.</p>
      * 
      * @param request ModifyHostInfoRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8301,7 +8307,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <hr>
      * 
      * <b>summary</b> : 
-     * <p>Calls the ModifyHostInfo operation to modify the display information of a non-Alibaba Cloud host.</p>
+     * <p>Modifies the display information of a non-Alibaba Cloud host.</p>
      * 
      * @param request ModifyHostInfoRequest
      * @return ModifyHostInfoResponse
@@ -8429,10 +8435,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This topic provides an example of modifying the collection interval of the SLS log monitoring task <code>36****</code> to <code>15</code> seconds. The response indicates that the metric is modified.</p>
+     * <p>This topic provides an example of changing the collection interval of the SLS log monitoring task <code>36****</code> to <code>15</code> seconds. The response indicates that the metric is successfully modified.</p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies a metric for Simple Log Service (SLS) logs.</p>
+     * <p>Modifies the metric for Simple Log Service (SLS) logs.</p>
      * 
      * @param request ModifyHybridMonitorTaskRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8484,10 +8490,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This topic provides an example of modifying the collection interval of the SLS log monitoring task <code>36****</code> to <code>15</code> seconds. The response indicates that the metric is modified.</p>
+     * <p>This topic provides an example of changing the collection interval of the SLS log monitoring task <code>36****</code> to <code>15</code> seconds. The response indicates that the metric is successfully modified.</p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies a metric for Simple Log Service (SLS) logs.</p>
+     * <p>Modifies the metric for Simple Log Service (SLS) logs.</p>
      * 
      * @param request ModifyHybridMonitorTaskRequest
      * @return ModifyHybridMonitorTaskResponse
@@ -8649,7 +8655,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>You can call the ModifyMonitorGroup operation to modify an application group.</p>
+     * <p>Modifies an application group.</p>
      * 
      * @param request ModifyMonitorGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8689,7 +8695,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>You can call the ModifyMonitorGroup operation to modify an application group.</p>
+     * <p>Modifies an application group.</p>
      * 
      * @param request ModifyMonitorGroupRequest
      * @return ModifyMonitorGroupResponse
@@ -8749,7 +8755,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation modifies an existing site monitoring task. Before calling this operation, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist">DescribeSiteMonitorList</a> to query the tasks under the target account and obtain the <code>TaskId</code>. If no task exists, call CreateSiteMonitor to create one first. Before creating a task, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute">DescribeMonitorResourceQuotaAttribute</a> to check the quota and usage of <code>ResourceQuota.SiteMonitorTask</code>, as well as the <code>SuitInfo</code> package information. If no available quota exists, adjust the package or quota first.</p>
+     * <p>This operation modifies an existing site monitoring task. First, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist">DescribeSiteMonitorList</a> to query the tasks within the target account and obtain the <code>TaskId</code>. If no task exists, use CreateSiteMonitor to create one. Before creation, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute">DescribeMonitorResourceQuotaAttribute</a> to verify the quota and usage of <code>ResourceQuota.SiteMonitorTask</code> and the <code>SuitInfo</code> plan details. If no quota is available for creation, adjust the plan or quota first.</p>
      * 
      * <b>summary</b> : 
      * <p>Modifies a site monitoring task.</p>
@@ -8820,7 +8826,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation modifies an existing site monitoring task. Before calling this operation, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist">DescribeSiteMonitorList</a> to query the tasks under the target account and obtain the <code>TaskId</code>. If no task exists, call CreateSiteMonitor to create one first. Before creating a task, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute">DescribeMonitorResourceQuotaAttribute</a> to check the quota and usage of <code>ResourceQuota.SiteMonitorTask</code>, as well as the <code>SuitInfo</code> package information. If no available quota exists, adjust the package or quota first.</p>
+     * <p>This operation modifies an existing site monitoring task. First, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist">DescribeSiteMonitorList</a> to query the tasks within the target account and obtain the <code>TaskId</code>. If no task exists, use CreateSiteMonitor to create one. Before creation, call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute">DescribeMonitorResourceQuotaAttribute</a> to verify the quota and usage of <code>ResourceQuota.SiteMonitorTask</code> and the <code>SuitInfo</code> plan details. If no quota is available for creation, adjust the plan or quota first.</p>
      * 
      * <b>summary</b> : 
      * <p>Modifies a site monitoring task.</p>
@@ -8999,10 +9005,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, you must call the PutCustomEvent operation to report the monitoring data of the custom event. For more information, see <a href="https://help.aliyun.com/document_detail/115012.html">PutCustomEvent</a>.</p>
+     * <p>Before calling this operation, call the PutCustomEvent operation to report the monitoring data of custom events. For more information, see <a href="https://help.aliyun.com/document_detail/115012.html">PutCustomEvent</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Calls the PutCustomEventRule operation to create an alert rule for a custom event.</p>
+     * <p>Creates a custom event-triggered alert rule.</p>
      * 
      * @param request PutCustomEventRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9074,10 +9080,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, you must call the PutCustomEvent operation to report the monitoring data of the custom event. For more information, see <a href="https://help.aliyun.com/document_detail/115012.html">PutCustomEvent</a>.</p>
+     * <p>Before calling this operation, call the PutCustomEvent operation to report the monitoring data of custom events. For more information, see <a href="https://help.aliyun.com/document_detail/115012.html">PutCustomEvent</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Calls the PutCustomEventRule operation to create an alert rule for a custom event.</p>
+     * <p>Creates a custom event-triggered alert rule.</p>
      * 
      * @param request PutCustomEventRuleRequest
      * @return PutCustomEventRuleResponse
@@ -9253,11 +9259,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>If the specified alert rule name does not exist, a new alert rule is created. If the specified alert rule name already exists, the existing alert rule is modified.
-     * This topic provides an example on how to create an event-triggered alert rule named <code>myRuleName</code> for the Alibaba Cloud service <code>ecs</code>.</p>
+     * <p>If the alert rule name does not exist, a new alert rule is created. If the alert rule name already exists, the existing alert rule is modified.
+     * This topic provides an example of creating an event-triggered alert rule named <code>myRuleName</code> for the <code>ecs</code> Alibaba Cloud service.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates or modifies an event-triggered alert rule by calling the PutEventRule operation.</p>
+     * <p>Creates or modifies an event-triggered alert rule.</p>
      * 
      * @param request PutEventRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9313,11 +9319,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>If the specified alert rule name does not exist, a new alert rule is created. If the specified alert rule name already exists, the existing alert rule is modified.
-     * This topic provides an example on how to create an event-triggered alert rule named <code>myRuleName</code> for the Alibaba Cloud service <code>ecs</code>.</p>
+     * <p>If the alert rule name does not exist, a new alert rule is created. If the alert rule name already exists, the existing alert rule is modified.
+     * This topic provides an example of creating an event-triggered alert rule named <code>myRuleName</code> for the <code>ecs</code> Alibaba Cloud service.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates or modifies an event-triggered alert rule by calling the PutEventRule operation.</p>
+     * <p>Creates or modifies an event-triggered alert rule.</p>
      * 
      * @param request PutEventRuleRequest
      * @return PutEventRuleResponse
@@ -9329,7 +9335,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds or modifies the notification channels of an event-triggered alert rule by calling the PutEventRuleTargets operation.</p>
+     * <p>Adds or modifies the notification channels for a rule.</p>
      * 
      * @param request PutEventRuleTargetsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9385,7 +9391,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds or modifies the notification channels of an event-triggered alert rule by calling the PutEventRuleTargets operation.</p>
+     * <p>Adds or modifies the notification channels for a rule.</p>
      * 
      * @param request PutEventRuleTargetsRequest
      * @return PutEventRuleTargetsResponse
@@ -9461,7 +9467,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>exporter</p>
+     * <p>Invokes the PutExporterRule API operation to create or modify data export rules.</p>
      * 
      * @deprecated OpenAPI PutExporterRule is deprecated
      * 
@@ -9517,7 +9523,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>exporter</p>
+     * <p>Invokes the PutExporterRule API operation to create or modify data export rules.</p>
      * 
      * @deprecated OpenAPI PutExporterRule is deprecated
      * 
@@ -9533,7 +9539,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This topic provides an example on how to create an alert rule for the <code>cpu_total</code> monitoring metric of the Elastic Compute Service (ECS) server, an Alibaba Cloud service, in the application group <code>17285****</code>. The alert rule ID is <code>123456</code>, the alert rule name is <code>Rule_test</code>, the alert level is <code>Critical</code>, the statistical method is <code>Average</code>, the threshold comparison operator is <code>GreaterThanOrEqualToThreshold</code>, the threshold is <code>90</code>, and the retry count is <code>3</code>. The response shows that the alert rule is created and the alert rule ID is <code>123456</code>.</p>
+     * <p>This topic provides an example on how to create an alert rule for the <code>cpu_total</code> monitoring metric of the Alibaba Cloud service Elastic Computing Service server in the application group <code>17285****</code>. The alert rule ID is <code>123456</code>, the alert rule name is <code>Rule_test</code>, the alert level is <code>Critical</code>, the statistical method is <code>Average</code>, the comparison operator is <code>GreaterThanOrEqualToThreshold</code>, the threshold is <code>90</code>, and the retry count is <code>3</code>. The response shows that the alert rule is created and the alert rule ID is <code>123456</code>.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates or modifies an alert rule in a specified application group.</p>
@@ -9652,7 +9658,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This topic provides an example on how to create an alert rule for the <code>cpu_total</code> monitoring metric of the Elastic Compute Service (ECS) server, an Alibaba Cloud service, in the application group <code>17285****</code>. The alert rule ID is <code>123456</code>, the alert rule name is <code>Rule_test</code>, the alert level is <code>Critical</code>, the statistical method is <code>Average</code>, the threshold comparison operator is <code>GreaterThanOrEqualToThreshold</code>, the threshold is <code>90</code>, and the retry count is <code>3</code>. The response shows that the alert rule is created and the alert rule ID is <code>123456</code>.</p>
+     * <p>This topic provides an example on how to create an alert rule for the <code>cpu_total</code> monitoring metric of the Alibaba Cloud service Elastic Computing Service server in the application group <code>17285****</code>. The alert rule ID is <code>123456</code>, the alert rule name is <code>Rule_test</code>, the alert level is <code>Critical</code>, the statistical method is <code>Average</code>, the comparison operator is <code>GreaterThanOrEqualToThreshold</code>, the threshold is <code>90</code>, and the retry count is <code>3</code>. The response shows that the alert rule is created and the alert rule ID is <code>123456</code>.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates or modifies an alert rule in a specified application group.</p>
@@ -9668,14 +9674,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h2>Before you begin</h2>
-     * <p>Make sure that Hybrid Cloud Monitoring is activated. For more information, see <a href="https://help.aliyun.com/document_detail/250773.html">Activate Hybrid Cloud Monitoring</a>.</p>
+     * <p>Make sure you have activated Hybrid Cloud Monitoring (CloudMonitor). For more information, see <a href="https://help.aliyun.com/document_detail/250773.html">Activate Hybrid Cloud Monitoring</a>.</p>
      * <h2>Limits</h2>
-     * <p>The size of monitoring data reported in a single request must be less than or equal to 1 MB.</p>
+     * <p>The size of monitoring data reported in a single call cannot exceed 1 MB.</p>
      * <h2>Usage notes</h2>
-     * <p>This topic provides an example on how to report the monitoring data of the <code>CPU_Usage</code> metric to the <code>default-aliyun</code> metric namespace in Hybrid Cloud Monitoring.</p>
+     * <p>This topic provides an example to show how to report the monitoring data of the monitoring metrics <code>CPU_Usage</code> to the <code>default-aliyun</code> metric repository in Hybrid Cloud Monitoring (CloudMonitor).</p>
      * 
      * <b>summary</b> : 
-     * <p>Reports specified monitoring data to a specified metric namespace in Hybrid Cloud Monitoring.</p>
+     * <p>Reports specified monitoring data to a specified metric repository in Hybrid Cloud Monitoring.</p>
      * 
      * @param request PutHybridMonitorMetricDataRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9712,14 +9718,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h2>Before you begin</h2>
-     * <p>Make sure that Hybrid Cloud Monitoring is activated. For more information, see <a href="https://help.aliyun.com/document_detail/250773.html">Activate Hybrid Cloud Monitoring</a>.</p>
+     * <p>Make sure you have activated Hybrid Cloud Monitoring (CloudMonitor). For more information, see <a href="https://help.aliyun.com/document_detail/250773.html">Activate Hybrid Cloud Monitoring</a>.</p>
      * <h2>Limits</h2>
-     * <p>The size of monitoring data reported in a single request must be less than or equal to 1 MB.</p>
+     * <p>The size of monitoring data reported in a single call cannot exceed 1 MB.</p>
      * <h2>Usage notes</h2>
-     * <p>This topic provides an example on how to report the monitoring data of the <code>CPU_Usage</code> metric to the <code>default-aliyun</code> metric namespace in Hybrid Cloud Monitoring.</p>
+     * <p>This topic provides an example to show how to report the monitoring data of the monitoring metrics <code>CPU_Usage</code> to the <code>default-aliyun</code> metric repository in Hybrid Cloud Monitoring (CloudMonitor).</p>
      * 
      * <b>summary</b> : 
-     * <p>Reports specified monitoring data to a specified metric namespace in Hybrid Cloud Monitoring.</p>
+     * <p>Reports specified monitoring data to a specified metric repository in Hybrid Cloud Monitoring.</p>
      * 
      * @param request PutHybridMonitorMetricDataRequest
      * @return PutHybridMonitorMetricDataResponse
@@ -9731,10 +9737,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This topic provides an example of how to create a log monitoring metric named <code>cpu_total</code>. The response shows that the log monitoring metric is created. The log monitoring metric ID is <code>16****</code>.</p>
+     * <p>This topic provides an example of creating a log monitoring task named <code>cpu_total</code>. The response shows that the log monitoring task is created and the log monitoring ID is <code>16****</code>.
+     * Before you call this operation, you can call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute">DescribeMonitorResourceQuotaAttribute</a> to query the <code>ResourceQuota.LogMonitor</code> quota and <code>SuitInfo</code> plan information of the current account. Before creating a log monitoring task, make sure that the current quota allows you to create more tasks. If the quota is insufficient, adjust the plan or quota first.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates or modifies a log monitoring metric by calling the PutLogMonitor operation.</p>
+     * <p>Creates or modifies a log monitoring task.</p>
      * 
      * @param request PutLogMonitorRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9814,10 +9821,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This topic provides an example of how to create a log monitoring metric named <code>cpu_total</code>. The response shows that the log monitoring metric is created. The log monitoring metric ID is <code>16****</code>.</p>
+     * <p>This topic provides an example of creating a log monitoring task named <code>cpu_total</code>. The response shows that the log monitoring task is created and the log monitoring ID is <code>16****</code>.
+     * Before you call this operation, you can call <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute">DescribeMonitorResourceQuotaAttribute</a> to query the <code>ResourceQuota.LogMonitor</code> quota and <code>SuitInfo</code> plan information of the current account. Before creating a log monitoring task, make sure that the current quota allows you to create more tasks. If the quota is insufficient, adjust the plan or quota first.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates or modifies a log monitoring metric by calling the PutLogMonitor operation.</p>
+     * <p>Creates or modifies a log monitoring task.</p>
      * 
      * @param request PutLogMonitorRequest
      * @return PutLogMonitorResponse
@@ -9949,7 +9957,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Sets the global configurations of the CloudMonitor agent.</p>
+     * <p>Configures the global settings of the CloudMonitor agent.</p>
      * 
      * @param request PutMonitoringConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9993,7 +10001,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Sets the global configurations of the CloudMonitor agent.</p>
+     * <p>Configures the global settings of the CloudMonitor agent.</p>
      * 
      * @param request PutMonitoringConfigRequest
      * @return PutMonitoringConfigResponse
@@ -10005,13 +10013,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This topic provides an example of the Settings for a threshold-based alert rule for the <code>cpu_total</code> metric of an Elastic Computing Service (ECS) server instance <code>i-uf6j91r34rnwawoo****</code> in the <code>acs_ecs_dashboard</code> namespace. The alert contact group of the alert rule is <code>ECS_Group</code>, the alert rule name is <code>test123</code>, the alert rule ID is <code>a151cd6023eacee2f0978e03863cc1697c89508****</code>, the statistical method for the Critical level is <code>Average</code>, the comparison operator for the Critical level is <code>GreaterThanOrEqualToThreshold</code>, the threshold for the Critical level is <code>90</code>, and the alert retry count for the Critical level is <code>3</code>.</p>
+     * <p>This topic provides an example on how to configure the Settings for a threshold alert rule for the <code>cpu_total</code> metric of the ECS cloud server instance <code>i-uf6j91r34rnwawoo****</code> in the <code>acs_ecs_dashboard</code> namespace. The alert contact group for the alert rule is <code>ECS_Group</code>, the alert rule name is <code>test123</code>, the alert rule ID is <code>a151cd6023eacee2f0978e03863cc1697c89508****</code>, the statistical method for the Critical level is <code>Average</code>, the comparison operator for the Critical level is <code>GreaterThanOrEqualToThreshold</code>, the threshold for the Critical level is <code>90</code>, and the number of alert retries for the Critical level is <code>3</code>.</p>
      * <blockquote>
-     * <p>On August 15, 2024, Statistics validation increases. The statistical value must match the Statistics value of the corresponding metric. For more information about how to obtain the valid values of this parameter, see <a href="https://www.alibabacloud.com/help/en/cms/support/appendix-1-metrics">Alibaba Cloud service monitoring metrics</a>.</p>
+     * <p>On August 15, 2024, Statistics validation was added. The statistical value must match the Statistics of the corresponding metric. For more information about how to obtain the valid values for this parameter, see <a href="https://www.alibabacloud.com/help/en/cms/support/appendix-1-metrics">Alibaba Cloud service metrics</a>.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Sets an alert rule.</p>
+     * <p>Configures an alert rule.</p>
      * 
      * @param tmpReq PutResourceMetricRuleRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10133,13 +10141,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This topic provides an example of the Settings for a threshold-based alert rule for the <code>cpu_total</code> metric of an Elastic Computing Service (ECS) server instance <code>i-uf6j91r34rnwawoo****</code> in the <code>acs_ecs_dashboard</code> namespace. The alert contact group of the alert rule is <code>ECS_Group</code>, the alert rule name is <code>test123</code>, the alert rule ID is <code>a151cd6023eacee2f0978e03863cc1697c89508****</code>, the statistical method for the Critical level is <code>Average</code>, the comparison operator for the Critical level is <code>GreaterThanOrEqualToThreshold</code>, the threshold for the Critical level is <code>90</code>, and the alert retry count for the Critical level is <code>3</code>.</p>
+     * <p>This topic provides an example on how to configure the Settings for a threshold alert rule for the <code>cpu_total</code> metric of the ECS cloud server instance <code>i-uf6j91r34rnwawoo****</code> in the <code>acs_ecs_dashboard</code> namespace. The alert contact group for the alert rule is <code>ECS_Group</code>, the alert rule name is <code>test123</code>, the alert rule ID is <code>a151cd6023eacee2f0978e03863cc1697c89508****</code>, the statistical method for the Critical level is <code>Average</code>, the comparison operator for the Critical level is <code>GreaterThanOrEqualToThreshold</code>, the threshold for the Critical level is <code>90</code>, and the number of alert retries for the Critical level is <code>3</code>.</p>
      * <blockquote>
-     * <p>On August 15, 2024, Statistics validation increases. The statistical value must match the Statistics value of the corresponding metric. For more information about how to obtain the valid values of this parameter, see <a href="https://www.alibabacloud.com/help/en/cms/support/appendix-1-metrics">Alibaba Cloud service monitoring metrics</a>.</p>
+     * <p>On August 15, 2024, Statistics validation was added. The statistical value must match the Statistics of the corresponding metric. For more information about how to obtain the valid values for this parameter, see <a href="https://www.alibabacloud.com/help/en/cms/support/appendix-1-metrics">Alibaba Cloud service metrics</a>.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Sets an alert rule.</p>
+     * <p>Configures an alert rule.</p>
      * 
      * @param request PutResourceMetricRuleRequest
      * @return PutResourceMetricRuleResponse
@@ -10215,7 +10223,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>The RemoveTags operation removes one or more tags.</p>
+     * <p>Removes tags.</p>
      * 
      * @param request RemoveTagsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10251,7 +10259,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>The RemoveTags operation removes one or more tags.</p>
+     * <p>Removes tags.</p>
      * 
      * @param request RemoveTagsRequest
      * @return RemoveTagsResponse
@@ -10263,10 +10271,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Tests whether a system event can be triggered as expected. Simulates a system event and verifies the response when the event triggers an alert.</p>
+     * <p>This operation tests whether the trigger logic of resource configurations meets expectations. It sends a test event to help you verify whether the content returned after the corresponding event triggers an alert meets expectations.</p>
      * 
      * <b>summary</b> : 
-     * <p>Debugs a system event of an Alibaba Cloud service.</p>
+     * <p>Simulates system events for cloud resources.</p>
      * 
      * @param request SendDryRunSystemEventRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10310,10 +10318,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Tests whether a system event can be triggered as expected. Simulates a system event and verifies the response when the event triggers an alert.</p>
+     * <p>This operation tests whether the trigger logic of resource configurations meets expectations. It sends a test event to help you verify whether the content returned after the corresponding event triggers an alert meets expectations.</p>
      * 
      * <b>summary</b> : 
-     * <p>Debugs a system event of an Alibaba Cloud service.</p>
+     * <p>Simulates system events for cloud resources.</p>
      * 
      * @param request SendDryRunSystemEventRequest
      * @return SendDryRunSystemEventResponse

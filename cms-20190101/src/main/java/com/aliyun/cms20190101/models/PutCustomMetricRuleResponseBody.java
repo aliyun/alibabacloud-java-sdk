@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class PutCustomMetricRuleResponseBody extends TeaModel {
     /**
-     * <p>The HTTP status code.</p>
+     * <p>The status code.</p>
      * <blockquote>
      * <p>A value of 200 indicates success.</p>
      * </blockquote>
@@ -17,7 +17,7 @@ public class PutCustomMetricRuleResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The returned message. If the call is successful, this parameter is empty. If the call fails, the error message is returned.</p>
+     * <p>The returned message. If the call is successful, this parameter is left empty. If the call fails, the cause of the failure is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>ComparisonOperator is mandatory for this action.</p>
@@ -35,11 +35,11 @@ public class PutCustomMetricRuleResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the operation is successful. Valid values:</p>
+     * <p>Indicates whether the operation was successful. Valid values:</p>
      * <ul>
-     * <li><p>true: successful.</p>
+     * <li><p>true: The operation was successful.</p>
      * </li>
-     * <li><p>false: failed.</p>
+     * <li><p>false: The operation failed.</p>
      * </li>
      * </ul>
      * 

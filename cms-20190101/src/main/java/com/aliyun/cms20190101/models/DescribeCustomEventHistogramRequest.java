@@ -5,8 +5,8 @@ import com.aliyun.tea.*;
 
 public class DescribeCustomEventHistogramRequest extends TeaModel {
     /**
-     * <p>The end of the time range to query.</p>
-     * <p>This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+     * <p>The end time.</p>
+     * <p>The time is a UNIX timestamp that represents the number of milliseconds that have elapsed since January 1, 1970.</p>
      * 
      * <strong>example:</strong>
      * <p>1552220485596</p>
@@ -24,7 +24,7 @@ public class DescribeCustomEventHistogramRequest extends TeaModel {
     public String eventId;
 
     /**
-     * <p>The ID of the application group.</p>
+     * <p>The application group ID.</p>
      * 
      * <strong>example:</strong>
      * <p>12345</p>
@@ -33,14 +33,11 @@ public class DescribeCustomEventHistogramRequest extends TeaModel {
     public String groupId;
 
     /**
-     * <p>The severity level of the event. Valid values:</p>
+     * <p>The event level. Valid values:</p>
      * <ul>
-     * <li><p>CRITICAL</p>
-     * </li>
-     * <li><p>WARN</p>
-     * </li>
-     * <li><p>INFO</p>
-     * </li>
+     * <li>CRITICAL: Critical.</li>
+     * <li>WARN: Warning.</li>
+     * <li>INFO: Information.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -62,12 +59,10 @@ public class DescribeCustomEventHistogramRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The keywords that are used to search for the event.</p>
+     * <p>The keywords used to search the event content.</p>
      * <ul>
-     * <li><p>If you need to query the custom event whose content contains a and b, set the value to &quot;a and b&quot;.</p>
-     * </li>
-     * <li><p>If you need to query the custom event whose content contains a or b, set the value to &quot;a or b&quot;.</p>
-     * </li>
+     * <li>If the event content you want to search contains A and B, you can search for A and B.</li>
+     * <li>If the event content you want to search contains A or B, you can search for A or B.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -77,8 +72,8 @@ public class DescribeCustomEventHistogramRequest extends TeaModel {
     public String searchKeywords;
 
     /**
-     * <p>The beginning of the time range to query.</p>
-     * <p>This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+     * <p>The start time.</p>
+     * <p>The time is a UNIX timestamp that represents the number of milliseconds that have elapsed since January 1, 1970.</p>
      * 
      * <strong>example:</strong>
      * <p>1552209685596</p>

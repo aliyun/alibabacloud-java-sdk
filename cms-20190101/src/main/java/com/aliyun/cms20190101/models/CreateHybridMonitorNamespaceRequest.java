@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class CreateHybridMonitorNamespaceRequest extends TeaModel {
     /**
-     * <p>The description of the metric namespace.</p>
+     * <p>The description of the metric repository.</p>
      * 
      * <strong>example:</strong>
-     * <p>Metric namespace for Alibaba Cloud services</p>
+     * <p>Metric repository for Alibaba Cloud services</p>
      */
     @NameInMap("Description")
     public String description;
 
     /**
-     * <p>The name of the metric namespace.</p>
+     * <p>The name of the metric repository.</p>
      * <p>Format: The name can contain only lowercase letters, digits, and hyphens (-).</p>
      * <p>This parameter is required.</p>
      * 
@@ -36,10 +36,10 @@ public class CreateHybridMonitorNamespaceRequest extends TeaModel {
     /**
      * <p>The storage solution for monitoring data. Valid values:</p>
      * <ul>
-     * <li>aliyun_prometheus: Monitoring data is stored in Prometheus.</li>
+     * <li>aliyun_prometheus: Monitoring data is stored in the Prometheus service.</li>
      * </ul>
      * <blockquote>
-     * <p>For more information about the storage solutions for monitoring data, see <a href="https://help.aliyun.com/document_detail/2594921.html">Storage solutions for monitoring data in Hybrid Cloud Monitoring</a>.</p>
+     * <p>For more information about storage solutions for monitoring data, see <a href="https://help.aliyun.com/document_detail/2594921.html">Storage solutions for monitoring data in Hybrid Cloud Monitoring</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -54,14 +54,14 @@ public class CreateHybridMonitorNamespaceRequest extends TeaModel {
     /**
      * <p>The data storage duration. Valid values:</p>
      * <ul>
-     * <li>cms.s1.large: 15 days</li>
-     * <li>cms.s1.xlarge: 32 days</li>
-     * <li>cms.s1.2xlarge: 63 days</li>
-     * <li>cms.s1.3xlarge (default value): 93 days</li>
-     * <li>cms.s1.6xlarge: 185 days</li>
-     * <li>cms.s1.12xlarge: 376 days</li>
+     * <li>cms.s1.large: Data is stored for 15 days.</li>
+     * <li>cms.s1.xlarge: Data is stored for 32 days.</li>
+     * <li>cms.s1.2xlarge: Data is stored for 63 days.</li>
+     * <li>cms.s1.3xlarge (default): Data is stored for 93 days.</li>
+     * <li>cms.s1.6xlarge: Data is stored for 185 days.</li>
+     * <li>cms.s1.12xlarge: Data is stored for 376 days.</li>
      * </ul>
-     * <p>For the prices of different storage duration specifications, see <strong>Pricing</strong> in <a href="https://help.aliyun.com/document_detail/223532.html">dashboard</a>.</p>
+     * <p>For the prices of different storage duration specifications, see the <strong>Price list</strong> in <a href="https://help.aliyun.com/document_detail/223532.html">dashboard</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>cms.s1.3xlarge</p>

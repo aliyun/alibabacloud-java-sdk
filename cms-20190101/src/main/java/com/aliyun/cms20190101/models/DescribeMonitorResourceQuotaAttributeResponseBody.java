@@ -7,7 +7,7 @@ public class DescribeMonitorResourceQuotaAttributeResponseBody extends TeaModel 
     /**
      * <p>The status code.</p>
      * <blockquote>
-     * <p>200 indicates success.</p>
+     * <p>A value of 200 indicates success.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -88,7 +88,7 @@ public class DescribeMonitorResourceQuotaAttributeResponseBody extends TeaModel 
         public Integer quotaLimit;
 
         /**
-         * <p>The API quota included in the plan. Unit: 10,000 calls.</p>
+         * <p>The API quota within the plan. Unit: 10,000 calls.</p>
          * 
          * <strong>example:</strong>
          * <p>500</p>
@@ -97,7 +97,7 @@ public class DescribeMonitorResourceQuotaAttributeResponseBody extends TeaModel 
         public Integer quotaPackage;
 
         /**
-         * <p>The used API quota in the plan. Unit: calls.</p>
+         * <p>The used API quota within the plan. Unit: calls.</p>
          * 
          * <strong>example:</strong>
          * <p>9987</p>
@@ -138,7 +138,7 @@ public class DescribeMonitorResourceQuotaAttributeResponseBody extends TeaModel 
 
     public static class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaCustomMonitor extends TeaModel {
         /**
-         * <p>The total quota of custom monitoring time series. Unit: time series.</p>
+         * <p>The total quota for custom monitoring time series. Unit: time series.</p>
          * 
          * <strong>example:</strong>
          * <p>1200</p>
@@ -147,7 +147,7 @@ public class DescribeMonitorResourceQuotaAttributeResponseBody extends TeaModel 
         public Integer quotaLimit;
 
         /**
-         * <p>The quota of custom monitoring time series included in the plan. Unit: time series.</p>
+         * <p>The quota for custom monitoring time series within the plan. Unit: time series.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -156,7 +156,7 @@ public class DescribeMonitorResourceQuotaAttributeResponseBody extends TeaModel 
         public Integer quotaPackage;
 
         /**
-         * <p>The used quota of custom monitoring time series in the plan. Unit: time series.</p>
+         * <p>The used quota for custom monitoring time series within the plan. Unit: time series.</p>
          * 
          * <strong>example:</strong>
          * <p>8</p>
@@ -239,7 +239,7 @@ public class DescribeMonitorResourceQuotaAttributeResponseBody extends TeaModel 
 
     public static class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaEventMonitor extends TeaModel {
         /**
-         * <p>The total quota of event monitoring. Unit: 10,000 events.</p>
+         * <p>The total quota for event monitoring. Unit: 10,000.</p>
          * 
          * <strong>example:</strong>
          * <p>55</p>
@@ -248,7 +248,7 @@ public class DescribeMonitorResourceQuotaAttributeResponseBody extends TeaModel 
         public Integer quotaLimit;
 
         /**
-         * <p>The quota of event monitoring included in the plan. Unit: 10,000 events.</p>
+         * <p>The quota for event monitoring within the plan. Unit: 10,000.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -257,7 +257,7 @@ public class DescribeMonitorResourceQuotaAttributeResponseBody extends TeaModel 
         public Integer quotaPackage;
 
         /**
-         * <p>The used quota of event monitoring in the plan. Unit: 10,000 events.</p>
+         * <p>The used quota for event monitoring within the plan. Unit: 10,000.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -298,7 +298,7 @@ public class DescribeMonitorResourceQuotaAttributeResponseBody extends TeaModel 
 
     public static class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaLogMonitor extends TeaModel {
         /**
-         * <p>The total quota of Log Monitoring. Unit: MByte/Min.</p>
+         * <p>The total quota for log monitoring. Unit: MByte/min.</p>
          * 
          * <strong>example:</strong>
          * <p>150</p>
@@ -307,7 +307,7 @@ public class DescribeMonitorResourceQuotaAttributeResponseBody extends TeaModel 
         public Integer quotaLimit;
 
         /**
-         * <p>The quota of Log Monitoring included in the plan. Unit: MByte/Min.</p>
+         * <p>The quota for log monitoring within the plan. Unit: MByte/min.</p>
          * 
          * <strong>example:</strong>
          * <p>150</p>
@@ -316,7 +316,7 @@ public class DescribeMonitorResourceQuotaAttributeResponseBody extends TeaModel 
         public Integer quotaPackage;
 
         /**
-         * <p>The used quota of Log Monitoring in the plan. Unit: MByte/Min.</p>
+         * <p>The used quota for log monitoring within the plan. Unit: MByte/min.</p>
          * 
          * <strong>example:</strong>
          * <p>80</p>
@@ -357,7 +357,7 @@ public class DescribeMonitorResourceQuotaAttributeResponseBody extends TeaModel 
 
     public static class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaPhone extends TeaModel {
         /**
-         * <p>The total quota of alert phone calls. Unit: calls.</p>
+         * <p>The total quota for alert phone calls. Unit: calls.</p>
          * 
          * <strong>example:</strong>
          * <p>550</p>
@@ -366,7 +366,7 @@ public class DescribeMonitorResourceQuotaAttributeResponseBody extends TeaModel 
         public Integer quotaLimit;
 
         /**
-         * <p>The quota of alert phone call packages. Unit: calls.</p>
+         * <p>The quota for alert phone call packages. Unit: calls.</p>
          * 
          * <strong>example:</strong>
          * <p>500</p>
@@ -375,7 +375,7 @@ public class DescribeMonitorResourceQuotaAttributeResponseBody extends TeaModel 
         public Integer quotaPackage;
 
         /**
-         * <p>The used quota of alert phone call packages. Unit: calls.</p>
+         * <p>The used quota for alert phone call packages. Unit: calls.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -416,7 +416,7 @@ public class DescribeMonitorResourceQuotaAttributeResponseBody extends TeaModel 
 
     public static class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSMS extends TeaModel {
         /**
-         * <p>The total quota of alert text messages. Unit: messages.</p>
+         * <p>The total quota for alert text messages. Unit: messages.</p>
          * 
          * <strong>example:</strong>
          * <p>550</p>
@@ -425,7 +425,7 @@ public class DescribeMonitorResourceQuotaAttributeResponseBody extends TeaModel 
         public Integer quotaLimit;
 
         /**
-         * <p>The quota of alert text message packages. Unit: messages.</p>
+         * <p>The quota for alert text message packages. Unit: messages.</p>
          * 
          * <strong>example:</strong>
          * <p>500</p>
@@ -434,7 +434,7 @@ public class DescribeMonitorResourceQuotaAttributeResponseBody extends TeaModel 
         public Integer quotaPackage;
 
         /**
-         * <p>The used quota of alert text message packages. Unit: messages.</p>
+         * <p>The used quota for alert text message packages. Unit: messages.</p>
          * 
          * <strong>example:</strong>
          * <p>38</p>
@@ -475,7 +475,7 @@ public class DescribeMonitorResourceQuotaAttributeResponseBody extends TeaModel 
 
     public static class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSiteMonitorBrowser extends TeaModel {
         /**
-         * <p>The total quota of browser-based monitoring tasks. Unit: tasks.</p>
+         * <p>The total quota for browser probing tasks. Unit: tasks.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -484,7 +484,7 @@ public class DescribeMonitorResourceQuotaAttributeResponseBody extends TeaModel 
         public Integer quotaLimit;
 
         /**
-         * <p>The quota of browser-based monitoring tasks included in the plan. Unit: tasks.</p>
+         * <p>The quota for browser probing tasks within the plan. Unit: tasks.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -493,7 +493,7 @@ public class DescribeMonitorResourceQuotaAttributeResponseBody extends TeaModel 
         public Integer quotaPackage;
 
         /**
-         * <p>The used quota of browser-based monitoring tasks in the plan. Unit: tasks.</p>
+         * <p>The used quota for browser probing tasks within the plan. Unit: tasks.</p>
          * 
          * <strong>example:</strong>
          * <p>15</p>
@@ -534,7 +534,7 @@ public class DescribeMonitorResourceQuotaAttributeResponseBody extends TeaModel 
 
     public static class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSiteMonitorEcsProbe extends TeaModel {
         /**
-         * <p>The total quota of ECS detection points for site monitoring.</p>
+         * <p>The total quota for ECS detection points in site monitoring.</p>
          * <blockquote>
          * <p>The maximum number of ECS detection points that can be selected for a single site monitoring task.</p>
          * </blockquote>
@@ -546,7 +546,7 @@ public class DescribeMonitorResourceQuotaAttributeResponseBody extends TeaModel 
         public Integer quotaLimit;
 
         /**
-         * <p>The quota of ECS detection points for site monitoring included in the plan.</p>
+         * <p>The quota for ECS detection points in site monitoring within the plan.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -555,9 +555,9 @@ public class DescribeMonitorResourceQuotaAttributeResponseBody extends TeaModel 
         public Integer quotaPackage;
 
         /**
-         * <p>The used quota of ECS detection points for site monitoring in the plan.</p>
+         * <p>The used quota for ECS detection points in site monitoring within the plan.</p>
          * <blockquote>
-         * <p>The total number of ECS detection points across all site monitoring tasks that have been created.</p>
+         * <p>The total number of ECS detection points for all created site monitoring tasks.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -599,7 +599,7 @@ public class DescribeMonitorResourceQuotaAttributeResponseBody extends TeaModel 
 
     public static class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSiteMonitorMobile extends TeaModel {
         /**
-         * <p>The total quota of mobile monitoring tasks. Unit: tasks.</p>
+         * <p>The total quota for mobile probing tasks. Unit: tasks.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -608,7 +608,7 @@ public class DescribeMonitorResourceQuotaAttributeResponseBody extends TeaModel 
         public Integer quotaLimit;
 
         /**
-         * <p>The quota of mobile monitoring tasks included in the plan. Unit: tasks.</p>
+         * <p>The quota for mobile probing tasks within the plan. Unit: tasks.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -617,7 +617,7 @@ public class DescribeMonitorResourceQuotaAttributeResponseBody extends TeaModel 
         public Integer quotaPackage;
 
         /**
-         * <p>The used quota of mobile monitoring tasks in the plan. Unit: tasks.</p>
+         * <p>The used quota for mobile probing tasks within the plan. Unit: tasks.</p>
          * 
          * <strong>example:</strong>
          * <p>15</p>
@@ -658,7 +658,7 @@ public class DescribeMonitorResourceQuotaAttributeResponseBody extends TeaModel 
 
     public static class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSiteMonitorOperatorProbe extends TeaModel {
         /**
-         * <p>The total quota of carrier detection points for site monitoring.</p>
+         * <p>The total quota for carrier detection points in site monitoring.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -667,7 +667,7 @@ public class DescribeMonitorResourceQuotaAttributeResponseBody extends TeaModel 
         public Integer quotaLimit;
 
         /**
-         * <p>The quota of carrier detection points for site monitoring included in the plan.</p>
+         * <p>The quota for carrier detection points in site monitoring within the plan.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -676,7 +676,7 @@ public class DescribeMonitorResourceQuotaAttributeResponseBody extends TeaModel 
         public Integer quotaPackage;
 
         /**
-         * <p>The used quota of carrier detection points for site monitoring in the plan.</p>
+         * <p>The used quota for carrier detection points in site monitoring within the plan.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -717,7 +717,7 @@ public class DescribeMonitorResourceQuotaAttributeResponseBody extends TeaModel 
 
     public static class DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSiteMonitorTask extends TeaModel {
         /**
-         * <p>The total quota of site monitoring tasks. Unit: tasks.</p>
+         * <p>The total quota for site monitoring tasks. Unit: tasks.</p>
          * 
          * <strong>example:</strong>
          * <p>25</p>
@@ -726,7 +726,7 @@ public class DescribeMonitorResourceQuotaAttributeResponseBody extends TeaModel 
         public Integer quotaLimit;
 
         /**
-         * <p>The quota of site monitoring tasks included in the plan. Unit: tasks.</p>
+         * <p>The quota for site monitoring tasks within the plan. Unit: tasks.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -735,7 +735,7 @@ public class DescribeMonitorResourceQuotaAttributeResponseBody extends TeaModel 
         public Integer quotaPackage;
 
         /**
-         * <p>The used quota of site monitoring tasks in the plan. Unit: tasks.</p>
+         * <p>The used quota for site monitoring tasks within the plan. Unit: tasks.</p>
          * 
          * <strong>example:</strong>
          * <p>15</p>
@@ -782,7 +782,7 @@ public class DescribeMonitorResourceQuotaAttributeResponseBody extends TeaModel 
         public DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaApi api;
 
         /**
-         * <p>The quota of custom monitoring.</p>
+         * <p>The quota for custom monitoring.</p>
          */
         @NameInMap("CustomMonitor")
         public DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaCustomMonitor customMonitor;
@@ -794,13 +794,13 @@ public class DescribeMonitorResourceQuotaAttributeResponseBody extends TeaModel 
         public DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaEnterpriseQuota enterpriseQuota;
 
         /**
-         * <p>The quota of event monitoring.</p>
+         * <p>The quota for event monitoring.</p>
          */
         @NameInMap("EventMonitor")
         public DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaEventMonitor eventMonitor;
 
         /**
-         * <p>The expiration time of the plan. The time follows the ISO 8601 standard in the YYYY-MM-DD format. The default time zone is UTC+8.</p>
+         * <p>The expiration time of the plan. The time is in the ISO 8601 standard YYYY-MM-DD format. The default time zone is UTC+8 (Beijing time).</p>
          * 
          * <strong>example:</strong>
          * <p>2021-02-28</p>
@@ -809,7 +809,7 @@ public class DescribeMonitorResourceQuotaAttributeResponseBody extends TeaModel 
         public String expireTime;
 
         /**
-         * <p>The subscription plan ID.</p>
+         * <p>The ID of the subscription plan.</p>
          * 
          * <strong>example:</strong>
          * <p>cms_edition-cn-n6w20rn****</p>
@@ -818,49 +818,49 @@ public class DescribeMonitorResourceQuotaAttributeResponseBody extends TeaModel 
         public String instanceId;
 
         /**
-         * <p>The quota of Log Monitoring.</p>
+         * <p>The quota for log monitoring.</p>
          */
         @NameInMap("LogMonitor")
         public DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaLogMonitor logMonitor;
 
         /**
-         * <p>The quota of alert phone call packages.</p>
+         * <p>The quota for alert phone call packages.</p>
          */
         @NameInMap("Phone")
         public DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaPhone phone;
 
         /**
-         * <p>The quota of alert text message packages.</p>
+         * <p>The quota for alert text message packages.</p>
          */
         @NameInMap("SMS")
         public DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSMS SMS;
 
         /**
-         * <p>The quota of browser-based monitoring tasks.</p>
+         * <p>The quota for browser probing tasks.</p>
          */
         @NameInMap("SiteMonitorBrowser")
         public DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSiteMonitorBrowser siteMonitorBrowser;
 
         /**
-         * <p>The quota of ECS detection points for site monitoring.</p>
+         * <p>The quota for ECS detection points in site monitoring.</p>
          */
         @NameInMap("SiteMonitorEcsProbe")
         public DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSiteMonitorEcsProbe siteMonitorEcsProbe;
 
         /**
-         * <p>The quota of mobile monitoring tasks.</p>
+         * <p>The quota for mobile probing tasks.</p>
          */
         @NameInMap("SiteMonitorMobile")
         public DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSiteMonitorMobile siteMonitorMobile;
 
         /**
-         * <p>The quota of carrier detection points for site monitoring.</p>
+         * <p>The quota for carrier detection points in site monitoring.</p>
          */
         @NameInMap("SiteMonitorOperatorProbe")
         public DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSiteMonitorOperatorProbe siteMonitorOperatorProbe;
 
         /**
-         * <p>The quota of site monitoring tasks.</p>
+         * <p>The quota for site monitoring tasks.</p>
          */
         @NameInMap("SiteMonitorTask")
         public DescribeMonitorResourceQuotaAttributeResponseBodyResourceQuotaSiteMonitorTask siteMonitorTask;
@@ -869,7 +869,7 @@ public class DescribeMonitorResourceQuotaAttributeResponseBody extends TeaModel 
          * <p>The current edition of CloudMonitor. Valid values:</p>
          * <ul>
          * <li>free: Free Edition.</li>
-         * <li>pro: Pro Edition.</li>
+         * <li>pro: Professional Edition.</li>
          * <li>cms_post: Pay-as-you-go.</li>
          * </ul>
          * 

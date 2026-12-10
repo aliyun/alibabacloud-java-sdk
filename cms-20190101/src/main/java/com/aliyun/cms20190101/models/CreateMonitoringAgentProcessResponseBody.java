@@ -7,7 +7,7 @@ public class CreateMonitoringAgentProcessResponseBody extends TeaModel {
     /**
      * <p>The status code.</p>
      * <blockquote>
-     * <p>The status code 200 indicates that the request was successful.</p>
+     * <p>200 indicates success.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -17,7 +17,7 @@ public class CreateMonitoringAgentProcessResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The process ID.</p>
+     * <p>The ID of the process.</p>
      * 
      * <strong>example:</strong>
      * <p>12345</p>
@@ -35,7 +35,7 @@ public class CreateMonitoringAgentProcessResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>0DFCB47D-E7E1-4CBE-A381-8339F7B300EF</p>
@@ -44,11 +44,11 @@ public class CreateMonitoringAgentProcessResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the operation was successful. Valid values:</p>
      * <ul>
-     * <li><p>true</p>
+     * <li><p>true: The operation was successful.</p>
      * </li>
-     * <li><p>false</p>
+     * <li><p>false: The operation failed.</p>
      * </li>
      * </ul>
      * 

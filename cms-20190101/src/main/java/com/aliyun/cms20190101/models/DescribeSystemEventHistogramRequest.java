@@ -6,7 +6,7 @@ import com.aliyun.tea.*;
 public class DescribeSystemEventHistogramRequest extends TeaModel {
     /**
      * <p>The end time.</p>
-     * <p>This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+     * <p>The value is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1552220485596</p>
@@ -15,10 +15,8 @@ public class DescribeSystemEventHistogramRequest extends TeaModel {
     public String endTime;
 
     /**
-     * <p>The event type.</p>
-     * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a> operation to query the types of system events.</p>
-     * </blockquote>
+     * <p>The event type.
+     * For valid values, see <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>Exception</p>
@@ -36,14 +34,11 @@ public class DescribeSystemEventHistogramRequest extends TeaModel {
     public String groupId;
 
     /**
-     * <p>The level of the event. Valid values:</p>
+     * <p>The event level. Valid values:</p>
      * <ul>
-     * <li><p>CRITICAL</p>
-     * </li>
-     * <li><p>WARN</p>
-     * </li>
-     * <li><p>INFO</p>
-     * </li>
+     * <li>CRITICAL: Critical.</li>
+     * <li>WARN: Warning.</li>
+     * <li>INFO: Information.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -53,10 +48,8 @@ public class DescribeSystemEventHistogramRequest extends TeaModel {
     public String level;
 
     /**
-     * <p>The event name.</p>
-     * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a> operation to query the names of system events.</p>
-     * </blockquote>
+     * <p>The event name.
+     * For valid values, see <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>BucketIngressBandwidth</p>
@@ -65,10 +58,8 @@ public class DescribeSystemEventHistogramRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The abbreviation of the service name.</p>
-     * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a> operation to query the abbreviations of service names.</p>
-     * </blockquote>
+     * <p>The abbreviation of the cloud service name.
+     * For valid values, see <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>OSS</p>
@@ -80,11 +71,11 @@ public class DescribeSystemEventHistogramRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The keywords that are used to search for the system event. Valid values:</p>
+     * <p>The keywords used to search for event content. Valid values:</p>
      * <ul>
-     * <li><p>If you want to search for the system event whose content contains a and b, set the value to <code>a and b</code>.</p>
+     * <li><p>To search for events whose content includes both a and b, search for <code>a and b</code>.</p>
      * </li>
-     * <li><p>If you want to search for the system event whose content contains a or b, set the value to <code>a or b</code>.</p>
+     * <li><p>To search for events whose content includes either a or b, search for <code>a or b</code>.</p>
      * </li>
      * </ul>
      * 
@@ -96,7 +87,7 @@ public class DescribeSystemEventHistogramRequest extends TeaModel {
 
     /**
      * <p>The start time.</p>
-     * <p>This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+     * <p>The value is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1552209685596</p>
@@ -106,9 +97,7 @@ public class DescribeSystemEventHistogramRequest extends TeaModel {
 
     /**
      * <p>The event status.</p>
-     * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a> operation to query the status of system events.</p>
-     * </blockquote>
+     * <p>For valid values, see <a href="https://help.aliyun.com/document_detail/114972.html">DescribeSystemEventMetaList</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>normal</p>

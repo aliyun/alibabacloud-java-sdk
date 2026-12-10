@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateHybridMonitorNamespaceResponseBody extends TeaModel {
     /**
-     * <p>The call result.</p>
+     * <p>The result of the call.</p>
      * 
      * <strong>example:</strong>
      * <p>Success</p>
@@ -32,10 +32,10 @@ public class CreateHybridMonitorNamespaceResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the operation is successful. Valid values:</p>
+     * <p>Indicates whether the operation was successful. Valid values:</p>
      * <ul>
-     * <li>true: The operation is successful.</li>
-     * <li>false: The operation fails.</li>
+     * <li>true: The operation was successful.</li>
+     * <li>false: The operation failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

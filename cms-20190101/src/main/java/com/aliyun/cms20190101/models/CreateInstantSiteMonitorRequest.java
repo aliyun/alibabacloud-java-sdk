@@ -15,7 +15,7 @@ public class CreateInstantSiteMonitorRequest extends TeaModel {
     public String address;
 
     /**
-     * <p>The type of the detection point. Valid values: PC and MOBILE. PC indicates a fixed broadband detection point. MOBILE indicates a mobile detection point. Default value: PC.</p>
+     * <p>The type of the detection point. Valid values: PC and MOBILE. PC indicates a fixed-network detection point. MOBILE indicates a mobile detection point. Default value: PC.</p>
      * 
      * <strong>example:</strong>
      * <p>PC</p>
@@ -25,11 +25,11 @@ public class CreateInstantSiteMonitorRequest extends TeaModel {
 
     /**
      * <p>The information about the detection points. If this parameter is left empty, the system randomly selects three detection points.</p>
-     * <p>The value is a JSON array. Example: [{&quot;city&quot;:&quot;546&quot;,&quot;isp&quot;:&quot;465&quot;, &quot;type&quot;:&quot;IDC&quot;},{&quot;city&quot;:&quot;572&quot;,&quot;isp&quot;:&quot;465&quot;, &quot;type&quot;:&quot;LASTMILE&quot;},{&quot;city&quot;:&quot;738&quot;,&quot;isp&quot;:&quot;465&quot;}], which correspond to Beijing, Hangzhou, and Qingdao.</p>
-     * <p>type indicates the type of the detection point. When AgentGroup is set to PC, valid values are IDC and LASTMILE. IDC indicates a detection point deployed in a data center. LASTMILE indicates a detection point deployed in a residential area that uses a fixed broadband network. type is optional and defaults to IDC. When AgentGroup is set to MOBILE, you do not need to specify type.</p>
-     * <p>For more information about how to obtain detection point information, see <a href="https://help.aliyun.com/document_detail/115045.html">DescribeSiteMonitorISPCityList</a>.</p>
+     * <p>The value is a JSON array. Example: [{&quot;city&quot;:&quot;546&quot;,&quot;isp&quot;:&quot;465&quot;, &quot;type&quot;:&quot;IDC&quot;},{&quot;city&quot;:&quot;572&quot;,&quot;isp&quot;:&quot;465&quot;, &quot;type&quot;:&quot;LASTMILE&quot;},{&quot;city&quot;:&quot;738&quot;,&quot;isp&quot;:&quot;465&quot;}]. The values correspond to Beijing, Hangzhou, and Qingdao.</p>
+     * <p>The type field indicates the type of the detection point. When AgentGroup is set to PC, valid values are IDC and LASTMILE. IDC indicates a detection point deployed in a data center. LASTMILE indicates a detection point deployed in a user&quot;s home that uses a fixed network. The type field is optional and defaults to IDC. When AgentGroup is set to MOBILE, this field is not required.</p>
+     * <p>For more information about how to obtain the detection point information, see <a href="https://help.aliyun.com/document_detail/115045.html">DescribeSiteMonitorISPCityList</a>.</p>
      * <blockquote>
-     * <p>You must specify either IspCities or RandomIspCity.</p>
+     * <p>You must specify one of <code>IspCities</code> and <code>RandomIspCity</code>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -39,7 +39,7 @@ public class CreateInstantSiteMonitorRequest extends TeaModel {
     public String ispCities;
 
     /**
-     * <p>The advanced extension options for the protocol type of the detection task. Different protocol types correspond to different extension options.</p>
+     * <p>The advanced extended options for the protocol type of the detection task. Different protocol types correspond to different extended options.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;time_out&quot;:5000}</p>
@@ -51,7 +51,7 @@ public class CreateInstantSiteMonitorRequest extends TeaModel {
      * <p>The number of detection points.</p>
      * <blockquote>
      * <ul>
-     * <li>You must specify either IspCities or RandomIspCity. - If you specify RandomIspCity, IspCities automatically becomes invalid.</li>
+     * <li>You must specify one of <code>IspCities</code> and <code>RandomIspCity</code>. - If you specify the <code>RandomIspCity</code> parameter, the <code>IspCities</code> parameter automatically becomes invalid.</li>
      * </ul>
      * </blockquote>
      * 

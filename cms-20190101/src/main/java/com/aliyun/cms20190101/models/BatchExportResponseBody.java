@@ -14,9 +14,9 @@ public class BatchExportResponseBody extends TeaModel {
     public Long anchor;
 
     /**
-     * <p>The HTTP status code.</p>
+     * <p>The status code.</p>
      * <blockquote>
-     * <p>A status code of 200 indicates that the call was successful.</p>
+     * <p>200 indicates success.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -28,7 +28,7 @@ public class BatchExportResponseBody extends TeaModel {
     /**
      * <p>The cursor used for the next call to this operation.</p>
      * <blockquote>
-     * <p>If the value is null, the monitoring data export is complete.</p>
+     * <p>If the return value is <code>null</code>, the monitoring data export is complete.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -38,7 +38,7 @@ public class BatchExportResponseBody extends TeaModel {
     public String cursor;
 
     /**
-     * <p>The data returned in the current call.</p>
+     * <p>The data returned by the current call.</p>
      */
     @NameInMap("DataResults")
     public java.util.List<MetricStat> dataResults;
@@ -46,7 +46,7 @@ public class BatchExportResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the data export is complete. Valid values:</p>
      * <ul>
-     * <li><p>true: The data export is not complete.</p>
+     * <li><p>true: The data export is incomplete.</p>
      * </li>
      * <li><p>false: The data export is complete.</p>
      * </li>
@@ -86,11 +86,11 @@ public class BatchExportResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call was successful. Valid values:</p>
+     * <p>Indicates whether the operation is successful. Valid values:</p>
      * <ul>
-     * <li><p>true: The call was successful.</p>
+     * <li><p>true: The operation is successful.</p>
      * </li>
-     * <li><p>false: The call failed.</p>
+     * <li><p>false: The operation fails.</p>
      * </li>
      * </ul>
      * 

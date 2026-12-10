@@ -18,7 +18,7 @@ public class CreateHostAvailabilityRequest extends TeaModel {
     public java.util.List<CreateHostAvailabilityRequestAlertConfigEscalationList> alertConfigEscalationList;
 
     /**
-     * <p>The alert trigger targets.</p>
+     * <p>The alert targets.</p>
      */
     @NameInMap("AlertConfigTargetList")
     public java.util.List<CreateHostAvailabilityRequestAlertConfigTargetList> alertConfigTargetList;
@@ -36,11 +36,8 @@ public class CreateHostAvailabilityRequest extends TeaModel {
     /**
      * <p>The list of ECS instances that initiate the probes. Valid values of N: 1 to 21.</p>
      * <blockquote>
-     * <p>You must set this parameter when TaskScope is set to GROUP_SPEC_INSTANCE.</p>
+     * <p>You must set this parameter when <code>TaskScope</code> is set to <code>GROUP_SPEC_INSTANCE</code>.</p>
      * </blockquote>
-     * 
-     * <strong>example:</strong>
-     * <p>i-absdfkwl321****</p>
      */
     @NameInMap("InstanceList")
     public java.util.List<String> instanceList;
@@ -61,7 +58,7 @@ public class CreateHostAvailabilityRequest extends TeaModel {
     /**
      * <p>The probe scope of the availability monitoring task. Valid values:</p>
      * <ul>
-     * <li>GROUP: All ECS instances in the current application group are used as probes for the monitoring task.</li>
+     * <li>GROUP: All Elastic Compute Service (ECS) instances in the current application group are used as probes for the monitoring task.</li>
      * <li>GROUP_SPEC_INSTANCE: Specified ECS instances in the current application group are used as probes for the monitoring task. If you set this parameter to GROUP_SPEC_INSTANCE, you must also set the InstanceList parameter, which specifies the list of ECS instances that initiate the probes.</li>
      * </ul>
      * 
@@ -173,8 +170,8 @@ public class CreateHostAvailabilityRequest extends TeaModel {
 
     public static class CreateHostAvailabilityRequestAlertConfig extends TeaModel {
         /**
-         * <p>The end time of the effective period for alerts.</p>
-         * <p>The value must be an integer ranging from 0 to 23. Unit: hours. The value specifies the hour when the effective period ends. The actual end time is 00:00:00 of the specified hour. For example, if you set this parameter to 22, the effective period ends at 22:00:00. The time zone is UTC+8 (Beijing time).</p>
+         * <p>The end time of the effective period for alert notifications.</p>
+         * <p>The value is an integer ranging from 0 to 23. Unit: hours. The value indicates the hour when the effective period ends. The actual end time is 00:00:00 of the specified hour. For example, if you set this parameter to 22, the effective period ends at 22:00:00. The time zone is UTC+8 (Beijing time).</p>
          * <blockquote>
          * <p>Note: If the current time is not within the effective time window, the system does not send alert notifications even if the threshold is exceeded.</p>
          * </blockquote>
@@ -186,12 +183,12 @@ public class CreateHostAvailabilityRequest extends TeaModel {
         public Integer endTime;
 
         /**
-         * <p>The alert notification type. Valid values:</p>
-         * <p>&lt;props=&quot;china&quot;&gt;- 2: Phone call, text message, email, and DingTalk chatbot.</p>
-         * <p>&lt;props=&quot;china&quot;&gt;- 1: Text message, email, and DingTalk chatbot.</p>
-         * <p>&lt;props=&quot;china&quot;&gt;- 0: Email and DingTalk chatbot.</p>
-         * <p>&lt;props=&quot;intl&quot;&gt;0: Email and DingTalk chatbot.</p>
-         * <p>&lt;props=&quot;partner&quot;&gt;0: Email and DingTalk chatbot.</p>
+         * <p>The alert notification method. Valid values:</p>
+         * <p>&lt;props=&quot;china&quot;&gt;- 2: Phone call + text message + email + DingTalk chatbot.</p>
+         * <p>&lt;props=&quot;china&quot;&gt;- 1: Text message + email + DingTalk chatbot.</p>
+         * <p>&lt;props=&quot;china&quot;&gt;- 0: Email + DingTalk chatbot.</p>
+         * <p>&lt;props=&quot;intl&quot;&gt;0: Email + DingTalk chatbot.</p>
+         * <p>&lt;props=&quot;partner&quot;&gt;0: Email + DingTalk chatbot.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -210,8 +207,8 @@ public class CreateHostAvailabilityRequest extends TeaModel {
         public Integer silenceTime;
 
         /**
-         * <p>The start time of the effective period for alerts.</p>
-         * <p>The value must be an integer ranging from 0 to 23. Unit: hours. The value specifies the hour when the effective period starts. The actual start time is 00:00:00 of the specified hour. For example, if you set this parameter to 0, the effective period starts at 00:00:00. The time zone is UTC+8 (Beijing time).</p>
+         * <p>The start time of the effective period for alert notifications.</p>
+         * <p>The value is an integer ranging from 0 to 23. Unit: hours. The value indicates the hour when the effective period starts. The actual start time is 00:00:00 of the specified hour. For example, if you set this parameter to 0, the effective period starts at 00:00:00. The time zone is UTC+8 (Beijing time).</p>
          * <blockquote>
          * <p>Note: If the current time is not within the effective time window, the system does not send alert notifications even if the threshold is exceeded.</p>
          * </blockquote>
@@ -280,7 +277,7 @@ public class CreateHostAvailabilityRequest extends TeaModel {
 
     public static class CreateHostAvailabilityRequestTaskOption extends TeaModel {
         /**
-         * <p>The headers of the HTTP request. The format is <code>Parameter name:Parameter value</code>. Separate multiple headers with carriage returns. Example:</p>
+         * <p>The header of the HTTP request. The format is <code>Parameter name:Parameter value</code>. Separate multiple parameters with carriage returns. Example:</p>
          * <pre><code>params1:value1
          * params2:value2
          * </code></pre>
@@ -311,8 +308,8 @@ public class CreateHostAvailabilityRequest extends TeaModel {
         /**
          * <p>The alert rule for matching the HTTP response content. Valid values:</p>
          * <ul>
-         * <li>true: An alert is triggered if the HTTP response content contains the specified string.</li>
-         * <li>false: An alert is triggered if the HTTP response content does not contain the specified string.</li>
+         * <li>true: An alert is triggered if the HTTP response content contains the specified alert rule.</li>
+         * <li>false: An alert is triggered if the HTTP response content does not contain the specified alert rule.</li>
          * </ul>
          * <blockquote>
          * <p>This parameter takes effect only when the probe type is HTTP.</p>
@@ -346,7 +343,7 @@ public class CreateHostAvailabilityRequest extends TeaModel {
         public String httpResponseCharset;
 
         /**
-         * <p>The content to be matched in the response.</p>
+         * <p>The content to match in the response.</p>
          * 
          * <strong>example:</strong>
          * <p>ok</p>
@@ -469,7 +466,7 @@ public class CreateHostAvailabilityRequest extends TeaModel {
 
     public static class CreateHostAvailabilityRequestAlertConfigEscalationList extends TeaModel {
         /**
-         * <p>The aggregation method for the alert. Valid values of N: 1 to 21. Valid values vary based on the metric:</p>
+         * <p>The statistical method for the alert. Valid values of N: 1 to 21. Valid values for different metrics:</p>
          * <ul>
          * <li>HttpStatus: Value.</li>
          * <li>HttpLatency: Average.</li>
@@ -478,7 +475,7 @@ public class CreateHostAvailabilityRequest extends TeaModel {
          * <li>PingLostRate: Average.</li>
          * </ul>
          * <blockquote>
-         * <p>The aggregation method for status codes is the original value (Value). The aggregation method for response time or packet loss rate is the average value (Average).</p>
+         * <p>The statistical method for status codes is the original value (Value), and the statistical method for response time or packet loss rate is the average value (Average).</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -588,15 +585,15 @@ public class CreateHostAvailabilityRequest extends TeaModel {
 
     public static class CreateHostAvailabilityRequestAlertConfigTargetList extends TeaModel {
         /**
-         * <p>The ARN of the resource. Format: <code>acs:{service abbreviation}:{regionId}:{userId}:/{resource type}/{resource name}/message</code>. Example: <code>acs:mns:cn-hangzhou:120886317861****:/queues/test123/message</code>. Parameter descriptions:</p>
+         * <p>The Alibaba Cloud Resource Name (ARN) of the resource. Format: <code>acs:{service abbreviation}:{regionId}:{userId}:/{resource type}/{resource name}/message</code>. Example: <code>acs:mns:cn-hangzhou:120886317861****:/queues/test123/message</code>. Parameter description:</p>
          * <ul>
-         * <li><p>{service abbreviation}: The abbreviation of the cloud service. Only Simple Message Queue (formerly MNS) is supported.</p>
+         * <li><p>{service abbreviation}: The abbreviation of the Alibaba Cloud service. Only Simple Message Queue (formerly MNS) is supported.</p>
          * </li>
          * <li><p>{userId}: The Alibaba Cloud account ID.</p>
          * </li>
          * <li><p>{regionId}: The region where the Simple Message Queue (formerly MNS) queue or topic resides.</p>
          * </li>
-         * <li><p>{resource type}: The type of the resource that accepts alert notifications. Valid values:</p>
+         * <li><p>{resource type}: The type of the resource that accepts alerts. Valid values:</p>
          * <ul>
          * <li><strong>queues</strong>: queue.</li>
          * <li><strong>topics</strong>: topic.</li>
@@ -617,7 +614,7 @@ public class CreateHostAvailabilityRequest extends TeaModel {
         public String arn;
 
         /**
-         * <p>The ID of the alert trigger target.</p>
+         * <p>The ID of the alert target.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

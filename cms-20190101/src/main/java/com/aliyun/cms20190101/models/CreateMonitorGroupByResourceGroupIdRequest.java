@@ -18,9 +18,9 @@ public class CreateMonitorGroupByResourceGroupIdRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable automatic installation of the CloudMonitor agent for the application group. CloudMonitor automatically installs the CloudMonitor agent on hosts in the application group. Valid values:</p>
      * <ul>
-     * <li><p>true: Enabled.</p>
+     * <li><p>true: enabled.</p>
      * </li>
-     * <li><p>false: Disabled. This is the default value.</p>
+     * <li><p>false (default): disabled.</p>
      * </li>
      * </ul>
      * 
@@ -33,9 +33,9 @@ public class CreateMonitorGroupByResourceGroupIdRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable automatic subscription to event notifications for the application group. When critical or warning events occur on resources in the application group, CloudMonitor sends alert notifications. Valid values:</p>
      * <ul>
-     * <li><p>true: Enabled.</p>
+     * <li><p>true: enabled.</p>
      * </li>
-     * <li><p>false: Disabled. This is the default value.</p>
+     * <li><p>false (default): disabled.</p>
      * </li>
      * </ul>
      * 
@@ -46,7 +46,7 @@ public class CreateMonitorGroupByResourceGroupIdRequest extends TeaModel {
     public Boolean enableSubscribeEvent;
 
     /**
-     * <p>The ID of the region to which the resource group belongs.</p>
+     * <p>The region ID of the resource group.</p>
      * <p>For more information about how to obtain the region ID of a resource group, see <a href="https://help.aliyun.com/document_detail/158866.html">GetResourceGroup</a>.</p>
      * <p>This parameter is required.</p>
      * 

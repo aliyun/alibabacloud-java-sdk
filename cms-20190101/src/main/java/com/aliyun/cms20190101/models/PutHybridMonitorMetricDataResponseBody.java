@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class PutHybridMonitorMetricDataResponseBody extends TeaModel {
     /**
-     * <p>The HTTP status code.</p>
+     * <p>The status code.</p>
      * <blockquote>
-     * <p>A status code of 200 indicates a successful call.</p>
+     * <p>200 indicates success.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -18,13 +18,13 @@ public class PutHybridMonitorMetricDataResponseBody extends TeaModel {
 
     /**
      * <p>The details of the invalid parameters.</p>
-     * <p>If the request parameters that you specify do not meet the requirements, the details of the invalid parameters are returned.</p>
+     * <p>If the request parameters you specified do not meet the requirements, the details of the invalid parameters are displayed.</p>
      */
     @NameInMap("ErrorDetail")
     public java.util.List<PutHybridMonitorMetricDataResponseBodyErrorDetail> errorDetail;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>5DB1CBCA-D14A-55FA-814F-B4DBD9735F68</p>

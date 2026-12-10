@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class DescribeSiteMonitorDataRequest extends TeaModel {
     /**
-     * <p>The end of the time range to query. The following formats are supported:</p>
+     * <p>The end time. Supported formats:</p>
      * <ul>
-     * <li><p>UNIX timestamp: the number of milliseconds that have elapsed since 00:00:00 UTC on Thursday, January 1, 1970.</p>
+     * <li><p>UNIX timestamp: the number of milliseconds that have elapsed since January 1, 1970.</p>
      * </li>
-     * <li><p>UTC time: the UTC time that follows the YYYY-MM-DDThh:mm:ssZ format.</p>
+     * <li><p>Format: YYYY-MM-DDThh:mm:ssZ.</p>
      * </li>
      * </ul>
      * 
@@ -29,12 +29,10 @@ public class DescribeSiteMonitorDataRequest extends TeaModel {
     public Integer length;
 
     /**
-     * <p>The metric name. Valid values:</p>
+     * <p>The name of the metric. Valid values:</p>
      * <ul>
-     * <li><p>Availability</p>
-     * </li>
-     * <li><p>ResponseTime</p>
-     * </li>
+     * <li>Availability: availability</li>
+     * <li>ResponseTime: response time</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -54,9 +52,9 @@ public class DescribeSiteMonitorDataRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The statistical period. The value is an integral multiple of 60. Unit: seconds.</p>
+     * <p>The statistical period. Unit: seconds. The value must be 60 or an integer multiple of 60.</p>
      * <blockquote>
-     * <p>The default value equals the minimum interval at which detection requests are sent to the monitored address.</p>
+     * <p>By default, data is returned based on the minimum period of the probing frequency.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -69,11 +67,11 @@ public class DescribeSiteMonitorDataRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The start of the time range to query. The following formats are supported:</p>
+     * <p>The start time. Supported formats:</p>
      * <ul>
-     * <li><p>UNIX timestamp: the number of milliseconds that have elapsed since 00:00:00 UTC on Thursday, January 1, 1970.</p>
+     * <li><p>UNIX timestamp: the number of milliseconds that have elapsed since January 1, 1970.</p>
      * </li>
-     * <li><p>UTC time: the UTC time that follows the YYYY-MM-DDThh:mm:ssZ format.</p>
+     * <li><p>Format: YYYY-MM-DDThh:mm:ssZ.</p>
      * </li>
      * </ul>
      * 
@@ -84,7 +82,7 @@ public class DescribeSiteMonitorDataRequest extends TeaModel {
     public String startTime;
 
     /**
-     * <p>The job ID.</p>
+     * <p>The task ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -94,12 +92,10 @@ public class DescribeSiteMonitorDataRequest extends TeaModel {
     public String taskId;
 
     /**
-     * <p>The type of the monitored object whose monitoring data is to be queried. Valid values:</p>
+     * <p>The type of monitoring data. Valid values:</p>
      * <ul>
-     * <li><p>metric</p>
-     * </li>
-     * <li><p>event</p>
-     * </li>
+     * <li>metric: time series metric monitoring</li>
+     * <li>event: event monitoring</li>
      * </ul>
      * 
      * <strong>example:</strong>

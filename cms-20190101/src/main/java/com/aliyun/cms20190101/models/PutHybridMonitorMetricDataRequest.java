@@ -13,8 +13,8 @@ public class PutHybridMonitorMetricDataRequest extends TeaModel {
     public java.util.List<PutHybridMonitorMetricDataRequestMetricList> metricList;
 
     /**
-     * <p>The name of the metric namespace.</p>
-     * <p>For more information about how to obtain the name of a metric namespace, see <a href="https://help.aliyun.com/document_detail/428880.html">DescribeHybridMonitorNamespaceList</a>.</p>
+     * <p>The name of the metric repository.</p>
+     * <p>For information about how to obtain the name of a metric repository, see <a href="https://help.aliyun.com/document_detail/428880.html">DescribeHybridMonitorNamespaceList</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -57,11 +57,11 @@ public class PutHybridMonitorMetricDataRequest extends TeaModel {
 
     public static class PutHybridMonitorMetricDataRequestMetricListLabels extends TeaModel {
         /**
-         * <p>The label key of the metric.</p>
+         * <p>The label key of the monitoring metrics.</p>
          * <p>Valid values of N: 1 to 100.</p>
          * <p>Format: The key can contain uppercase letters, lowercase letters, digits, and underscores (_). It must start with an uppercase letter, a lowercase letter, or an underscore.</p>
          * <blockquote>
-         * <p>You must specify both Key and Value.</p>
+         * <p>You must specify the Settings for both Key and Value.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -71,10 +71,10 @@ public class PutHybridMonitorMetricDataRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The label value of the metric.</p>
+         * <p>The label value of the monitoring metrics.</p>
          * <p>Valid values of N: 1 to 100.</p>
          * <blockquote>
-         * <p>You must specify both Key and Value.</p>
+         * <p>You must specify the Settings for both Key and Value.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -108,9 +108,9 @@ public class PutHybridMonitorMetricDataRequest extends TeaModel {
 
     public static class PutHybridMonitorMetricDataRequestMetricList extends TeaModel {
         /**
-         * <p>The list of labels for the metric.</p>
+         * <p>The list of labels for the monitoring metrics.</p>
          * <p>Valid values of N: 1 to 100.</p>
-         * <p>Identifiers such as app, ip, and hostName.</p>
+         * <p>Identity information such as app, ip, and hostName.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;Key&quot;:&quot;IP&quot;,&quot;Value&quot;:&quot;192.168.XX.XX&quot;}]</p>
@@ -119,7 +119,7 @@ public class PutHybridMonitorMetricDataRequest extends TeaModel {
         public java.util.List<PutHybridMonitorMetricDataRequestMetricListLabels> labels;
 
         /**
-         * <p>The name of the metric.</p>
+         * <p>The name of the monitoring metrics.</p>
          * <p>Valid values of N: 1 to 100.</p>
          * <p>Format: The name can contain uppercase letters, lowercase letters, digits, and underscores (_). It must start with an uppercase or lowercase letter.</p>
          * <p>This parameter is required.</p>
@@ -142,7 +142,7 @@ public class PutHybridMonitorMetricDataRequest extends TeaModel {
         public Long TS;
 
         /**
-         * <p>The value of the metric.</p>
+         * <p>The value of the monitoring metrics.</p>
          * <p>Valid values of N: 1 to 100.</p>
          * <p>Format: integer or floating-point number.</p>
          * <p>This parameter is required.</p>

@@ -7,7 +7,7 @@ public class ApplyMetricRuleTemplateResponseBody extends TeaModel {
     /**
      * <p>The HTTP status code.</p>
      * <blockquote>
-     * <p>200 indicates success.</p>
+     * <p>A status code of 200 indicates that the request was successful.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -104,7 +104,7 @@ public class ApplyMetricRuleTemplateResponseBody extends TeaModel {
         /**
          * <p>The HTTP status code.</p>
          * <blockquote>
-         * <p>200 indicates success.</p>
+         * <p>A status code of 200 indicates that the request was successful.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

@@ -7,7 +7,7 @@ public class CreateDynamicTagGroupResponseBody extends TeaModel {
     /**
      * <p>The status code.</p>
      * <blockquote>
-     * <p>200 indicates success.</p>
+     * <p>A status code of 200 indicates success.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -46,9 +46,9 @@ public class CreateDynamicTagGroupResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the operation was successful. Valid values:</p>
      * <ul>
-     * <li><p>true: Successful.</p>
+     * <li><p>true: The operation was successful.</p>
      * </li>
-     * <li><p>false: Failed.</p>
+     * <li><p>false: The operation failed.</p>
      * </li>
      * </ul>
      * 

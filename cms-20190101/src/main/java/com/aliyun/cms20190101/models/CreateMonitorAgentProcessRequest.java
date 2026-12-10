@@ -25,7 +25,7 @@ public class CreateMonitorAgentProcessRequest extends TeaModel {
     public String processName;
 
     /**
-     * <p>The user who launches the process.</p>
+     * <p>The user that runs the process.</p>
      * 
      * <strong>example:</strong>
      * <p>admin</p>

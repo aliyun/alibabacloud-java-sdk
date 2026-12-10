@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeMonitorGroupsRequest extends TeaModel {
     /**
-     * <p>The ID of the intelligent tag rule.</p>
+     * <p>The ID of the dynamic tag rule.</p>
      * 
      * <strong>example:</strong>
      * <p>6b882d9a-5117-42e2-9d0c-4749a0c6****</p>
@@ -14,7 +14,7 @@ public class DescribeMonitorGroupsRequest extends TeaModel {
     public String dynamicTagRuleId;
 
     /**
-     * <p>The tag key used to create the application group by using intelligent tags.</p>
+     * <p>The tag key used to create the application group by using dynamic tags.</p>
      * 
      * <strong>example:</strong>
      * <p>GroupKey1</p>
@@ -23,7 +23,7 @@ public class DescribeMonitorGroupsRequest extends TeaModel {
     public String groupFounderTagKey;
 
     /**
-     * <p>The tag value used to create the application group by using intelligent tags.</p>
+     * <p>The tag value used to create the application group by using dynamic tags.</p>
      * 
      * <strong>example:</strong>
      * <p>GroupValue1</p>
@@ -126,12 +126,12 @@ public class DescribeMonitorGroupsRequest extends TeaModel {
      * <p>The type of the application group. Valid values:</p>
      * <ul>
      * <li>custom: custom application group</li>
-     * <li>ehpc_cluster: application group from EHPC cluster synchronization</li>
-     * <li>kubernetes: application group from Container Service for Kubernetes synchronization</li>
-     * <li>tag: application group from automatic creation by using labels</li>
+     * <li>ehpc_cluster: application group created through synchronization with an EHPC cluster</li>
+     * <li>kubernetes: application group created through synchronization with Container Service for Kubernetes</li>
+     * <li>tag: application group created through automatic creation by using labels</li>
      * <li>resMgr: application group created by using resource groups</li>
-     * <li>ess: application group from elastic scaling synchronization</li>
-     * <li>aone_group: application group synchronized from or associated with an Aone application</li>
+     * <li>ess: application group created through synchronization with elastic scaling (ESS)</li>
+     * <li>aone_group: application group created through synchronization with or associated with an Aone application</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -144,12 +144,12 @@ public class DescribeMonitorGroupsRequest extends TeaModel {
      * <p>The types of the application groups. Valid values:</p>
      * <ul>
      * <li>custom: custom application group</li>
-     * <li>ehpc_cluster: application group from EHPC cluster synchronization</li>
-     * <li>kubernetes: application group from Container Service for Kubernetes synchronization</li>
-     * <li>tag: application group from automatic creation by using labels</li>
+     * <li>ehpc_cluster: application group created through synchronization with an EHPC cluster</li>
+     * <li>kubernetes: application group created through synchronization with Container Service for Kubernetes</li>
+     * <li>tag: application group created through automatic creation by using labels</li>
      * <li>resMgr: application group created by using resource groups</li>
-     * <li>ess: application group from elastic scaling synchronization</li>
-     * <li>aone_group: application group synchronized from or associated with an Aone application</li>
+     * <li>ess: application group created through synchronization with elastic scaling (ESS)</li>
+     * <li>aone_group: application group created through synchronization with or associated with an Aone application</li>
      * </ul>
      * 
      * <strong>example:</strong>

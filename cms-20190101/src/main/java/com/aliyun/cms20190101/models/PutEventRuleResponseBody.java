@@ -7,7 +7,7 @@ public class PutEventRuleResponseBody extends TeaModel {
     /**
      * <p>The status code.</p>
      * <blockquote>
-     * <p>A value of 200 indicates success.</p>
+     * <p>200 indicates success.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -17,7 +17,7 @@ public class PutEventRuleResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The number of rows affected when the event-triggered alert rule is created or modified.</p>
+     * <p>The number of affected rows returned when the event-triggered alert rule is created or modified.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -44,11 +44,11 @@ public class PutEventRuleResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the operation was successful. Valid values:</p>
+     * <p>Indicates whether the operation is successful. Valid values:</p>
      * <ul>
-     * <li><p>true: The operation was successful.</p>
+     * <li><p>true: successful</p>
      * </li>
-     * <li><p>false: The operation failed.</p>
+     * <li><p>false: failed</p>
      * </li>
      * </ul>
      * 

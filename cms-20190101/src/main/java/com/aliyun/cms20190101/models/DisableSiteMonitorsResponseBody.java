@@ -7,7 +7,7 @@ public class DisableSiteMonitorsResponseBody extends TeaModel {
     /**
      * <p>The status code.</p>
      * <blockquote>
-     * <p>A value of 200 indicates success.</p>
+     * <p>200 indicates success.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -17,7 +17,7 @@ public class DisableSiteMonitorsResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The number of detection point records affected by the site monitoring tasks.</p>
+     * <p>The number of records of detection points affected by the site monitoring tasks.</p>
      */
     @NameInMap("Data")
     public DisableSiteMonitorsResponseBodyData data;
@@ -43,9 +43,9 @@ public class DisableSiteMonitorsResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the operation is successful. Valid values:</p>
      * <ul>
-     * <li><p>true: Successful.</p>
+     * <li><p>true: The operation is successful.</p>
      * </li>
-     * <li><p>false: Failed.</p>
+     * <li><p>false: The operation fails.</p>
      * </li>
      * </ul>
      * 
@@ -102,7 +102,7 @@ public class DisableSiteMonitorsResponseBody extends TeaModel {
 
     public static class DisableSiteMonitorsResponseBodyData extends TeaModel {
         /**
-         * <p>The number of detection point records.</p>
+         * <p>The number of records of detection points.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>

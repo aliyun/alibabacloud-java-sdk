@@ -28,7 +28,7 @@ public class PutContactRequest extends TeaModel {
     public String describe;
 
     /**
-     * <p>Specifies whether to perform only a dry run.</p>
+     * <p>Specifies whether to perform a dry run on the request.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -37,13 +37,13 @@ public class PutContactRequest extends TeaModel {
     public Boolean dryRun;
 
     /**
-     * <p>The language of the alert notification. Valid values:</p>
+     * <p>The language of alert notifications. Valid values:</p>
      * <ul>
      * <li>zh-cn: Simplified Chinese.</li>
      * <li>en: English.</li>
      * </ul>
      * <blockquote>
-     * <p>If you do not specify this parameter, the system automatically determines the language based on the region of the account.</p>
+     * <p>If you do not specify this parameter, the system automatically determines the language based on the region to which the account belongs.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -99,7 +99,7 @@ public class PutContactRequest extends TeaModel {
 
     public static class PutContactRequestChannels extends TeaModel {
         /**
-         * <p>The TradeManager contact.</p>
+         * <p>The TradeManager account.</p>
          * <p>&lt;props=&quot;china&quot;&gt;You must specify at least one of the following contact methods: mobile phone number, email address, DingTalk chatbot, and TradeManager.
          * &lt;props=&quot;intl&quot;&gt;You must specify at least one of the following contact methods: email address and DingTalk chatbot.
          * &lt;props=&quot;partner&quot;&gt;You must specify at least one of the following contact methods: email address and DingTalk chatbot.</p>
@@ -111,7 +111,7 @@ public class PutContactRequest extends TeaModel {
         public String aliIM;
 
         /**
-         * <p>The DingTalk chatbot.</p>
+         * <p>The webhook URL of the DingTalk chatbot.</p>
          * <p>&lt;props=&quot;china&quot;&gt;You must specify at least one of the following contact methods: mobile phone number, email address, DingTalk chatbot, and TradeManager.
          * &lt;props=&quot;intl&quot;&gt;You must specify at least one of the following contact methods: email address and DingTalk chatbot.
          * &lt;props=&quot;partner&quot;&gt;You must specify at least one of the following contact methods: email address and DingTalk chatbot.</p>
@@ -123,7 +123,7 @@ public class PutContactRequest extends TeaModel {
         public String dingWebHook;
 
         /**
-         * <p>The email address. The email address receives an activation link. The contact is added only after the link is activated.</p>
+         * <p>The email address. An activation link is sent to this email address, and the contact is added only after the link is activated.</p>
          * <p>&lt;props=&quot;china&quot;&gt;You must specify at least one of the following contact methods: mobile phone number, email address, DingTalk chatbot, and TradeManager.
          * &lt;props=&quot;intl&quot;&gt;You must specify at least one of the following contact methods: email address and DingTalk chatbot.
          * &lt;props=&quot;partner&quot;&gt;You must specify at least one of the following contact methods: email address and DingTalk chatbot.</p>
@@ -135,7 +135,7 @@ public class PutContactRequest extends TeaModel {
         public String mail;
 
         /**
-         * <p>The mobile phone number. The mobile phone number receives an activation link. The contact is added only after the link is activated.</p>
+         * <p>The mobile phone number. An activation link is sent to this number, and the contact is added only after the link is activated.</p>
          * <p>&lt;props=&quot;china&quot;&gt;You must specify at least one of the following contact methods: mobile phone number, email address, DingTalk chatbot, and TradeManager.
          * &lt;props=&quot;intl&quot;&gt;You must specify at least one of the following contact methods: email address and DingTalk chatbot.
          * &lt;props=&quot;partner&quot;&gt;You must specify at least one of the following contact methods: email address and DingTalk chatbot.</p>

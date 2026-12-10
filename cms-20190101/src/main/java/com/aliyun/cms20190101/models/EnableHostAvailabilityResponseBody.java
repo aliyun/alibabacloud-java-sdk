@@ -35,7 +35,7 @@ public class EnableHostAvailabilityResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the operation is successful. true indicates success, and false indicates failure.</p>
+     * <p>Indicates whether the operation is successful. A value of true indicates success, and a value of false indicates failure.</p>
      */
     @NameInMap("Success")
     public Boolean success;

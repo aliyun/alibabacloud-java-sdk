@@ -46,9 +46,9 @@ public class CreateMonitorGroupResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the operation is successful. Valid values:</p>
      * <ul>
-     * <li><p>true: Success.</p>
+     * <li><p>true: The operation is successful.</p>
      * </li>
-     * <li><p>false: Failure.</p>
+     * <li><p>false: The operation fails.</p>
      * </li>
      * </ul>
      * 

@@ -13,7 +13,7 @@ public class CreateGroupMonitoringAgentProcessRequest extends TeaModel {
     public java.util.List<CreateGroupMonitoringAgentProcessRequestAlertConfig> alertConfig;
 
     /**
-     * <p>The application group ID.</p>
+     * <p>The ID of the application group.</p>
      * <p>For information about how to obtain the application group ID, see <a href="https://help.aliyun.com/document_detail/115032.html">DescribeMonitorGroups</a>.</p>
      * <p>This parameter is required.</p>
      * 
@@ -24,16 +24,16 @@ public class CreateGroupMonitoringAgentProcessRequest extends TeaModel {
     public String groupId;
 
     /**
-     * <p>The list of match conditional expressions.</p>
+     * <p>The list of matching conditional expressions.</p>
      * <p>Valid values of N: 1 to 3.</p>
      */
     @NameInMap("MatchExpress")
     public java.util.List<CreateGroupMonitoringAgentProcessRequestMatchExpress> matchExpress;
 
     /**
-     * <p>The logical relation for matching instances. Valid values:</p>
+     * <p>The condition for matching instances. Valid values:</p>
      * <ul>
-     * <li>all: all.</li>
+     * <li>all: All instances.</li>
      * <li>and: AND.</li>
      * <li>or: OR.</li>
      * </ul>
@@ -45,7 +45,7 @@ public class CreateGroupMonitoringAgentProcessRequest extends TeaModel {
     public String matchExpressFilterRelation;
 
     /**
-     * <p>The process name.</p>
+     * <p>The name of the process.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -113,22 +113,22 @@ public class CreateGroupMonitoringAgentProcessRequest extends TeaModel {
     public static class CreateGroupMonitoringAgentProcessRequestAlertConfigTargetList extends TeaModel {
         /**
          * <p>The Alibaba Cloud Resource Name (ARN) of the resource.</p>
-         * <p>For information about how to obtain the ARN of a resource, see <a href="https://help.aliyun.com/document_detail/121592.html">DescribeMetricRuleTargets</a>.</p>
-         * <p>The ARN is in the following format: <code>acs:{service abbreviation}:{regionId}:{userId}:/{resource type}/{resource name}/message</code>. Example: <code>acs:mns:cn-hangzhou:120886317861****:/queues/test123/message</code>. The parameters are described as follows:</p>
+         * <p>For information about how to obtain the resource ARN, see <a href="https://help.aliyun.com/document_detail/121592.html">DescribeMetricRuleTargets</a>.</p>
+         * <p>The ARN format is <code>acs:{service abbreviation}:{regionId}:{userId}:/{resource type}/{resource name}/message</code>. Example: <code>acs:mns:cn-hangzhou:120886317861****:/queues/test123/message</code>. The parameters are described as follows:</p>
          * <ul>
-         * <li><p>{service abbreviation}: the abbreviation of the cloud service. Only Simple Message Queue (formerly MNS) is supported.</p>
+         * <li><p>{service abbreviation}: Only Simple Message Queue (formerly MNS) is supported.</p>
          * </li>
-         * <li><p>{userId}: the Alibaba Cloud account ID.</p>
+         * <li><p>{userId}: The Alibaba Cloud account ID.</p>
          * </li>
-         * <li><p>{regionId}: the region where the Simple Message Queue (formerly MNS) queue or topic resides.</p>
+         * <li><p>{regionId}: The region where the Simple Message Queue (formerly MNS) queue or topic resides.</p>
          * </li>
-         * <li><p>{resource type}: the type of the resource that receives alert notifications. Valid values:</p>
+         * <li><p>{resource type}: The type of the resource to accept alerts. Valid values:</p>
          * <ul>
-         * <li><strong>queues</strong>: queue.</li>
-         * <li><strong>topics</strong>: topic.</li>
+         * <li><strong>queues</strong>: Queue.</li>
+         * <li><strong>topics</strong>: Topic.</li>
          * </ul>
          * </li>
-         * <li><p>{resource name}: the name of the resource.</p>
+         * <li><p>{resource name}: The name of the resource.</p>
          * <ul>
          * <li>If the resource type is <strong>queues</strong>, the resource name is the queue name.</li>
          * <li>If the resource type is <strong>topics</strong>, the resource name is the topic name.</li>
@@ -144,7 +144,7 @@ public class CreateGroupMonitoringAgentProcessRequest extends TeaModel {
 
         /**
          * <p>The ID of the alert target.</p>
-         * <p>For information about how to obtain the ID of an alert target, see <a href="https://help.aliyun.com/document_detail/121592.html">DescribeMetricRuleTargets</a>.</p>
+         * <p>For information about how to obtain the alert target ID, see <a href="https://help.aliyun.com/document_detail/121592.html">DescribeMetricRuleTargets</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -164,9 +164,9 @@ public class CreateGroupMonitoringAgentProcessRequest extends TeaModel {
         /**
          * <p>The alert level. Valid values:</p>
          * <ul>
-         * <li>INFO: informational.</li>
-         * <li>WARN: warning.</li>
-         * <li>CRITICAL: critical.</li>
+         * <li>INFO: Info.</li>
+         * <li>WARN: Warning.</li>
+         * <li>CRITICAL: Critical.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -216,19 +216,19 @@ public class CreateGroupMonitoringAgentProcessRequest extends TeaModel {
 
     public static class CreateGroupMonitoringAgentProcessRequestAlertConfig extends TeaModel {
         /**
-         * <p>The comparison operator for the threshold. Valid values:</p>
+         * <p>The threshold comparison operator. Valid values:</p>
          * <ul>
-         * <li>GreaterThanOrEqualToThreshold: greater than or equal to.</li>
-         * <li>GreaterThanThreshold: greater than.</li>
-         * <li>LessThanOrEqualToThreshold: less than or equal to.</li>
-         * <li>LessThanThreshold: less than.</li>
-         * <li>NotEqualToThreshold: not equal to.</li>
-         * <li>GreaterThanYesterday: greater than the value at the same time yesterday.</li>
-         * <li>LessThanYesterday: less than the value at the same time yesterday.</li>
-         * <li>GreaterThanLastWeek: greater than the value at the same time last week.</li>
-         * <li>LessThanLastWeek: less than the value at the same time last week.</li>
-         * <li>GreaterThanLastPeriod: greater than the value in the previous period.</li>
-         * <li>LessThanLastPeriod: less than the value in the previous period.</li>
+         * <li>GreaterThanOrEqualToThreshold: Greater than or equal to.</li>
+         * <li>GreaterThanThreshold: Greater than.</li>
+         * <li>LessThanOrEqualToThreshold: Less than or equal to.</li>
+         * <li>LessThanThreshold: Less than.</li>
+         * <li>NotEqualToThreshold: Not equal to.</li>
+         * <li>GreaterThanYesterday: Greater than the value at the same time yesterday.</li>
+         * <li>LessThanYesterday: Less than the value at the same time yesterday.</li>
+         * <li>GreaterThanLastWeek: Greater than the value at the same time last week.</li>
+         * <li>LessThanLastWeek: Less than the value at the same time last week.</li>
+         * <li>GreaterThanLastPeriod: Greater than the value in the previous period.</li>
+         * <li>LessThanLastPeriod: Less than the value in the previous period.</li>
          * </ul>
          * <p>Valid values of N: 1 to 3.</p>
          * <p>This parameter is required.</p>
@@ -252,9 +252,9 @@ public class CreateGroupMonitoringAgentProcessRequest extends TeaModel {
         /**
          * <p>The alert level. Valid values:</p>
          * <ul>
-         * <li>critical: critical. This is the default value.</li>
-         * <li>warn: warning.</li>
-         * <li>info: informational.</li>
+         * <li>critical: Critical. This is the default value.</li>
+         * <li>warn: Warning.</li>
+         * <li>info: Info.</li>
          * </ul>
          * <p>Valid values of N: 1 to 3.</p>
          * <p>This parameter is required.</p>
@@ -266,7 +266,7 @@ public class CreateGroupMonitoringAgentProcessRequest extends TeaModel {
         public String escalationsLevel;
 
         /**
-         * <p><strong>[Deprecated]</strong> This parameter is deprecated and no longer requires attention.</p>
+         * <p><strong>[Deprecated]</strong> This parameter is deprecated. Ignore this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>00:00-05:30</p>
@@ -275,10 +275,10 @@ public class CreateGroupMonitoringAgentProcessRequest extends TeaModel {
         public String noEffectiveInterval;
 
         /**
-         * <p>The mute period. Unit: seconds. Minimum value: 3600, which indicates 1 hour. Default value: 86400, which indicates 1 day.</p>
+         * <p>The mute period. Unit: seconds. Minimum value: 3600 (1 hour). Default value: 86400 (1 day).</p>
          * <p>Valid values of N: 1 to 3.</p>
          * <blockquote>
-         * <p>If the monitoring data continuously exceeds the alert rule threshold, the system sends only one alert notification within each mute period.</p>
+         * <p>If the monitoring data continuously exceeds the alert rule threshold, the system will send only one alert notification within each mute period.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -288,7 +288,7 @@ public class CreateGroupMonitoringAgentProcessRequest extends TeaModel {
         public String silenceTime;
 
         /**
-         * <p>The statistical method for alerts.</p>
+         * <p>The alert statistical method.</p>
          * <p>Valid values of N: 1 to 3.</p>
          * <blockquote>
          * <p>Only Average is supported.</p>
@@ -320,10 +320,10 @@ public class CreateGroupMonitoringAgentProcessRequest extends TeaModel {
         public String threshold;
 
         /**
-         * <p>The number of consecutive times the alert level is triggered. Default value: 3.</p>
+         * <p>The number of consecutive times the alert condition is met before an alert is triggered. Default value: 3.</p>
          * <p>Valid values of N: 1 to 3.</p>
          * <blockquote>
-         * <p>An alert is triggered only when the alert level is reached for the specified number of consecutive times and the alert threshold is met.</p>
+         * <p>An alert is triggered only when the metric reaches the threshold for the specified number of consecutive times.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -432,14 +432,14 @@ public class CreateGroupMonitoringAgentProcessRequest extends TeaModel {
 
     public static class CreateGroupMonitoringAgentProcessRequestMatchExpress extends TeaModel {
         /**
-         * <p>The match condition. Valid values:</p>
+         * <p>The matching condition. Valid values:</p>
          * <ul>
-         * <li>all: matches all. This is the default value.</li>
-         * <li>startWith: matches the prefix.</li>
-         * <li>endWith: matches the suffix.</li>
-         * <li>contains: contains the specified string.</li>
-         * <li>notContains: does not contain the specified string.</li>
-         * <li>equals: exactly matches.</li>
+         * <li>all: All. This is the default value.</li>
+         * <li>startWith: Prefix.</li>
+         * <li>endWith: Suffix.</li>
+         * <li>contains: Contains.</li>
+         * <li>notContains: Does not contain.</li>
+         * <li>equals: Equals.</li>
          * </ul>
          * <p>Valid values of N: 1 to 3.</p>
          * 
@@ -450,7 +450,7 @@ public class CreateGroupMonitoringAgentProcessRequest extends TeaModel {
         public String function;
 
         /**
-         * <p>The type of the match condition.</p>
+         * <p>The type of the matching condition.</p>
          * <p>Valid values of N: 1 to 3.</p>
          * <blockquote>
          * <p>Only Name, which indicates the instance name, is supported.</p>

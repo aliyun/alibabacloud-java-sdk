@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyHostInfoRequest extends TeaModel {
     /**
-     * <p>The host name.</p>
+     * <p>The hostname.</p>
      * 
      * <strong>example:</strong>
      * <p>portalHost</p>

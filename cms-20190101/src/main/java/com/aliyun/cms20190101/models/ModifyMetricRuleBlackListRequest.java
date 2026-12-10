@@ -15,14 +15,14 @@ public class ModifyMetricRuleBlackListRequest extends TeaModel {
     public String category;
 
     /**
-     * <p>The effective time range of the alert blacklist policy. The behavior varies based on whether you specify this parameter:</p>
+     * <p>The effective period of the alert blacklist policy. The implications of specifying this parameter are as follows:</p>
      * <ul>
      * <li><p>If you do not specify this parameter, the alert blacklist policy is permanently valid.</p>
      * </li>
-     * <li><p>If you specify this parameter, the alert blacklist policy is valid only within the specified time range. This parameter supports the following formats:</p>
+     * <li><p>If you specify this parameter, the blacklist policy is valid only within the specified time range. This parameter supports the following two formats:</p>
      * <ul>
      * <li><code>03:00-04:59</code>: The alert blacklist policy is valid from 03:00 to 05:00 (excluding 05:00) local time.</li>
-     * <li><code>03:00-04:59 UTC+0700</code>: The alert blacklist policy is valid from 03:00 to 05:00 (excluding 05:00) UTC+7.</li>
+     * <li><code>03:00-04:59 UTC+0700</code>: The alert blacklist policy is valid from 03:00 to 05:00 (excluding 05:00) in the UTC+7 time zone.</li>
      * </ul>
      * </li>
      * </ul>
@@ -76,7 +76,7 @@ public class ModifyMetricRuleBlackListRequest extends TeaModel {
      * <ul>
      * <li><p>If you do not specify this parameter, the alert blacklist policy applies to all monitoring metrics of the specified Alibaba Cloud service.</p>
      * </li>
-     * <li><p>If you specify this parameter, the alert blacklist policy applies only to the specified monitoring metrics.</p>
+     * <li><p>If you specify this parameter, the blacklist policy applies only to the current monitoring metrics.</p>
      * </li>
      * </ul>
      */
@@ -238,7 +238,7 @@ public class ModifyMetricRuleBlackListRequest extends TeaModel {
 
     public static class ModifyMetricRuleBlackListRequestMetrics extends TeaModel {
         /**
-         * <p>The name of the metric.</p>
+         * <p>The name of the monitoring metrics.</p>
          * <p>Valid values of N: 1 to 10.</p>
          * <p>This parameter is required.</p>
          * 
@@ -249,7 +249,7 @@ public class ModifyMetricRuleBlackListRequest extends TeaModel {
         public String metricName;
 
         /**
-         * <p>The extended dimension information of the instance. For example, {&quot;device&quot;:&quot;C:&quot;} indicates that the blacklist policy applies to all C drives of the ECS instance.</p>
+         * <p>The extended dimension information of the instance. For example, <code>{&quot;device&quot;:&quot;C:&quot;}</code> indicates that the blacklist policy applies to all C drives of the Alibaba Cloud service server ECS instance.</p>
          * <p>Valid values of N: 1 to 10.</p>
          * 
          * <strong>example:</strong>

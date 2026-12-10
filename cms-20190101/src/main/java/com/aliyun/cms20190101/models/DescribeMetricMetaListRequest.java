@@ -5,21 +5,15 @@ import com.aliyun.tea.*;
 
 public class DescribeMetricMetaListRequest extends TeaModel {
     /**
-     * <p>The tags for filtering metrics. Specify a JSON string.</p>
-     * <p>Format: <code>[{&quot;name&quot;:&quot;tag key&quot;,&quot;value&quot;:&quot;tag value&quot;},{&quot;name&quot;:&quot;tag key&quot;,&quot;value&quot;:&quot;tag value&quot;}] </code>. The following tags are available:</p>
+     * <p>Filters resources by tag. The value is a JSON string.</p>
+     * <p>Format: <code>[{&quot;name&quot;:&quot;Tag key&quot;,&quot;value&quot;:&quot;Tag value&quot;},{&quot;name&quot;:&quot;Tag key&quot;,&quot;value&quot;:&quot;Tag value&quot;}]</code>. The following tags are supported: </p>
      * <ul>
-     * <li><p>metricCategory: the category of the metric.</p>
-     * </li>
-     * <li><p>alertEnable: specifies whether to report alerts for the metric.</p>
-     * </li>
-     * <li><p>alertUnit: the unit of the metric in the alerts.</p>
-     * </li>
-     * <li><p>unitFactor: the factor for metric unit conversion.</p>
-     * </li>
-     * <li><p>minAlertPeriod: the minimum interval at which the alert is reported.</p>
-     * </li>
-     * <li><p>productCategory: the category of the service.</p>
-     * </li>
+     * <li>metricCategory: the category of the metric.  </li>
+     * <li>alertEnable: specifies whether alerts are enabled.  </li>
+     * <li>alertUnit: the recommended alert unit. </li>
+     * <li>unitFactor: the unit conversion factor.  </li>
+     * <li>minAlertPeriod: the minimum alert period.  </li>
+     * <li>productCategory: the category of the service.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -29,7 +23,7 @@ public class DescribeMetricMetaListRequest extends TeaModel {
     public String labels;
 
     /**
-     * <p>The metric name. For more information, see <a href="https://help.aliyun.com/document_detail/163515.html">Appendix 1: Metrics</a>.</p>
+     * <p>The name of the metric. For more details, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>CPUUtilization</p>
@@ -38,8 +32,8 @@ public class DescribeMetricMetaListRequest extends TeaModel {
     public String metricName;
 
     /**
-     * <p>The namespace of the cloud service.</p>
-     * <p>For more information about the namespaces of cloud services, see <a href="https://help.aliyun.com/document_detail/163515.html">Appendix 1: Metrics</a>.</p>
+     * <p>The namespace of the Alibaba Cloud service.</p>
+     * <p>For more information about the namespaces of Alibaba Cloud services, see <a href="https://help.aliyun.com/document_detail/163515.html">Cloud service monitoring metrics</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>acs_kvstore</p>

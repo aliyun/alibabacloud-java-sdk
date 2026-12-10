@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class DisableSiteMonitorsRequest extends TeaModel {
     /**
-     * <p>Specifies whether to perform a dry run. Valid values:</p>
+     * <p>Specifies whether to perform only a dry run. Valid values:</p>
      * <ul>
-     * <li>true: performs a dry run. The system validates parameters, permissions, resources, quotas, and dependencies. No resources are created or modified, and no probes, billing, or notifications are triggered. If the validation passes, an HTTP 400 error with the DryRunOperation code is returned. If the validation fails, the actual business error is returned.</li>
-     * <li>false: performs the actual operation.
+     * <li>true: The system checks parameters, permissions, resources, quotas, and dependencies without creating or modifying resources, or triggering probing, billing, or notifications. If the check passes, the system returns HTTP 400 and DryRunOperation. If the check fails, the system returns the actual business error.</li>
+     * <li>false: The system performs the actual operation.
      * Default value: false.</li>
      * </ul>
      */

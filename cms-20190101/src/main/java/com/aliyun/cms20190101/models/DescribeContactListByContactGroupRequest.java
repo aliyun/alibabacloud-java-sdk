@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeContactListByContactGroupRequest extends TeaModel {
     /**
-     * <p>The name of the alert contact group.</p>
+     * <p>The name of the alert contact group. Specify the name of an existing alert contact group within the current account. You can call the <a href="https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describecontactgrouplist">DescribeContactGroupList</a> operation to query alert contact groups.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

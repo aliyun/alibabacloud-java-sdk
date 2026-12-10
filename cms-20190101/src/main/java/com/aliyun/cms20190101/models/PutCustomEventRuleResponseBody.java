@@ -7,7 +7,7 @@ public class PutCustomEventRuleResponseBody extends TeaModel {
     /**
      * <p>The status code.</p>
      * <blockquote>
-     * <p>The value 200 indicates that the call was successful.</p>
+     * <p>200 indicates that the request was successful.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -26,7 +26,7 @@ public class PutCustomEventRuleResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>AD5DCD82-BD1C-405F-BAED-32302DE9F498</p>
@@ -35,11 +35,11 @@ public class PutCustomEventRuleResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call was successful. Valid values:</p>
+     * <p>Indicates whether the operation was successful. Valid values:</p>
      * <ul>
-     * <li><p>true: The call was successful.</p>
+     * <li><p>true: The operation was successful.</p>
      * </li>
-     * <li><p>false: The call failed.</p>
+     * <li><p>false: The operation failed.</p>
      * </li>
      * </ul>
      * 

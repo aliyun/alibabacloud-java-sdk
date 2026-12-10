@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class PutLogMonitorResponseBody extends TeaModel {
     /**
-     * <p>The HTTP status code.</p>
+     * <p>The status code.</p>
      * <blockquote>
      * <p>200 indicates success.</p>
      * </blockquote>
@@ -17,7 +17,7 @@ public class PutLogMonitorResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The ID of the log monitoring metric.</p>
+     * <p>The ID of the log monitoring task.</p>
      * 
      * <strong>example:</strong>
      * <p>16****</p>
@@ -26,7 +26,7 @@ public class PutLogMonitorResponseBody extends TeaModel {
     public String logId;
 
     /**
-     * <p>The returned message. Results:</p>
+     * <p>The returned message. The results are as follows:</p>
      * <ul>
      * <li><p>If the operation is successful, <code>successful</code> is returned.</p>
      * </li>
@@ -52,9 +52,9 @@ public class PutLogMonitorResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the operation is successful. Valid values:</p>
      * <ul>
-     * <li><p>true: The operation is successful.</p>
+     * <li><p>true: successful.</p>
      * </li>
-     * <li><p>false: The operation failed.</p>
+     * <li><p>false: failed.</p>
      * </li>
      * </ul>
      * 

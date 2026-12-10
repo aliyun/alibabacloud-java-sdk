@@ -17,7 +17,7 @@ public class ModifySiteMonitorResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The details of the node modification task result.</p>
+     * <p>The task result details of the node modification.</p>
      */
     @NameInMap("Data")
     public ModifySiteMonitorResponseBodyData data;
