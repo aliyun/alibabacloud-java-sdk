@@ -43,10 +43,10 @@ public class DescribeRestoreJobs2Request extends TeaModel {
      * <li><strong>ECS_FILE</strong>: Restores data to ECS files.</li>
      * <li><strong>OSS</strong>: Restores data to Alibaba Cloud OSS.</li>
      * <li><strong>NAS</strong>: Restores data to Alibaba Cloud NAS.</li>
-     * <li><strong>COMMON_FILE_SYSTEM</strong>: Restores data to Cloud Paralleled File System (CPFS) with an agent.</li>
+     * <li><strong>COMMON_FILE_SYSTEM</strong>: Restores data to CPFS (agent-based).</li>
      * <li><strong>OTS_TABLE</strong>: Restores data to Alibaba Cloud Tablestore.</li>
-     * <li><strong>UDM_ECS_ROLLBACK</strong>: Restores data to an Alibaba Cloud ECS instance.</li>
-     * <li><strong>CPFS</strong>: Restores data to CPFS agentless.</li>
+     * <li><strong>UDM_ECS_ROLLBACK</strong>: Restores an Alibaba Cloud ECS instance.</li>
+     * <li><strong>CPFS</strong>: Restores data to CPFS (agentless).</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -105,14 +105,14 @@ public class DescribeRestoreJobs2Request extends TeaModel {
          * <p>The key in the query filter. Valid values:</p>
          * <ul>
          * <li><strong>RegionId</strong>: The region ID.</li>
-         * <li><strong>PlanId</strong>: Instance ID of the backup plan.</li>
-         * <li><strong>JobId</strong>: Instance ID of the backup job.</li>
-         * <li><strong>VaultId</strong>: Instance ID of the backup vault.</li>
-         * <li><strong>InstanceId</strong>: Instance ID of the ECS instance.</li>
-         * <li><strong>Bucket</strong>: The name of the OSS bucket.</li>
-         * <li><strong>FileSystemId</strong>: Instance ID of the file system.</li>
-         * <li><strong>Status</strong>: The status of the job.</li>
-         * <li><strong>CompleteTime</strong>: The end time of the job.</li>
+         * <li><strong>PlanId</strong>: The backup plan ID.</li>
+         * <li><strong>JobId</strong>: The backup job ID.</li>
+         * <li><strong>VaultId</strong>: The vault ID.</li>
+         * <li><strong>InstanceId</strong>: The ECS instance ID.</li>
+         * <li><strong>Bucket</strong>: The OSS bucket name.</li>
+         * <li><strong>FileSystemId</strong>: The file system ID.</li>
+         * <li><strong>Status</strong>: The job status.</li>
+         * <li><strong>CompleteTime</strong>: The job completion time.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -130,7 +130,7 @@ public class DescribeRestoreJobs2Request extends TeaModel {
          * <li><strong>GREATER_THAN_OR_EQUAL</strong>: Greater than or equal to.</li>
          * <li><strong>LESS_THAN</strong>: Less than.</li>
          * <li><strong>LESS_THAN_OR_EQUAL</strong>: Less than or equal to.</li>
-         * <li><strong>BETWEEN</strong>: Between. The value is a JSON array in the format of <code>[lower_bound,upper_bound]</code>.</li>
+         * <li><strong>BETWEEN</strong>: Between. The value is a JSON array in the <code>[lower_bound, upper_bound]</code> format.</li>
          * <li><strong>IN</strong>: In. The value is an array.</li>
          * </ul>
          * <blockquote>

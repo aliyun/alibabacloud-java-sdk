@@ -14,7 +14,7 @@ public class DeleteBackupClientResourceResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The returned message. A value of successful indicates success. If an error occurs, the corresponding error message is returned.</p>
+     * <p>The return message. Generally, successful is returned for a successful request, and the corresponding error message is returned when an error occurs.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -23,7 +23,7 @@ public class DeleteBackupClientResourceResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</p>
@@ -34,8 +34,8 @@ public class DeleteBackupClientResourceResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li>true: The request is successful.</li>
-     * <li>false: The request failed.</li>
+     * <li>true: Successful.</li>
+     * <li>false: Failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

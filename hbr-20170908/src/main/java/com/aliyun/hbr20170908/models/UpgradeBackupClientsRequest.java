@@ -5,16 +5,17 @@ import com.aliyun.tea.*;
 
 public class UpgradeBackupClientsRequest extends TeaModel {
     /**
-     * <p>The IDs of the backup clients. The sum of the number of backup client IDs and ECS instance IDs cannot exceed 100.</p>
+     * <p>The list of backup client IDs. The total number of backup client IDs and ECS instance IDs cannot exceed 100. The actual data type of this parameter is a list of strings. Pass the value as a JSON array, such as [&quot;c-xxx1&quot;,&quot;c-xxx2&quot;]. If you pass the value as an object, a BadRequest error is returned.</p>
      * 
      * <strong>example:</strong>
-     * <p>[&quot;i-0xi5wj******3j3bh2gj5&quot;]</p>
+     * <p>[&quot;c-*********************&quot;]</p>
      */
     @NameInMap("ClientIds")
+    @Deprecated
     public java.util.Map<String, ?> clientIds;
 
     /**
-     * <p>The name of the role created in the RAM of the source account for cross-account backup.</p>
+     * <p>The name of the RAM role created in the source account for cross-account backup.</p>
      * 
      * <strong>example:</strong>
      * <p>hbrcrossrole</p>
@@ -25,8 +26,8 @@ public class UpgradeBackupClientsRequest extends TeaModel {
     /**
      * <p>The cross-account backup type. Valid values: </p>
      * <ul>
-     * <li>SELF_ACCOUNT: backup within the current account</li>
-     * <li>CROSS_ACCOUNT: cross-account backup</li>
+     * <li>SELF_ACCOUNT: Backs up data within the current account.</li>
+     * <li>CROSS_ACCOUNT: Backs up data across accounts.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -36,7 +37,7 @@ public class UpgradeBackupClientsRequest extends TeaModel {
     public String crossAccountType;
 
     /**
-     * <p>The ID of the source account used for the cross-account backup feature.</p>
+     * <p>The ID of the source account used for cross-account backup.</p>
      * 
      * <strong>example:</strong>
      * <p>1283948272xxxxx</p>
@@ -45,12 +46,13 @@ public class UpgradeBackupClientsRequest extends TeaModel {
     public Long crossAccountUserId;
 
     /**
-     * <p>The IDs of the ECS instances. The sum of the number of ECS instance IDs and backup client IDs cannot exceed 100.</p>
+     * <p>The list of ECS instance IDs. The total number of ECS instance IDs and backup client IDs cannot exceed 100. The actual data type of this parameter is a list of strings. Pass the value as a JSON array, such as [&quot;i-xxx1&quot;,&quot;i-xxx2&quot;]. If you pass the value as an object, a BadRequest error is returned.</p>
      * 
      * <strong>example:</strong>
-     * <p>[&quot;c-*********************&quot;]</p>
+     * <p>[&quot;i-0xi5wj******3j3bh2gj5&quot;]</p>
      */
     @NameInMap("InstanceIds")
+    @Deprecated
     public java.util.Map<String, ?> instanceIds;
 
     public static UpgradeBackupClientsRequest build(java.util.Map<String, ?> map) throws Exception {
@@ -58,6 +60,7 @@ public class UpgradeBackupClientsRequest extends TeaModel {
         return TeaModel.build(map, self);
     }
 
+    @Deprecated
     public UpgradeBackupClientsRequest setClientIds(java.util.Map<String, ?> clientIds) {
         this.clientIds = clientIds;
         return this;
@@ -90,6 +93,7 @@ public class UpgradeBackupClientsRequest extends TeaModel {
         return this.crossAccountUserId;
     }
 
+    @Deprecated
     public UpgradeBackupClientsRequest setInstanceIds(java.util.Map<String, ?> instanceIds) {
         this.instanceIds = instanceIds;
         return this;

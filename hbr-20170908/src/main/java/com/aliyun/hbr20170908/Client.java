@@ -4372,7 +4372,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the snapshots of full backups.</p>
+     * <p>Queries instance backup snapshots.</p>
      * 
      * @param tmpReq DescribeUdmSnapshotsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4440,7 +4440,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the snapshots of full backups.</p>
+     * <p>Queries instance backup snapshots.</p>
      * 
      * @param request DescribeUdmSnapshotsRequest
      * @return DescribeUdmSnapshotsResponse
@@ -5136,6 +5136,62 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Retrieves the download URL of the error file for a backup point, which records backup failure information.</p>
+     * 
+     * @param request GetSnapshotErrorFileDownloadLinkRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetSnapshotErrorFileDownloadLinkResponse
+     */
+    public GetSnapshotErrorFileDownloadLinkResponse getSnapshotErrorFileDownloadLinkWithOptions(GetSnapshotErrorFileDownloadLinkRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.clientId)) {
+            query.put("ClientId", request.clientId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.errorFile)) {
+            query.put("ErrorFile", request.errorFile);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.token)) {
+            query.put("Token", request.token);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.vaultId)) {
+            query.put("VaultId", request.vaultId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetSnapshotErrorFileDownloadLink"),
+            new TeaPair("version", "2017-09-08"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetSnapshotErrorFileDownloadLinkResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Retrieves the download URL of the error file for a backup point, which records backup failure information.</p>
+     * 
+     * @param request GetSnapshotErrorFileDownloadLinkRequest
+     * @return GetSnapshotErrorFileDownloadLinkResponse
+     */
+    public GetSnapshotErrorFileDownloadLinkResponse getSnapshotErrorFileDownloadLink(GetSnapshotErrorFileDownloadLinkRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getSnapshotErrorFileDownloadLinkWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Retrieves the download links for files such as task reports.</p>
      * 
      * @param request GetTempFileDownloadLinkRequest
@@ -5237,8 +5293,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>This operation creates a background asynchronous task that calls Cloud Assistant to install the backup client on the ECS instances.</li>
-     * <li>You can call <a href="https://help.aliyun.com/document_detail/431265.html">DescribeTask</a> to obtain the task result.</li>
+     * <li>This operation creates a background asynchronous task that calls Cloud Assistant to install the backup client on ECS instances.</li>
+     * <li>You can obtain the task result by calling <a href="https://help.aliyun.com/document_detail/431265.html">DescribeTask</a>.</li>
      * <li>The task timeout period is 15 minutes. Query the task result for the first time 60 seconds after the task is created, and then query the result every 30 seconds.</li>
      * </ul>
      * 
@@ -5294,8 +5350,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>This operation creates a background asynchronous task that calls Cloud Assistant to install the backup client on the ECS instances.</li>
-     * <li>You can call <a href="https://help.aliyun.com/document_detail/431265.html">DescribeTask</a> to obtain the task result.</li>
+     * <li>This operation creates a background asynchronous task that calls Cloud Assistant to install the backup client on ECS instances.</li>
+     * <li>You can obtain the task result by calling <a href="https://help.aliyun.com/document_detail/431265.html">DescribeTask</a>.</li>
      * <li>The task timeout period is 15 minutes. Query the task result for the first time 60 seconds after the task is created, and then query the result every 30 seconds.</li>
      * </ul>
      * 
@@ -5735,8 +5791,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>This operation creates a background asynchronous task that calls Cloud Assistant to uninstall the backup client from the ECS instances.</li>
-     * <li>You can call the DescribeTask operation to obtain the task result.</li>
-     * <li>The task timeout period is 15 minutes. Query the task result for the first time 30 seconds after the task is created, and then query the result every 30 seconds.</li>
+     * <li>You can call the DescribeTask operation to query the task result.</li>
+     * <li>The task timeout period is 15 minutes. Wait 30 seconds after the task is created before you query the result for the first time, and then query the result every 30 seconds.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -5800,8 +5856,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>This operation creates a background asynchronous task that calls Cloud Assistant to uninstall the backup client from the ECS instances.</li>
-     * <li>You can call the DescribeTask operation to obtain the task result.</li>
-     * <li>The task timeout period is 15 minutes. Query the task result for the first time 30 seconds after the task is created, and then query the result every 30 seconds.</li>
+     * <li>You can call the DescribeTask operation to query the task result.</li>
+     * <li>The task timeout period is 15 minutes. Wait 30 seconds after the task is created before you query the result for the first time, and then query the result every 30 seconds.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -6801,7 +6857,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>This operation creates a background asynchronous task that calls Cloud Assistant to upgrade the backup client on the ECS instances.</li>
-     * <li>You can call DescribeTask to obtain the task result.</li>
+     * <li>You can call the DescribeTask operation to obtain the task result.</li>
      * <li>The task timeout period is 15 minutes.</li>
      * </ul>
      * 
@@ -6866,7 +6922,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>This operation creates a background asynchronous task that calls Cloud Assistant to upgrade the backup client on the ECS instances.</li>
-     * <li>You can call DescribeTask to obtain the task result.</li>
+     * <li>You can call the DescribeTask operation to obtain the task result.</li>
      * <li>The task timeout period is 15 minutes.</li>
      * </ul>
      * 

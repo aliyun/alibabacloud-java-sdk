@@ -20,7 +20,7 @@ public class UpgradeBackupClientsResponseBody extends TeaModel {
     public java.util.List<UpgradeBackupClientsResponseBodyInstanceStatuses> instanceStatuses;
 
     /**
-     * <p>The return message. successful is returned for success, and the corresponding error message is returned if an error occurs.</p>
+     * <p>The return message. A value of successful indicates success. If an error occurs, the corresponding error message is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -38,7 +38,7 @@ public class UpgradeBackupClientsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request is successful. Valid values:</p>
+     * <p>Indicates whether the request is successful.</p>
      * <ul>
      * <li>true: The request is successful.</li>
      * <li>false: The request fails.</li>
@@ -51,7 +51,7 @@ public class UpgradeBackupClientsResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The ID of the asynchronous task. You can call DescribeTask to obtain the task result.</p>
+     * <p>The ID of the asynchronous task. You can call the DescribeTask operation to obtain the task result.</p>
      * 
      * <strong>example:</strong>
      * <p>t-*********************</p>
@@ -116,10 +116,10 @@ public class UpgradeBackupClientsResponseBody extends TeaModel {
         /**
          * <p>The returned error code. Valid values:</p>
          * <ul>
-         * <li>Empty: Indicates success.</li>
-         * <li><strong>InstanceNotExists</strong>: Indicates that the ECS instance does not exist.</li>
-         * <li><strong>InstanceNotRunning</strong>: Indicates that the ECS instance is not in the Running state.</li>
-         * <li><strong>CloudAssistNotRunningOnInstance</strong>: Indicates that Cloud Assistant is unavailable.</li>
+         * <li>Empty: The operation is successful.</li>
+         * <li><strong>InstanceNotExists</strong>: The ECS instance does not exist.</li>
+         * <li><strong>InstanceNotRunning</strong>: The ECS instance is not in the Running state.</li>
+         * <li><strong>CloudAssistNotRunningOnInstance</strong>: Cloud Assistant is unavailable.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -138,7 +138,7 @@ public class UpgradeBackupClientsResponseBody extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>Indicates whether the backup client can be installed on the ECS instance. Valid values:</p>
+         * <p>Indicates whether the backup client can be installed on the ECS instance.</p>
          * <ul>
          * <li>true: The backup client can be installed.</li>
          * <li>false: The backup client cannot be installed.</li>

@@ -20,7 +20,7 @@ public class InstallBackupClientsResponseBody extends TeaModel {
     public java.util.List<InstallBackupClientsResponseBodyInstanceStatuses> instanceStatuses;
 
     /**
-     * <p>The return message. Generally, successful is returned when the request is successful, and a specific error message is returned when an error occurs.</p>
+     * <p>The returned message. successful is returned if the request is successful, and an error message is returned if an error occurs.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -114,9 +114,9 @@ public class InstallBackupClientsResponseBody extends TeaModel {
 
     public static class InstallBackupClientsResponseBodyInstanceStatuses extends TeaModel {
         /**
-         * <p>The error code returned. Valid values:</p>
+         * <p>The returned error code. Valid values:</p>
          * <ul>
-         * <li>Empty: The request is successful.</li>
+         * <li>Empty: The call is successful.</li>
          * <li><strong>InstanceNotExists</strong>: The ECS instance does not exist.</li>
          * <li><strong>InstanceNotRunning</strong>: The ECS instance is not in the Running state.</li>
          * <li><strong>CloudAssistNotRunningOnInstance</strong>: Cloud Assistant is unavailable.</li>

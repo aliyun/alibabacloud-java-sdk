@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeUdmSnapshotsShrinkRequest extends TeaModel {
     /**
-     * <p>The ID of the disk.</p>
+     * <p>The ID of the cloud disk.</p>
      * 
      * <strong>example:</strong>
      * <p>d-bp1560750pclffpzxy70</p>
@@ -14,7 +14,7 @@ public class DescribeUdmSnapshotsShrinkRequest extends TeaModel {
     public String diskId;
 
     /**
-     * <p>The end of the time range to query. This value is a UNIX timestamp in seconds.</p>
+     * <p>The end time of the query. The value is a UNIX timestamp in seconds.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class DescribeUdmSnapshotsShrinkRequest extends TeaModel {
     public Long endTime;
 
     /**
-     * <p>The ID of the ECS instance.</p>
+     * <p>The ECS instance ID.</p>
      * 
      * <strong>example:</strong>
      * <p>i-bp18x2k7sw925ir7ofh8</p>
@@ -42,20 +42,21 @@ public class DescribeUdmSnapshotsShrinkRequest extends TeaModel {
     public String jobId;
 
     /**
-     * <p>The list of snapshot IDs.</p>
+     * <p>The list of snapshot IDs. This parameter takes effect as a list of strings. Pass it in JSON array format, such as [&quot;s-xxx1&quot;,&quot;s-xxx2&quot;]. Passing it in object format returns a BadRequest error. Use JobId or InstanceId to filter and query snapshots.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>[&quot;s-0xi5wj5<em><strong><strong>v3j3bh2gj5&quot;,&quot;s-0xi5wj5</strong></strong></em>v3j3bh2gj6&quot;]</p>
      */
     @NameInMap("SnapshotIds")
+    @Deprecated
     public String snapshotIdsShrink;
 
     /**
-     * <p>The type of the data source. Valid values:</p>
+     * <p>The data source type. Valid values:</p>
      * <ul>
-     * <li><p><strong>UDM_ECS</strong>: ECS instance backup</p>
-     * </li>
-     * <li><p><strong>UDM_ECS_DISK</strong>: a disk backup subtask of an ECS instance backup</p>
-     * </li>
-     * <li><p><strong>UDM_DISK</strong>: disk backup</p>
-     * </li>
+     * <li><strong>UDM_ECS</strong>: Instance backup.</li>
+     * <li><strong>UDM_ECS_DISK</strong>: Cloud disk subtask for instance backup.</li>
+     * <li><strong>UDM_DISK</strong>: Cloud disk backup.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -66,7 +67,7 @@ public class DescribeUdmSnapshotsShrinkRequest extends TeaModel {
     public String sourceType;
 
     /**
-     * <p>The beginning of the time range to query. This value is a UNIX timestamp in seconds.</p>
+     * <p>The start time of the query. The value is a UNIX timestamp in seconds.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -76,7 +77,7 @@ public class DescribeUdmSnapshotsShrinkRequest extends TeaModel {
     public Long startTime;
 
     /**
-     * <p>The region ID of the ECS instance.</p>
+     * <p>The region ID of the instance.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -122,6 +123,7 @@ public class DescribeUdmSnapshotsShrinkRequest extends TeaModel {
         return this.jobId;
     }
 
+    @Deprecated
     public DescribeUdmSnapshotsShrinkRequest setSnapshotIdsShrink(String snapshotIdsShrink) {
         this.snapshotIdsShrink = snapshotIdsShrink;
         return this;
