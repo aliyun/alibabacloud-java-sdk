@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class BatchCancelTodosResponseBody extends TeaModel {
     /**
-     * <p>The actual number of invalidated items. For idempotent repeated calls, the value is 0.</p>
+     * <p>The actual number of invalidated items. The value is 0 for idempotent repeated calls.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RevokeAgentUsersResponseBody extends TeaModel {
     /**
-     * <p>The business status code. A value of 200 indicates success. A backend error code such as ERR.* or InvalidParameter.* indicates failure.</p>
+     * <p>The business status code. A value of 200 indicates success. A backend error code (ERR.* or InvalidParameter.*) indicates failure.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,7 +14,7 @@ public class RevokeAgentUsersResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The error message. This parameter is empty if the request is successful.</p>
+     * <p>The error description. This parameter is empty if the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>

@@ -59,7 +59,7 @@ public class CreateGroupFeishuDocResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The mirror name.</p>
+     * <p>The name.</p>
      * 
      * <strong>example:</strong>
      * <p>Project plan</p>
@@ -97,9 +97,9 @@ public class CreateGroupFeishuDocResponseBody extends TeaModel {
     /**
      * <p>The signing status. Valid values:</p>
      * <ul>
-     * <li>CREATED: created but not signed</li>
-     * <li>SUCCESS: signed successfully</li>
-     * <li>STOP: terminated</li>
+     * <li>CREATED: Created but not signed.</li>
+     * <li>SUCCESS: Signed successfully.</li>
+     * <li>STOP: Terminated.</li>
      * </ul>
      * 
      * <strong>example:</strong>

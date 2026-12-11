@@ -37,7 +37,7 @@ public class SyncOrgStructureShrinkRequest extends TeaModel {
     public String membersShrink;
 
     /**
-     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+     * <p>The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). You must specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -46,7 +46,7 @@ public class SyncOrgStructureShrinkRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+     * <p>The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). You must specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -74,7 +74,7 @@ public class SyncOrgStructureShrinkRequest extends TeaModel {
     public String ssoSettingsId;
 
     /**
-     * <p>Specifies whether to synchronize member relationships. In custom mode, this parameter is forcibly set to false.</p>
+     * <p>Specifies whether to synchronize member relationships. This parameter is forcibly set to false in custom mode.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>

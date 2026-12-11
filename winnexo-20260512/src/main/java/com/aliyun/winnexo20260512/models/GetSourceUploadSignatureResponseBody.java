@@ -23,7 +23,7 @@ public class GetSourceUploadSignatureResponseBody extends TeaModel {
     public String contentType;
 
     /**
-     * <p>The validity period of the task, in seconds.</p>
+     * <p>The validity period of the task in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

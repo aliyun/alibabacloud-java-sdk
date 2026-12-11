@@ -33,7 +33,7 @@ public class ListGroupDirectoryShrinkRequest extends TeaModel {
     public String groupId;
 
     /**
-     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+     * <p>The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. You must specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -42,7 +42,7 @@ public class ListGroupDirectoryShrinkRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+     * <p>The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. You must specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -69,7 +69,7 @@ public class ListGroupDirectoryShrinkRequest extends TeaModel {
     public Long pageSize;
 
     /**
-     * <p>The field used to sort items within the group. Valid values: name, gmt_create, and gmt_modified. Directories are always listed first.</p>
+     * <p>The field used to sort entries within a group. Valid values: name, gmt_create, and gmt_modified. Directories are always listed first.</p>
      * 
      * <strong>example:</strong>
      * <p>name</p>
@@ -78,7 +78,7 @@ public class ListGroupDirectoryShrinkRequest extends TeaModel {
     public String sortField;
 
     /**
-     * <p>The sort order within the group. Valid values: asc and desc. Directories are always listed first.</p>
+     * <p>The sort order within a group. Valid values: asc and desc. Directories are always listed first.</p>
      * 
      * <strong>example:</strong>
      * <p>asc</p>
@@ -87,7 +87,7 @@ public class ListGroupDirectoryShrinkRequest extends TeaModel {
     public String sortOrder;
 
     /**
-     * <p>The resource status filter. Physical child directories are retained. Direct reference directories are not returned when a status filter is applied. This follows the existing behavior.</p>
+     * <p>The filter for resource status. Physical child directories are retained. Direct reference directories are not returned when a status filter is applied. This follows the existing behavior.</p>
      * 
      * <strong>example:</strong>
      * <p>READY</p>
@@ -96,7 +96,7 @@ public class ListGroupDirectoryShrinkRequest extends TeaModel {
     public String sourceStatus;
 
     /**
-     * <p>The array of resource types. If you specify this parameter, only resources are returned. If you leave this parameter empty or omit it, resources are not filtered by type, and the existing resource type filtering logic is used.</p>
+     * <p>The array of resource types. If you specify this parameter, only resources are returned. If you leave this parameter empty or omit it, entries are not filtered by type, and the existing resource type filtering logic is used.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;TEXT&quot;]</p>

@@ -20,7 +20,7 @@ public class ListTenantDirectoryResponseBody extends TeaModel {
     public java.util.List<ListTenantDirectoryResponseBodyItems> items;
 
     /**
-     * <p>The status code description.</p>
+     * <p>The description of the status code.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>

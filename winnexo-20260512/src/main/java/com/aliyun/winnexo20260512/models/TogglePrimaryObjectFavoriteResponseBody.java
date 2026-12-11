@@ -14,7 +14,7 @@ public class TogglePrimaryObjectFavoriteResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The total number of follows for the user for this object type.</p>
+     * <p>The total number of favorites for the user (for this object type).</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -93,7 +93,7 @@ public class TogglePrimaryObjectFavoriteResponseBody extends TeaModel {
 
     public static class TogglePrimaryObjectFavoriteResponseBodyResults extends TeaModel {
         /**
-         * <p>Indicates whether the object is followed after the operation.</p>
+         * <p>Indicates whether the object is favorited after the operation.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -111,7 +111,7 @@ public class TogglePrimaryObjectFavoriteResponseBody extends TeaModel {
         public String message;
 
         /**
-         * <p>The ID of the aligned object, which is the objective ID or KR ID.</p>
+         * <p>The ID of the aligned object: the objective ID or KR ID.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleObjectId</p>

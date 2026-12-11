@@ -14,7 +14,7 @@ public class ExportWorkflowTemplateResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The error message.</p>
+     * <p>The error description.</p>
      * 
      * <strong>example:</strong>
      * <p>The requested resource does not exist</p>
@@ -35,7 +35,7 @@ public class ExportWorkflowTemplateResponseBody extends TeaModel {
      * <p>The simplified template definition that can be re-imported.</p>
      * 
      * <strong>example:</strong>
-     * <p>{&quot;name&quot;:&quot;Customer complaint handling process&quot;,&quot;schemaVersion&quot;:2}</p>
+     * <p>{&quot;name&quot;:&quot;客户投诉处理流程&quot;,&quot;schemaVersion&quot;:2}</p>
      */
     @NameInMap("template")
     public ExportWorkflowTemplateResponseBodyTemplate template;
@@ -106,7 +106,7 @@ public class ExportWorkflowTemplateResponseBody extends TeaModel {
         public String ownerAgentName;
 
         /**
-         * <p>The type of the owner. Valid values: MEMBER (human) and AGENT (agent).</p>
+         * <p>The owner type. Valid values: MEMBER (human) and AGENT (agent).</p>
          * 
          * <strong>example:</strong>
          * <p>MEMBER</p>
@@ -124,7 +124,7 @@ public class ExportWorkflowTemplateResponseBody extends TeaModel {
         public Long ownerUserId;
 
         /**
-         * <p>Specifies whether to manually review the output. Default value: false. This feature can be enabled only for digital workers. When enabled, review tasks are automatically assigned to the owner.</p>
+         * <p>Specifies whether to manually review the output. Default value: false. This can only be enabled for digital workers. When enabled, review tasks are automatically sent to the owner.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -133,7 +133,7 @@ public class ExportWorkflowTemplateResponseBody extends TeaModel {
         public Boolean reviewOutput;
 
         /**
-         * <p>The list of user IDs for the reviewers.</p>
+         * <p>The list of user IDs of the reviewers.</p>
          * 
          * <strong>example:</strong>
          * <p>[10001]</p>
@@ -160,7 +160,7 @@ public class ExportWorkflowTemplateResponseBody extends TeaModel {
         public String specification;
 
         /**
-         * <p>An ordered array of segments that supports text, mention, skill, app, files, and web_search. This field preserves the referenced identities and order.</p>
+         * <p>An ordered array of segments that supports text, mention, skill, app, files, and web_search. This preserves the referenced identities and order.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;type&quot;:&quot;text&quot;,&quot;content&quot;:&quot;Organize input materials&quot;}]</p>
@@ -283,7 +283,7 @@ public class ExportWorkflowTemplateResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The node dependency edges. Each item contains from and to fields that reference stable stepIds.</p>
+         * <p>The node dependency edges. Each item contains from and to fields that reference stable step IDs.</p>
          * 
          * <strong>example:</strong>
          * <p>[]</p>
@@ -292,7 +292,7 @@ public class ExportWorkflowTemplateResponseBody extends TeaModel {
         public java.util.List<java.util.Map<String, ?>> edges;
 
         /**
-         * <p>The optional canvas layout, indexed by stepId. This field only affects the display and does not determine dependencies.</p>
+         * <p>The optional canvas layout, indexed by step ID. This only affects the display and does not determine dependencies.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;collect&quot;:{&quot;x&quot;:0,&quot;y&quot;:0},&quot;review&quot;:{&quot;x&quot;:240,&quot;y&quot;:0}}</p>
@@ -322,7 +322,7 @@ public class ExportWorkflowTemplateResponseBody extends TeaModel {
          * <p>The normalized steps.</p>
          * 
          * <strong>example:</strong>
-         * <p>[{&quot;stepId&quot;:&quot;collect&quot;,&quot;sortOrder&quot;:1,&quot;name&quot;:&quot;Collect customer information&quot;}]</p>
+         * <p>[{&quot;stepId&quot;:&quot;collect&quot;,&quot;sortOrder&quot;:1,&quot;name&quot;:&quot;收集客户信息&quot;}]</p>
          */
         @NameInMap("steps")
         public java.util.List<ExportWorkflowTemplateResponseBodyTemplateSteps> steps;

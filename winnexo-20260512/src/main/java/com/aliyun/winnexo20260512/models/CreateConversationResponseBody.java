@@ -23,7 +23,7 @@ public class CreateConversationResponseBody extends TeaModel {
     public String conversationId;
 
     /**
-     * <p>The time when the share was created.</p>
+     * <p>The creation time of the share.</p>
      * 
      * <strong>example:</strong>
      * <p>1784513941206</p>

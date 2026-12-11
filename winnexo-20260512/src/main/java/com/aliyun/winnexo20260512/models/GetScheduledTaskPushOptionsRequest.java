@@ -14,7 +14,7 @@ public class GetScheduledTaskPushOptionsRequest extends TeaModel {
     public String appToken;
 
     /**
-     * <p>The ID of the collaboration group to which the task belongs, such as cg_101. If this parameter is specified, a group workspace task is created, and the caller must be a valid group member. If this parameter is empty, a personal task is created.</p>
+     * <p>The ID of the collaboration group to which the task belongs, such as cg_101. If specified, a group workspace task is created, and the caller must be a valid group member. If left empty, a personal task is created.</p>
      * 
      * <strong>example:</strong>
      * <p>cg_401</p>
@@ -23,7 +23,7 @@ public class GetScheduledTaskPushOptionsRequest extends TeaModel {
     public String collaborationGroupId;
 
     /**
-     * <p>The name of the currently active digital employee. This parameter is empty if no digital employee is configured.</p>
+     * <p>The name of the active digital employee. This parameter is empty if no digital employee is configured.</p>
      * 
      * <strong>example:</strong>
      * <p>exampleDigitalEmployeeName</p>
@@ -32,7 +32,7 @@ public class GetScheduledTaskPushOptionsRequest extends TeaModel {
     public String digitalEmployeeName;
 
     /**
-     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+     * <p>The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -41,7 +41,7 @@ public class GetScheduledTaskPushOptionsRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+     * <p>The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -50,7 +50,7 @@ public class GetScheduledTaskPushOptionsRequest extends TeaModel {
     public String opsUserId;
 
     /**
-     * <p>The tenant ID. This is a common parameter and is explicitly passed by using the --tenant-id option in winnexo-cli.</p>
+     * <p>The tenant ID. This is a common parameter. For winnexo-cli, explicitly pass this parameter by using --tenant-id.</p>
      * 
      * <strong>example:</strong>
      * <p>10000</p>

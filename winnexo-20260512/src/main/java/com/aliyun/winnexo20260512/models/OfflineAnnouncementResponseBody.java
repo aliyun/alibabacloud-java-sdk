@@ -14,7 +14,7 @@ public class OfflineAnnouncementResponseBody extends TeaModel {
     public Long announcementId;
 
     /**
-     * <p>Indicates whether a change was made.</p>
+     * <p>Indicates whether the status is changed.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -59,7 +59,7 @@ public class OfflineAnnouncementResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The status of the re-parsed data source.</p>
+     * <p>The data source status after reparsing.</p>
      * 
      * <strong>example:</strong>
      * <p>OFFLINE</p>

@@ -23,7 +23,7 @@ public class GetWorkflowTemplateResponseBody extends TeaModel {
     public Long createdByUserId;
 
     /**
-     * <p>The description of the template.</p>
+     * <p>The template description.</p>
      * 
      * <strong>example:</strong>
      * <p>Standard process for handling customer complaints</p>
@@ -41,7 +41,7 @@ public class GetWorkflowTemplateResponseBody extends TeaModel {
     public java.util.List<java.util.Map<String, ?>> edges;
 
     /**
-     * <p>The current effective version number of the template. An empty value indicates that only a draft exists and the template cannot be used for work items.</p>
+     * <p>The current effective version number of the template. An empty value indicates that only a draft exists and it cannot be used for work items.</p>
      * 
      * <strong>example:</strong>
      * <p>v1</p>
@@ -68,7 +68,7 @@ public class GetWorkflowTemplateResponseBody extends TeaModel {
     public String gmtModified;
 
     /**
-     * <p>The optional canvas layout, indexed by stepId. This affects only the display and does not determine dependencies.</p>
+     * <p>The optional canvas layout, indexed by stepId. This only affects the display and does not determine dependencies.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;collect&quot;:{&quot;x&quot;:0,&quot;y&quot;:0},&quot;review&quot;:{&quot;x&quot;:240,&quot;y&quot;:0}}</p>
@@ -86,10 +86,10 @@ public class GetWorkflowTemplateResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The name of the template.</p>
+     * <p>The template name.</p>
      * 
      * <strong>example:</strong>
-     * <p>Customer Complaint Handling Process</p>
+     * <p>Customer complaint handling process</p>
      */
     @NameInMap("name")
     public String name;
@@ -104,7 +104,7 @@ public class GetWorkflowTemplateResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The schema version of the template. The current value is 2, which is independent of the business version vN.</p>
+     * <p>The template schema version. The current value is 2, which is independent of the business version vN.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -122,7 +122,7 @@ public class GetWorkflowTemplateResponseBody extends TeaModel {
     public java.util.List<GetWorkflowTemplateResponseBodySteps> steps;
 
     /**
-     * <p>The ID of the template.</p>
+     * <p>The template ID.</p>
      * 
      * <strong>example:</strong>
      * <p>tpl_9401</p>
@@ -131,7 +131,7 @@ public class GetWorkflowTemplateResponseBody extends TeaModel {
     public String templateId;
 
     /**
-     * <p>The optimistic version number.</p>
+     * <p>The optimistic lock version number.</p>
      * 
      * <strong>example:</strong>
      * <p>v1</p>
@@ -143,17 +143,13 @@ public class GetWorkflowTemplateResponseBody extends TeaModel {
      * <p>The version description.</p>
      * 
      * <strong>example:</strong>
-     * <p>Added a review step</p>
+     * <p>Added review step</p>
      */
     @NameInMap("versionDescription")
     public String versionDescription;
 
     /**
-     * <p>The version status. Valid values:</p>
-     * <ul>
-     * <li>DRAFT: Draft.</li>
-     * <li>SUBMITTED: Submitted.</li>
-     * </ul>
+     * <p>The version status. Valid values: DRAFT: Draft. SUBMITTED: Submitted.</p>
      * 
      * <strong>example:</strong>
      * <p>SUBMITTED</p>
@@ -313,10 +309,10 @@ public class GetWorkflowTemplateResponseBody extends TeaModel {
         public String modelMode;
 
         /**
-         * <p>The name of the step.</p>
+         * <p>The step name.</p>
          * 
          * <strong>example:</strong>
-         * <p>Customer Complaint Handling Process</p>
+         * <p>Customer complaint handling process</p>
          */
         @NameInMap("name")
         public String name;
@@ -331,11 +327,7 @@ public class GetWorkflowTemplateResponseBody extends TeaModel {
         public String ownerAgentName;
 
         /**
-         * <p>The owner type. Valid values:</p>
-         * <ul>
-         * <li>MEMBER: Human.</li>
-         * <li>AGENT: Agent.</li>
-         * </ul>
+         * <p>The owner type. Valid values: MEMBER: Human. AGENT: Agent.</p>
          * 
          * <strong>example:</strong>
          * <p>MEMBER</p>
@@ -353,7 +345,7 @@ public class GetWorkflowTemplateResponseBody extends TeaModel {
         public Long ownerUserId;
 
         /**
-         * <p>Specifies whether to manually review the output. Default value: false. This can be enabled only for digital workers. Review tasks are automatically sent to the owner.</p>
+         * <p>Specifies whether to manually review the output. Default value: false. This can only be enabled for digital employees. Review tasks are automatically sent to the person in charge.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -362,7 +354,7 @@ public class GetWorkflowTemplateResponseBody extends TeaModel {
         public Boolean reviewOutput;
 
         /**
-         * <p>The list of user IDs of the reviewers.</p>
+         * <p>The list of reviewer user IDs.</p>
          * 
          * <strong>example:</strong>
          * <p>[10086]</p>
@@ -371,7 +363,7 @@ public class GetWorkflowTemplateResponseBody extends TeaModel {
         public java.util.List<Long> reviewerUserIds;
 
         /**
-         * <p>The order of the step.</p>
+         * <p>The step order.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -380,16 +372,16 @@ public class GetWorkflowTemplateResponseBody extends TeaModel {
         public Long sortOrder;
 
         /**
-         * <p>The processing instructions for the step.</p>
+         * <p>The step processing description.</p>
          * 
          * <strong>example:</strong>
-         * <p>Collect customer information and submit it to the owner for review</p>
+         * <p>Collect customer information and submit it to the person in charge for review</p>
          */
         @NameInMap("specification")
         public String specification;
 
         /**
-         * <p>The array of structured segments for the step instructions. Supports text, mention, skill, app, files, and web_search. The fields and nested attachments of each segment are preserved as returned by the backend.</p>
+         * <p>The structured segment array for the step description. Supports text, mention, skill, app, files, and web_search. The fields and nested attachments of each segment are retained as returned by the backend.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;type&quot;:&quot;text&quot;,&quot;content&quot;:&quot;Organize input materials&quot;}]</p>
@@ -398,7 +390,7 @@ public class GetWorkflowTemplateResponseBody extends TeaModel {
         public java.util.List<java.util.Map<String, ?>> specificationJson;
 
         /**
-         * <p>The ID of the step.</p>
+         * <p>The step ID.</p>
          * 
          * <strong>example:</strong>
          * <p>collect</p>

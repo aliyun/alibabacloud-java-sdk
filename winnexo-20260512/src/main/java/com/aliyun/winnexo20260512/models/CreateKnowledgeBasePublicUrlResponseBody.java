@@ -59,7 +59,7 @@ public class CreateKnowledgeBasePublicUrlResponseBody extends TeaModel {
     public String originalUrl;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The request tracking ID.</p>
      * 
      * <strong>example:</strong>
      * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>
@@ -86,7 +86,7 @@ public class CreateKnowledgeBasePublicUrlResponseBody extends TeaModel {
     public String sourceId;
 
     /**
-     * <p>The status of the resource. A value of RUNNING indicates that the request is accepted but the crawling and parsing are not completed.</p>
+     * <p>The status of the resource. A value of RUNNING indicates that the request is accepted, but the crawling and parsing processes are not completed.</p>
      * 
      * <strong>example:</strong>
      * <p>RUNNING</p>

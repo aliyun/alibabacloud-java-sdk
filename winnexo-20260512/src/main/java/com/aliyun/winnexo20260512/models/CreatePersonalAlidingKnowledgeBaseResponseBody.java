@@ -23,7 +23,7 @@ public class CreatePersonalAlidingKnowledgeBaseResponseBody extends TeaModel {
     public String directoryId;
 
     /**
-     * <p>The creation time in ISO8601 format.</p>
+     * <p>The creation time in ISO 8601 format.</p>
      * 
      * <strong>example:</strong>
      * <p>2025-11-14T02:18:27Z</p>
@@ -32,7 +32,7 @@ public class CreatePersonalAlidingKnowledgeBaseResponseBody extends TeaModel {
     public String gmtCreate;
 
     /**
-     * <p>The knowledge base URL. This parameter echoes the input parameter to facilitate alignment for the caller.</p>
+     * <p>The knowledge base URL, which is echoed from the request parameter for caller alignment.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://example.com/winnexo/resource">https://example.com/winnexo/resource</a></p>

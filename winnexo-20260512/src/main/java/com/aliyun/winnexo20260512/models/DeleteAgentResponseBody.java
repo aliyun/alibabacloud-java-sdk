@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteAgentResponseBody extends TeaModel {
     /**
-     * <p>数字员工 ID，使用十进制字符串</p>
+     * <p>The digital employee ID. Use a decimal string.</p>
      * 
      * <strong>example:</strong>
      * <p>123456</p>
@@ -14,7 +14,7 @@ public class DeleteAgentResponseBody extends TeaModel {
     public String agentId;
 
     /**
-     * <p>业务执行状态码，成功时为 200</p>
+     * <p>The business execution status code. The value is 200 if the operation is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -23,7 +23,7 @@ public class DeleteAgentResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>是否已删除数字员工和专属关联</p>
+     * <p>Indicates whether the digital employee and the exclusive associations are deleted.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -32,7 +32,7 @@ public class DeleteAgentResponseBody extends TeaModel {
     public Boolean deleted;
 
     /**
-     * <p>业务结果描述，失败时包含错误说明</p>
+     * <p>The business result description. It contains error details if the operation fails.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -41,7 +41,7 @@ public class DeleteAgentResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>本次请求的追踪标识</p>
+     * <p>The tracking ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>

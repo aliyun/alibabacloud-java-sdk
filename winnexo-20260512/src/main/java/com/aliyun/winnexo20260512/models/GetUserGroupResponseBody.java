@@ -35,7 +35,7 @@ public class GetUserGroupResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p><strong>The parent user group information. This field is empty for the root node.</strong></p>
+     * <p><strong>The parent user group information. This is empty for the root node.</strong></p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;userGroupId&quot;:&quot;b07fb0a4-0b7d-44a7-a3d5-a43a5964c8f0&quot;,&quot;userGroupName&quot;:&quot;Sales Center&quot;,&quot;parentId&quot;:null,&quot;level&quot;:1,&quot;description&quot;:&quot;Sales organization&quot;,&quot;childGroupCount&quot;:1,&quot;directMemberCount&quot;:0,&quot;sourceType&quot;:&quot;internal&quot;,&quot;externalSyncStatus&quot;:null,&quot;gmtCreate&quot;:&quot;2026-08-27T08:00:00Z&quot;,&quot;gmtModified&quot;:&quot;2026-08-27T08:00:00Z&quot;}</p>

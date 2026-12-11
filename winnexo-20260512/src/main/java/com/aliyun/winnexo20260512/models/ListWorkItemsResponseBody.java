@@ -199,7 +199,7 @@ public class ListWorkItemsResponseBody extends TeaModel {
         public String contentType;
 
         /**
-         * <p>The access endpoint of the attachment (prefixed with an OpenAPI 302 redirect).</p>
+         * <p>The access URL of the attachment (prefixed with OpenAPI 302).</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -235,7 +235,7 @@ public class ListWorkItemsResponseBody extends TeaModel {
         public Long sizeBytes;
 
         /**
-         * <p>The attachment title.</p>
+         * <p>The title of the attachment.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -380,7 +380,7 @@ public class ListWorkItemsResponseBody extends TeaModel {
         public Boolean canRename;
 
         /**
-         * <p>The collaboration space ID.</p>
+         * <p>The collaboration workspace ID.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -407,7 +407,7 @@ public class ListWorkItemsResponseBody extends TeaModel {
         public String conversationId;
 
         /**
-         * <p>The creation time (ISO 8601).</p>
+         * <p>The creation time (ISO8601).</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -425,7 +425,7 @@ public class ListWorkItemsResponseBody extends TeaModel {
         public Long createdByUserId;
 
         /**
-         * <p>The creation source. Valid values: DEFAULT and TASK.</p>
+         * <p>The creation source. Valid values: DEFAULT, TASK.</p>
          * 
          * <strong>example:</strong>
          * <p>DEFAULT</p>
@@ -506,7 +506,7 @@ public class ListWorkItemsResponseBody extends TeaModel {
         public String itemType;
 
         /**
-         * <p>The time when the item last entered the processing state (ISO 8601).</p>
+         * <p>The time when the item last entered the processing state (ISO8601).</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -533,7 +533,7 @@ public class ListWorkItemsResponseBody extends TeaModel {
         public java.util.List<Long> memberUserIds;
 
         /**
-         * <p>The modification time (ISO 8601).</p>
+         * <p>The modification time (ISO8601).</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -551,7 +551,7 @@ public class ListWorkItemsResponseBody extends TeaModel {
         public Long ownerUserId;
 
         /**
-         * <p>The personal pin status for the caller.</p>
+         * <p>The personal pin status of the caller.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -587,7 +587,7 @@ public class ListWorkItemsResponseBody extends TeaModel {
         public Long progressTotal;
 
         /**
-         * <p>The execution ID of the task.</p>
+         * <p>The task execution ID.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -596,7 +596,7 @@ public class ListWorkItemsResponseBody extends TeaModel {
         public String sourceExecutionId;
 
         /**
-         * <p>The source ID of the task.</p>
+         * <p>The task source ID.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -605,7 +605,7 @@ public class ListWorkItemsResponseBody extends TeaModel {
         public String sourceTaskId;
 
         /**
-         * <p>The source name of the task.</p>
+         * <p>The task source name.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -614,7 +614,7 @@ public class ListWorkItemsResponseBody extends TeaModel {
         public String sourceTaskName;
 
         /**
-         * <p>The trigger key of the task.</p>
+         * <p>The task trigger key.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -623,7 +623,7 @@ public class ListWorkItemsResponseBody extends TeaModel {
         public String sourceTriggerKey;
 
         /**
-         * <p>The source type of the task.</p>
+         * <p>The task source type.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -641,7 +641,7 @@ public class ListWorkItemsResponseBody extends TeaModel {
         public String title;
 
         /**
-         * <p>The trigger time zone of the task.</p>
+         * <p>The task trigger time zone.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -650,7 +650,7 @@ public class ListWorkItemsResponseBody extends TeaModel {
         public String triggerTimezone;
 
         /**
-         * <p>The trigger time of the task (ISO 8601).</p>
+         * <p>The task trigger time (ISO8601).</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -677,7 +677,7 @@ public class ListWorkItemsResponseBody extends TeaModel {
         public String visibility;
 
         /**
-         * <p>The source of the visibility scope. Valid values: SELF, TASK, and TEMPLATE.</p>
+         * <p>The visibility scope source. Valid values: SELF, TASK, TEMPLATE.</p>
          * 
          * <strong>example:</strong>
          * <p>SELF</p>
@@ -695,7 +695,7 @@ public class ListWorkItemsResponseBody extends TeaModel {
         public String workItemId;
 
         /**
-         * <p>The workflow status projection (four states).</p>
+         * <p>The four-state projection of the workflow status.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>

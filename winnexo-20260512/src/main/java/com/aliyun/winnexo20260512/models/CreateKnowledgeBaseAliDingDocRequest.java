@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateKnowledgeBaseAliDingDocRequest extends TeaModel {
     /**
-     * <p>The platform application token issued by the console. If specified, the operation is performed as the user specified by <code>opsUserId</code> or <code>opsUserCode</code>.</p>
+     * <p>The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -32,7 +32,7 @@ public class CreateKnowledgeBaseAliDingDocRequest extends TeaModel {
     public String directoryId;
 
     /**
-     * <p>The public access URL of the AliDing online document.</p>
+     * <p>The publicly accessible URL of the Ali Ding online document.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -42,7 +42,7 @@ public class CreateKnowledgeBaseAliDingDocRequest extends TeaModel {
     public String filePublicUrl;
 
     /**
-     * <p>This parameter is not supported and is ignored.</p>
+     * <p>Not supported. Ignore this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>exampleKnowledgeId</p>
@@ -61,7 +61,7 @@ public class CreateKnowledgeBaseAliDingDocRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The name of the digital employee, which is the name of the operating object. This parameter is optional.</p>
+     * <p>The name of the digital employee (operating object name). This parameter is optional.</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>
@@ -70,7 +70,7 @@ public class CreateKnowledgeBaseAliDingDocRequest extends TeaModel {
     public String operatingObjectName;
 
     /**
-     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as <code>source_uid</code>.</p>
+     * <p>The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -79,7 +79,7 @@ public class CreateKnowledgeBaseAliDingDocRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as <code>winnexo_uid</code>.</p>
+     * <p>The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -88,7 +88,7 @@ public class CreateKnowledgeBaseAliDingDocRequest extends TeaModel {
     public String opsUserId;
 
     /**
-     * <p>The resource tags. This parameter is optional and accepts a JSON string array, such as <code>[&quot;tagA&quot;,&quot;tagB&quot;]</code>.</p>
+     * <p>The resource tags. This parameter is optional. The value is a JSON string array, such as [&quot;tagA&quot;,&quot;tagB&quot;].</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>

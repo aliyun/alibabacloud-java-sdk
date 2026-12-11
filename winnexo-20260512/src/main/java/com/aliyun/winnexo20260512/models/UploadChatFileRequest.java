@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UploadChatFileRequest extends TeaModel {
     /**
-     * <p>The platform application token issued by the console. If passed, the operation is executed as the user specified by opsUserId or opsUserCode.</p>
+     * <p>The platform application token issued by the console. If this parameter is passed, the operation is performed as the user specified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -16,16 +16,16 @@ public class UploadChatFileRequest extends TeaModel {
     /**
      * <p>The content type of the file. Valid values:</p>
      * <ul>
-     * <li><strong>image</strong>: image</li>
-     * <li><strong>document</strong>: general document</li>
-     * <li><strong>alidoc</strong>: AliDoc</li>
-     * <li><strong>text</strong>: text</li>
-     * <li><strong>video</strong>: video</li>
-     * <li><strong>audio</strong>: audio</li>
-     * <li><strong>archive</strong>: archive</li>
-     * <li><strong>app</strong>: application</li>
-     * <li><strong>link</strong>: shortcut</li>
-     * <li><strong>other</strong>: other</li>
+     * <li><strong>image</strong>: Image.</li>
+     * <li><strong>document</strong>: General document.</li>
+     * <li><strong>alidoc</strong>: AliDoc.</li>
+     * <li><strong>text</strong>: Text.</li>
+     * <li><strong>video</strong>: Video.</li>
+     * <li><strong>audio</strong>: Audio.</li>
+     * <li><strong>archive</strong>: Archive.</li>
+     * <li><strong>app</strong>: Application.</li>
+     * <li><strong>link</strong>: Shortcut.</li>
+     * <li><strong>other</strong>: Other.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -55,7 +55,7 @@ public class UploadChatFileRequest extends TeaModel {
     public String fileUrl;
 
     /**
-     * <p>The name of the digital employee (operating object name). This parameter is optional.</p>
+     * <p>The name of the digital employee (the operating object name, optional).</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>
@@ -64,7 +64,7 @@ public class UploadChatFileRequest extends TeaModel {
     public String operatingObjectName;
 
     /**
-     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+     * <p>The proxy user identifier, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -73,7 +73,7 @@ public class UploadChatFileRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+     * <p>The proxy user identifier, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateChatSessionResponseBody extends TeaModel {
     /**
-     * <p>The business status code. A value of 200 indicates success. A backend error code such as ERR.* or InvalidParameter.* indicates failure.</p>
+     * <p>The business status code. A value of 200 indicates success. A backend error code (ERR.* or InvalidParameter.*) indicates failure.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,7 +14,7 @@ public class UpdateChatSessionResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The error description. This field is empty if the request is successful.</p>
+     * <p>The error message. This parameter is empty if the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -112,7 +112,7 @@ public class UpdateChatSessionResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>Indicates whether the session has expired, which means the creation time is more than 30 days ago.</p>
+         * <p>Indicates whether the creation time is more than 30 days ago.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -157,7 +157,7 @@ public class UpdateChatSessionResponseBody extends TeaModel {
         public String objectId;
 
         /**
-         * <p>The operation object name.</p>
+         * <p>The name of the operation object.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;string&quot;]</p>

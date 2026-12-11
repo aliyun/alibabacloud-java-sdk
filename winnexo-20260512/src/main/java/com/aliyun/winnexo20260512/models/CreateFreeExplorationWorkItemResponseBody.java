@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateFreeExplorationWorkItemResponseBody extends TeaModel {
     /**
-     * <p>The technical names of the selected digital workers.</p>
+     * <p>The technical names of the selected digital employees.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;sales-agent&quot;]</p>
@@ -23,7 +23,7 @@ public class CreateFreeExplorationWorkItemResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The ID of the collaboration workspace to which the work item belongs.</p>
+     * <p>The ID of the collaboration workspace.</p>
      * 
      * <strong>example:</strong>
      * <p>cg_9401</p>
@@ -41,7 +41,7 @@ public class CreateFreeExplorationWorkItemResponseBody extends TeaModel {
     public String conversationId;
 
     /**
-     * <p>The platform user ID of the creator.</p>
+     * <p>The user ID of the creator on the platform.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -50,7 +50,7 @@ public class CreateFreeExplorationWorkItemResponseBody extends TeaModel {
     public Long createdByUserId;
 
     /**
-     * <p>The work item mode. The value is fixed as FREE_EXPLORATION.</p>
+     * <p>The work item mode. The value is fixed to FREE_EXPLORATION.</p>
      * 
      * <strong>example:</strong>
      * <p>FREE_EXPLORATION</p>
@@ -59,7 +59,7 @@ public class CreateFreeExplorationWorkItemResponseBody extends TeaModel {
     public String itemType;
 
     /**
-     * <p>The actual topic members, including the creator. For public profiles, members of the entire workspace are not enumerated.</p>
+     * <p>The actual members of the topic, including the creator. For public topics, members of the entire workspace are not enumerated.</p>
      * 
      * <strong>example:</strong>
      * <p>[43]</p>

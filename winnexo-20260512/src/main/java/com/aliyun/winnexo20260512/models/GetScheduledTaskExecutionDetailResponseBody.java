@@ -14,7 +14,7 @@ public class GetScheduledTaskExecutionDetailResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The completion time (ISO8601).</p>
+     * <p>The completion time in ISO8601 format.</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>
@@ -23,7 +23,7 @@ public class GetScheduledTaskExecutionDetailResponseBody extends TeaModel {
     public String completedAt;
 
     /**
-     * <p>The full execution content.</p>
+     * <p>The full content of the execution.</p>
      * 
      * <strong>example:</strong>
      * <p>Sample content</p>
@@ -83,7 +83,7 @@ public class GetScheduledTaskExecutionDetailResponseBody extends TeaModel {
     public java.util.List<GetScheduledTaskExecutionDetailResponseBodyFiles> files;
 
     /**
-     * <p>The creation time (ISO8601).</p>
+     * <p>The creation time in ISO8601 format.</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>
@@ -152,7 +152,7 @@ public class GetScheduledTaskExecutionDetailResponseBody extends TeaModel {
     public java.util.List<String> skillCodes;
 
     /**
-     * <p>The start time (ISO8601).</p>
+     * <p>The start time in ISO8601 format.</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>
@@ -413,7 +413,7 @@ public class GetScheduledTaskExecutionDetailResponseBody extends TeaModel {
          * <p>The file name.</p>
          * 
          * <strong>example:</strong>
-         * <p>SampleName.pdf</p>
+         * <p>Sample name.pdf</p>
          */
         @NameInMap("name")
         public String name;

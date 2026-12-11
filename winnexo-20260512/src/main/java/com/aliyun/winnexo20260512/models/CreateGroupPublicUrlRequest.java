@@ -23,7 +23,7 @@ public class CreateGroupPublicUrlRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The ID of the folder.</p>
+     * <p>The directory ID.</p>
      * 
      * <strong>example:</strong>
      * <p>dir_tenant_kb_child</p>
@@ -42,16 +42,16 @@ public class CreateGroupPublicUrlRequest extends TeaModel {
     public String groupId;
 
     /**
-     * <p>The name of the resource.</p>
+     * <p>The name.</p>
      * 
      * <strong>example:</strong>
-     * <p>Corporate Policy</p>
+     * <p>Corporate policies</p>
      */
     @NameInMap("name")
     public String name;
 
     /**
-     * <p>The content of the meeting notes. This parameter is optional and is used for auxiliary analysis.</p>
+     * <p>The content of the meeting notes. Optional. This content is used for auxiliary analysis.</p>
      * 
      * <strong>example:</strong>
      * <p>Extract the applicable scope and key terms</p>
@@ -60,7 +60,7 @@ public class CreateGroupPublicUrlRequest extends TeaModel {
     public String notes;
 
     /**
-     * <p>The name of the digital employee. This parameter is optional.</p>
+     * <p>The name of the digital worker (the name of the operating object). Optional.</p>
      * 
      * <strong>example:</strong>
      * <p>customer_assistant</p>
@@ -69,7 +69,7 @@ public class CreateGroupPublicUrlRequest extends TeaModel {
     public String operatingObjectName;
 
     /**
-     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+     * <p>The identifier of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -78,7 +78,7 @@ public class CreateGroupPublicUrlRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+     * <p>The identifier of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -97,16 +97,16 @@ public class CreateGroupPublicUrlRequest extends TeaModel {
     public String originalUrl;
 
     /**
-     * <p>The resource tags. This parameter is optional. Specify a JSON array of strings, such as [&quot;tagA&quot;,&quot;tagB&quot;].</p>
+     * <p>The resource tags. Optional. The value is a JSON array of strings, such as [&quot;tagA&quot;,&quot;tagB&quot;].</p>
      * 
      * <strong>example:</strong>
-     * <p>[&quot;Important&quot;, &quot;Meeting&quot;]</p>
+     * <p>[&quot;Important&quot;,&quot;Meeting&quot;]</p>
      */
     @NameInMap("sourceTags")
     public String sourceTags;
 
     /**
-     * <p>The ID of the tenant where the operation takes effect.</p>
+     * <p>The ID of the tenant.</p>
      * 
      * <strong>example:</strong>
      * <p>10000</p>

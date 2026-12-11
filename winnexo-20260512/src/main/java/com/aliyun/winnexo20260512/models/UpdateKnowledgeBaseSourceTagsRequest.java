@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateKnowledgeBaseSourceTagsRequest extends TeaModel {
     /**
-     * <p>The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.</p>
+     * <p>The platform application token issued by the console. If this parameter is passed, the operation is executed as the user specified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -14,7 +14,7 @@ public class UpdateKnowledgeBaseSourceTagsRequest extends TeaModel {
     public String appToken;
 
     /**
-     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+     * <p>The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -23,7 +23,7 @@ public class UpdateKnowledgeBaseSourceTagsRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+     * <p>The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -42,7 +42,7 @@ public class UpdateKnowledgeBaseSourceTagsRequest extends TeaModel {
     public String sourceId;
 
     /**
-     * <p>The resource tags. This parameter is optional and accepts a list of JSON strings, such as [&quot;tagA&quot;,&quot;tagB&quot;].</p>
+     * <p>The resource tags. This parameter is optional and accepts a list of JSON strings, such as <code>[&quot;tagA&quot;,&quot;tagB&quot;]</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>

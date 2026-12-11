@@ -14,7 +14,7 @@ public class GetUserGroupRequest extends TeaModel {
     public String appToken;
 
     /**
-     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+     * <p>The identifier value of the proxy user, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). You can pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -23,7 +23,7 @@ public class GetUserGroupRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+     * <p>The identifier value of the proxy user, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). You can pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -32,7 +32,7 @@ public class GetUserGroupRequest extends TeaModel {
     public String opsUserId;
 
     /**
-     * <p>The tenant ID. This is a common parameter. For winnexo-cli, it is explicitly passed by using <code>--tenant-id</code>.</p>
+     * <p>The tenant ID. This is a common parameter. For winnexo-cli, pass this parameter explicitly by using <code>--tenant-id</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>10000</p>

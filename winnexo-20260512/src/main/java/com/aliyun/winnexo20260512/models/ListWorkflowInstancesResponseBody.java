@@ -136,7 +136,7 @@ public class ListWorkflowInstancesResponseBody extends TeaModel {
         public String handler;
 
         /**
-         * <p>The identifier of the handler or digital employee.</p>
+         * <p>The identifier of the handler or digital worker.</p>
          * 
          * <strong>example:</strong>
          * <p>user_10086</p>
@@ -157,7 +157,7 @@ public class ListWorkflowInstancesResponseBody extends TeaModel {
          * <p>The display name of the node.</p>
          * 
          * <strong>example:</strong>
-         * <p>Requirement confirmation</p>
+         * <p>Requirement Confirmation</p>
          */
         @NameInMap("nodeName")
         public String nodeName;
@@ -246,7 +246,7 @@ public class ListWorkflowInstancesResponseBody extends TeaModel {
         public String handler;
 
         /**
-         * <p>The identifier of the handler or digital employee.</p>
+         * <p>The identifier of the handler or digital worker.</p>
          * 
          * <strong>example:</strong>
          * <p>user_10086</p>
@@ -267,7 +267,7 @@ public class ListWorkflowInstancesResponseBody extends TeaModel {
          * <p>The display name of the node.</p>
          * 
          * <strong>example:</strong>
-         * <p>Requirement confirmation</p>
+         * <p>Requirement Confirmation</p>
          */
         @NameInMap("nodeName")
         public String nodeName;
@@ -356,7 +356,7 @@ public class ListWorkflowInstancesResponseBody extends TeaModel {
         public Long completedCount;
 
         /**
-         * <p>The total number of visible nodes in the current graph. This number is not fixed at six.</p>
+         * <p>The total number of visible nodes in the current graph. This value is not fixed to six.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -389,7 +389,7 @@ public class ListWorkflowInstancesResponseBody extends TeaModel {
 
     public static class ListWorkflowInstancesResponseBodyItems extends TeaModel {
         /**
-         * <p>The unique external requirement ID within the space.</p>
+         * <p>The unique external requirement ID in the space.</p>
          * 
          * <strong>example:</strong>
          * <p>REQ-1001</p>
@@ -398,7 +398,7 @@ public class ListWorkflowInstancesResponseBody extends TeaModel {
         public String businessId;
 
         /**
-         * <p>The ID of the collaboration space.</p>
+         * <p>The collaboration space ID.</p>
          * 
          * <strong>example:</strong>
          * <p>cg_20261016_abc123</p>
@@ -407,7 +407,7 @@ public class ListWorkflowInstancesResponseBody extends TeaModel {
         public String collaborationGroupId;
 
         /**
-         * <p>The time when the logical instance was created. The time follows the ISO 8601 standard.</p>
+         * <p>The time when the logical instance was created, in ISO 8601 format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-10-16T10:30:00+08:00</p>
@@ -416,7 +416,7 @@ public class ListWorkflowInstancesResponseBody extends TeaModel {
         public String createdAt;
 
         /**
-         * <p>The first active node. The value is null if the instance is in a terminal state.</p>
+         * <p>The first active node. This value is null if the instance is in a terminal state.</p>
          */
         @NameInMap("currentNode")
         public ListWorkflowInstancesResponseBodyItemsCurrentNode currentNode;
@@ -428,7 +428,7 @@ public class ListWorkflowInstancesResponseBody extends TeaModel {
         public java.util.List<ListWorkflowInstancesResponseBodyItemsCurrentNodes> currentNodes;
 
         /**
-         * <p>The time when the current plan reached a terminal state. The value is null if the plan has not ended.</p>
+         * <p>The time when the current plan reached a terminal state. This value is null if the plan has not ended.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-10-16T10:30:00+08:00</p>
@@ -437,7 +437,7 @@ public class ListWorkflowInstancesResponseBody extends TeaModel {
         public String endedAt;
 
         /**
-         * <p>The external initiator tag. This tag is not used for authentication.</p>
+         * <p>The external initiator label, which is not used for authentication.</p>
          * 
          * <strong>example:</strong>
          * <p>External initiator Zhang San</p>
@@ -446,7 +446,7 @@ public class ListWorkflowInstancesResponseBody extends TeaModel {
         public String initiator;
 
         /**
-         * <p>The stable logical instance ID. This ID does not change when the work item is restarted.</p>
+         * <p>The stable logical instance ID, which remains unchanged when the work item is restarted.</p>
          * 
          * <strong>example:</strong>
          * <p>wfi_20261016_abc123</p>
@@ -497,7 +497,7 @@ public class ListWorkflowInstancesResponseBody extends TeaModel {
         public Long revision;
 
         /**
-         * <p>The current run ID. This ID changes after a restart.</p>
+         * <p>The current run ID, which changes after a restart.</p>
          * 
          * <strong>example:</strong>
          * <p>run_20261016_abc123</p>
@@ -515,7 +515,7 @@ public class ListWorkflowInstancesResponseBody extends TeaModel {
         public String runtimeStatus;
 
         /**
-         * <p>The time when the current plan node started for the first time. The value is null if the node has not been executed.</p>
+         * <p>The time when the current plan node started for the first time. This value is null if the node has not been executed.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-10-16T10:30:00+08:00</p>
@@ -542,7 +542,7 @@ public class ListWorkflowInstancesResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The ID of the workflow template bound during creation.</p>
+         * <p>The ID of the workflow template bound at creation.</p>
          * 
          * <strong>example:</strong>
          * <p>wft_20261016_abc123</p>
@@ -554,7 +554,7 @@ public class ListWorkflowInstancesResponseBody extends TeaModel {
          * <p>The current requirement title.</p>
          * 
          * <strong>example:</strong>
-         * <p>Quarterly business analysis report</p>
+         * <p>Quarterly Business Analysis Report</p>
          */
         @NameInMap("title")
         public String title;

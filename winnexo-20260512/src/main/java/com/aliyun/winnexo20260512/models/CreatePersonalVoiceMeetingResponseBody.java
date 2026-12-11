@@ -14,7 +14,7 @@ public class CreatePersonalVoiceMeetingResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The bound directory ID. If this parameter is passed in the request body, the value is echoed back. If the default root directory is used, the value is null.</p>
+     * <p>The ID of the bound directory. If this parameter is passed in the request body, it is echoed back. If the default root directory is used, the value is null.</p>
      * 
      * <strong>example:</strong>
      * <p>exampleDirectoryId</p>
@@ -23,7 +23,7 @@ public class CreatePersonalVoiceMeetingResponseBody extends TeaModel {
     public String directoryId;
 
     /**
-     * <p>The creation time in ISO 8601 format.</p>
+     * <p>The creation time in ISO8601 format.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-04-22T08:15:28.000+00:00</p>
@@ -59,7 +59,7 @@ public class CreatePersonalVoiceMeetingResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The resource scope. This value is fixed to PERSONAL.</p>
+     * <p>The resource scope, which is fixed to PERSONAL.</p>
      * 
      * <strong>example:</strong>
      * <p>user_info projects pull_requests hook gists emails</p>
@@ -68,7 +68,7 @@ public class CreatePersonalVoiceMeetingResponseBody extends TeaModel {
     public String scope;
 
     /**
-     * <p>The unique identifier on the business system side, which is the business ID.</p>
+     * <p>The unique identifier in the business system, which is the business ID.</p>
      * 
      * <strong>example:</strong>
      * <p>8</p>

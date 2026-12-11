@@ -48,7 +48,7 @@ public class QuerySourceUsageSummaryRequest extends TeaModel {
     public java.util.List<String> knowledgeBaseIds;
 
     /**
-     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+     * <p>The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -57,7 +57,7 @@ public class QuerySourceUsageSummaryRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+     * <p>The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -89,7 +89,7 @@ public class QuerySourceUsageSummaryRequest extends TeaModel {
      * <p>The resume channel source.</p>
      * 
      * <strong>example:</strong>
-     * <p>Source name content</p>
+     * <p>Source naming content</p>
      */
     @NameInMap("sourceName")
     public String sourceName;
@@ -105,7 +105,7 @@ public class QuerySourceUsageSummaryRequest extends TeaModel {
     public String startTime;
 
     /**
-     * <p>The tenant ID. This is a common parameter. For winnexo-cli, this parameter is explicitly passed by using --tenant-id.</p>
+     * <p>The tenant ID. This is a common parameter. For winnexo-cli, explicitly pass this parameter by using --tenant-id.</p>
      * 
      * <strong>example:</strong>
      * <p>10000</p>

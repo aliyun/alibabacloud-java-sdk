@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateUserGroupRequest extends TeaModel {
     /**
-     * <p>The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.</p>
+     * <p>The platform application token issued by the console. If provided, the operation is executed with the identity of the user specified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -14,7 +14,7 @@ public class UpdateUserGroupRequest extends TeaModel {
     public String appToken;
 
     /**
-     * <p>The new description of the user group. If this parameter is not specified, the description is not modified.</p>
+     * <p>The new description of the user group. If not provided, the description is not modified.</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>
@@ -23,7 +23,7 @@ public class UpdateUserGroupRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>Specifies whether to move the user group to the root node. This parameter cannot be set at the same time as a non-null parentId.</p>
+     * <p>Specifies whether to move the user group to the root node. This parameter cannot be set at the same time as a non-null <code>parentId</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -32,7 +32,7 @@ public class UpdateUserGroupRequest extends TeaModel {
     public Boolean moveToRoot;
 
     /**
-     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+     * <p>The proxy user identifier value, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). You can pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -41,7 +41,7 @@ public class UpdateUserGroupRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+     * <p>The proxy user identifier value, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). You can pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -50,7 +50,7 @@ public class UpdateUserGroupRequest extends TeaModel {
     public String opsUserId;
 
     /**
-     * <p>The ID of the new parent user group. If this parameter is not specified, the user group is not moved. If this parameter is explicitly set to null, the user group is moved to the root node.</p>
+     * <p>The ID of the new parent user group. If not provided, the user group is not moved. If explicitly set to <code>null</code>, the user group is moved to the root node.</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>
@@ -59,7 +59,7 @@ public class UpdateUserGroupRequest extends TeaModel {
     public String parentId;
 
     /**
-     * <p>The tenant ID. This is a common parameter. For winnexo-cli, explicitly pass this parameter by using <code>--tenant-id</code>.</p>
+     * <p>The tenant ID. This is a common parameter. For winnexo-cli, pass it explicitly by using <code>--tenant-id</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>
@@ -78,7 +78,7 @@ public class UpdateUserGroupRequest extends TeaModel {
     public String userGroupId;
 
     /**
-     * <p>The new name of the user group. If this parameter is not specified, the name is not modified.</p>
+     * <p>The new name of the user group. If not provided, the name is not modified.</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>

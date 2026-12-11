@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreatePersonalFeishuDocRequest extends TeaModel {
     /**
-     * <p>The platform application token issued by the console. If specified, the operation is performed as the user identified by opsUserId or opsUserCode.</p>
+     * <p>The platform application token issued by the console. If this parameter is specified, the operation is performed as the user specified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -23,7 +23,7 @@ public class CreatePersonalFeishuDocRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The folder ID.</p>
+     * <p>The directory ID.</p>
      * 
      * <strong>example:</strong>
      * <p>dir_personal_child</p>
@@ -42,7 +42,7 @@ public class CreatePersonalFeishuDocRequest extends TeaModel {
     public String docUrl;
 
     /**
-     * <p>The updated name of the filter view.</p>
+     * <p>The updated name of the filtered view.</p>
      * 
      * <strong>example:</strong>
      * <p>Project proposal</p>
@@ -51,7 +51,7 @@ public class CreatePersonalFeishuDocRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The content of the meeting notes. This parameter is optional and is used for auxiliary analysis.</p>
+     * <p>The content of the meeting notes (optional), which is used for auxiliary analysis.</p>
      * 
      * <strong>example:</strong>
      * <p>Extract decisions and to-dos</p>
@@ -66,7 +66,7 @@ public class CreatePersonalFeishuDocRequest extends TeaModel {
     public java.util.List<CreatePersonalFeishuDocRequestObjectBindings> objectBindings;
 
     /**
-     * <p>The name of the digital employee (operating object name). This parameter is optional.</p>
+     * <p>The name of the digital employee (the name of the operating object, optional).</p>
      * 
      * <strong>example:</strong>
      * <p>R&amp;D assistant</p>
@@ -75,7 +75,7 @@ public class CreatePersonalFeishuDocRequest extends TeaModel {
     public String operatingObjectName;
 
     /**
-     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+     * <p>The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. You can specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -84,7 +84,7 @@ public class CreatePersonalFeishuDocRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+     * <p>The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. You can specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -93,7 +93,7 @@ public class CreatePersonalFeishuDocRequest extends TeaModel {
     public String opsUserId;
 
     /**
-     * <p>The resource tags. This parameter is optional and accepts a JSON string list, such as [&quot;tagA&quot;,&quot;tagB&quot;].</p>
+     * <p>The resource tags (optional). The value is a JSON string array, such as [&quot;tagA&quot;,&quot;tagB&quot;].</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;R&amp;D&quot;]</p>

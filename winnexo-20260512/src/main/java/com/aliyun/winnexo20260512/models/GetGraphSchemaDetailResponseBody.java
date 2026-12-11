@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class GetGraphSchemaDetailResponseBody extends TeaModel {
     /**
-     * <p>The business description of the graph. This is an empty string if not configured.</p>
+     * <p>The business description of the graph. If not configured, this field is an empty string.</p>
      * 
      * <strong>example:</strong>
-     * <p>Customer Domain Semantic Graph</p>
+     * <p>Customer domain semantic graph</p>
      */
     @NameInMap("businessProfile")
     public String businessProfile;
@@ -80,7 +80,7 @@ public class GetGraphSchemaDetailResponseBody extends TeaModel {
      * <p>The status of the semantic graph.</p>
      * 
      * <strong>example:</strong>
-     * <p>PUBLISHING: A publishing task is in progress on the graph.
+     * <p>PUBLISHING: A publish task is in progress on the graph.
      * DEVELOPING: The graph has an active draft that is being edited and has not been published.
      * PUBLISHED: The normal status</p>
      */
@@ -88,7 +88,7 @@ public class GetGraphSchemaDetailResponseBody extends TeaModel {
     public String graphStatus;
 
     /**
-     * <p>Indicates whether a draft is included.</p>
+     * <p>Indicates whether the graph contains a draft.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -124,7 +124,7 @@ public class GetGraphSchemaDetailResponseBody extends TeaModel {
     public String schemaVersion;
 
     /**
-     * <p>The original YAML text of the graph schema trimmed based on READ permissions. The $ref within the authorized subgraph is retained.</p>
+     * <p>The original YAML text of the graph schema trimmed based on READ permissions. The <code>$ref</code> within the authorized subgraph is retained.</p>
      * 
      * <strong>example:</strong>
      * <p>name: crm_graph</p>

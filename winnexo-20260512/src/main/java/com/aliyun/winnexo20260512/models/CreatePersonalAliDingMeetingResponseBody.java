@@ -77,11 +77,11 @@ public class CreatePersonalAliDingMeetingResponseBody extends TeaModel {
     public String sourceId;
 
     /**
-     * <p>The signing status. Valid values:</p>
+     * <p>The contract status. Valid values:</p>
      * <ul>
-     * <li>CREATED: Created but not signed.</li>
-     * <li>SUCCESS: Signed successfully.</li>
-     * <li>STOP: Terminated.</li>
+     * <li>CREATED: Created but not contracted.</li>
+     * <li>SUCCESS: Contracted successfully.</li>
+     * <li>STOP: Contract terminated.</li>
      * </ul>
      * 
      * <strong>example:</strong>

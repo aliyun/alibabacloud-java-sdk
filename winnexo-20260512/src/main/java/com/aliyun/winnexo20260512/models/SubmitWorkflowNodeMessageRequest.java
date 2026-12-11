@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SubmitWorkflowNodeMessageRequest extends TeaModel {
     /**
-     * <p>可选平台应用令牌，配合代理用户身份使用</p>
+     * <p>The optional platform application token used with a proxy user identity.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -14,7 +14,7 @@ public class SubmitWorkflowNodeMessageRequest extends TeaModel {
     public String appToken;
 
     /**
-     * <p>协作空间ID</p>
+     * <p>The collaboration workspace ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,17 +24,17 @@ public class SubmitWorkflowNodeMessageRequest extends TeaModel {
     public String collaborationGroupId;
 
     /**
-     * <p>发给节点的文本正文，不可全为空白</p>
+     * <p>The text content sent to the node. The content cannot be entirely blank.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>请按地区汇总。</p>
+     * <p>Summarize by region</p>
      */
     @NameInMap("content")
     public String content;
 
     /**
-     * <p>工作项当前物理计划ID</p>
+     * <p>The current physical plan ID of the work item.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -44,7 +44,7 @@ public class SubmitWorkflowNodeMessageRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>工作流节点key，取自ListInstanceNodes</p>
+     * <p>The key of the workflow node. You can obtain this value from ListInstanceNodes.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -54,7 +54,7 @@ public class SubmitWorkflowNodeMessageRequest extends TeaModel {
     public String nodeId;
 
     /**
-     * <p>代理用户编码，应用配置为 source_uid 时使用</p>
+     * <p>The proxy user code. This parameter is used when the application is configured with source_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -63,7 +63,7 @@ public class SubmitWorkflowNodeMessageRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>代理平台用户ID，应用配置为 winnexo_uid 时使用</p>
+     * <p>The proxy platform user ID. This parameter is used when the application is configured with winnexo_uid.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -72,7 +72,7 @@ public class SubmitWorkflowNodeMessageRequest extends TeaModel {
     public String opsUserId;
 
     /**
-     * <p>可选业务租户ID，取值须在调用身份可访问范围内</p>
+     * <p>The optional business tenant ID. The value must be within the access scope of the caller identity.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>

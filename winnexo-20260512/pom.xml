@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.aliyun</groupId>
   <artifactId>winnexo20260512</artifactId>
-  <version>1.13.0</version>
+  <version>1.14.0</version>
   <packaging>jar</packaging>
   <name>winnexo20260512</name>
   <description>Alibaba Cloud WinNexo (20260512) SDK for Java
@@ -81,7 +81,7 @@
     <dependency>
       <groupId>com.aliyun</groupId>
       <artifactId>alibabacloud-gateway-pop</artifactId>
-      <version>0.1.7</version>
+      <version>0.1.8</version>
     </dependency>
   </dependencies>
   <build>

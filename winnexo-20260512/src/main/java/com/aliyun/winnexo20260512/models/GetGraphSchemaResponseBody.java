@@ -42,7 +42,7 @@ public class GetGraphSchemaResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The ID of the active QueryAgent registered schema that corresponds to the graph. The value is null if the schema is not registered.</p>
+     * <p>The registered schema ID of the active QueryAgent corresponding to the graph. The value is null if the schema is not registered.</p>
      * 
      * <strong>example:</strong>
      * <p>schema_123456</p>
@@ -61,7 +61,7 @@ public class GetGraphSchemaResponseBody extends TeaModel {
     public String schemaVersion;
 
     /**
-     * <p>The raw YAML text of the graph schema, trimmed based on READ permissions. The $ref references within the authorized subgraph are retained.</p>
+     * <p>The original YAML text of the graph schema trimmed based on READ permissions, which retains $ref within the authorized subgraph.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

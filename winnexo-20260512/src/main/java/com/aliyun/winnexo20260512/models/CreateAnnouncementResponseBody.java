@@ -32,7 +32,7 @@ public class CreateAnnouncementResponseBody extends TeaModel {
     public Long createdBy;
 
     /**
-     * <p>The message.</p>
+     * <p>The prompt message.</p>
      * 
      * <strong>example:</strong>
      * <p>ok</p>
@@ -41,7 +41,7 @@ public class CreateAnnouncementResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The publish time in ISO 8601 format. This parameter is empty for drafts.</p>
+     * <p>The publish time. The value is empty for drafts and is in ISO 8601 format.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-08-20T14:00:00+08:00</p>
@@ -59,7 +59,7 @@ public class CreateAnnouncementResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The source type of the dictionary file. Valid values: OSS: Object Storage Service (OSS). ORIGIN: The previously uploaded dictionary is retained.</p>
+     * <p>The source type of the dictionary file. Valid values: OSS: OSS open storage. ORIGIN: Retain the previously uploaded dictionary.</p>
      * 
      * <strong>example:</strong>
      * <p>PLATFORM</p>
@@ -70,11 +70,11 @@ public class CreateAnnouncementResponseBody extends TeaModel {
     /**
      * <p>The refund status. If a refund is in progress, you must query and confirm the refund status. Valid values:</p>
      * <ul>
-     * <li>SUCCESS: All successful.</li>
+     * <li>SUCCESS: All succeeded.</li>
      * <li>FAIL: Failed.</li>
      * <li>WAIT_PAY: Waiting for refund.</li>
      * <li>EXPIRE: Expired.</li>
-     * <li>PAYING: Refund in progress.</li>
+     * <li>PAYING: Refunding.</li>
      * <li>TERMINATE: Refund terminated.</li>
      * </ul>
      * 

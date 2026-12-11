@@ -14,7 +14,7 @@ public class CreateGroupPublicUrlResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The ID of the folder.</p>
+     * <p>The directory ID.</p>
      * 
      * <strong>example:</strong>
      * <p>exampleDirectoryId</p>
@@ -68,7 +68,7 @@ public class CreateGroupPublicUrlResponseBody extends TeaModel {
     public String originalUrl;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>
@@ -77,7 +77,7 @@ public class CreateGroupPublicUrlResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The scope of permissions.</p>
+     * <p>The permission scope.</p>
      * 
      * <strong>example:</strong>
      * <p>PERSONAL</p>
@@ -86,7 +86,7 @@ public class CreateGroupPublicUrlResponseBody extends TeaModel {
     public String scope;
 
     /**
-     * <p>The ID of the source.</p>
+     * <p>The source ID.</p>
      * 
      * <strong>example:</strong>
      * <p>exampleSourceId</p>
@@ -95,7 +95,7 @@ public class CreateGroupPublicUrlResponseBody extends TeaModel {
     public String sourceId;
 
     /**
-     * <p>The refund status. If a refund is in progress, you must query and confirm the refund status. Valid values:</p>
+     * <p>The refund status. If a refund is in progress, you must query to confirm the refund status. Valid values:</p>
      * <ul>
      * <li>SUCCESS: All operations succeeded.</li>
      * <li>FAIL: Failed.</li>

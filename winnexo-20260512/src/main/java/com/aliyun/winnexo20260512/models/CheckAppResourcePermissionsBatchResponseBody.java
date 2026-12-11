@@ -14,7 +14,7 @@ public class CheckAppResourcePermissionsBatchResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The error description. This field is empty if the request is successful.</p>
+     * <p>The error description. This parameter is empty if the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>The requested resource does not exist</p>
@@ -94,7 +94,7 @@ public class CheckAppResourcePermissionsBatchResponseBody extends TeaModel {
         public String permission;
 
         /**
-         * <p>The dot-separated resource key. The first segment is the APP application key.</p>
+         * <p>The dot-separated resource key with the APP application key as the first segment.</p>
          * 
          * <strong>example:</strong>
          * <p>app.demo.resource_1</p>

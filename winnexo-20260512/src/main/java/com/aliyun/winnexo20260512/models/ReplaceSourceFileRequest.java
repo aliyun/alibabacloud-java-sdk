@@ -14,7 +14,7 @@ public class ReplaceSourceFileRequest extends TeaModel {
     public String appToken;
 
     /**
-     * <p>The name of the new file. This parameter is optional. If this parameter is not specified or is left empty, the original file name is retained.</p>
+     * <p>The name of the new file. This parameter is optional. If you do not specify this parameter or specify an empty string, the original file name is retained.</p>
      * 
      * <strong>example:</strong>
      * <p>example.pdf</p>
@@ -23,7 +23,7 @@ public class ReplaceSourceFileRequest extends TeaModel {
     public String fileName;
 
     /**
-     * <p>The OSS persistence address of the new file, which is returned by the upload signature operation.</p>
+     * <p>The OSS persistence address of the new file, which is returned by the upload signature API operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -33,7 +33,7 @@ public class ReplaceSourceFileRequest extends TeaModel {
     public String filePath;
 
     /**
-     * <p>The public access URL of the new file. The URL may contain a temporary signature.</p>
+     * <p>The public access URL of the new file, which may contain a temporary signature.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -53,7 +53,7 @@ public class ReplaceSourceFileRequest extends TeaModel {
     public String fileRecordId;
 
     /**
-     * <p>Specifies whether to synchronously wait for the reparsing to complete. Default value: false, which indicates asynchronous queuing.</p>
+     * <p>Specifies whether to synchronously wait for reparsing to complete. Default value: false, which indicates asynchronous queuing.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -62,7 +62,7 @@ public class ReplaceSourceFileRequest extends TeaModel {
     public Boolean forceSync;
 
     /**
-     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+     * <p>The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -71,7 +71,7 @@ public class ReplaceSourceFileRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+     * <p>The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -90,7 +90,7 @@ public class ReplaceSourceFileRequest extends TeaModel {
     public String sourceId;
 
     /**
-     * <p>The tenant ID. This is a common parameter. For winnexo-cli, it is explicitly passed by using the --tenant-id option.</p>
+     * <p>The tenant ID, which is a common parameter. Explicitly pass this parameter by using --tenant-id in winnexo-cli.</p>
      * 
      * <strong>example:</strong>
      * <p>10000</p>

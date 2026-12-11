@@ -20,10 +20,10 @@ public class GetScheduledTaskPushOptionsResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The prompt message displayed when no third-party account is bound.</p>
+     * <p>The prompt displayed when no third-party account is bound.</p>
      * 
      * <strong>example:</strong>
-     * <p>No push channels available</p>
+     * <p>No available push channels</p>
      */
     @NameInMap("emptyHint")
     public String emptyHint;
@@ -157,13 +157,13 @@ public class GetScheduledTaskPushOptionsResponseBody extends TeaModel {
          * <p>The reason why the option is disabled.</p>
          * 
          * <strong>example:</strong>
-         * <p>No push channel bound</p>
+         * <p>No push channel is bound</p>
          */
         @NameInMap("disabledReason")
         public String disabledReason;
 
         /**
-         * <p>Specifies whether the feature is enabled. This parameter is available when type is set to web_search.</p>
+         * <p>Indicates whether the feature is enabled. This parameter is available when type is set to web_search.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -245,10 +245,10 @@ public class GetScheduledTaskPushOptionsResponseBody extends TeaModel {
         /**
          * <p>The notification method. Valid values:</p>
          * <ul>
-         * <li><strong>hdm_alarm_sms</strong>: SMS</li>
-         * <li><strong>dingtalk</strong>: DingTalk chatbot</li>
-         * <li><strong>hdm_alarm_sms_and_email</strong>: SMS and email</li>
-         * <li><strong>hdm_alarm_sms,dingtalk</strong>: SMS and DingTalk chatbot</li>
+         * <li><strong>hdm_alarm_sms</strong>: SMS.</li>
+         * <li><strong>dingtalk</strong>: DingTalk chatbot.</li>
+         * <li><strong>hdm_alarm_sms_and_email</strong>: SMS and email.</li>
+         * <li><strong>hdm_alarm_sms,dingtalk</strong>: SMS and DingTalk chatbot.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

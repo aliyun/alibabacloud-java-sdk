@@ -14,7 +14,7 @@ public class GetMemoryAutoExtractionSwitchResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The status of the automatic memory collection switch for the current memory scope. A value of true indicates that the switch is enabled, and a value of false indicates that the switch is disabled.</p>
+     * <p>The status of the automatic memory collection switch for the current memory scope. A value of true indicates that the switch is enabled. A value of false indicates that the switch is disabled.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

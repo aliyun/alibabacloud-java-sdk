@@ -113,7 +113,7 @@ public class DeleteWorkflowTemplateVersionResponseBody extends TeaModel {
 
     public static class DeleteWorkflowTemplateVersionResponseBodyItems extends TeaModel {
         /**
-         * <p>The user ID of the creator of the version.</p>
+         * <p>The user ID of the creator of this version.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -122,7 +122,7 @@ public class DeleteWorkflowTemplateVersionResponseBody extends TeaModel {
         public Long createdByUserId;
 
         /**
-         * <p>The template description of the version. This can be displayed when v1 has no version description.</p>
+         * <p>The template description of this version. This can be displayed when v1 has no version description.</p>
          * 
          * <strong>example:</strong>
          * <p>Automatically generate weekly reports</p>
@@ -131,7 +131,7 @@ public class DeleteWorkflowTemplateVersionResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The time when the version was created. The time is in the ISO 8601 format.</p>
+         * <p>The time when this version was created. The time is in the ISO 8601 format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-10-19T10:00:00+08:00</p>
@@ -140,7 +140,7 @@ public class DeleteWorkflowTemplateVersionResponseBody extends TeaModel {
         public String gmtCreate;
 
         /**
-         * <p>The time when the version was modified. The time is in the ISO 8601 format.</p>
+         * <p>The time when this version was modified. The time is in the ISO 8601 format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-10-19T10:00:00+08:00</p>
@@ -149,7 +149,7 @@ public class DeleteWorkflowTemplateVersionResponseBody extends TeaModel {
         public String gmtModified;
 
         /**
-         * <p>The time when the version was submitted. The time is in the ISO 8601 format. This is empty for a draft.</p>
+         * <p>The time when this version was submitted. The time is in the ISO 8601 format. This is empty for a draft.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-10-19T10:00:00+08:00</p>
@@ -158,7 +158,7 @@ public class DeleteWorkflowTemplateVersionResponseBody extends TeaModel {
         public String gmtSubmitted;
 
         /**
-         * <p>Indicates whether this is the only current active version.</p>
+         * <p>Specifies whether this is the only current active version.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -167,7 +167,7 @@ public class DeleteWorkflowTemplateVersionResponseBody extends TeaModel {
         public Boolean isEffective;
 
         /**
-         * <p>The template name of the version.</p>
+         * <p>The template name of this version.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -185,7 +185,7 @@ public class DeleteWorkflowTemplateVersionResponseBody extends TeaModel {
         public String sourceVersion;
 
         /**
-         * <p>The version status. Valid values: DRAFT and SUBMITTED.</p>
+         * <p>The version status. Valid values: DRAFT: Draft. SUBMITTED: Submitted.</p>
          * 
          * <strong>example:</strong>
          * <p>DRAFT</p>
@@ -194,7 +194,7 @@ public class DeleteWorkflowTemplateVersionResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The number of steps in the version.</p>
+         * <p>The number of steps in this version.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -203,7 +203,7 @@ public class DeleteWorkflowTemplateVersionResponseBody extends TeaModel {
         public Long stepCount;
 
         /**
-         * <p>The user ID of the user who submitted the version. This is empty for a draft.</p>
+         * <p>The user ID of the user who submitted this version. This is empty for a draft.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -212,7 +212,7 @@ public class DeleteWorkflowTemplateVersionResponseBody extends TeaModel {
         public Long submittedByUserId;
 
         /**
-         * <p>The user ID of the last user who modified the version.</p>
+         * <p>The user ID of the user who last modified this version.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

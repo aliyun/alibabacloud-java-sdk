@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreatePersonalAliDingChatResponseBody extends TeaModel {
     /**
-     * <p>The ID of the DingTalk group chat session.</p>
+     * <p>The ID of the group chat session in DingTalk.</p>
      * 
      * <strong>example:</strong>
      * <p>cidxxxxxxxx</p>
@@ -77,7 +77,7 @@ public class CreatePersonalAliDingChatResponseBody extends TeaModel {
     public String scope;
 
     /**
-     * <p>The source project ID.</p>
+     * <p>The original project ID.</p>
      * 
      * <strong>example:</strong>
      * <p>exampleSourceId</p>
@@ -88,10 +88,10 @@ public class CreatePersonalAliDingChatResponseBody extends TeaModel {
     /**
      * <p>The call status. Valid values:</p>
      * <ul>
-     * <li><strong>PENDING</strong>: Awaiting acknowledgment.</li>
-     * <li><strong>SUCCESS</strong>: Success.</li>
+     * <li><strong>PENDING</strong>: Waiting for receipt.</li>
+     * <li><strong>SUCCESS</strong>: Successful.</li>
      * <li><strong>FAILED</strong>: Failed.</li>
-     * <li><strong>TIMEOUT</strong>: Timeout.</li>
+     * <li><strong>TIMEOUT</strong>: Timed out.</li>
      * </ul>
      * 
      * <strong>example:</strong>

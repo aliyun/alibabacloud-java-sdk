@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateKnowledgeBasePublicUrlRequest extends TeaModel {
     /**
-     * <p>The platform application token issued by the console. If specified, the operation is performed as the user specified by opsUserId or opsUserCode.</p>
+     * <p>The platform application token issued by the console. If this parameter is specified, the operation is performed as the user specified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -23,7 +23,7 @@ public class CreateKnowledgeBasePublicUrlRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The ID of the target folder in the enterprise knowledge base. This parameter is required, and you must have knowledge base management permissions on the knowledge base.</p>
+     * <p>The ID of the target folder in the enterprise knowledge base. This parameter is required. You must have knowledge base management permissions for the knowledge base.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -33,7 +33,7 @@ public class CreateKnowledgeBasePublicUrlRequest extends TeaModel {
     public String directoryId;
 
     /**
-     * <p>The name of the resource. If not specified, the URL is used.</p>
+     * <p>The name of the resource. If this parameter is not specified, the URL is used as the resource name.</p>
      * 
      * <strong>example:</strong>
      * <p>Project plan</p>
@@ -45,7 +45,7 @@ public class CreateKnowledgeBasePublicUrlRequest extends TeaModel {
      * <p>The analysis instructions.</p>
      * 
      * <strong>example:</strong>
-     * <p>Extract decisions and action items</p>
+     * <p>Extract decisions and to-do items</p>
      */
     @NameInMap("notes")
     public String notes;
@@ -60,7 +60,7 @@ public class CreateKnowledgeBasePublicUrlRequest extends TeaModel {
     public String operatingObjectName;
 
     /**
-     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+     * <p>The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. You must specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -69,7 +69,7 @@ public class CreateKnowledgeBasePublicUrlRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+     * <p>The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. You must specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -97,7 +97,7 @@ public class CreateKnowledgeBasePublicUrlRequest extends TeaModel {
     public String sourceTags;
 
     /**
-     * <p>The tenant ID. This is a common parameter. If not specified, the default tenant of the caller is used.</p>
+     * <p>The tenant ID. This is a common parameter. If this parameter is not specified, the default tenant of the caller is used.</p>
      * 
      * <strong>example:</strong>
      * <p>10000</p>

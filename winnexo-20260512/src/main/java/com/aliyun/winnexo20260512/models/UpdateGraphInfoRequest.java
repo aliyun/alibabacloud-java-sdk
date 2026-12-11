@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateGraphInfoRequest extends TeaModel {
     /**
-     * <p>The application token issued by the console. If you specify this parameter, the operation is performed as the user specified by opsUserId or opsUserCode.</p>
+     * <p>The platform application token issued by the console. If you specify this parameter, the operation is performed as the user specified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -14,7 +14,7 @@ public class UpdateGraphInfoRequest extends TeaModel {
     public String appToken;
 
     /**
-     * <p>The business description of the graph. If this parameter is not specified, the value is an empty string.</p>
+     * <p>The business description of the graph. If not configured, this parameter is an empty string.</p>
      * 
      * <strong>example:</strong>
      * <p>Customer domain semantic graph</p>
@@ -26,13 +26,13 @@ public class UpdateGraphInfoRequest extends TeaModel {
      * <p>The display name.</p>
      * 
      * <strong>example:</strong>
-     * <p>CRM Graph</p>
+     * <p>CRM graph</p>
      */
     @NameInMap("displayName")
     public String displayName;
 
     /**
-     * <p>The name of the graph.</p>
+     * <p>The graph name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -42,7 +42,7 @@ public class UpdateGraphInfoRequest extends TeaModel {
     public String graphName;
 
     /**
-     * <p>The code of the proxy user, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+     * <p>The identifier value of the proxy user, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). You must specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -51,7 +51,7 @@ public class UpdateGraphInfoRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>The ID of the proxy user, which is the user ID on the WINNEXO platform. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+     * <p>The identifier value of the proxy user, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). You must specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>

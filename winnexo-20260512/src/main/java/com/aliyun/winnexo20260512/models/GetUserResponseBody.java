@@ -63,7 +63,7 @@ public class GetUserResponseBody extends TeaModel {
     public String lastLoginTime;
 
     /**
-     * <p>The description of the status code.</p>
+     * <p>The status code description.</p>
      * 
      * <strong>example:</strong>
      * <p>ok</p>

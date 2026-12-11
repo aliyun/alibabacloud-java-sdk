@@ -23,19 +23,19 @@ public class GetScheduledTaskUnderstandDetailResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The related objects.</p>
+     * <p>The associated objects.</p>
      */
     @NameInMap("relatedObjects")
     public java.util.List<GetScheduledTaskUnderstandDetailResponseBodyRelatedObjects> relatedObjects;
 
     /**
-     * <p>The related semantics.</p>
+     * <p>The associated semantics.</p>
      */
     @NameInMap("relatedSemantics")
     public java.util.List<GetScheduledTaskUnderstandDetailResponseBodyRelatedSemantics> relatedSemantics;
 
     /**
-     * <p>The related skills.</p>
+     * <p>The associated skills.</p>
      */
     @NameInMap("relatedSkills")
     public java.util.List<GetScheduledTaskUnderstandDetailResponseBodyRelatedSkills> relatedSkills;
@@ -133,7 +133,7 @@ public class GetScheduledTaskUnderstandDetailResponseBody extends TeaModel {
          * <p>The name.</p>
          * 
          * <strong>example:</strong>
-         * <p>SampleName.pdf</p>
+         * <p>Sample name.pdf</p>
          */
         @NameInMap("name")
         public String name;
@@ -257,7 +257,7 @@ public class GetScheduledTaskUnderstandDetailResponseBody extends TeaModel {
          * <p>The name.</p>
          * 
          * <strong>example:</strong>
-         * <p>SampleName.pdf</p>
+         * <p>Sample name.pdf</p>
          */
         @NameInMap("name")
         public String name;
@@ -272,7 +272,7 @@ public class GetScheduledTaskUnderstandDetailResponseBody extends TeaModel {
         public String skillCode;
 
         /**
-         * <p>The source ID list of the related skill.</p>
+         * <p>The list of associated skill source IDs.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;10013,10024&quot;]</p>

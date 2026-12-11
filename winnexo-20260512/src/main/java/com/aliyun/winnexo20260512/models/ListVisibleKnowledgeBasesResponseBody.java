@@ -111,7 +111,7 @@ public class ListVisibleKnowledgeBasesResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The directory ID. You can obtain this ID by calling the API operation to query textbook directories.</p>
+         * <p>The directory ID. You can obtain it by calling the API operation for retrieving textbook directories.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleDirectoryId</p>

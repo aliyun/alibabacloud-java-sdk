@@ -23,7 +23,7 @@ public class PreviewGroupSourceResponseBody extends TeaModel {
     public String content;
 
     /**
-     * <p>Indicates whether the preview is degraded to a download. A value of true indicates that the resource cannot be opened in the online previewer.</p>
+     * <p>Indicates whether the preview is downgraded to a download. If the value is true, the file cannot be opened in the online previewer and is downloaded instead.</p>
      */
     @NameInMap("degraded")
     public Boolean degraded;
@@ -74,7 +74,7 @@ public class PreviewGroupSourceResponseBody extends TeaModel {
     public String previewUrl;
 
     /**
-     * <p>The public download URL, which is the URL of the downloadable file.</p>
+     * <p>The public download URL, which is the URL of the file available for download.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://example.com/winnexo/resource">https://example.com/winnexo/resource</a></p>

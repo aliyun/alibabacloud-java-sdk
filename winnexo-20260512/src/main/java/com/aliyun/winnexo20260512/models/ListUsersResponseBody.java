@@ -20,7 +20,7 @@ public class ListUsersResponseBody extends TeaModel {
     public java.util.List<ListUsersResponseBodyItems> items;
 
     /**
-     * <p>The description of the status code.</p>
+     * <p>The status code description.</p>
      * 
      * <strong>example:</strong>
      * <p>ok</p>

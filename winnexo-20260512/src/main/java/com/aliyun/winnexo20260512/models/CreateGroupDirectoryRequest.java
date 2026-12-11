@@ -17,7 +17,7 @@ public class CreateGroupDirectoryRequest extends TeaModel {
      * <p>The workspace description.</p>
      * 
      * <strong>example:</strong>
-     * <p>Project Description</p>
+     * <p>Project description</p>
      */
     @NameInMap("description")
     public String description;
@@ -33,17 +33,17 @@ public class CreateGroupDirectoryRequest extends TeaModel {
     public String groupId;
 
     /**
-     * <p>The updated name of the filtered view.</p>
+     * <p>The updated name of the filter view.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>Project Materials</p>
+     * <p>Project materials</p>
      */
     @NameInMap("name")
     public String name;
 
     /**
-     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+     * <p>The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. You must specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -52,7 +52,7 @@ public class CreateGroupDirectoryRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+     * <p>The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. You must specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>

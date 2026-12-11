@@ -29,7 +29,7 @@ public class ListAuthorizedUsersResponseBody extends TeaModel {
     public java.util.List<ListAuthorizedUsersResponseBodyItems> items;
 
     /**
-     * <p>The status code description.</p>
+     * <p>The description of the status code.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -155,11 +155,7 @@ public class ListAuthorizedUsersResponseBody extends TeaModel {
         public String granteeId;
 
         /**
-         * <p>The authorization object type. Valid values:</p>
-         * <ul>
-         * <li>USER: User.</li>
-         * <li>USER_GROUP: User group.</li>
-         * </ul>
+         * <p>The authorization object type. Valid values: USER, USER_GROUP.</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>
@@ -186,7 +182,7 @@ public class ListAuthorizedUsersResponseBody extends TeaModel {
         public Long memberCount;
 
         /**
-         * <p>The permission member types. Valid values:</p>
+         * <p>The permission member type. Valid values:</p>
          * <ul>
          * <li><p><strong>ORG</strong>: Enterprise.</p>
          * </li>

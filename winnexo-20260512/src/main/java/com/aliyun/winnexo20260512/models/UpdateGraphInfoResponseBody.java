@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateGraphInfoResponseBody extends TeaModel {
     /**
-     * <p>The business description of the graph. If this parameter is not specified, the value is an empty string.</p>
+     * <p>The business description of the graph. If not configured, this parameter is an empty string.</p>
      * 
      * <strong>example:</strong>
      * <p>Customer domain semantic graph</p>
@@ -26,13 +26,13 @@ public class UpdateGraphInfoResponseBody extends TeaModel {
      * <p>The display name.</p>
      * 
      * <strong>example:</strong>
-     * <p>CRM Graph</p>
+     * <p>CRM graph</p>
      */
     @NameInMap("displayName")
     public String displayName;
 
     /**
-     * <p>The name of the graph.</p>
+     * <p>The graph name.</p>
      * 
      * <strong>example:</strong>
      * <p>crm_graph</p>
@@ -41,7 +41,7 @@ public class UpdateGraphInfoResponseBody extends TeaModel {
     public String graphName;
 
     /**
-     * <p>The description of the status code.</p>
+     * <p>The status code description.</p>
      * 
      * <strong>example:</strong>
      * <p>ok</p>

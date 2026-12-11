@@ -86,7 +86,7 @@ public class SetWorkItemPinnedResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The ID of the collaboration workspace.</p>
+     * <p>The ID of the collaboration space.</p>
      * 
      * <strong>example:</strong>
      * <p>example</p>
@@ -221,7 +221,7 @@ public class SetWorkItemPinnedResponseBody extends TeaModel {
     public String lastProcessingAt;
 
     /**
-     * <p>Indicates whether the topic is a free exploration topic during the compatibility period.</p>
+     * <p>Indicates whether the topic is a legacy free exploration topic during the compatibility period.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -374,7 +374,7 @@ public class SetWorkItemPinnedResponseBody extends TeaModel {
     public String triggerTimezone;
 
     /**
-     * <p>The time when the task was triggered, in ISO 8601 format.</p>
+     * <p>The trigger time of the task, in ISO 8601 format.</p>
      * 
      * <strong>example:</strong>
      * <p>example</p>
@@ -419,7 +419,7 @@ public class SetWorkItemPinnedResponseBody extends TeaModel {
     public String workItemId;
 
     /**
-     * <p>The workflow status projection (four states).</p>
+     * <p>The four-state workflow projection.</p>
      * 
      * <strong>example:</strong>
      * <p>example</p>
@@ -845,7 +845,7 @@ public class SetWorkItemPinnedResponseBody extends TeaModel {
         public String contentType;
 
         /**
-         * <p>The access URL of the attachment (OpenAPI 302 redirect).</p>
+         * <p>The access URL of the attachment (prefixed with an OpenAPI 302 redirect).</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>

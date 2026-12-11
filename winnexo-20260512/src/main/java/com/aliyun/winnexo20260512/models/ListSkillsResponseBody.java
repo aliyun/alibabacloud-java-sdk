@@ -20,7 +20,7 @@ public class ListSkillsResponseBody extends TeaModel {
     public java.util.List<ListSkillsResponseBodyItems> items;
 
     /**
-     * <p>The prompt message.</p>
+     * <p>The message.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -154,7 +154,7 @@ public class ListSkillsResponseBody extends TeaModel {
         public String executeMode;
 
         /**
-         * <p>Specifies whether global access is allowed.</p>
+         * <p>Specifies whether the skill is globally accessible.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -163,7 +163,7 @@ public class ListSkillsResponseBody extends TeaModel {
         public Boolean globalAccess;
 
         /**
-         * <p>Specifies whether unpublished draft modifications exist.</p>
+         * <p>Specifies whether unpublished draft changes exist.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -175,7 +175,7 @@ public class ListSkillsResponseBody extends TeaModel {
          * <p>The file name.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sample name.pdf</p>
+         * <p>SampleName.pdf</p>
          */
         @NameInMap("name")
         public String name;

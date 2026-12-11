@@ -23,7 +23,7 @@ public class CreateKnowledgeBaseFeishuDocResponseBody extends TeaModel {
     public String directoryId;
 
     /**
-     * <p>The URL of the document.</p>
+     * <p>The document URL.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://example.feishu.cn/docx/doxcnExample">https://example.feishu.cn/docx/doxcnExample</a></p>
@@ -41,7 +41,7 @@ public class CreateKnowledgeBaseFeishuDocResponseBody extends TeaModel {
     public String gmtCreate;
 
     /**
-     * <p>The description of the status code.</p>
+     * <p>The status code description.</p>
      * 
      * <strong>example:</strong>
      * <p>ok</p>
@@ -86,7 +86,7 @@ public class CreateKnowledgeBaseFeishuDocResponseBody extends TeaModel {
     public String sourceId;
 
     /**
-     * <p>The status of the data source after re-parsing.</p>
+     * <p>The data source status after re-parsing.</p>
      * 
      * <strong>example:</strong>
      * <p>RUNNING</p>

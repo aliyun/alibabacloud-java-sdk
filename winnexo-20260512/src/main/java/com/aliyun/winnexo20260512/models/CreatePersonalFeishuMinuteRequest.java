@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreatePersonalFeishuMinuteRequest extends TeaModel {
     /**
-     * <p>The platform application token issued by the console. If specified, the operation is performed as the user specified by opsUserId or opsUserCode.</p>
+     * <p>The platform application token issued by the console. If this parameter is passed, the operation is performed as the user specified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -42,7 +42,7 @@ public class CreatePersonalFeishuMinuteRequest extends TeaModel {
     public String directoryId;
 
     /**
-     * <p>The Lark Minutes token, which is the unique identifier of the minutes. This parameter is required.</p>
+     * <p>The Lark Minutes token (the unique identifier of the Lark Minutes record, required).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -62,7 +62,7 @@ public class CreatePersonalFeishuMinuteRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The name of the digital employee, which is the name of the operating object. This parameter is optional.</p>
+     * <p>The name of the digital worker (the name of the operating object, optional).</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>
@@ -71,7 +71,7 @@ public class CreatePersonalFeishuMinuteRequest extends TeaModel {
     public String operatingObjectName;
 
     /**
-     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+     * <p>The proxy user identifier value, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -80,7 +80,7 @@ public class CreatePersonalFeishuMinuteRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+     * <p>The proxy user identifier value, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -92,7 +92,7 @@ public class CreatePersonalFeishuMinuteRequest extends TeaModel {
      * <p>The list of resource tag JSON strings.</p>
      * 
      * <strong>example:</strong>
-     * <p>[&quot;Important&quot;,&quot;Minutes&quot;]</p>
+     * <p>[&quot;Important&quot;,&quot;Lark Minutes&quot;]</p>
      */
     @NameInMap("sourceTags")
     public String sourceTags;

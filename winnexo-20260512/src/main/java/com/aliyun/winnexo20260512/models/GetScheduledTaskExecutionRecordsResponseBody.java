@@ -23,7 +23,7 @@ public class GetScheduledTaskExecutionRecordsResponseBody extends TeaModel {
     public Boolean hasMore;
 
     /**
-     * <p>The description of the status code.</p>
+     * <p>The status code description.</p>
      * 
      * <strong>example:</strong>
      * <p>The current zone list is illegal.</p>
@@ -41,7 +41,7 @@ public class GetScheduledTaskExecutionRecordsResponseBody extends TeaModel {
     public Integer page;
 
     /**
-     * <p>The ID of the collaboration group, such as cg_101. If this parameter is passed, the results are returned by group dimension, and the caller must be a valid group member. If this parameter is not passed, the results are returned by personal dimension, excluding group tasks.</p>
+     * <p>The collaboration group ID, such as cg_101. If you pass this parameter, the results are returned by group dimension, and the caller must be a valid group member. If you do not pass this parameter, the results are returned by personal dimension, excluding group tasks.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -225,7 +225,7 @@ public class GetScheduledTaskExecutionRecordsResponseBody extends TeaModel {
         public String messageId;
 
         /**
-         * <p>The execution output content, which is available only for history records.</p>
+         * <p>The execution output content (historical records only).</p>
          * 
          * <strong>example:</strong>
          * <p>string_value</p>
@@ -356,7 +356,7 @@ public class GetScheduledTaskExecutionRecordsResponseBody extends TeaModel {
 
     public static class GetScheduledTaskExecutionRecordsResponseBodyTasks extends TeaModel {
         /**
-         * <p>Pre-filters by a single task. If this parameter is not passed, the execution records of all visible tasks are returned.</p>
+         * <p>The pre-filter for a single task. If you do not pass this parameter, the execution records of all visible tasks are returned.</p>
          * 
          * <strong>example:</strong>
          * <p>exampleCollaborationGroupId</p>
@@ -374,7 +374,7 @@ public class GetScheduledTaskExecutionRecordsResponseBody extends TeaModel {
         public String cronExpression;
 
         /**
-         * <p>The description of the to-do card type.</p>
+         * <p>The to-do card type description.</p>
          * 
          * <strong>example:</strong>
          * <p>Sample description</p>
@@ -439,8 +439,8 @@ public class GetScheduledTaskExecutionRecordsResponseBody extends TeaModel {
         /**
          * <p>The trigger type. Valid values:</p>
          * <ul>
-         * <li>Manual: Manual execution.</li>
-         * <li>Cron: Scheduled trigger.</li>
+         * <li>Manual: manual execution.</li>
+         * <li>Cron: scheduled trigger.</li>
          * </ul>
          * 
          * <strong>example:</strong>

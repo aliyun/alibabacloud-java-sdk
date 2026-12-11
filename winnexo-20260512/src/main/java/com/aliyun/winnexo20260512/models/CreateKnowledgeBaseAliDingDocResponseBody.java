@@ -23,7 +23,7 @@ public class CreateKnowledgeBaseAliDingDocResponseBody extends TeaModel {
     public String directoryId;
 
     /**
-     * <p>The public URL of the document. This value is echoed from the request parameter.</p>
+     * <p>The public URL of the document (echoed from the request parameter).</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://example.com/winnexo/resource">https://example.com/winnexo/resource</a></p>
@@ -77,7 +77,7 @@ public class CreateKnowledgeBaseAliDingDocResponseBody extends TeaModel {
     public String scope;
 
     /**
-     * <p>The unique identifier on the business system side, which is the business ID.</p>
+     * <p>The unique identifier in the business system, which is the business ID.</p>
      * 
      * <strong>example:</strong>
      * <p>8</p>
@@ -88,7 +88,7 @@ public class CreateKnowledgeBaseAliDingDocResponseBody extends TeaModel {
     /**
      * <p>The refund status. If the refund is in progress, you must query and confirm the refund status. Valid values:</p>
      * <ul>
-     * <li>SUCCESS: Succeeded.</li>
+     * <li>SUCCESS: All succeeded.</li>
      * <li>FAIL: Failed.</li>
      * <li>WAIT_PAY: Waiting for refund.</li>
      * <li>EXPIRE: Expired.</li>

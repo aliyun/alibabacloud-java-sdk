@@ -24,6 +24,9 @@ public class DeleteAgentSessionResponseBody extends TeaModel {
 
     /**
      * <p>CodeAgent 返回的删除结果详情；无详情时为空</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;success&quot;:true,&quot;message&quot;:&quot;Session exampleSessionId was deleted (state=Conv Idle, sandbox=sandbox-example)&quot;}</p>
      */
     @NameInMap("detail")
     public java.util.Map<String, ?> detail;
@@ -39,6 +42,9 @@ public class DeleteAgentSessionResponseBody extends TeaModel {
 
     /**
      * <p>错误描述；成功时为空字符串</p>
+     * 
+     * <strong>example:</strong>
+     * <p>success</p>
      */
     @NameInMap("message")
     public String message;

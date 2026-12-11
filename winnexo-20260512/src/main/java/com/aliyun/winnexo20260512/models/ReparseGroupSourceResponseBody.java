@@ -14,7 +14,7 @@ public class ReparseGroupSourceResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The status code description.</p>
+     * <p>The description of the status code.</p>
      * 
      * <strong>example:</strong>
      * <p>ok</p>

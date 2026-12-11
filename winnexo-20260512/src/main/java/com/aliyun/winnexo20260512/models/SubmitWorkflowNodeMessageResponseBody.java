@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SubmitWorkflowNodeMessageResponseBody extends TeaModel {
     /**
-     * <p>业务状态码，成功为200</p>
+     * <p>The business status code. A value of 200 indicates success.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,7 +14,7 @@ public class SubmitWorkflowNodeMessageResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>节点已有会话ID</p>
+     * <p>The existing session ID of the node.</p>
      * 
      * <strong>example:</strong>
      * <p>conv_123</p>
@@ -23,7 +23,7 @@ public class SubmitWorkflowNodeMessageResponseBody extends TeaModel {
     public String conversationId;
 
     /**
-     * <p>当前物理计划ID</p>
+     * <p>The current physical plan ID.</p>
      * 
      * <strong>example:</strong>
      * <p>plan_v3</p>
@@ -32,7 +32,7 @@ public class SubmitWorkflowNodeMessageResponseBody extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>业务状态说明</p>
+     * <p>The business status description.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -41,7 +41,7 @@ public class SubmitWorkflowNodeMessageResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>工作流节点key</p>
+     * <p>The workflow node key.</p>
      * 
      * <strong>example:</strong>
      * <p>generate_report</p>
@@ -50,7 +50,7 @@ public class SubmitWorkflowNodeMessageResponseBody extends TeaModel {
     public String nodeId;
 
     /**
-     * <p>消息已入队，可继续查询节点详情</p>
+     * <p>Indicates whether the message is queued. You can continue to query the node details.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -59,7 +59,7 @@ public class SubmitWorkflowNodeMessageResponseBody extends TeaModel {
     public Boolean queued;
 
     /**
-     * <p>请求追踪ID</p>
+     * <p>The request tracking ID.</p>
      * 
      * <strong>example:</strong>
      * <p>019fe406-1b10-0065-a97d-2d1920c2a03d</p>
@@ -68,7 +68,7 @@ public class SubmitWorkflowNodeMessageResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>已持久化的用户消息ID</p>
+     * <p>The ID of the persisted user message.</p>
      * 
      * <strong>example:</strong>
      * <p>msg_123</p>

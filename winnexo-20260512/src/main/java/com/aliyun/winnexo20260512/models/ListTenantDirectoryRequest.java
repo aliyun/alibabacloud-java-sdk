@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListTenantDirectoryRequest extends TeaModel {
     /**
-     * <p>The platform application token issued by the console. If specified, the request is executed as the user specified by opsUserId or opsUserCode.</p>
+     * <p>The platform application token issued by the console. If this parameter is provided, the request is executed as the user specified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -23,7 +23,7 @@ public class ListTenantDirectoryRequest extends TeaModel {
     public String directoryId;
 
     /**
-     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+     * <p>The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). You must provide either this parameter or opsUserId. If both are provided, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -32,7 +32,7 @@ public class ListTenantDirectoryRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+     * <p>The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). You must provide either this parameter or opsUserCode. If both are provided, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -61,9 +61,9 @@ public class ListTenantDirectoryRequest extends TeaModel {
     /**
      * <p>The field by which to sort the returned results. Valid values:</p>
      * <ul>
-     * <li>event_time: The time when the event was created.</li>
-     * <li>event_execute_start_time: The time when the event execution started.</li>
-     * <li>event_execute_finish_time: The time when the event execution was completed.</li>
+     * <li>event_time: the creation time of the event.</li>
+     * <li>event_execute_start_time: the start time of the event execution.</li>
+     * <li>event_execute_finish_time: the completion time of the event execution.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -73,7 +73,7 @@ public class ListTenantDirectoryRequest extends TeaModel {
     public String sortField;
 
     /**
-     * <p>Specifies the sort order. This parameter takes effect only when sortBy is specified. Valid values: ASC and DESC (case-insensitive).</p>
+     * <p>The sort order. This parameter takes effect only when the sorting field is specified. Valid values: ASC and DESC. The values are case-insensitive.</p>
      * 
      * <strong>example:</strong>
      * <p>asc</p>
@@ -91,7 +91,7 @@ public class ListTenantDirectoryRequest extends TeaModel {
     public String sourceTypes;
 
     /**
-     * <p>The tenant ID. This is a common parameter. If not specified, the default tenant of the caller is used.</p>
+     * <p>The tenant ID. This is a common parameter. If this parameter is not specified, the default tenant of the caller is used.</p>
      * 
      * <strong>example:</strong>
      * <p>10000</p>

@@ -14,7 +14,7 @@ public class RerunWorkflowNodeRequest extends TeaModel {
     public String appToken;
 
     /**
-     * <p>The ID of the collaboration workspace.</p>
+     * <p>The collaboration space ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class RerunWorkflowNodeRequest extends TeaModel {
     public String collaborationGroupId;
 
     /**
-     * <p>The key of the starting node for the rerun, which includes fixed planning nodes and business execution nodes.</p>
+     * <p>The key of the starting node for the rerun, including fixed planning nodes and business execution nodes.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -34,7 +34,7 @@ public class RerunWorkflowNodeRequest extends TeaModel {
     public String nodeKey;
 
     /**
-     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+     * <p>The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. You must specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -43,7 +43,7 @@ public class RerunWorkflowNodeRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+     * <p>The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. You must specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -52,7 +52,7 @@ public class RerunWorkflowNodeRequest extends TeaModel {
     public String opsUserId;
 
     /**
-     * <p>The current physical plan ID after the rerun. Rerunning a fixed planning node may generate a new plan. Use this value for subsequent queries.</p>
+     * <p>The ID of the current physical plan after the rerun. Rerunning a fixed planning node may generate a new plan. Use this value for subsequent queries.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

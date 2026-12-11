@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateKnowledgeBaseDirectoryRequest extends TeaModel {
     /**
-     * <p>The platform application token issued by the console. If you specify this parameter, the operation is performed as the user specified by opsUserId or opsUserCode.</p>
+     * <p>The platform application token issued by the console. If this parameter is passed, the operation is executed as the user specified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -14,7 +14,7 @@ public class UpdateKnowledgeBaseDirectoryRequest extends TeaModel {
     public String appToken;
 
     /**
-     * <p>The description of the to-do card type.</p>
+     * <p>The to-do card type description.</p>
      * 
      * <strong>example:</strong>
      * <p>Sample description</p>
@@ -23,7 +23,7 @@ public class UpdateKnowledgeBaseDirectoryRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The ID of the directory.</p>
+     * <p>The directory ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -36,13 +36,13 @@ public class UpdateKnowledgeBaseDirectoryRequest extends TeaModel {
      * <p>The name.</p>
      * 
      * <strong>example:</strong>
-     * <p>SampleName.pdf</p>
+     * <p>Sample name.pdf</p>
      */
     @NameInMap("name")
     public String name;
 
     /**
-     * <p>The code of the proxy user, which is unique within the tenant. This parameter is used only when the application credential is configured as <code>source_uid</code>.</p>
+     * <p>The proxy user identifier, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -51,7 +51,7 @@ public class UpdateKnowledgeBaseDirectoryRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>The ID of the proxy user, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as <code>winnexo_uid</code>.</p>
+     * <p>The proxy user identifier, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -60,7 +60,7 @@ public class UpdateKnowledgeBaseDirectoryRequest extends TeaModel {
     public String opsUserId;
 
     /**
-     * <p>The ID of the parent directory.</p>
+     * <p>The directory ID.</p>
      * 
      * <strong>example:</strong>
      * <p>exampleParentDirectoryId</p>
@@ -69,7 +69,7 @@ public class UpdateKnowledgeBaseDirectoryRequest extends TeaModel {
     public String parentDirectoryId;
 
     /**
-     * <p>The ID of the tenant.</p>
+     * <p>The effective tenant ID.</p>
      * 
      * <strong>example:</strong>
      * <p>10000</p>

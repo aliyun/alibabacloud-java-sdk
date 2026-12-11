@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetSourceUploadSignatureRequest extends TeaModel {
     /**
-     * <p>The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.</p>
+     * <p>The platform application token issued by the console. If provided, the operation is executed as the user specified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -23,7 +23,7 @@ public class GetSourceUploadSignatureRequest extends TeaModel {
     public String contentType;
 
     /**
-     * <p>The expiration time of the signed URL, in seconds. Default value: 3600.</p>
+     * <p>The expiration time of the signed URL in seconds. Default value: 3600.</p>
      * 
      * <strong>example:</strong>
      * <p>3600</p>
@@ -42,7 +42,7 @@ public class GetSourceUploadSignatureRequest extends TeaModel {
     public String filename;
 
     /**
-     * <p>The ID of the collaboration space passed from the frontend. This parameter is required when scope is set to group, and must be a space accessible to the current user. It is written to the OSS path for positioning. The value must be 1 to 64 characters in length and can contain only letters, digits, underscores (_), and hyphens (-). This parameter is not used for other scope values.</p>
+     * <p>The ID of the collaboration space passed from the frontend. This parameter is required when scope is set to group. The space must be accessible to the current user and is used to locate the OSS write path. The value must be 1 to 64 characters in length and can contain only letters, digits, underscores, and hyphens. This parameter is not used for other scope values.</p>
      * 
      * <strong>example:</strong>
      * <p>group_example</p>
@@ -51,7 +51,7 @@ public class GetSourceUploadSignatureRequest extends TeaModel {
     public String groupId;
 
     /**
-     * <p>The name of the digital employee (operating object name). This parameter is optional.</p>
+     * <p>The name of the digital employee (operating object name, optional).</p>
      * 
      * <strong>example:</strong>
      * <p>string_value</p>
@@ -60,7 +60,7 @@ public class GetSourceUploadSignatureRequest extends TeaModel {
     public String operatingObjectName;
 
     /**
-     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+     * <p>The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -69,7 +69,7 @@ public class GetSourceUploadSignatureRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+     * <p>The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>

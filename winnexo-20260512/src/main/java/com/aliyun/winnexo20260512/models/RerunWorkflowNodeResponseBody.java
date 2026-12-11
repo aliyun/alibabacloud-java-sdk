@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RerunWorkflowNodeResponseBody extends TeaModel {
     /**
-     * <p>The list of node keys affected by this rerun, which the caller can use to refresh the nodes. This list is always included in a success response and may be omitted in an error response.</p>
+     * <p>The list of node keys affected by this rerun, which the caller can use to refresh the state. This list is always included in a success response and may be omitted in an error response.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;query.amount&quot;]</p>
@@ -32,7 +32,7 @@ public class RerunWorkflowNodeResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The current physical plan ID after the rerun. Rerunning a fixed planning node may generate a new plan. Use this value for subsequent queries.</p>
+     * <p>The ID of the current physical plan after the rerun. Rerunning a fixed planning node may generate a new plan. Use this value for subsequent queries.</p>
      * 
      * <strong>example:</strong>
      * <p>plan_new</p>
@@ -59,7 +59,7 @@ public class RerunWorkflowNodeResponseBody extends TeaModel {
     public Long revision;
 
     /**
-     * <p>The current workflow run ID. This ID remains unchanged when a fixed node generates a new revision.</p>
+     * <p>The current workflow run ID. This value remains unchanged when a fixed node generates a new revision.</p>
      * 
      * <strong>example:</strong>
      * <p>run_20261105_01</p>

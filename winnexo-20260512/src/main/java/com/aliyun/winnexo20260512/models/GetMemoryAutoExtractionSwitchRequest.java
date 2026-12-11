@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetMemoryAutoExtractionSwitchRequest extends TeaModel {
     /**
-     * <p>The platform application token issued by the console. If specified, the operation is performed as the user specified by opsUserId or opsUserCode.</p>
+     * <p>The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.</p>
      * 
      * <strong>example:</strong>
      * <p>wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -23,7 +23,7 @@ public class GetMemoryAutoExtractionSwitchRequest extends TeaModel {
     public String groupId;
 
     /**
-     * <p>The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.</p>
+     * <p>The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>alice</p>
@@ -32,7 +32,7 @@ public class GetMemoryAutoExtractionSwitchRequest extends TeaModel {
     public String opsUserCode;
 
     /**
-     * <p>The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.</p>
+     * <p>The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.</p>
      * 
      * <strong>example:</strong>
      * <p>10001</p>
@@ -41,7 +41,11 @@ public class GetMemoryAutoExtractionSwitchRequest extends TeaModel {
     public String opsUserId;
 
     /**
-     * <p>The owner type. A value of user indicates the personal memory of the authenticated user, and a value of group indicates the memory of the specified collaboration workspace.</p>
+     * <p>The owner type. Valid values:</p>
+     * <ul>
+     * <li>user: The personal memory of the authenticated user.</li>
+     * <li>group: The memory of a specified collaboration workspace.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>group</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ClearOperatingObjectFavoritesResponseBody extends TeaModel {
     /**
-     * <p>The status code. A value of SUCCESS indicates success. If the request fails, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.</p>
+     * <p>The status code. SUCCESS indicates success. If the operation fails, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -32,7 +32,7 @@ public class ClearOperatingObjectFavoritesResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The object type, such as customer. This parameter has a value when type is set to mention.</p>
+     * <p>The object type, such as customer. This parameter has a value when the type is mention.</p>
      * 
      * <strong>example:</strong>
      * <p>contract</p>
@@ -50,7 +50,7 @@ public class ClearOperatingObjectFavoritesResponseBody extends TeaModel {
     public String operatingObjectName;
 
     /**
-     * <p>The number of remaining subscribed objects in the exact scope.</p>
+     * <p>The number of remaining followed objects within the specified scope.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -59,7 +59,7 @@ public class ClearOperatingObjectFavoritesResponseBody extends TeaModel {
     public Long remainingCount;
 
     /**
-     * <p>The number of physical subscription records that are actually deleted.</p>
+     * <p>The number of physical follow records that are actually deleted.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -68,7 +68,7 @@ public class ClearOperatingObjectFavoritesResponseBody extends TeaModel {
     public Long removedCount;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>

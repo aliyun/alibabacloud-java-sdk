@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SendWorkItemMessageResponseBody extends TeaModel {
     /**
-     * <p>The business status code. The value is 200 for success, or a backend error code for failure.</p>
+     * <p>The business status code. A value of 200 indicates success. Other values indicate backend error codes.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
