@@ -14,7 +14,7 @@ public class ReimageNodesShrinkRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>Specifies whether to skip failed nodes. Default value: False.</p>
+     * <p>Specifies whether to skip failed nodes. Default value: false.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -23,7 +23,7 @@ public class ReimageNodesShrinkRequest extends TeaModel {
     public Boolean ignoreFailedNodeTasks;
 
     /**
-     * <p>The list of nodes.</p>
+     * <p>The list of nodes. The node IDs must belong to created Lingjun nodes. You can obtain the node IDs by calling the ListClusterNodes or ListFreeNodes operation.</p>
      */
     @NameInMap("Nodes")
     public String nodesShrink;

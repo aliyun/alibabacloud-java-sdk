@@ -14,7 +14,7 @@ public class CreateNodeGroupResponseBody extends TeaModel {
     public String nodeGroupId;
 
     /**
-     * <p>The node group name.</p>
+     * <p>The name of the node group.</p>
      * 
      * <strong>example:</strong>
      * <p>emr-default</p>

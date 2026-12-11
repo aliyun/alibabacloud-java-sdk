@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeFaultReportResponseBody extends TeaModel {
     /**
-     * <p>The details about the access denial.</p>
+     * <p>The access denial details.</p>
      * 
      * <strong>example:</strong>
      * <p>None</p>
@@ -32,6 +32,15 @@ public class DescribeFaultReportResponseBody extends TeaModel {
     public String description;
 
     /**
+     * <p>The fault type in the diagnosis result. The value is displayed in Chinese on the China site and in English on the international site.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Motherboard failure</p>
+     */
+    @NameInMap("DiagnosisResult")
+    public String diagnosisResult;
+
+    /**
      * <p>The diagnosis type.</p>
      * 
      * <strong>example:</strong>
@@ -50,7 +59,7 @@ public class DescribeFaultReportResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The time when the fault report was processed. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
+     * <p>The time when the fault report was completed. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
      * 
      * <strong>example:</strong>
      * <p>2025-11-07 17:41:33</p>
@@ -59,7 +68,7 @@ public class DescribeFaultReportResponseBody extends TeaModel {
     public String finishTime;
 
     /**
-     * <p>The report ID.</p>
+     * <p>The ID of the fault report.</p>
      * 
      * <strong>example:</strong>
      * <p>100184932123</p>
@@ -68,7 +77,7 @@ public class DescribeFaultReportResponseBody extends TeaModel {
     public String reportId;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>DA4F08D4-DA54-5407-84B9-108C71D75B17</p>
@@ -112,6 +121,14 @@ public class DescribeFaultReportResponseBody extends TeaModel {
     }
     public String getDescription() {
         return this.description;
+    }
+
+    public DescribeFaultReportResponseBody setDiagnosisResult(String diagnosisResult) {
+        this.diagnosisResult = diagnosisResult;
+        return this;
+    }
+    public String getDiagnosisResult() {
+        return this.diagnosisResult;
     }
 
     public DescribeFaultReportResponseBody setDiagnosisType(String diagnosisType) {

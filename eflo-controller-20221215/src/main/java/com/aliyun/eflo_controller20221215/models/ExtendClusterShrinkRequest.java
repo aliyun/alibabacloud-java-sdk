@@ -14,7 +14,7 @@ public class ExtendClusterShrinkRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>Specifies whether to skip failed nodes. Default value: False.</p>
+     * <p>Specifies whether to skip failed nodes. Default value: false.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -23,13 +23,13 @@ public class ExtendClusterShrinkRequest extends TeaModel {
     public Boolean ignoreFailedNodeTasks;
 
     /**
-     * <p>The combined policy for IP allocation. Each policy can use only one policy type, and multiple policies can be combined.</p>
+     * <p>The combined IP allocation policies. Each policy supports only one policy type, and multiple policies can be combined.</p>
      */
     @NameInMap("IpAllocationPolicy")
     public String ipAllocationPolicyShrink;
 
     /**
-     * <p>The node group.</p>
+     * <p>The node groups.</p>
      */
     @NameInMap("NodeGroups")
     public String nodeGroupsShrink;

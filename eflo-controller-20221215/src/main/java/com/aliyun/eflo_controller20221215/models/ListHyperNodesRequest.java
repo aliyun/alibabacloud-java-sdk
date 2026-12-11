@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListHyperNodesRequest extends TeaModel {
     /**
-     * <p>The cluster name.</p>
+     * <p>The name of the cluster.</p>
      * 
      * <strong>example:</strong>
      * <p>Standard_Cluster</p>
@@ -32,7 +32,7 @@ public class ListHyperNodesRequest extends TeaModel {
     public String hpnZone;
 
     /**
-     * <p>The node ID.</p>
+     * <p>The ID of the hypernode.</p>
      * 
      * <strong>example:</strong>
      * <p>e01-cn-zvp2tgykr08</p>
@@ -41,7 +41,7 @@ public class ListHyperNodesRequest extends TeaModel {
     public String hyperNodeId;
 
     /**
-     * <p>The list of node IDs.</p>
+     * <p>The list of hypernode IDs.</p>
      */
     @NameInMap("HyperNodeIds")
     public java.util.List<String> hyperNodeIds;
@@ -56,13 +56,11 @@ public class ListHyperNodesRequest extends TeaModel {
     public String machineType;
 
     /**
-     * <p>The number of entries per page in a paged query. Maximum value: 100.</p>
+     * <p>The maximum number of entries to return per page for paging in a paged query. Maximum value: 100.</p>
      * <p>Default value:</p>
      * <ul>
-     * <li><p>If this parameter is not specified or is set to a value less than 20, the default value is 20.</p>
-     * </li>
-     * <li><p>If this parameter is set to a value greater than 100, the default value is 100.</p>
-     * </li>
+     * <li>If no Settings are specified or the Settings value is less than 20, the default value is 20.</li>
+     * <li>If the Settings value is greater than 100, the default value is 100.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -72,7 +70,7 @@ public class ListHyperNodesRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token. Set this parameter to the NextToken value returned in the previous API call.</p>
+     * <p>The query token. Set the value to the NextToken value returned from the last API call.</p>
      * 
      * <strong>example:</strong>
      * <p>3a6b93229825ac667104463b56790c91</p>
@@ -90,13 +88,13 @@ public class ListHyperNodesRequest extends TeaModel {
     public String nodeGroupName;
 
     /**
-     * <p>The node status. If this parameter is not specified, all statuses are returned. Valid values: Extending, UnusedNodeStopped, UnusedNodeStopping, Unused, Using, ReleaseLocking, Operating, Cutting, ClusterNodeStopped, UnusedNodeRecovering, ClusterNodeStopping, ClusterNodeRecovering, and Replacing.</p>
+     * <p>The operating states of the nodes. If you do not specify this parameter, all states are queried. Valid values: Extending, UnusedNodeStopped, UnusedNodeStopping, Unused, Using, ReleaseLocking, Operating, Cutting, ClusterNodeStopped, UnusedNodeRecovering, ClusterNodeStopping, ClusterNodeRecovering, and Replacing.</p>
      */
     @NameInMap("OperatingStates")
     public java.util.List<String> operatingStates;
 
     /**
-     * <p>The resource group ID.</p>
+     * <p>The ID of the resource group.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfmwfm33rlt6zi</p>

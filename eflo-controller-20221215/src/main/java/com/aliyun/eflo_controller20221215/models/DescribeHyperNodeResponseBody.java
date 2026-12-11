@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeHyperNodeResponseBody extends TeaModel {
     /**
-     * <p>The cluster ID.</p>
+     * <p>The ID of the cluster.</p>
      * 
      * <strong>example:</strong>
      * <p>i119982311660892626523</p>
@@ -14,7 +14,7 @@ public class DescribeHyperNodeResponseBody extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The cluster name.</p>
+     * <p>The name of the cluster.</p>
      * 
      * <strong>example:</strong>
      * <p>Standard_Cluster</p>
@@ -23,7 +23,7 @@ public class DescribeHyperNodeResponseBody extends TeaModel {
     public String clusterName;
 
     /**
-     * <p>The creation time. The time is in ISO 8601 format. The Z in the example indicates UTC.</p>
+     * <p>The creation time in ISO 8601 format. The Z in the example indicates UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2022-11-30T02:00:00.852Z</p>
@@ -32,7 +32,7 @@ public class DescribeHyperNodeResponseBody extends TeaModel {
     public String createTime;
 
     /**
-     * <p>The expiration time. The time is in ISO 8601 format.</p>
+     * <p>The expiration time in ISO 8601 format.</p>
      * 
      * <strong>example:</strong>
      * <p>2125-06-24T16:52:44.318000</p>
@@ -41,7 +41,7 @@ public class DescribeHyperNodeResponseBody extends TeaModel {
     public String expireTime;
 
     /**
-     * <p>Indicates whether file storage mounting is supported.</p>
+     * <p>Indicates whether file system mounting is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>True</p>
@@ -68,7 +68,7 @@ public class DescribeHyperNodeResponseBody extends TeaModel {
     public String hpnZone;
 
     /**
-     * <p>The hypernode ID.</p>
+     * <p>The ID of the supernode.</p>
      * 
      * <strong>example:</strong>
      * <p>e01-cn-zvp2tgykr08</p>
@@ -86,7 +86,7 @@ public class DescribeHyperNodeResponseBody extends TeaModel {
     public String machineType;
 
     /**
-     * <p>The node group ID.</p>
+     * <p>The ID of the node group.</p>
      * 
      * <strong>example:</strong>
      * <p>ng-ec3c96ff0aa4c60d</p>
@@ -95,7 +95,7 @@ public class DescribeHyperNodeResponseBody extends TeaModel {
     public String nodeGroupId;
 
     /**
-     * <p>The node group name.</p>
+     * <p>The name of the node group.</p>
      * 
      * <strong>example:</strong>
      * <p>lisan-nodegroup</p>
@@ -110,7 +110,7 @@ public class DescribeHyperNodeResponseBody extends TeaModel {
     public java.util.List<DescribeHyperNodeResponseBodyNodes> nodes;
 
     /**
-     * <p>The hypernode status.</p>
+     * <p>The status of the supernode.</p>
      * 
      * <strong>example:</strong>
      * <p>Using</p>
@@ -128,7 +128,7 @@ public class DescribeHyperNodeResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The resource group ID.</p>
+     * <p>The ID of the resource group.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfmxno4vh5****</p>
@@ -137,7 +137,7 @@ public class DescribeHyperNodeResponseBody extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The node status.</p>
+     * <p>The status of the node.</p>
      * 
      * <strong>example:</strong>
      * <p>Operating</p>
@@ -299,10 +299,10 @@ public class DescribeHyperNodeResponseBody extends TeaModel {
 
     public static class DescribeHyperNodeResponseBodyNodesDisks extends TeaModel {
         /**
-         * <p>The packet category. Valid values:</p>
+         * <p>The data packet classification. Valid values:</p>
          * <ul>
-         * <li><strong>DOWNLINK_PACKET</strong>: downlink packet.</li>
-         * <li><strong>UPLINK_PACKET</strong>: uplink packet.</li>
+         * <li><strong>DOWNLINK_PACKET</strong>: downlink packets</li>
+         * <li><strong>UPLINK_PACKET</strong>: uplink packets</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -312,7 +312,7 @@ public class DescribeHyperNodeResponseBody extends TeaModel {
         public String category;
 
         /**
-         * <p>The disk ID.</p>
+         * <p>The ID of the cloud disk.</p>
          * 
          * <strong>example:</strong>
          * <p>d-bp1564bcc2306uui4zpk</p>
@@ -321,10 +321,46 @@ public class DescribeHyperNodeResponseBody extends TeaModel {
         public String diskId;
 
         /**
-         * <p>The performance level (PL) of the cloud disk when an ESSD is created as the system cloud disk. Settings:</p>
+         * <p>Indicates whether the system cloud disk is encrypted. Valid values:</p>
          * <ul>
-         * <li>PL0: A maximum of 10,000 random read/write IOPS per standard SSD.</li>
-         * <li>PL1: A maximum of 50,000 random read/write IOPS per standard SSD.</li>
+         * <li>true: The disk is encrypted.</li>
+         * <li>false: The disk is not encrypted.</li>
+         * </ul>
+         * <p>Default value: false.</p>
+         * <blockquote>
+         * <p>Notice: When you create a cloud disk from an encrypted snapshot by using a shared encrypted image, you must specify the request parameter Encrypted=true for the cloud disk to ensure that the created cloud disk is encrypted by using the recipient&quot;s key.</p>
+         * </blockquote>
+         * <blockquote>
+         * <p>System cloud disk encryption during instance creation is not supported in Hong Kong (China) Zone D and Singapore Zone A.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
+        @NameInMap("Encrypted")
+        public Boolean encrypted;
+
+        /**
+         * <p>The KMS key ID corresponding to the system cloud disk.</p>
+         * <p>If the Encrypted parameter is set to true and the KMSKeyId parameter is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.</p>
+         * <ul>
+         * <li>If the cloud disk is created from an unshared encrypted snapshot, the encryption key used for the snapshot is used by default.</li>
+         * <li>If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.</li>
+         * <li>If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.</li>
+         * <li>In other cases, the service key is used by default.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>67d1dc19-663a-447e-9f0c-7bee2d30c8aa</p>
+         */
+        @NameInMap("KMSKeyId")
+        public String KMSKeyId;
+
+        /**
+         * <p>The performance level of the ESSD when it is used as the system cloud disk. Valid values:</p>
+         * <ul>
+         * <li>PL0: A single disk can deliver up to 10,000 random read/write IOPS.</li>
+         * <li>PL1: A single disk can deliver up to 50,000 random read/write IOPS.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -334,7 +370,7 @@ public class DescribeHyperNodeResponseBody extends TeaModel {
         public String performanceLevel;
 
         /**
-         * <p>The disk size. Unit: GiB.</p>
+         * <p>The size of the cloud disk. Unit: GiB.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -343,10 +379,10 @@ public class DescribeHyperNodeResponseBody extends TeaModel {
         public Integer size;
 
         /**
-         * <p>The disk type. Valid values:</p>
+         * <p>The type of the cloud disk. Valid values:</p>
          * <ul>
-         * <li>system: system cloud disk.</li>
-         * <li>data: data cloud disk.</li>
+         * <li>system: system cloud disk</li>
+         * <li>data: data cloud disk</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -374,6 +410,22 @@ public class DescribeHyperNodeResponseBody extends TeaModel {
         }
         public String getDiskId() {
             return this.diskId;
+        }
+
+        public DescribeHyperNodeResponseBodyNodesDisks setEncrypted(Boolean encrypted) {
+            this.encrypted = encrypted;
+            return this;
+        }
+        public Boolean getEncrypted() {
+            return this.encrypted;
+        }
+
+        public DescribeHyperNodeResponseBodyNodesDisks setKMSKeyId(String KMSKeyId) {
+            this.KMSKeyId = KMSKeyId;
+            return this;
+        }
+        public String getKMSKeyId() {
+            return this.KMSKeyId;
         }
 
         public DescribeHyperNodeResponseBodyNodesDisks setPerformanceLevel(String performanceLevel) {
@@ -404,7 +456,7 @@ public class DescribeHyperNodeResponseBody extends TeaModel {
 
     public static class DescribeHyperNodeResponseBodyNodesNetworks extends TeaModel {
         /**
-         * <p>The bond interface name of the machine.</p>
+         * <p>The name of the network interface.</p>
          * 
          * <strong>example:</strong>
          * <p>bond0</p>
@@ -446,7 +498,7 @@ public class DescribeHyperNodeResponseBody extends TeaModel {
 
     public static class DescribeHyperNodeResponseBodyNodes extends TeaModel {
         /**
-         * <p>The disk information.</p>
+         * <p>The cloud disk information.</p>
          */
         @NameInMap("Disks")
         public java.util.List<DescribeHyperNodeResponseBodyNodesDisks> disks;
@@ -461,7 +513,7 @@ public class DescribeHyperNodeResponseBody extends TeaModel {
         public String hostname;
 
         /**
-         * <p>The image ID.</p>
+         * <p>The ID of the image.</p>
          * 
          * <strong>example:</strong>
          * <p>i190297201669099844192</p>
@@ -470,7 +522,7 @@ public class DescribeHyperNodeResponseBody extends TeaModel {
         public String imageId;
 
         /**
-         * <p>The image name.</p>
+         * <p>The name of the image.</p>
          * 
          * <strong>example:</strong>
          * <p>Alinux3_x86_gu8xf_P_Host_D3_C7E3_550.127_Legacy_N_241230</p>
@@ -485,7 +537,7 @@ public class DescribeHyperNodeResponseBody extends TeaModel {
         public DescribeHyperNodeResponseBodyNodesNetworks networks;
 
         /**
-         * <p>The node ID.</p>
+         * <p>The ID of the node.</p>
          * 
          * <strong>example:</strong>
          * <p>e01-cn-zvp2tgykr0b</p>
@@ -494,7 +546,7 @@ public class DescribeHyperNodeResponseBody extends TeaModel {
         public String nodeId;
 
         /**
-         * <p>The node status.</p>
+         * <p>The status of the node.</p>
          * 
          * <strong>example:</strong>
          * <p>Using</p>

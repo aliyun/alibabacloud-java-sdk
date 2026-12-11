@@ -23,10 +23,10 @@ public class ReportNodeStatusResponseBody extends TeaModel {
     public String errorMessage;
 
     /**
-     * <p>The fault report ID.</p>
+     * <p>The fault report ID. When multiple nodes are reported at a time, multiple fault report IDs are returned and separated by commas. The order of the IDs is consistent with the order of the nodes in the request.</p>
      * 
      * <strong>example:</strong>
-     * <p>156837191934</p>
+     * <p>156837191934,156837191935</p>
      */
     @NameInMap("ReportId")
     public String reportId;

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ChangeNodeGroupShrinkRequest extends TeaModel {
     /**
-     * <p>Specifies whether to skip failed nodes. Default value: False.</p>
+     * <p>Specifies whether to skip failed nodes. Default value: false.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>

@@ -8,6 +8,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "eflo-controller";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "regional";
         this.checkConfig(config);
         this._endpoint = this.getEndpoint("eflo-controller", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -28,7 +31,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Approves an O\\\&amp;M operation.</p>
+     * <p>Approves an O&amp;M operation.</p>
      * 
      * @param request ApproveOperationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -64,7 +67,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Approves an O\\\&amp;M operation.</p>
+     * <p>Approves an O&amp;M operation.</p>
      * 
      * @param request ApproveOperationRequest
      * @return ApproveOperationResponse
@@ -76,7 +79,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates a session, returns the frontend endpoint, and starts an epoch task to track the session status.</p>
+     * <p>Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.</p>
      * 
      * <b>summary</b> : 
      * <p>Modifies the node group of nodes.</p>
@@ -127,7 +130,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates a session, returns the frontend endpoint, and starts an epoch task to track the session status.</p>
+     * <p>Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.</p>
      * 
      * <b>summary</b> : 
      * <p>Modifies the node group of nodes.</p>
@@ -309,7 +312,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Closes a remote session.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a Lingjun AI Computing Service cluster.</p>
+     * <p>Creates a Lingjun cluster.</p>
      * 
      * @param tmpReq CreateClusterRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -408,7 +411,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Closes a remote session.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a Lingjun AI Computing Service cluster.</p>
+     * <p>Creates a Lingjun cluster.</p>
      * 
      * @param request CreateClusterRequest
      * @return CreateClusterResponse
@@ -640,7 +643,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The API creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.</p>
+     * <p>Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a Web Terminal session.</p>
@@ -683,7 +686,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The API creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.</p>
+     * <p>Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a Web Terminal session.</p>
@@ -1044,7 +1047,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the results of a diagnostic task.</p>
+     * <p>Queries diagnostic task results.</p>
      * 
      * @param request DescribeDiagnosticResultRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1076,7 +1079,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the results of a diagnostic task.</p>
+     * <p>Queries diagnostic task results.</p>
      * 
      * @param request DescribeDiagnosticResultRequest
      * @return DescribeDiagnosticResultResponse
@@ -1088,10 +1091,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the details of a fault report. After you call ReportNodeStatus to submit a fault report, you can obtain the report ID from the ReportId response parameter. You can also call ListFaultReports to query existing fault reports and obtain the ReportId.</p>
+     * <p>Queries the details of a fault report. After you call ReportNodeStatus to report a fault, you can obtain the fault report ID from the ReportId response parameter. You can also call ListFaultReports to query existing fault reports and obtain the ReportId.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of a fault report after a user submits one.</p>
+     * <p>Queries the details of a fault report.</p>
      * 
      * @param request DescribeFaultReportRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1123,10 +1126,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the details of a fault report. After you call ReportNodeStatus to submit a fault report, you can obtain the report ID from the ReportId response parameter. You can also call ListFaultReports to query existing fault reports and obtain the ReportId.</p>
+     * <p>Queries the details of a fault report. After you call ReportNodeStatus to report a fault, you can obtain the fault report ID from the ReportId response parameter. You can also call ListFaultReports to query existing fault reports and obtain the ReportId.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of a fault report after a user submits one.</p>
+     * <p>Queries the details of a fault report.</p>
      * 
      * @param request DescribeFaultReportRequest
      * @return DescribeFaultReportResponse
@@ -1138,10 +1141,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the details of a hypernode.</p>
+     * <p>Queries the details of a supernode.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of a hypernode.</p>
+     * <p>Queries the details of a supernode.</p>
      * 
      * @param request DescribeHyperNodeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1173,10 +1176,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the details of a hypernode.</p>
+     * <p>Queries the details of a supernode.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of a hypernode.</p>
+     * <p>Queries the details of a supernode.</p>
      * 
      * @param request DescribeHyperNodeRequest
      * @return DescribeHyperNodeResponse
@@ -1288,10 +1291,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the details of a supernode.</p>
+     * <p>Queries the details of a super node.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of nodes.</p>
+     * <p>Queries the list of nodes.</p>
      * 
      * @param request DescribeNodeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1323,10 +1326,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the details of a supernode.</p>
+     * <p>Queries the details of a super node.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of nodes.</p>
+     * <p>Queries the list of nodes.</p>
      * 
      * @param request DescribeNodeRequest
      * @return DescribeNodeResponse
@@ -1510,7 +1513,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of regions.</p>
+     * <p>Queries the list of region information.</p>
      * 
      * @param request DescribeRegionsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1542,7 +1545,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of regions.</p>
+     * <p>Queries the list of region information.</p>
      * 
      * @param request DescribeRegionsRequest
      * @return DescribeRegionsResponse
@@ -1690,7 +1693,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of zones.</p>
+     * <p>Queries the list of zones.</p>
      * 
      * @param request DescribeZonesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1722,7 +1725,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of zones.</p>
+     * <p>Queries the list of zones.</p>
      * 
      * @param request DescribeZonesRequest
      * @return DescribeZonesResponse
@@ -1818,7 +1821,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the host group list under a cluster and the host list under each group.</p>
+     * <p>Queries the node groups in a cluster and the hypernodes in each group.</p>
      * 
      * @param request ListClusterHyperNodesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1872,7 +1875,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the host group list under a cluster and the host list under each group.</p>
+     * <p>Queries the node groups in a cluster and the hypernodes in each group.</p>
      * 
      * @param request ListClusterHyperNodesRequest
      * @return ListClusterHyperNodesResponse
@@ -2012,7 +2015,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of diagnostic tasks.</p>
+     * <p>Lists diagnostic tasks.</p>
      * 
      * @param request ListDiagnosticResultsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2056,7 +2059,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of diagnostic tasks.</p>
+     * <p>Lists diagnostic tasks.</p>
      * 
      * @param request ListDiagnosticResultsRequest
      * @return ListDiagnosticResultsResponse
@@ -2071,7 +2074,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the list of historical fault reports.</p>
+     * <p>Queries historical fault reports.</p>
      * 
      * @param tmpReq ListFaultReportsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2124,7 +2127,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the list of historical fault reports.</p>
+     * <p>Queries historical fault reports.</p>
      * 
      * @param request ListFaultReportsRequest
      * @return ListFaultReportsResponse
@@ -2274,10 +2277,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the details of hyper nodes.</p>
+     * <p>Queries the details of hypernodes.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of machines.</p>
+     * <p>Queries a list of hypernodes.</p>
      * 
      * @param tmpReq ListHyperNodesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2369,10 +2372,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the details of hyper nodes.</p>
+     * <p>Queries the details of hypernodes.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of machines.</p>
+     * <p>Queries a list of hypernodes.</p>
      * 
      * @param request ListHyperNodesRequest
      * @return ListHyperNodesResponse
@@ -2530,7 +2533,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of network tests.</p>
+     * <p>Lists network tests.</p>
      * 
      * @param request ListNetTestResultsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2574,7 +2577,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of network tests.</p>
+     * <p>Lists network tests.</p>
      * 
      * @param request ListNetTestResultsRequest
      * @return ListNetTestResultsResponse
@@ -2726,7 +2729,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries node group information in a cluster.</p>
+     * <p>Queries the node group information in a cluster.</p>
      * 
      * @param request ListNodeGroupsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2770,7 +2773,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries node group information in a cluster.</p>
+     * <p>Queries the node group information in a cluster.</p>
      * 
      * @param request ListNodeGroupsRequest
      * @return ListNodeGroupsResponse
@@ -3017,7 +3020,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Restarts nodes.</p>
+     * <p>Restarts or starts a machine.</p>
      * 
      * @param tmpReq RebootNodesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3063,7 +3066,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Restarts nodes.</p>
+     * <p>Restarts or starts a machine.</p>
      * 
      * @param request RebootNodesRequest
      * @return RebootNodesResponse
@@ -3213,10 +3216,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.</p>
+     * <ol>
+     * <li>Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.</li>
+     * <li>When multiple nodes are reported at a time, the entire batch is processed within the same transaction. If any node fails the validation, the entire batch fails. Partial acceptance or partial failure does not occur.</li>
+     * </ol>
      * 
      * <b>summary</b> : 
-     * <p>Reports a fault for an abnormal node.</p>
+     * <p>Reports faults for abnormal nodes.</p>
      * 
      * @param request ReportNodeStatusRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3256,10 +3262,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.</p>
+     * <ol>
+     * <li>Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.</li>
+     * <li>When multiple nodes are reported at a time, the entire batch is processed within the same transaction. If any node fails the validation, the entire batch fails. Partial acceptance or partial failure does not occur.</li>
+     * </ol>
      * 
      * <b>summary</b> : 
-     * <p>Reports a fault for an abnormal node.</p>
+     * <p>Reports faults for abnormal nodes.</p>
      * 
      * @param request ReportNodeStatusRequest
      * @return ReportNodeStatusResponse
@@ -3271,10 +3280,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates a session, returns a frontend endpoint, and starts a periodic task to track the session status.</p>
+     * <p>Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.</p>
      * 
      * <b>summary</b> : 
-     * <p>Reports issues with abnormal nodes.</p>
+     * <p>Reports node exceptions.</p>
      * 
      * @param tmpReq ReportNodesStatusRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3332,10 +3341,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates a session, returns a frontend endpoint, and starts a periodic task to track the session status.</p>
+     * <p>Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.</p>
      * 
      * <b>summary</b> : 
-     * <p>Reports issues with abnormal nodes.</p>
+     * <p>Reports node exceptions.</p>
      * 
      * @param request ReportNodesStatusRequest
      * @return ReportNodesStatusResponse
@@ -3347,7 +3356,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Runs a Shell script on one or more Lingjun nodes.</p>
+     * <p>Executes a shell script on one or more Lingjun nodes.</p>
      * 
      * @param tmpReq RunCommandRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3449,7 +3458,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Runs a Shell script on one or more Lingjun nodes.</p>
+     * <p>Executes a shell script on one or more Lingjun nodes.</p>
      * 
      * @param request RunCommandRequest
      * @return RunCommandResponse
@@ -3461,7 +3470,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Sends a file to one or more Lingjun nodes.</p>
+     * <p>Delivers a remote file to one or more Lingjun nodes.</p>
      * 
      * @param tmpReq SendFileRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3539,7 +3548,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Sends a file to one or more Lingjun nodes.</p>
+     * <p>Delivers a remote file to one or more Lingjun nodes.</p>
      * 
      * @param request SendFileRequest
      * @return SendFileResponse
@@ -3551,7 +3560,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Scales in a CC cluster.</p>
+     * <p>Scales in a Lingjun cluster.</p>
      * 
      * @param tmpReq ShrinkClusterRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3597,7 +3606,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Scales in a CC cluster.</p>
+     * <p>Scales in a Lingjun cluster.</p>
      * 
      * @param request ShrinkClusterRequest
      * @return ShrinkClusterResponse

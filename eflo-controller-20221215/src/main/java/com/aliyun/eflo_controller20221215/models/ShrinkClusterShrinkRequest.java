@@ -14,7 +14,7 @@ public class ShrinkClusterShrinkRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>Specifies whether to skip failed nodes. The default value is False.</p>
+     * <p>Specifies whether to skip failed nodes. Default value: false.</p>
      * 
      * <strong>example:</strong>
      * <p>False</p>
@@ -23,7 +23,7 @@ public class ShrinkClusterShrinkRequest extends TeaModel {
     public Boolean ignoreFailedNodeTasks;
 
     /**
-     * <p>The information about the node groups.</p>
+     * <p>The node group information. Note: This parameter is actually required. If it is not provided, the API returns a 400 InvalidParameter error (NodeGroups field required).</p>
      */
     @NameInMap("NodeGroups")
     public String nodeGroupsShrink;

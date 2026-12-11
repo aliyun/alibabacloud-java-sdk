@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListNodeGroupsResponseBody extends TeaModel {
     /**
-     * <p>The cluster group information.</p>
+     * <p>The node group information of the cluster.</p>
      */
     @NameInMap("Groups")
     public java.util.List<ListNodeGroupsResponseBodyGroups> groups;
 
     /**
-     * <p>The NextToken for the next page. Include this return value when requesting the next page.</p>
+     * <p>The pagination token for the next page. Include this value in the request to retrieve the next page.</p>
      * 
      * <strong>example:</strong>
      * <p>563d42ae0b17572449ec8c97f7f66069</p>
@@ -59,7 +59,7 @@ public class ListNodeGroupsResponseBody extends TeaModel {
 
     public static class ListNodeGroupsResponseBodyGroups extends TeaModel {
         /**
-         * <p>The cluster ID.</p>
+         * <p>The ID of the cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>i113952461729854708648</p>
@@ -68,7 +68,7 @@ public class ListNodeGroupsResponseBody extends TeaModel {
         public String clusterId;
 
         /**
-         * <p>The cluster name.</p>
+         * <p>The name of the cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>wzq-exclusivelite-71</p>
@@ -77,7 +77,7 @@ public class ListNodeGroupsResponseBody extends TeaModel {
         public String clusterName;
 
         /**
-         * <p>The creation time. The time is in ISO 8601 format.</p>
+         * <p>The creation time in ISO 8601 format.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-02-27T13:16:31.599</p>
@@ -104,7 +104,7 @@ public class ListNodeGroupsResponseBody extends TeaModel {
         public Boolean fileSystemMountEnabled;
 
         /**
-         * <p>The group ID.</p>
+         * <p>The ID of the group.</p>
          * 
          * <strong>example:</strong>
          * <p>238276221</p>
@@ -113,7 +113,7 @@ public class ListNodeGroupsResponseBody extends TeaModel {
         public String groupId;
 
         /**
-         * <p>The group name.</p>
+         * <p>The name of the group.</p>
          * 
          * <strong>example:</strong>
          * <p>backend-group</p>
@@ -122,7 +122,7 @@ public class ListNodeGroupsResponseBody extends TeaModel {
         public String groupName;
 
         /**
-         * <p>The image ID.</p>
+         * <p>The ID of the image.</p>
          * 
          * <strong>example:</strong>
          * <p>i194015071707321240258</p>
@@ -131,7 +131,7 @@ public class ListNodeGroupsResponseBody extends TeaModel {
         public String imageId;
 
         /**
-         * <p>The image name.</p>
+         * <p>The name of the image.</p>
          * 
          * <strong>example:</strong>
          * <p>CentOS_7.9_x86_64_FULL_20221110</p>
@@ -140,7 +140,7 @@ public class ListNodeGroupsResponseBody extends TeaModel {
         public String imageName;
 
         /**
-         * <p>The machine type.</p>
+         * <p>The instance type.</p>
          * 
          * <strong>example:</strong>
          * <p>efg1.nvga1n</p>
@@ -158,7 +158,7 @@ public class ListNodeGroupsResponseBody extends TeaModel {
         public Long nodeCount;
 
         /**
-         * <p>The update time. The time is in ISO 8601 format.</p>
+         * <p>The update time in ISO 8601 format.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-09-22T00:03:05.114</p>
@@ -167,7 +167,7 @@ public class ListNodeGroupsResponseBody extends TeaModel {
         public String updateTime;
 
         /**
-         * <p>Indicates whether GPU virtualization splitting is supported.</p>
+         * <p>Indicates whether vGPU splitting is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>

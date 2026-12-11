@@ -25,7 +25,7 @@ public class CreateNodeGroupRequest extends TeaModel {
      * <p>The node information.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;NodeUnitId\&quot;:\&quot;3c2999a8-2b95-4409-93c5-ad3985fc5c9f\&quot;,\&quot;ResourceGroupId\&quot;:\&quot;\&quot;,\&quot;MaxNodes\&quot;:0,\&quot;NodeUnitName\&quot;:\&quot;asi_cn-serverless-sale_e01-lingjun-psale\&quot;}</p>
+     * <p>{&quot;NodeUnitId&quot;:&quot;3c2999a8-2b95-4409-93c5-ad3985fc5c9f&quot;,&quot;ResourceGroupId&quot;:&quot;&quot;,&quot;MaxNodes&quot;:0,&quot;NodeUnitName&quot;:&quot;asi_cn-serverless-sale_e01-lingjun-psale&quot;}</p>
      */
     @NameInMap("NodeUnit")
     public java.util.Map<String, ?> nodeUnit;
@@ -63,7 +63,7 @@ public class CreateNodeGroupRequest extends TeaModel {
         /**
          * <p>The cloud disk type. Valid values:</p>
          * <ul>
-         * <li>cloud_essd: Enterprise SSD (ESSD) cloud disk.</li>
+         * <li>cloud_essd: ESSD.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -73,10 +73,46 @@ public class CreateNodeGroupRequest extends TeaModel {
         public String category;
 
         /**
-         * <p>The performance level (PL) of the ESSD cloud disk used as the system disk. Valid values:</p>
+         * <p>Specifies whether to encrypt the system cloud disk. Valid values:</p>
          * <ul>
-         * <li>PL0: a maximum of 10,000 random read/write IOPS per cloud disk.</li>
-         * <li>PL1: a maximum of 50,000 random read/write IOPS per cloud disk.</li>
+         * <li>true: Encrypts the system cloud disk.</li>
+         * <li>false: Does not encrypt the system cloud disk.</li>
+         * </ul>
+         * <p>Default value: false.</p>
+         * <blockquote>
+         * <p>Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must set the Encrypted request parameter to true for the cloud disk to ensure that the created cloud disk uses the key of the account that receives the shared image.</p>
+         * </blockquote>
+         * <blockquote>
+         * <p>System cloud disk encryption during instance creation is not supported in Hong Kong (China) Zone D and Singapore Zone A.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
+        @NameInMap("Encrypted")
+        public Boolean encrypted;
+
+        /**
+         * <p>The KMS key ID corresponding to the system cloud disk.</p>
+         * <p>If Encrypted is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.</p>
+         * <ul>
+         * <li>If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used for the snapshot is used by default.</li>
+         * <li>If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.</li>
+         * <li>If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.</li>
+         * <li>In other cases, the service key is used by default.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>2ae0a815-a877-4bce-b5ec-4becb8ab4d89</p>
+         */
+        @NameInMap("KMSKeyId")
+        public String KMSKeyId;
+
+        /**
+         * <p>The performance level of the ESSD when used as the system cloud disk. Valid values:</p>
+         * <ul>
+         * <li>PL0: Up to 10,000 random read/write IOPS per disk.</li>
+         * <li>PL1: Up to 50,000 random read/write IOPS per disk.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -86,7 +122,7 @@ public class CreateNodeGroupRequest extends TeaModel {
         public String performanceLevel;
 
         /**
-         * <p>The disk size. Unit: GB.</p>
+         * <p>The size of the system cloud disk. Unit: GB.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -105,6 +141,22 @@ public class CreateNodeGroupRequest extends TeaModel {
         }
         public String getCategory() {
             return this.category;
+        }
+
+        public CreateNodeGroupRequestNodeGroupSystemDisk setEncrypted(Boolean encrypted) {
+            this.encrypted = encrypted;
+            return this;
+        }
+        public Boolean getEncrypted() {
+            return this.encrypted;
+        }
+
+        public CreateNodeGroupRequestNodeGroupSystemDisk setKMSKeyId(String KMSKeyId) {
+            this.KMSKeyId = KMSKeyId;
+            return this;
+        }
+        public String getKMSKeyId() {
+            return this.KMSKeyId;
         }
 
         public CreateNodeGroupRequestNodeGroupSystemDisk setPerformanceLevel(String performanceLevel) {
@@ -156,7 +208,7 @@ public class CreateNodeGroupRequest extends TeaModel {
         public String imageId;
 
         /**
-         * <p>The key pair name.</p>
+         * <p>The name of the key pair. You must specify at least one of LoginPassword and KeyPairName. If neither is specified, the API returns InvalidParameter.</p>
          * 
          * <strong>example:</strong>
          * <p>test-keypair</p>
@@ -165,7 +217,7 @@ public class CreateNodeGroupRequest extends TeaModel {
         public String keyPairName;
 
         /**
-         * <p>The logon password.</p>
+         * <p>The logon password. You must specify at least one of LoginPassword and KeyPairName. If neither is specified, the API returns InvalidParameter.</p>
          * 
          * <strong>example:</strong>
          * <p>test-LoginPassword</p>
@@ -174,7 +226,7 @@ public class CreateNodeGroupRequest extends TeaModel {
         public String loginPassword;
 
         /**
-         * <p>The machine type.</p>
+         * <p>The instance type.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -184,16 +236,16 @@ public class CreateNodeGroupRequest extends TeaModel {
         public String machineType;
 
         /**
-         * <p>The node group description.</p>
+         * <p>The description of the node group.</p>
          * 
          * <strong>example:</strong>
-         * <p>节点分组描述</p>
+         * <p>Node group description</p>
          */
         @NameInMap("NodeGroupDescription")
         public String nodeGroupDescription;
 
         /**
-         * <p>The node group name.</p>
+         * <p>The name of the node group.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -203,10 +255,7 @@ public class CreateNodeGroupRequest extends TeaModel {
         public String nodeGroupName;
 
         /**
-         * <p>The RAM role name of the node. You can call the RAM API ListRoles to query the RAM roles you have created. The trusted entity of the role must be set to Lingjun AI Computing Service.</p>
-         * <blockquote>
-         * <p>Note: Clearing an existing role is not currently supported.</p>
-         * </blockquote>
+         * <p>The name of the RAM role for the node. You can call the ListRoles operation of RAM to query the RAM roles that you have created. The trusted entity of the specified role must be Lingjun AI Computing Service. Note: You cannot clear an existing role.</p>
          * 
          * <strong>example:</strong>
          * <p>xianwen-test-ram-role</p>
@@ -215,13 +264,13 @@ public class CreateNodeGroupRequest extends TeaModel {
         public String ramRoleName;
 
         /**
-         * <p>The system disk configuration of the node.</p>
+         * <p>The system cloud disk configuration of the node.</p>
          */
         @NameInMap("SystemDisk")
         public CreateNodeGroupRequestNodeGroupSystemDisk systemDisk;
 
         /**
-         * <p>A custom executable shell script that must be Base64-encoded. The maximum size of the raw data is 16 KB.</p>
+         * <p>The custom executable shell script. The script must be Base64-encoded. The maximum size of the raw data is 16 KB.</p>
          * 
          * <strong>example:</strong>
          * <p>ZWNobyBoZWxsbyBlY3Mh</p>
@@ -230,7 +279,7 @@ public class CreateNodeGroupRequest extends TeaModel {
         public String userData;
 
         /**
-         * <p>Specifies whether GPU virtualization splitting is enabled.</p>
+         * <p>Specifies whether to enable vGPU splitting.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>

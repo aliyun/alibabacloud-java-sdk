@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeNodeGroupRequest extends TeaModel {
     /**
-     * <p>The node group ID.</p>
+     * <p>The ID of the node group.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

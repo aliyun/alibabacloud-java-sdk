@@ -23,19 +23,19 @@ public class CreateNetTestTaskShrinkRequest extends TeaModel {
     public String clusterName;
 
     /**
-     * <p>Specify this parameter if NetTestType is set to CommTest.</p>
+     * <p>The communication test configurations. This field is required when the network test type is communication library testing.</p>
      */
     @NameInMap("CommTest")
     public String commTestShrink;
 
     /**
-     * <p>Specify this parameter if NetTestType is set to DelayTest.</p>
+     * <p>The delay test configurations. This field is required when the network test type is latency testing.</p>
      */
     @NameInMap("DelayTest")
     public String delayTestShrink;
 
     /**
-     * <p>The type of network test. Valid values: DelayTest, TrafficTest, and CommTest.</p>
+     * <p>The network test type. Examples: DelayTest for latency testing, TrafficTest for traffic testing, and CommTest for communication library testing.</p>
      * 
      * <strong>example:</strong>
      * <p>DelayTest</p>
@@ -44,7 +44,7 @@ public class CreateNetTestTaskShrinkRequest extends TeaModel {
     public String netTestType;
 
     /**
-     * <p>The network mode.</p>
+     * <p>The network mode. This parameter is required. If you do not specify this parameter, the API returns a 400 error and prompts that the field is missing (NetworkMode field required).</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -53,7 +53,7 @@ public class CreateNetTestTaskShrinkRequest extends TeaModel {
     public String networkMode;
 
     /**
-     * <p>The test port number.</p>
+     * <p>The test port number. This parameter is required. If you do not specify this parameter, the API returns a 400 error and prompts that the field is missing (Port field required).</p>
      * 
      * <strong>example:</strong>
      * <p>23604</p>
@@ -62,7 +62,7 @@ public class CreateNetTestTaskShrinkRequest extends TeaModel {
     public String port;
 
     /**
-     * <p>This field is empty if TrafficModel is set to Fullmesh.</p>
+     * <p>The traffic test configurations. If the traffic model TrafficModel is Fullmesh, leave this field empty.</p>
      */
     @NameInMap("TrafficTest")
     public String trafficTestShrink;

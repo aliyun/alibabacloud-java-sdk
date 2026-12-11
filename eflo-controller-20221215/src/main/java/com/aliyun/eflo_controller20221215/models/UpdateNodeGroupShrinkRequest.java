@@ -14,7 +14,7 @@ public class UpdateNodeGroupShrinkRequest extends TeaModel {
     public Boolean fileSystemMountEnabled;
 
     /**
-     * <p>The default image ID of the node group. If you do not specify this parameter, the image ID remains unchanged.</p>
+     * <p>The ID of the default image for the node group. If you do not specify this parameter, the image remains unchanged.</p>
      * 
      * <strong>example:</strong>
      * <p>i1232142432432</p>
@@ -59,7 +59,8 @@ public class UpdateNodeGroupShrinkRequest extends TeaModel {
     public String nodeGroupId;
 
     /**
-     * <p>The name of the RAM role for the node. You can call the ListRoles API operation of RAM to query the RAM roles that you have created. The trusted entity of the role must be Lingjun AI Computing Service. <warning>Submitting an empty string &quot;&quot; clears the RAM role of the node group.</warning></p>
+     * <p>The name of the RAM role for the node. You can call the ListRoles operation of Resource Access Management (RAM) to query the RAM roles that you have created. The trusted entity of the specified role must be Lingjun AI Computing Service.
+     * <warning>Submitting an empty string &quot;&quot; clears the RAM role of the node group.</warning></p>
      * 
      * <strong>example:</strong>
      * <p>xianwen-test-ram-role</p>
@@ -68,13 +69,13 @@ public class UpdateNodeGroupShrinkRequest extends TeaModel {
     public String ramRoleName;
 
     /**
-     * <p>The system cloud disk configuration.</p>
+     * <p>The configuration of the system cloud disk.</p>
      */
     @NameInMap("SystemDisk")
     public String systemDiskShrink;
 
     /**
-     * <p>The custom executable shell script. It must be Base64-encoded, and the maximum size of the raw data is 16 KB.</p>
+     * <p>The custom executable shell script. The script must be Base64-encoded. The maximum size of the raw data is 16 KB.</p>
      * 
      * <strong>example:</strong>
      * <p>ZWNobyBoZWxsbyBlY3Mh</p>

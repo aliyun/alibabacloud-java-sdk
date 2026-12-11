@@ -14,7 +14,7 @@ public class ReimageNodesRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>Specifies whether to skip failed nodes. Default value: False.</p>
+     * <p>Specifies whether to skip failed nodes. Default value: false.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -23,7 +23,7 @@ public class ReimageNodesRequest extends TeaModel {
     public Boolean ignoreFailedNodeTasks;
 
     /**
-     * <p>The list of nodes.</p>
+     * <p>The list of nodes. The node IDs must belong to created Lingjun nodes. You can obtain the node IDs by calling the ListClusterNodes or ListFreeNodes operation.</p>
      */
     @NameInMap("Nodes")
     public java.util.List<ReimageNodesRequestNodes> nodes;
@@ -74,6 +74,117 @@ public class ReimageNodesRequest extends TeaModel {
         return this.userData;
     }
 
+    public static class ReimageNodesRequestNodesSystemDisk extends TeaModel {
+        /**
+         * <p>The disk category.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cloud_essd</p>
+         */
+        @NameInMap("Category")
+        public String category;
+
+        /**
+         * <p>Specifies whether to encrypt the system cloud disk. Valid values:</p>
+         * <ul>
+         * <li>true: Encrypts the system cloud disk.</li>
+         * <li>false: Does not encrypt the system cloud disk.</li>
+         * </ul>
+         * <p>Default value: false.</p>
+         * <blockquote>
+         * <p>Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk. This ensures that the created cloud disk is encrypted by using the key of the shared image recipient.</p>
+         * </blockquote>
+         * <blockquote>
+         * <p>System cloud disk encryption during instance creation is not supported in Hong Kong (China) zone D and Singapore zone A.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
+        @NameInMap("Encrypted")
+        public Boolean encrypted;
+
+        /**
+         * <p>The KMS key ID of the system cloud disk.</p>
+         * <p>If Encrypted is set to true but KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.</p>
+         * <ul>
+         * <li>If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used for the snapshot is used by default.</li>
+         * <li>If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.</li>
+         * <li>If the cloud disk is created in a region where account-level default encryption for block storage is enabled, the specified account-level key is used by default.</li>
+         * <li>In other cases, the service key is used by default.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>5b21a1c4-e2e8-43b2-a982-720fa9e6b9d7</p>
+         */
+        @NameInMap("KMSKeyId")
+        public String KMSKeyId;
+
+        /**
+         * <p>The performance level.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PL0</p>
+         */
+        @NameInMap("PerformanceLevel")
+        public String performanceLevel;
+
+        /**
+         * <p>The size of the cloud disk.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>100</p>
+         */
+        @NameInMap("Size")
+        public Long size;
+
+        public static ReimageNodesRequestNodesSystemDisk build(java.util.Map<String, ?> map) throws Exception {
+            ReimageNodesRequestNodesSystemDisk self = new ReimageNodesRequestNodesSystemDisk();
+            return TeaModel.build(map, self);
+        }
+
+        public ReimageNodesRequestNodesSystemDisk setCategory(String category) {
+            this.category = category;
+            return this;
+        }
+        public String getCategory() {
+            return this.category;
+        }
+
+        public ReimageNodesRequestNodesSystemDisk setEncrypted(Boolean encrypted) {
+            this.encrypted = encrypted;
+            return this;
+        }
+        public Boolean getEncrypted() {
+            return this.encrypted;
+        }
+
+        public ReimageNodesRequestNodesSystemDisk setKMSKeyId(String KMSKeyId) {
+            this.KMSKeyId = KMSKeyId;
+            return this;
+        }
+        public String getKMSKeyId() {
+            return this.KMSKeyId;
+        }
+
+        public ReimageNodesRequestNodesSystemDisk setPerformanceLevel(String performanceLevel) {
+            this.performanceLevel = performanceLevel;
+            return this;
+        }
+        public String getPerformanceLevel() {
+            return this.performanceLevel;
+        }
+
+        public ReimageNodesRequestNodesSystemDisk setSize(Long size) {
+            this.size = size;
+            return this;
+        }
+        public Long getSize() {
+            return this.size;
+        }
+
+    }
+
     public static class ReimageNodesRequestNodes extends TeaModel {
         /**
          * <p>The hostname.</p>
@@ -97,7 +208,7 @@ public class ReimageNodesRequest extends TeaModel {
          * <p>The logon password.</p>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p>Demo****123!</p>
          */
         @NameInMap("LoginPassword")
         public String loginPassword;
@@ -110,6 +221,12 @@ public class ReimageNodesRequest extends TeaModel {
          */
         @NameInMap("NodeId")
         public String nodeId;
+
+        /**
+         * <p>The system cloud disk configuration.</p>
+         */
+        @NameInMap("SystemDisk")
+        public ReimageNodesRequestNodesSystemDisk systemDisk;
 
         public static ReimageNodesRequestNodes build(java.util.Map<String, ?> map) throws Exception {
             ReimageNodesRequestNodes self = new ReimageNodesRequestNodes();
@@ -146,6 +263,14 @@ public class ReimageNodesRequest extends TeaModel {
         }
         public String getNodeId() {
             return this.nodeId;
+        }
+
+        public ReimageNodesRequestNodes setSystemDisk(ReimageNodesRequestNodesSystemDisk systemDisk) {
+            this.systemDisk = systemDisk;
+            return this;
+        }
+        public ReimageNodesRequestNodesSystemDisk getSystemDisk() {
+            return this.systemDisk;
         }
 
     }

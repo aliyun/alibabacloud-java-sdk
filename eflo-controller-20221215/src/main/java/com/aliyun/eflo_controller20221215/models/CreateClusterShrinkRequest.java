@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class CreateClusterShrinkRequest extends TeaModel {
     /**
-     * <p>The cluster description.</p>
+     * <p>The description of the cluster.</p>
      * 
      * <strong>example:</strong>
-     * <p>标准集群测试</p>
+     * <p>Standard cluster test</p>
      */
     @NameInMap("ClusterDescription")
     public String clusterDescription;
 
     /**
-     * <p>The cluster name.</p>
+     * <p>The name of the cluster.</p>
      * 
      * <strong>example:</strong>
      * <p>Standard_Cluster</p>
@@ -23,7 +23,7 @@ public class CreateClusterShrinkRequest extends TeaModel {
     public String clusterName;
 
     /**
-     * <p>The cluster type.</p>
+     * <p>The type of the cluster.</p>
      * 
      * <strong>example:</strong>
      * <p>Lite</p>
@@ -47,7 +47,7 @@ public class CreateClusterShrinkRequest extends TeaModel {
     public String hpnZone;
 
     /**
-     * <p>Specifies whether to skip failed nodes. Default value: False.</p>
+     * <p>Specifies whether to skip failed nodes. Default value: false.</p>
      * 
      * <strong>example:</strong>
      * <p>False</p>
@@ -68,7 +68,7 @@ public class CreateClusterShrinkRequest extends TeaModel {
     public String nimizVSwitchesShrink;
 
     /**
-     * <p>The list of node groups.</p>
+     * <p>The list of node groups. This parameter is actually required. If it is not provided, the API returns InvalidParameter (NodeGroups field required).</p>
      */
     @NameInMap("NodeGroups")
     public String nodeGroupsShrink;

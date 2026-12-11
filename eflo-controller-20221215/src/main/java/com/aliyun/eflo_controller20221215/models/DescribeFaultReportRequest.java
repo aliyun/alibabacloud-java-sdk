@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeFaultReportRequest extends TeaModel {
     /**
-     * <p>The report ID.</p>
+     * <p>The ID of the fault report.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

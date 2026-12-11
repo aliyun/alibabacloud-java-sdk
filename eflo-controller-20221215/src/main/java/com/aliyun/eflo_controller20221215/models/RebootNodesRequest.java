@@ -14,7 +14,7 @@ public class RebootNodesRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>Specifies whether to allow skipping failed nodes. Default value: False.</p>
+     * <p>Specifies whether to skip failed nodes. Default value: false.</p>
      * 
      * <strong>example:</strong>
      * <p>False</p>
@@ -23,7 +23,7 @@ public class RebootNodesRequest extends TeaModel {
     public Boolean ignoreFailedNodeTasks;
 
     /**
-     * <p>The nodes.</p>
+     * <p>The list of nodes.</p>
      */
     @NameInMap("Nodes")
     public java.util.List<String> nodes;

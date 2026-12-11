@@ -14,7 +14,7 @@ public class ListFaultReportsResponseBody extends TeaModel {
     public String accessDeniedDetail;
 
     /**
-     * <p>The pagination token.</p>
+     * <p>The NextToken pagination parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>DA4F08D</p>
@@ -23,13 +23,13 @@ public class ListFaultReportsResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The fault report details.</p>
+     * <p>The report details.</p>
      */
     @NameInMap("Reports")
     public java.util.List<ListFaultReportsResponseBodyReports> reports;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>DA4F08D4-DA54-5407-84B9-108C71D75B17</p>
@@ -76,7 +76,7 @@ public class ListFaultReportsResponseBody extends TeaModel {
 
     public static class ListFaultReportsResponseBodyReports extends TeaModel {
         /**
-         * <p>The time when the fault report was created. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The time when the fault report was created. The format is YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-11-07 17:41:33</p>
@@ -94,7 +94,16 @@ public class ListFaultReportsResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The diagnosis type.</p>
+         * <p>The fault type in the diagnosis result. The value is in Chinese for the China site and in English for the international site.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>主板故障</p>
+         */
+        @NameInMap("DiagnosisResult")
+        public String diagnosisResult;
+
+        /**
+         * <p>The type of diagnosis.</p>
          * 
          * <strong>example:</strong>
          * <p>QUICK</p>
@@ -103,7 +112,7 @@ public class ListFaultReportsResponseBody extends TeaModel {
         public String diagnosisType;
 
         /**
-         * <p>The time when the fault report was resolved. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
+         * <p>The time when the processing of the fault report was completed. The format is YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-11-07 17:41:33</p>
@@ -112,7 +121,7 @@ public class ListFaultReportsResponseBody extends TeaModel {
         public String finishTime;
 
         /**
-         * <p>The node ID.</p>
+         * <p>The ID of the node.</p>
          * 
          * <strong>example:</strong>
          * <p>e01-3A244BE3</p>
@@ -121,7 +130,7 @@ public class ListFaultReportsResponseBody extends TeaModel {
         public String nodeId;
 
         /**
-         * <p>The fault report ID.</p>
+         * <p>The ID of the fault report.</p>
          * 
          * <strong>example:</strong>
          * <p>100184932123</p>
@@ -157,6 +166,14 @@ public class ListFaultReportsResponseBody extends TeaModel {
         }
         public String getDescription() {
             return this.description;
+        }
+
+        public ListFaultReportsResponseBodyReports setDiagnosisResult(String diagnosisResult) {
+            this.diagnosisResult = diagnosisResult;
+            return this;
+        }
+        public String getDiagnosisResult() {
+            return this.diagnosisResult;
         }
 
         public ListFaultReportsResponseBodyReports setDiagnosisType(String diagnosisType) {

@@ -14,7 +14,7 @@ public class ShrinkClusterRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>Specifies whether to skip failed nodes. The default value is False.</p>
+     * <p>Specifies whether to skip failed nodes. Default value: false.</p>
      * 
      * <strong>example:</strong>
      * <p>False</p>
@@ -23,7 +23,7 @@ public class ShrinkClusterRequest extends TeaModel {
     public Boolean ignoreFailedNodeTasks;
 
     /**
-     * <p>The information about the node groups.</p>
+     * <p>The node group information. Note: This parameter is actually required. If it is not provided, the API returns a 400 InvalidParameter error (NodeGroups field required).</p>
      */
     @NameInMap("NodeGroups")
     public java.util.List<ShrinkClusterRequestNodeGroups> nodeGroups;
@@ -59,7 +59,7 @@ public class ShrinkClusterRequest extends TeaModel {
 
     public static class ShrinkClusterRequestNodeGroupsHyperNodes extends TeaModel {
         /**
-         * <p>The hyper node ID.</p>
+         * <p>The hypernode ID.</p>
          * 
          * <strong>example:</strong>
          * <p>e01-cn-zvp2tgykr08</p>
@@ -109,7 +109,7 @@ public class ShrinkClusterRequest extends TeaModel {
 
     public static class ShrinkClusterRequestNodeGroups extends TeaModel {
         /**
-         * <p>The list of hyper nodes.</p>
+         * <p>The hypernode list.</p>
          */
         @NameInMap("HyperNodes")
         public java.util.List<ShrinkClusterRequestNodeGroupsHyperNodes> hyperNodes;
@@ -124,7 +124,7 @@ public class ShrinkClusterRequest extends TeaModel {
         public String nodeGroupId;
 
         /**
-         * <p>The list of nodes.</p>
+         * <p>The node list.</p>
          */
         @NameInMap("Nodes")
         public java.util.List<ShrinkClusterRequestNodeGroupsNodes> nodes;
