@@ -14,7 +14,7 @@ public class GetUserCertificateDetailResponseBody extends TeaModel {
     public String algorithm;
 
     /**
-     * <p>Indicates whether the certificate was purchased from Alibaba Cloud. Valid values:</p>
+     * <p>Indicates whether the certificate was purchased on Alibaba Cloud. Valid values:</p>
      * <ul>
      * <li><p><strong>true</strong>: Yes.</p>
      * </li>
@@ -29,7 +29,7 @@ public class GetUserCertificateDetailResponseBody extends TeaModel {
     public Boolean buyInAliyun;
 
     /**
-     * <p>The certificate content that uses a non-Chinese cryptographic algorithm. This field is returned when the CertFilter parameter is set to false, and is not returned when set to true.</p>
+     * <p>The certificate content for non-SM algorithms. This field is returned when the CertFilter parameter is set to false, and is not returned when the CertFilter parameter is set to true.</p>
      * 
      * <strong>example:</strong>
      * <p>---BEGIN CERTIFICATE----- MIIF...... -----END CERTIFICATE-----</p>
@@ -44,7 +44,7 @@ public class GetUserCertificateDetailResponseBody extends TeaModel {
     public java.util.List<GetUserCertificateDetailResponseBodyCertChain> certChain;
 
     /**
-     * <p>The certificate ID appended with &quot;-cn-hangzhou&quot;. For example, if the certificate ID is 123, the CertIdentifier is &quot;123-cn-hangzhou&quot;.</p>
+     * <p>The certificate identifier, which is in the format of certificate ID + &quot;-cn-hangzhou&quot;. For example, if the certificate ID is 123, the certificate identifier is 123-cn-hangzhou.</p>
      * 
      * <strong>example:</strong>
      * <p>13781326-cn-hangzhou</p>
@@ -62,7 +62,7 @@ public class GetUserCertificateDetailResponseBody extends TeaModel {
     public String certSha2;
 
     /**
-     * <p>The city where the company or organization of the certificate purchaser is located.</p>
+     * <p>The city where the company or organization to which the user who purchased the certificate belongs is located.</p>
      * 
      * <strong>example:</strong>
      * <p>hangzhou</p>
@@ -80,7 +80,7 @@ public class GetUserCertificateDetailResponseBody extends TeaModel {
     public String common;
 
     /**
-     * <p>The country where the company or organization of the certificate purchaser is located.</p>
+     * <p>The country where the company or organization to which the user who purchased the certificate belongs is located.</p>
      * 
      * <strong>example:</strong>
      * <p>CN</p>
@@ -89,7 +89,7 @@ public class GetUserCertificateDetailResponseBody extends TeaModel {
     public String country;
 
     /**
-     * <p>The encryption certificate content in PEM format that uses a Chinese cryptographic algorithm. This field is returned when the CertFilter parameter is set to false, and is not returned when set to true.</p>
+     * <p>The content of the encryption certificate for SM algorithms in PEM format. This field is returned when the CertFilter parameter is set to false, and is not returned when the CertFilter parameter is set to true.</p>
      * 
      * <strong>example:</strong>
      * <p>-----BEGIN CERTIFICATE-----
@@ -100,7 +100,7 @@ public class GetUserCertificateDetailResponseBody extends TeaModel {
     public String encryptCert;
 
     /**
-     * <p>The private key of the encryption certificate in PEM format that uses a Chinese cryptographic algorithm. This field is returned when the CertFilter parameter is set to false, and is not returned when set to true.</p>
+     * <p>The private key content of the encryption certificate for SM algorithms in PEM format. This field is returned when the CertFilter parameter is set to false, and is not returned when the CertFilter parameter is set to true.</p>
      * 
      * <strong>example:</strong>
      * <p>-----BEGIN EC PRIVATE KEY-----
@@ -111,7 +111,7 @@ public class GetUserCertificateDetailResponseBody extends TeaModel {
     public String encryptPrivateKey;
 
     /**
-     * <p>The certificate expiration date in the format of YYYY-MM-DD.</p>
+     * <p>The expiration date of the certificate. Format: YYYY-MM-DD.</p>
      * 
      * <strong>example:</strong>
      * <p>2023-10-25</p>
@@ -169,7 +169,7 @@ public class GetUserCertificateDetailResponseBody extends TeaModel {
     public String issuer;
 
     /**
-     * <p>The private key that uses a non-Chinese cryptographic algorithm. This field is returned when the CertFilter parameter is set to false, and is not returned when set to true.</p>
+     * <p>The private key for non-SM algorithms. This field is returned when the CertFilter parameter is set to false, and is not returned when the CertFilter parameter is set to true.</p>
      * 
      * <strong>example:</strong>
      * <p>-----BEGIN RSA PRIVATE KEY----- MII.... -----END RSA PRIVATE KEY-----</p>
@@ -214,7 +214,7 @@ public class GetUserCertificateDetailResponseBody extends TeaModel {
     public Long orderId;
 
     /**
-     * <p>The name of the company or organization to which the certificate purchaser belongs.</p>
+     * <p>The name of the company or organization to which the user who purchased the certificate belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>Alibaba</p>
@@ -223,7 +223,16 @@ public class GetUserCertificateDetailResponseBody extends TeaModel {
     public String orgName;
 
     /**
-     * <p>The province where the company or organization of the certificate purchaser is located.</p>
+     * <p>The ID of the account that shared the resource. This field is returned only for shared resources, not for owned resources.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1234567890123456</p>
+     */
+    @NameInMap("OwnerUserId")
+    public Long ownerUserId;
+
+    /**
+     * <p>The province where the company or organization to which the user who purchased the certificate belongs is located.</p>
      * 
      * <strong>example:</strong>
      * <p>zhejiang</p>
@@ -232,7 +241,7 @@ public class GetUserCertificateDetailResponseBody extends TeaModel {
     public String province;
 
     /**
-     * <p>The request ID. Alibaba Cloud generates a unique identifier for each request, which can be used to troubleshoot issues.</p>
+     * <p>The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.</p>
      * 
      * <strong>example:</strong>
      * <p>15C66C7B-671A-4297-9187-2C4477247A74</p>
@@ -277,7 +286,7 @@ public class GetUserCertificateDetailResponseBody extends TeaModel {
     public String sha2;
 
     /**
-     * <p>The signing certificate content in PEM format that uses a Chinese cryptographic algorithm. This field is returned when the CertFilter parameter is set to false, and is not returned when set to true.</p>
+     * <p>The content of the signing certificate for SM algorithms in PEM format. This field is returned when the CertFilter parameter is set to false, and is not returned when the CertFilter parameter is set to true.</p>
      * 
      * <strong>example:</strong>
      * <p>-----BEGIN CERTIFICATE-----
@@ -288,7 +297,7 @@ public class GetUserCertificateDetailResponseBody extends TeaModel {
     public String signCert;
 
     /**
-     * <p>The private key of the signing certificate in PEM format that uses a Chinese cryptographic algorithm. This field is returned when the CertFilter parameter is set to false, and is not returned when set to true.</p>
+     * <p>The private key content of the signing certificate for SM algorithms in PEM format. This field is returned when the CertFilter parameter is set to false, and is not returned when the CertFilter parameter is set to true.</p>
      * 
      * <strong>example:</strong>
      * <p>-----BEGIN EC PRIVATE KEY-----
@@ -299,7 +308,7 @@ public class GetUserCertificateDetailResponseBody extends TeaModel {
     public String signPrivateKey;
 
     /**
-     * <p>The certificate issuance date in the format of YYYY-MM-DD.</p>
+     * <p>The issuance date of the certificate. Format: YYYY-MM-DD.</p>
      * 
      * <strong>example:</strong>
      * <p>2018-07-13</p>
@@ -502,6 +511,14 @@ public class GetUserCertificateDetailResponseBody extends TeaModel {
         return this.orgName;
     }
 
+    public GetUserCertificateDetailResponseBody setOwnerUserId(Long ownerUserId) {
+        this.ownerUserId = ownerUserId;
+        return this;
+    }
+    public Long getOwnerUserId() {
+        return this.ownerUserId;
+    }
+
     public GetUserCertificateDetailResponseBody setProvince(String province) {
         this.province = province;
         return this;
@@ -584,7 +601,7 @@ public class GetUserCertificateDetailResponseBody extends TeaModel {
 
     public static class GetUserCertificateDetailResponseBodyCertChain extends TeaModel {
         /**
-         * <p>The common name in the certificate chain.</p>
+         * <p>The common name of the certificate chain.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -602,7 +619,7 @@ public class GetUserCertificateDetailResponseBody extends TeaModel {
         public String issuerCommonName;
 
         /**
-         * <p>The end time of the certificate chain validity period.</p>
+         * <p>The end time of the validity period for the corresponding certificate chain.</p>
          * 
          * <strong>example:</strong>
          * <p>17352613180000</p>
@@ -611,7 +628,7 @@ public class GetUserCertificateDetailResponseBody extends TeaModel {
         public Long notAfter;
 
         /**
-         * <p>The start time of the certificate chain validity period.</p>
+         * <p>The start time of the validity period for the corresponding certificate chain.</p>
          * 
          * <strong>example:</strong>
          * <p>17322633180000</p>
@@ -620,7 +637,7 @@ public class GetUserCertificateDetailResponseBody extends TeaModel {
         public Long notBefore;
 
         /**
-         * <p>The remaining days of the certificate chain validity period.</p>
+         * <p>The remaining validity period of the certificate chain.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>

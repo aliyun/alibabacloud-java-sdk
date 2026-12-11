@@ -5,7 +5,12 @@ import com.aliyun.tea.*;
 
 public class GetUserCertificateDetailRequest extends TeaModel {
     /**
-     * <p>Specifies whether to filter certificate content. If set to <strong>true</strong>, the Cert, Key, EncryptCert, EncryptPrivateKey, SignCert, and SignPrivateKey fields are not returned. If set to <strong>false</strong>, these fields are returned. Default value: false.</p>
+     * <p>Specifies whether to hide the Cert, Key, EncryptCert, EncryptPrivateKey, SignCert, and SignPrivateKey fields. Valid values:</p>
+     * <ul>
+     * <li><strong>true</strong>: The fields are not returned.</li>
+     * <li><strong>false</strong>: The fields are returned.
+     * Default value: false.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -16,7 +21,7 @@ public class GetUserCertificateDetailRequest extends TeaModel {
     /**
      * <p>The certificate ID.</p>
      * <blockquote>
-     * <p>You can obtain this ID by calling <a href="https://help.aliyun.com/document_detail/455804.html">ListUserCertificateOrder</a>.</p>
+     * <p>You can obtain this ID by calling the <a href="https://help.aliyun.com/document_detail/455804.html">ListUserCertificateOrder</a> operation.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

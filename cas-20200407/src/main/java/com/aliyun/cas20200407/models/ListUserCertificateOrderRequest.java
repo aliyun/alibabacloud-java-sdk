@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListUserCertificateOrderRequest extends TeaModel {
     /**
-     * <p>The current page number for pagination.</p>
+     * <p>The current page number.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class ListUserCertificateOrderRequest extends TeaModel {
     public Long currentPage;
 
     /**
-     * <p>The keyword for fuzzy search, which matches domain names or corresponding resource IDs.</p>
+     * <p>The keyword for fuzzy match. It matches domain names or corresponding resource IDs.</p>
      * 
      * <strong>example:</strong>
      * <p>cert-instanceId</p>
@@ -58,16 +58,16 @@ public class ListUserCertificateOrderRequest extends TeaModel {
     /**
      * <p>The order status. Valid values:</p>
      * <ul>
-     * <li><strong>PAYED</strong>: Pending application. This value is valid when OrderType is set to CPACK or BUY.</li>
-     * <li><strong>CHECKING</strong>: Under review. This value is valid when OrderType is set to CPACK or BUY.</li>
-     * <li><strong>CHECKED_FAIL</strong>: Review failed. This value is valid when OrderType is set to CPACK or BUY.</li>
+     * <li><strong>PAYED</strong>: Pending application. Valid when OrderType is set to CPACK or BUY.</li>
+     * <li><strong>CHECKING</strong>: Under review. Valid when OrderType is set to CPACK or BUY.</li>
+     * <li><strong>CHECKED_FAIL</strong>: Review failed. Valid when OrderType is set to CPACK or BUY.</li>
      * <li><strong>ISSUED</strong>: Issued.</li>
      * <li><strong>WILLEXPIRED</strong>: Expiring soon.</li>
      * <li><strong>EXPIRED</strong>: Expired.</li>
-     * <li><strong>NOTACTIVATED</strong>: Not activated. This value is valid when OrderType is set to CPACK or BUY.</li>
-     * <li><strong>REVOKED</strong>: Revoked. This value is valid when OrderType is set to CPACK or BUY.</li>
+     * <li><strong>NOTACTIVATED</strong>: Not activated. Valid when OrderType is set to CPACK or BUY.</li>
+     * <li><strong>REVOKED</strong>: Revoked. Valid when OrderType is set to CPACK or BUY.</li>
      * </ul>
-     * <p>If OrderType is set to CERT or UPLOAD and Status is left empty, valid certificates, including issued and expiring certificates, are returned by default. If OrderType is set to CPACK or BUY and Status is left empty, all orders are returned by default.</p>
+     * <p>If OrderType is set to CERT or UPLOAD and Status is left empty, valid certificates, including issued and expiring soon certificates, are returned by default. If OrderType is set to CPACK or BUY and Status is left empty, all orders are returned by default.</p>
      * 
      * <strong>example:</strong>
      * <p>ISSUED</p>
