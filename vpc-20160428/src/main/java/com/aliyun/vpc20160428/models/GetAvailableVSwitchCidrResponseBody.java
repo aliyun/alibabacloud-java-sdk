@@ -69,7 +69,7 @@ public class GetAvailableVSwitchCidrResponseBody extends TeaModel {
 
         /**
          * <p>The instance ID of the IPAM applicable scope.</p>
-         * <p>This information is returned if the specified VPC is in an IPAM applicable scope where vSwitch conflict detection is enabled.</p>
+         * <p>If the specified VPC is in an IPAM applicable scope where vSwitch conflict detection is enabled, this information is included in the response.</p>
          * 
          * <strong>example:</strong>
          * <p>ipam-scope-glfmcyldpm8lsy****</p>

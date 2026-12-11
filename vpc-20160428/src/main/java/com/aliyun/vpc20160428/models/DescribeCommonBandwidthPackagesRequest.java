@@ -16,9 +16,9 @@ public class DescribeCommonBandwidthPackagesRequest extends TeaModel {
     /**
      * <p>Specifies whether to perform a dry run. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: sends a check request and does not query instance information. The check items include whether required parameters are specified, the request format, and the instance status. If the check fails, an error is returned. If the check succeeds, <code>DryRunOperation</code> is returned.</p>
+     * <li><p><strong>true</strong>: performs a dry run without querying instance information. The system checks whether required parameters are specified, the request format is valid, and the instance status is normal. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, the <code>DryRunOperation</code> error code is returned.</p>
      * </li>
-     * <li><p><strong>false</strong> (default): sends a normal request. If the request passes the check, an HTTP 2xx status code is returned and the operation is performed.</p>
+     * <li><p><strong>false</strong> (default): sends a normal request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.</p>
      * </li>
      * </ul>
      * 
@@ -29,10 +29,10 @@ public class DescribeCommonBandwidthPackagesRequest extends TeaModel {
     public Boolean dryRun;
 
     /**
-     * <p>Specifies whether to include inactive subscription data. Valid values:</p>
+     * <p>Specifies whether to include pending subscription data. Valid values:</p>
      * <ul>
-     * <li><strong>false</strong> (default): Does not include inactive subscription data.</li>
-     * <li><strong>true</strong>: Includes inactive subscription data.</li>
+     * <li><strong>false</strong> (default): Does not include pending subscription data.</li>
+     * <li><strong>true</strong>: Includes pending subscription data.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -58,7 +58,7 @@ public class DescribeCommonBandwidthPackagesRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The number of the page to return. Default value: <strong>1</strong>.</p>
+     * <p>The page number. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -67,7 +67,7 @@ public class DescribeCommonBandwidthPackagesRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries to return on each page. Maximum value: <strong>50</strong>. Default value: <strong>10</strong>.</p>
+     * <p>The number of entries per page for paging in a paged query. Maximum value: <strong>50</strong>. Default value: <strong>10</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -108,7 +108,7 @@ public class DescribeCommonBandwidthPackagesRequest extends TeaModel {
      * <li><strong>true</strong>: enables Anti-DDoS (Enhanced).</li>
      * </ul>
      * <blockquote>
-     * <p><strong>[Deprecated]</strong> This parameter is deprecated.</p>
+     * <p><strong>[Deprecated]</strong></p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -243,7 +243,7 @@ public class DescribeCommonBandwidthPackagesRequest extends TeaModel {
     public static class DescribeCommonBandwidthPackagesRequestTag extends TeaModel {
         /**
          * <p>The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.</p>
-         * <p>A tag key can be up to 128 characters in length and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>A tag key can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>KeyTest</p>
@@ -253,7 +253,7 @@ public class DescribeCommonBandwidthPackagesRequest extends TeaModel {
 
         /**
          * <p>The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.</p>
-         * <p>A tag value can be up to 128 characters in length and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>A tag value can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>ValueTest</p>

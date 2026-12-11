@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class DescribeVSwitchesRequest extends TeaModel {
     /**
-     * <p>Specifies whether to only precheck the request. Valid values:</p>
+     * <p>Specifies whether to perform only a dry run on the request. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: The system prechecks the request without creating resources. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the <code>DryRunOperation</code> error code is returned.</li>
-     * <li><strong>false</strong> (default): The system sends a normal request. If the request passes the precheck, the system returns an HTTP 2xx status code and performs the operation.</li>
+     * <li><strong>true</strong>: performs only a dry run. The system checks whether required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, an error message is returned. If the request passes the dry run, the <code>DryRunOperation</code> error code is returned.</li>
+     * <li><strong>false</strong> (default): performs a dry run and sends the request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,9 +20,9 @@ public class DescribeVSwitchesRequest extends TeaModel {
     /**
      * <p>Specifies whether to query the vSwitches that have IPv6 CIDR blocks enabled in the specified region. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: Queries the vSwitches that have IPv6 CIDR blocks enabled in the specified region.</p>
+     * <li><p><strong>true</strong>: queries the vSwitches that have IPv6 CIDR blocks enabled in the specified region.</p>
      * </li>
-     * <li><p><strong>false</strong>: Does not query the vSwitches that have IPv6 CIDR blocks enabled in the specified region.</p>
+     * <li><p><strong>false</strong>: does not query the vSwitches that have IPv6 CIDR blocks enabled in the specified region.</p>
      * </li>
      * </ul>
      * <p>If you do not specify this parameter, the system queries all vSwitches in the specified region by default.</p>
@@ -37,10 +37,10 @@ public class DescribeVSwitchesRequest extends TeaModel {
     public Boolean enableIpv6;
 
     /**
-     * <p>Specifies whether to query the IPv6 single-stack vSwitches in the specified region. Valid values:</p>
+     * <p>Specifies whether to query the IPv6-only vSwitches in the specified region. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: Queries the IPv6 single-stack vSwitches in the specified region.</li>
-     * <li><strong>false</strong>: Does not query the IPv6 single-stack vSwitches in the specified region.</li>
+     * <li><strong>true</strong>: queries the IPv6-only vSwitches in the specified region.</li>
+     * <li><strong>false</strong>: queries the non-IPv6-only vSwitches in the specified region.</li>
      * </ul>
      * <p>If you do not specify this parameter, the system queries all vSwitches in the specified region by default.</p>
      * 
@@ -56,9 +56,9 @@ public class DescribeVSwitchesRequest extends TeaModel {
     /**
      * <p>Specifies whether to query the default vSwitch in the specified region. Valid values: </p>
      * <ul>
-     * <li><p><strong>true</strong>: Queries the default vSwitch in the specified region.  </p>
+     * <li><p><strong>true</strong>: queries the default vSwitch in the specified region.  </p>
      * </li>
-     * <li><p><strong>false</strong>: Does not query the default vSwitch in the specified region.</p>
+     * <li><p><strong>false</strong>: does not query the default vSwitch in the specified region.</p>
      * </li>
      * </ul>
      * <p>If you do not specify this parameter, the system queries all vSwitches in the specified region by default.</p>
@@ -85,7 +85,7 @@ public class DescribeVSwitchesRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page in a paged query. Maximum value: <strong>50</strong>. Default value: <strong>10</strong>.</p>
+     * <p>The number of entries per page for paging in a paged query. Maximum value: <strong>50</strong>. Default value: <strong>10</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -136,7 +136,7 @@ public class DescribeVSwitchesRequest extends TeaModel {
     public java.util.List<DescribeVSwitchesRequestTag> tag;
 
     /**
-     * <p>The ID of the vSwitch to be queried.</p>
+     * <p>The ID of the vSwitch that you want to query.</p>
      * 
      * <strong>example:</strong>
      * <p>vsw-23dscddcffvf3****</p>
@@ -146,7 +146,7 @@ public class DescribeVSwitchesRequest extends TeaModel {
 
     /**
      * <p>The name of the vSwitch.</p>
-     * <p>The name must be 1 to 128 characters in length, and cannot start with <code>http://</code> or <code>https://</code>.</p>
+     * <p>The name must be 1 to 128 characters in length and cannot start with <code>http://</code> or <code>https://</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>vSwitch</p>
@@ -164,7 +164,7 @@ public class DescribeVSwitchesRequest extends TeaModel {
     public Long vSwitchOwnerId;
 
     /**
-     * <p>The ID of the VPC to which the vSwitch to be queried belongs. </p>
+     * <p>The ID of the VPC to which the vSwitch you want to query belongs. </p>
      * <blockquote>
      * <p>You must specify at least one of the <strong>RegionId</strong> and <strong>VpcId</strong> parameters.</p>
      * </blockquote>
@@ -343,7 +343,7 @@ public class DescribeVSwitchesRequest extends TeaModel {
 
     public static class DescribeVSwitchesRequestTag extends TeaModel {
         /**
-         * <p>The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot enter an empty string.</p>
+         * <p>The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot specify an empty string.</p>
          * <p>A tag key can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
@@ -353,7 +353,7 @@ public class DescribeVSwitchesRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can enter an empty string.</p>
+         * <p>The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can specify an empty string.</p>
          * <p>A tag value can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>

@@ -6,9 +6,9 @@ import com.aliyun.tea.*;
 public class CreateVcoRouteEntryRequest extends TeaModel {
     /**
      * <p>The client token that is used to ensure the idempotence of the request.</p>
-     * <p>You can use the client to generate the token, but you must make sure that the token is unique among different requests. The client token can contain only ASCII characters.</p>
+     * <p>You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.</p>
      * <blockquote>
-     * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> may be different for each API request.</p>
+     * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> of each API request is unique.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -18,7 +18,7 @@ public class CreateVcoRouteEntryRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The description of the destination route entry.</p>
+     * <p>The description of the route.</p>
      * 
      * <strong>example:</strong>
      * <p>desctest</p>
@@ -29,8 +29,8 @@ public class CreateVcoRouteEntryRequest extends TeaModel {
     /**
      * <p>Specifies whether to perform a dry run. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: performs a dry run. The system checks the required parameters, request syntax, and business restrictions. If the check fails, the corresponding error is returned. If the check succeeds, the <code>DryRunOperation</code> error code is returned.</li>
-     * <li><strong>false</strong> (default): performs a dry run and sends the request. If the check succeeds, an HTTP 2xx status code is returned and the operation is performed.</li>
+     * <li><strong>true</strong>: Performs a dry run and does not create the route. The system checks whether the required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, an error message is returned. If the request passes the dry run, the <code>DryRunOperation</code> error code is returned.</li>
+     * <li><strong>false</strong> (default): Sends a normal request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -40,7 +40,7 @@ public class CreateVcoRouteEntryRequest extends TeaModel {
     public Boolean dryRun;
 
     /**
-     * <p>The next hop of the destination route entry.</p>
+     * <p>The next hop of the route.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -50,7 +50,7 @@ public class CreateVcoRouteEntryRequest extends TeaModel {
     public String nextHop;
 
     /**
-     * <p>The tunneling protocol. Set the value to <strong>Ipsec</strong> (default), which specifies the IPsec tunneling protocol.</p>
+     * <p>The tunnel protocol. Valid value: <strong>Ipsec</strong> (default), which specifies the IPsec tunnel protocol.</p>
      * 
      * <strong>example:</strong>
      * <p>Ipsec</p>
@@ -79,7 +79,7 @@ public class CreateVcoRouteEntryRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The destination CIDR block of the destination route entry.</p>
+     * <p>The destination CIDR block of the route.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -99,7 +99,7 @@ public class CreateVcoRouteEntryRequest extends TeaModel {
     public String vpnConnectionId;
 
     /**
-     * <p>The weight of the destination route entry. Valid values:</p>
+     * <p>The weight of the route. Valid values:</p>
      * <ul>
      * <li><strong>0</strong>: low priority.</li>
      * <li><strong>100</strong>: high priority.</li>

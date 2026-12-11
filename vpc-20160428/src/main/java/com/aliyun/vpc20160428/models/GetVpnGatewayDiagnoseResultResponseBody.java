@@ -6,7 +6,7 @@ import com.aliyun.tea.*;
 public class GetVpnGatewayDiagnoseResultResponseBody extends TeaModel {
     /**
      * <p>The time when the diagnosis started.</p>
-     * <p>The time is displayed in UTC in the <code>YYYY-MM-DDThh:mm:ssZ</code> format.</p>
+     * <p>The time follows the ISO 8601 standard in the <code>YYYY-MM-DDThh:mm:ssZ</code> format. The time is displayed in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2022-12-15T05:28:57Z</p>
@@ -31,7 +31,7 @@ public class GetVpnGatewayDiagnoseResultResponseBody extends TeaModel {
 
     /**
      * <p>The time when the diagnosis ended.</p>
-     * <p>The time is displayed in UTC in the <code>YYYY-MM-DDThh:mm:ssZ</code> format.</p>
+     * <p>The time follows the ISO 8601 standard in the <code>YYYY-MM-DDThh:mm:ssZ</code> format. The time is displayed in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2022-12-15T05:29:08Z</p>
@@ -40,7 +40,7 @@ public class GetVpnGatewayDiagnoseResultResponseBody extends TeaModel {
     public String finishTime;
 
     /**
-     * <p>The number of diagnosis items that have been completed.</p>
+     * <p>The number of diagnosis items that have been diagnosed.</p>
      * 
      * <strong>example:</strong>
      * <p>7</p>
@@ -184,10 +184,10 @@ public class GetVpnGatewayDiagnoseResultResponseBody extends TeaModel {
          * <p>The diagnosis item.</p>
          * <ul>
          * <li><strong>RouteEntryConflict</strong>: route conflict.</li>
-         * <li><strong>VpnRouteQuota</strong>: VPN gateway destination route quota.</li>
-         * <li><strong>VpnIPsecQuota</strong>: VPN gateway IPsec-VPN connection quota.</li>
-         * <li><strong>VpnPbrRouteQuota</strong>: VPN gateway policy-based route quota.</li>
-         * <li><strong>VcoConfigConsistency</strong>: IPsec configuration consistency.</li>
+         * <li><strong>VpnRouteQuota</strong>: destination route quota of the VPN gateway.</li>
+         * <li><strong>VpnIPsecQuota</strong>: IPsec-VPN connection quota of the VPN gateway.</li>
+         * <li><strong>VpnPbrRouteQuota</strong>: policy-based route quota of the VPN gateway.</li>
+         * <li><strong>VcoConfigConsistency</strong>: IPsec-VPN connection configuration consistency.</li>
          * <li><strong>VcoUserInternetIpConnectivity</strong>: public network connectivity of the customer gateway.</li>
          * <li><strong>VcoPrivateConnectivity</strong>: private network connectivity.</li>
          * </ul>
@@ -201,32 +201,32 @@ public class GetVpnGatewayDiagnoseResultResponseBody extends TeaModel {
 
         /**
          * <p>The diagnosis result of the diagnosis item.</p>
-         * <p>The operation returns different information for each diagnosis item:</p>
+         * <p>The operation returns different information for each diagnosis item. Details:</p>
          * <ul>
-         * <li><strong>RouteEntryConflict</strong>: The system returns information about the route conflict.</li>
+         * <li><strong>RouteEntryConflict</strong>: The system returns information about the corresponding route conflict.</li>
          * <li><strong>VpnRouteQuota</strong>:<ul>
-         * <li><strong>quotaName</strong>: The destination route quota ID.</li>
-         * <li><strong>quantity</strong>: The number of destination routes that the current VPN gateway instance supports.</li>
-         * <li><strong>used</strong>: The number of destination routes that have been created for the current VPN gateway instance.</li>
+         * <li><strong>quotaName</strong>: The ID of the destination route quota.</li>
+         * <li><strong>quantity</strong>: The number of destination route entries that the current VPN gateway instance supports.</li>
+         * <li><strong>used</strong>: The number of destination route entries that are created for the current VPN gateway instance.</li>
          * </ul>
          * </li>
          * <li><strong>VpnIPsecQuota</strong>:<ul>
-         * <li><strong>quotaName</strong>: The IPsec-VPN connection quota ID.</li>
+         * <li><strong>quotaName</strong>: The ID of the IPsec-VPN connection quota.</li>
          * <li><strong>quantity</strong>: The number of IPsec-VPN connections that the current VPN gateway instance supports.</li>
-         * <li><strong>used</strong>: The number of IPsec-VPN connections that have been created for the current VPN gateway instance.</li>
+         * <li><strong>used</strong>: The number of IPsec-VPN connections that are created for the current VPN gateway instance.</li>
          * </ul>
          * </li>
          * <li><strong>VpnPbrRouteQuota</strong>:<ul>
-         * <li><strong>quotaName</strong>: The policy-based route quota ID.</li>
-         * <li><strong>quantity</strong>: The number of policy-based routes that the current VPN gateway instance supports.</li>
-         * <li><strong>used</strong>: The number of policy-based routes that have been created for the current VPN gateway instance.</li>
+         * <li><strong>quotaName</strong>: The ID of the policy-based route quota.</li>
+         * <li><strong>quantity</strong>: The number of policy-based route entries that the current VPN gateway instance supports.</li>
+         * <li><strong>used</strong>: The number of policy-based route entries that are created for the current VPN gateway instance.</li>
          * </ul>
          * </li>
          * <li><strong>VcoConfigConsistency</strong>:<ul>
-         * <li><strong>vcoLackConf</strong>: The system cannot obtain the configuration of the peer end of the IPsec-VPN connection.</li>
-         * <li><strong>vcoRunningConf</strong>: The configuration that has been added to the peer end of the IPsec-VPN connection.</li>
-         * <li><strong>vcoDiffConf</strong>: The list of configurations that are inconsistent between the local end and the peer end of the IPsec-VPN connection.</li>
-         * <li><strong>vcoConf</strong>: The configuration that has been added to the local end of the IPsec-VPN connection.</li>
+         * <li><strong>vcoLackConf</strong>: The system cannot obtain the configuration of the peer of the IPsec-VPN connection.</li>
+         * <li><strong>vcoRunningConf</strong>: The configuration added to the peer of the IPsec-VPN connection.</li>
+         * <li><strong>vcoDiffConf</strong>: The list of inconsistent configurations between the local end and the peer end of the IPsec-VPN connection.</li>
+         * <li><strong>vcoConf</strong>: The configuration added to the local end of the IPsec-VPN connection.</li>
          * </ul>
          * </li>
          * <li><strong>VcoUserInternetIpConnectivity</strong>:<ul>
@@ -257,7 +257,7 @@ public class GetVpnGatewayDiagnoseResultResponseBody extends TeaModel {
          * <li><strong>warning</strong>: Warning.</li>
          * <li><strong>error</strong>: Error.</li>
          * </ul>
-         * <p>For more information about the diagnosis result levels of each diagnosis item, see <a href="https://help.aliyun.com/document_detail/190330.html">Background information about one-click diagnosis</a>.</p>
+         * <p>For more information about the diagnosis result level of each diagnosis item, see <a href="https://help.aliyun.com/document_detail/190330.html">Background information about one-click diagnosis</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>normal</p>

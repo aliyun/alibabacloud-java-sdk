@@ -6,9 +6,9 @@ import com.aliyun.tea.*;
 public class CreateVSwitchCidrReservationRequest extends TeaModel {
     /**
      * <p>The client token that is used to ensure the idempotence of the request.</p>
-     * <p>You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.</p>
+     * <p>You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.</p>
      * <blockquote>
-     * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> may be different for each API request.</p>
+     * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> of each API request is unique.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -18,10 +18,10 @@ public class CreateVSwitchCidrReservationRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>Specifies whether to perform a dry run. Valid values:</p>
+     * <p>Specifies whether it is a dry run for the request. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: performs a dry run. The system checks the required parameters, request format, and business restrictions. If the check fails, the corresponding error is returned. If the check succeeds, the <code>DryRunOperation</code> error code is returned.</li>
-     * <li><strong>false</strong> (default): sends a Normal request. If the check succeeds, an HTTP 2xx status code is returned and the reserved CIDR block for a vSwitch is created.</li>
+     * <li><strong>true</strong>: The system performs a dry run without creating the reserved CIDR block for a vSwitch. The system checks whether required parameters are specified, the request format, and service limits. If the request fails the dry run, the system returns an error. If the request passes the dry run, the system returns the <code>DryRunOperation</code> error code.</li>
+     * <li><strong>false</strong> (default): The system sends a normal request. If the request passes the dry run, the system returns an HTTP 2xx status code and creates the reserved CIDR block.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -31,7 +31,7 @@ public class CreateVSwitchCidrReservationRequest extends TeaModel {
     public Boolean dryRun;
 
     /**
-     * <p>The expected number of IP prefixes to reserve. Valid values: 1 to 32.</p>
+     * <p>The expected number of reserved IP prefixes. Valid values: 1 to 32.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -46,7 +46,7 @@ public class CreateVSwitchCidrReservationRequest extends TeaModel {
      * <li><strong>IPv6</strong></li>
      * </ul>
      * <blockquote>
-     * <p>You do not need to specify this parameter when you create an IPv4 reserved CIDR block for a vSwitch. This parameter is required when you create an IPv6 reserved CIDR block for a vSwitch.</p>
+     * <p>This parameter is optional when you create a reserved IPv4 CIDR block, and is required when you create a reserved IPv6 CIDR block.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -63,7 +63,7 @@ public class CreateVSwitchCidrReservationRequest extends TeaModel {
 
     /**
      * <p>The region ID of the vSwitch.</p>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the most recent region list.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the region ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -92,7 +92,7 @@ public class CreateVSwitchCidrReservationRequest extends TeaModel {
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>You must specify either the <strong>VSwitchCidrReservationMask</strong> parameter or the <strong>VSwitchCidrReservationCidr</strong> parameter.</li>
+     * <li>You must specify either <strong>VSwitchCidrReservationMask</strong> or <strong>VSwitchCidrReservationCidr</strong>.</li>
      * <li>The reserved CIDR block cannot contain the system reserved IP addresses of the vSwitch to which it belongs.</li>
      * </ul>
      * </blockquote>
@@ -104,8 +104,8 @@ public class CreateVSwitchCidrReservationRequest extends TeaModel {
     public String vSwitchCidrReservationCidr;
 
     /**
-     * <p>The description of the reserved CIDR block for a vSwitch. If you leave this parameter empty, the default value is empty.</p>
-     * <p>The description must be 1 to 256 characters in length and must start with a letter or Chinese character. It cannot start with <code>http://</code> or <code>https://</code>.</p>
+     * <p>The description of the reserved CIDR block for a vSwitch. If you do not specify this parameter, it is left empty. Default value: empty.</p>
+     * <p>The description must be 1 to 256 characters in length. It must start with a letter or a Chinese character and cannot start with <code>http://</code> or <code>https://</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>ReservationDescription</p>
@@ -116,12 +116,12 @@ public class CreateVSwitchCidrReservationRequest extends TeaModel {
     /**
      * <p>The mask of the reserved CIDR block for a vSwitch.</p>
      * <ul>
-     * <li>If <strong>IpVersion</strong> is set to <strong>IPv4</strong>, the mask length of the reserved CIDR block for a vSwitch must be at least 2 bits longer than the mask of the IPv4 CIDR block of the vSwitch and cannot exceed 28.</li>
-     * <li>If <strong>IpVersion</strong> is set to <strong>IPv6</strong>, the mask length of the reserved CIDR block for a vSwitch must be longer than the mask of the IPv6 CIDR block of the vSwitch and cannot exceed 80.</li>
+     * <li>If <strong>IpVersion</strong> is set to <strong>IPv4</strong>, the mask length of the reserved CIDR block for a vSwitch must be at least 2 bits greater than the mask length of the IPv4 CIDR block of the vSwitch, and cannot exceed 28.</li>
+     * <li>If <strong>IpVersion</strong> is set to <strong>IPv6</strong>, the mask length of the reserved CIDR block for a vSwitch must be greater than the mask length of the IPv6 CIDR block of the vSwitch, and cannot exceed 80.</li>
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>You must specify either the <strong>VSwitchCidrReservationMask</strong> parameter or the <strong>VSwitchCidrReservationCidr</strong> parameter.</li>
+     * <li>You must specify either <strong>VSwitchCidrReservationMask</strong> or <strong>VSwitchCidrReservationCidr</strong>.</li>
      * <li>The reserved CIDR block cannot contain the system reserved IP addresses of the vSwitch to which it belongs.</li>
      * </ul>
      * </blockquote>
@@ -134,7 +134,7 @@ public class CreateVSwitchCidrReservationRequest extends TeaModel {
 
     /**
      * <p>The name of the reserved CIDR block for a vSwitch.</p>
-     * <p>The name must be 1 to 128 characters in length and must start with a letter or Chinese character. It can contain digits, underscores (_), and hyphens (-). It cannot start with <code>http://</code> or <code>https://</code>.</p>
+     * <p>The name must be 1 to 128 characters in length. It must start with a letter or a Chinese character and can contain digits, underscores (_), and hyphens (-). It cannot start with <code>http://</code> or <code>https://</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>ReservationName</p>
@@ -143,9 +143,9 @@ public class CreateVSwitchCidrReservationRequest extends TeaModel {
     public String vSwitchCidrReservationName;
 
     /**
-     * <p>The type of the reserved CIDR block for a vSwitch. Valid values: <strong>prefix</strong>, which indicates that IP addresses are allocated by CIDR block.</p>
+     * <p>The type of the reserved CIDR block for a vSwitch. Valid value: <strong>prefix</strong>, which indicates that addresses are allocated by prefix.</p>
      * <blockquote>
-     * <p>When users or cloud services automatically assign CIDR blocks to elastic network interface controllers (NICs), the CIDR blocks must be allocated from the reserved CIDR block. If the IP addresses in the reserved CIDR block are exhausted, the system returns an error.</p>
+     * <p>When users and cloud services automatically allocate CIDR blocks for elastic network interfaces (ENIs), the addresses must be allocated from the reserved CIDR block. If all addresses in the reserved CIDR block are allocated, the system returns an error.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -155,7 +155,7 @@ public class CreateVSwitchCidrReservationRequest extends TeaModel {
     public String vSwitchCidrReservationType;
 
     /**
-     * <p>The ID of the vSwitch to which the reserved CIDR block for a vSwitch belongs.</p>
+     * <p>The ID of the vSwitch to which the reserved CIDR block for a vSwitch to be created belongs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -299,8 +299,8 @@ public class CreateVSwitchCidrReservationRequest extends TeaModel {
 
     public static class CreateVSwitchCidrReservationRequestTag extends TeaModel {
         /**
-         * <p>The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, the value cannot be an empty string.</p>
-         * <p>A tag key can be up to 128 characters in length. It cannot start with aliyun or acs: and cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot enter an empty string.</p>
+         * <p>A tag key can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>FinanceDept</p>
@@ -309,8 +309,8 @@ public class CreateVSwitchCidrReservationRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value of the resource. You can specify up to 20 tag values. The value can be an empty string.</p>
-         * <p>The tag value can be up to 128 characters in length. It cannot start with aliyun or acs: and cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can enter an empty string.</p>
+         * <p>A tag value can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>FinanceJoshua</p>

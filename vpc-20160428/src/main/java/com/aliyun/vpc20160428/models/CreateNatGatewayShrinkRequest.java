@@ -6,9 +6,6 @@ import com.aliyun.tea.*;
 public class CreateNatGatewayShrinkRequest extends TeaModel {
     /**
      * <p>The access mode for reverse access to the VPC NAT gateway.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>MULTI_BINDED</p>
      */
     @NameInMap("AccessMode")
     public String accessModeShrink;
@@ -40,7 +37,7 @@ public class CreateNatGatewayShrinkRequest extends TeaModel {
 
     /**
      * <p>The client token that is used to ensure the idempotence of the request.</p>
-     * <p>You can use the client to generate the value, and you must ensure that the value is unique among different requests.</p>
+     * <p>You can use the client to generate the value, but you must ensure that it is unique among different requests.</p>
      * <blockquote>
      * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> of each API request may be different.</p>
      * </blockquote>
@@ -53,7 +50,7 @@ public class CreateNatGatewayShrinkRequest extends TeaModel {
 
     /**
      * <p>The description of the NAT gateway.</p>
-     * <p>The description can be left empty or be 2 to 256 characters in length. It cannot start with <code>http://</code> or <code>https://</code>.</p>
+     * <p>The description can be empty or 2 to 256 characters in length. It cannot start with <code>http://</code> or <code>https://</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>testnat</p>
@@ -71,11 +68,11 @@ public class CreateNatGatewayShrinkRequest extends TeaModel {
     public String duration;
 
     /**
-     * <p>The EIP attach pattern of the NAT gateway. Valid values:</p>
+     * <p>The EIP binding mode of the NAT gateway. Valid values:</p>
      * <ul>
-     * <li><strong>MULTI_BINDED</strong> (default): multi-EIP to network interface controller (NIC) pattern.</li>
-     * <li><strong>NAT</strong>: standard EIP pattern, which is compatible with IPv4 gateways.<blockquote>
-     * <p>When the EIP attach pattern of the NAT gateway is set to the standard EIP pattern, the EIP occupies a private IP address of the vSwitch to which the NAT gateway belongs. Make sure that the vSwitch has sufficient private IP addresses. If the vSwitch does not have available idle private IP addresses, you cannot attach new EIPs. When the EIP attach pattern of the NAT gateway is set to the standard EIP pattern, the NAT gateway supports a maximum of 50 EIPs to be attached.</p>
+     * <li><strong>MULTI_BINDED</strong> (default): multi-EIP to network interface controller (NIC) mode.</li>
+     * <li><strong>NAT</strong>: EIP standard mode, which is compatible with IPv4 gateways.<blockquote>
+     * <p>If the EIP binding mode of the NAT gateway is the EIP standard mode, the EIP occupies a private IP of the vSwitch to which the NAT gateway is attached. Make sure that the vSwitch has sufficient private IPs. If the vSwitch does not have available idle private IPs, you cannot associate new EIPs with the NAT gateway. In the EIP standard mode, a NAT gateway supports up to 50 EIPs.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -102,7 +99,7 @@ public class CreateNatGatewayShrinkRequest extends TeaModel {
     /**
      * <p>The billing method of the NAT gateway. Valid values:</p>
      * <p><strong>PostPaid</strong> (default): pay-as-you-go.</p>
-     * <p>For more information, see <a href="https://help.aliyun.com/document_detail/48126.html">Billing of Internet NAT gateways</a> and <a href="https://help.aliyun.com/document_detail/270913.html">Billing of VPC NAT gateways</a>.</p>
+     * <p>For more information, see <a href="https://help.aliyun.com/document_detail/48126.html">Internet NAT gateway billing</a> and <a href="https://help.aliyun.com/document_detail/270913.html">VPC NAT gateway billing</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>PostPaid</p>
@@ -111,7 +108,7 @@ public class CreateNatGatewayShrinkRequest extends TeaModel {
     public String instanceChargeType;
 
     /**
-     * <p>The metering method of the NAT gateway. Valid values: <strong>PayByLcu</strong>: pay-by-LCU.</p>
+     * <p>The metering method of the NAT gateway. Set the value to <strong>PayByLcu</strong>, which specifies pay-by-LCU.</p>
      * 
      * <strong>example:</strong>
      * <p>PayByLcu</p>
@@ -120,7 +117,7 @@ public class CreateNatGatewayShrinkRequest extends TeaModel {
     public String internetChargeType;
 
     /**
-     * <p>The IP prefix CIDR block that is used to create NAT IP addresses in batches. Use an unassigned reserved CIDR block in the vSwitch to which the NAT gateway belongs.</p>
+     * <p>The IP prefix CIDR block that is used to create NAT IP addresses in batches. Use an unallocated reserved CIDR block in the vSwitch to which the NAT gateway is attached.</p>
      * <blockquote>
      * <p>This parameter takes effect only for VPC NAT gateways.</p>
      * </blockquote>
@@ -132,14 +129,14 @@ public class CreateNatGatewayShrinkRequest extends TeaModel {
     public String ipv4Prefix;
 
     /**
-     * <p>The IPv6 configuration information.</p>
+     * <p>The IPv6 configuration.</p>
      */
     @NameInMap("Ipv6Config")
     public String ipv6ConfigShrink;
 
     /**
      * <p>The name of the NAT gateway.</p>
-     * <p>The name must be 2 to 128 characters in length, and must start with a letter or Chinese character. It can contain digits, underscores (_), and hyphens (-).</p>
+     * <p>The name must be 2 to 128 characters in length, and can contain digits, underscores (_), and hyphens (-). It must start with a letter or Chinese character.</p>
      * <p>If you do not specify this parameter, the system creates a default name for the NAT gateway.</p>
      * 
      * <strong>example:</strong>
@@ -149,7 +146,7 @@ public class CreateNatGatewayShrinkRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The private IP address that is allocated to the NAT gateway. Use an unallocated IP address in the vSwitch CIDR block to which the NAT gateway belongs. If this parameter is left empty, an IP address is randomly allocated.</p>
+     * <p>The private IP that is allocated to the NAT gateway. Use an unallocated IP address in the vSwitch CIDR block to which the NAT gateway is attached. If this parameter is left empty, an IP address is randomly allocated.</p>
      * <blockquote>
      * <p>This parameter takes effect only for VPC NAT gateways.</p>
      * </blockquote>
@@ -161,7 +158,7 @@ public class CreateNatGatewayShrinkRequest extends TeaModel {
     public String natIp;
 
     /**
-     * <p>The type of the NAT gateway. Valid values: <strong>Enhanced</strong>: enhanced NAT gateway.</p>
+     * <p>The type of the NAT gateway. Set the value to <strong>Enhanced</strong>, which specifies an enhanced NAT gateway.</p>
      * 
      * <strong>example:</strong>
      * <p>Enhanced</p>
@@ -216,7 +213,7 @@ public class CreateNatGatewayShrinkRequest extends TeaModel {
 
     /**
      * <p>The region ID of the NAT gateway.</p>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the region ID.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -266,12 +263,12 @@ public class CreateNatGatewayShrinkRequest extends TeaModel {
     public java.util.List<CreateNatGatewayShrinkRequestTag> tag;
 
     /**
-     * <p>The ID of the vSwitch to which the NAT gateway belongs.</p>
-     * <p>When you create a NAT gateway, you must specify the vSwitch to which the NAT gateway belongs. The system allocates an idle private IP address from the vSwitch to the NAT gateway.</p>
+     * <p>The ID of the vSwitch to which the NAT gateway is attached.</p>
+     * <p>When you create a NAT gateway, you must specify the vSwitch to which the NAT gateway is attached. The system allocates an idle private IP from the vSwitch to the NAT gateway.</p>
      * <ul>
      * <li><p>If you want to create a NAT gateway in an existing vSwitch, make sure that the zone to which the vSwitch belongs supports NAT gateways and the vSwitch has available IP addresses.</p>
      * </li>
-     * <li><p>If you have not created a vSwitch, create a vSwitch in a zone that supports NAT gateways, and then specify the vSwitch to which the NAT gateway belongs.</p>
+     * <li><p>If you have not created a vSwitch, create a vSwitch in a zone that supports NAT gateways, and then specify the vSwitch for the NAT gateway.</p>
      * </li>
      * </ul>
      * <blockquote>
@@ -526,7 +523,7 @@ public class CreateNatGatewayShrinkRequest extends TeaModel {
 
     public static class CreateNatGatewayShrinkRequestTag extends TeaModel {
         /**
-         * <p>The tag key. When you call the API operation, use the Tag.N.Key format. Valid values of N: 1 to 20. The tag key cannot be an empty string. The tag key can be up to 128 characters in length, and cannot start with aliyun or acs:. It cannot contain http:// or https://.</p>
+         * <p>The tag key. When you call the API operation, use the Tag.N.Key format. Valid values of N: 1 to 20. The tag key cannot be an empty string. It can be up to 128 characters in length, and cannot start with aliyun or acs:. It cannot contain http:// or https://.</p>
          * 
          * <strong>example:</strong>
          * <p>TestKey</p>
@@ -535,7 +532,7 @@ public class CreateNatGatewayShrinkRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value. When you call the API operation, use the Tag.N.Value format. Valid values of N: 1 to 20. The tag value cannot be an empty string. The tag value can be up to 128 characters in length, and cannot start with aliyun or acs:. It cannot contain http:// or https://.</p>
+         * <p>The tag value. When you call the API operation, use the Tag.N.Value format. Valid values of N: 1 to 20. The tag value cannot be an empty string. It can be up to 128 characters in length, and cannot start with aliyun or acs:. It cannot contain http:// or https://.</p>
          * 
          * <strong>example:</strong>
          * <p>TestValue</p>

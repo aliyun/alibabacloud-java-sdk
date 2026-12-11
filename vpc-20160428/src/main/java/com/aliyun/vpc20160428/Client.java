@@ -6634,17 +6634,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>When you call this operation, take note of the following items:</p>
+     * <p>Note the following when you call this operation:</p>
      * <ul>
-     * <li>When you create a NAT gateway for the first time, the system performs automatic creation of a service-linked role named AliyunServiceRoleForNatgw and associates an access policy named AliyunServiceRolePolicyForNatgw with the role. This grants the NAT gateway the permissions to access other cloud resources. For more information, see <a href="https://help.aliyun.com/document_detail/174251.html">Service-linked roles</a>.</li>
-     * <li>After an enhanced Internet NAT gateway is created, the system automatically adds a route whose destination CIDR block is 0.0.0.0/0 and whose next hop is the NAT gateway to the route table of the VPC. This route is used to forward traffic to the NAT gateway.</li>
-     * <li>The <strong>CreateNatGateway</strong> operation is asynchronous. The system first returns the instance ID of the NAT gateway (Internet NAT gateway or VPC NAT gateway), but the NAT gateway instance is not yet created and the creation task is still running in the background. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeNatGateways">DescribeNatGateways</a> operation to query the status of the NAT gateway.<ul>
+     * <li>The first time you create a NAT gateway, the system automatically creates a service-linked role named AliyunServiceRoleForNatgw and associates an access policy named AliyunServiceRolePolicyForNatgw with the role. This allows the NAT gateway to access other cloud resources. For more information, see <a href="https://help.aliyun.com/document_detail/174251.html">Service-linked roles</a>.</li>
+     * <li>After an enhanced Internet NAT gateway is created, the system automatically adds a route to the route table of the VPC. The destination CIDR block of the route is 0.0.0.0/0 and the next hop is the NAT gateway. This route is used to route traffic to the NAT gateway.</li>
+     * <li><strong>CreateNatGateway</strong> is an asynchronous operation. The system returns the instance ID of the NAT gateway (Internet NAT gateway or VPC NAT gateway) before the NAT gateway instance is created. The creation task is still running in the background. You can call <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeNatGateways">DescribeNatGateways</a> to query the status of the NAT gateway.<ul>
      * <li>If the NAT gateway is in the <strong>Creating</strong> state, the NAT gateway is being created. In this state, you can only perform query operations.</li>
      * <li>If the NAT gateway is in the <strong>Available</strong> state, the NAT gateway is created.</li>
      * </ul>
      * </li>
      * </ul>
-     * <p> It takes 1 to 3 minutes to create a NAT gateway.</p>
+     * <p> Creating a NAT gateway typically takes 1 to 3 minutes.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates an enhanced Internet NAT gateway or a VPC NAT gateway.</p>
@@ -6797,17 +6797,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>When you call this operation, take note of the following items:</p>
+     * <p>Note the following when you call this operation:</p>
      * <ul>
-     * <li>When you create a NAT gateway for the first time, the system performs automatic creation of a service-linked role named AliyunServiceRoleForNatgw and associates an access policy named AliyunServiceRolePolicyForNatgw with the role. This grants the NAT gateway the permissions to access other cloud resources. For more information, see <a href="https://help.aliyun.com/document_detail/174251.html">Service-linked roles</a>.</li>
-     * <li>After an enhanced Internet NAT gateway is created, the system automatically adds a route whose destination CIDR block is 0.0.0.0/0 and whose next hop is the NAT gateway to the route table of the VPC. This route is used to forward traffic to the NAT gateway.</li>
-     * <li>The <strong>CreateNatGateway</strong> operation is asynchronous. The system first returns the instance ID of the NAT gateway (Internet NAT gateway or VPC NAT gateway), but the NAT gateway instance is not yet created and the creation task is still running in the background. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeNatGateways">DescribeNatGateways</a> operation to query the status of the NAT gateway.<ul>
+     * <li>The first time you create a NAT gateway, the system automatically creates a service-linked role named AliyunServiceRoleForNatgw and associates an access policy named AliyunServiceRolePolicyForNatgw with the role. This allows the NAT gateway to access other cloud resources. For more information, see <a href="https://help.aliyun.com/document_detail/174251.html">Service-linked roles</a>.</li>
+     * <li>After an enhanced Internet NAT gateway is created, the system automatically adds a route to the route table of the VPC. The destination CIDR block of the route is 0.0.0.0/0 and the next hop is the NAT gateway. This route is used to route traffic to the NAT gateway.</li>
+     * <li><strong>CreateNatGateway</strong> is an asynchronous operation. The system returns the instance ID of the NAT gateway (Internet NAT gateway or VPC NAT gateway) before the NAT gateway instance is created. The creation task is still running in the background. You can call <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeNatGateways">DescribeNatGateways</a> to query the status of the NAT gateway.<ul>
      * <li>If the NAT gateway is in the <strong>Creating</strong> state, the NAT gateway is being created. In this state, you can only perform query operations.</li>
      * <li>If the NAT gateway is in the <strong>Available</strong> state, the NAT gateway is created.</li>
      * </ul>
      * </li>
      * </ul>
-     * <p> It takes 1 to 3 minutes to create a NAT gateway.</p>
+     * <p> Creating a NAT gateway typically takes 1 to 3 minutes.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates an enhanced Internet NAT gateway or a VPC NAT gateway.</p>
@@ -9218,21 +9218,21 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>When you invoke this operation to create a reserved CIDR block for a vSwitch, take note of the following items:</p>
      * <ul>
-     * <li>The maximum number of reserved IPv4 CIDR blocks and reserved IPv6 CIDR blocks in a VPC is 100 each.</li>
+     * <li>A VPC supports a maximum of 100 reserved IPv4 CIDR blocks and 100 reserved IPv6 CIDR blocks.</li>
      * <li>A reserved CIDR block cannot contain the system reserved IP addresses of the vSwitch to which it belongs.<ul>
-     * <li>IPv4 CIDR block: The first IP address and the last three IP addresses of the vSwitch are system reserved IP addresses.</li>
-     * <li>IPv6 CIDR block: The first IP address and the last nine IP addresses of the vSwitch are system reserved IP addresses.</li>
+     * <li>IPv4 CIDR block: The first and the last three IP addresses of the vSwitch are system reserved IP addresses.</li>
+     * <li>IPv6 CIDR block: The first and the last nine IP addresses of the vSwitch are system reserved IP addresses.</li>
      * </ul>
      * </li>
-     * <li>The <strong>CreateVSwitchCidrReservation</strong> operation is asynchronous. After you send a request, the system returns an instance ID, but the reserved CIDR block for a vSwitch has not been created. The system continues to run the background node. You can invoke <a href="https://help.aliyun.com/document_detail/610155.html">ListVSwitchCidrReservations</a> to query the creation status of the reserved CIDR block for a vSwitch:<ul>
-     * <li>If the reserved CIDR block for a vSwitch is in the <strong>Assigning</strong> state, the reserved CIDR block for a vSwitch is being allocated.</li>
-     * <li>If the reserved CIDR block for a vSwitch is in the <strong>Assigned</strong> state, the reserved CIDR block for a vSwitch has been allocated.</li>
+     * <li>The <strong>CreateVSwitchCidrReservation</strong> operation is asynchronous. After you invoke this operation, the system returns an instance ID. However, the reserved CIDR block for a vSwitch is not yet created, and the background node is still in progress. You can invoke the <a href="https://help.aliyun.com/document_detail/610155.html">ListVSwitchCidrReservations</a> operation to query the creation status of the reserved CIDR block for a vSwitch:<ul>
+     * <li>If the reserved CIDR block for a vSwitch is in the <strong>Assigning</strong> state, the reserved CIDR block is being allocated.</li>
+     * <li>If the reserved CIDR block for a vSwitch is in the <strong>Assigned</strong> state, the reserved CIDR block is allocated.</li>
      * </ul>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a reserved CIDR block for a vSwitch by calling the CreateVSwitchCidrReservation operation.</p>
+     * <p>Creates a reserved CIDR block for a vSwitch.</p>
      * 
      * @param request CreateVSwitchCidrReservationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9326,21 +9326,21 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>When you invoke this operation to create a reserved CIDR block for a vSwitch, take note of the following items:</p>
      * <ul>
-     * <li>The maximum number of reserved IPv4 CIDR blocks and reserved IPv6 CIDR blocks in a VPC is 100 each.</li>
+     * <li>A VPC supports a maximum of 100 reserved IPv4 CIDR blocks and 100 reserved IPv6 CIDR blocks.</li>
      * <li>A reserved CIDR block cannot contain the system reserved IP addresses of the vSwitch to which it belongs.<ul>
-     * <li>IPv4 CIDR block: The first IP address and the last three IP addresses of the vSwitch are system reserved IP addresses.</li>
-     * <li>IPv6 CIDR block: The first IP address and the last nine IP addresses of the vSwitch are system reserved IP addresses.</li>
+     * <li>IPv4 CIDR block: The first and the last three IP addresses of the vSwitch are system reserved IP addresses.</li>
+     * <li>IPv6 CIDR block: The first and the last nine IP addresses of the vSwitch are system reserved IP addresses.</li>
      * </ul>
      * </li>
-     * <li>The <strong>CreateVSwitchCidrReservation</strong> operation is asynchronous. After you send a request, the system returns an instance ID, but the reserved CIDR block for a vSwitch has not been created. The system continues to run the background node. You can invoke <a href="https://help.aliyun.com/document_detail/610155.html">ListVSwitchCidrReservations</a> to query the creation status of the reserved CIDR block for a vSwitch:<ul>
-     * <li>If the reserved CIDR block for a vSwitch is in the <strong>Assigning</strong> state, the reserved CIDR block for a vSwitch is being allocated.</li>
-     * <li>If the reserved CIDR block for a vSwitch is in the <strong>Assigned</strong> state, the reserved CIDR block for a vSwitch has been allocated.</li>
+     * <li>The <strong>CreateVSwitchCidrReservation</strong> operation is asynchronous. After you invoke this operation, the system returns an instance ID. However, the reserved CIDR block for a vSwitch is not yet created, and the background node is still in progress. You can invoke the <a href="https://help.aliyun.com/document_detail/610155.html">ListVSwitchCidrReservations</a> operation to query the creation status of the reserved CIDR block for a vSwitch:<ul>
+     * <li>If the reserved CIDR block for a vSwitch is in the <strong>Assigning</strong> state, the reserved CIDR block is being allocated.</li>
+     * <li>If the reserved CIDR block for a vSwitch is in the <strong>Assigned</strong> state, the reserved CIDR block is allocated.</li>
      * </ul>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a reserved CIDR block for a vSwitch by calling the CreateVSwitchCidrReservation operation.</p>
+     * <p>Creates a reserved CIDR block for a vSwitch.</p>
      * 
      * @param request CreateVSwitchCidrReservationRequest
      * @return CreateVSwitchCidrReservationResponse
@@ -9438,18 +9438,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>The IPsec-VPN connection must be associated with a transit router instance. For more information, see <a href="https://help.aliyun.com/document_detail/468249.html">CreateTransitRouterVpnAttachment</a>.</li>
-     * <li>Adding a destination route with a destination CIDR block of 0.0.0.0/0 is not supported.</li>
-     * <li>Do not add a destination route whose destination CIDR block is 100.64.0.0/10, a subnet of 100.64.0.0/10, or a CIDR block that contains 100.64.0.0/10. Such route entries cause the console to fail to display the status of the IPsec-VPN connection or cause IPsec negotiation to fail.</li>
-     * <li><strong>CreateVcoRouteEntry</strong> is an asynchronous operation. After you send a request, the system returns an instance ID but the destination route entry is not yet created. The creation task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/53046.html">DescribeVpnConnection</a> to query the creation status of the destination route entry:<ul>
-     * <li>If the IPsec-VPN connection is in the <strong>updating</strong> state, the destination route entry is being created.</li>
-     * <li>If the IPsec-VPN connection is in the <strong>attached</strong> state, the destination route entry is created.</li>
+     * <li>You cannot add a destination route whose destination CIDR block is 0.0.0.0/0.</li>
+     * <li>Do not add a destination route whose destination CIDR block is 100.64.0.0/10, a subnet of 100.64.0.0/10, or a CIDR block that contains 100.64.0.0/10. Such routes prevent the console from displaying the status of the IPsec-VPN connection or cause the IPsec-VPN connection negotiation to fail.</li>
+     * <li>The <strong>CreateVcoRouteEntry</strong> operation is asynchronous. The system returns an instance ID before the destination route is created. The creation task continues to run in the background. You can call the <a href="https://help.aliyun.com/document_detail/2526951.html">DescribeVpnConnection</a> operation to query the creation status of the destination route:<ul>
+     * <li>If the IPsec-VPN connection is in the <strong>updating</strong> state, the destination route is being created.</li>
+     * <li>If the IPsec-VPN connection is in the <strong>attached</strong> state, the destination route is created.</li>
      * </ul>
      * </li>
-     * <li>The <strong>CreateVcoRouteEntry</strong> operation does not support concurrent creation of destination route entries for the same IPsec-VPN connection.</li>
+     * <li>The <strong>CreateVcoRouteEntry</strong> operation does not support concurrent creation of destination routes for the same IPsec-VPN connection.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Calls the CreateVcoRouteEntry operation to add a destination route entry to an IPsec-VPN connection.</p>
+     * <p>Adds a destination route to an IPsec-VPN connection.</p>
      * 
      * @param request CreateVcoRouteEntryRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9527,18 +9527,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <ul>
      * <li>The IPsec-VPN connection must be associated with a transit router instance. For more information, see <a href="https://help.aliyun.com/document_detail/468249.html">CreateTransitRouterVpnAttachment</a>.</li>
-     * <li>Adding a destination route with a destination CIDR block of 0.0.0.0/0 is not supported.</li>
-     * <li>Do not add a destination route whose destination CIDR block is 100.64.0.0/10, a subnet of 100.64.0.0/10, or a CIDR block that contains 100.64.0.0/10. Such route entries cause the console to fail to display the status of the IPsec-VPN connection or cause IPsec negotiation to fail.</li>
-     * <li><strong>CreateVcoRouteEntry</strong> is an asynchronous operation. After you send a request, the system returns an instance ID but the destination route entry is not yet created. The creation task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/53046.html">DescribeVpnConnection</a> to query the creation status of the destination route entry:<ul>
-     * <li>If the IPsec-VPN connection is in the <strong>updating</strong> state, the destination route entry is being created.</li>
-     * <li>If the IPsec-VPN connection is in the <strong>attached</strong> state, the destination route entry is created.</li>
+     * <li>You cannot add a destination route whose destination CIDR block is 0.0.0.0/0.</li>
+     * <li>Do not add a destination route whose destination CIDR block is 100.64.0.0/10, a subnet of 100.64.0.0/10, or a CIDR block that contains 100.64.0.0/10. Such routes prevent the console from displaying the status of the IPsec-VPN connection or cause the IPsec-VPN connection negotiation to fail.</li>
+     * <li>The <strong>CreateVcoRouteEntry</strong> operation is asynchronous. The system returns an instance ID before the destination route is created. The creation task continues to run in the background. You can call the <a href="https://help.aliyun.com/document_detail/2526951.html">DescribeVpnConnection</a> operation to query the creation status of the destination route:<ul>
+     * <li>If the IPsec-VPN connection is in the <strong>updating</strong> state, the destination route is being created.</li>
+     * <li>If the IPsec-VPN connection is in the <strong>attached</strong> state, the destination route is created.</li>
      * </ul>
      * </li>
-     * <li>The <strong>CreateVcoRouteEntry</strong> operation does not support concurrent creation of destination route entries for the same IPsec-VPN connection.</li>
+     * <li>The <strong>CreateVcoRouteEntry</strong> operation does not support concurrent creation of destination routes for the same IPsec-VPN connection.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Calls the CreateVcoRouteEntry operation to add a destination route entry to an IPsec-VPN connection.</p>
+     * <p>Adds a destination route to an IPsec-VPN connection.</p>
      * 
      * @param request CreateVcoRouteEntryRequest
      * @return CreateVcoRouteEntryResponse
@@ -10198,17 +10198,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>By invoking the CreateVpconnFromVbr operation, a partner can transform the routing mode of shared Express Connect circuits used by a tenant from cross-account VBR push to cross-account shared port push. The transform procedure does not affect the tenant\&quot;s services.
-     * Before you execute the transform procedure:
-     * The partner must notify the tenant about the service upgrade in advance and ensure that the tenant has enabled outbound traffic billing. For information about how to enable outbound traffic billing, see <a href="https://help.aliyun.com/document_detail/274385.html">Enable outbound traffic billing</a>.
-     * After the transform procedure is complete:</p>
+     * <p>You can invoke the CreateVpconnFromVbr operation to transform the delivery method of shared Express Connect circuits used by a tenant from pushing a cross-account VBR to pushing a cross-account shared port. This procedure does not affect the services of the tenant.
+     * Before you execute the transform operation:
+     * Notify the tenant about the service upgrade in advance and make sure that the tenant has enabled outbound traffic billing. For more information about how to enable outbound traffic billing, see <a href="https://help.aliyun.com/document_detail/274385.html">Enable outbound traffic billing</a>.
+     * After the transform operation is executed:</p>
      * <ol>
-     * <li>A shared port is added to the tenant\&quot;s account. The tenant must invoke the <a href="https://help.aliyun.com/document_detail/324198.html">ConfirmPhysicalConnection</a> operation to accept the shared port.</li>
-     * <li>After the tenant accepts the shared port, the partner must invoke the <a href="https://help.aliyun.com/document_detail/324191.html">AttachVbrToVpconn</a> operation to associate the VBR instance with the tenant\&quot;s shared Express Connect circuits instance.</li>
+     * <li>A shared port is added to the account of the tenant. The tenant must invoke the <a href="https://help.aliyun.com/document_detail/2982518.html">ConfirmPhysicalConnection</a> operation to accept the shared port.</li>
+     * <li>After the tenant accepts the shared port, you must invoke the <a href="https://help.aliyun.com/document_detail/2982515.html">AttachVbrToVpconn</a> operation to attach the VBR instance to the shared Express Connect circuits of the tenant.</li>
      * </ol>
      * 
      * <b>summary</b> : 
-     * <p>Transforms the routing mode of shared Express Connect circuits from cross-account Virtual Border Router (VBR) push to cross-account shared port push.</p>
+     * <p>Transforms the delivery method of shared Express Connect circuits from pushing a cross-account border routing vRouter (Virtual Border Router) to pushing a cross-account shared port.</p>
      * 
      * @param request CreateVpconnFromVbrRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10256,17 +10256,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>By invoking the CreateVpconnFromVbr operation, a partner can transform the routing mode of shared Express Connect circuits used by a tenant from cross-account VBR push to cross-account shared port push. The transform procedure does not affect the tenant\&quot;s services.
-     * Before you execute the transform procedure:
-     * The partner must notify the tenant about the service upgrade in advance and ensure that the tenant has enabled outbound traffic billing. For information about how to enable outbound traffic billing, see <a href="https://help.aliyun.com/document_detail/274385.html">Enable outbound traffic billing</a>.
-     * After the transform procedure is complete:</p>
+     * <p>You can invoke the CreateVpconnFromVbr operation to transform the delivery method of shared Express Connect circuits used by a tenant from pushing a cross-account VBR to pushing a cross-account shared port. This procedure does not affect the services of the tenant.
+     * Before you execute the transform operation:
+     * Notify the tenant about the service upgrade in advance and make sure that the tenant has enabled outbound traffic billing. For more information about how to enable outbound traffic billing, see <a href="https://help.aliyun.com/document_detail/274385.html">Enable outbound traffic billing</a>.
+     * After the transform operation is executed:</p>
      * <ol>
-     * <li>A shared port is added to the tenant\&quot;s account. The tenant must invoke the <a href="https://help.aliyun.com/document_detail/324198.html">ConfirmPhysicalConnection</a> operation to accept the shared port.</li>
-     * <li>After the tenant accepts the shared port, the partner must invoke the <a href="https://help.aliyun.com/document_detail/324191.html">AttachVbrToVpconn</a> operation to associate the VBR instance with the tenant\&quot;s shared Express Connect circuits instance.</li>
+     * <li>A shared port is added to the account of the tenant. The tenant must invoke the <a href="https://help.aliyun.com/document_detail/2982518.html">ConfirmPhysicalConnection</a> operation to accept the shared port.</li>
+     * <li>After the tenant accepts the shared port, you must invoke the <a href="https://help.aliyun.com/document_detail/2982515.html">AttachVbrToVpconn</a> operation to attach the VBR instance to the shared Express Connect circuits of the tenant.</li>
      * </ol>
      * 
      * <b>summary</b> : 
-     * <p>Transforms the routing mode of shared Express Connect circuits from cross-account Virtual Border Router (VBR) push to cross-account shared port push.</p>
+     * <p>Transforms the delivery method of shared Express Connect circuits from pushing a cross-account border routing vRouter (Virtual Border Router) to pushing a cross-account shared port.</p>
      * 
      * @param request CreateVpconnFromVbrRequest
      * @return CreateVpconnFromVbrResponse
@@ -10282,15 +10282,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Notice: </p>
      * </blockquote>
      * <ul>
-     * <li>When you bindIPsec-VPN connections to a transit router, the connections have been upgraded to dual-tunnel mode. When you create an IPsec-VPN connection, in addition to the required parameters, only the following request parameters for dual-tunnel mode are supported: <strong>ClientToken</strong>, <strong>Name</strong>, <strong>NetworkType</strong>, <strong>EffectImmediately</strong>, <strong>Tags</strong> array, <strong>ResourceGroupId</strong>, <strong>TunnelOptionsSpecification</strong> array, and <strong>EnableTunnelsBgp</strong>. For more information, see <a href="https://help.aliyun.com/document_detail/2853535.html">Dual-tunnel IPsec-VPN connections bound to a transit router</a>.</li>
-     * <li>An IPsec-VPN connection created by calling the <code>CreateVpnAttachment</code> operation is not bound to any resource by default. You can call the <a href="https://help.aliyun.com/document_detail/443993.html">CreateTransitRouterVpnAttachment</a> operation to bind the IPsec-VPN connection to a transit router instance. After the IPsec-VPN connection is bound to a transit router instance, the system assigns a gateway IP address to the IPsec-VPN connection. You can call the <a href="https://help.aliyun.com/document_detail/2526951.html">DescribeVpnConnection</a> operation to view the gateway IP address.</li>
+     * <li>In the scenario where an IPsec-VPN connection is associated with a transit router, the IPsec-VPN connection is upgraded to the dual-tunnel mode. When you create an IPsec-VPN connection, apart from the required parameters, you can only configure the following request parameters related to the dual-tunnel mode: <strong>ClientToken</strong>, <strong>Name</strong>, <strong>NetworkType</strong>, <strong>EffectImmediately</strong>, the <strong>Tags</strong> array, <strong>ResourceGroupId</strong>, the <strong>TunnelOptionsSpecification</strong> array, and <strong>EnableTunnelsBgp</strong>. For more information, see <a href="https://help.aliyun.com/document_detail/2853535.html">Description of dual-tunnel IPsec-VPN connections associated with transit routers</a>.</li>
+     * <li>An IPsec-VPN connection created by calling the <code>CreateVpnAttachment</code> operation is not associated with any resource by default. You can call the <a href="https://help.aliyun.com/document_detail/443993.html">CreateTransitRouterVpnAttachment</a> operation to associate the IPsec-VPN connection with a transit router. After the IPsec-VPN connection is associated with a transit router, the system assigns a gateway IP address to the IPsec-VPN connection. You can call the <a href="https://help.aliyun.com/document_detail/2526951.html">DescribeVpnConnection</a> operation to view the IP address.</li>
      * </ul>
      * <h3>Before you begin</h3>
-     * <p>Before you create an IPsec-VPN connection, make sure that you have created a customer gateway in the region where the IPsec-VPN connection will be deployed. For more information, see <a href="https://help.aliyun.com/document_detail/120368.html">CreateCustomerGateway</a>.
-     * If you want to add BGP configurations to the IPsec-VPN connection, make sure that an autonomous system number has been added to the customer gateway.</p>
+     * <p>Before you create an IPsec-VPN connection, make sure that you have created a customer gateway in the region where the IPsec-VPN connection resides. For more information, see <a href="https://help.aliyun.com/document_detail/120368.html">CreateCustomerGateway</a>.</p>
+     * <p>If you want to add BGP configurations to the IPsec-VPN connection, make sure that an autonomous system number (ASN) is added to the customer gateway.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates an IPsec-VPN connection to be associated with a transit router instance by calling the CreateVpnAttachment operation.</p>
+     * <p>Creates an IPsec-VPN connection to associate with a transit router.</p>
      * 
      * @param request CreateVpnAttachmentRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10347,6 +10347,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("IpsecConfig", request.ipsecConfig);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.localIpv6Subnet)) {
+            query.put("LocalIpv6Subnet", request.localIpv6Subnet);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.localSubnet)) {
             query.put("LocalSubnet", request.localSubnet);
         }
@@ -10371,6 +10375,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("RemoteCaCert", request.remoteCaCert);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.remoteIpv6Subnet)) {
+            query.put("RemoteIpv6Subnet", request.remoteIpv6Subnet);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.remoteSubnet)) {
             query.put("RemoteSubnet", request.remoteSubnet);
         }
@@ -10393,6 +10401,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.tunnelBandwidth)) {
             query.put("TunnelBandwidth", request.tunnelBandwidth);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tunnelInsideIpVersion)) {
+            query.put("TunnelInsideIpVersion", request.tunnelInsideIpVersion);
         }
 
         java.util.Map<String, Object> body = new java.util.HashMap<>();
@@ -10429,15 +10441,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Notice: </p>
      * </blockquote>
      * <ul>
-     * <li>When you bindIPsec-VPN connections to a transit router, the connections have been upgraded to dual-tunnel mode. When you create an IPsec-VPN connection, in addition to the required parameters, only the following request parameters for dual-tunnel mode are supported: <strong>ClientToken</strong>, <strong>Name</strong>, <strong>NetworkType</strong>, <strong>EffectImmediately</strong>, <strong>Tags</strong> array, <strong>ResourceGroupId</strong>, <strong>TunnelOptionsSpecification</strong> array, and <strong>EnableTunnelsBgp</strong>. For more information, see <a href="https://help.aliyun.com/document_detail/2853535.html">Dual-tunnel IPsec-VPN connections bound to a transit router</a>.</li>
-     * <li>An IPsec-VPN connection created by calling the <code>CreateVpnAttachment</code> operation is not bound to any resource by default. You can call the <a href="https://help.aliyun.com/document_detail/443993.html">CreateTransitRouterVpnAttachment</a> operation to bind the IPsec-VPN connection to a transit router instance. After the IPsec-VPN connection is bound to a transit router instance, the system assigns a gateway IP address to the IPsec-VPN connection. You can call the <a href="https://help.aliyun.com/document_detail/2526951.html">DescribeVpnConnection</a> operation to view the gateway IP address.</li>
+     * <li>In the scenario where an IPsec-VPN connection is associated with a transit router, the IPsec-VPN connection is upgraded to the dual-tunnel mode. When you create an IPsec-VPN connection, apart from the required parameters, you can only configure the following request parameters related to the dual-tunnel mode: <strong>ClientToken</strong>, <strong>Name</strong>, <strong>NetworkType</strong>, <strong>EffectImmediately</strong>, the <strong>Tags</strong> array, <strong>ResourceGroupId</strong>, the <strong>TunnelOptionsSpecification</strong> array, and <strong>EnableTunnelsBgp</strong>. For more information, see <a href="https://help.aliyun.com/document_detail/2853535.html">Description of dual-tunnel IPsec-VPN connections associated with transit routers</a>.</li>
+     * <li>An IPsec-VPN connection created by calling the <code>CreateVpnAttachment</code> operation is not associated with any resource by default. You can call the <a href="https://help.aliyun.com/document_detail/443993.html">CreateTransitRouterVpnAttachment</a> operation to associate the IPsec-VPN connection with a transit router. After the IPsec-VPN connection is associated with a transit router, the system assigns a gateway IP address to the IPsec-VPN connection. You can call the <a href="https://help.aliyun.com/document_detail/2526951.html">DescribeVpnConnection</a> operation to view the IP address.</li>
      * </ul>
      * <h3>Before you begin</h3>
-     * <p>Before you create an IPsec-VPN connection, make sure that you have created a customer gateway in the region where the IPsec-VPN connection will be deployed. For more information, see <a href="https://help.aliyun.com/document_detail/120368.html">CreateCustomerGateway</a>.
-     * If you want to add BGP configurations to the IPsec-VPN connection, make sure that an autonomous system number has been added to the customer gateway.</p>
+     * <p>Before you create an IPsec-VPN connection, make sure that you have created a customer gateway in the region where the IPsec-VPN connection resides. For more information, see <a href="https://help.aliyun.com/document_detail/120368.html">CreateCustomerGateway</a>.</p>
+     * <p>If you want to add BGP configurations to the IPsec-VPN connection, make sure that an autonomous system number (ASN) is added to the customer gateway.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates an IPsec-VPN connection to be associated with a transit router instance by calling the CreateVpnAttachment operation.</p>
+     * <p>Creates an IPsec-VPN connection to associate with a transit router.</p>
      * 
      * @param request CreateVpnAttachmentRequest
      * @return CreateVpnAttachmentResponse
@@ -10924,17 +10936,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h3>Limits</h3>
      * <ul>
      * <li>0.0.0.0/0 is not supported as the destination CIDR block of a destination route.</li>
-     * <li>For a single-tunnel VPN gateway, a CIDR block that overlaps with 100.64.0.0/10 (including the CIDR block itself, its subnets, and its supernet) is not supported as the destination CIDR block of a destination route.</li>
+     * <li>For a single-tunnel VPN gateway, a CIDR block that overlaps with 100.64.0.0/10 (including the CIDR block itself, its subnets, and its parent CIDR blocks) is not supported as the destination CIDR block of a destination route.</li>
      * <li>The <strong>CreateVpnRouteEntry</strong> operation is asynchronous. The system returns the configuration information of the destination route, but the destination route is not yet created. The creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/2526915.html">DescribeVpnGateway</a> operation to query the creation status of the destination route:<ul>
-     * <li>If the VPN gateway is in the <strong>updating</strong> state, the destination route is being created.</li>
-     * <li>If the VPN gateway is in the <strong>active</strong> state, the destination route is created.</li>
+     * <li>If the VPN gateway instance is in the <strong>updating</strong> state, the destination route is being created.</li>
+     * <li>If the VPN gateway instance is in the <strong>active</strong> state, the destination route is created.</li>
      * </ul>
      * </li>
      * <li>The <strong>CreateVpnRouteEntry</strong> operation does not support concurrent creation of destination routes under the same VPN gateway.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a destination route for a VPN gateway. After the destination route is created, the VPN gateway matches the destination route based on the destination IP address of the traffic and forwards the traffic based on the matched destination route.</p>
+     * <p>Creates a destination route for a VPN gateway instance. After the destination route is created, the VPN gateway instance matches the destination route based on the destination IP address of the traffic and forwards the traffic according to the matched destination route.</p>
      * 
      * @param request CreateVpnRouteEntryRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11026,17 +11038,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <h3>Limits</h3>
      * <ul>
      * <li>0.0.0.0/0 is not supported as the destination CIDR block of a destination route.</li>
-     * <li>For a single-tunnel VPN gateway, a CIDR block that overlaps with 100.64.0.0/10 (including the CIDR block itself, its subnets, and its supernet) is not supported as the destination CIDR block of a destination route.</li>
+     * <li>For a single-tunnel VPN gateway, a CIDR block that overlaps with 100.64.0.0/10 (including the CIDR block itself, its subnets, and its parent CIDR blocks) is not supported as the destination CIDR block of a destination route.</li>
      * <li>The <strong>CreateVpnRouteEntry</strong> operation is asynchronous. The system returns the configuration information of the destination route, but the destination route is not yet created. The creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/2526915.html">DescribeVpnGateway</a> operation to query the creation status of the destination route:<ul>
-     * <li>If the VPN gateway is in the <strong>updating</strong> state, the destination route is being created.</li>
-     * <li>If the VPN gateway is in the <strong>active</strong> state, the destination route is created.</li>
+     * <li>If the VPN gateway instance is in the <strong>updating</strong> state, the destination route is being created.</li>
+     * <li>If the VPN gateway instance is in the <strong>active</strong> state, the destination route is created.</li>
      * </ul>
      * </li>
      * <li>The <strong>CreateVpnRouteEntry</strong> operation does not support concurrent creation of destination routes under the same VPN gateway.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a destination route for a VPN gateway. After the destination route is created, the VPN gateway matches the destination route based on the destination IP address of the traffic and forwards the traffic based on the matched destination route.</p>
+     * <p>Creates a destination route for a VPN gateway instance. After the destination route is created, the VPN gateway instance matches the destination route based on the destination IP address of the traffic and forwards the traffic according to the matched destination route.</p>
      * 
      * @param request CreateVpnRouteEntryRequest
      * @return CreateVpnRouteEntryResponse
@@ -15181,16 +15193,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li><strong>DeleteVcoRouteEntry</strong> is an asynchronous operation. After you send a request, the system returns a request ID, but the destination route entry is not yet deleted. The deletion task continues to run in the background. You can call <a href="https://help.aliyun.com/document_detail/53046.html">DescribeVpnConnection</a> to query the deletion status of the destination route entry:<ul>
+     * <li>The <strong>DeleteVcoRouteEntry</strong> operation is asynchronous. The system returns a request ID, but the destination route entry is not immediately deleted. The deletion task continues to run in the background. You can call the <a href="https://help.aliyun.com/document_detail/2526951.html">DescribeVpnConnection</a> operation to query the deletion status of the destination route entry:<ul>
      * <li>If the IPsec-VPN connection is in the <strong>updating</strong> state, the destination route entry is being deleted.</li>
      * <li>If the IPsec-VPN connection is in the <strong>attached</strong> state, the destination route entry is deleted.</li>
      * </ul>
      * </li>
-     * <li><strong>DeleteVcoRouteEntry</strong> does not support concurrent deletion of destination route entries for the same IPsec-VPN connection.</li>
+     * <li>The <strong>DeleteVcoRouteEntry</strong> operation does not support concurrent deletion of destination route entries for the same IPsec-VPN connection.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a destination route entry from an IPsec-VPN connection.</p>
+     * <p>Deletes a destination route entry of an IPsec-VPN connection.</p>
      * 
      * @param request DeleteVcoRouteEntryRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -15259,16 +15271,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li><strong>DeleteVcoRouteEntry</strong> is an asynchronous operation. After you send a request, the system returns a request ID, but the destination route entry is not yet deleted. The deletion task continues to run in the background. You can call <a href="https://help.aliyun.com/document_detail/53046.html">DescribeVpnConnection</a> to query the deletion status of the destination route entry:<ul>
+     * <li>The <strong>DeleteVcoRouteEntry</strong> operation is asynchronous. The system returns a request ID, but the destination route entry is not immediately deleted. The deletion task continues to run in the background. You can call the <a href="https://help.aliyun.com/document_detail/2526951.html">DescribeVpnConnection</a> operation to query the deletion status of the destination route entry:<ul>
      * <li>If the IPsec-VPN connection is in the <strong>updating</strong> state, the destination route entry is being deleted.</li>
      * <li>If the IPsec-VPN connection is in the <strong>attached</strong> state, the destination route entry is deleted.</li>
      * </ul>
      * </li>
-     * <li><strong>DeleteVcoRouteEntry</strong> does not support concurrent deletion of destination route entries for the same IPsec-VPN connection.</li>
+     * <li>The <strong>DeleteVcoRouteEntry</strong> operation does not support concurrent deletion of destination route entries for the same IPsec-VPN connection.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a destination route entry from an IPsec-VPN connection.</p>
+     * <p>Deletes a destination route entry of an IPsec-VPN connection.</p>
      * 
      * @param request DeleteVcoRouteEntryRequest
      * @return DeleteVcoRouteEntryResponse
@@ -20610,7 +20622,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the SSL servers that have been created.</p>
+     * <p>Queries created SSL-VPN servers.</p>
      * 
      * @param request DescribeSslVpnServersRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -20682,7 +20694,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the SSL servers that have been created.</p>
+     * <p>Queries created SSL-VPN servers.</p>
      * 
      * @param request DescribeSslVpnServersRequest
      * @return DescribeSslVpnServersResponse
@@ -21090,10 +21102,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The <strong>DescribeVSwitches</strong> operation may return the <strong>Throttling.DeepPageSkip</strong> error code when deep paging and page skipping are performed frequently. Reduce the query frequency or use sequential paging.</p>
+     * <p>The <strong>DescribeVSwitches</strong> operation may return the <strong>Throttling.DeepPageSkip</strong> error code when deep pagination with frequent page skipping is used. Reduce the query frequency or use sequential pagination.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries networkable information. Internal networks are organized by vSwitch.</p>
+     * <p>Queries information about available networks. Internal networks are organized by vSwitch.</p>
      * 
      * @param request DescribeVSwitchesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -21197,10 +21209,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The <strong>DescribeVSwitches</strong> operation may return the <strong>Throttling.DeepPageSkip</strong> error code when deep paging and page skipping are performed frequently. Reduce the query frequency or use sequential paging.</p>
+     * <p>The <strong>DescribeVSwitches</strong> operation may return the <strong>Throttling.DeepPageSkip</strong> error code when deep pagination with frequent page skipping is used. Reduce the query frequency or use sequential pagination.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries networkable information. Internal networks are organized by vSwitch.</p>
+     * <p>Queries information about available networks. Internal networks are organized by vSwitch.</p>
      * 
      * @param request DescribeVSwitchesRequest
      * @return DescribeVSwitchesResponse
@@ -21790,7 +21802,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the configuration information of IPsec-VPN connections that are associated with transit router instances.</p>
+     * <p>Queries the configuration information of IPsec-VPN connections attached to transit router instances.</p>
      * 
      * @param request DescribeVpnAttachmentsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -21831,6 +21843,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("ResourceOwnerId", request.resourceOwnerId);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.tunnelInsideIpVersion)) {
+            query.put("TunnelInsideIpVersion", request.tunnelInsideIpVersion);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.vpnConnectionId)) {
             query.put("VpnConnectionId", request.vpnConnectionId);
         }
@@ -21854,7 +21870,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the configuration information of IPsec-VPN connections that are associated with transit router instances.</p>
+     * <p>Queries the configuration information of IPsec-VPN connections attached to transit router instances.</p>
      * 
      * @param request DescribeVpnAttachmentsRequest
      * @return DescribeVpnAttachmentsResponse
@@ -22018,7 +22034,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries information about IPsec-VPN connections.</p>
+     * <p>Queries the details of IPsec-VPN connections.</p>
      * 
      * @param request DescribeVpnConnectionsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -22094,7 +22110,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries information about IPsec-VPN connections.</p>
+     * <p>Queries the details of IPsec-VPN connections.</p>
      * 
      * @param request DescribeVpnConnectionsRequest
      * @return DescribeVpnConnectionsResponse
@@ -24634,10 +24650,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>When you call the <strong>GetVpnGatewayDiagnoseResult</strong> operation, in addition to the required parameters, you must specify at least one of the <strong>DiagnoseId</strong> and <strong>VpnGatewayId</strong> parameters.</p>
+     * <blockquote>
+     * <p>This operation is deprecated. To diagnose the connectivity of an IPsec-VPN connection, use the self-service diagnosis feature. For more information, see <a href="https://help.aliyun.com/document_detail/611677.html">Use self-service diagnosis</a>.
+     * When you call the <strong>GetVpnGatewayDiagnoseResult</strong> operation, you must specify at least one of the <strong>DiagnoseId</strong> and <strong>VpnGatewayId</strong> parameters in addition to the required parameters.</p>
+     * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Queries the one-click diagnosis result of a VPN gateway instance.</p>
+     * <p>Queries the one-click diagnosis results of a VPN gateway instance.</p>
      * 
      * @param request GetVpnGatewayDiagnoseResultRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -24681,10 +24700,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>When you call the <strong>GetVpnGatewayDiagnoseResult</strong> operation, in addition to the required parameters, you must specify at least one of the <strong>DiagnoseId</strong> and <strong>VpnGatewayId</strong> parameters.</p>
+     * <blockquote>
+     * <p>This operation is deprecated. To diagnose the connectivity of an IPsec-VPN connection, use the self-service diagnosis feature. For more information, see <a href="https://help.aliyun.com/document_detail/611677.html">Use self-service diagnosis</a>.
+     * When you call the <strong>GetVpnGatewayDiagnoseResult</strong> operation, you must specify at least one of the <strong>DiagnoseId</strong> and <strong>VpnGatewayId</strong> parameters in addition to the required parameters.</p>
+     * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Queries the one-click diagnosis result of a VPN gateway instance.</p>
+     * <p>Queries the one-click diagnosis results of a VPN gateway instance.</p>
      * 
      * @param request GetVpnGatewayDiagnoseResultRequest
      * @return GetVpnGatewayDiagnoseResultResponse
@@ -31539,17 +31561,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p><em>Before you begin</em>*: The VpnConnectionId must be an IPsec-VPN connection that is associated with a transit router instance. For more information, see CreateTransitRouterVpnAttachment.</p>
      * <ul>
-     * <li><strong>ModifyVcoRouteEntryWeight</strong> is an asynchronous operation. After a request is sent, the system returns a request ID, but the weight of the destination route entry has not been modified yet. The modification task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/53046.html">DescribeVpnConnection</a> to query the modification status of the destination route entry weight:<ul>
+     * <li>The <strong>ModifyVcoRouteEntryWeight</strong> operation is asynchronous. The system returns a request ID, but the weight of the destination route entry is not immediately modified. The modification task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/2526951.html">DescribeVpnConnection</a> operation to query the modification status of the weight of the destination route entry:<ul>
      * <li>If the IPsec-VPN connection is in the <strong>updating</strong> state, the weight of the destination route entry is being modified.</li>
      * <li>If the IPsec-VPN connection is in the <strong>attached</strong> state, the weight of the destination route entry is modified.</li>
      * </ul>
      * </li>
-     * <li><strong>ModifyVcoRouteEntryWeight</strong> does not support concurrent modifications of destination route entry weights for the same IPsec-VPN connection.</li>
+     * <li>The <strong>ModifyVcoRouteEntryWeight</strong> operation does not support concurrent modification of the weight of destination route entries under the same IPsec-VPN connection.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the weight of a destination route entry for an IPsec-VPN connection.</p>
+     * <p>Modifies the weight of a destination route entry under an IPsec-VPN connection.</p>
      * 
      * @param request ModifyVcoRouteEntryWeightRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -31621,17 +31644,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p><em>Before you begin</em>*: The VpnConnectionId must be an IPsec-VPN connection that is associated with a transit router instance. For more information, see CreateTransitRouterVpnAttachment.</p>
      * <ul>
-     * <li><strong>ModifyVcoRouteEntryWeight</strong> is an asynchronous operation. After a request is sent, the system returns a request ID, but the weight of the destination route entry has not been modified yet. The modification task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/53046.html">DescribeVpnConnection</a> to query the modification status of the destination route entry weight:<ul>
+     * <li>The <strong>ModifyVcoRouteEntryWeight</strong> operation is asynchronous. The system returns a request ID, but the weight of the destination route entry is not immediately modified. The modification task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/2526951.html">DescribeVpnConnection</a> operation to query the modification status of the weight of the destination route entry:<ul>
      * <li>If the IPsec-VPN connection is in the <strong>updating</strong> state, the weight of the destination route entry is being modified.</li>
      * <li>If the IPsec-VPN connection is in the <strong>attached</strong> state, the weight of the destination route entry is modified.</li>
      * </ul>
      * </li>
-     * <li><strong>ModifyVcoRouteEntryWeight</strong> does not support concurrent modifications of destination route entry weights for the same IPsec-VPN connection.</li>
+     * <li>The <strong>ModifyVcoRouteEntryWeight</strong> operation does not support concurrent modification of the weight of destination route entries under the same IPsec-VPN connection.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the weight of a destination route entry for an IPsec-VPN connection.</p>
+     * <p>Modifies the weight of a destination route entry under an IPsec-VPN connection.</p>
      * 
      * @param request ModifyVcoRouteEntryWeightRequest
      * @return ModifyVcoRouteEntryWeightResponse
@@ -32086,19 +32110,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>When you modify a dual-tunnel IPsec-VPN connection, in addition to the required parameters, the following request parameters are supported: <strong>ClientToken</strong>, <strong>Name</strong>, <strong>LocalSubnet</strong>, <strong>RemoteSubnet</strong>, <strong>EffectImmediately</strong>, the <strong>TunnelOptionsSpecification</strong> array, and <strong>EnableTunnelsBgp</strong>.</li>
-     * <li>When you modify a single-tunnel IPsec-VPN connection, in addition to the required parameters, the following request parameters are supported: <strong>ClientToken</strong>, <strong>Name</strong>, <strong>LocalSubnet</strong>, <strong>RemoteSubnet</strong>, <strong>EffectImmediately</strong>, <strong>IkeConfig</strong>, <strong>IpsecConfig</strong>, <strong>HealthCheckConfig</strong>, <strong>EnableDpd</strong>, <strong>EnableNatTraversal</strong>, <strong>BgpConfig</strong>, and <strong>CustomerGatewayId</strong>.</li>
-     * <li>The <strong>ModifyVpnAttachmentAttribute</strong> operation is asynchronous. After a request is sent, the system returns a request ID. However, the IPsec-VPN connection configuration has not been modified. The modification task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/53046.html">DescribeVpnConnection</a> to query the modification status of the IPsec-VPN connection configuration:<ul>
-     * <li>If the IPsec-VPN connection is in the <strong>updating</strong> state, the configuration is being modified.</li>
-     * <li>If the IPsec-VPN connection is in the <strong>attached</strong> state, the configuration has been modified.</li>
+     * <li>When you modify an IPsec-VPN connection in dual-tunnel mode, you can configure the following request parameters in addition to the required parameters: <strong>ClientToken</strong>, <strong>Name</strong>, <strong>LocalSubnet</strong>, <strong>RemoteSubnet</strong>, <strong>EffectImmediately</strong>, the <strong>TunnelOptionsSpecification</strong> array, and <strong>EnableTunnelsBgp</strong>.</li>
+     * <li>When you modify an IPsec-VPN connection in single-tunnel mode, you can configure the following request parameters in addition to the required parameters: <strong>ClientToken</strong>, <strong>Name</strong>, <strong>LocalSubnet</strong>, <strong>RemoteSubnet</strong>, <strong>EffectImmediately</strong>, <strong>IkeConfig</strong>, <strong>IpsecConfig</strong>, <strong>HealthCheckConfig</strong>, <strong>EnableDpd</strong>, <strong>EnableNatTraversal</strong>, <strong>BgpConfig</strong>, and <strong>CustomerGatewayId</strong>.</li>
+     * <li>The <strong>ModifyVpnAttachmentAttribute</strong> operation is asynchronous. After you call this operation, the system returns a request ID, but the configurations of the IPsec-VPN connection are not immediately modified. The modification task is still running in the background. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeVpnConnection">DescribeVpnConnection</a> operation to query the modification status of the IPsec-VPN connection:<ul>
+     * <li>If the IPsec-VPN connection is in the <strong>updating</strong> state, the configurations of the IPsec-VPN connection are being modified.</li>
+     * <li>If the IPsec-VPN connection is in the <strong>attached</strong> state, the configurations of the IPsec-VPN connection are modified.</li>
      * </ul>
      * </li>
-     * <li>The <strong>ModifyVpnAttachmentAttribute</strong> operation does not support concurrent modifications to the IPsec-VPN connection configuration.</li>
+     * <li>The <strong>ModifyVpnAttachmentAttribute</strong> operation does not support concurrent modifications to the configurations of an IPsec-VPN connection.</li>
      * <li>When you call the <strong>ModifyVpnAttachmentAttribute</strong> operation, you cannot modify the gateway type of the IPsec-VPN connection.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the configuration of an IPsec-VPN connection.</p>
+     * <p>Modifies the configurations of an IPsec-VPN connection.</p>
      * 
      * @param request ModifyVpnAttachmentAttributeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -32151,6 +32175,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("IpsecConfig", request.ipsecConfig);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.localIpv6Subnet)) {
+            query.put("LocalIpv6Subnet", request.localIpv6Subnet);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.localSubnet)) {
             query.put("LocalSubnet", request.localSubnet);
         }
@@ -32173,6 +32201,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.remoteCaCert)) {
             query.put("RemoteCaCert", request.remoteCaCert);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.remoteIpv6Subnet)) {
+            query.put("RemoteIpv6Subnet", request.remoteIpv6Subnet);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.remoteSubnet)) {
@@ -32222,19 +32254,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>When you modify a dual-tunnel IPsec-VPN connection, in addition to the required parameters, the following request parameters are supported: <strong>ClientToken</strong>, <strong>Name</strong>, <strong>LocalSubnet</strong>, <strong>RemoteSubnet</strong>, <strong>EffectImmediately</strong>, the <strong>TunnelOptionsSpecification</strong> array, and <strong>EnableTunnelsBgp</strong>.</li>
-     * <li>When you modify a single-tunnel IPsec-VPN connection, in addition to the required parameters, the following request parameters are supported: <strong>ClientToken</strong>, <strong>Name</strong>, <strong>LocalSubnet</strong>, <strong>RemoteSubnet</strong>, <strong>EffectImmediately</strong>, <strong>IkeConfig</strong>, <strong>IpsecConfig</strong>, <strong>HealthCheckConfig</strong>, <strong>EnableDpd</strong>, <strong>EnableNatTraversal</strong>, <strong>BgpConfig</strong>, and <strong>CustomerGatewayId</strong>.</li>
-     * <li>The <strong>ModifyVpnAttachmentAttribute</strong> operation is asynchronous. After a request is sent, the system returns a request ID. However, the IPsec-VPN connection configuration has not been modified. The modification task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/53046.html">DescribeVpnConnection</a> to query the modification status of the IPsec-VPN connection configuration:<ul>
-     * <li>If the IPsec-VPN connection is in the <strong>updating</strong> state, the configuration is being modified.</li>
-     * <li>If the IPsec-VPN connection is in the <strong>attached</strong> state, the configuration has been modified.</li>
+     * <li>When you modify an IPsec-VPN connection in dual-tunnel mode, you can configure the following request parameters in addition to the required parameters: <strong>ClientToken</strong>, <strong>Name</strong>, <strong>LocalSubnet</strong>, <strong>RemoteSubnet</strong>, <strong>EffectImmediately</strong>, the <strong>TunnelOptionsSpecification</strong> array, and <strong>EnableTunnelsBgp</strong>.</li>
+     * <li>When you modify an IPsec-VPN connection in single-tunnel mode, you can configure the following request parameters in addition to the required parameters: <strong>ClientToken</strong>, <strong>Name</strong>, <strong>LocalSubnet</strong>, <strong>RemoteSubnet</strong>, <strong>EffectImmediately</strong>, <strong>IkeConfig</strong>, <strong>IpsecConfig</strong>, <strong>HealthCheckConfig</strong>, <strong>EnableDpd</strong>, <strong>EnableNatTraversal</strong>, <strong>BgpConfig</strong>, and <strong>CustomerGatewayId</strong>.</li>
+     * <li>The <strong>ModifyVpnAttachmentAttribute</strong> operation is asynchronous. After you call this operation, the system returns a request ID, but the configurations of the IPsec-VPN connection are not immediately modified. The modification task is still running in the background. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeVpnConnection">DescribeVpnConnection</a> operation to query the modification status of the IPsec-VPN connection:<ul>
+     * <li>If the IPsec-VPN connection is in the <strong>updating</strong> state, the configurations of the IPsec-VPN connection are being modified.</li>
+     * <li>If the IPsec-VPN connection is in the <strong>attached</strong> state, the configurations of the IPsec-VPN connection are modified.</li>
      * </ul>
      * </li>
-     * <li>The <strong>ModifyVpnAttachmentAttribute</strong> operation does not support concurrent modifications to the IPsec-VPN connection configuration.</li>
+     * <li>The <strong>ModifyVpnAttachmentAttribute</strong> operation does not support concurrent modifications to the configurations of an IPsec-VPN connection.</li>
      * <li>When you call the <strong>ModifyVpnAttachmentAttribute</strong> operation, you cannot modify the gateway type of the IPsec-VPN connection.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the configuration of an IPsec-VPN connection.</p>
+     * <p>Modifies the configurations of an IPsec-VPN connection.</p>
      * 
      * @param request ModifyVpnAttachmentAttributeRequest
      * @return ModifyVpnAttachmentAttributeResponse

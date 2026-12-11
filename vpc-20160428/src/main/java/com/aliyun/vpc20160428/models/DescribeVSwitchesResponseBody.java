@@ -189,6 +189,9 @@ public class DescribeVSwitchesResponseBody extends TeaModel {
         @NameInMap("Ipv6CidrBlock")
         public String ipv6CidrBlock;
 
+        @NameInMap("Ipv6Only")
+        public Boolean ipv6Only;
+
         @NameInMap("IsDefault")
         public Boolean isDefault;
 
@@ -284,6 +287,14 @@ public class DescribeVSwitchesResponseBody extends TeaModel {
         }
         public String getIpv6CidrBlock() {
             return this.ipv6CidrBlock;
+        }
+
+        public DescribeVSwitchesResponseBodyVSwitchesVSwitch setIpv6Only(Boolean ipv6Only) {
+            this.ipv6Only = ipv6Only;
+            return this;
+        }
+        public Boolean getIpv6Only() {
+            return this.ipv6Only;
         }
 
         public DescribeVSwitchesResponseBodyVSwitchesVSwitch setIsDefault(Boolean isDefault) {

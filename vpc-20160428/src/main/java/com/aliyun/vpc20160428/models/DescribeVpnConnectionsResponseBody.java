@@ -14,7 +14,7 @@ public class DescribeVpnConnectionsResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page in a paging query.</p>
+     * <p>The number of entries returned per page during paging in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -32,7 +32,7 @@ public class DescribeVpnConnectionsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of entries returned.</p>
+     * <p>The total number of entries.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -306,14 +306,35 @@ public class DescribeVpnConnectionsResponseBody extends TeaModel {
         @NameInMap("LocalBgpIp")
         public String localBgpIp;
 
+        /**
+         * <strong>example:</strong>
+         * <p>fd04::1/126</p>
+         */
+        @NameInMap("LocalBgpIpv6")
+        public String localBgpIpv6;
+
         @NameInMap("PeerAsn")
         public String peerAsn;
 
         @NameInMap("PeerBgpIp")
         public String peerBgpIp;
 
+        /**
+         * <strong>example:</strong>
+         * <p>fd04::2/126</p>
+         */
+        @NameInMap("PeerBgpIpv6")
+        public String peerBgpIpv6;
+
         @NameInMap("TunnelCidr")
         public String tunnelCidr;
+
+        /**
+         * <strong>example:</strong>
+         * <p>fd04::/126</p>
+         */
+        @NameInMap("TunnelIpv6Cidr")
+        public String tunnelIpv6Cidr;
 
         public static DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig build(java.util.Map<String, ?> map) throws Exception {
             DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig self = new DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig();
@@ -344,6 +365,14 @@ public class DescribeVpnConnectionsResponseBody extends TeaModel {
             return this.localBgpIp;
         }
 
+        public DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig setLocalBgpIpv6(String localBgpIpv6) {
+            this.localBgpIpv6 = localBgpIpv6;
+            return this;
+        }
+        public String getLocalBgpIpv6() {
+            return this.localBgpIpv6;
+        }
+
         public DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig setPeerAsn(String peerAsn) {
             this.peerAsn = peerAsn;
             return this;
@@ -360,12 +389,28 @@ public class DescribeVpnConnectionsResponseBody extends TeaModel {
             return this.peerBgpIp;
         }
 
+        public DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig setPeerBgpIpv6(String peerBgpIpv6) {
+            this.peerBgpIpv6 = peerBgpIpv6;
+            return this;
+        }
+        public String getPeerBgpIpv6() {
+            return this.peerBgpIpv6;
+        }
+
         public DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig setTunnelCidr(String tunnelCidr) {
             this.tunnelCidr = tunnelCidr;
             return this;
         }
         public String getTunnelCidr() {
             return this.tunnelCidr;
+        }
+
+        public DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig setTunnelIpv6Cidr(String tunnelIpv6Cidr) {
+            this.tunnelIpv6Cidr = tunnelIpv6Cidr;
+            return this;
+        }
+        public String getTunnelIpv6Cidr() {
+            return this.tunnelIpv6Cidr;
         }
 
     }
@@ -530,6 +575,20 @@ public class DescribeVpnConnectionsResponseBody extends TeaModel {
     }
 
     public static class DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptions extends TeaModel {
+        /**
+         * <strong>example:</strong>
+         * <p>Enabled</p>
+         */
+        @NameInMap("AdminStatus")
+        public String adminStatus;
+
+        /**
+         * <strong>example:</strong>
+         * <p>1791540000000</p>
+         */
+        @NameInMap("AutoRecoverAfter")
+        public Long autoRecoverAfter;
+
         @NameInMap("CustomerGatewayId")
         public String customerGatewayId;
 
@@ -575,6 +634,22 @@ public class DescribeVpnConnectionsResponseBody extends TeaModel {
         public static DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptions build(java.util.Map<String, ?> map) throws Exception {
             DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptions self = new DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptions();
             return TeaModel.build(map, self);
+        }
+
+        public DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptions setAdminStatus(String adminStatus) {
+            this.adminStatus = adminStatus;
+            return this;
+        }
+        public String getAdminStatus() {
+            return this.adminStatus;
+        }
+
+        public DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptions setAutoRecoverAfter(Long autoRecoverAfter) {
+            this.autoRecoverAfter = autoRecoverAfter;
+            return this;
+        }
+        public Long getAutoRecoverAfter() {
+            return this.autoRecoverAfter;
         }
 
         public DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptions setCustomerGatewayId(String customerGatewayId) {
@@ -881,11 +956,29 @@ public class DescribeVpnConnectionsResponseBody extends TeaModel {
     }
 
     public static class DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection extends TeaModel {
+        /**
+         * <p>管理性启停状态。单隧道形态在连接级回吐；双隧道形态在 TunnelOptions[] 内逐隧道回吐。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Enabled</p>
+         */
+        @NameInMap("AdminStatus")
+        public String adminStatus;
+
         @NameInMap("AttachInstanceId")
         public String attachInstanceId;
 
         @NameInMap("AttachType")
         public String attachType;
+
+        /**
+         * <p>执行 Disable 且指定 AutoRecoverAfter 后的预计自动恢复时刻（Unix 毫秒时间戳）；未设置自动恢复时不返回。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1791540000000</p>
+         */
+        @NameInMap("AutoRecoverAfter")
+        public Long autoRecoverAfter;
 
         @NameInMap("CreateTime")
         public Long createTime;
@@ -908,6 +1001,13 @@ public class DescribeVpnConnectionsResponseBody extends TeaModel {
         @NameInMap("EnableTunnelsBgp")
         public Boolean enableTunnelsBgp;
 
+        /**
+         * <strong>example:</strong>
+         * <p>{&quot;VpnEnableBgp&quot;:&quot;true&quot;}</p>
+         */
+        @NameInMap("FeatureTag")
+        public String featureTag;
+
         @NameInMap("IkeConfig")
         public DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionIkeConfig ikeConfig;
 
@@ -916,6 +1016,15 @@ public class DescribeVpnConnectionsResponseBody extends TeaModel {
 
         @NameInMap("IpsecConfig")
         public DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionIpsecConfig ipsecConfig;
+
+        /**
+         * <p>内层IPv6场景下，本端VPC侧需要与对端互通的IPv6网段，多个网段用半角逗号分隔，与LocalSubnet互斥。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2001:db8::/64</p>
+         */
+        @NameInMap("LocalIpv6Subnet")
+        public String localIpv6Subnet;
 
         @NameInMap("LocalSubnet")
         public String localSubnet;
@@ -928,6 +1037,15 @@ public class DescribeVpnConnectionsResponseBody extends TeaModel {
 
         @NameInMap("RemoteCaCertificate")
         public String remoteCaCertificate;
+
+        /**
+         * <p>内层IPv6场景下，对端IDC侧需要与本端互通的IPv6网段，多个网段用半角逗号分隔，与RemoteSubnet互斥。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2001:db8:1::/64</p>
+         */
+        @NameInMap("RemoteIpv6Subnet")
+        public String remoteIpv6Subnet;
 
         @NameInMap("RemoteSubnet")
         public String remoteSubnet;
@@ -956,6 +1074,15 @@ public class DescribeVpnConnectionsResponseBody extends TeaModel {
         @NameInMap("TunnelBandwidth")
         public String tunnelBandwidth;
 
+        /**
+         * <p>隧道内层IP协议栈版本，取值 ipv4（默认）或 ipv6。创建后不可变更。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ipv6</p>
+         */
+        @NameInMap("TunnelInsideIpVersion")
+        public String tunnelInsideIpVersion;
+
         @NameInMap("TunnelOptionsSpecification")
         public DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecification tunnelOptionsSpecification;
 
@@ -976,6 +1103,14 @@ public class DescribeVpnConnectionsResponseBody extends TeaModel {
             return TeaModel.build(map, self);
         }
 
+        public DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection setAdminStatus(String adminStatus) {
+            this.adminStatus = adminStatus;
+            return this;
+        }
+        public String getAdminStatus() {
+            return this.adminStatus;
+        }
+
         public DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection setAttachInstanceId(String attachInstanceId) {
             this.attachInstanceId = attachInstanceId;
             return this;
@@ -990,6 +1125,14 @@ public class DescribeVpnConnectionsResponseBody extends TeaModel {
         }
         public String getAttachType() {
             return this.attachType;
+        }
+
+        public DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection setAutoRecoverAfter(Long autoRecoverAfter) {
+            this.autoRecoverAfter = autoRecoverAfter;
+            return this;
+        }
+        public Long getAutoRecoverAfter() {
+            return this.autoRecoverAfter;
         }
 
         public DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection setCreateTime(Long createTime) {
@@ -1048,6 +1191,14 @@ public class DescribeVpnConnectionsResponseBody extends TeaModel {
             return this.enableTunnelsBgp;
         }
 
+        public DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection setFeatureTag(String featureTag) {
+            this.featureTag = featureTag;
+            return this;
+        }
+        public String getFeatureTag() {
+            return this.featureTag;
+        }
+
         public DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection setIkeConfig(DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionIkeConfig ikeConfig) {
             this.ikeConfig = ikeConfig;
             return this;
@@ -1070,6 +1221,14 @@ public class DescribeVpnConnectionsResponseBody extends TeaModel {
         }
         public DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionIpsecConfig getIpsecConfig() {
             return this.ipsecConfig;
+        }
+
+        public DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection setLocalIpv6Subnet(String localIpv6Subnet) {
+            this.localIpv6Subnet = localIpv6Subnet;
+            return this;
+        }
+        public String getLocalIpv6Subnet() {
+            return this.localIpv6Subnet;
         }
 
         public DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection setLocalSubnet(String localSubnet) {
@@ -1102,6 +1261,14 @@ public class DescribeVpnConnectionsResponseBody extends TeaModel {
         }
         public String getRemoteCaCertificate() {
             return this.remoteCaCertificate;
+        }
+
+        public DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection setRemoteIpv6Subnet(String remoteIpv6Subnet) {
+            this.remoteIpv6Subnet = remoteIpv6Subnet;
+            return this;
+        }
+        public String getRemoteIpv6Subnet() {
+            return this.remoteIpv6Subnet;
         }
 
         public DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection setRemoteSubnet(String remoteSubnet) {
@@ -1174,6 +1341,14 @@ public class DescribeVpnConnectionsResponseBody extends TeaModel {
         }
         public String getTunnelBandwidth() {
             return this.tunnelBandwidth;
+        }
+
+        public DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection setTunnelInsideIpVersion(String tunnelInsideIpVersion) {
+            this.tunnelInsideIpVersion = tunnelInsideIpVersion;
+            return this;
+        }
+        public String getTunnelInsideIpVersion() {
+            return this.tunnelInsideIpVersion;
         }
 
         public DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection setTunnelOptionsSpecification(DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecification tunnelOptionsSpecification) {

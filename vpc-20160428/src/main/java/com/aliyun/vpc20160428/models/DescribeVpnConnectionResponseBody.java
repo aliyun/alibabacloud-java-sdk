@@ -5,6 +5,15 @@ import com.aliyun.tea.*;
 
 public class DescribeVpnConnectionResponseBody extends TeaModel {
     /**
+     * <p>The administrative enable and disable status. For the single-tunnel mode, the status is returned at the connection level. For the dual-tunnel mode, the status is returned for each tunnel in TunnelOptions[].</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Enabled</p>
+     */
+    @NameInMap("AdminStatus")
+    public String adminStatus;
+
+    /**
      * <p>The ID of the Cloud Enterprise Network (CEN) instance to which the transit router instance belongs.</p>
      * 
      * <strong>example:</strong>
@@ -14,11 +23,11 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
     public String attachInstanceId;
 
     /**
-     * <p>The type of resource associated with the IPsec-VPN connection. Valid values:</p>
+     * <p>The type of the resource associated with the IPsec-VPN connection. Valid values:</p>
      * <ul>
-     * <li><strong>CEN</strong>: The IPsec-VPN connection is associated with a transit router of a Cloud Enterprise Network (CEN) instance.</li>
+     * <li><strong>CEN</strong>: The IPsec-VPN connection is associated with a transit router instance under a CEN instance.</li>
      * <li><strong>NO_ASSOCIATED</strong>: The IPsec-VPN connection is not associated with any resource.</li>
-     * <li><strong>VPNGW</strong>: The IPsec-VPN connection is associated with a VPN gateway.</li>
+     * <li><strong>VPNGW</strong>: The IPsec-VPN connection is associated with a VPN gateway instance.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -28,8 +37,16 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
     public String attachType;
 
     /**
-     * <p>The timestamp when the IPsec-VPN connection was created. Unit: milliseconds.
-     * The timestamp is in UNIX timestamp format, which indicates the total number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.</p>
+     * <p>The expected automatic recovery time after the Disable operation is performed and AutoRecoverAfter is specified. The value is a UNIX timestamp in milliseconds. This parameter is not returned if automatic recovery is not configured.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1791540000000</p>
+     */
+    @NameInMap("AutoRecoverAfter")
+    public Long autoRecoverAfter;
+
+    /**
+     * <p>The timestamp when the IPsec-VPN connection was created. Unit: milliseconds. The timestamp is in the UNIX format, which indicates the total number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.</p>
      * 
      * <strong>example:</strong>
      * <p>1492753817000</p>
@@ -38,7 +55,7 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
     public Long createTime;
 
     /**
-     * <p>Indicates whether the IPsec-VPN connection is associated with a cross-account transit router. Valid values:</p>
+     * <p>Indicates whether the IPsec-VPN connection is associated with a cross-account transit router instance. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: Yes.</li>
      * <li><strong>false</strong>: No.</li>
@@ -62,7 +79,7 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the configuration of the IPsec-VPN connection takes effect immediately. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: Yes. A reconnection is triggered after the configuration is changed.</li>
+     * <li><strong>true</strong>: Yes. A reconnection is triggered after the configuration change is completed.</li>
      * <li><strong>false</strong>: No. A reconnection is triggered when traffic is detected.</li>
      * </ul>
      * 
@@ -73,11 +90,11 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
     public Boolean effectImmediately;
 
     /**
-     * <p>Indicates whether dead peer detection (DPD) is enabled for the IPsec-VPN connection. Valid values:</p>
+     * <p>Indicates whether the dead peer detection (DPD) feature is enabled for the IPsec-VPN connection. Valid values:</p>
      * <ul>
-     * <li><strong>false</strong>: DPD is disabled.</li>
-     * <li><strong>true</strong>: DPD is enabled.
-     * After DPD is enabled, the initiator of the IPsec-VPN connection sends DPD packets to check whether the peer device is alive. If no valid response is received within the specified time, the peer device is considered disconnected. The IPsec-VPN connection deletes the ISAKMP SA and the corresponding IPsec SA, and the secure tunnel is also deleted.</li>
+     * <li><strong>false</strong>: Disabled.</li>
+     * <li><strong>true</strong>: Enabled.
+     * After the DPD feature is enabled, the initiator of the IPsec-VPN connection sends DPD packets to check whether the peer device is alive. If no valid response is received within the specified time, the peer is considered disconnected. The IPsec-VPN connection then deletes the Internet Security Association and Key Management Protocol (ISAKMP) security association (SA) and the corresponding IPsec SA. The secure tunnel is also deleted.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -87,11 +104,11 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
     public Boolean enableDpd;
 
     /**
-     * <p>Indicates whether NAT traversal is enabled for the IPsec-VPN connection. Valid values:</p>
+     * <p>Indicates whether the NAT traversal feature is enabled for the IPsec-VPN connection. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: NAT traversal is enabled.</li>
-     * <li><strong>false</strong>: NAT traversal is disabled.
-     * After NAT traversal is enabled, the verification of the UDP port number is skipped during the IKE negotiation process, and NAT gateway devices in the VPN tunnel can be discovered.</li>
+     * <li><strong>true</strong>: Enabled.</li>
+     * <li><strong>false</strong>: Disabled.
+     * After the NAT traversal feature is enabled, the Internet Key Exchange (IKE) negotiation process skips the verification of the UDP port number and discovers the NAT gateway device in the VPN tunnel.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -101,7 +118,7 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
     public Boolean enableNatTraversal;
 
     /**
-     * <p>The enabling status of BGP for the tunnel.</p>
+     * <p>Indicates whether BGP is enabled for the tunnel. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: Enabled.</li>
      * <li><strong>false</strong>: Disabled.</li>
@@ -112,6 +129,15 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
      */
     @NameInMap("EnableTunnelsBgp")
     public Boolean enableTunnelsBgp;
+
+    /**
+     * <p>The feature tag.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;VpnEnableBgp&quot;:&quot;true&quot;}</p>
+     */
+    @NameInMap("FeatureTag")
+    public String featureTag;
 
     /**
      * <p>The configuration of Phase 1 negotiations.</p>
@@ -135,8 +161,16 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
     public DescribeVpnConnectionResponseBodyIpsecConfig ipsecConfig;
 
     /**
-     * <p>The CIDR block on the Alibaba Cloud side of the IPsec-VPN connection.
-     * If multiple CIDR blocks are specified, they are separated by commas (,).</p>
+     * <p>The IPv6 CIDR block on the local VPC side that needs to communicate with the peer in inner IPv6 scenarios. Separate multiple CIDR blocks with commas (,). This parameter is mutually exclusive with LocalSubnet.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>2001:db8::/64</p>
+     */
+    @NameInMap("LocalIpv6Subnet")
+    public String localIpv6Subnet;
+
+    /**
+     * <p>The CIDR block on the Alibaba Cloud side of the IPsec-VPN connection. Separate multiple CIDR blocks with commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>10.0.0.0/8</p>
@@ -156,7 +190,7 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
     /**
      * <p>The network type of the IPsec-VPN connection. Valid values:</p>
      * <ul>
-     * <li><strong>public</strong>: Internet. The IPsec-VPN connection establishes an encrypted communication channel over the Internet.</li>
+     * <li><strong>public</strong>: Public network. The IPsec-VPN connection establishes an encrypted communication channel over the public network.</li>
      * <li><strong>private</strong>: Private network. The IPsec-VPN connection establishes an encrypted communication channel over a private network.</li>
      * </ul>
      * 
@@ -176,8 +210,16 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
     public String remoteCaCertificate;
 
     /**
-     * <p>The CIDR block on the data center side of the IPsec-VPN connection.
-     * If multiple CIDR blocks are specified, they are separated by commas (,).</p>
+     * <p>The IPv6 CIDR block on the peer data center side that needs to communicate with the local side in inner IPv6 scenarios. Separate multiple CIDR blocks with commas (,). This parameter is mutually exclusive with RemoteSubnet.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>2001:db8:1::/64</p>
+     */
+    @NameInMap("RemoteIpv6Subnet")
+    public String remoteIpv6Subnet;
+
+    /**
+     * <p>The CIDR block on the data center side. Separate multiple CIDR blocks with commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>192.168.0.0/16</p>
@@ -195,8 +237,7 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The ID of the resource group to which the IPsec-VPN connection belongs.</p>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/158855.html">ListResourceGroups</a> operation to query resource group information.</p>
+     * <p>The ID of the resource group to which the IPsec-VPN connection belongs. You can call the <a href="https://help.aliyun.com/document_detail/158855.html">ListResourceGroups</a> operation to query resource group information.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfmzs372yg****</p>
@@ -217,11 +258,11 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
      * <p>The association status between the IPsec-VPN connection and the transit router instance. Valid values:</p>
      * <ul>
      * <li><strong>active</strong>: The IPsec-VPN connection is associated with a VPN gateway instance and is in a normal state.</li>
-     * <li><strong>init</strong>: The IPsec-VPN connection is not associated with any resource, and the IPsec-VPN connection is being initialized.</li>
-     * <li><strong>attaching</strong>: The IPsec-VPN connection is being associated with the transit router instance.</li>
-     * <li><strong>attached</strong>: The IPsec-VPN connection is associated with the transit router instance.</li>
-     * <li><strong>detaching</strong>: The IPsec-VPN connection is being disassociated from the transit router instance.</li>
-     * <li><strong>financialLocked</strong>: The instance is locked due to overdue payments.</li>
+     * <li><strong>init</strong>: The IPsec-VPN connection is not associated with any resource and is being initialized.</li>
+     * <li><strong>attaching</strong>: The IPsec-VPN connection is being associated with a transit router instance.</li>
+     * <li><strong>attached</strong>: The IPsec-VPN connection is associated with a transit router instance.</li>
+     * <li><strong>detaching</strong>: The IPsec-VPN connection is being disassociated from a transit router instance.</li>
+     * <li><strong>financialLocked</strong>: Locked due to overdue payment.</li>
      * <li><strong>provisioning</strong>: The resource is being prepared.</li>
      * <li><strong>updating</strong>: The IPsec-VPN connection is being updated.</li>
      * <li><strong>upgrading</strong>: The IPsec-VPN connection is being upgraded.</li>
@@ -237,10 +278,10 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
     /**
      * <p>The status of the IPsec-VPN connection. Valid values:</p>
      * <ul>
-     * <li><strong>ike_sa_not_established</strong>: Phase 1 negotiation failed.</li>
-     * <li><strong>ike_sa_established</strong>: Phase 1 negotiation succeeded.</li>
-     * <li><strong>ipsec_sa_not_established</strong>: Phase 2 negotiation failed.</li>
-     * <li><strong>ipsec_sa_established</strong>: Phase 2 negotiation succeeded.</li>
+     * <li><strong>ike_sa_not_established</strong>: Phase 1 negotiations failed.</li>
+     * <li><strong>ike_sa_established</strong>: Phase 1 negotiations succeeded.</li>
+     * <li><strong>ipsec_sa_not_established</strong>: Phase 2 negotiations failed.</li>
+     * <li><strong>ipsec_sa_established</strong>: Phase 2 negotiations succeeded.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -253,7 +294,7 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
     public DescribeVpnConnectionResponseBodyTags tags;
 
     /**
-     * <p>The ID of the transit router instance associated with the IPsec-VPN connection.</p>
+     * <p>The instance ID of the transit router associated with the IPsec-VPN connection.</p>
      * 
      * <strong>example:</strong>
      * <p>tr-p0we2edef9qr44a85****</p>
@@ -262,7 +303,7 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
     public String transitRouterId;
 
     /**
-     * <p>The name of the transit router.</p>
+     * <p>The name of the transit router instance.</p>
      * 
      * <strong>example:</strong>
      * <p>nametest</p>
@@ -273,8 +314,8 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
     /**
      * <p>The bandwidth specification of a single VPN tunnel. Valid values:</p>
      * <ul>
-     * <li>Standard (default): The standard type. The default bandwidth is 1 Gbps.</li>
-     * <li>Large: The large type. The default bandwidth is 3 Gbps.</li>
+     * <li><strong>Standard</strong>: Standard type. The default bandwidth is 1 Gbit/s. This is the default value.</li>
+     * <li><strong>Large</strong>: Large type. The default bandwidth is 3 Gbit/s.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -282,6 +323,15 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
      */
     @NameInMap("TunnelBandwidth")
     public String tunnelBandwidth;
+
+    /**
+     * <p>The inner IP protocol stack version of the tunnel. Valid values: <strong>ipv4</strong> and <strong>ipv6</strong>. Default value: <strong>ipv4</strong>. The value cannot be changed after the tunnel is created.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>ipv6</p>
+     */
+    @NameInMap("TunnelInsideIpVersion")
+    public String tunnelInsideIpVersion;
 
     @NameInMap("TunnelOptionsSpecification")
     public DescribeVpnConnectionResponseBodyTunnelOptionsSpecification tunnelOptionsSpecification;
@@ -308,7 +358,7 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
     public String vpnConnectionId;
 
     /**
-     * <p>The ID of the VPN gateway instance.</p>
+     * <p>The instance ID of the VPN gateway.</p>
      * 
      * <strong>example:</strong>
      * <p>vpn-bp1q8bgx4xnkm2ogj****</p>
@@ -317,8 +367,8 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
     public String vpnGatewayId;
 
     /**
-     * <p>The ID of the zone where the IPsec-VPN connection is deployed.
-     * You can call the <a href="https://help.aliyun.com/document_detail/36064.html">DescribeZones</a> operation to query the mapping between zone IDs and zones.</p>
+     * <p>The ID of the zone where the IPsec-VPN connection is deployed.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36064.html">DescribeZones</a> operation to query the mapping between zone IDs and zones.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou-h</p>
@@ -329,6 +379,14 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
     public static DescribeVpnConnectionResponseBody build(java.util.Map<String, ?> map) throws Exception {
         DescribeVpnConnectionResponseBody self = new DescribeVpnConnectionResponseBody();
         return TeaModel.build(map, self);
+    }
+
+    public DescribeVpnConnectionResponseBody setAdminStatus(String adminStatus) {
+        this.adminStatus = adminStatus;
+        return this;
+    }
+    public String getAdminStatus() {
+        return this.adminStatus;
     }
 
     public DescribeVpnConnectionResponseBody setAttachInstanceId(String attachInstanceId) {
@@ -345,6 +403,14 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
     }
     public String getAttachType() {
         return this.attachType;
+    }
+
+    public DescribeVpnConnectionResponseBody setAutoRecoverAfter(Long autoRecoverAfter) {
+        this.autoRecoverAfter = autoRecoverAfter;
+        return this;
+    }
+    public Long getAutoRecoverAfter() {
+        return this.autoRecoverAfter;
     }
 
     public DescribeVpnConnectionResponseBody setCreateTime(Long createTime) {
@@ -403,6 +469,14 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
         return this.enableTunnelsBgp;
     }
 
+    public DescribeVpnConnectionResponseBody setFeatureTag(String featureTag) {
+        this.featureTag = featureTag;
+        return this;
+    }
+    public String getFeatureTag() {
+        return this.featureTag;
+    }
+
     public DescribeVpnConnectionResponseBody setIkeConfig(DescribeVpnConnectionResponseBodyIkeConfig ikeConfig) {
         this.ikeConfig = ikeConfig;
         return this;
@@ -425,6 +499,14 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
     }
     public DescribeVpnConnectionResponseBodyIpsecConfig getIpsecConfig() {
         return this.ipsecConfig;
+    }
+
+    public DescribeVpnConnectionResponseBody setLocalIpv6Subnet(String localIpv6Subnet) {
+        this.localIpv6Subnet = localIpv6Subnet;
+        return this;
+    }
+    public String getLocalIpv6Subnet() {
+        return this.localIpv6Subnet;
     }
 
     public DescribeVpnConnectionResponseBody setLocalSubnet(String localSubnet) {
@@ -457,6 +539,14 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
     }
     public String getRemoteCaCertificate() {
         return this.remoteCaCertificate;
+    }
+
+    public DescribeVpnConnectionResponseBody setRemoteIpv6Subnet(String remoteIpv6Subnet) {
+        this.remoteIpv6Subnet = remoteIpv6Subnet;
+        return this;
+    }
+    public String getRemoteIpv6Subnet() {
+        return this.remoteIpv6Subnet;
     }
 
     public DescribeVpnConnectionResponseBody setRemoteSubnet(String remoteSubnet) {
@@ -539,6 +629,14 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
         return this.tunnelBandwidth;
     }
 
+    public DescribeVpnConnectionResponseBody setTunnelInsideIpVersion(String tunnelInsideIpVersion) {
+        this.tunnelInsideIpVersion = tunnelInsideIpVersion;
+        return this;
+    }
+    public String getTunnelInsideIpVersion() {
+        return this.tunnelInsideIpVersion;
+    }
+
     public DescribeVpnConnectionResponseBody setTunnelOptionsSpecification(DescribeVpnConnectionResponseBodyTunnelOptionsSpecification tunnelOptionsSpecification) {
         this.tunnelOptionsSpecification = tunnelOptionsSpecification;
         return this;
@@ -589,7 +687,7 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
 
     public static class DescribeVpnConnectionResponseBodyIkeConfig extends TeaModel {
         /**
-         * <p>The authentication algorithm at the IKE stage.</p>
+         * <p>The IKE authentication algorithm.</p>
          * 
          * <strong>example:</strong>
          * <p>sha1</p>
@@ -598,7 +696,7 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
         public String ikeAuthAlg;
 
         /**
-         * <p>The encryption algorithm at the IKE stage.</p>
+         * <p>The IKE encryption algorithm.</p>
          * 
          * <strong>example:</strong>
          * <p>aes</p>
@@ -607,7 +705,7 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
         public String ikeEncAlg;
 
         /**
-         * <p>The lifetime of the IKE SA. Unit: seconds.</p>
+         * <p>The IKE SA lifetime. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>86400</p>
@@ -618,8 +716,8 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
         /**
          * <p>The IKE negotiation mode. Valid values:</p>
          * <ul>
-         * <li><strong>main</strong>: Main mode. The negotiation process is highly secure.</li>
-         * <li><strong>aggressive</strong>: Aggressive mode. The negotiation process is fast and has a high success rate.</li>
+         * <li><strong>main</strong>: Main mode. This mode provides high security during the negotiation process.</li>
+         * <li><strong>aggressive</strong>: Aggressive mode. This mode features fast negotiation and a high success rate.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -629,7 +727,7 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
         public String ikeMode;
 
         /**
-         * <p>The Diffie-Hellman (DH) group at the IKE stage.</p>
+         * <p>The IKE Diffie-Hellman (DH) group.</p>
          * 
          * <strong>example:</strong>
          * <p>group2</p>
@@ -642,7 +740,7 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
          * <ul>
          * <li><strong>ikev1</strong></li>
          * <li><strong>ikev2</strong>
-         * Compared with IKEv1, IKEv2 simplifies the SA negotiation process and provides better support for scenarios where multiple CIDR blocks are used.</li>
+         * Compared with IKEv1, IKEv2 simplifies the SA negotiation process and provides better support for multi-CIDR block scenarios.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -652,7 +750,7 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
         public String ikeVersion;
 
         /**
-         * <p>The identifier on the Alibaba Cloud side of the IPsec-VPN connection.</p>
+         * <p>The identifier of the Alibaba Cloud side of the IPsec-VPN connection.</p>
          * 
          * <strong>example:</strong>
          * <p>116.28.XX.XX</p>
@@ -670,7 +768,7 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
         public String psk;
 
         /**
-         * <p>The identifier of the peer on the data center side of the IPsec-VPN connection.</p>
+         * <p>The identifier of the data center side of the IPsec-VPN connection.</p>
          * 
          * <strong>example:</strong>
          * <p>139.34.XX.XX</p>
@@ -759,7 +857,7 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
 
     public static class DescribeVpnConnectionResponseBodyIpsecConfig extends TeaModel {
         /**
-         * <p>The authentication algorithm at the IPsec stage.</p>
+         * <p>The IPsec authentication algorithm.</p>
          * 
          * <strong>example:</strong>
          * <p>sha1</p>
@@ -768,7 +866,7 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
         public String ipsecAuthAlg;
 
         /**
-         * <p>The encryption algorithm at the IPsec stage.</p>
+         * <p>The IPsec encryption algorithm.</p>
          * 
          * <strong>example:</strong>
          * <p>aes</p>
@@ -777,7 +875,7 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
         public String ipsecEncAlg;
 
         /**
-         * <p>The lifetime of the IPsec SA. Unit: seconds.</p>
+         * <p>The IPsec SA lifetime. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>86400</p>
@@ -786,7 +884,7 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
         public Long ipsecLifetime;
 
         /**
-         * <p>The DH group at the IPsec stage.</p>
+         * <p>The IPsec DH group.</p>
          * 
          * <strong>example:</strong>
          * <p>group2</p>
@@ -892,14 +990,35 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
         @NameInMap("LocalBgpIp")
         public String localBgpIp;
 
+        /**
+         * <strong>example:</strong>
+         * <p>fd04::1/126</p>
+         */
+        @NameInMap("LocalBgpIpv6")
+        public String localBgpIpv6;
+
         @NameInMap("PeerAsn")
         public String peerAsn;
 
         @NameInMap("PeerBgpIp")
         public String peerBgpIp;
 
+        /**
+         * <strong>example:</strong>
+         * <p>fd04::2/126</p>
+         */
+        @NameInMap("PeerBgpIpv6")
+        public String peerBgpIpv6;
+
         @NameInMap("TunnelCidr")
         public String tunnelCidr;
+
+        /**
+         * <strong>example:</strong>
+         * <p>fd04::/126</p>
+         */
+        @NameInMap("TunnelIpv6Cidr")
+        public String tunnelIpv6Cidr;
 
         public static DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig build(java.util.Map<String, ?> map) throws Exception {
             DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig self = new DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig();
@@ -930,6 +1049,14 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
             return this.localBgpIp;
         }
 
+        public DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig setLocalBgpIpv6(String localBgpIpv6) {
+            this.localBgpIpv6 = localBgpIpv6;
+            return this;
+        }
+        public String getLocalBgpIpv6() {
+            return this.localBgpIpv6;
+        }
+
         public DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig setPeerAsn(String peerAsn) {
             this.peerAsn = peerAsn;
             return this;
@@ -946,12 +1073,28 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
             return this.peerBgpIp;
         }
 
+        public DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig setPeerBgpIpv6(String peerBgpIpv6) {
+            this.peerBgpIpv6 = peerBgpIpv6;
+            return this;
+        }
+        public String getPeerBgpIpv6() {
+            return this.peerBgpIpv6;
+        }
+
         public DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig setTunnelCidr(String tunnelCidr) {
             this.tunnelCidr = tunnelCidr;
             return this;
         }
         public String getTunnelCidr() {
             return this.tunnelCidr;
+        }
+
+        public DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig setTunnelIpv6Cidr(String tunnelIpv6Cidr) {
+            this.tunnelIpv6Cidr = tunnelIpv6Cidr;
+            return this;
+        }
+        public String getTunnelIpv6Cidr() {
+            return this.tunnelIpv6Cidr;
         }
 
     }
@@ -1116,6 +1259,20 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
     }
 
     public static class DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptions extends TeaModel {
+        /**
+         * <strong>example:</strong>
+         * <p>Enabled</p>
+         */
+        @NameInMap("AdminStatus")
+        public String adminStatus;
+
+        /**
+         * <strong>example:</strong>
+         * <p>1791540000000</p>
+         */
+        @NameInMap("AutoRecoverAfter")
+        public Long autoRecoverAfter;
+
         @NameInMap("CustomerGatewayId")
         public String customerGatewayId;
 
@@ -1161,6 +1318,22 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
         public static DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptions build(java.util.Map<String, ?> map) throws Exception {
             DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptions self = new DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptions();
             return TeaModel.build(map, self);
+        }
+
+        public DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptions setAdminStatus(String adminStatus) {
+            this.adminStatus = adminStatus;
+            return this;
+        }
+        public String getAdminStatus() {
+            return this.adminStatus;
+        }
+
+        public DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptions setAutoRecoverAfter(Long autoRecoverAfter) {
+            this.autoRecoverAfter = autoRecoverAfter;
+            return this;
+        }
+        public Long getAutoRecoverAfter() {
+            return this.autoRecoverAfter;
         }
 
         public DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptions setCustomerGatewayId(String customerGatewayId) {
@@ -1307,10 +1480,12 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
         public String dip;
 
         /**
-         * <p>Indicates whether health checks are enabled for the IPsec-VPN connection. Valid values:</p>
+         * <p>Specifies whether health checks are enabled for the IPsec-VPN connection.</p>
          * <ul>
-         * <li><strong>false</strong>: Health checks are disabled.</li>
-         * <li><strong>true</strong>: Health checks are enabled.</li>
+         * <li><p><strong>false</strong>: Disabled.</p>
+         * </li>
+         * <li><p><strong>true</strong>: Enabled.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1329,10 +1504,10 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
         public Integer interval;
 
         /**
-         * <p>Indicates whether to revoke published routes when a health check fails. Valid values:</p>
+         * <p>Specifies whether to revoke published routes when a health check fails.</p>
          * <ul>
-         * <li><strong>revoke_route</strong>: Revoke routes.</li>
-         * <li><strong>reserve_route</strong>: Do not revoke routes.</li>
+         * <li><strong>revoke_route</strong>: Revokes the routes.</li>
+         * <li><strong>reserve_route</strong>: Retains the routes.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1342,7 +1517,7 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
         public String policy;
 
         /**
-         * <p>The maximum number of health check retries.</p>
+         * <p>The number of health check retries.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -1360,10 +1535,12 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
         public String sip;
 
         /**
-         * <p>The health check status. Valid values:</p>
+         * <p>The health check status.</p>
          * <ul>
-         * <li><strong>failed</strong>: Abnormal.</li>
-         * <li><strong>success</strong>: Normal.</li>
+         * <li><p><strong>failed</strong>: Abnormal.</p>
+         * </li>
+         * <li><p><strong>success</strong>: Normal.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1446,10 +1623,12 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
         public String authKey;
 
         /**
-         * <p>The enabling status of the BGP routing protocol. Valid values:</p>
+         * <p>The enabling status of the BGP routing protocol.</p>
          * <ul>
-         * <li><strong>true</strong>: Enabled.</li>
-         * <li><strong>false</strong>: Disabled.</li>
+         * <li><p><strong>true</strong>: Enabled.</p>
+         * </li>
+         * <li><p><strong>false</strong>: Disabled.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1459,7 +1638,7 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
         public String enableBgp;
 
         /**
-         * <p>The autonomous system number on the Alibaba Cloud side.</p>
+         * <p>The autonomous system number (ASN) on the Alibaba Cloud side.</p>
          * 
          * <strong>example:</strong>
          * <p>65531</p>
@@ -1477,7 +1656,7 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
         public String localBgpIp;
 
         /**
-         * <p>The autonomous system number (ASN) of the peer.</p>
+         * <p>The autonomous system number of the peer.</p>
          * 
          * <strong>example:</strong>
          * <p>65530</p>
@@ -1495,10 +1674,12 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
         public String peerBgpIp;
 
         /**
-         * <p>The negotiation status of the BGP routing protocol. Valid values:</p>
+         * <p>The negotiation status of the BGP routing protocol.</p>
          * <ul>
-         * <li><strong>success</strong>: Normal.</li>
-         * <li><strong>failed</strong>: Abnormal.</li>
+         * <li><p><strong>success</strong>: Normal.</p>
+         * </li>
+         * <li><p><strong>failed</strong>: Abnormal.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1508,7 +1689,7 @@ public class DescribeVpnConnectionResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The BGP CIDR block of the IPsec-VPN connection. The CIDR block must be a subnet of 169.254.0.0/16 with a subnet mask length of 30 bits.</p>
+         * <p>The BGP CIDR block of the IPsec-VPN connection. The CIDR block is a subnet with a subnet mask length of 30 within the 169.254.0.0/16 range.</p>
          * 
          * <strong>example:</strong>
          * <p>169.254.11.0/30</p>

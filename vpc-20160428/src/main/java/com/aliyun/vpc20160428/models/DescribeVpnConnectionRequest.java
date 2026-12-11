@@ -12,7 +12,7 @@ public class DescribeVpnConnectionRequest extends TeaModel {
 
     /**
      * <p>The region ID of the IPsec-VPN connection. </p>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to obtain the region ID.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the region ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

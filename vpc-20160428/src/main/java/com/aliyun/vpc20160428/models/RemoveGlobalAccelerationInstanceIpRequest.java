@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RemoveGlobalAccelerationInstanceIpRequest extends TeaModel {
     /**
-     * <p>The instance ID of the Internet Shared Bandwidth instance.</p>
+     * <p>The Internet Shared Bandwidth instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -16,7 +16,7 @@ public class RemoveGlobalAccelerationInstanceIpRequest extends TeaModel {
 
     /**
      * <p>The ID of the EIP. </p>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36018.html">DescribeEipAddresses</a> operation to query the EIP ID.</p>
+     * <p>You can call the <a href="https://www.alibabacloud.com/help/en/eip/developer-reference/api-vpc-2016-04-28-describeeipaddresses-eips">DescribeEipAddresses</a> operation to query the EIP ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -32,7 +32,7 @@ public class RemoveGlobalAccelerationInstanceIpRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The region where the Internet Shared Bandwidth instance is deployed. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to obtain the region ID.</p>
+     * <p>The region where the Internet Shared Bandwidth instance resides. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to obtain the region ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

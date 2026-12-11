@@ -19,7 +19,7 @@ public class CreateVpnRouteEntryRequest extends TeaModel {
 
     /**
      * <p>The description of the destination route.</p>
-     * <p>The description must be <strong>1</strong> to <strong>100</strong> characters in length, and cannot start with <code>http://</code> or <code>https://</code>.</p>
+     * <p>The description must be <strong>1</strong> to <strong>100</strong> characters in length and cannot start with <code>http://</code> or <code>https://</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>mytest</p>
@@ -28,10 +28,10 @@ public class CreateVpnRouteEntryRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>Specifies whether to only precheck the request. Valid values:</p>
+     * <p>Specifies whether to perform a dry run. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: Prechecks the request without creating the route. The system checks whether the required parameters are specified, the request format is valid, and the service limits are met. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the <code>DryRunOperation</code> error code is returned.</li>
-     * <li><strong>false</strong> (default): Sends the request. If the request passes the precheck, the HTTP 2xx status code is returned and the operation is performed.</li>
+     * <li><strong>true</strong>: performs a dry run and does not create the route. The system checks whether the required parameters are set, the request format, and the service limits. If the request fails the dry run, the system returns an error. If the request passes the dry run, the system returns the <code>DryRunOperation</code> error code.</li>
+     * <li><strong>false</strong> (default): performs a dry run and sends the request. If the request passes the dry run, the system returns an HTTP 2xx status code and performs the operation.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -68,11 +68,11 @@ public class CreateVpnRouteEntryRequest extends TeaModel {
     /**
      * <p>Specifies whether to publish the destination route to the VPC. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: Publishes the destination route to the VPC. The system publishes the route only to the system route table of the VPC, but not to the custom route table of the VPC.</p>
+     * <li><p><strong>true</strong>: publishes the destination route to the VPC. The system publishes the route only to the system route table of the VPC, but not to the custom route table of the VPC.</p>
      * <p>If you want the custom route table of the VPC to include this route, you must manually add it. For more information, see <a href="https://help.aliyun.com/document_detail/448722.html">CreateRouteEntry</a>.</p>
      * </li>
-     * <li><p><strong>false</strong>: Does not publish the destination route to the VPC.</p>
-     * <p>You must manually add a destination route whose next hop points to the VPN gateway in both the system route table and the custom route table of the VPC. Otherwise, the VPC cannot access resources in the CIDR block through the IPsec-VPN connection.</p>
+     * <li><p><strong>false</strong>: does not publish the destination route to the VPC.</p>
+     * <p>You must manually add a destination route whose next hop points to the VPN gateway instance in the system route table and custom route table of the VPC. Otherwise, the VPC cannot access resources in the CIDR block through the IPsec-VPN connection.</p>
      * </li>
      * </ul>
      * <p>This parameter is required.</p>
@@ -84,7 +84,7 @@ public class CreateVpnRouteEntryRequest extends TeaModel {
     public Boolean publishVpc;
 
     /**
-     * <p>The region ID of the VPN gateway.</p>
+     * <p>The region ID of the VPN gateway instance.</p>
      * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the region ID.</p>
      * <p>This parameter is required.</p>
      * 
@@ -122,17 +122,16 @@ public class CreateVpnRouteEntryRequest extends TeaModel {
 
     /**
      * <p>The weight of the destination route.</p>
-     * <p>In scenarios where you use the same VPN gateway instance to establish active/standby IPsec-VPN connections, you can specify the active/standby links by configuring the weight of the destination route. A destination route with a weight of 100 is the active link by default, and a destination route with a weight of 0 is the standby link by default.</p>
-     * <p>You can configure health checks for the IPsec-VPN connection to automatically detect the connectivity of the links. If the active link is disconnected, the system automatically switches traffic to the standby link to ensure high availability of the cloud access link. For more information, see <a href="https://help.aliyun.com/document_detail/120391.html">CreateVpnConnection</a>.</p>
-     * <p>Valid values:</p>
+     * <p>If you use the same VPN gateway instance to create active/standby IPsec-VPN connections, you can specify the active/standby links by configuring the weight of the destination route. By default, a destination route with a weight of 100 is the active link, and a destination route with a weight of 0 is the standby link.</p>
+     * <p>You can configure health checks for the IPsec-VPN connections to automatically detect the connectivity of the links. If the active link is disconnected, the system automatically switches traffic to the standby link to ensure high availability of the cloud access link. For more information, see <a href="https://help.aliyun.com/document_detail/120391.html">CreateVpnConnection</a>.</p>
      * <ul>
-     * <li><strong>100</strong>: The IPsec-VPN connection associated with the destination route is the active link.</li>
-     * <li><strong>0</strong>: The IPsec-VPN connection associated with the destination route is the standby link.</li>
+     * <li><strong>100</strong>: specifies that the IPsec-VPN connection associated with the destination route is the active link.</li>
+     * <li><strong>0</strong>: specifies that the IPsec-VPN connection associated with the destination route is the standby link.</li>
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>When you specify active/standby links, the active and standby destination routes must have the same destination CIDR block, different next hops, and different weights.</li>
-     * <li>For a VPN gateway instance that supports dual-tunnel pattern IPsec-VPN connections, you do not need to configure this parameter. A dual-tunnel pattern IPsec-VPN connection contains two tunnels that automatically form active/standby links. You do not need to specify active/standby links by configuring this parameter. If you configure this parameter, the parameter settings do not take effect.</li>
+     * <li>When you specify active/standby links, the destination CIDR blocks of the active and standby destination routes must be the same, the next hops must be different, and the weights must be different.</li>
+     * <li>For a VPN gateway instance that supports dual-tunnel IPsec-VPN connections, you do not need to configure this parameter. A dual-tunnel IPsec-VPN connection contains two tunnels that automatically form active/standby links. You do not need to specify active/standby links by configuring this parameter. If you configure this parameter, the configuration does not take effect.</li>
      * </ul>
      * </blockquote>
      * <p>This parameter is required.</p>

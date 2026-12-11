@@ -32,7 +32,7 @@ public class GetAvailableVSwitchCidrRequest extends TeaModel {
 
     /**
      * <p>The parent CIDR block, which is used to limit the allocation scope of available vSwitch CIDR blocks. </p>
-     * <p>The value must be a CIDR block (primary or secondary) of the VPC or its subnet. The mask length must not be greater than the value of CidrMask. If this parameter is specified, the returned available vSwitch CIDR blocks are allocated within the parent CIDR block. If this parameter is not specified, the CIDR blocks are allocated from the primary and secondary CIDR blocks of the VPC in sequence by default.</p>
+     * <p>The value must be a CIDR block (primary or secondary) of the VPC or its subnet. The mask length must not be greater than the value of CidrMask. If this parameter is specified, the returned available vSwitch CIDR blocks are allocated within this parent CIDR block. If this parameter is not specified, the CIDR blocks are allocated from the primary and secondary CIDR blocks of the VPC in sequence by default.</p>
      * 
      * <strong>example:</strong>
      * <p>172.16.0.0/12</p>
@@ -41,7 +41,8 @@ public class GetAvailableVSwitchCidrRequest extends TeaModel {
     public String parentCidrBlock;
 
     /**
-     * <p>The region ID of the VPC. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to obtain the region ID.</p>
+     * <p>The region ID of the VPC.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to obtain the region ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
