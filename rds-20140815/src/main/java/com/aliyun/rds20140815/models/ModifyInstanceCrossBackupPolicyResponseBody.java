@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyInstanceCrossBackupPolicyResponseBody extends TeaModel {
     /**
-     * <p>The status of the overall cross-region backup switch. Valid values:</p>
+     * <p>The status of the global cross-region backup switch. Valid values:</p>
      * <ul>
      * <li><strong>Disable</strong>: disabled.</li>
      * <li><strong>Enable</strong>: enabled.</li>
@@ -67,7 +67,7 @@ public class ModifyInstanceCrossBackupPolicyResponseBody extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>50A6059D-6DBB-46C6-A851-1EE93C9013CF</p>
@@ -85,7 +85,7 @@ public class ModifyInstanceCrossBackupPolicyResponseBody extends TeaModel {
     public Integer retentType;
 
     /**
-     * <p>The number of days to retain cross-region backups. Valid values: <strong>7 to 1825</strong>.</p>
+     * <p>The retention period of cross-region backups. Valid values: <strong>7</strong> to <strong>1825</strong>. Unit: days.</p>
      * 
      * <strong>example:</strong>
      * <p>15</p>

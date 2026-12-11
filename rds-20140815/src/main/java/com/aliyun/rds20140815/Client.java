@@ -4914,7 +4914,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates a data import task to import data into an ApsaraDB RDS for MySQL instance that uses native replication.</p>
+     * <p>Creates a data import task to import data to an ApsaraDB RDS for MySQL instance that uses native replication.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a data import task.</p>
@@ -4993,7 +4993,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates a data import task to import data into an ApsaraDB RDS for MySQL instance that uses native replication.</p>
+     * <p>Creates a data import task to import data to an ApsaraDB RDS for MySQL instance that uses native replication.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a data import task.</p>
@@ -10263,6 +10263,58 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Queries the actual SQL asset storage catalog unit price, the latest storage usage sample, and the estimated cost for an ApsaraDB RDS for MySQL instance at a constant capacity.</p>
+     * 
+     * @param request DescribeAuditStoragePriceRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DescribeAuditStoragePriceResponse
+     */
+    public DescribeAuditStoragePriceResponse describeAuditStoragePriceWithOptions(DescribeAuditStoragePriceRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.assumedStorageGB)) {
+            query.put("AssumedStorageGB", request.assumedStorageGB);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.DBInstanceId)) {
+            query.put("DBInstanceId", request.DBInstanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.estimateHours)) {
+            query.put("EstimateHours", request.estimateHours);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DescribeAuditStoragePrice"),
+            new TeaPair("version", "2014-08-15"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DescribeAuditStoragePriceResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the actual SQL asset storage catalog unit price, the latest storage usage sample, and the estimated cost for an ApsaraDB RDS for MySQL instance at a constant capacity.</p>
+     * 
+     * @param request DescribeAuditStoragePriceRequest
+     * @return DescribeAuditStoragePriceResponse
+     */
+    public DescribeAuditStoragePriceResponse describeAuditStoragePrice(DescribeAuditStoragePriceRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.describeAuditStoragePriceWithOptions(request, runtime);
+    }
+
+    /**
      * <b>description</b> :
      * <p>The effective region is determined by the host of the region-specific RDS endpoint. A RegionId parameter with the same name in the query cannot override the host. The SDK must select the endpoint that corresponds to the region of the instance. This operation reads the most recent fully sealed sample and does not trigger a new scan. When the status is PENDING, the capacity and time are unknown and must not be displayed as 0. When the status is STALE, the old value is retained and marked as delayed. StorageBytes and BillableStorageBytes are measured in bytes. Time fields are measured in UNIX seconds. When Billable is false, the billable usage can be an actual 0. The usage is not the billing amount.</p>
      * <h3>Request example</h3>
@@ -14086,10 +14138,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>RDS MySQL</li>
-     * <li>RDS PostgreSQL</li>
-     * <li>RDS SQL Server</li>
-     * <li>RDS MariaDB</li>
+     * <li>ApsaraDB RDS for MySQL</li>
+     * <li>ApsaraDB RDS for PostgreSQL</li>
+     * <li>ApsaraDB RDS for SQL Server</li>
+     * <li>ApsaraDB RDS for MariaDB</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -14259,10 +14311,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported engines</h3>
      * <ul>
-     * <li>RDS MySQL</li>
-     * <li>RDS PostgreSQL</li>
-     * <li>RDS SQL Server</li>
-     * <li>RDS MariaDB</li>
+     * <li>ApsaraDB RDS for MySQL</li>
+     * <li>ApsaraDB RDS for PostgreSQL</li>
+     * <li>ApsaraDB RDS for SQL Server</li>
+     * <li>ApsaraDB RDS for MariaDB</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -24222,21 +24274,21 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported database engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * </ul>
      * <h3>Feature description</h3>
-     * <p>A user backup is a full backup of a self-managed MySQL database. You can restore a user backup to the cloud.</p>
+     * <p>A user backup is a full backup of a self-managed MySQL database. You can restore user backups to the cloud.</p>
      * <h3>Precautions</h3>
-     * <p><strong>To call this operation, you must meet the following requirements:</strong></p>
+     * <p><strong>To call this operation, you must meet the following conditions:</strong></p>
      * <ul>
      * <li>You have used XtraBackup to back up the self-managed MySQL 5.7 or 8.0 database, and the backup file name ends with <code>_qp.xb</code>. For more information, see <a href="https://help.aliyun.com/document_detail/251779.html">Migrate full data from a self-managed MySQL 5.7 or 8.0 database to the cloud</a>.</li>
      * <li>You have uploaded the backup file of the self-managed MySQL 5.7 or 8.0 database to an OSS bucket in the corresponding region. For more information, see <a href="https://help.aliyun.com/document_detail/251779.html">Migrate full data from a self-managed MySQL 5.7 or 8.0 database to the cloud</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Imports the backup data of a self-managed MySQL 5.7 database to ApsaraDB RDS by using data import.</p>
+     * <p>Performs a data import of the backup data of a self-managed MySQL 5.7 database to ApsaraDB RDS.</p>
      * 
      * @param request ImportUserBackupFileRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -24332,21 +24384,21 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Supported database engines</h3>
+     * <h3>Supported engines</h3>
      * <ul>
      * <li>ApsaraDB RDS for MySQL</li>
      * </ul>
      * <h3>Feature description</h3>
-     * <p>A user backup is a full backup of a self-managed MySQL database. You can restore a user backup to the cloud.</p>
+     * <p>A user backup is a full backup of a self-managed MySQL database. You can restore user backups to the cloud.</p>
      * <h3>Precautions</h3>
-     * <p><strong>To call this operation, you must meet the following requirements:</strong></p>
+     * <p><strong>To call this operation, you must meet the following conditions:</strong></p>
      * <ul>
      * <li>You have used XtraBackup to back up the self-managed MySQL 5.7 or 8.0 database, and the backup file name ends with <code>_qp.xb</code>. For more information, see <a href="https://help.aliyun.com/document_detail/251779.html">Migrate full data from a self-managed MySQL 5.7 or 8.0 database to the cloud</a>.</li>
      * <li>You have uploaded the backup file of the self-managed MySQL 5.7 or 8.0 database to an OSS bucket in the corresponding region. For more information, see <a href="https://help.aliyun.com/document_detail/251779.html">Migrate full data from a self-managed MySQL 5.7 or 8.0 database to the cloud</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Imports the backup data of a self-managed MySQL 5.7 database to ApsaraDB RDS by using data import.</p>
+     * <p>Performs a data import of the backup data of a self-managed MySQL 5.7 database to ApsaraDB RDS.</p>
      * 
      * @param request ImportUserBackupFileRequest
      * @return ImportUserBackupFileResponse
@@ -30714,13 +30766,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported database engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
+     * <li>ApsaraDB RDS for MySQL instances with local SSDs</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
-     * <li>ApsaraDB RDS for SQL Server</li>
+     * <li>ApsaraDB RDS for SQL Server<blockquote>
+     * <p>For ApsaraDB RDS for MySQL cloud disk instances, you can modify cross-region backup policies only in the console. This API operation is not supported.</p>
+     * </blockquote>
+     * </li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the documentation to ensure that you fully understand the prerequisites and impacts.</notice></p>
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/120824.html">Cross-region backup for ApsaraDB RDS for MySQL</a></li>
@@ -30803,13 +30858,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Supported database engines</h3>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL</li>
+     * <li>ApsaraDB RDS for MySQL instances with local SSDs</li>
      * <li>ApsaraDB RDS for PostgreSQL</li>
-     * <li>ApsaraDB RDS for SQL Server</li>
+     * <li>ApsaraDB RDS for SQL Server<blockquote>
+     * <p>For ApsaraDB RDS for MySQL cloud disk instances, you can modify cross-region backup policies only in the console. This API operation is not supported.</p>
+     * </blockquote>
+     * </li>
      * </ul>
      * <h3>Related documentation</h3>
      * <blockquote>
-     * <p>Notice: Before you call this operation, carefully read the documentation to ensure that you fully understand the prerequisites and impacts.</notice></p>
+     * <p>Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.</p>
      * </blockquote>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/120824.html">Cross-region backup for ApsaraDB RDS for MySQL</a></li>

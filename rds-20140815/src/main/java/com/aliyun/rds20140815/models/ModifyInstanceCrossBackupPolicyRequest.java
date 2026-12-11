@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class ModifyInstanceCrossBackupPolicyRequest extends TeaModel {
     /**
-     * <p>Specifies whether to enable the overall cross-region backup switch, which includes data backup and log backup. Valid values:</p>
+     * <p>Specifies whether to enable the global cross-region backup switch for both data and log backups. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: disabled.</li>
-     * <li><strong>1</strong>: enabled.</li>
+     * <li><strong>0</strong>: disables the global cross-region backup switch.</li>
+     * <li><strong>1</strong>: enables the global cross-region backup switch.</li>
      * </ul>
      * <blockquote>
      * <p>When you enable cross-region backup, you must specify the destination region ID.</p>
@@ -49,13 +49,13 @@ public class ModifyInstanceCrossBackupPolicyRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>Specifies whether to enable the cross-region log backup switch. Valid values:</p>
+     * <p>Specifies whether to enable cross-region log backup. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: disabled.</li>
-     * <li><strong>1</strong>: enabled.</li>
+     * <li><strong>0</strong>: disables cross-region log backup.</li>
+     * <li><strong>1</strong>: enables cross-region log backup.</li>
      * </ul>
      * <blockquote>
-     * <p>You can configure this parameter only when the overall cross-region backup switch is enabled.</p>
+     * <p>You can configure this parameter only when the global cross-region backup switch is enabled.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -93,7 +93,7 @@ public class ModifyInstanceCrossBackupPolicyRequest extends TeaModel {
     public Integer retentType;
 
     /**
-     * <p>The number of days to retain cross-region backups. Valid values: <strong>7 to 1825</strong>.</p>
+     * <p>The retention period of cross-region backups. Valid values: <strong>7</strong> to <strong>1825</strong>. Unit: days.</p>
      * 
      * <strong>example:</strong>
      * <p>7</p>

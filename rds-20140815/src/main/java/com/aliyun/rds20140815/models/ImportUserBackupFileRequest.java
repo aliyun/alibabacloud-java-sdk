@@ -7,13 +7,13 @@ public class ImportUserBackupFileRequest extends TeaModel {
     /**
      * <p>The JSON array that describes the information about the backup file in the OSS bucket. Example:
      * <code>{&quot;Bucket&quot;:&quot;test&quot;, &quot;Object&quot;:&quot;test/test_db_employees.xb&quot;,&quot;Location&quot;:&quot;ap-southeast-1&quot;}</code></p>
-     * <p>The following list describes the parameters in the array:</p>
+     * <p>Parameters in the array:</p>
      * <ul>
      * <li><strong>Bucket</strong>: the name of the OSS bucket where the backup file is stored. You can call the <a href="https://help.aliyun.com/document_detail/31965.html">GetBucket</a> operation to query the bucket name.</li>
      * <li><strong>Object</strong>: the detailed path of the directory where the backup file is stored. You can call the <a href="https://help.aliyun.com/document_detail/31980.html">GetObject</a> operation to query the object path.</li>
-     * <li><strong>Location</strong>: the region ID of the OSS bucket. You can call the <a href="https://help.aliyun.com/document_detail/31967.html">GetBucketLocation</a> operation to query the region ID.</li>
+     * <li><strong>Location</strong>: the ID of the region where the OSS bucket is located. You can call the <a href="https://help.aliyun.com/document_detail/31967.html">GetBucketLocation</a> operation to query the region ID.</li>
      * </ul>
-     * <p>This parameter is required when <strong>Mode</strong> is set to <strong>oss</strong>. For <strong>Location</strong>, enter the region ID of the OSS bucket. You can call the GetBucketLocation operation to query the region ID.</p>
+     * <p>This parameter is required when <strong>Mode</strong> is set to <strong>oss</strong>. Set <strong>Location</strong> to the ID of the region where the OSS bucket is located. You can call the GetBucketLocation operation to query the region ID.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;Bucket&quot;:&quot;test&quot;, &quot;Object&quot;:&quot;test/test_db_employees.xb&quot;,&quot;Location&quot;:&quot;ap-southeast-1&quot;}</p>
@@ -37,7 +37,7 @@ public class ImportUserBackupFileRequest extends TeaModel {
      * <li>false: No.</li>
      * </ul>
      * <blockquote>
-     * <p>This parameter takes effect only for native replication instances. You must specify the <code>DBInstanceId</code> parameter when you call the operation.</p>
+     * <p>This parameter takes effect only for native replication instances. You must specify the <code>DBInstanceId</code> parameter when you call this operation.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -74,10 +74,10 @@ public class ImportUserBackupFileRequest extends TeaModel {
     public String engineVersion;
 
     /**
-     * <p>The case-sensitive JSON array that contains the primary node information for setting up MySQL replication. Example:</p>
+     * <p>The case-sensitive JSON array that provides the primary node information for setting up MySQL replication. Example:</p>
      * <pre><code>{&quot;masterIp&quot;:&quot;172.20.xx.xx&quot;,&quot;masterPort&quot;:&quot;3306&quot;,&quot;masterUser&quot;:&quot;replica&quot;,&quot;masterPassword&quot;:&quot;W33uopkehBQ=&quot;}
      * </code></pre>
-     * <p>The following list describes the parameters in the array:</p>
+     * <p>Parameters in the array:</p>
      * <ul>
      * <li><code>masterIp</code>: the IP address of the primary node.</li>
      * <li><code>masterPort</code>: the port of the primary node.</li>
@@ -85,7 +85,7 @@ public class ImportUserBackupFileRequest extends TeaModel {
      * <li><code>masterPassword</code>: the password of the replication account of the primary node. The password must be Base64-encoded.</li>
      * </ul>
      * <blockquote>
-     * <p>This parameter takes effect only for native replication instances. You must specify the <code>DBInstanceId</code> parameter when you call the operation.</p>
+     * <p>This parameter takes effect only for native replication instances. You must specify the <code>DBInstanceId</code> parameter when you call this operation.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -114,8 +114,8 @@ public class ImportUserBackupFileRequest extends TeaModel {
      * <p>The region ID of the ApsaraDB RDS instance. You can call the DescribeRegions operation to query the most recent region list.</p>
      * <blockquote>
      * <ul>
-     * <li>The value of this parameter is the region ID where you want to create the ApsaraDB RDS instance.</li>
-     * <li>The value must be the same as the value of the <strong>BucketRegion</strong> parameter.</li>
+     * <li>Set this parameter to the ID of the region where you want to create the ApsaraDB RDS instance.</li>
+     * <li>The value of this parameter must be the same as the value of the <strong>BucketRegion</strong> parameter.</li>
      * </ul>
      * </blockquote>
      * <p>This parameter is required.</p>
@@ -167,18 +167,17 @@ public class ImportUserBackupFileRequest extends TeaModel {
 
     /**
      * <p>The case-sensitive JSON array that provides the source information of the full backup. Example:</p>
-     * <pre><code>{&quot;sourceIp&quot;:&quot;172.20.xx
-     * .xx&quot;,&quot;sourcePort&quot;:&quot;9999&quot;}
+     * <pre><code>{&quot;sourceIp&quot;:&quot;172.20.xx.xx&quot;,&quot;sourcePort&quot;:&quot;9999&quot;}
      * </code></pre>
-     * <p>The following list describes the parameters in the array:</p>
+     * <p>Parameters in the array:</p>
      * <ul>
-     * <li><p><code>sourceIp</code>: the source IP address.</p>
+     * <li><p><code>sourceIp</code>: the IP address of the source.</p>
      * </li>
      * <li><p><code>sourcePort</code>: the port listened by Netcat on the source.</p>
      * </li>
      * </ul>
      * <blockquote>
-     * <p>This parameter takes effect only for native replication instances. You must specify the <code>DBInstanceId</code> parameter when you call the operation.</p>
+     * <p>This parameter takes effect only for native replication instances. You must specify the <code>DBInstanceId</code> parameter when you call this operation.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -192,7 +191,7 @@ public class ImportUserBackupFileRequest extends TeaModel {
      * <blockquote>
      * <ul>
      * <li>After you specify a zone, the system creates a snapshot within seconds in the zone, which significantly reduces the time required to import the backup.</li>
-     * <li>When you call the CreateDBInstance operation to create an instance by using the user backup, the instance is created in this zone.</li>
+     * <li>When you call the CreateDBInstance operation to create an instance by using the user backup, the new instance is created in this zone.</li>
      * </ul>
      * </blockquote>
      * 

@@ -8,7 +8,7 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
     public DescribeDBInstancesResponseBodyItems items;
 
     /**
-     * <p>The pagination token. If the response is paginated, you can pass this value to the <strong>NextToken</strong> parameter in the next call to retrieve the next page of results.</p>
+     * <p>The pagination token. If the response is paginated, you can pass this value to the <strong>NextToken</strong> parameter in the next call to retrieve the next page.</p>
      * 
      * <strong>example:</strong>
      * <p>o7PORW5o2TJg****</p>

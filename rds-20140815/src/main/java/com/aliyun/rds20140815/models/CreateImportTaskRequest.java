@@ -15,7 +15,7 @@ public class CreateImportTaskRequest extends TeaModel {
     public String dbInstanceId;
 
     /**
-     * <p>The estimated data size. Unit: GB.</p>
+     * <p>The estimated data space. Unit: GB.</p>
      * 
      * <strong>example:</strong>
      * <p>1000</p>
@@ -57,7 +57,7 @@ public class CreateImportTaskRequest extends TeaModel {
     public Integer port;
 
     /**
-     * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/610399.html">DescribeRegions</a> operation to query the region ID.</p>
+     * <p>The region ID. You can call <a href="https://help.aliyun.com/document_detail/610399.html">DescribeRegions</a> to query the region ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -85,7 +85,7 @@ public class CreateImportTaskRequest extends TeaModel {
     public String sourcePlatform;
 
     /**
-     * <p>The streaming port used to transfer backups.</p>
+     * <p>The streaming port used to transmit backups.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -95,7 +95,7 @@ public class CreateImportTaskRequest extends TeaModel {
     public Integer streamPort;
 
     /**
-     * <p>The source MySQL account. The account must have the permissions to create backups and configure replication. Refer to the following SQL statements for granting permissions:</p>
+     * <p>The source MySQL account. The account must have the permissions to create backups and set up replication. Refer to the following SQL statements for authorization:</p>
      * <pre><code>-- MySQL 5.7
      * mysql&gt; CREATE USER \&quot;myadmin\&quot;@\&quot;%\&quot; IDENTIFIED BY \&quot;s3cret\&quot;;
      * mysql&gt; GRANT RELOAD, LOCK TABLES, PROCESS, REPLICATION CLIENT, REPLICATION SLAVE ON *.* TO
