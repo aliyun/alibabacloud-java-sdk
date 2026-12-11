@@ -11,7 +11,7 @@ public class GetThreadDataResponseBody extends TeaModel {
     public java.util.List<GetThreadDataResponseBodyData> data;
 
     /**
-     * <p>The name of the current digital employee.</p>
+     * <p>The current digital employee information.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -20,7 +20,7 @@ public class GetThreadDataResponseBody extends TeaModel {
     public String digitalEmployeeName;
 
     /**
-     * <p>The maximum number of results to return.</p>
+     * <p>The maximum number of results.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -29,7 +29,7 @@ public class GetThreadDataResponseBody extends TeaModel {
     public Long maxResults;
 
     /**
-     * <p>The token to retrieve the next page of results. If this parameter is not returned, there are no more results.</p>
+     * <p>The pagination token for the next page.</p>
      * 
      * <strong>example:</strong>
      * <p>aKUAyTHGXpEZRpRTd3OQd4HvmpjgPV****uAYTHgXPeZR5RTD32qDQhVMP-GpvJZ</p>
@@ -38,7 +38,7 @@ public class GetThreadDataResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The unique ID for this GetThreadData API request.</p>
+     * <p>The current request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>8FDE2569-626B-5176-9844-28877A*****</p>
@@ -47,7 +47,7 @@ public class GetThreadDataResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The unique ID of the thread.</p>
+     * <p>The current session ID.</p>
      * 
      * <strong>example:</strong>
      * <p>thread_id01</p>
@@ -110,13 +110,13 @@ public class GetThreadDataResponseBody extends TeaModel {
 
     public static class GetThreadDataResponseBodyDataMessages extends TeaModel {
         /**
-         * <p>A list of called agents.</p>
+         * <p>The list of invoked agents.</p>
          */
         @NameInMap("agents")
         public java.util.List<java.util.Map<String, ?>> agents;
 
         /**
-         * <p>A list of generated artifacts.</p>
+         * <p>The artifact output information.</p>
          */
         @NameInMap("artifacts")
         public java.util.List<java.util.Map<String, ?>> artifacts;
@@ -131,7 +131,7 @@ public class GetThreadDataResponseBody extends TeaModel {
         public String callId;
 
         /**
-         * <p>The contents of the message.</p>
+         * <p>The content information.</p>
          */
         @NameInMap("contents")
         public java.util.List<java.util.Map<String, ?>> contents;
@@ -146,13 +146,13 @@ public class GetThreadDataResponseBody extends TeaModel {
         public String detail;
 
         /**
-         * <p>A list of events.</p>
+         * <p>The list of events.</p>
          */
         @NameInMap("events")
         public java.util.List<java.util.Map<String, ?>> events;
 
         /**
-         * <p>The parent call ID.</p>
+         * <p>The call ID of the parent level.</p>
          * 
          * <strong>example:</strong>
          * <p>3b5287b7176360</p>
@@ -161,7 +161,7 @@ public class GetThreadDataResponseBody extends TeaModel {
         public String parentCallId;
 
         /**
-         * <p>The role that initiates the message.</p>
+         * <p>The role that initiated the message.</p>
          * 
          * <strong>example:</strong>
          * <p>user</p>
@@ -179,7 +179,7 @@ public class GetThreadDataResponseBody extends TeaModel {
         public Integer seq;
 
         /**
-         * <p>The message creation time in nanoseconds since the Unix epoch.</p>
+         * <p>The timestamp in nanoseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1768702985000000000</p>
@@ -188,13 +188,13 @@ public class GetThreadDataResponseBody extends TeaModel {
         public String timestamp;
 
         /**
-         * <p>A list of tools used to generate the message.</p>
+         * <p>The list of tools used.</p>
          */
         @NameInMap("tools")
         public java.util.List<java.util.Map<String, ?>> tools;
 
         /**
-         * <p>The message type.</p>
+         * <p>The specific type of the message.</p>
          * 
          * <strong>example:</strong>
          * <p>task_finished</p>
@@ -203,7 +203,7 @@ public class GetThreadDataResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>The message data version.</p>
+         * <p>The version number of the message data.</p>
          * 
          * <strong>example:</strong>
          * <p>v0.1.0</p>
@@ -324,13 +324,13 @@ public class GetThreadDataResponseBody extends TeaModel {
 
     public static class GetThreadDataResponseBodyData extends TeaModel {
         /**
-         * <p>A list of messages in the thread.</p>
+         * <p>The list of messages in the session.</p>
          */
         @NameInMap("messages")
         public java.util.List<GetThreadDataResponseBodyDataMessages> messages;
 
         /**
-         * <p>The ID of the original request that generated this message.</p>
+         * <p>The first request ID in the root data of the current message request.</p>
          * 
          * <strong>example:</strong>
          * <p>8FDE2569-626B-5176-9844-28877A*****</p>
@@ -339,7 +339,7 @@ public class GetThreadDataResponseBody extends TeaModel {
         public String requestId;
 
         /**
-         * <p>The unique ID that identifies the entire trace of a request.</p>
+         * <p>The first trace ID in the root data of the current message request.</p>
          * 
          * <strong>example:</strong>
          * <p>3b5287b717636040171772050d0095</p>

@@ -14,7 +14,7 @@ public class CreateSatelliteResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The newly created environment agent, which includes the binding token.</p>
+     * <p>The newly created environment agent, including the binding token.</p>
      */
     @NameInMap("satellite")
     public CreateSatelliteResponseBodySatellite satellite;
@@ -42,7 +42,7 @@ public class CreateSatelliteResponseBody extends TeaModel {
 
     public static class CreateSatelliteResponseBodySatellite extends TeaModel {
         /**
-         * <p>The creation time in ISO 8601 format (UTC), accurate to the second.</p>
+         * <p>The creation time in ISO 8601 format (UTC), accurate to seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-10-13T08:00:00Z</p>
@@ -51,7 +51,7 @@ public class CreateSatelliteResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The description of the environment agent. If not set, this value is an empty string.</p>
+         * <p>The description of the environment agent. If not set, the value is an empty string.</p>
          * 
          * <strong>example:</strong>
          * <p>Environment agent in the production network</p>
@@ -78,7 +78,7 @@ public class CreateSatelliteResponseBody extends TeaModel {
         public String satelliteName;
 
         /**
-         * <p>The binding token, in the format of st- followed by 32 lowercase hexadecimal characters. It is used to bind a machine to the environment agent. Keep this token secure because anyone with the token can bind a machine to this environment agent. After a machine is unbound, you can use the same token to bind a different machine.</p>
+         * <p>The binding token, in the format of st- followed by 32 lowercase hexadecimal characters. It is used to bind the environment agent to a machine. Anyone holding this token can bind a machine to this environment agent, so keep it secure. After a machine is unbound, you can use the same token to bind another machine.</p>
          * 
          * <strong>example:</strong>
          * <p>st-0123456789abcdef0123456789abcdef</p>
@@ -87,7 +87,7 @@ public class CreateSatelliteResponseBody extends TeaModel {
         public String token;
 
         /**
-         * <p>The last update time in ISO 8601 format (UTC), accurate to the second.</p>
+         * <p>The last update time in ISO 8601 format (UTC), accurate to seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-10-13T08:00:00Z</p>

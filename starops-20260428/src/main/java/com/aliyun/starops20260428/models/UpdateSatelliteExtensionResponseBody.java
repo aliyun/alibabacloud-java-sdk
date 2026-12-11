@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateSatelliteExtensionResponseBody extends TeaModel {
     /**
-     * <p>The updated version of the extension configuration. You can compare it with the appliedConfigRevision returned by GetSatelliteExtension to determine whether the machine has applied this configuration.</p>
+     * <p>The version of the updated extension configuration. You can compare this version with the appliedConfigRevision returned by GetSatelliteExtension to determine whether the machine has applied the configuration.</p>
      * 
      * <strong>example:</strong>
      * <p>8</p>
@@ -68,7 +68,7 @@ public class UpdateSatelliteExtensionResponseBody extends TeaModel {
         public java.util.Map<String, String> keyInfo;
 
         /**
-         * <p>The authentication method: bearer or basic.</p>
+         * <p>The authentication method. Valid values: bearer and basic.</p>
          * 
          * <strong>example:</strong>
          * <p>bearer</p>
@@ -107,7 +107,7 @@ public class UpdateSatelliteExtensionResponseBody extends TeaModel {
         public UpdateSatelliteExtensionResponseBodyExtensionMcpAuth auth;
 
         /**
-         * <p>The additional request headers added when connecting to the MCP server. The key is the header name.</p>
+         * <p>The additional request headers used when connecting to the MCP server. The key is the header name.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;X-Custom-Header&quot;:&quot;example-value&quot;}</p>
@@ -157,7 +157,7 @@ public class UpdateSatelliteExtensionResponseBody extends TeaModel {
 
     public static class UpdateSatelliteExtensionResponseBodyExtensionToolPolicies extends TeaModel {
         /**
-         * <p>The target mode of the tool. Valid values: auto, hil, or disabled.</p>
+         * <p>The target mode of the tool. Valid values: auto, hil, and disabled.</p>
          * 
          * <strong>example:</strong>
          * <p>auto</p>
@@ -199,7 +199,7 @@ public class UpdateSatelliteExtensionResponseBody extends TeaModel {
 
     public static class UpdateSatelliteExtensionResponseBodyExtension extends TeaModel {
         /**
-         * <p>The creation time in ISO 8601 format (UTC), accurate to seconds.</p>
+         * <p>The creation time. The time is in ISO 8601 format (UTC) and accurate to seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-10-13T08:00:00Z</p>
@@ -208,7 +208,7 @@ public class UpdateSatelliteExtensionResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The mode used for tools not listed in toolPolicies. Valid values: auto, hil, or disabled.</p>
+         * <p>The mode used for tools that are not listed in toolPolicies. Valid values: auto, hil, and disabled.</p>
          * 
          * <strong>example:</strong>
          * <p>disabled</p>
@@ -217,7 +217,7 @@ public class UpdateSatelliteExtensionResponseBody extends TeaModel {
         public String defaultToolMode;
 
         /**
-         * <p>The description of the extension. If not set, it is an empty string.</p>
+         * <p>The description of the extension. If not set, the value is an empty string.</p>
          * 
          * <strong>example:</strong>
          * <p>Internal Jira MCP service</p>
@@ -226,7 +226,7 @@ public class UpdateSatelliteExtensionResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The display name. If not set, it is an empty string.</p>
+         * <p>The display name. If not set, the value is an empty string.</p>
          * 
          * <strong>example:</strong>
          * <p>Jira</p>
@@ -274,7 +274,7 @@ public class UpdateSatelliteExtensionResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>The last update time in ISO 8601 format (UTC), accurate to seconds.</p>
+         * <p>The last update time. The time is in ISO 8601 format (UTC) and accurate to seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-10-13T08:00:00Z</p>

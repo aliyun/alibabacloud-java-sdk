@@ -42,7 +42,7 @@ public class GetSatelliteResponseBody extends TeaModel {
 
     public static class GetSatelliteResponseBodySatellite extends TeaModel {
         /**
-         * <p>The creation time in ISO 8601 format (UTC), accurate to seconds.</p>
+         * <p>The creation time. The time is in ISO 8601 format (UTC) and accurate to seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-10-13T08:00:00Z</p>
@@ -51,7 +51,7 @@ public class GetSatelliteResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The description of the environment agent. If not specified, the value is an empty string.</p>
+         * <p>The description of the environment agent. If not set, this field is an empty string.</p>
          * 
          * <strong>example:</strong>
          * <p>Environment agent in the production network</p>
@@ -78,7 +78,7 @@ public class GetSatelliteResponseBody extends TeaModel {
         public String satelliteName;
 
         /**
-         * <p>The binding token in the format of st- followed by 32 lowercase hexadecimal characters. This token is used to bind the environment agent to a machine. Anyone who holds this token can bind a machine to this environment agent. Keep the token secure. After a machine is unbound, you can use the same token to bind another machine.</p>
+         * <p>The binding token. The token is in the format of st- followed by 32 lowercase hexadecimal characters. It is used to bind an environment agent to a machine. Anyone with this token can bind a machine to this environment agent, so keep it secure. After a machine is unbound, you can use the same token to bind a new machine.</p>
          * 
          * <strong>example:</strong>
          * <p>st-0123456789abcdef0123456789abcdef</p>
@@ -87,7 +87,7 @@ public class GetSatelliteResponseBody extends TeaModel {
         public String token;
 
         /**
-         * <p>The last update time in ISO 8601 format (UTC), accurate to seconds.</p>
+         * <p>The last update time. The time is in ISO 8601 format (UTC) and accurate to seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-10-13T08:00:00Z</p>

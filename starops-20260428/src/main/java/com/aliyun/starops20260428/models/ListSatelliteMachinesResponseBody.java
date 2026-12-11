@@ -11,7 +11,7 @@ public class ListSatelliteMachinesResponseBody extends TeaModel {
     public java.util.List<ListSatelliteMachinesResponseBodyMachines> machines;
 
     /**
-     * <p>The maximum number of entries per page used for this query.</p>
+     * <p>The maximum number of entries returned on a single page for this query.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -102,13 +102,13 @@ public class ListSatelliteMachinesResponseBody extends TeaModel {
         public String boundAt;
 
         /**
-         * <p>The list of capabilities reported by the machine. This is an empty array if no capabilities are reported.</p>
+         * <p>The list of capabilities reported by the machine. An empty array indicates that no capabilities are reported.</p>
          */
         @NameInMap("capabilities")
         public java.util.List<java.util.Map<String, ?>> capabilities;
 
         /**
-         * <p>The time when the machine was last online. The time is in ISO 8601 format (UTC) and accurate to seconds. This is an empty string if the machine has never reported status.</p>
+         * <p>The last time the machine was online. The time is in ISO 8601 format (UTC) and accurate to seconds. An empty string indicates that the machine has never reported.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-10-13T08:05:00Z</p>
@@ -135,7 +135,7 @@ public class ListSatelliteMachinesResponseBody extends TeaModel {
         public java.util.Map<String, String> machineInfo;
 
         /**
-         * <p>The reason why the machine is offline. Valid values: NEVER_REPORTED (the machine has never reported status), DISCONNECTED (the connection is disconnected), and HEARTBEAT_TIMEOUT (the heartbeat timed out). This is an empty string when the machine is online.</p>
+         * <p>The reason why the machine is offline. Valid values: NEVER_REPORTED (never reported), DISCONNECTED (disconnected), and HEARTBEAT_TIMEOUT (heartbeat timeout). An empty string indicates that the machine is online.</p>
          * 
          * <strong>example:</strong>
          * <p>HEARTBEAT_TIMEOUT</p>

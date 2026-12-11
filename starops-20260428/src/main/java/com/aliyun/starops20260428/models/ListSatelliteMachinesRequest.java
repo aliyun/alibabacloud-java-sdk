@@ -14,7 +14,7 @@ public class ListSatelliteMachinesRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token. Leave this parameter empty for the first request. To retrieve the next page, specify the nextToken value returned in the previous response.</p>
+     * <p>The pagination token. Leave this parameter empty for the first request. To retrieve the next page, set this parameter to the nextToken value returned in the previous response.</p>
      * 
      * <strong>example:</strong>
      * <p>example-next-token</p>

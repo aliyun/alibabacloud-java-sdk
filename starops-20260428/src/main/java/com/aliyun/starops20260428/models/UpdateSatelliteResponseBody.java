@@ -42,7 +42,7 @@ public class UpdateSatelliteResponseBody extends TeaModel {
 
     public static class UpdateSatelliteResponseBodySatellite extends TeaModel {
         /**
-         * <p>The creation time in ISO 8601 format (UTC), accurate to seconds.</p>
+         * <p>The creation time in ISO 8601 format (UTC), accurate to the second.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-10-13T08:00:00Z</p>
@@ -51,7 +51,7 @@ public class UpdateSatelliteResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The description of the environment agent. If not set, it is an empty string.</p>
+         * <p>The description of the environment agent. If not set, this field is an empty string.</p>
          * 
          * <strong>example:</strong>
          * <p>Environment agent in the production network</p>
@@ -78,7 +78,7 @@ public class UpdateSatelliteResponseBody extends TeaModel {
         public String satelliteName;
 
         /**
-         * <p>The binding token. The format is st- followed by 32 lowercase hexadecimal characters. It is used to bind an environment agent to a machine. Holding this token allows you to bind a machine to this environment agent. Store it securely. After a machine is unbound, you can use the same token to rebind another machine.</p>
+         * <p>The binding token. The format is st- followed by 32 lowercase hexadecimal characters. This token is used to bind the environment agent to a machine. Possession of this token allows you to bind a machine to this environment agent. Keep it secure. After a machine is unbound, you can use the same token to rebind another machine.</p>
          * 
          * <strong>example:</strong>
          * <p>st-0123456789abcdef0123456789abcdef</p>
@@ -87,7 +87,7 @@ public class UpdateSatelliteResponseBody extends TeaModel {
         public String token;
 
         /**
-         * <p>The last update time in ISO 8601 format (UTC), accurate to seconds.</p>
+         * <p>The last update time in ISO 8601 format (UTC), accurate to the second.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-10-14T09:30:00Z</p>

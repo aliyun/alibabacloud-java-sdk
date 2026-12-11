@@ -400,7 +400,96 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates an environment agent (Satellite) under a specified digital worker and returns a token for binding a machine.</p>
+     * <p>Creates a mission under a specified digital employee. You can configure cron-based or event-triggered blueprint scheduling, runtime parameters, and notification channels.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates a mission and its scheduling and notification configurations.</p>
+     * 
+     * @param request CreateMissionRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateMissionResponse
+     */
+    public CreateMissionResponse createMissionWithOptions(CreateMissionRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.blueprint)) {
+            body.put("blueprint", request.blueprint);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.configuration)) {
+            body.put("configuration", request.configuration);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.description)) {
+            body.put("description", request.description);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.digitalEmployeeName)) {
+            body.put("digitalEmployeeName", request.digitalEmployeeName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.displayName)) {
+            body.put("displayName", request.displayName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.enabled)) {
+            body.put("enabled", request.enabled);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.name)) {
+            body.put("name", request.name);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.notification)) {
+            body.put("notification", request.notification);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.notificationPolicy)) {
+            body.put("notificationPolicy", request.notificationPolicy);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.variables)) {
+            body.put("variables", request.variables);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateMission"),
+            new TeaPair("version", "2026-04-28"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/mission"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateMissionResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Creates a mission under a specified digital employee. You can configure cron-based or event-triggered blueprint scheduling, runtime parameters, and notification channels.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates a mission and its scheduling and notification configurations.</p>
+     * 
+     * @param request CreateMissionRequest
+     * @return CreateMissionResponse
+     */
+    public CreateMissionResponse createMission(CreateMissionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.createMissionWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Creates an environment agent (Satellite) under a specified digital worker and returns a token used to bind a machine.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates an environment agent.</p>
@@ -441,7 +530,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates an environment agent (Satellite) under a specified digital worker and returns a token for binding a machine.</p>
+     * <p>Creates an environment agent (Satellite) under a specified digital worker and returns a token used to bind a machine.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates an environment agent.</p>
@@ -826,7 +915,54 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Deletes the environment agent under a specified digital worker, dissociates the machines bound to it, and clears the associated extension configurations.</p>
+     * <p>Deletes a specified mission and its associated scheduling configurations.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes a mission.</p>
+     * 
+     * @param request DeleteMissionRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteMissionResponse
+     */
+    public DeleteMissionResponse deleteMissionWithOptions(String name, DeleteMissionRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteMission"),
+            new TeaPair("version", "2026-04-28"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/mission/" + com.aliyun.openapiutil.Client.getEncodeParam(name) + ""),
+            new TeaPair("method", "DELETE"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteMissionResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Deletes a specified mission and its associated scheduling configurations.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes a mission.</p>
+     * 
+     * @param request DeleteMissionRequest
+     * @return DeleteMissionResponse
+     */
+    public DeleteMissionResponse deleteMission(String name, DeleteMissionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.deleteMissionWithOptions(name, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Deletes an environment agent under a specified digital employee, dissociates the bound machines, and clears the associated extension configurations.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes an environment agent.</p>
@@ -857,7 +993,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Deletes the environment agent under a specified digital worker, dissociates the machines bound to it, and clears the associated extension configurations.</p>
+     * <p>Deletes an environment agent under a specified digital employee, dissociates the bound machines, and clears the associated extension configurations.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes an environment agent.</p>
@@ -1024,10 +1160,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before saving the configuration, temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters.</p>
+     * <p>Temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters before saving the configuration.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the tool catalog of an environment agent extension by using the connection configuration.</p>
+     * <p>Retrieves the tool catalog of the environment agent extension by using the connection configuration.</p>
      * 
      * @param request FetchSatelliteExtensionToolsRequest
      * @param headers map
@@ -1065,10 +1201,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before saving the configuration, temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters.</p>
+     * <p>Temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters before saving the configuration.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the tool catalog of an environment agent extension by using the connection configuration.</p>
+     * <p>Retrieves the tool catalog of the environment agent extension by using the connection configuration.</p>
      * 
      * @param request FetchSatelliteExtensionToolsRequest
      * @return FetchSatelliteExtensionToolsResponse
@@ -1453,6 +1589,53 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>Queries the complete definition of a mission by name, including its basic information, scheduling blueprint, runtime configuration, variables, and notification policies.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the complete configuration information of a specified mission.</p>
+     * 
+     * @param request GetMissionRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetMissionResponse
+     */
+    public GetMissionResponse getMissionWithOptions(String name, GetMissionRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetMission"),
+            new TeaPair("version", "2026-04-28"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/mission/" + com.aliyun.openapiutil.Client.getEncodeParam(name) + ""),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetMissionResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the complete definition of a mission by name, including its basic information, scheduling blueprint, runtime configuration, variables, and notification policies.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the complete configuration information of a specified mission.</p>
+     * 
+     * @param request GetMissionRequest
+     * @return GetMissionResponse
+     */
+    public GetMissionResponse getMission(String name, GetMissionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getMissionWithOptions(name, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Queries the configuration information and binding token of an environment agent under a specified digital worker.</p>
      * 
      * <b>summary</b> : 
@@ -1500,10 +1683,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the configuration information, synchronization status, and the tool catalog reported during runtime for a specified Satellite extension.</p>
+     * <p>Queries the configuration information, synchronization status, and runtime reported tool catalog of a specified environment agent extension.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the details of a Satellite extension.</p>
+     * <p>Retrieves the details of an environment agent extension.</p>
      * 
      * @param request GetSatelliteExtensionRequest
      * @param headers map
@@ -1531,10 +1714,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the configuration information, synchronization status, and the tool catalog reported during runtime for a specified Satellite extension.</p>
+     * <p>Queries the configuration information, synchronization status, and runtime reported tool catalog of a specified environment agent extension.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the details of a Satellite extension.</p>
+     * <p>Retrieves the details of an environment agent extension.</p>
      * 
      * @param request GetSatelliteExtensionRequest
      * @return GetSatelliteExtensionResponse
@@ -1594,10 +1777,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Gets session data.</p>
+     * <p>Retrieves session data.</p>
      * 
      * <b>summary</b> : 
-     * <p>Get session data</p>
+     * <p>Retrieves session data.</p>
      * 
      * @param request GetThreadDataRequest
      * @param headers map
@@ -1635,10 +1818,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Gets session data.</p>
+     * <p>Retrieves session data.</p>
      * 
      * <b>summary</b> : 
-     * <p>Get session data</p>
+     * <p>Retrieves session data.</p>
      * 
      * @param request GetThreadDataRequest
      * @return GetThreadDataResponse
@@ -1964,6 +2147,67 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>Queries the list of missions under the current account by using paging. You can filter the results by digital employee name.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Lists missions.</p>
+     * 
+     * @param request ListMissionsRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListMissionsResponse
+     */
+    public ListMissionsResponse listMissionsWithOptions(ListMissionsRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.digitalEmployeeName)) {
+            query.put("digitalEmployeeName", request.digitalEmployeeName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("maxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("nextToken", request.nextToken);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListMissions"),
+            new TeaPair("version", "2026-04-28"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/missions"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListMissionsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the list of missions under the current account by using paging. You can filter the results by digital employee name.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Lists missions.</p>
+     * 
+     * @param request ListMissionsRequest
+     * @return ListMissionsResponse
+     */
+    public ListMissionsResponse listMissions(ListMissionsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listMissionsWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Queries the configurations, synchronization progress, and running statuses of all extensions under a specified environment agent.</p>
      * 
      * <b>summary</b> : 
@@ -2011,7 +2255,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the information, capabilities, and online status of the machines currently bound to a specified environment agent.</p>
+     * <p>Queries the information, capabilities, and online status of the machines bound to a specified environment agent.</p>
      * 
      * <b>summary</b> : 
      * <p>Lists the machines bound to an environment agent.</p>
@@ -2052,7 +2296,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the information, capabilities, and online status of the machines currently bound to a specified environment agent.</p>
+     * <p>Queries the information, capabilities, and online status of the machines bound to a specified environment agent.</p>
      * 
      * <b>summary</b> : 
      * <p>Lists the machines bound to an environment agent.</p>
@@ -2068,10 +2312,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paging query to list the environment agents for a specified digital worker. The list response does not return attached tokens.</p>
+     * <p>Performs a paged query to list the satellites for a specified digital employee. The list response does not return bound tokens.</p>
      * 
      * <b>summary</b> : 
-     * <p>Lists the environment agents of a digital worker.</p>
+     * <p>Lists the satellites of a digital employee.</p>
      * 
      * @param request ListSatellitesRequest
      * @param headers map
@@ -2109,10 +2353,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paging query to list the environment agents for a specified digital worker. The list response does not return attached tokens.</p>
+     * <p>Performs a paged query to list the satellites for a specified digital employee. The list response does not return bound tokens.</p>
      * 
      * <b>summary</b> : 
-     * <p>Lists the environment agents of a digital worker.</p>
+     * <p>Lists the satellites of a digital employee.</p>
      * 
      * @param request ListSatellitesRequest
      * @return ListSatellitesResponse
@@ -2251,10 +2495,57 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Dissociates the specified machine from the environment proxy.</p>
+     * <p>Immediately triggers a task execution for an enabled blueprint under a specified Mission and returns the generated session ID and task ID.</p>
      * 
      * <b>summary</b> : 
-     * <p>Dissociates a machine from an environment proxy.</p>
+     * <p>Runs a Mission blueprint.</p>
+     * 
+     * @param request RunMissionTaskRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return RunMissionTaskResponse
+     */
+    public RunMissionTaskResponse runMissionTaskWithOptions(String name, String blueprintId, RunMissionTaskRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "RunMissionTask"),
+            new TeaPair("version", "2026-04-28"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/mission/" + com.aliyun.openapiutil.Client.getEncodeParam(name) + "/blueprint/" + com.aliyun.openapiutil.Client.getEncodeParam(blueprintId) + "/run"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new RunMissionTaskResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Immediately triggers a task execution for an enabled blueprint under a specified Mission and returns the generated session ID and task ID.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Runs a Mission blueprint.</p>
+     * 
+     * @param request RunMissionTaskRequest
+     * @return RunMissionTaskResponse
+     */
+    public RunMissionTaskResponse runMissionTask(String name, String blueprintId, RunMissionTaskRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.runMissionTaskWithOptions(name, blueprintId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Dissociates a specified machine from an environment agent.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Dissociates a machine from an environment agent.</p>
      * 
      * @param request UnbindSatelliteMachineRequest
      * @param headers map
@@ -2282,10 +2573,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Dissociates the specified machine from the environment proxy.</p>
+     * <p>Dissociates a specified machine from an environment agent.</p>
      * 
      * <b>summary</b> : 
-     * <p>Dissociates a machine from an environment proxy.</p>
+     * <p>Dissociates a machine from an environment agent.</p>
      * 
      * @param request UnbindSatelliteMachineRequest
      * @return UnbindSatelliteMachineResponse
@@ -2568,7 +2859,92 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Modifies the name or description of a specified environment agent. Fields that are not passed remain unchanged.</p>
+     * <p>Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and sub-fields under configuration that are not passed in retain their original values. The digitalEmployeeName and variables fields cannot be modified.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Updates the configuration of a specified mission.</p>
+     * 
+     * @param request UpdateMissionRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateMissionResponse
+     */
+    public UpdateMissionResponse updateMissionWithOptions(String name, UpdateMissionRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.blueprint)) {
+            body.put("blueprint", request.blueprint);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.configuration)) {
+            body.put("configuration", request.configuration);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.description)) {
+            body.put("description", request.description);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.digitalEmployeeName)) {
+            body.put("digitalEmployeeName", request.digitalEmployeeName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.displayName)) {
+            body.put("displayName", request.displayName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.enabled)) {
+            body.put("enabled", request.enabled);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.notification)) {
+            body.put("notification", request.notification);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.notificationPolicy)) {
+            body.put("notificationPolicy", request.notificationPolicy);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.variables)) {
+            body.put("variables", request.variables);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateMission"),
+            new TeaPair("version", "2026-04-28"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/mission/" + com.aliyun.openapiutil.Client.getEncodeParam(name) + ""),
+            new TeaPair("method", "PUT"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateMissionResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and sub-fields under configuration that are not passed in retain their original values. The digitalEmployeeName and variables fields cannot be modified.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Updates the configuration of a specified mission.</p>
+     * 
+     * @param request UpdateMissionRequest
+     * @return UpdateMissionResponse
+     */
+    public UpdateMissionResponse updateMission(String name, UpdateMissionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.updateMissionWithOptions(name, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Modifies the name or description of a specified environment agent. Fields that are not specified remain unchanged.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates the name and description of an environment agent.</p>
@@ -2609,7 +2985,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Modifies the name or description of a specified environment agent. Fields that are not passed remain unchanged.</p>
+     * <p>Modifies the name or description of a specified environment agent. Fields that are not specified remain unchanged.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates the name and description of an environment agent.</p>
@@ -2625,10 +3001,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Replaces the entire configuration and tool policies of a specified environment agent extension. Optional fields that are not provided revert to their default values.</p>
+     * <p>Replaces the entire configuration and tool policies of a specified satellite extension. Optional fields that are not provided are restored to their default values.</p>
      * 
      * <b>summary</b> : 
-     * <p>Fully updates the configuration of an environment agent extension.</p>
+     * <p>Updates the entire configuration of a satellite extension.</p>
      * 
      * @param request UpdateSatelliteExtensionRequest
      * @param headers map
@@ -2690,10 +3066,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Replaces the entire configuration and tool policies of a specified environment agent extension. Optional fields that are not provided revert to their default values.</p>
+     * <p>Replaces the entire configuration and tool policies of a specified satellite extension. Optional fields that are not provided are restored to their default values.</p>
      * 
      * <b>summary</b> : 
-     * <p>Fully updates the configuration of an environment agent extension.</p>
+     * <p>Updates the entire configuration of a satellite extension.</p>
      * 
      * @param request UpdateSatelliteExtensionRequest
      * @return UpdateSatelliteExtensionResponse

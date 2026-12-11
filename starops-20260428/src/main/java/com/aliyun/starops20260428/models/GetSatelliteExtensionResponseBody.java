@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetSatelliteExtensionResponseBody extends TeaModel {
     /**
-     * <p>The applied configuration version last reported by the machine. The value is 0 if no report has been submitted.</p>
+     * <p>The applied configuration version last reported by the machine. The value is 0 if no report is received.</p>
      * 
      * <strong>example:</strong>
      * <p>6</p>
@@ -14,7 +14,7 @@ public class GetSatelliteExtensionResponseBody extends TeaModel {
     public Long appliedConfigRevision;
 
     /**
-     * <p>The current extension configuration version of the Satellite. The version increments when any extension is created, updated, deleted, or rechecked.</p>
+     * <p>The current extension configuration version of the environment agent. The version increases when any extension is created, updated, deleted, or rechecked.</p>
      * 
      * <strong>example:</strong>
      * <p>7</p>
@@ -38,7 +38,13 @@ public class GetSatelliteExtensionResponseBody extends TeaModel {
     public String machineId;
 
     /**
-     * <p>Indicates whether the currently bound machine is online. Valid values: ONLINE, OFFLINE, and UNKNOWN. The value is UNKNOWN if no machine is bound or the online status is temporarily unavailable. The machine may be offline even if syncStatus is SYNCED. Refer to this field as well.</p>
+     * <p>Indicates whether the currently bound machine is online. Valid values:</p>
+     * <ul>
+     * <li>ONLINE: The machine is online.</li>
+     * <li>OFFLINE: The machine is offline.</li>
+     * <li>UNKNOWN: The status is unknown.
+     * The value is UNKNOWN if no machine is bound or the online status is temporarily unavailable. A machine may be offline even when the syncStatus is SYNCED, so you should also check this field.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>ONLINE</p>
@@ -47,7 +53,7 @@ public class GetSatelliteExtensionResponseBody extends TeaModel {
     public String machinePresence;
 
     /**
-     * <p>The time when the machine last reported the extension status. The time is in ISO 8601 format (UTC) and accurate to seconds. The value is an empty string if no report has been submitted.</p>
+     * <p>The time when the machine last reported the extension status. The time is in ISO 8601 format (UTC) and accurate to seconds. The value is an empty string if no report is received.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-10-13T08:05:00Z</p>
@@ -68,7 +74,7 @@ public class GetSatelliteExtensionResponseBody extends TeaModel {
      * <p>The configuration synchronization status. Valid values:</p>
      * <ul>
      * <li>SYNCED: The machine has applied the current configuration.</li>
-     * <li>PENDING: Waiting for the machine to apply the configuration.</li>
+     * <li>PENDING: The configuration is waiting to be applied by the machine.</li>
      * <li>OFFLINE: The machine is offline.</li>
      * <li>NO_MACHINE: No machine is bound.</li>
      * </ul>
@@ -159,7 +165,11 @@ public class GetSatelliteExtensionResponseBody extends TeaModel {
         public java.util.Map<String, String> keyInfo;
 
         /**
-         * <p>The authentication method. Valid values: bearer and basic.</p>
+         * <p>The authentication method. Valid values:</p>
+         * <ul>
+         * <li>bearer: Bearer authentication.</li>
+         * <li>basic: Basic authentication.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>bearer</p>
@@ -198,7 +208,7 @@ public class GetSatelliteExtensionResponseBody extends TeaModel {
         public GetSatelliteExtensionResponseBodyExtensionMcpAuth auth;
 
         /**
-         * <p>The additional request headers added when connecting to the MCP server. The key is the request header name.</p>
+         * <p>The additional request headers used when connecting to the MCP server. The key is the request header name.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;X-Custom-Header&quot;:&quot;example-value&quot;}</p>
@@ -305,7 +315,11 @@ public class GetSatelliteExtensionResponseBody extends TeaModel {
         public GetSatelliteExtensionResponseBodyExtensionStateMcpServerInfo serverInfo;
 
         /**
-         * <p>The actual transport method used. Valid values: streamable-http and sse.</p>
+         * <p>The actual transport method used. Valid values:</p>
+         * <ul>
+         * <li>streamable-http: Streamable HTTP.</li>
+         * <li>sse: Server-Sent Events.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>streamable-http</p>
@@ -355,7 +369,14 @@ public class GetSatelliteExtensionResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The reason why the tool is not provided. Valid values: TASK_REQUIRED, INVALID_X_MCP_HEADER, DUPLICATE_NAME, INVALID_NAME, and TOO_LARGE.</p>
+         * <p>The reason why the tool is not provided. Valid values:</p>
+         * <ul>
+         * <li>TASK_REQUIRED: A task is required.</li>
+         * <li>INVALID_X_MCP_HEADER: The X-MCP header is invalid.</li>
+         * <li>DUPLICATE_NAME: The name is duplicated.</li>
+         * <li>INVALID_NAME: The name is invalid.</li>
+         * <li>TOO_LARGE: The tool is too large.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>TASK_REQUIRED</p>
@@ -388,7 +409,12 @@ public class GetSatelliteExtensionResponseBody extends TeaModel {
 
     public static class GetSatelliteExtensionResponseBodyExtensionStateTools extends TeaModel {
         /**
-         * <p>The effective mode of the tool. Valid values: auto, hil, and disabled.</p>
+         * <p>The effective mode of the tool. Valid values:</p>
+         * <ul>
+         * <li>auto: The automatic mode.</li>
+         * <li>hil: The human-in-the-loop mode.</li>
+         * <li>disabled: The disabled mode.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>hil</p>
@@ -406,7 +432,7 @@ public class GetSatelliteExtensionResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The tool definition, which is the JSON text of the MCP Tool object. Numbers must be preserved as-is during parsing.</p>
+         * <p>The tool definition, which is the JSON text of the MCP Tool object. Preserve the original numbers when parsing.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;name&quot;:&quot;search_issues&quot;,&quot;description&quot;:&quot;Search issues.&quot;,&quot;inputSchema&quot;:{&quot;type&quot;:&quot;object&quot;}}</p>
@@ -465,7 +491,7 @@ public class GetSatelliteExtensionResponseBody extends TeaModel {
         public String errorCode;
 
         /**
-         * <p>The error message. The message is in English, up to 2 KiB in size, and credentials are replaced with ***. Callers must not parse its content. The value is an empty string if no error occurs.</p>
+         * <p>The error message. The message is in English, up to 2 KiB in size, and credentials are replaced with ***. Callers should not parse the content. The value is an empty string if no error occurs.</p>
          * 
          * <strong>example:</strong>
          * <p>failed to connect to the MCP server: connection refused</p>
@@ -486,7 +512,14 @@ public class GetSatelliteExtensionResponseBody extends TeaModel {
         public java.util.List<GetSatelliteExtensionResponseBodyExtensionStateSkippedTools> skippedTools;
 
         /**
-         * <p>The current stage. Valid values: CONFIG, START, INITIALIZE, and LIST_TOOLS. If status is STARTING, this field indicates the current stage. If status is ERROR, this field indicates the failed stage. In other states, the value is an empty string.</p>
+         * <p>The current stage. Valid values:</p>
+         * <ul>
+         * <li>CONFIG: The configuration stage.</li>
+         * <li>START: The start stage.</li>
+         * <li>INITIALIZE: The initialization stage.</li>
+         * <li>LIST_TOOLS: The tool listing stage.
+         * When the status is STARTING, this field indicates the current stage. When the status is ERROR, this field indicates the stage where the failure occurred. In other states, the value is an empty string.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>LIST_TOOLS</p>
@@ -497,10 +530,10 @@ public class GetSatelliteExtensionResponseBody extends TeaModel {
         /**
          * <p>The runtime status. Valid values:</p>
          * <ul>
-         * <li>STARTING: Connecting.</li>
-         * <li>READY: Ready.</li>
+         * <li>STARTING: The extension is connecting.</li>
+         * <li>READY: The extension is ready.</li>
          * <li>ERROR: An error occurred.</li>
-         * <li>DISABLED: Disabled.</li>
+         * <li>DISABLED: The extension is disabled.</li>
          * <li>UNSUPPORTED_TYPE: The machine does not support the extension type.</li>
          * </ul>
          * 
@@ -511,7 +544,7 @@ public class GetSatelliteExtensionResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The tool catalog last successfully read. If status is not READY, the catalog may be outdated. Refer to catalogAt for the actual time.</p>
+         * <p>The tool catalog that was last successfully read. The catalog may be outdated if the status is not READY. Refer to the catalogAt field for the exact time.</p>
          */
         @NameInMap("tools")
         public java.util.List<GetSatelliteExtensionResponseBodyExtensionStateTools> tools;
@@ -589,7 +622,12 @@ public class GetSatelliteExtensionResponseBody extends TeaModel {
 
     public static class GetSatelliteExtensionResponseBodyExtensionToolPolicies extends TeaModel {
         /**
-         * <p>The target mode for the tool. Valid values: auto, hil, and disabled.</p>
+         * <p>The target mode for the tool. Valid values:</p>
+         * <ul>
+         * <li>auto: The automatic mode.</li>
+         * <li>hil: The human-in-the-loop mode.</li>
+         * <li>disabled: The disabled mode.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>auto</p>
@@ -640,7 +678,12 @@ public class GetSatelliteExtensionResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The mode used for tools not listed in toolPolicies. Valid values: auto, hil, and disabled.</p>
+         * <p>The mode used for tools not listed in toolPolicies. Valid values:</p>
+         * <ul>
+         * <li>auto: The automatic mode.</li>
+         * <li>hil: The human-in-the-loop mode.</li>
+         * <li>disabled: The disabled mode.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>disabled</p>
@@ -691,7 +734,7 @@ public class GetSatelliteExtensionResponseBody extends TeaModel {
         public GetSatelliteExtensionResponseBodyExtensionMcp mcp;
 
         /**
-         * <p>The runtime status of the extension. This status is asynchronously reported by the machine and may lag behind the current configuration. To determine whether the current configuration is applied, check appliedConfigRevision. The value is an empty object if the machine has not reported the extension.</p>
+         * <p>The runtime status of the extension. This status is asynchronously reported by the machine and may lag behind the current configuration. To determine whether the current configuration is applied, check the appliedConfigRevision field. The value is an empty object if the machine has not reported the extension.</p>
          */
         @NameInMap("state")
         public GetSatelliteExtensionResponseBodyExtensionState state;
@@ -703,7 +746,7 @@ public class GetSatelliteExtensionResponseBody extends TeaModel {
         public java.util.List<GetSatelliteExtensionResponseBodyExtensionToolPolicies> toolPolicies;
 
         /**
-         * <p>The type of the extension. The current valid value is mcp.</p>
+         * <p>The type of the extension. The current value is mcp.</p>
          * 
          * <strong>example:</strong>
          * <p>mcp</p>

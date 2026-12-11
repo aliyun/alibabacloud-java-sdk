@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateSatelliteExtensionRequest extends TeaModel {
     /**
-     * <p>The mode used for tools not listed in toolPolicies, including tools added later by the MCP server. Valid values: auto (automatic execution), hil (manual confirmation required before each execution), and disabled (unavailable). Default value: disabled.</p>
+     * <p>The mode used for tools not listed in toolPolicies, including tools added later by the MCP server. Valid values: auto (automatic execution), hil (requires manual confirmation before each execution), and disabled (unavailable). Default value: disabled.</p>
      * 
      * <strong>example:</strong>
      * <p>disabled</p>
@@ -14,7 +14,7 @@ public class CreateSatelliteExtensionRequest extends TeaModel {
     public String defaultToolMode;
 
     /**
-     * <p>The description of the extension. The description cannot exceed 1,024 bytes in length. Default value: an empty string.</p>
+     * <p>The description of the extension. It can be up to 1,024 bytes in length. Default value: an empty string.</p>
      * 
      * <strong>example:</strong>
      * <p>Internal Jira MCP service</p>
@@ -23,7 +23,7 @@ public class CreateSatelliteExtensionRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The display name. The name cannot exceed 512 bytes in length. Default value: an empty string.</p>
+     * <p>The display name. It can be up to 512 bytes in length. Default value: an empty string.</p>
      * 
      * <strong>example:</strong>
      * <p>Jira</p>
@@ -41,7 +41,7 @@ public class CreateSatelliteExtensionRequest extends TeaModel {
     public Boolean enabled;
 
     /**
-     * <p>The name of the extension. The name must be unique within the same environment agent. It must start with a lowercase letter and can contain only lowercase letters, digits, and hyphens (-). The name cannot exceed 32 characters in length. The name cannot be modified after creation.</p>
+     * <p>The name of the extension. It must be unique within the same environment agent. It must start with a lowercase letter, and can contain only lowercase letters, digits, and hyphens (-). The name can be up to 32 characters in length. It cannot be modified after creation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -57,13 +57,13 @@ public class CreateSatelliteExtensionRequest extends TeaModel {
     public CreateSatelliteExtensionRequestMcp mcp;
 
     /**
-     * <p>The mode settings for individual tools. A maximum of 256 items are allowed. The list can include tools that are not in the current tool catalog.</p>
+     * <p>The mode settings for individual tools. A maximum of 256 items are allowed. It can include tools that are not in the current tool catalog.</p>
      */
     @NameInMap("toolPolicies")
     public java.util.List<CreateSatelliteExtensionRequestToolPolicies> toolPolicies;
 
     /**
-     * <p>The type of the extension. Only mcp is supported. The type cannot be modified after creation.</p>
+     * <p>The type of the extension. Only mcp is supported. It cannot be modified after creation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -143,7 +143,7 @@ public class CreateSatelliteExtensionRequest extends TeaModel {
 
     public static class CreateSatelliteExtensionRequestMcpAuth extends TeaModel {
         /**
-         * <p>The authentication information. Keys must be unique. When type is set to bearer, this parameter must include a token. The token cannot be empty, consist only of whitespace characters, or contain control characters. The token can include or omit the Bearer prefix. When type is set to basic, this parameter must include a username and a password. The username cannot be empty or contain colons (:) or control characters. The password cannot be empty or consist only of whitespace characters. Other keys are not used for authentication and are saved and returned as-is.</p>
+         * <p>The authentication information. Keys must be unique. If the type is set to bearer, a token is required. The token cannot be empty, consist only of whitespace characters, or contain control characters. The Bearer prefix is optional. If the type is set to basic, a username and password are required. The username cannot be empty or contain colons (:) or control characters. The password cannot be empty or consist only of whitespace characters. Other keys are not used for authentication and are saved and returned as-is.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;token&quot;:&quot;example-token&quot;}</p>
@@ -152,7 +152,7 @@ public class CreateSatelliteExtensionRequest extends TeaModel {
         public java.util.Map<String, String> keyInfo;
 
         /**
-         * <p>The authentication method. Valid values: bearer and basic. The value is case-insensitive. No authentication is performed when the value is an empty string. In this case, keyInfo must be empty.</p>
+         * <p>The authentication method: bearer or basic. It is case-insensitive. No authentication is performed when this parameter is an empty string. In this case, keyInfo must be empty.</p>
          * 
          * <strong>example:</strong>
          * <p>bearer</p>
@@ -185,13 +185,13 @@ public class CreateSatelliteExtensionRequest extends TeaModel {
 
     public static class CreateSatelliteExtensionRequestMcp extends TeaModel {
         /**
-         * <p>The authentication configuration for accessing the MCP server. No authentication is performed if this parameter is not passed or if type is an empty string. If this parameter is configured at the same time as Authorization in headers, the authentication information generated by this field takes precedence.</p>
+         * <p>The authentication configuration for accessing the MCP server. No authentication is performed if this parameter is not passed or if type is an empty string. If this parameter and the Authorization header are configured at the same time, the authentication information generated by this field prevails.</p>
          */
         @NameInMap("auth")
         public CreateSatelliteExtensionRequestMcpAuth auth;
 
         /**
-         * <p>The additional request headers used when connecting to the MCP server. The key is the header name and the value is the header value. The name must conform to the HTTP token syntax, is case-insensitive, and cannot be repeated. A maximum of 16 headers are allowed, excluding Authorization. A single name cannot exceed 64 bytes, and a single value cannot exceed 4 KiB. The total size of the name and value cannot exceed 8 KiB, including Authorization. You cannot set the Host, Content-Length, Content-Type, Accept, Connection, Transfer-Encoding, Mcp-Session-Id, MCP-Protocol-Version, Mcp-Method, and Mcp-Name headers, or any headers that start with Mcp-Param-.</p>
+         * <p>The additional request headers used when connecting to the MCP server. The key is the header name and the value is the header value. The name must comply with the HTTP token syntax, is case-insensitive, and cannot be repeated. A maximum of 16 headers are allowed, excluding Authorization. A single name can be up to 64 bytes in length, and a single value can be up to 4 KiB in length. The total size of the name and value cannot exceed 8 KiB, including Authorization. You cannot set the Host, Content-Length, Content-Type, Accept, Connection, Transfer-Encoding, Mcp-Session-Id, MCP-Protocol-Version, Mcp-Method, and Mcp-Name headers, or headers that start with Mcp-Param-.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;X-Custom-Header&quot;:&quot;example-value&quot;}</p>
@@ -200,7 +200,7 @@ public class CreateSatelliteExtensionRequest extends TeaModel {
         public java.util.Map<String, String> headers;
 
         /**
-         * <p>The URL of the MCP server. This parameter is required when type is set to mcp. The URL must be an absolute URL that starts with http:// or https:// in lowercase. It cannot exceed 2,048 bytes in length and cannot contain user information (user:pass@) or fragments (#). Credentials must be placed in auth or headers.</p>
+         * <p>The URL of the MCP server. This parameter is required when type is set to mcp. It must be an absolute URL that starts with http:// or https:// in lowercase. It can be up to 2,048 bytes in length and cannot contain user information (user:pass@) or fragments (#). Credentials must be placed in auth or headers.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://mcp.example.com/mcp">https://mcp.example.com/mcp</a></p>
@@ -241,7 +241,7 @@ public class CreateSatelliteExtensionRequest extends TeaModel {
 
     public static class CreateSatelliteExtensionRequestToolPolicies extends TeaModel {
         /**
-         * <p>The mode of the tool. Valid values: auto (automatic execution), hil (manual confirmation required before each execution), and disabled (unavailable).</p>
+         * <p>The mode of the tool. Valid values: auto (automatic execution), hil (requires manual confirmation before each execution), and disabled (unavailable).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -251,7 +251,7 @@ public class CreateSatelliteExtensionRequest extends TeaModel {
         public String mode;
 
         /**
-         * <p>The name of the tool, which is obtained from the tool catalog returned by FetchSatelliteExtensionTools. The name cannot be empty, cannot exceed 256 bytes in length, and cannot contain control characters. The name must be unique within the list.</p>
+         * <p>The name of the tool, which is obtained from the tool catalog returned by FetchSatelliteExtensionTools. It cannot be empty, can be up to 256 bytes in length, cannot contain control characters, and cannot be repeated in the list.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

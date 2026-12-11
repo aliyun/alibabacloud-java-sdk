@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateSatelliteRequest extends TeaModel {
     /**
-     * <p>The description of the environment agent. It can be up to 1024 bytes in length and does not support 4-byte characters such as emojis. Default value: an empty string.</p>
+     * <p>The description of the environment agent. It cannot exceed 1,024 bytes in length and does not support 4-byte characters such as emojis. Default value: an empty string.</p>
      * 
      * <strong>example:</strong>
      * <p>Environment agent in the production network</p>
@@ -14,7 +14,7 @@ public class CreateSatelliteRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The name of the environment agent. It cannot be empty or contain only whitespace characters. It can be up to 256 bytes in length and does not support 4-byte characters such as emojis.</p>
+     * <p>The name of the environment agent. It cannot be empty or contain only whitespace characters. It cannot exceed 256 bytes in length and does not support 4-byte characters such as emojis.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
