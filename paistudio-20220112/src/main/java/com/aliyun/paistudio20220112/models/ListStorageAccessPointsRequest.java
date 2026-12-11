@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListStorageAccessPointsRequest extends TeaModel {
     /**
-     * <p>Performs a case-insensitive inclusion match on the NAS Description (the display name of the access point) or AccessPointId. A match on either field is sufficient. Leading and trailing whitespace is removed. If the parameter is omitted or empty, no filtering is applied. The results are filtered before pagination. TotalCount represents the total number of matched items.</p>
+     * <p>The search keyword.</p>
      * 
      * <strong>example:</strong>
      * <p>data</p>
@@ -14,7 +14,7 @@ public class ListStorageAccessPointsRequest extends TeaModel {
     public String accessPointName;
 
     /**
-     * <p>Initially supports BMCPFS file systems. Pass the actual file system ID. Do not pass a mount domain name or URI.</p>
+     * <p>The file system ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class ListStorageAccessPointsRequest extends TeaModel {
     public String fileSystemId;
 
     /**
-     * <p>Valid values: 1 to 2147483647. Default value: 1. If pagination parameters are omitted, the first page is returned with 100 entries per page.</p>
+     * <p>The page number.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -33,7 +33,7 @@ public class ListStorageAccessPointsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>Valid values: 1 to 100. Default value: 100.</p>
+     * <p>The number of items per page.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -42,7 +42,7 @@ public class ListStorageAccessPointsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The specific ARN of the role under the current authenticated account. Wildcards are not allowed.</p>
+     * <p>The ARN of the role.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

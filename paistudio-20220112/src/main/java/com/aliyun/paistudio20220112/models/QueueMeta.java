@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueueMeta extends TeaModel {
     /**
-     * <p>The time when the task was dequeued.</p>
+     * <p>The time when the task is dequeued.</p>
      * 
      * <strong>example:</strong>
      * <p>2023-06-22T00:00:00Z</p>
@@ -14,7 +14,7 @@ public class QueueMeta extends TeaModel {
     public String gmtDequeuedTime;
 
     /**
-     * <p>The time when the task was enqueued.</p>
+     * <p>The time when the task is enqueued.</p>
      * 
      * <strong>example:</strong>
      * <p>2023-06-22T00:00:00Z</p>
@@ -23,7 +23,7 @@ public class QueueMeta extends TeaModel {
     public String gmtEnqueuedTime;
 
     /**
-     * <p>The time when the position of the task in the queue was changed.</p>
+     * <p>The time when the position of the task in the queue changes.</p>
      * 
      * <strong>example:</strong>
      * <p>2023-06-22T00:00:00Z</p>
@@ -41,7 +41,7 @@ public class QueueMeta extends TeaModel {
     public String name;
 
     /**
-     * <p>The position of the task in the queue. This parameter takes effect only when the task is queued.</p>
+     * <p>The position of the task in the queue. This takes effect only when the task is queued.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -50,7 +50,7 @@ public class QueueMeta extends TeaModel {
     public String position;
 
     /**
-     * <p>The dequeue strategy.</p>
+     * <p>The dequeue policy.</p>
      * 
      * <strong>example:</strong>
      * <p>PaiStrategyIntelligent</p>
@@ -68,13 +68,16 @@ public class QueueMeta extends TeaModel {
     public String quotaId;
 
     /**
-     * <p>The resources occupied by the task in the queue.</p>
+     * <p>The information about the resources occupied by the task in the queue.</p>
      */
     @NameInMap("Resource")
     public ResourceAmount resource;
 
     /**
-     * <p>The scheduled resources occupied by the task in the queue.</p>
+     * <p>The information about the scheduled resources occupied by the task in the queue.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{Memory: &quot;8Gi&quot;, CPU: &quot;4&quot;, GPU: &quot;0&quot;}</p>
      */
     @NameInMap("ScheduledResource")
     public String scheduledResource;
@@ -89,7 +92,7 @@ public class QueueMeta extends TeaModel {
     public String status;
 
     /**
-     * <p>Specifies whether the task uses idle resources.</p>
+     * <p>Indicates whether the task uses idle resources.</p>
      */
     @NameInMap("UseOversoldResource")
     public Boolean useOversoldResource;

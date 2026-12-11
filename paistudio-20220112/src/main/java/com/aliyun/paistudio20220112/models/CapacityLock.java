@@ -15,6 +15,9 @@ public class CapacityLock extends TeaModel {
 
     /**
      * <p>The ID of the capacity reservation.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>crs-res-456</p>
      */
     @NameInMap("crsReservationId")
     public String crsReservationId;
@@ -30,24 +33,36 @@ public class CapacityLock extends TeaModel {
 
     /**
      * <p>The expiration time of the capacity reservation.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>2026-12-31T08:00:00Z</p>
      */
     @NameInMap("expireTime")
     public String expireTime;
 
     /**
      * <p>The creation time.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>2026-12-01T08:00:00Z</p>
      */
     @NameInMap("gmtCreated")
     public String gmtCreated;
 
     /**
      * <p>The modification time.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>2026-12-01T08:05:10Z</p>
      */
     @NameInMap("gmtModified")
     public String gmtModified;
 
     /**
      * <p>The ID of the capacity reservation lock record.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>12345</p>
      */
     @NameInMap("id")
     public String id;
@@ -63,18 +78,27 @@ public class CapacityLock extends TeaModel {
 
     /**
      * <p>The time of the last reconciliation attempt.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>2026-12-01T08:05:00Z</p>
      */
     @NameInMap("lastReconcileAttemptTime")
     public String lastReconcileAttemptTime;
 
     /**
      * <p>The last synchronization time.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>2026-12-01T08:05:10Z</p>
      */
     @NameInMap("lastSyncTime")
     public String lastSyncTime;
 
     /**
      * <p>The lock service provider.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>ICR</p>
      */
     @NameInMap("lockProvider")
     public String lockProvider;
@@ -90,12 +114,18 @@ public class CapacityLock extends TeaModel {
 
     /**
      * <p>The operator.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>user-admin</p>
      */
     @NameInMap("operator")
     public String operator;
 
     /**
      * <p>The billing method.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>postpaid</p>
      */
     @NameInMap("paymentType")
     public String paymentType;
@@ -120,12 +150,18 @@ public class CapacityLock extends TeaModel {
 
     /**
      * <p>The status.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>ACTIVE</p>
      */
     @NameInMap("status")
     public String status;
 
     /**
      * <p>The ID of the tenant.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1234567890123456</p>
      */
     @NameInMap("tenantId")
     public String tenantId;

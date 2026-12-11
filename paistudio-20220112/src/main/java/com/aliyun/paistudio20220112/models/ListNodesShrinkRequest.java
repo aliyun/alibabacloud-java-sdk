@@ -10,7 +10,7 @@ public class ListNodesShrinkRequest extends TeaModel {
      * <li>CPU</li>
      * <li>GPU</li>
      * </ul>
-     * <p>If this parameter is left empty, all types are queried.</p>
+     * <p>Default value: empty, which indicates all types.</p>
      * 
      * <strong>example:</strong>
      * <p>CPU</p>
@@ -28,7 +28,10 @@ public class ListNodesShrinkRequest extends TeaModel {
     public String availabilityZone;
 
     /**
-     * <p>The clique ID.</p>
+     * <p>The Clique ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>abcdee-fffxxx</p>
      */
     @NameInMap("CliqueID")
     public String cliqueID;
@@ -61,7 +64,7 @@ public class ListNodesShrinkRequest extends TeaModel {
     public String filterByResourceGroupIds;
 
     /**
-     * <p>The GPU card type. Fuzzy match is supported.</p>
+     * <p>The GPU type. Fuzzy match is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>T4</p>
@@ -83,12 +86,15 @@ public class ListNodesShrinkRequest extends TeaModel {
 
     /**
      * <p>The name of the hypernode.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>lingjkn6xhnqja0z-mgre9zij72hpdug4-hyper</p>
      */
     @NameInMap("HyperNode")
     public String hyperNode;
 
     /**
-     * <p>The hyperzone where the nodes reside.</p>
+     * <p>The HyperZone where the nodes reside.</p>
      * 
      * <strong>example:</strong>
      * <p>A0</p>
@@ -115,7 +121,7 @@ public class ListNodesShrinkRequest extends TeaModel {
     public String machineGroupIds;
 
     /**
-     * <p>The names of the nodes to display. Separate multiple names with commas.</p>
+     * <p>The names of the nodes to display, separated by commas.</p>
      * 
      * <strong>example:</strong>
      * <p>lingjxxxx</p>
@@ -124,7 +130,7 @@ public class ListNodesShrinkRequest extends TeaModel {
     public String nodeNames;
 
     /**
-     * <p>The status of the node. Separate multiple statuses with commas. If you do not specify this parameter, the system returns a list of nodes in all statuses.</p>
+     * <p>The status of the nodes. Separate multiple values with commas. If you do not specify this parameter, the system returns a list of nodes in all states.</p>
      * 
      * <strong>example:</strong>
      * <p>Ready</p>
@@ -133,7 +139,7 @@ public class ListNodesShrinkRequest extends TeaModel {
     public String nodeStatuses;
 
     /**
-     * <p>The list of resource node specifications. Separate multiple specifications with commas. If you do not specify this parameter, the system returns a list of machines of all resource node specifications.</p>
+     * <p>The list of resource node specifications, separated by commas. If you do not specify this parameter, the system returns a list of machines of all resource node specifications.</p>
      * 
      * <strong>example:</strong>
      * <p>ecs.c6.xlarge</p>
@@ -142,7 +148,7 @@ public class ListNodesShrinkRequest extends TeaModel {
     public String nodeTypes;
 
     /**
-     * <p>The sort order. Valid values:</p>
+     * <p>The sorting order. Valid values:</p>
      * <ul>
      * <li>desc: descending order.</li>
      * <li>asc: ascending order.</li>
@@ -164,7 +170,7 @@ public class ListNodesShrinkRequest extends TeaModel {
     public String orderInstanceIds;
 
     /**
-     * <p>The order status of the node.</p>
+     * <p>The order status of the nodes.</p>
      * 
      * <strong>example:</strong>
      * <p>Ready</p>
@@ -182,7 +188,7 @@ public class ListNodesShrinkRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries to return per page in a paging query.</p>
+     * <p>The number of entries per page in a paging query.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -227,7 +233,12 @@ public class ListNodesShrinkRequest extends TeaModel {
     public String reasonCodes;
 
     /**
-     * <p>The list of resource group IDs. Separate multiple IDs with commas. You must specify either this parameter or the QuotaId parameter. Constraints: 1. The user ID of the specified resource group must be the same as the user ID of the request. 2. The specified resource groups must be of the same type. 3. The VPCs associated with the specified resource groups must be the same.</p>
+     * <p>The list of resource group IDs, separated by commas. You must specify either this parameter or QuotaId. Constraints:</p>
+     * <ol>
+     * <li>The user ID of the specified resource group must match the user ID of the request.</li>
+     * <li>The resource groups in the list must be of the same type.</li>
+     * <li>The VPCs recorded for the resource groups in the list must be the same.</li>
+     * </ol>
      * 
      * <strong>example:</strong>
      * <p>rg69rj0leslwdnbe</p>
@@ -245,7 +256,7 @@ public class ListNodesShrinkRequest extends TeaModel {
     public String resourceGroupName;
 
     /**
-     * <p>The field by which to sort the results.</p>
+     * <p>The sorting criterion.</p>
      * 
      * <strong>example:</strong>
      * <p>GmtCreateTime</p>

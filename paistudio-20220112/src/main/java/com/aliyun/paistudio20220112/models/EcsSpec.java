@@ -51,6 +51,9 @@ public class EcsSpec extends TeaModel {
 
     /**
      * <p>The GPU computing unit specifications.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>A100</p>
      */
     @NameInMap("GpuGUSpec")
     public String gpuGUSpec;
@@ -91,6 +94,9 @@ public class EcsSpec extends TeaModel {
 
     /**
      * <p>The machine model.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>ml.gu7xf.8xlarge-gu108</p>
      */
     @NameInMap("MachineModel")
     public String machineModel;
@@ -106,6 +112,9 @@ public class EcsSpec extends TeaModel {
 
     /**
      * <p>The network mode.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>DPU</p>
      */
     @NameInMap("NetworkMode")
     public String networkMode;
@@ -121,6 +130,9 @@ public class EcsSpec extends TeaModel {
 
     /**
      * <p>The planned memory size.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>92</p>
      */
     @NameInMap("PlannedMemory")
     public Integer plannedMemory;
@@ -136,15 +148,25 @@ public class EcsSpec extends TeaModel {
 
     /**
      * <p>Specifies whether GPU sharing is supported.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>False</p>
      */
     @NameInMap("SupportGPUShare")
     public Boolean supportGPUShare;
 
+    /**
+     * <strong>example:</strong>
+     * <p>False</p>
+     */
     @NameInMap("SupportRDMA")
     public Boolean supportRDMA;
 
     /**
      * <p>Specifies whether setting the network interface controller index is supported.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>False</p>
      */
     @NameInMap("SupportSetNetworkCardIndex")
     public Boolean supportSetNetworkCardIndex;

@@ -12,7 +12,7 @@ public class ListStorageAccessPointsResponseBody extends TeaModel {
     public java.util.List<ListStorageAccessPointsResponseBodyAccessPoints> accessPoints;
 
     /**
-     * <p>Always returns the actual page number used. If the page number exceeds the last page, the list is empty, but TotalCount still represents the total number of matched items.</p>
+     * <p>The current page number.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -21,7 +21,7 @@ public class ListStorageAccessPointsResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>Always returns the actual page size used, which may be greater than the actual number of entries returned on the current page.</p>
+     * <p>The number of items per page.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -30,7 +30,7 @@ public class ListStorageAccessPointsResponseBody extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The unique identifier of the request, which is used to locate and troubleshoot issues.</p>
+     * <p>The request ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -40,7 +40,7 @@ public class ListStorageAccessPointsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of access points for which the role has mount permissions and that match the keyword.</p>
+     * <p>The total number of access points that have mount permissions and match the keyword.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -138,7 +138,7 @@ public class ListStorageAccessPointsResponseBody extends TeaModel {
 
     public static class ListStorageAccessPointsResponseBodyAccessPointsTags extends TeaModel {
         /**
-         * <p>The key of the tag.</p>
+         * <p>The tag key.</p>
          * 
          * <strong>example:</strong>
          * <p>team</p>
@@ -147,7 +147,7 @@ public class ListStorageAccessPointsResponseBody extends TeaModel {
         public String key;
 
         /**
-         * <p>The value of the tag.</p>
+         * <p>The tag value.</p>
          * 
          * <strong>example:</strong>
          * <p>ml</p>
@@ -180,7 +180,7 @@ public class ListStorageAccessPointsResponseBody extends TeaModel {
 
     public static class ListStorageAccessPointsResponseBodyAccessPoints extends TeaModel {
         /**
-         * <p>The ARN of the access point returned by NAS, which is the same as AccessPointArn.</p>
+         * <p>The access point ARN returned by NAS, which is the same as AccessPointArn.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:nas:cn-hangzhou:1042612830144667:filesystem/bmcpfs-290tacda0jlotrqhssi:cpfsaccesspoint/ap-2hp2f5qo8qm4hhv5c</p>
@@ -199,7 +199,7 @@ public class ListStorageAccessPointsResponseBody extends TeaModel {
         public String accessPointArn;
 
         /**
-         * <p>The ID of the access point.</p>
+         * <p>The access point ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -209,7 +209,7 @@ public class ListStorageAccessPointsResponseBody extends TeaModel {
         public String accessPointId;
 
         /**
-         * <p>Indicates whether the role has write permissions for the access point. This write capability prompt is generated based on the RAM batch authentication result of the selected role and may come from a short-term cache. Actual write permissions must still be verified when a task is submitted.</p>
+         * <p>Indicates whether the role has write permissions for the access point.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -219,7 +219,7 @@ public class ListStorageAccessPointsResponseBody extends TeaModel {
         public Boolean canWrite;
 
         /**
-         * <p>The time when the NAS resource was created. The value is a UTC ISO 8601 string.</p>
+         * <p>The time when the NAS resource was created, in UTC ISO 8601 format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-10-29T14:35:00Z</p>
@@ -246,7 +246,7 @@ public class ListStorageAccessPointsResponseBody extends TeaModel {
         public String fileSystemId;
 
         /**
-         * <p>The time when the NAS resource was modified. The value is a UTC ISO 8601 string.</p>
+         * <p>The time when the NAS resource was modified, in UTC ISO 8601 format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-10-29T14:35:01Z</p>
@@ -264,7 +264,7 @@ public class ListStorageAccessPointsResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The root directory information of the NAS access point.</p>
+         * <p>The root directory information of the NAS resource.</p>
          */
         @NameInMap("RootDirectory")
         public ListStorageAccessPointsResponseBodyAccessPointsRootDirectory rootDirectory;
@@ -279,7 +279,7 @@ public class ListStorageAccessPointsResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The list of NAS tags. The value can be null if NAS does not return tags.</p>
+         * <p>The list of NAS tags. This value can be null if NAS does not return tags.</p>
          */
         @NameInMap("Tags")
         public java.util.List<ListStorageAccessPointsResponseBodyAccessPointsTags> tags;

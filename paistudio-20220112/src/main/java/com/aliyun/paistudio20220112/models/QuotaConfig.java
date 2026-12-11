@@ -11,7 +11,7 @@ public class QuotaConfig extends TeaModel {
     public ACS ACS;
 
     /**
-     * <p>The ID of the cluster where the quota resides.</p>
+     * <p>The cluster ID of the quota.</p>
      * 
      * <strong>example:</strong>
      * <p>ceeb3724255364***</p>
@@ -20,13 +20,16 @@ public class QuotaConfig extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The ID of the control plane cluster.</p>
+     * <p>The control plane cluster ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>ceeb3724255364***</p>
      */
     @NameInMap("ControlPlaneClusterId")
     public String controlPlaneClusterId;
 
     /**
-     * <p>The default driver version for the resource quota.</p>
+     * <p>The default GPU driver version of the resource quota.</p>
      * 
      * <strong>example:</strong>
      * <p>470.199.02</p>
@@ -41,7 +44,7 @@ public class QuotaConfig extends TeaModel {
     public Boolean enableGPUShare;
 
     /**
-     * <p>Specifies whether subquota resources can be preempted.</p>
+     * <p>Specifies whether sub-quota resources can be preempted.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -50,13 +53,13 @@ public class QuotaConfig extends TeaModel {
     public Boolean enablePreemptSubquotaWorkloads;
 
     /**
-     * <p>Specifies whether guaranteed resource preemption within the quota is enabled.</p>
+     * <p>Specifies whether self-quota guaranteed resource preemption is enabled.</p>
      */
     @NameInMap("EnableSelfQuotaPreemption")
     public Boolean enableSelfQuotaPreemption;
 
     /**
-     * <p>Specifies whether subquota resources can be preempted.</p>
+     * <p>Specifies whether sub-quota resources can be preempted.</p>
      */
     @NameInMap("EnableSubQuotaPreemption")
     public Boolean enableSubQuotaPreemption;
@@ -69,18 +72,21 @@ public class QuotaConfig extends TeaModel {
 
     /**
      * <p>Specifies whether the resource is encrypted.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>False</p>
      */
     @NameInMap("IsEncryptedResource")
     public Boolean isEncryptedResource;
 
     /**
-     * <p>The off-peak resource usage configuration.</p>
+     * <p>The oversold resource usage configuration.</p>
      */
     @NameInMap("OversoldUsageConfig")
     public OversoldUsageConfig oversoldUsageConfig;
 
     /**
-     * <p>The resource specification template.</p>
+     * <p>The resource specification templates.</p>
      */
     @NameInMap("ResourceSpecs")
     public java.util.List<WorkspaceSpecs> resourceSpecs;
@@ -92,19 +98,19 @@ public class QuotaConfig extends TeaModel {
     public SandboxCacheConfig sandboxCacheConfig;
 
     /**
-     * <p>The preemption configuration for the current quota.</p>
+     * <p>The self-quota preemption configuration.</p>
      */
     @NameInMap("SelfQuotaPreemptionConfig")
     public SelfQuotaPreemptionConfig selfQuotaPreemptionConfig;
 
     /**
-     * <p>The subquota workload preemption configuration.</p>
+     * <p>The sub-quota task preemption configuration.</p>
      */
     @NameInMap("SubQuotaPreemptionConfig")
     public SubQuotaPreemptionConfig subQuotaPreemptionConfig;
 
     /**
-     * <p>The driver versions supported by the resource quota.</p>
+     * <p>The GPU driver versions supported by the resource quota.</p>
      */
     @NameInMap("SupportGPUDrivers")
     public java.util.List<String> supportGPUDrivers;
@@ -119,7 +125,10 @@ public class QuotaConfig extends TeaModel {
     public Boolean supportRDMA;
 
     /**
-     * <p>The scenarios for the resource quota.</p>
+     * <p>The usage scenarios of the resource quota.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Normal</p>
      */
     @NameInMap("UseCase")
     public String useCase;

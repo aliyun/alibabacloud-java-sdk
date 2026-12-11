@@ -15,12 +15,18 @@ public class ResourceLimitDetails extends TeaModel {
 
     /**
      * <p>The resource limit details.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>&quot;ResourceLimitDetails&quot;: {
+     *     &quot;CPU&quot;: &quot;8&quot;,
+     *     &quot;GPU&quot;: &quot;2&quot;
+     *   },</p>
      */
     @NameInMap("ResourceLimit")
     public java.util.Map<String, ?> resourceLimit;
 
     /**
-     * <p>Specifies whether to ignore resource checks.</p>
+     * <p>Specifies whether to ignore the resource check.</p>
      */
     @NameInMap("ShouldIgnoreResourceCheck")
     public Boolean shouldIgnoreResourceCheck;

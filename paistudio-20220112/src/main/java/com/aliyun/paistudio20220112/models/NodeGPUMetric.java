@@ -102,6 +102,9 @@ public class NodeGPUMetric extends TeaModel {
 
     /**
      * <p>The total memory.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>40</p>
      */
     @NameInMap("TotalMemory")
     public Float totalMemory;

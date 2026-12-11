@@ -33,6 +33,9 @@ public class ResourceInfos extends TeaModel {
 
     /**
      * <p>The machine model.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>ml.gu7xf.8xlarge-gu108</p>
      */
     @NameInMap("MachineModel")
     public String machineModel;
@@ -47,7 +50,10 @@ public class ResourceInfos extends TeaModel {
     public Long maxQuota;
 
     /**
-     * <p>The network pod ID.</p>
+     * <p>The network Pod ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>VM13</p>
      */
     @NameInMap("NetworkPodId")
     public String networkPodId;

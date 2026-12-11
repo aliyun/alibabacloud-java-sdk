@@ -6,6 +6,9 @@ import com.aliyun.tea.*;
 public class ResizeDiskParameters extends TeaModel {
     /**
      * <p>The target disk capacity.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>500</p>
      */
     @NameInMap("NewDiskSize")
     public String newDiskSize;
