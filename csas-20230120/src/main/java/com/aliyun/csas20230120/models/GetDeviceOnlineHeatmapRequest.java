@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetDeviceOnlineHeatmapRequest extends TeaModel {
     /**
-     * <p>The date to query, in the format yyyyMMdd with a fixed length of 8 characters. Online data is retained for only 8 days. Dates beyond the retention period return an empty list.</p>
+     * <p>The date to query. The format is yyyyMMdd, and the length is fixed at 8 characters. Online data is retained for only 8 days. An empty list is returned for dates beyond the retention period.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class GetDeviceOnlineHeatmapRequest extends TeaModel {
     public String date;
 
     /**
-     * <p>The terminal device ID.</p>
+     * <p>The ID of the endpoint device.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,10 +25,10 @@ public class GetDeviceOnlineHeatmapRequest extends TeaModel {
     public String devTag;
 
     /**
-     * <p>The user ID. You can obtain this value from the following operations:</p>
+     * <p>The ID of the user. You can obtain the value from the following API operations:</p>
      * <ul>
-     * <li><a href="~~ListUserDevices~~">ListUserDevices</a>: Lists user terminal devices.</li>
-     * <li><a href="~~GetUserDevice~~">GetUserDevice</a>: Queries the details of a user terminal device.</li>
+     * <li><a href="~~ListUserDevices~~">ListUserDevices</a>: Queries user endpoint devices in batches.</li>
+     * <li><a href="~~GetUserDevice~~">GetUserDevice</a>: Queries the details of a user endpoint device.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

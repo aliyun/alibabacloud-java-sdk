@@ -5325,7 +5325,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the online time distribution of a specified terminal device on a specified date, aggregated by minute.</p>
+     * <p>Queries the minute-level online time distribution for a specified endpoint device on a specified date.</p>
      * 
      * @param request GetDeviceOnlineHeatmapRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5365,7 +5365,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the online time distribution of a specified terminal device on a specified date, aggregated by minute.</p>
+     * <p>Queries the minute-level online time distribution for a specified endpoint device on a specified date.</p>
      * 
      * @param request GetDeviceOnlineHeatmapRequest
      * @return GetDeviceOnlineHeatmapResponse
