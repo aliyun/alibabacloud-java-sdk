@@ -14,7 +14,7 @@ public class CustomerNoteCreateRequest extends TeaModel {
     public String contactInformation;
 
     /**
-     * <p>The contact name.</p>
+     * <p>The name of the contact.</p>
      * 
      * <strong>example:</strong>
      * <p>Zhang San</p>
@@ -41,16 +41,16 @@ public class CustomerNoteCreateRequest extends TeaModel {
     public String customerUid;
 
     /**
-     * <p>The note content.</p>
+     * <p>The content of the note.</p>
      * 
      * <strong>example:</strong>
-     * <p>Routine customer visit to discuss the agent implementation plan for the customer</p>
+     * <p>Routine customer visit to discuss the agent development plan for the customer</p>
      */
     @NameInMap("NoteContent")
     public String noteContent;
 
     /**
-     * <p>The contact time (timestamp, in milliseconds).</p>
+     * <p>The contact time. The value is a timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1784266662000</p>

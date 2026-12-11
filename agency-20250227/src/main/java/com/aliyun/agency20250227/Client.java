@@ -308,8 +308,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <ol>
+     * <li>You must call this operation by using an Alibaba Cloud account (Alibaba Cloud UID).</li>
+     * <li>The caller must be a valid ecosystem distribution partner.</li>
+     * <li>If you call this operation multiple times for the same billing cycle within the minimum interval (8 hours by default), the system returns the previously generated file and does not export it again.</li>
+     * <li>If a generated file is matched for a historical billing cycle (3 months by default), the system reuses the file and does not export it again.</li>
+     * <li>Billing cycle range: Only billing cycles within a specific number of recent months (12 months by default) are supported.</li>
+     * </ol>
+     * 
      * <b>summary</b> : 
-     * <p>Queries the bill export file of a China partner for a specific billing cycle. The system pushes the file to the OSS bucket specified by the partner.</p>
+     * <p>Queries the bill export file for a specific billing cycle of a domestic partner and pushes the file to the OSS bucket specified by the partner.</p>
      * 
      * @param request GetBillDetailFileListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -364,8 +373,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <ol>
+     * <li>You must call this operation by using an Alibaba Cloud account (Alibaba Cloud UID).</li>
+     * <li>The caller must be a valid ecosystem distribution partner.</li>
+     * <li>If you call this operation multiple times for the same billing cycle within the minimum interval (8 hours by default), the system returns the previously generated file and does not export it again.</li>
+     * <li>If a generated file is matched for a historical billing cycle (3 months by default), the system reuses the file and does not export it again.</li>
+     * <li>Billing cycle range: Only billing cycles within a specific number of recent months (12 months by default) are supported.</li>
+     * </ol>
+     * 
      * <b>summary</b> : 
-     * <p>Queries the bill export file of a China partner for a specific billing cycle. The system pushes the file to the OSS bucket specified by the partner.</p>
+     * <p>Queries the bill export file for a specific billing cycle of a domestic partner and pushes the file to the OSS bucket specified by the partner.</p>
      * 
      * @param request GetBillDetailFileListRequest
      * @return GetBillDetailFileListResponse
@@ -853,5 +871,127 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public GetSubPartnerOrderListResponse getSubPartnerOrderList(GetSubPartnerOrderListRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.getSubPartnerOrderListWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the details of a visit.</p>
+     * 
+     * @param request VisitDetailRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return VisitDetailResponse
+     */
+    public VisitDetailResponse visitDetailWithOptions(VisitDetailRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.visitId)) {
+            body.put("VisitId", request.visitId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "VisitDetail"),
+            new TeaPair("version", "2025-02-27"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new VisitDetailResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the details of a visit.</p>
+     * 
+     * @param request VisitDetailRequest
+     * @return VisitDetailResponse
+     */
+    public VisitDetailResponse visitDetail(VisitDetailRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.visitDetailWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Performs a paged query on the visit list with paging support.</p>
+     * 
+     * @param request VisitListRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return VisitListResponse
+     */
+    public VisitListResponse visitListWithOptions(VisitListRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.creatorName)) {
+            query.put("CreatorName", request.creatorName);
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.customerName)) {
+            body.put("CustomerName", request.customerName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.customerUid)) {
+            body.put("CustomerUid", request.customerUid);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageNum)) {
+            body.put("PageNum", request.pageNum);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            body.put("PageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.status)) {
+            body.put("Status", request.status);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.visitBeginDate)) {
+            body.put("VisitBeginDate", request.visitBeginDate);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.visitEndDate)) {
+            body.put("VisitEndDate", request.visitEndDate);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.visitId)) {
+            body.put("VisitId", request.visitId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "VisitList"),
+            new TeaPair("version", "2025-02-27"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new VisitListResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Performs a paged query on the visit list with paging support.</p>
+     * 
+     * @param request VisitListRequest
+     * @return VisitListResponse
+     */
+    public VisitListResponse visitList(VisitListRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.visitListWithOptions(request, runtime);
     }
 }

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CustomerNoteCreateResponseBody extends TeaModel {
     /**
-     * <p>The access denied details returned by the POP API when RAM permissions are missing.</p>
+     * <p>The details about the access denial returned by the POP API when the RAM user does not have the required permissions.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -23,10 +23,10 @@ public class CustomerNoteCreateResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The returned data.</p>
+     * <p>The ID of the created note.</p>
      * 
      * <strong>example:</strong>
-     * <p>true</p>
+     * <p>123456</p>
      */
     @NameInMap("Data")
     public Long data;
@@ -50,7 +50,7 @@ public class CustomerNoteCreateResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>Same as Message.</p>
+     * <p>The message. Same as Message.</p>
      * 
      * <strong>example:</strong>
      * <p>Success</p>

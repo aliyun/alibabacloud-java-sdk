@@ -29,7 +29,7 @@ public class GetBillDetailFileListResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>Same as Message.</p>
+     * <p>The message. This parameter is the same as the Message parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>Success</p>
@@ -47,7 +47,7 @@ public class GetBillDetailFileListResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -137,7 +137,7 @@ public class GetBillDetailFileListResponseBody extends TeaModel {
         public String fileUrl;
 
         /**
-         * <p>The OSS file push status. Valid values:</p>
+         * <p>The push status of the OSS file. Valid values:</p>
          * <ul>
          * <li>1: Pending.</li>
          * <li>2: Processing.</li>
@@ -151,10 +151,10 @@ public class GetBillDetailFileListResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The type. Valid values: Customer Acquisition, Channel Expansion.</p>
+         * <p>The type, such as customer acquisition or channel expansion.</p>
          * 
          * <strong>example:</strong>
-         * <p>Channel Expansion</p>
+         * <p>Channel expansion</p>
          */
         @NameInMap("Type")
         public String type;

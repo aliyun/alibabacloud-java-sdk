@@ -33,7 +33,7 @@ public class GetBillDetailFileListRequest extends TeaModel {
     public String ossAccessKeySecret;
 
     /**
-     * <p>The OSS bucket.</p>
+     * <p>The name of the OSS bucket.</p>
      * 
      * <strong>example:</strong>
      * <p>yourBucketName</p>
@@ -51,7 +51,7 @@ public class GetBillDetailFileListRequest extends TeaModel {
     public String ossEndpoint;
 
     /**
-     * <p>The region where the OSS bucket is located.</p>
+     * <p>The region to which the current OSS bucket belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-beijing</p>
