@@ -29,7 +29,7 @@ public class GetJobPagedEventsResponseBody extends TeaModel {
     public String jobId;
 
     /**
-     * <p>The offset of the last event in this query.</p>
+     * <p>The offset of the last event returned in this query.</p>
      * 
      * <strong>example:</strong>
      * <p>109</p>
@@ -53,7 +53,7 @@ public class GetJobPagedEventsResponseBody extends TeaModel {
     public java.util.List<String> pods;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The ID of the request, which can be used for troubleshooting and support.</p>
      * 
      * <strong>example:</strong>
      * <p>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</p>
@@ -62,10 +62,10 @@ public class GetJobPagedEventsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Specifies whether to sort events in descending order. Valid values:</p>
+     * <p>Indicates whether the events are sorted in descending order. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: Sorts events in descending order.</li>
-     * <li><strong>false</strong>: Sorts events in ascending order.</li>
+     * <li><strong>true</strong>: The events are sorted in descending order.</li>
+     * <li><strong>false</strong>: The events are sorted in ascending order.</li>
      * </ul>
      */
     @NameInMap("Reverse")

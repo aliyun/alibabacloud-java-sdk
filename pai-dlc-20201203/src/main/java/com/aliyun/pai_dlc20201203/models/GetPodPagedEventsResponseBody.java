@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetPodPagedEventsResponseBody extends TeaModel {
     /**
-     * <p>The end time of this event query. The time is in UTC.</p>
+     * <p>The end time of the event query. The time is in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2020-11-08T18:00:00Z</p>
@@ -14,7 +14,7 @@ public class GetPodPagedEventsResponseBody extends TeaModel {
     public String endTime;
 
     /**
-     * <p>The job events returned in this query.</p>
+     * <p>The list of job events returned in this query.</p>
      */
     @NameInMap("Events")
     public java.util.List<EventInfo> events;
@@ -47,7 +47,7 @@ public class GetPodPagedEventsResponseBody extends TeaModel {
     public Integer maxLines;
 
     /**
-     * <p>The ID of the job node to which the events to be queried belong.</p>
+     * <p>The ID of the job node to which the events belong.</p>
      * 
      * <strong>example:</strong>
      * <p>dlcxxxxxx-master-0</p>
@@ -56,13 +56,13 @@ public class GetPodPagedEventsResponseBody extends TeaModel {
     public String podId;
 
     /**
-     * <p>The UIDs of the requested pods.</p>
+     * <p>The list of requested pod UIDs.</p>
      */
     @NameInMap("PodUids")
     public java.util.List<String> podUids;
 
     /**
-     * <p>The request ID, which is used for diagnostics and troubleshooting.</p>
+     * <p>The ID of the request, which is used for diagnostics and troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</p>
@@ -81,7 +81,7 @@ public class GetPodPagedEventsResponseBody extends TeaModel {
     public Boolean reverse;
 
     /**
-     * <p>The start time of this event query. The time is in UTC.</p>
+     * <p>The start time of the event query. The time is in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2020-11-08T16:00:00Z</p>
@@ -90,7 +90,7 @@ public class GetPodPagedEventsResponseBody extends TeaModel {
     public String startTime;
 
     /**
-     * <p>The total number of events that match this query.</p>
+     * <p>The total number of events that match the query.</p>
      * 
      * <strong>example:</strong>
      * <p>1000</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetJobResponseBody extends TeaModel {
     /**
-     * <p>The visibility of the job. Valid values:</p>
+     * <p>The visibility of the task. Valid values:</p>
      * <ul>
      * <li>PUBLIC: Visible to all users in this workspace.</li>
      * <li>PRIVATE: Visible only to you and administrators in this workspace. This is the default value.</li>
@@ -18,7 +18,7 @@ public class GetJobResponseBody extends TeaModel {
     public String accessibility;
 
     /**
-     * <p>The ID of the cluster.</p>
+     * <p>The cluster ID.</p>
      * 
      * <strong>example:</strong>
      * <p>a*****</p>
@@ -51,7 +51,7 @@ public class GetJobResponseBody extends TeaModel {
     public java.util.List<GetJobResponseBodyDataSources> dataSources;
 
     /**
-     * <p>The description of the job.</p>
+     * <p>The description of the task.</p>
      * 
      * <strong>example:</strong>
      * <p>This is a training job</p>
@@ -102,7 +102,7 @@ public class GetJobResponseBody extends TeaModel {
     public java.util.Map<String, String> envs;
 
     /**
-     * <p>The time when the job was created. The time is displayed in UTC.</p>
+     * <p>The time when the job was created (UTC).</p>
      * 
      * <strong>example:</strong>
      * <p>2021-01-12T14:35:01Z</p>
@@ -120,7 +120,7 @@ public class GetJobResponseBody extends TeaModel {
     public String gmtFailedTime;
 
     /**
-     * <p>The end time of the job in UTC.</p>
+     * <p>The job end time in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2021-01-12T15:36:08Z</p>
@@ -129,7 +129,7 @@ public class GetJobResponseBody extends TeaModel {
     public String gmtFinishTime;
 
     /**
-     * <p>The time when the job started to run. The time is displayed in UTC.</p>
+     * <p>The time when the job started running (UTC).</p>
      * 
      * <strong>example:</strong>
      * <p>2021-01-12T14:36:21Z</p>
@@ -138,7 +138,7 @@ public class GetJobResponseBody extends TeaModel {
     public String gmtRunningTime;
 
     /**
-     * <p>The time when the job was stopped. The time is displayed in UTC.</p>
+     * <p>The time when the job was stopped (UTC).</p>
      * 
      * <strong>example:</strong>
      * <p>2021-01-12T15:36:08Z</p>
@@ -147,7 +147,7 @@ public class GetJobResponseBody extends TeaModel {
     public String gmtStoppedTime;
 
     /**
-     * <p>The time when the job was submitted to the cluster. The time is displayed in UTC.</p>
+     * <p>The time when the job was submitted to the cluster (UTC).</p>
      * 
      * <strong>example:</strong>
      * <p>2021-01-12T14:36:01Z</p>
@@ -156,7 +156,7 @@ public class GetJobResponseBody extends TeaModel {
     public String gmtSubmittedTime;
 
     /**
-     * <p>The time when the job ended normally. The time is displayed in UTC.</p>
+     * <p>The time when the job ended normally (UTC).</p>
      * 
      * <strong>example:</strong>
      * <p>2021-01-12T15:36:08Z</p>
@@ -195,7 +195,7 @@ public class GetJobResponseBody extends TeaModel {
     public String jobType;
 
     /**
-     * <p>All pods that run the job.</p>
+     * <p>All pods running in the job.</p>
      */
     @NameInMap("Pods")
     public java.util.List<GetJobResponseBodyPods> pods;
@@ -210,7 +210,7 @@ public class GetJobResponseBody extends TeaModel {
     public Integer priority;
 
     /**
-     * <p>The reason code, which categorizes the sub-status under the current status.</p>
+     * <p>The reason code, which classifies the sub-status under the current status.</p>
      * 
      * <strong>example:</strong>
      * <p>JobStoppedByUser</p>
@@ -219,7 +219,7 @@ public class GetJobResponseBody extends TeaModel {
     public String reasonCode;
 
     /**
-     * <p>The detailed description of the status.</p>
+     * <p>The detailed description of the reason message.</p>
      * 
      * <strong>example:</strong>
      * <p>Job is stopped by user.</p>
@@ -228,7 +228,7 @@ public class GetJobResponseBody extends TeaModel {
     public String reasonMessage;
 
     /**
-     * <p>The amount of CPU resources requested by the job.</p>
+     * <p>The amount of CPU resources required by the job.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -237,7 +237,7 @@ public class GetJobResponseBody extends TeaModel {
     public Integer requestCPU;
 
     /**
-     * <p>The amount of GPU resources requested by the job.</p>
+     * <p>The amount of GPU resources required by the job.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -246,7 +246,7 @@ public class GetJobResponseBody extends TeaModel {
     public Double requestGPU;
 
     /**
-     * <p>The ID of the request, which is used for troubleshooting and support.</p>
+     * <p>The request ID, which is used for troubleshooting and diagnostics.</p>
      * 
      * <strong>example:</strong>
      * <p>473469C7-AA6F-4DC5-B3DB-xxxxxxxx</p>
@@ -255,7 +255,7 @@ public class GetJobResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The amount of memory resources requested by the job.</p>
+     * <p>The amount of memory resources required by the job.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -306,7 +306,7 @@ public class GetJobResponseBody extends TeaModel {
     public String restartTimes;
 
     /**
-     * <p>The system environment variables grouped by job role.</p>
+     * <p>The system environment variables grouped by task role.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;Worker&quot;:{&quot;OMP_NUM_THREADS&quot;:&quot;4&quot;}}</p>
@@ -330,11 +330,11 @@ public class GetJobResponseBody extends TeaModel {
     public JobSettings settings;
 
     /**
-     * <p>The running status of the job. Valid values:</p>
+     * <p>The job status. Valid values:</p>
      * <ul>
      * <li>Creating</li>
      * <li>Queuing</li>
-     * <li>Bidding (currently applicable only to Lingjun spot jobs)</li>
+     * <li>Bidding (currently only for Lingjun spot jobs)</li>
      * <li>EnvPreparing</li>
      * <li>SanityChecking</li>
      * <li>Running</li>
@@ -354,7 +354,7 @@ public class GetJobResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>The historical statuses of the job.</p>
+     * <p>The historical statuses.</p>
      */
     @NameInMap("StatusHistory")
     public java.util.List<StatusTransitionItem> statusHistory;
@@ -369,7 +369,16 @@ public class GetJobResponseBody extends TeaModel {
     public String subStatus;
 
     /**
-     * <p>The ID of the tenant.</p>
+     * <p>The job success policy.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>AllWorkers</p>
+     */
+    @NameInMap("SuccessPolicy")
+    public String successPolicy;
+
+    /**
+     * <p>The tenant ID.</p>
      * 
      * <strong>example:</strong>
      * <p>GAR***W134</p>
@@ -378,7 +387,7 @@ public class GetJobResponseBody extends TeaModel {
     public String tenantId;
 
     /**
-     * <p>The directory where the requirements.txt file is located.</p>
+     * <p>The directory where the third-party library (requirements.txt) file is located.</p>
      * 
      * <strong>example:</strong>
      * <p>/root/code/</p>
@@ -790,6 +799,14 @@ public class GetJobResponseBody extends TeaModel {
         return this.subStatus;
     }
 
+    public GetJobResponseBody setSuccessPolicy(String successPolicy) {
+        this.successPolicy = successPolicy;
+        return this;
+    }
+    public String getSuccessPolicy() {
+        return this.successPolicy;
+    }
+
     public GetJobResponseBody setTenantId(String tenantId) {
         this.tenantId = tenantId;
         return this;
@@ -966,7 +983,7 @@ public class GetJobResponseBody extends TeaModel {
         public String value;
 
         /**
-         * <p>The visibility of the environment variable. A value of public indicates public visibility, and a value of private indicates private visibility.</p>
+         * <p>The visibility of the environment variable. A value of public indicates that the variable is public, and a value of private indicates that the variable is private.</p>
          * 
          * <strong>example:</strong>
          * <p>public</p>
@@ -1016,7 +1033,7 @@ public class GetJobResponseBody extends TeaModel {
         public String dataSourceId;
 
         /**
-         * <p>The local mount path. This parameter is optional. Default value: empty, which indicates that the mount path in the data source is used.</p>
+         * <p>The local mount path. This parameter is optional. Default value: empty (which indicates that the mount path in the data source is used).</p>
          * 
          * <strong>example:</strong>
          * <p>/mnt/data/</p>
@@ -1153,7 +1170,7 @@ public class GetJobResponseBody extends TeaModel {
         public String resourceType;
 
         /**
-         * <p>The status of the pod.</p>
+         * <p>The pod status.</p>
          * 
          * <strong>example:</strong>
          * <p>Failed</p>
@@ -1175,7 +1192,7 @@ public class GetJobResponseBody extends TeaModel {
         public String subStatus;
 
         /**
-         * <p>The type of the pod.</p>
+         * <p>The pod type.</p>
          * 
          * <strong>example:</strong>
          * <p>Worker</p>
@@ -1373,7 +1390,7 @@ public class GetJobResponseBody extends TeaModel {
         public String nodeName;
 
         /**
-         * <p>The ID of the pod. You can use this ID to call the GetPodLogs and GetPodEvents operations to obtain the detailed logs and events of the pod.</p>
+         * <p>The pod ID. You can use this ID to call the GetPodLogs and GetPodEvents operations to obtain detailed logs and events of the pod.</p>
          * 
          * <strong>example:</strong>
          * <p>Worker</p>
@@ -1406,7 +1423,7 @@ public class GetJobResponseBody extends TeaModel {
         public String resourceType;
 
         /**
-         * <p>The status of the pod. Valid values:</p>
+         * <p>The pod status. Valid values:</p>
          * <ul>
          * <li>Pending</li>
          * <li>Running</li>
@@ -1435,7 +1452,7 @@ public class GetJobResponseBody extends TeaModel {
         public String subStatus;
 
         /**
-         * <p>The type of the pod, which corresponds to a JobSpec in the JobSpecs parameter of the CreateJob operation.</p>
+         * <p>The pod type, which corresponds to a JobSpec in the JobSpecs parameter of the CreateJob operation.</p>
          * 
          * <strong>example:</strong>
          * <p>Worker</p>
@@ -1611,7 +1628,7 @@ public class GetJobResponseBody extends TeaModel {
         public String errorCode;
 
         /**
-         * <p>The error message.</p>
+         * <p>The fault information.</p>
          * 
          * <strong>example:</strong>
          * <p>Training process exited unexpectedly.</p>
@@ -1733,7 +1750,7 @@ public class GetJobResponseBody extends TeaModel {
 
     public static class GetJobResponseBodyRestartRecord extends TeaModel {
         /**
-         * <p>The error message list.</p>
+         * <p>The fault information list.</p>
          */
         @NameInMap("DetailErrorInfoList")
         public java.util.List<GetJobResponseBodyRestartRecordDetailErrorInfoList> detailErrorInfoList;
@@ -1793,7 +1810,7 @@ public class GetJobResponseBody extends TeaModel {
         public String restartFailReason;
 
         /**
-         * <p>The restart level, such as pod-level restart or job-level restart.</p>
+         * <p>The restart level, which can be a pod-level restart or a job-level restart.</p>
          * 
          * <strong>example:</strong>
          * <p>JobLevel</p>
@@ -1909,10 +1926,8 @@ public class GetJobResponseBody extends TeaModel {
     public static class GetJobResponseBodyUserVpc extends TeaModel {
         /**
          * <p>The default route. This parameter is valid only for general compute resources. Valid values:</p>
-         * <ul>
-         * <li>eth0: uses the default network interface controller (NIC) to access the external network through the public gateway.</li>
-         * <li>eth1: uses user elastic network interfaces (ENIs) to access the external network through the private gateway.</li>
-         * </ul>
+         * <p>eth0: Uses the default network interface controller (NIC) to access the external network through the public gateway.
+         * eth1: Uses the user elastic network interfaces (ENIs) to access the external network through the private gateway.</p>
          * 
          * <strong>example:</strong>
          * <p>eth0</p>
@@ -1921,7 +1936,7 @@ public class GetJobResponseBody extends TeaModel {
         public String defaultRoute;
 
         /**
-         * <p>The extended CIDR block. Example: 192.168.0.1/24.</p>
+         * <p>The extended CIDR blocks. Example: 192.168.0.1/24.</p>
          */
         @NameInMap("ExtendedCidrs")
         public java.util.List<String> extendedCidrs;

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetPodContextEventsRequest extends TeaModel {
     /**
-     * <p>The number of preceding context events to retrieve.</p>
+     * <p>The number of context events to retrieve before the event.</p>
      * 
      * <strong>example:</strong>
      * <p>25</p>
@@ -14,7 +14,7 @@ public class GetPodContextEventsRequest extends TeaModel {
     public Integer backLines;
 
     /**
-     * <p>The number of subsequent context events to retrieve.</p>
+     * <p>The number of context events to retrieve after the event.</p>
      * 
      * <strong>example:</strong>
      * <p>25</p>
@@ -23,7 +23,7 @@ public class GetPodContextEventsRequest extends TeaModel {
     public Integer forwardLines;
 
     /**
-     * <p>The ID of the event used to retrieve the related context.</p>
+     * <p>The ID of the event, which is used to retrieve the related context.</p>
      * 
      * <strong>example:</strong>
      * <p>event-example-001</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetPodPagedEventsRequest extends TeaModel {
     /**
-     * <p>The end time of the query range. Events within the [StartTime, EndTime) range are queried. The time is in UTC. If the job is running, the default value is the current time. If the job has finished or stopped, the default value is the end time of the job.</p>
+     * <p>The end time of the time range for the query. Events within the [StartTime, EndTime) range are queried. The time is in UTC. If the job is running, the default value is the current time. If the job has finished or stopped, the default value is the end time of the job.</p>
      * 
      * <strong>example:</strong>
      * <p>2020-11-08T18:00:00Z</p>
@@ -14,7 +14,7 @@ public class GetPodPagedEventsRequest extends TeaModel {
     public String endTime;
 
     /**
-     * <p>The search keyword. If this parameter is specified, the filtered events are returned. By default, this parameter is empty and all events are returned.</p>
+     * <p>The search keyword. If this parameter is specified, the filtered events are returned. By default, this parameter is empty and all events are retrieved.</p>
      * 
      * <strong>example:</strong>
      * <p>Error</p>
@@ -32,7 +32,7 @@ public class GetPodPagedEventsRequest extends TeaModel {
     public Integer maxLines;
 
     /**
-     * <p>The bias value for paging in the paged query of events. The starting value is 0. Default value: 0.</p>
+     * <p>The bias for paging in the paged query of events. The starting value is 0. Default value: 0.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -41,7 +41,7 @@ public class GetPodPagedEventsRequest extends TeaModel {
     public Integer offset;
 
     /**
-     * <p>The UIDs of the historical nodes to query. If this parameter is left empty, the events of the current pod and historical pods are queried by default. Separate multiple UIDs with commas (,).</p>
+     * <p>The list of UIDs of the historical nodes to query. If this parameter is left empty, the events of the current pod and historical pods are queried by default. Multiple UIDs are concatenated into a string with commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>5e4afefa-cc1e-49cf-bc87-xxxx,3ba4f9de-c4a8-45d3-972a-75645bxxxx</p>
@@ -50,13 +50,13 @@ public class GetPodPagedEventsRequest extends TeaModel {
     public String podUids;
 
     /**
-     * <p>Specifies whether to search logs in reverse order. If this parameter is set to true, the system searches for logs with an offset less than the specified value and returns the logs in reverse chronological order. If this parameter is set to false, the logs are returned in chronological order.</p>
+     * <p>Specifies whether to search logs in reverse order. If this parameter is set to true, logs with an offset less than the specified value are searched, and the returned logs are sorted in reverse chronological order. If this parameter is set to false, logs are returned in normal order.</p>
      */
     @NameInMap("Reverse")
     public Boolean reverse;
 
     /**
-     * <p>The start time of the query range. Events within the [StartTime, EndTime) range are queried. If this parameter is left empty, the start time of the job is used by default.</p>
+     * <p>The start time of the time range for the query. Events within the [StartTime, EndTime) range are queried. If this parameter is left empty, the start time of the job is used by default.</p>
      * 
      * <strong>example:</strong>
      * <p>2020-11-08T16:00:00Z</p>

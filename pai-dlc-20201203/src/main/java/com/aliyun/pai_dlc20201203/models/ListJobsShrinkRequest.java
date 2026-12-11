@@ -7,8 +7,8 @@ public class ListJobsShrinkRequest extends TeaModel {
     /**
      * <p>The visibility of the job. Valid values:</p>
      * <ul>
-     * <li>PUBLIC: visible to all users in the workspace.</li>
-     * <li>PRIVATE: visible only to you and administrators in the workspace. This is the default value.</li>
+     * <li>PUBLIC: The job is visible to all users in the workspace.</li>
+     * <li>PRIVATE: The job is visible only to you and administrators in the workspace. This is the default value.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -36,7 +36,7 @@ public class ListJobsShrinkRequest extends TeaModel {
     public String caller;
 
     /**
-     * <p>The keyword used for full text search in the node description.</p>
+     * <p>The keyword used for the full text search of the node description.</p>
      * 
      * <strong>example:</strong>
      * <p>This is a training job</p>
@@ -45,9 +45,7 @@ public class ListJobsShrinkRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The display name of the job. Fuzzy match is supported. The match is case-insensitive and does not support wildcards.
-     * For example, if you enter test, it matches test-job1, job-test, job-test2, or job-Test, but not job-t1.
-     * Default value: empty, which indicates all job names.</p>
+     * <p>The job name. Fuzzy match is supported. The match is case-insensitive and does not support wildcards. For example, if you enter test, the system can match test-job1, job-test, job-test2, or job-Test, but cannot match job-t1. Default value: empty, which indicates all job names.</p>
      * 
      * <strong>example:</strong>
      * <p>tf-mnist-test</p>
@@ -74,7 +72,7 @@ public class ListJobsShrinkRequest extends TeaModel {
     public String enableAssignNode;
 
     /**
-     * <p>The end time of the query interval. The creation time of the job is used for filtering. Default value: the current time.</p>
+     * <p>The end time of the query interval. The system filters jobs based on their creation time. Default value: the current time.</p>
      * 
      * <strong>example:</strong>
      * <p>2025-04-16T07:26:41Z</p>
@@ -83,7 +81,7 @@ public class ListJobsShrinkRequest extends TeaModel {
     public String endTime;
 
     /**
-     * <p>Specifies whether to retrieve the job list across workspaces. This parameter must be used together with <code>ShowOwn=true</code> to query the jobs recently submitted by the current user.</p>
+     * <p>Specifies whether to query jobs across workspaces. This parameter must be used together with the ShowOwn=true parameter to query the jobs recently submitted by the current user.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -92,7 +90,7 @@ public class ListJobsShrinkRequest extends TeaModel {
     public Boolean fromAllWorkspaces;
 
     /**
-     * <p>Uses a full-text index to retrieve data in the images field. Chinese and English tokenization is supported.</p>
+     * <p>Uses the full-text index to retrieve the images field. Chinese and English tokenization are supported.</p>
      * 
      * <strong>example:</strong>
      * <p>pytorch</p>
@@ -101,8 +99,7 @@ public class ListJobsShrinkRequest extends TeaModel {
     public String imageSearch;
 
     /**
-     * <p>The job ID. Fuzzy match is not supported. The match is case-insensitive and does not support wildcards.
-     * Default value: empty, which indicates any job ID.</p>
+     * <p>The job ID. Fuzzy match is not supported. The match is case-insensitive and does not support wildcards. Default value: empty, which indicates all job IDs.</p>
      * 
      * <strong>example:</strong>
      * <p>dlc********</p>
@@ -176,11 +173,11 @@ public class ListJobsShrinkRequest extends TeaModel {
     public String order;
 
     /**
-     * <p>The idle resource information. Valid values:</p>
+     * <p>The off-peak resource information. Valid values:</p>
      * <ul>
      * <li>ForbiddenQuotaOverSold</li>
      * <li>ForceQuotaOverSold</li>
-     * <li>AcceptQuotaOverSold-true: true indicates that the job actually used idle resources.</li>
+     * <li>AcceptQuotaOverSold-true: true indicates that the job actually used off-peak resources.</li>
      * <li>AcceptQuotaOverSold-false: false indicates that the job actually used guaranteed resources.</li>
      * </ul>
      * 
@@ -191,7 +188,7 @@ public class ListJobsShrinkRequest extends TeaModel {
     public String oversoldInfo;
 
     /**
-     * <p>The page number for paging. Specifies the page to return in a paged query. The starting value is 1. Default value: 1.</p>
+     * <p>The page number for the paged query. Paging starts from 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -232,7 +229,7 @@ public class ListJobsShrinkRequest extends TeaModel {
     public String pipelineId;
 
     /**
-     * <p>Uses a full-text index to retrieve data in the reason field of a failed node. Chinese and English tokenization is supported.</p>
+     * <p>Uses the full-text index to retrieve the reason field of the failed node. Chinese and English tokenization are supported.</p>
      * 
      * <strong>example:</strong>
      * <p>OOM</p>
@@ -259,7 +256,7 @@ public class ListJobsShrinkRequest extends TeaModel {
     public String resourceIds;
 
     /**
-     * <p>The name of the resource quota used to filter the job list. Fuzzy match is supported, but wildcards are not supported. Default value: empty, which indicates that the resource quota is not filtered.</p>
+     * <p>The name of the resource quota used to filter the query results. Fuzzy match is supported, but wildcards are not supported. Default value: empty, which indicates that the resource quota is not filtered.</p>
      * 
      * <strong>example:</strong>
      * <p>quota***</p>
@@ -277,7 +274,7 @@ public class ListJobsShrinkRequest extends TeaModel {
     public Boolean showOwn;
 
     /**
-     * <p>The field used for sorting. Valid values:</p>
+     * <p>The field by which to sort the results. Valid values:</p>
      * <ul>
      * <li>DisplayName</li>
      * <li>JobType</li>
@@ -293,7 +290,7 @@ public class ListJobsShrinkRequest extends TeaModel {
     public String sortBy;
 
     /**
-     * <p>The start time of the query interval. The creation time of the job is used for filtering. Default value: the current time minus 7 days. If neither StartTime nor EndTime is specified, the jobs created in the last 7 days are queried by default.</p>
+     * <p>The start time of the query interval. The system filters jobs based on their creation time. Default value: the current time minus 7 days. If neither StartTime nor EndTime is specified, the system queries jobs created in the last 7 days by default.</p>
      * 
      * <strong>example:</strong>
      * <p>2025-04-16T07:25:34Z</p>
@@ -335,7 +332,7 @@ public class ListJobsShrinkRequest extends TeaModel {
     public String tagsShrink;
 
     /**
-     * <p>The template ID used to filter jobs created by the specified template.</p>
+     * <p>The template ID used to filter jobs created from a specific template.</p>
      * 
      * <strong>example:</strong>
      * <p>tmlabc123</p>
@@ -353,7 +350,7 @@ public class ListJobsShrinkRequest extends TeaModel {
     public String timeRangeField;
 
     /**
-     * <p>Uses a full-text index to retrieve data in the user_command field. Chinese and English tokenization is supported.</p>
+     * <p>Uses the full-text index to retrieve the user_command field. Chinese and English tokenization are supported.</p>
      * 
      * <strong>example:</strong>
      * <p>python train.py</p>
@@ -362,7 +359,7 @@ public class ListJobsShrinkRequest extends TeaModel {
     public String userCommandSearch;
 
     /**
-     * <p>The user ID of the job submitter used to filter the job list.</p>
+     * <p>The ID of the user who submitted the job, used to filter the query results.</p>
      * 
      * <strong>example:</strong>
      * <p>20**************</p>
@@ -371,7 +368,7 @@ public class ListJobsShrinkRequest extends TeaModel {
     public String userIdForFilter;
 
     /**
-     * <p>The username of the job submitter used to filter the job list. Fuzzy match is supported, but wildcards are not supported. Default value: empty, which indicates that the username is not filtered.</p>
+     * <p>The username of the user who submitted the job, used to filter the query results. Fuzzy match is supported, but wildcards are not supported. Default value: empty, which indicates that the username is not filtered.</p>
      * 
      * <strong>example:</strong>
      * <p>test***</p>

@@ -975,7 +975,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the system events of a job by page.</p>
+     * <p>Retrieves the system events of a task with pagination.</p>
      * 
      * @param request GetJobPagedEventsRequest
      * @param headers map
@@ -1037,7 +1037,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the system events of a job by page.</p>
+     * <p>Retrieves the system events of a task with pagination.</p>
      * 
      * @param request GetJobPagedEventsRequest
      * @return GetJobPagedEventsResponse
@@ -1052,11 +1052,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</p>
      * <blockquote>
-     * <p>Notice: The total length of parameters in the CreateJob operation (including system-generated parameters) cannot exceed 65,536 bytes.</p>
+     * <p>Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves a paginated list of task-level aggregated logs.</p>
+     * <p>Retrieves paginated task-level aggregated logs.</p>
      * 
      * @param request GetJobPagedLogsRequest
      * @param headers map
@@ -1132,11 +1132,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</p>
      * <blockquote>
-     * <p>Notice: The total length of parameters in the CreateJob operation (including system-generated parameters) cannot exceed 65,536 bytes.</p>
+     * <p>Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves a paginated list of task-level aggregated logs.</p>
+     * <p>Retrieves paginated task-level aggregated logs.</p>
      * 
      * @param request GetJobPagedLogsRequest
      * @return GetJobPagedLogsResponse
@@ -1356,7 +1356,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the context of an event.</p>
+     * <p>Retrieves the context of a specific event.</p>
      * 
      * @param request GetPodContextEventsRequest
      * @param headers map
@@ -1402,7 +1402,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the context of an event.</p>
+     * <p>Retrieves the context of a specific event.</p>
      * 
      * @param request GetPodContextEventsRequest
      * @return GetPodContextEventsResponse
@@ -2643,7 +2643,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of jobs with pagination, sorting, and conditional filtering.</p>
+     * <p>Queries a list of jobs with support for pagination, sorting, and conditional filtering.</p>
      * 
      * @param tmpReq ListJobsRequest
      * @param headers map
@@ -2827,7 +2827,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of jobs with pagination, sorting, and conditional filtering.</p>
+     * <p>Queries a list of jobs with support for pagination, sorting, and conditional filtering.</p>
      * 
      * @param request ListJobsRequest
      * @return ListJobsResponse
