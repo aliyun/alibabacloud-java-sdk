@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetExperimentPlanResponseBody extends TeaModel {
     /**
-     * <p>The experiment-level common configuration. The evaluation.scoringCount field specifies the number of evaluation times for each data item.</p>
+     * <p>The experiment-level common configuration. The evaluation.scoringCount field indicates the number of evaluations per data item.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;evaluation&quot;:{&quot;scoringCount&quot;:3}}</p>
@@ -35,7 +35,7 @@ public class GetExperimentPlanResponseBody extends TeaModel {
      * <p>The description.</p>
      * 
      * <strong>example:</strong>
-     * <p>Compare the checkout Agent baseline with the optimized version</p>
+     * <p>Compare the checkout agent baseline with the optimized version</p>
      */
     @NameInMap("description")
     public String description;
@@ -77,7 +77,7 @@ public class GetExperimentPlanResponseBody extends TeaModel {
     public java.util.Map<String, ?> input;
 
     /**
-     * <p>The name of the associated data processing pipeline. This field is empty if no pipeline is associated.</p>
+     * <p>The name of the associated data processing pipeline. This parameter is empty if no pipeline is associated.</p>
      * 
      * <strong>example:</strong>
      * <p>dify-log</p>

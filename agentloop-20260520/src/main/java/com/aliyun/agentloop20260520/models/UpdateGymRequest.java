@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateGymRequest extends TeaModel {
     /**
-     * <p>The type-specific extended configuration. Explicit subfields are merged.</p>
+     * <p>The type-specific extended configuration. The configuration is merged by explicit subfields.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -14,7 +14,7 @@ public class UpdateGymRequest extends TeaModel {
     public java.util.Map<String, ?> config;
 
     /**
-     * <p>The description of the gym. It can contain up to 512 characters.</p>
+     * <p>The description of the gym. The description can be up to 512 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>Linux gym for the Q&amp;A bot</p>
@@ -32,7 +32,7 @@ public class UpdateGymRequest extends TeaModel {
     public String desiredState;
 
     /**
-     * <p>The display name of the gym. It must be 1 to 128 characters in length.</p>
+     * <p>The display name of the gym. The name must be 1 to 128 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>Q&amp;A bot gym</p>
@@ -41,7 +41,7 @@ public class UpdateGymRequest extends TeaModel {
     public String displayName;
 
     /**
-     * <p>The optional idempotency token. It can contain up to 64 ASCII characters.</p>
+     * <p>The optional idempotency token. The token can contain up to 64 ASCII characters.</p>
      * 
      * <strong>example:</strong>
      * <p>gym-request-001</p>

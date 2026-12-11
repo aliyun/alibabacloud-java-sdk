@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListGymsResponseBody extends TeaModel {
     /**
-     * <p>The basic information about the training gyms on the current page. Deep-level fields such as params and result in config, assets, and actions are omitted.</p>
+     * <p>The basic information about the gyms on the current page. Deep-level fields such as params and result in config, assets, and actions are omitted.</p>
      */
     @NameInMap("gyms")
     public java.util.List<Gym> gyms;
 
     /**
-     * <p>The maximum number of items per page used in the current query.</p>
+     * <p>The maximum number of items per page used in this query.</p>
      * 
      * <strong>example:</strong>
      * <p>50</p>
@@ -20,7 +20,7 @@ public class ListGymsResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token for the next page. A valid value is returned only when more matching results exist.</p>
+     * <p>The token for the next page. A valid value is returned only when more matching results exist.</p>
      * 
      * <strong>example:</strong>
      * <p>MTIzNDU2Nzg5MA==</p>
@@ -38,7 +38,7 @@ public class ListGymsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of training gyms that meet all filter conditions.</p>
+     * <p>The total number of gyms that meet all filter conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

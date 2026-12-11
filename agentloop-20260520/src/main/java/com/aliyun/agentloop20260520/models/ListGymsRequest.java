@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListGymsRequest extends TeaModel {
     /**
-     * <p>The desired O&amp;M state used for filtering. Valid values: active, draining, and disabled.</p>
+     * <p>Filters gyms by desired O&amp;M state. Valid values: active, draining, and disabled.</p>
      * 
      * <strong>example:</strong>
      * <p>active</p>
@@ -23,7 +23,7 @@ public class ListGymsRequest extends TeaModel {
     public String keyword;
 
     /**
-     * <p>The maximum number of training gyms to return per page. Valid values: 1 to 100. Default value: 50.</p>
+     * <p>The maximum number of gyms to return per page. Valid values: 1 to 100. Default value: 50.</p>
      * 
      * <strong>example:</strong>
      * <p>50</p>
@@ -41,7 +41,7 @@ public class ListGymsRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The running status used for filtering. The value is case-insensitive. Valid values: pending, online, degraded, and offline.</p>
+     * <p>Filters gyms by running status. The value is case-insensitive. Valid values: pending, online, degraded, and offline.</p>
      * 
      * <strong>example:</strong>
      * <p>online</p>
@@ -50,7 +50,7 @@ public class ListGymsRequest extends TeaModel {
     public String status;
 
     /**
-     * <p>The type of the training gym used for filtering. Currently, only local_gym is supported.</p>
+     * <p>Filters gyms by type. Currently, only local_gym is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>local_gym</p>

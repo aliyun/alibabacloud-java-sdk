@@ -15,16 +15,16 @@ public class InvokeGymActionRequest extends TeaModel {
     public String action;
 
     /**
-     * <p>The extended parameters for the action. When the action is set to smoke, the following parameters are supported: sampleInput (a JSON object or string) and force (a Boolean value, default value: false).</p>
+     * <p>The extended parameters related to the action. When the action is smoke, sampleInput (a JSON object or string) and force (a Boolean value, default value: false) are supported.</p>
      * 
      * <strong>example:</strong>
-     * <p>{&quot;sampleInput&quot;:{&quot;query&quot;:&quot;Return the connectivity self-check response&quot;},&quot;force&quot;:false}</p>
+     * <p>{&quot;sampleInput&quot;:{&quot;query&quot;:&quot;Return a connectivity self-check response&quot;},&quot;force&quot;:false}</p>
      */
     @NameInMap("params")
     public java.util.Map<String, ?> params;
 
     /**
-     * <p>The optional trigger ID for the action. The ID must be 1 to 64 characters in length and is deduplicated within 24 hours. If you omit this parameter, the server generates the ID.</p>
+     * <p>The optional trigger ID for the action. It must be 1 to 64 characters in length and is deduplicated within 24 hours. If you do not specify this parameter, the server generates a trigger ID.</p>
      * 
      * <strong>example:</strong>
      * <p>smoke-001</p>
@@ -33,7 +33,7 @@ public class InvokeGymActionRequest extends TeaModel {
     public String triggerId;
 
     /**
-     * <p>The optional client token for idempotency. The token can contain up to 64 ASCII characters.</p>
+     * <p>The optional idempotency token, which can contain up to 64 ASCII characters.</p>
      * 
      * <strong>example:</strong>
      * <p>gym-action-001</p>

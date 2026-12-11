@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class UpdateGymResponseBody extends TeaModel {
     /**
-     * <p>The updated gym resource. The assets field is omitted.</p>
+     * <p>The updated gym resource. The assets are omitted.</p>
      */
     @NameInMap("gym")
     public Gym gym;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>9ACFB10A-1B2C-4D4E-8F6A-7B8C9D0E1F2A</p>

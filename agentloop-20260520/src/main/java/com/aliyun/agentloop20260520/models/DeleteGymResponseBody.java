@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteGymResponseBody extends TeaModel {
     /**
-     * <p>Indicates whether the gym is deleted. true is returned if the deletion succeeds or the gym does not exist.</p>
+     * <p>Indicates whether the deletion was successful or the target no longer exists. A value of true is returned in both cases.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

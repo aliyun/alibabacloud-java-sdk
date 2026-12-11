@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetGymResponseBody extends TeaModel {
     /**
-     * <p>The gym details. The asset snapshot content is returned based on the value of the includeAssets parameter.</p>
+     * <p>The gym details. The asset snapshot body is returned based on the value of includeAssets.</p>
      */
     @NameInMap("gym")
     public Gym gym;

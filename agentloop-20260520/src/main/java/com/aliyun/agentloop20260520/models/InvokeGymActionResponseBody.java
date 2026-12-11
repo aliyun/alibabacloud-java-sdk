@@ -29,7 +29,7 @@ public class InvokeGymActionResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The trigger ID for the action. You can use this ID to query the execution results in the gym.actions list of the GetGym response.</p>
+     * <p>The trigger ID of the current action. You can use this ID to query the execution result in the gym.actions list of the GetGym response.</p>
      * 
      * <strong>example:</strong>
      * <p>smoke-001</p>
