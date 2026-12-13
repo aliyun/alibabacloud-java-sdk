@@ -11,7 +11,7 @@ public class DescribeTransformStatusResponseBody extends TeaModel {
     public DescribeTransformStatusResponseBodyData data;
 
     /**
-     * <p>Id of the request</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>173CA69A-3513-591D-8A09-C1EA37CBE2D9</p>
@@ -51,7 +51,7 @@ public class DescribeTransformStatusResponseBody extends TeaModel {
         public Boolean canCancel;
 
         /**
-         * <p>Indicates whether the current task is completed.</p>
+         * <p>Specifies whether the current task is completed.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -79,7 +79,7 @@ public class DescribeTransformStatusResponseBody extends TeaModel {
         public Boolean canUndoSwitch;
 
         /**
-         * <p>The name of the enterprise instance.</p>
+         * <p>The name of the Enterprise instance.</p>
          * 
          * <strong>example:</strong>
          * <p>pxc-*****</p>
@@ -106,10 +106,10 @@ public class DescribeTransformStatusResponseBody extends TeaModel {
         public java.util.Map<String, ?> reportSummary;
 
         /**
-         * <p>The generation date of the data report.</p>
+         * <p>The report time. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
-         * <p>2025-09-02 16:52:47.0</p>
+         * <p>1756803167000</p>
          */
         @NameInMap("ReportTime")
         public Long reportTime;

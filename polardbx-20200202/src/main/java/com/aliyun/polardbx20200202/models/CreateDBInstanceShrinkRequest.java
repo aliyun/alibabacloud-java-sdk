@@ -7,8 +7,8 @@ public class CreateDBInstanceShrinkRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable auto-renewal. Default value: true. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: yes</li>
-     * <li><strong>false</strong>: no</li>
+     * <li><strong>true</strong>: Enables auto-renewal.</li>
+     * <li><strong>false</strong>: Disables auto-renewal.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -27,7 +27,7 @@ public class CreateDBInstanceShrinkRequest extends TeaModel {
     public Integer CNNodeCount;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can generate a unique value for each request.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can specify a unique value for each request.</p>
      * 
      * <strong>example:</strong>
      * <p>xxxxxx-xxx</p>
@@ -36,38 +36,38 @@ public class CreateDBInstanceShrinkRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The compute node specifications. This parameter is required when you create an Enterprise Edition instance and is not required for a Standard Edition instance.</p>
-     * <p>Local disk specifications for Enterprise Edition:</p>
+     * <p>The compute node class. This parameter is required when you create an Enterprise Edition instance and is not required for a Standard Edition instance.</p>
+     * <p>Enterprise Edition local node specifications:</p>
      * <ul>
-     * <li><strong>polarx.x4.medium.2e</strong>: 2 cores, 8 GB (general-purpose)</li>
-     * <li><strong>polarx.x4.large.2e</strong>: 4 cores, 16 GB (general-purpose)</li>
-     * <li><strong>polarx.x4.xlarge.2e</strong>: 8 cores, 32 GB (general-purpose)</li>
-     * <li><strong>polarx.x4.2xlarge.2e</strong>: 16 cores, 64 GB (general-purpose)</li>
-     * <li><strong>polarx.x8.large.2e</strong>: 4 cores, 32 GB (dedicated)</li>
-     * <li><strong>polarx.x2.large.2x</strong>: 8 cores, 16 GB (dedicated)</li>
-     * <li><strong>polarx.x4.xlarge.2x</strong>: 8 cores, 32 GB (dedicated)</li>
-     * <li><strong>polarx.x8.xlarge.2e</strong>: 8 cores, 64 GB (dedicated)</li>
-     * <li><strong>polarx.x8.2xlarge.2e</strong>: 16 cores, 128 GB (dedicated)</li>
-     * <li><strong>polarx.x4.4xlarge.2e</strong>: 32 cores, 128 GB (dedicated)</li>
-     * <li><strong>polarx.x8.4xlarge.2e</strong>: 32 cores, 256 GB (dedicated)</li>
-     * <li><strong>polarx.st.8xlarge.2e</strong>: 60 cores, 470 GB (dedicated)</li>
-     * <li><strong>polarx.st.12xlarge.2e</strong>: 90 cores, 720 GB (dedicated)</li>
+     * <li><strong>polarx.x4.medium.2e</strong>: 2 vCPUs, 8 GB (general-purpose)</li>
+     * <li><strong>polarx.x4.large.2e</strong>: 4 vCPUs, 16 GB (general-purpose)</li>
+     * <li><strong>polarx.x4.xlarge.2e</strong>: 8 vCPUs, 32 GB (general-purpose)</li>
+     * <li><strong>polarx.x4.2xlarge.2e</strong>: 16 vCPUs, 64 GB (general-purpose)</li>
+     * <li><strong>polarx.x8.large.2e</strong>: 4 vCPUs, 32 GB (dedicated)</li>
+     * <li><strong>polarx.x2.large.2x</strong>: 8 vCPUs, 16 GB (dedicated)</li>
+     * <li><strong>polarx.x4.xlarge.2x</strong>: 8 vCPUs, 32 GB (dedicated)</li>
+     * <li><strong>polarx.x8.xlarge.2e</strong>: 8 vCPUs, 64 GB (dedicated)</li>
+     * <li><strong>polarx.x8.2xlarge.2e</strong>: 16 vCPUs, 128 GB (dedicated)</li>
+     * <li><strong>polarx.x4.4xlarge.2e</strong>: 32 vCPUs, 128 GB (dedicated)</li>
+     * <li><strong>polarx.x8.4xlarge.2e</strong>: 32 vCPUs, 256 GB (dedicated)</li>
+     * <li><strong>polarx.st.8xlarge.2e</strong>: 60 vCPUs, 470 GB (dedicated)</li>
+     * <li><strong>polarx.st.12xlarge.2e</strong>: 90 vCPUs, 720 GB (dedicated)</li>
      * </ul>
-     * <p>Cloud disk specifications for Enterprise Edition:</p>
+     * <p>Enterprise Edition cloud node specifications:</p>
      * <ul>
-     * <li><strong>polarx.x4.medium.c2e</strong>: 2 cores, 8 GB (general-purpose)</li>
-     * <li><strong>polarx.x4.large.c2e</strong>: 4 cores, 16 GB (general-purpose)</li>
-     * <li><strong>polarx.x4.xlarge.c2e</strong>: 8 cores, 32 GB (general-purpose)</li>
-     * <li><strong>polarx.x4.2xlarge.c2e</strong>: 16 cores, 64 GB (general-purpose)</li>
-     * <li><strong>polarx.x8.large.c2e</strong>: 4 cores, 32 GB (dedicated)</li>
-     * <li><strong>polarx.x2.large.c2x</strong>: 8 cores, 16 GB (dedicated)</li>
-     * <li><strong>polarx.x4.xlarge.c2x</strong>: 8 cores, 32 GB (dedicated)</li>
-     * <li><strong>polarx.x8.xlarge.c2e</strong>: 8 cores, 64 GB (dedicated)</li>
-     * <li><strong>polarx.x8.2xlarge.c2e</strong>: 16 cores, 128 GB (dedicated)</li>
-     * <li><strong>polarx.x4.4xlarge.c2e</strong>: 32 cores, 128 GB (dedicated)</li>
-     * <li><strong>polarx.x8.4xlarge.c2e</strong>: 32 cores, 256 GB (dedicated)</li>
-     * <li><strong>polarx.st.8xlarge.c2e</strong>: 60 cores, 470 GB (dedicated)</li>
-     * <li><strong>polarx.st.12xlarge.c2e</strong>: 90 cores, 720 GB (dedicated)</li>
+     * <li><strong>polarx.x4.medium.c2e</strong>: 2 vCPUs, 8 GB (general-purpose)</li>
+     * <li><strong>polarx.x4.large.c2e</strong>: 4 vCPUs, 16 GB (general-purpose)</li>
+     * <li><strong>polarx.x4.xlarge.c2e</strong>: 8 vCPUs, 32 GB (general-purpose)</li>
+     * <li><strong>polarx.x4.2xlarge.c2e</strong>: 16 vCPUs, 64 GB (general-purpose)</li>
+     * <li><strong>polarx.x8.large.c2e</strong>: 4 vCPUs, 32 GB (dedicated)</li>
+     * <li><strong>polarx.x2.large.c2x</strong>: 8 vCPUs, 16 GB (dedicated)</li>
+     * <li><strong>polarx.x4.xlarge.c2x</strong>: 8 vCPUs, 32 GB (dedicated)</li>
+     * <li><strong>polarx.x8.xlarge.c2e</strong>: 8 vCPUs, 64 GB (dedicated)</li>
+     * <li><strong>polarx.x8.2xlarge.c2e</strong>: 16 vCPUs, 128 GB (dedicated)</li>
+     * <li><strong>polarx.x4.4xlarge.c2e</strong>: 32 vCPUs, 128 GB (dedicated)</li>
+     * <li><strong>polarx.x8.4xlarge.c2e</strong>: 32 vCPUs, 256 GB (dedicated)</li>
+     * <li><strong>polarx.st.8xlarge.c2e</strong>: 60 vCPUs, 470 GB (dedicated)</li>
+     * <li><strong>polarx.st.12xlarge.c2e</strong>: 90 vCPUs, 720 GB (dedicated)</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -77,69 +77,78 @@ public class CreateDBInstanceShrinkRequest extends TeaModel {
     public String cnClass;
 
     /**
-     * <p>The node specifications. This parameter is required when you create a Standard Edition instance and is not required for an Enterprise Edition instance.</p>
-     * <p>Local disk specifications for Standard Edition:</p>
+     * <p>The CPU architecture type.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>x86</p>
+     */
+    @NameInMap("CpuType")
+    public String cpuType;
+
+    /**
+     * <p>The node class for the Standard Edition. This parameter is required when you create a Standard Edition instance and is not required for an Enterprise Edition instance.</p>
+     * <p>Standard Edition local disk specifications:</p>
      * <ul>
-     * <li><strong>mysql.n8.small.25</strong>: 1 core, 8 GB (general-purpose)</li>
-     * <li><strong>mysql.n2.medium.25</strong>: 2 cores, 4 GB (general-purpose)</li>
-     * <li><strong>mysql.n4.medium.25</strong>: 2 cores, 8 GB (general-purpose)</li>
-     * <li><strong>mysql.n8.medium.25</strong>: 2 cores, 16 GB (general-purpose)</li>
-     * <li><strong>mysql.n2.large.25</strong>: 4 cores, 8 GB (general-purpose)</li>
-     * <li><strong>mysql.n4.large.25</strong>: 4 cores, 16 GB (general-purpose)</li>
-     * <li><strong>mysql.n8.large.25</strong>: 4 cores, 32 GB (general-purpose)</li>
-     * <li><strong>mysql.n2.xlarge.25</strong>: 8 cores, 16 GB (general-purpose)</li>
-     * <li><strong>mysql.n4.xlarge.25</strong>: 8 cores, 32 GB (general-purpose)</li>
-     * <li><strong>mysql.n8.xlarge.25</strong>: 8 cores, 64 GB (general-purpose)</li>
-     * <li><strong>mysql.n2.2xlarge.25</strong>: 16 cores, 32 GB (general-purpose)</li>
-     * <li><strong>mysql.n4.2xlarge.25</strong>: 16 cores, 64 GB (general-purpose)</li>
-     * <li><strong>mysql.n8.2xlarge.25</strong>: 16 cores, 128 GB (general-purpose)</li>
-     * <li><strong>mysql.x2.medium.25</strong>: 2 cores, 4 GB (dedicated)</li>
-     * <li><strong>mysql.x4.medium.25</strong>: 2 cores, 8 GB (dedicated)</li>
-     * <li><strong>mysql.x8.medium.25</strong>: 2 cores, 16 GB (dedicated)</li>
-     * <li><strong>mysql.x2.large.25</strong>: 4 cores, 8 GB (dedicated)</li>
-     * <li><strong>mysql.x4.large.25</strong>: 4 cores, 16 GB (dedicated)</li>
-     * <li><strong>mysql.x8.large.25</strong>: 4 cores, 32 GB (dedicated)</li>
-     * <li><strong>mysql.x2.xlarge.25</strong>: 8 cores, 16 GB (dedicated)</li>
-     * <li><strong>mysql.x4.xlarge.25</strong>: 8 cores, 32 GB (dedicated)</li>
-     * <li><strong>mysql.x8.xlarge.25</strong>: 8 cores, 64 GB (dedicated)</li>
-     * <li><strong>mysql.x2.2xlarge.25</strong>: 16 cores, 32 GB (dedicated)</li>
-     * <li><strong>mysql.x4.2xlarge.25</strong>: 16 cores, 64 GB (dedicated)</li>
-     * <li><strong>mysql.x8.2xlarge.25</strong>: 16 cores, 128 GB (dedicated)</li>
-     * <li><strong>mysql.x4.4xlarge.25</strong>: 32 cores, 128 GB (dedicated)</li>
-     * <li><strong>mysql.x8.4xlarge.25</strong>: 32 cores, 256 GB (dedicated)</li>
-     * <li><strong>mysql.x4.8xlarge.25</strong>: 64 cores, 256 GB (dedicated)</li>
-     * <li><strong>mysql.x8.8xlarge.25</strong>: 64 cores, 512 GB (dedicated)</li>
-     * <li><strong>mysql.st.12xlarge.25</strong>: 90 cores, 720 GB (dedicated)</li>
+     * <li><strong>mysql.n8.small.25</strong>: 1 vCPU, 8 GB (general-purpose)</li>
+     * <li><strong>mysql.n2.medium.25</strong>: 2 vCPUs, 4 GB (general-purpose)</li>
+     * <li><strong>mysql.n4.medium.25</strong>: 2 vCPUs, 8 GB (general-purpose)</li>
+     * <li><strong>mysql.n8.medium.25</strong>: 2 vCPUs, 16 GB (general-purpose)</li>
+     * <li><strong>mysql.n2.large.25</strong>: 4 vCPUs, 8 GB (general-purpose)</li>
+     * <li><strong>mysql.n4.large.25</strong>: 4 vCPUs, 16 GB (general-purpose)</li>
+     * <li><strong>mysql.n8.large.25</strong>: 4 vCPUs, 32 GB (general-purpose)</li>
+     * <li><strong>mysql.n2.xlarge.25</strong>: 8 vCPUs, 16 GB (general-purpose)</li>
+     * <li><strong>mysql.n4.xlarge.25</strong>: 8 vCPUs, 32 GB (general-purpose)</li>
+     * <li><strong>mysql.n8.xlarge.25</strong>: 8 vCPUs, 64 GB (general-purpose)</li>
+     * <li><strong>mysql.n2.2xlarge.25</strong>: 16 vCPUs, 32 GB (general-purpose)</li>
+     * <li><strong>mysql.n4.2xlarge.25</strong>: 16 vCPUs, 64 GB (general-purpose)</li>
+     * <li><strong>mysql.n8.2xlarge.25</strong>: 16 vCPUs, 128 GB (general-purpose)</li>
+     * <li><strong>mysql.x2.medium.25</strong>: 2 vCPUs, 4 GB (dedicated)</li>
+     * <li><strong>mysql.x4.medium.25</strong>: 2 vCPUs, 8 GB (dedicated)</li>
+     * <li><strong>mysql.x8.medium.25</strong>: 2 vCPUs, 16 GB (dedicated)</li>
+     * <li><strong>mysql.x2.large.25</strong>: 4 vCPUs, 8 GB (dedicated)</li>
+     * <li><strong>mysql.x4.large.25</strong>: 4 vCPUs, 16 GB (dedicated)</li>
+     * <li><strong>mysql.x8.large.25</strong>: 4 vCPUs, 32 GB (dedicated)</li>
+     * <li><strong>mysql.x2.xlarge.25</strong>: 8 vCPUs, 16 GB (dedicated)</li>
+     * <li><strong>mysql.x4.xlarge.25</strong>: 8 vCPUs, 32 GB (dedicated)</li>
+     * <li><strong>mysql.x8.xlarge.25</strong>: 8 vCPUs, 64 GB (dedicated)</li>
+     * <li><strong>mysql.x2.2xlarge.25</strong>: 16 vCPUs, 32 GB (dedicated)</li>
+     * <li><strong>mysql.x4.2xlarge.25</strong>: 16 vCPUs, 64 GB (dedicated)</li>
+     * <li><strong>mysql.x8.2xlarge.25</strong>: 16 vCPUs, 128 GB (dedicated)</li>
+     * <li><strong>mysql.x4.4xlarge.25</strong>: 32 vCPUs, 128 GB (dedicated)</li>
+     * <li><strong>mysql.x8.4xlarge.25</strong>: 32 vCPUs, 256 GB (dedicated)</li>
+     * <li><strong>mysql.x4.8xlarge.25</strong>: 64 vCPUs, 256 GB (dedicated)</li>
+     * <li><strong>mysql.x8.8xlarge.25</strong>: 64 vCPUs, 512 GB (dedicated)</li>
+     * <li><strong>mysql.st.12xlarge.25</strong>: 90 vCPUs, 720 GB (dedicated)</li>
      * </ul>
-     * <p>Cloud disk specifications for Standard Edition:</p>
+     * <p>Standard Edition cloud disk specifications:</p>
      * <ul>
-     * <li><strong>polarx.mysql.n2.medium.c25</strong>: 2 cores, 4 GB (general-purpose)</li>
-     * <li><strong>polarx.mysql.n4.medium.c25</strong>: 2 cores, 8 GB (general-purpose)</li>
-     * <li><strong>polarx.mysql.n8.medium.c25</strong>: 2 cores, 16 GB (general-purpose)</li>
-     * <li><strong>polarx.mysql.n2.large.c25</strong>: 4 cores, 8 GB (general-purpose)</li>
-     * <li><strong>polarx.mysql.n4.large.c25</strong>: 4 cores, 16 GB (general-purpose)</li>
-     * <li><strong>polarx.mysql.n8.large.c25</strong>: 4 cores, 32 GB (general-purpose)</li>
-     * <li><strong>polarx.mysql.n2.xlarge.c25</strong>: 8 cores, 16 GB (general-purpose)</li>
-     * <li><strong>polarx.mysql.n4.xlarge.c25</strong>: 8 cores, 32 GB (general-purpose)</li>
-     * <li><strong>polarx.mysql.n8.xlarge.c25</strong>: 8 cores, 64 GB (general-purpose)</li>
-     * <li><strong>polarx.mysql.x2.medium.c25</strong>: 2 cores, 4 GB (dedicated)</li>
-     * <li><strong>polarx.mysql.x4.medium.c25</strong>: 2 cores, 8 GB (dedicated)</li>
-     * <li><strong>polarx.mysql.x8.medium.c25</strong>: 2 cores, 16 GB (dedicated)</li>
-     * <li><strong>polarx.mysql.x2.large.c25</strong>: 4 cores, 8 GB (dedicated)</li>
-     * <li><strong>polarx.mysql.x4.large.c25</strong>: 4 cores, 16 GB (dedicated)</li>
-     * <li><strong>polarx.mysql.x8.large.c25</strong>: 4 cores, 32 GB (dedicated)</li>
-     * <li><strong>polarx.mysql.x2.xlarge.c25</strong>: 8 cores, 16 GB (dedicated)</li>
-     * <li><strong>polarx.mysql.x4.xlarge.c25</strong>: 8 cores, 32 GB (dedicated)</li>
-     * <li><strong>polarx.mysql.x8.xlarge.c25</strong>: 8 cores, 64 GB (dedicated)</li>
-     * <li><strong>polarx.mysql.x2.2xlarge.c25</strong>: 16 cores, 32 GB (dedicated)</li>
-     * <li><strong>polarx.mysql.x4.2xlarge.c25</strong>: 16 cores, 64 GB (dedicated)</li>
-     * <li><strong>polarx.mysql.x8.2xlarge.c25</strong>: 16 cores, 128 GB (dedicated)</li>
-     * <li><strong>polarx.mysql.x2.4xlarge.c25</strong>: 32 cores, 64 GB (dedicated)</li>
-     * <li><strong>polarx.mysql.x4.4xlarge.c25</strong>: 32 cores, 128 GB (dedicated)</li>
-     * <li><strong>polarx.mysql.x8.4xlarge.c25</strong>: 32 cores, 256 GB (dedicated)</li>
-     * <li><strong>polarx.mysql.x2.8xlarge.c25</strong>: 64 cores, 128 GB (dedicated)</li>
-     * <li><strong>polarx.mysql.x4.8xlarge.c25</strong>: 64 cores, 256 GB (dedicated)</li>
-     * <li><strong>polarx.mysql.x8.8xlarge.c25</strong>: 64 cores, 512 GB (dedicated)</li>
+     * <li><strong>polarx.mysql.n2.medium.c25</strong>: 2 vCPUs, 4 GB (general-purpose)</li>
+     * <li><strong>polarx.mysql.n4.medium.c25</strong>: 2 vCPUs, 8 GB (general-purpose)</li>
+     * <li><strong>polarx.mysql.n8.medium.c25</strong>: 2 vCPUs, 16 GB (general-purpose)</li>
+     * <li><strong>polarx.mysql.n2.large.c25</strong>: 4 vCPUs, 8 GB (general-purpose)</li>
+     * <li><strong>polarx.mysql.n4.large.c25</strong>: 4 vCPUs, 16 GB (general-purpose)</li>
+     * <li><strong>polarx.mysql.n8.large.c25</strong>: 4 vCPUs, 32 GB (general-purpose)</li>
+     * <li><strong>polarx.mysql.n2.xlarge.c25</strong>: 8 vCPUs, 16 GB (general-purpose)</li>
+     * <li><strong>polarx.mysql.n4.xlarge.c25</strong>: 8 vCPUs, 32 GB (general-purpose)</li>
+     * <li><strong>polarx.mysql.n8.xlarge.c25</strong>: 8 vCPUs, 64 GB (general-purpose)</li>
+     * <li><strong>polarx.mysql.x2.medium.c25</strong>: 2 vCPUs, 4 GB (dedicated)</li>
+     * <li><strong>polarx.mysql.x4.medium.c25</strong>: 2 vCPUs, 8 GB (dedicated)</li>
+     * <li><strong>polarx.mysql.x8.medium.c25</strong>: 2 vCPUs, 16 GB (dedicated)</li>
+     * <li><strong>polarx.mysql.x2.large.c25</strong>: 4 vCPUs, 8 GB (dedicated)</li>
+     * <li><strong>polarx.mysql.x4.large.c25</strong>: 4 vCPUs, 16 GB (dedicated)</li>
+     * <li><strong>polarx.mysql.x8.large.c25</strong>: 4 vCPUs, 32 GB (dedicated)</li>
+     * <li><strong>polarx.mysql.x2.xlarge.c25</strong>: 8 vCPUs, 16 GB (dedicated)</li>
+     * <li><strong>polarx.mysql.x4.xlarge.c25</strong>: 8 vCPUs, 32 GB (dedicated)</li>
+     * <li><strong>polarx.mysql.x8.xlarge.c25</strong>: 8 vCPUs, 64 GB (dedicated)</li>
+     * <li><strong>polarx.mysql.x2.2xlarge.c25</strong>: 16 vCPUs, 32 GB (dedicated)</li>
+     * <li><strong>polarx.mysql.x4.2xlarge.c25</strong>: 16 vCPUs, 64 GB (dedicated)</li>
+     * <li><strong>polarx.mysql.x8.2xlarge.c25</strong>: 16 vCPUs, 128 GB (dedicated)</li>
+     * <li><strong>polarx.mysql.x2.4xlarge.c25</strong>: 32 vCPUs, 64 GB (dedicated)</li>
+     * <li><strong>polarx.mysql.x4.4xlarge.c25</strong>: 32 vCPUs, 128 GB (dedicated)</li>
+     * <li><strong>polarx.mysql.x8.4xlarge.c25</strong>: 32 vCPUs, 256 GB (dedicated)</li>
+     * <li><strong>polarx.mysql.x2.8xlarge.c25</strong>: 64 vCPUs, 128 GB (dedicated)</li>
+     * <li><strong>polarx.mysql.x4.8xlarge.c25</strong>: 64 vCPUs, 256 GB (dedicated)</li>
+     * <li><strong>polarx.mysql.x8.8xlarge.c25</strong>: 64 vCPUs, 512 GB (dedicated)</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -151,8 +160,8 @@ public class CreateDBInstanceShrinkRequest extends TeaModel {
     /**
      * <p>The number of nodes in the instance. Valid values:</p>
      * <ul>
-     * <li>Standard Edition: 1</li>
-     * <li>Enterprise Edition: &gt;=2</li>
+     * <li>Standard Edition: 1.</li>
+     * <li>Enterprise Edition: A value greater than or equal to 2.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -180,46 +189,46 @@ public class CreateDBInstanceShrinkRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The storage node specifications. This parameter is required when you create an Enterprise Edition instance and is not required for a Standard Edition instance.</p>
-     * <p>Local disk specifications for Enterprise Edition:</p>
+     * <p>The storage node class. This parameter is required when you create an Enterprise Edition instance and is not required for a Standard Edition instance.</p>
+     * <p>Enterprise Edition local node specifications:</p>
      * <ul>
-     * <li><strong>mysql.n2.medium.25</strong>: 2 cores, 4 GB (general-purpose)</li>
-     * <li><strong>mysql.n4.medium.25</strong>: 2 cores, 8 GB (general-purpose)</li>
-     * <li><strong>mysql.n2.large.25</strong>: 4 cores, 8 GB (general-purpose)</li>
-     * <li><strong>mysql.n4.large.25</strong>: 4 cores, 16 GB (general-purpose)</li>
-     * <li><strong>mysql.n4.xlarge.25</strong>: 8 cores, 32 GB (general-purpose)</li>
-     * <li><strong>mysql.n4.2xlarge.25</strong>: 16 cores, 64 GB (general-purpose)</li>
-     * <li><strong>mysql.x4.large.25</strong>: 4 cores, 16 GB (dedicated)</li>
-     * <li><strong>mysql.x8.large.25</strong>: 4 cores, 32 GB (dedicated)</li>
-     * <li><strong>mysql.x2.xlarge.25</strong>: 8 cores, 16 GB (dedicated)</li>
-     * <li><strong>mysql.x8.xlarge.25</strong>: 8 cores, 64 GB (dedicated)</li>
-     * <li><strong>mysql.x8.2xlarge.25</strong>: 16 cores, 128 GB (dedicated)</li>
-     * <li><strong>mysql.x4.4xlarge.25</strong>: 32 cores, 128 GB (dedicated)</li>
-     * <li><strong>mysql.x8.4xlarge.25</strong>: 32 cores, 256 GB (dedicated)</li>
-     * <li><strong>mysql.st.8xlarge.25</strong>: 60 cores, 470 GB (dedicated)</li>
-     * <li><strong>mysql.st.12xlarge.25</strong>: 90 cores, 720 GB (dedicated)</li>
-     * <li><strong>mysql.x8.45xlarge.25</strong>: 180 cores, 1440 GB (dedicated)</li>
-     * <li><strong>mysql.x8.60xlarge.25</strong>: 240 cores, 1920 GB (dedicated)</li>
+     * <li><strong>mysql.n2.medium.25</strong>: 2 vCPUs, 4 GB (general-purpose)</li>
+     * <li><strong>mysql.n4.medium.25</strong>: 2 vCPUs, 8 GB (general-purpose)</li>
+     * <li><strong>mysql.n2.large.25</strong>: 4 vCPUs, 8 GB (general-purpose)</li>
+     * <li><strong>mysql.n4.large.25</strong>: 4 vCPUs, 16 GB (general-purpose)</li>
+     * <li><strong>mysql.n4.xlarge.25</strong>: 8 vCPUs, 32 GB (general-purpose)</li>
+     * <li><strong>mysql.n4.2xlarge.25</strong>: 16 vCPUs, 64 GB (general-purpose)</li>
+     * <li><strong>mysql.x4.large.25</strong>: 4 vCPUs, 16 GB (dedicated)</li>
+     * <li><strong>mysql.x8.large.25</strong>: 4 vCPUs, 32 GB (dedicated)</li>
+     * <li><strong>mysql.x2.xlarge.25</strong>: 8 vCPUs, 16 GB (dedicated)</li>
+     * <li><strong>mysql.x8.xlarge.25</strong>: 8 vCPUs, 64 GB (dedicated)</li>
+     * <li><strong>mysql.x8.2xlarge.25</strong>: 16 vCPUs, 128 GB (dedicated)</li>
+     * <li><strong>mysql.x4.4xlarge.25</strong>: 32 vCPUs, 128 GB (dedicated)</li>
+     * <li><strong>mysql.x8.4xlarge.25</strong>: 32 vCPUs, 256 GB (dedicated)</li>
+     * <li><strong>mysql.st.8xlarge.25</strong>: 60 vCPUs, 470 GB (dedicated)</li>
+     * <li><strong>mysql.st.12xlarge.25</strong>: 90 vCPUs, 720 GB (dedicated)</li>
+     * <li><strong>mysql.x8.45xlarge.25</strong>: 180 vCPUs, 1440 GB (dedicated)</li>
+     * <li><strong>mysql.x8.60xlarge.25</strong>: 240 vCPUs, 1920 GB (dedicated)</li>
      * </ul>
-     * <p>Cloud disk specifications for Enterprise Edition:</p>
+     * <p>Enterprise Edition cloud node specifications:</p>
      * <ul>
-     * <li><strong>polarx.mysql.n2.medium.c25</strong>: 2 cores, 4 GB (general-purpose)</li>
-     * <li><strong>polarx.mysql.n4.medium.c25</strong>: 2 cores, 8 GB (general-purpose)</li>
-     * <li><strong>polarx.mysql.n2.large.c25</strong>: 4 cores, 8 GB (general-purpose)</li>
-     * <li><strong>polarx.mysql.n4.large.c25</strong>: 4 cores, 16 GB (general-purpose)</li>
-     * <li><strong>polarx.mysql.n4.xlarge.c25</strong>: 8 cores, 32 GB (general-purpose)</li>
-     * <li><strong>polarx.mysql.n4.2xlarge.c25</strong>: 16 cores, 64 GB (general-purpose)</li>
-     * <li><strong>polarx.mysql.x4.large.c25</strong>: 4 cores, 16 GB (dedicated)</li>
-     * <li><strong>polarx.mysql.x8.large.c25</strong>: 4 cores, 32 GB (dedicated)</li>
-     * <li><strong>polarx.mysql.x2.xlarge.c25</strong>: 8 cores, 16 GB (dedicated)</li>
-     * <li><strong>polarx.mysql.x8.xlarge.c25</strong>: 8 cores, 64 GB (dedicated)</li>
-     * <li><strong>polarx.mysql.x8.2xlarge.c25</strong>: 16 cores, 128 GB (dedicated)</li>
-     * <li><strong>polarx.mysql.x4.4xlarge.c25</strong>: 32 cores, 128 GB (dedicated)</li>
-     * <li><strong>polarx.mysql.x8.4xlarge.c25</strong>: 32 cores, 256 GB (dedicated)</li>
-     * <li><strong>polarx.mysql.st.8xlarge.c25</strong>: 60 cores, 470 GB (dedicated)</li>
-     * <li><strong>polarx.mysql.st.12xlarge.c25</strong>: 90 cores, 720 GB (dedicated)</li>
-     * <li><strong>polarx.mysql.x8.45xlarge.c25</strong>: 180 cores, 1440 GB (dedicated)</li>
-     * <li><strong>polarx.mysql.x8.60xlarge.c25</strong>: 240 cores, 1920 GB (dedicated)</li>
+     * <li><strong>polarx.mysql.n2.medium.c25</strong>: 2 vCPUs, 4 GB (general-purpose)</li>
+     * <li><strong>polarx.mysql.n4.medium.c25</strong>: 2 vCPUs, 8 GB (general-purpose)</li>
+     * <li><strong>polarx.mysql.n2.large.c25</strong>: 4 vCPUs, 8 GB (general-purpose)</li>
+     * <li><strong>polarx.mysql.n4.large.c25</strong>: 4 vCPUs, 16 GB (general-purpose)</li>
+     * <li><strong>polarx.mysql.n4.xlarge.c25</strong>: 8 vCPUs, 32 GB (general-purpose)</li>
+     * <li><strong>polarx.mysql.n4.2xlarge.c25</strong>: 16 vCPUs, 64 GB (general-purpose)</li>
+     * <li><strong>polarx.mysql.x4.large.c25</strong>: 4 vCPUs, 16 GB (dedicated)</li>
+     * <li><strong>polarx.mysql.x8.large.c25</strong>: 4 vCPUs, 32 GB (dedicated)</li>
+     * <li><strong>polarx.mysql.x2.xlarge.c25</strong>: 8 vCPUs, 16 GB (dedicated)</li>
+     * <li><strong>polarx.mysql.x8.xlarge.c25</strong>: 8 vCPUs, 64 GB (dedicated)</li>
+     * <li><strong>polarx.mysql.x8.2xlarge.c25</strong>: 16 vCPUs, 128 GB (dedicated)</li>
+     * <li><strong>polarx.mysql.x4.4xlarge.c25</strong>: 32 vCPUs, 128 GB (dedicated)</li>
+     * <li><strong>polarx.mysql.x8.4xlarge.c25</strong>: 32 vCPUs, 256 GB (dedicated)</li>
+     * <li><strong>polarx.mysql.st.8xlarge.c25</strong>: 60 vCPUs, 470 GB (dedicated)</li>
+     * <li><strong>polarx.mysql.st.12xlarge.c25</strong>: 90 vCPUs, 720 GB (dedicated)</li>
+     * <li><strong>polarx.mysql.x8.45xlarge.c25</strong>: 180 vCPUs, 1440 GB (dedicated)</li>
+     * <li><strong>polarx.mysql.x8.60xlarge.c25</strong>: 240 vCPUs, 1920 GB (dedicated)</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -229,7 +238,7 @@ public class CreateDBInstanceShrinkRequest extends TeaModel {
     public String dnClass;
 
     /**
-     * <p>The disk space of the storage node.</p>
+     * <p>The disk space size of the storage node.</p>
      * 
      * <strong>example:</strong>
      * <p>1500</p>
@@ -248,7 +257,7 @@ public class CreateDBInstanceShrinkRequest extends TeaModel {
     public String engineVersion;
 
     /**
-     * <p>The additional parameters.</p>
+     * <p>The extra parameters.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -257,7 +266,7 @@ public class CreateDBInstanceShrinkRequest extends TeaModel {
     public String extraParamsShrink;
 
     /**
-     * <p>Specifies whether the instance to be created is a column store read-only instance.</p>
+     * <p>Specifies whether the created instance is a column store read-only instance.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -268,8 +277,8 @@ public class CreateDBInstanceShrinkRequest extends TeaModel {
     /**
      * <p>Specifies whether the instance is a read-only instance. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: yes</li>
-     * <li><strong>false</strong>: no</li>
+     * <li><strong>true</strong>: The instance is a read-only instance.</li>
+     * <li><strong>false</strong>: The instance is not a read-only instance.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -299,8 +308,8 @@ public class CreateDBInstanceShrinkRequest extends TeaModel {
     /**
      * <p>The billing method of the instance. Valid values:</p>
      * <ul>
-     * <li><strong>PREPAY</strong>: subscription</li>
-     * <li><strong>POSTPAY</strong>: pay-as-you-go</li>
+     * <li><strong>PREPAY</strong>: Subscription.</li>
+     * <li><strong>POSTPAY</strong>: Pay-as-you-go.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -311,7 +320,7 @@ public class CreateDBInstanceShrinkRequest extends TeaModel {
     public String payType;
 
     /**
-     * <p>The billing cycle. Valid values for subscription: Year and Month. Default value for pay-as-you-go: Hour.</p>
+     * <p>The billing cycle. For subscription instances, valid values are Year and Month. For pay-as-you-go instances, the default value is Hour.</p>
      * 
      * <strong>example:</strong>
      * <p>Month</p>
@@ -348,7 +357,7 @@ public class CreateDBInstanceShrinkRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The resource group ID. This parameter can be left empty. Resource groups are not supported.</p>
+     * <p>The resource group ID. This parameter can be left empty and is currently not supported.</p>
      * 
      * <strong>example:</strong>
      * <p>null</p>
@@ -366,10 +375,10 @@ public class CreateDBInstanceShrinkRequest extends TeaModel {
     public String secondaryZone;
 
     /**
-     * <p>The instance edition. Valid values:</p>
+     * <p>The edition of the instance. Valid values:</p>
      * <ul>
-     * <li>enterprise: Enterprise Edition</li>
-     * <li>standard: Standard Edition</li>
+     * <li>enterprise: Enterprise Edition.</li>
+     * <li>standard: Standard Edition.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -379,10 +388,34 @@ public class CreateDBInstanceShrinkRequest extends TeaModel {
     public String series;
 
     /**
+     * <p>The Serverless configuration. This parameter is required when PayType is set to Serverless. Only the Standard Edition with agile DN Serverless is supported. The CN PCU field is not supported. The classCode uses 1 PCU as the resource unit. DnBaselinePcu is configured independently, and the initial resources are calculated by multiplying the unit resources by DnBaselinePcu. The valid range for users is 0.5 to 32 PCUs. The scale-to-zero feature is not available.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;ServerlessMode&quot;:&quot;SENSITIVE&quot;,&quot;DnBaselinePcu&quot;:2,&quot;DnMaxPcu&quot;:4,&quot;RuleTemplateVersion&quot;:&quot;standard-sensitive-v1&quot;,&quot;Rules&quot;:[{&quot;category&quot;:&quot;enlarge&quot;,&quot;rule_num&quot;:1,&quot;window&quot;:3,&quot;silence_period&quot;:10,&quot;metric_expressions&quot;:[{&quot;metric&quot;:&quot;cpu_usage&quot;,&quot;operator&quot;:&quot;&gt;&quot;,&quot;threshold&quot;:80}]}]}</p>
+     */
+    @NameInMap("ServerlessConfiguration")
+    public String serverlessConfigurationShrink;
+
+    /**
+     * <p>The specification category. Valid values: general, exclusive, col_general, and col_exclusive. This parameter is required when SpecificationComplete is set to true.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>general</p>
+     */
+    @NameInMap("SpecCategory")
+    public String specCategory;
+
+    /**
+     * <p>Specifies whether to enable the complete specification selection mode. If this parameter is set to true, the backend uses the SpecCategory and all specification parameters provided by the caller, and no longer performs server-side specification inference.</p>
+     */
+    @NameInMap("SpecificationComplete")
+    public Boolean specificationComplete;
+
+    /**
      * <p>The storage type. Valid values:</p>
      * <ul>
-     * <li>custom_local_ssd: local disk</li>
-     * <li>cloud_auto: cloud disk</li>
+     * <li>custom_local_ssd: Local disk.</li>
+     * <li>cloud_auto: Cloud disk.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -392,7 +425,7 @@ public class CreateDBInstanceShrinkRequest extends TeaModel {
     public String storageType;
 
     /**
-     * <p>The third active zone in a Three-zone deployment.</p>
+     * <p>The tertiary active zone in a Three-zone deployment.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-shenzhen-e</p>
@@ -415,7 +448,7 @@ public class CreateDBInstanceShrinkRequest extends TeaModel {
     public String topologyType;
 
     /**
-     * <p>The subscription duration. This parameter is valid when the billing method is subscription.</p>
+     * <p>The subscription duration when the billing method is subscription. You can specify a duration in months or years.</p>
      * <blockquote>
      * <p>If Period is set to Year, valid values are 1, 2, and 3.</p>
      * </blockquote>
@@ -488,6 +521,14 @@ public class CreateDBInstanceShrinkRequest extends TeaModel {
     }
     public String getCnClass() {
         return this.cnClass;
+    }
+
+    public CreateDBInstanceShrinkRequest setCpuType(String cpuType) {
+        this.cpuType = cpuType;
+        return this;
+    }
+    public String getCpuType() {
+        return this.cpuType;
     }
 
     public CreateDBInstanceShrinkRequest setDBNodeClass(String DBNodeClass) {
@@ -648,6 +689,30 @@ public class CreateDBInstanceShrinkRequest extends TeaModel {
     }
     public String getSeries() {
         return this.series;
+    }
+
+    public CreateDBInstanceShrinkRequest setServerlessConfigurationShrink(String serverlessConfigurationShrink) {
+        this.serverlessConfigurationShrink = serverlessConfigurationShrink;
+        return this;
+    }
+    public String getServerlessConfigurationShrink() {
+        return this.serverlessConfigurationShrink;
+    }
+
+    public CreateDBInstanceShrinkRequest setSpecCategory(String specCategory) {
+        this.specCategory = specCategory;
+        return this;
+    }
+    public String getSpecCategory() {
+        return this.specCategory;
+    }
+
+    public CreateDBInstanceShrinkRequest setSpecificationComplete(Boolean specificationComplete) {
+        this.specificationComplete = specificationComplete;
+        return this;
+    }
+    public Boolean getSpecificationComplete() {
+        return this.specificationComplete;
     }
 
     public CreateDBInstanceShrinkRequest setStorageType(String storageType) {

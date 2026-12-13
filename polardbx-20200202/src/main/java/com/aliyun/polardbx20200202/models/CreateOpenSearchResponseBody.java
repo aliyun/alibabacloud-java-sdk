@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateOpenSearchResponseBody extends TeaModel {
     /**
-     * <p>The details of the access denial.</p>
+     * <p>The details of the access denied error.</p>
      */
     @NameInMap("AccessDeniedDetail")
     public CreateOpenSearchResponseBodyAccessDeniedDetail accessDeniedDetail;
@@ -65,7 +65,7 @@ public class CreateOpenSearchResponseBody extends TeaModel {
         public String authAction;
 
         /**
-         * <p>The name of the authenticated principal.</p>
+         * <p>The display name of the authenticated principal.</p>
          * 
          * <strong>example:</strong>
          * <p>Sample RAM user</p>
@@ -74,7 +74,7 @@ public class CreateOpenSearchResponseBody extends TeaModel {
         public String authPrincipalDisplayName;
 
         /**
-         * <p>The ID of the Alibaba Cloud account to which the authenticated principal belongs.</p>
+         * <p>The ID of the Alibaba Cloud account that owns the authenticated principal.</p>
          * 
          * <strong>example:</strong>
          * <p>111</p>
@@ -83,7 +83,7 @@ public class CreateOpenSearchResponseBody extends TeaModel {
         public String authPrincipalOwnerId;
 
         /**
-         * <p>The type of the authenticated principal.</p>
+         * <p>The description is as above.</p>
          * 
          * <strong>example:</strong>
          * <p>222</p>

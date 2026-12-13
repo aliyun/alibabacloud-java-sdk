@@ -42,7 +42,7 @@ public class DescribeDBInstanceTopologyResponseBody extends TeaModel {
 
     public static class DescribeDBInstanceTopologyResponseBodyDataLogicInstanceTopologyHistoryItems extends TeaModel {
         /**
-         * <p>Indicates whether the node is enabled. In the compute layer, only nodes in the primary zone are enabled. After a primary/secondary switchover is performed on the instance, the secondary node in the compute layer is switched to the primary node. All nodes in the storage layer are enabled.</p>
+         * <p>Specifies whether the node is enabled. In the compute layer, only nodes in the primary zone are enabled. After a primary/secondary switchover is performed on the instance, the secondary node in the compute layer becomes the primary node. All nodes in the storage layer are enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -51,7 +51,7 @@ public class DescribeDBInstanceTopologyResponseBody extends TeaModel {
         public Boolean activated;
 
         /**
-         * <p>The zone to which the node belongs. If the node is an ApsaraDB RDS node, the zones of multiple child nodes are separated by semicolons.</p>
+         * <p>The zone to which the node belongs. If the node is an ApsaraDB RDS node, the zones of multiple child nodes are separated by semicolons (;).</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou-a</p>
@@ -60,7 +60,7 @@ public class DescribeDBInstanceTopologyResponseBody extends TeaModel {
         public String azone;
 
         /**
-         * <p>The node type. Valid values:</p>
+         * <p>The node attribute. Valid values:</p>
          * <ul>
          * <li><strong>polarx_cn</strong>: Compute node.</li>
          * <li><strong>polarx_store</strong>: Data node.</li>
@@ -101,7 +101,7 @@ public class DescribeDBInstanceTopologyResponseBody extends TeaModel {
         public String phyInstanceName;
 
         /**
-         * <p>The region to which the node belongs. If the node is an ApsaraDB RDS node, the regions of multiple child nodes are separated by semicolons.</p>
+         * <p>The region to which the node belongs. If the node is an ApsaraDB RDS node, the regions of multiple child nodes are separated by semicolons (;).</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -251,7 +251,7 @@ public class DescribeDBInstanceTopologyResponseBody extends TeaModel {
         public String connectionString;
 
         /**
-         * <p>The internal connection type. The value is fixed to 1, which indicates the classic network.</p>
+         * <p>The internal connection type. A fixed value of 1 indicates the classic network.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -301,7 +301,7 @@ public class DescribeDBInstanceTopologyResponseBody extends TeaModel {
 
     public static class DescribeDBInstanceTopologyResponseBodyDataLogicInstanceTopologyItems extends TeaModel {
         /**
-         * <p>Indicates whether the node is enabled. In the compute layer, only nodes in the primary zone are enabled. After a primary/secondary switchover is performed on the instance, the secondary node in the compute layer is switched to the primary node. All nodes in the storage layer are enabled.</p>
+         * <p>Specifies whether the node is enabled. In the compute layer, only nodes in the primary zone are enabled. After a primary/secondary switchover is performed on the instance, the secondary node in the compute layer becomes the primary node. All nodes in the storage layer are enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -310,7 +310,7 @@ public class DescribeDBInstanceTopologyResponseBody extends TeaModel {
         public Boolean activated;
 
         /**
-         * <p>The zone to which the node belongs. If the node is an ApsaraDB RDS node, the zones of multiple child nodes are separated by semicolons.</p>
+         * <p>The zone to which the node belongs. If the node is an ApsaraDB RDS node, the zones of multiple child nodes are separated by semicolons (;).</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou-a</p>
@@ -325,7 +325,7 @@ public class DescribeDBInstanceTopologyResponseBody extends TeaModel {
         public java.util.List<DescribeDBInstanceTopologyResponseBodyDataLogicInstanceTopologyItemsAzoneRoleList> azoneRoleList;
 
         /**
-         * <p>The node type. Valid values:</p>
+         * <p>The node attribute. Valid values:</p>
          * <ul>
          * <li><strong>polarx_cn</strong>: Compute node.</li>
          * <li><strong>polarx_store</strong>: Data node.</li>
@@ -348,7 +348,7 @@ public class DescribeDBInstanceTopologyResponseBody extends TeaModel {
          * <p>The connection type.</p>
          * 
          * <strong>example:</strong>
-         * <p>Not displayed</p>
+         * <p>0</p>
          */
         @NameInMap("DBInstanceConnType")
         public Integer DBInstanceConnType;
@@ -417,7 +417,7 @@ public class DescribeDBInstanceTopologyResponseBody extends TeaModel {
         public Long diskSize;
 
         /**
-         * <p>The database engine version. Valid values:</p>
+         * <p>The DPI engine version. Valid values:</p>
          * <ul>
          * <li><strong>mysql</strong></li>
          * <li><strong>polarx_cdc</strong></li>
@@ -431,7 +431,7 @@ public class DescribeDBInstanceTopologyResponseBody extends TeaModel {
         public String engine;
 
         /**
-         * <p>The database engine version. Default value: 2.0.</p>
+         * <p>The DPI engine version. Default value: 2.0.</p>
          * 
          * <strong>example:</strong>
          * <p>5.7</p>
@@ -449,7 +449,7 @@ public class DescribeDBInstanceTopologyResponseBody extends TeaModel {
         public String instanceClusterName;
 
         /**
-         * <p>Indicates whether the node is locked. Valid values:</p>
+         * <p>Specifies whether the node is locked. Valid values:</p>
          * <ul>
          * <li><strong>0</strong>: Unlocked.</li>
          * <li><strong>1</strong>: Locked.</li>
@@ -547,7 +547,7 @@ public class DescribeDBInstanceTopologyResponseBody extends TeaModel {
         public String readType;
 
         /**
-         * <p>The region to which the node belongs. If the node is an ApsaraDB RDS node, the regions of multiple child nodes are separated by semicolons.</p>
+         * <p>The region to which the node belongs. If the node is an ApsaraDB RDS node, the regions of multiple child nodes are separated by semicolons (;).</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -934,7 +934,7 @@ public class DescribeDBInstanceTopologyResponseBody extends TeaModel {
         public String engine;
 
         /**
-         * <p>The database engine version. Default value: 2.0.</p>
+         * <p>The DPI engine version. Default value: 2.0.</p>
          * 
          * <strong>example:</strong>
          * <p>2.0</p>

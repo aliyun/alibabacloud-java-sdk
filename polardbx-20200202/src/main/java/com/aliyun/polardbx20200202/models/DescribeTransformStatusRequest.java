@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeTransformStatusRequest extends TeaModel {
     /**
-     * <p>The instance name.</p>
+     * <p>The name of the instance.</p>
      * 
      * <strong>example:</strong>
      * <p>pxc-xxx</p>
@@ -14,7 +14,7 @@ public class DescribeTransformStatusRequest extends TeaModel {
     public String DBInstanceName;
 
     /**
-     * <p>The validation report.</p>
+     * <p>The check report.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

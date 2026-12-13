@@ -5,7 +5,16 @@ import com.aliyun.tea.*;
 
 public class RestoreDBInstanceResponseBody extends TeaModel {
     /**
-     * <p>The instance name.</p>
+     * <p>The version number of the serverless configuration. The version number increments after the configuration is changed.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1</p>
+     */
+    @NameInMap("ConfigVersion")
+    public Long configVersion;
+
+    /**
+     * <p>The name of the instance.</p>
      * 
      * <strong>example:</strong>
      * <p>pxc-*********</p>
@@ -31,9 +40,26 @@ public class RestoreDBInstanceResponseBody extends TeaModel {
     @NameInMap("RequestId")
     public String requestId;
 
+    /**
+     * <p>The current status of the serverless operation or configuration.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>ACTIVE</p>
+     */
+    @NameInMap("Status")
+    public String status;
+
     public static RestoreDBInstanceResponseBody build(java.util.Map<String, ?> map) throws Exception {
         RestoreDBInstanceResponseBody self = new RestoreDBInstanceResponseBody();
         return TeaModel.build(map, self);
+    }
+
+    public RestoreDBInstanceResponseBody setConfigVersion(Long configVersion) {
+        this.configVersion = configVersion;
+        return this;
+    }
+    public Long getConfigVersion() {
+        return this.configVersion;
     }
 
     public RestoreDBInstanceResponseBody setDBInstanceName(String DBInstanceName) {
@@ -58,6 +84,14 @@ public class RestoreDBInstanceResponseBody extends TeaModel {
     }
     public String getRequestId() {
         return this.requestId;
+    }
+
+    public RestoreDBInstanceResponseBody setStatus(String status) {
+        this.status = status;
+        return this;
+    }
+    public String getStatus() {
+        return this.status;
     }
 
 }

@@ -11,7 +11,7 @@ public class DescribeArchiveTableListResponseBody extends TeaModel {
     public DescribeArchiveTableListResponseBodyData data;
 
     /**
-     * <p>requestId</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>1A6D328C-84B8-40DC-BF49-6C73984D7494</p>
@@ -51,7 +51,10 @@ public class DescribeArchiveTableListResponseBody extends TeaModel {
         public String archiveStatus;
 
         /**
-         * <p>The time when the table was created.</p>
+         * <p>The time when the table was created. The value is a UNIX timestamp in milliseconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1796054400000</p>
          */
         @NameInMap("CreatedDate")
         public Long createdDate;
@@ -66,13 +69,16 @@ public class DescribeArchiveTableListResponseBody extends TeaModel {
         public Integer fileCount;
 
         /**
-         * <p>The time of the last successful archiving.</p>
+         * <p>The time of the last successful archiving. The value is a UNIX timestamp in milliseconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1796140800000</p>
          */
         @NameInMap("LastSuccessArchiveTime")
         public Long lastSuccessArchiveTime;
 
         /**
-         * <p>The name of the database.</p>
+         * <p>The database name.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -81,7 +87,7 @@ public class DescribeArchiveTableListResponseBody extends TeaModel {
         public String schemaName;
 
         /**
-         * <p>The amount of storage space used.</p>
+         * <p>The amount of space used.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -90,7 +96,7 @@ public class DescribeArchiveTableListResponseBody extends TeaModel {
         public Double spaceSize;
 
         /**
-         * <p>The name of the table.</p>
+         * <p>The table name.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -163,7 +169,7 @@ public class DescribeArchiveTableListResponseBody extends TeaModel {
 
     public static class DescribeArchiveTableListResponseBodyData extends TeaModel {
         /**
-         * <p>The page number.</p>
+         * <p>The page index.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -172,7 +178,7 @@ public class DescribeArchiveTableListResponseBody extends TeaModel {
         public Long pageIndex;
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The page size.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -181,7 +187,7 @@ public class DescribeArchiveTableListResponseBody extends TeaModel {
         public Long pageSize;
 
         /**
-         * <p>The number of tables whose archiving is paused.</p>
+         * <p>The number of tables in the paused state.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -190,7 +196,7 @@ public class DescribeArchiveTableListResponseBody extends TeaModel {
         public Integer pausedCount;
 
         /**
-         * <p>The number of tables currently being archived.</p>
+         * <p>The number of tables that are being archived.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -223,7 +229,7 @@ public class DescribeArchiveTableListResponseBody extends TeaModel {
         public Integer tobeArchivedConut;
 
         /**
-         * <p>The total number of entries.</p>
+         * <p>The total count.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>

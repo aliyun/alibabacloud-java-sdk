@@ -7,8 +7,8 @@ public class CreateOpenSearchRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable auto-renewal. Default value: true. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: Yes.</li>
-     * <li><strong>false</strong>: No.</li>
+     * <li><strong>true</strong>: yes</li>
+     * <li><strong>false</strong>: no</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,7 +18,7 @@ public class CreateOpenSearchRequest extends TeaModel {
     public Boolean autoRenew;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. Keep the value unique for each request.</p>
+     * <p>The client token used to ensure the idempotence of the request. Keep the token unique for each creation request.</p>
      * 
      * <strong>example:</strong>
      * <p>FEA5DC20-6D8A-5979-97AA-FC57546ADC20</p>
@@ -36,35 +36,110 @@ public class CreateOpenSearchRequest extends TeaModel {
     public String DBInstanceDescription;
 
     /**
-     * <p>The node specification code of the PolarDB-X Search data node. Available specifications vary by region and sales configuration. Use a PolarDB-X Search node specification code that is available for purchase in the current region.</p>
+     * <p>The specification code of a single data node for PolarDBX Search. The specifications and the corresponding CPU and memory are as follows:</p>
+     * <table>
+     * <thead>
+     * <tr>
+     * <th>Specification code</th>
+     * <th>CPU (cores)</th>
+     * <th>Memory (GiB)</th>
+     * </tr>
+     * </thead>
+     * <tbody><tr>
+     * <td>polarx.search.x4.xlarge</td>
+     * <td>4</td>
+     * <td>16</td>
+     * </tr>
+     * <tr>
+     * <td>polarx.search.x8.xlarge</td>
+     * <td>4</td>
+     * <td>32</td>
+     * </tr>
+     * <tr>
+     * <td>polarx.search.x2.2xlarge</td>
+     * <td>8</td>
+     * <td>16</td>
+     * </tr>
+     * <tr>
+     * <td>polarx.search.x4.4xlarge</td>
+     * <td>8</td>
+     * <td>32</td>
+     * </tr>
+     * <tr>
+     * <td>polarx.search.x8.2xlarge</td>
+     * <td>8</td>
+     * <td>64</td>
+     * </tr>
+     * <tr>
+     * <td>polarx.search.x2.8xlarge</td>
+     * <td>16</td>
+     * <td>32</td>
+     * </tr>
+     * <tr>
+     * <td>polarx.search.x4.8xlarge</td>
+     * <td>16</td>
+     * <td>64</td>
+     * </tr>
+     * <tr>
+     * <td>polarx.search.x8.4xlarge</td>
+     * <td>16</td>
+     * <td>128</td>
+     * </tr>
+     * <tr>
+     * <td>polarx.search.x2.16xlarge</td>
+     * <td>32</td>
+     * <td>64</td>
+     * </tr>
+     * <tr>
+     * <td>polarx.search.x4.16xlarge</td>
+     * <td>32</td>
+     * <td>128</td>
+     * </tr>
+     * <tr>
+     * <td>polarx.search.x8.8xlarge</td>
+     * <td>32</td>
+     * <td>256</td>
+     * </tr>
+     * <tr>
+     * <td>polarx.search.x2.32xlarge</td>
+     * <td>64</td>
+     * <td>128</td>
+     * </tr>
+     * <tr>
+     * <td>polarx.search.x4.32xlarge</td>
+     * <td>64</td>
+     * <td>256</td>
+     * </tr>
+     * </tbody></table>
+     * <p>Use the specifications available in the target region. The actual available specifications are subject to the sales configuration of the region.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>opensearch.sn2ne.large.1</p>
+     * <p>polarx.search.x4.xlarge</p>
      */
     @NameInMap("DBNodeClass")
     public String DBNodeClass;
 
     /**
-     * <p>The PolarDB-X Search engine version. The value is fixed to 3.0. If you do not specify this parameter, 3.0 is used.</p>
+     * <p>The engine version. This is a compatibility parameter and can be left empty. By default, the latest 3.7 version is created.</p>
      * 
      * <strong>example:</strong>
-     * <p>3.0</p>
+     * <p>3.7</p>
      */
     @NameInMap("EngineVersion")
     public String engineVersion;
 
     /**
-     * <p>A compatible parameter. This parameter does not take effect. Specify the node specification of the PolarDB-X Search data node by using DBNodeClass.</p>
+     * <p>The instance specification. This is a compatible parameter and currently does not take effect. Specify the node specifications for PolarDBX Search by using DBNodeClass.</p>
      * 
      * <strong>example:</strong>
-     * <p>opensearch.sn2ne.large.1</p>
+     * <p>polarx.search.x4.xlarge</p>
      */
     @NameInMap("InstanceSpec")
     public String instanceSpec;
 
     /**
-     * <p>The number of PolarDB-X Search data nodes. The value must be a positive integer and an integer multiple of the number of selected zones.</p>
+     * <p>The number of data nodes for PolarDBX Search. The value must be a positive integer and an integer multiple of the number of selected zones.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -76,8 +151,8 @@ public class CreateOpenSearchRequest extends TeaModel {
     /**
      * <p>The billing method of the instance. Valid values:</p>
      * <ul>
-     * <li><strong>PREPAY</strong>: Subscription.</li>
-     * <li><strong>POSTPAY</strong>: Pay-as-you-go.</li>
+     * <li><strong>PREPAY</strong>: subscription</li>
+     * <li><strong>POSTPAY</strong>: pay-as-you-go</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -97,7 +172,7 @@ public class CreateOpenSearchRequest extends TeaModel {
     public String period;
 
     /**
-     * <p>The region ID of the instance.</p>
+     * <p>The region ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -107,7 +182,7 @@ public class CreateOpenSearchRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The resource group ID. This parameter can be left empty. Resource groups are not currently supported.</p>
+     * <p>The resource group ID. This parameter can be left empty and is not supported.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-xxxxx</p>
@@ -116,7 +191,7 @@ public class CreateOpenSearchRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The storage space per node. Unit: GB. The value must be a positive integer.</p>
+     * <p>The storage space per node, in GB. The value must be a positive integer.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -136,7 +211,7 @@ public class CreateOpenSearchRequest extends TeaModel {
     /**
      * <p>The topology type. Valid values:</p>
      * <ul>
-     * <li><strong>1azone</strong>: Single zone.</li>
+     * <li><strong>1azone</strong>: single active zone.</li>
      * <li><strong>3azones</strong>: Three-zone deployment.</li>
      * </ul>
      * 
@@ -147,9 +222,9 @@ public class CreateOpenSearchRequest extends TeaModel {
     public String topologyType;
 
     /**
-     * <p>Specifies the subscription duration in months or years.</p>
+     * <p>The subscription duration. This parameter is valid only for subscription instances. You can specify a duration in months or years.</p>
      * <blockquote>
-     * <p>If Period is set to Year, valid values for this parameter are 1, 2, and 3.</p>
+     * <p>If Period is set to Year, valid values are 1, 2, and 3.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -179,7 +254,7 @@ public class CreateOpenSearchRequest extends TeaModel {
     public String vSwitchId;
 
     /**
-     * <p>The secondary zone. This parameter is required when TopologyType is set to 3azones, and it cannot be the same as other zones.</p>
+     * <p>The secondary zone. This parameter is required when TopologyType is set to 3azones, and the value must be different from other zones.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou-i</p>
@@ -188,7 +263,7 @@ public class CreateOpenSearchRequest extends TeaModel {
     public String zone2;
 
     /**
-     * <p>The third zone. This parameter is required when TopologyType is set to 3azones, and it cannot be the same as other zones.</p>
+     * <p>The third active zone. This parameter is required for a Three-zone deployment when TopologyType is set to 3azones, and the value must be different from other active zones.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou-j</p>
@@ -197,7 +272,7 @@ public class CreateOpenSearchRequest extends TeaModel {
     public String zone3;
 
     /**
-     * <p>The zone ID of the instance.</p>
+     * <p>The zone ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

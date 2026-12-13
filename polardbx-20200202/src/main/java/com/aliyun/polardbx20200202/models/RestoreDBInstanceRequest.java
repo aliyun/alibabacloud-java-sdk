@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class RestoreDBInstanceRequest extends TeaModel {
     /**
-     * <p>Specifies whether to enable auto-renewal. Default value: true.</p>
+     * <p>Specifies whether to enable auto-renewal. Default value: true. Valid values:</p>
      * <ul>
-     * <li>true: Enabled.</li>
-     * <li>false: Disabled.</li>
+     * <li>true: Enables auto-renewal.</li>
+     * <li>false: Disables auto-renewal.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,7 +18,7 @@ public class RestoreDBInstanceRequest extends TeaModel {
     public Boolean autoRenew;
 
     /**
-     * <p>The backup set ID.</p>
+     * <p>The ID of the backup set.</p>
      * 
      * <strong>example:</strong>
      * <p>111</p>
@@ -46,7 +46,7 @@ public class RestoreDBInstanceRequest extends TeaModel {
     public String CNNodeCount;
 
     /**
-     * <p>The client token used to ensure the idempotence of the request. Use a different value for each request.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. Make sure that the value is unique for each creation request.</p>
      * 
      * <strong>example:</strong>
      * <p>xxxxxx-xxx</p>
@@ -67,17 +67,17 @@ public class RestoreDBInstanceRequest extends TeaModel {
     /**
      * <p>The compute node specifications. Valid values:</p>
      * <ul>
-     * <li>polarx.x4.medium.2e: 2 cores, 8 GB</li>
-     * <li>polarx.x4.large.2e: 4 cores, 16 GB</li>
-     * <li>polarx.x8.large.2e: 4 cores, 32 GB</li>
-     * <li>polarx.x4.xlarge.2e: 8 cores, 32 GB</li>
-     * <li>polarx.x8.xlarge.2e: 8 cores, 64 GB</li>
-     * <li>polarx.x4.2xlarge.2e: 16 cores, 64 GB</li>
-     * <li>polarx.x8.2xlarge.2e: 16 cores, 128 GB</li>
-     * <li>polarx.x4.4xlarge.2e: 32 cores, 128 GB</li>
-     * <li>polarx.x8.4xlarge.2e: 32 cores, 256 GB</li>
-     * <li>polarx.st.8xlarge.2e: 60 cores, 470 GB</li>
-     * <li>polarx.st.12xlarge.2e: 90 cores, 720 GB</li>
+     * <li>polarx.x4.medium.2e: 2 cores and 8 GB memory.</li>
+     * <li>polarx.x4.large.2e: 4 cores and 16 GB memory.</li>
+     * <li>polarx.x8.large.2e: 4 cores and 32 GB memory.</li>
+     * <li>polarx.x4.xlarge.2e: 8 cores and 32 GB memory.</li>
+     * <li>polarx.x8.xlarge.2e: 8 cores and 64 GB memory.</li>
+     * <li>polarx.x4.2xlarge.2e: 16 cores and 64 GB memory.</li>
+     * <li>polarx.x8.2xlarge.2e: 16 cores and 128 GB memory.</li>
+     * <li>polarx.x4.4xlarge.2e: 32 cores and 128 GB memory.</li>
+     * <li>polarx.x8.4xlarge.2e: 32 cores and 256 GB memory.</li>
+     * <li>polarx.st.8xlarge.2e: 60 cores and 470 GB memory.</li>
+     * <li>polarx.st.12xlarge.2e: 90 cores and 720 GB memory.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -89,17 +89,17 @@ public class RestoreDBInstanceRequest extends TeaModel {
     /**
      * <p>The node specifications. Valid values:</p>
      * <ul>
-     * <li>polarx.x4.medium.2e: 2 cores, 8 GB</li>
-     * <li>polarx.x4.large.2e: 4 cores, 16 GB</li>
-     * <li>polarx.x8.large.2e: 4 cores, 32 GB</li>
-     * <li>polarx.x4.xlarge.2e: 8 cores, 32 GB</li>
-     * <li>polarx.x8.xlarge.2e: 8 cores, 64 GB</li>
-     * <li>polarx.x4.2xlarge.2e: 16 cores, 64 GB</li>
-     * <li>polarx.x8.2xlarge.2e: 16 cores, 128 GB</li>
-     * <li>polarx.x4.4xlarge.2e: 32 cores, 128 GB</li>
-     * <li>polarx.x8.4xlarge.2e: 32 cores, 256 GB</li>
-     * <li>polarx.st.8xlarge.2e: 60 cores, 470 GB</li>
-     * <li>polarx.st.12xlarge.2e: 90 cores, 720 GB</li>
+     * <li>polarx.x4.medium.2e: 2 cores and 8 GB memory.</li>
+     * <li>polarx.x4.large.2e: 4 cores and 16 GB memory.</li>
+     * <li>polarx.x8.large.2e: 4 cores and 32 GB memory.</li>
+     * <li>polarx.x4.xlarge.2e: 8 cores and 32 GB memory.</li>
+     * <li>polarx.x8.xlarge.2e: 8 cores and 64 GB memory.</li>
+     * <li>polarx.x4.2xlarge.2e: 16 cores and 64 GB memory.</li>
+     * <li>polarx.x8.2xlarge.2e: 16 cores and 128 GB memory.</li>
+     * <li>polarx.x4.4xlarge.2e: 32 cores and 128 GB memory.</li>
+     * <li>polarx.x8.4xlarge.2e: 32 cores and 256 GB memory.</li>
+     * <li>polarx.st.8xlarge.2e: 60 cores and 470 GB memory.</li>
+     * <li>polarx.st.12xlarge.2e: 90 cores and 720 GB memory.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -109,7 +109,7 @@ public class RestoreDBInstanceRequest extends TeaModel {
     public String DBNodeClass;
 
     /**
-     * <p>The number of instance nodes. The minimum value is 2.</p>
+     * <p>The number of nodes in the instance. The minimum value is 2.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -129,17 +129,17 @@ public class RestoreDBInstanceRequest extends TeaModel {
     /**
      * <p>The storage node specifications. Valid values:</p>
      * <ul>
-     * <li>mysql.n4.medium.25: 2 cores, 8 GB</li>
-     * <li>mysql.n4.large.25: 4 cores, 16 GB</li>
-     * <li>mysql.x8.large.25: 4 cores, 32 GB</li>
-     * <li>mysql.n4.xlarge.25: 8 cores, 32 GB</li>
-     * <li>mysql.x8.xlarge.25: 8 cores, 64 GB</li>
-     * <li>mysql.n4.2xlarge.25: 16 cores, 64 GB</li>
-     * <li>mysql.x8.2xlarge.25: 16 cores, 128 GB</li>
-     * <li>mysql.x4.4xlarge.25: 32 cores, 128 GB</li>
-     * <li>mysql.x8.4xlarge.25: 32 cores, 256 GB</li>
-     * <li>mysql.st.8xlarge.25: 60 cores, 470 GB</li>
-     * <li>mysql.st.12xlarge.25: 90 cores, 720 GB</li>
+     * <li>mysql.n4.medium.25: 2 cores and 8 GB memory.</li>
+     * <li>mysql.n4.large.25: 4 cores and 16 GB memory.</li>
+     * <li>mysql.x8.large.25: 4 cores and 32 GB memory.</li>
+     * <li>mysql.n4.xlarge.25: 8 cores and 32 GB memory.</li>
+     * <li>mysql.x8.xlarge.25: 8 cores and 64 GB memory.</li>
+     * <li>mysql.n4.2xlarge.25: 16 cores and 64 GB memory.</li>
+     * <li>mysql.x8.2xlarge.25: 16 cores and 128 GB memory.</li>
+     * <li>mysql.x4.4xlarge.25: 32 cores and 128 GB memory.</li>
+     * <li>mysql.x8.4xlarge.25: 32 cores and 256 GB memory.</li>
+     * <li>mysql.st.8xlarge.25: 60 cores and 470 GB memory.</li>
+     * <li>mysql.st.12xlarge.25: 90 cores and 720 GB memory.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -177,10 +177,10 @@ public class RestoreDBInstanceRequest extends TeaModel {
     public String networkType;
 
     /**
-     * <p>The billing method of the instance.</p>
+     * <p>The billing method of the instance. Valid values:</p>
      * <ul>
-     * <li>PREPAY: subscription</li>
-     * <li>POSTPAY: pay-as-you-go</li>
+     * <li>PREPAY: subscription.</li>
+     * <li>POSTPAY: pay-as-you-go.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -191,7 +191,7 @@ public class RestoreDBInstanceRequest extends TeaModel {
     public String payType;
 
     /**
-     * <p>The billing cycle. Valid values for subscription: Year and Month. Default value for pay-as-you-go: Hour.</p>
+     * <p>The billing cycle. For subscription instances, valid values are Year and Month. For pay-as-you-go instances, the default value is Hour.</p>
      * 
      * <strong>example:</strong>
      * <p>Month</p>
@@ -229,7 +229,7 @@ public class RestoreDBInstanceRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The resource group ID. This parameter can be left empty. This parameter is not supported.</p>
+     * <p>The resource group ID. This parameter can be left empty. Resource groups are not supported.</p>
      * 
      * <strong>example:</strong>
      * <p>null</p>
@@ -238,7 +238,7 @@ public class RestoreDBInstanceRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The point in time to which you want to restore the instance. Specify the time in the yyyy-MM-ddTHH:mm:ssZ format (UTC).</p>
+     * <p>The point in time to which you want to restore the instance. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2024-10-14T00:00:00Z</p>
@@ -256,7 +256,7 @@ public class RestoreDBInstanceRequest extends TeaModel {
     public String secondaryZone;
 
     /**
-     * <p>The instance series. Valid values:</p>
+     * <p>The edition of the instance. Valid values:</p>
      * <ul>
      * <li>enterprise: Enterprise Edition.</li>
      * <li>standard: Standard Edition.</li>
@@ -267,6 +267,15 @@ public class RestoreDBInstanceRequest extends TeaModel {
      */
     @NameInMap("Series")
     public String series;
+
+    /**
+     * <p>The serverless configuration used when TargetMode or PayType is set to Serverless. The backend verifies the completeness of the configuration.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;ServerlessMode&quot;:&quot;SENSITIVE&quot;,&quot;DnBaselinePcu&quot;:2,&quot;DnMaxPcu&quot;:4,&quot;RuleTemplateVersion&quot;:&quot;standard-sensitive-v1&quot;,&quot;Rules&quot;:[{&quot;category&quot;:&quot;enlarge&quot;,&quot;rule_num&quot;:1,&quot;window&quot;:3,&quot;silence_period&quot;:10,&quot;metric_expressions&quot;:[{&quot;metric&quot;:&quot;cpu_usage&quot;,&quot;operator&quot;:&quot;&gt;&quot;,&quot;threshold&quot;:80}]}]}</p>
+     */
+    @NameInMap("ServerlessConfiguration")
+    public String serverlessConfiguration;
 
     /**
      * <p>The region where the source instance resides.</p>
@@ -288,7 +297,20 @@ public class RestoreDBInstanceRequest extends TeaModel {
     public String storageType;
 
     /**
-     * <p>The zone for Three-zone deployment.</p>
+     * <p>The mode to recover the target instance. Valid values:</p>
+     * <ul>
+     * <li>SERVERLESS: serverless mode.</li>
+     * <li>FIXED: defined specifications.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>SERVERLESS</p>
+     */
+    @NameInMap("TargetMode")
+    public String targetMode;
+
+    /**
+     * <p>The active tertiary zone in a Three-zone deployment.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-shenzhen-e</p>
@@ -299,8 +321,8 @@ public class RestoreDBInstanceRequest extends TeaModel {
     /**
      * <p>The topology type. Valid values:</p>
      * <ul>
-     * <li>3azones: three-zone deployment.</li>
-     * <li>1azone: single-zone deployment.</li>
+     * <li>3azones: Three-zone deployment.</li>
+     * <li>1azone: Single-zone deployment.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -311,9 +333,9 @@ public class RestoreDBInstanceRequest extends TeaModel {
     public String topologyType;
 
     /**
-     * <p>The subscription duration. Specify the number of months or years.</p>
+     * <p>The subscription duration. You can specify the duration in months or years.</p>
      * <blockquote>
-     * <p>If Period is set to Year, valid values of this parameter are 1, 2, and 3.</p>
+     * <p>If Period is set to Year, valid values are 1, 2, and 3.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -323,7 +345,7 @@ public class RestoreDBInstanceRequest extends TeaModel {
     public Integer usedTime;
 
     /**
-     * <p>VPC ID。</p>
+     * <p>The VPC ID.</p>
      * 
      * <strong>example:</strong>
      * <p>vpc-*****</p>
@@ -538,6 +560,14 @@ public class RestoreDBInstanceRequest extends TeaModel {
         return this.series;
     }
 
+    public RestoreDBInstanceRequest setServerlessConfiguration(String serverlessConfiguration) {
+        this.serverlessConfiguration = serverlessConfiguration;
+        return this;
+    }
+    public String getServerlessConfiguration() {
+        return this.serverlessConfiguration;
+    }
+
     public RestoreDBInstanceRequest setSourceInstanceRegion(String sourceInstanceRegion) {
         this.sourceInstanceRegion = sourceInstanceRegion;
         return this;
@@ -552,6 +582,14 @@ public class RestoreDBInstanceRequest extends TeaModel {
     }
     public String getStorageType() {
         return this.storageType;
+    }
+
+    public RestoreDBInstanceRequest setTargetMode(String targetMode) {
+        this.targetMode = targetMode;
+        return this;
+    }
+    public String getTargetMode() {
+        return this.targetMode;
     }
 
     public RestoreDBInstanceRequest setTertiaryZone(String tertiaryZone) {

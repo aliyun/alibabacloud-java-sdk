@@ -60,11 +60,7 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         public Long port;
 
         /**
-         * <p>The connection type. Valid values:</p>
-         * <ul>
-         * <li><strong>VPC</strong>: internal network connection</li>
-         * <li><strong>PUBLIC</strong>: public network connection</li>
-         * </ul>
+         * <p>The connection type. <strong>VPC</strong> indicates an internal network connection, and <strong>PUBLIC</strong> indicates a public network connection.</p>
          * 
          * <strong>example:</strong>
          * <p>VPC</p>
@@ -201,7 +197,7 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The zone name of the node.</p>
+         * <p>The name of the zone where the node is deployed.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou-a</p>
@@ -266,7 +262,7 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
 
     public static class DescribeDBInstanceAttributeResponseBodyDBInstanceGdnMemberList extends TeaModel {
         /**
-         * <p>The member name, which is the PolarDB-X instance name.</p>
+         * <p>The name of the member, which is the name of the PolarDB-X instance.</p>
          * 
          * <strong>example:</strong>
          * <p>pxc</p>
@@ -275,10 +271,10 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         public String memberName;
 
         /**
-         * <p>The node role. Valid values:</p>
+         * <p>The role of the node. Valid values:</p>
          * <ul>
-         * <li><strong>master</strong>: primary node</li>
-         * <li><strong>standby</strong>: secondary node</li>
+         * <li><strong>master</strong>: The primary node.</li>
+         * <li><strong>standby</strong>: The secondary node.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -369,6 +365,150 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
 
     }
 
+    public static class DescribeDBInstanceAttributeResponseBodyDBInstanceServerlessSummary extends TeaModel {
+        /**
+         * <p>The version number of the serverless configuration. The value is incremented after a configuration change.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        @NameInMap("ConfigVersion")
+        public Long configVersion;
+
+        /**
+         * <p>The time when the current PCU was observed. The time is displayed in UTC.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-12-10T00:00:00Z</p>
+         */
+        @NameInMap("CurrentObservedAt")
+        public String currentObservedAt;
+
+        /**
+         * <p>The most recently observed effective PCU of the DN.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
+         */
+        @NameInMap("CurrentPcu")
+        public Double currentPcu;
+
+        /**
+         * <p>The baseline PCU of the DN. Valid values: 0 to 32. Step size: 0.5.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
+         */
+        @NameInMap("DnBaselinePcu")
+        public Double dnBaselinePcu;
+
+        /**
+         * <p>The maximum PCU of the DN. Valid values: 0.5 to 32. The value must be greater than the baseline PCU.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4</p>
+         */
+        @NameInMap("DnMaxPcu")
+        public Double dnMaxPcu;
+
+        /**
+         * <p>The serverless mode. Valid value: SENSITIVE, which indicates the sensitive mode of the Standard Edition.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SENSITIVE</p>
+         */
+        @NameInMap("ServerlessMode")
+        public String serverlessMode;
+
+        /**
+         * <p>The serverless commercial type. Valid value: sensitive, which indicates the sensitive mode.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sensitive</p>
+         */
+        @NameInMap("ServerlessType")
+        public String serverlessType;
+
+        /**
+         * <p>The current status of the serverless operation or configuration.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ACTIVE</p>
+         */
+        @NameInMap("Status")
+        public String status;
+
+        public static DescribeDBInstanceAttributeResponseBodyDBInstanceServerlessSummary build(java.util.Map<String, ?> map) throws Exception {
+            DescribeDBInstanceAttributeResponseBodyDBInstanceServerlessSummary self = new DescribeDBInstanceAttributeResponseBodyDBInstanceServerlessSummary();
+            return TeaModel.build(map, self);
+        }
+
+        public DescribeDBInstanceAttributeResponseBodyDBInstanceServerlessSummary setConfigVersion(Long configVersion) {
+            this.configVersion = configVersion;
+            return this;
+        }
+        public Long getConfigVersion() {
+            return this.configVersion;
+        }
+
+        public DescribeDBInstanceAttributeResponseBodyDBInstanceServerlessSummary setCurrentObservedAt(String currentObservedAt) {
+            this.currentObservedAt = currentObservedAt;
+            return this;
+        }
+        public String getCurrentObservedAt() {
+            return this.currentObservedAt;
+        }
+
+        public DescribeDBInstanceAttributeResponseBodyDBInstanceServerlessSummary setCurrentPcu(Double currentPcu) {
+            this.currentPcu = currentPcu;
+            return this;
+        }
+        public Double getCurrentPcu() {
+            return this.currentPcu;
+        }
+
+        public DescribeDBInstanceAttributeResponseBodyDBInstanceServerlessSummary setDnBaselinePcu(Double dnBaselinePcu) {
+            this.dnBaselinePcu = dnBaselinePcu;
+            return this;
+        }
+        public Double getDnBaselinePcu() {
+            return this.dnBaselinePcu;
+        }
+
+        public DescribeDBInstanceAttributeResponseBodyDBInstanceServerlessSummary setDnMaxPcu(Double dnMaxPcu) {
+            this.dnMaxPcu = dnMaxPcu;
+            return this;
+        }
+        public Double getDnMaxPcu() {
+            return this.dnMaxPcu;
+        }
+
+        public DescribeDBInstanceAttributeResponseBodyDBInstanceServerlessSummary setServerlessMode(String serverlessMode) {
+            this.serverlessMode = serverlessMode;
+            return this;
+        }
+        public String getServerlessMode() {
+            return this.serverlessMode;
+        }
+
+        public DescribeDBInstanceAttributeResponseBodyDBInstanceServerlessSummary setServerlessType(String serverlessType) {
+            this.serverlessType = serverlessType;
+            return this;
+        }
+        public String getServerlessType() {
+            return this.serverlessType;
+        }
+
+        public DescribeDBInstanceAttributeResponseBodyDBInstanceServerlessSummary setStatus(String status) {
+            this.status = status;
+            return this;
+        }
+        public String getStatus() {
+            return this.status;
+        }
+
+    }
+
     public static class DescribeDBInstanceAttributeResponseBodyDBInstanceTagSet extends TeaModel {
         /**
          * <p>The tag key.</p>
@@ -413,7 +553,7 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
 
     public static class DescribeDBInstanceAttributeResponseBodyDBInstance extends TeaModel {
         /**
-         * <p>Indicates whether the AI gateway is enabled.</p>
+         * <p>Specifies whether the AI gateway is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -433,17 +573,17 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         /**
          * <p>The CN node specifications. Valid values:</p>
          * <ul>
-         * <li><strong>polarx.x4.medium.2e</strong>: 2 cores and 8 GB of memory</li>
-         * <li><strong>polarx.x4.large.2e</strong>: 4 cores and 16 GB of memory</li>
-         * <li><strong>polarx.x8.large.2e</strong>: 4 cores and 32 GB of memory</li>
-         * <li><strong>polarx.x4.xlarge.2e</strong>: 8 cores and 32 GB of memory</li>
-         * <li><strong>polarx.x8.xlarge.2e</strong>: 8 cores and 64 GB of memory</li>
-         * <li><strong>polarx.x4.2xlarge.2e</strong>: 16 cores and 64 GB of memory</li>
-         * <li><strong>polarx.x8.2xlarge.2e</strong>: 16 cores and 128 GB of memory</li>
-         * <li><strong>polarx.x4.4xlarge.2e</strong>: 32 cores and 128 GB of memory</li>
-         * <li><strong>polarx.x8.4xlarge.2e</strong>: 32 cores and 256 GB of memory</li>
-         * <li><strong>polarx.st.8xlarge.2e</strong>: 60 cores and 470 GB of memory</li>
-         * <li><strong>polarx.st.12xlarge.2e</strong>: 90 cores and 720 GB of memory</li>
+         * <li><strong>polarx.x4.medium.2e</strong>: 2 cores, 8 GB</li>
+         * <li><strong>polarx.x4.large.2e</strong>: 4 cores, 16 GB</li>
+         * <li><strong>polarx.x8.large.2e</strong>: 4 cores, 32 GB</li>
+         * <li><strong>polarx.x4.xlarge.2e</strong>: 8 cores, 32 GB</li>
+         * <li><strong>polarx.x8.xlarge.2e</strong>: 8 cores, 64 GB</li>
+         * <li><strong>polarx.x4.2xlarge.2e</strong>: 16 cores, 64 GB</li>
+         * <li><strong>polarx.x8.2xlarge.2e</strong>: 16 cores, 128 GB</li>
+         * <li><strong>polarx.x4.4xlarge.2e</strong>: 32 cores, 128 GB</li>
+         * <li><strong>polarx.x8.4xlarge.2e</strong>: 32 cores, 256 GB</li>
+         * <li><strong>polarx.st.8xlarge.2e</strong>: 60 cores, 470 GB</li>
+         * <li><strong>polarx.st.12xlarge.2e</strong>: 90 cores, 720 GB</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -453,7 +593,7 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         public String cnNodeClassCode;
 
         /**
-         * <p>The number of compute nodes (CNs).</p>
+         * <p>The number of CN nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -471,7 +611,7 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         public String columnarInstanceName;
 
         /**
-         * <p>The information about the column store read-only instances.</p>
+         * <p>The column store read-only instance information.</p>
          */
         @NameInMap("ColumnarReadDBInstances")
         public java.util.List<String> columnarReadDBInstances;
@@ -501,7 +641,7 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         public String connectionString;
 
         /**
-         * <p>The chip type. Default value: intel.</p>
+         * <p>The processor type. Default value: intel.</p>
          * 
          * <strong>example:</strong>
          * <p>intel | hygon</p>
@@ -574,7 +714,7 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         public String DBVersion;
 
         /**
-         * <p>The instance description.</p>
+         * <p>The description of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>test instance</p>
@@ -583,7 +723,7 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>Indicates whether the specifications of the data nodes (DNs) in the instance are different. Valid values:</p>
+         * <p>Indicates whether the DN nodes of the instance have different specifications. Valid values:</p>
          * <ul>
          * <li>true: The specifications are different.</li>
          * <li>false: The specifications are the same.</li>
@@ -598,21 +738,21 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         /**
          * <p>The DN node specifications. Valid values:</p>
          * <ul>
-         * <li><strong>mysql.n2.medium.25</strong>: 2 cores and 4 GB of memory</li>
-         * <li><strong>mysql.n4.medium.25</strong>: 2 cores and 8 GB of memory</li>
-         * <li><strong>mysql.x8.medium.25</strong>: 2 cores and 16 GB of memory</li>
-         * <li><strong>mysql.n2.large.25</strong>: 4 cores and 8 GB of memory</li>
-         * <li><strong>mysql.n4.large.25</strong>: 4 cores and 16 GB of memory</li>
-         * <li><strong>mysql.x8.large.25</strong>: 4 cores and 32 GB of memory</li>
-         * <li><strong>mysql.n2.xlarge.25</strong>: 8 cores and 16 GB of memory</li>
-         * <li><strong>mysql.n4.xlarge.25</strong>: 8 cores and 32 GB of memory</li>
-         * <li><strong>mysql.x8.xlarge.25</strong>: 8 cores and 64 GB of memory</li>
-         * <li><strong>mysql.n4.2xlarge.25</strong>: 16 cores and 64 GB of memory</li>
-         * <li><strong>mysql.x8.2xlarge.25</strong>: 16 cores and 128 GB of memory</li>
-         * <li><strong>mysql.x4.4xlarge.25</strong>: 32 cores and 128 GB of memory</li>
-         * <li><strong>mysql.x8.4xlarge.25</strong>: 32 cores and 256 GB of memory</li>
-         * <li><strong>mysql.st.8xlarge.25</strong>: 60 cores and 470 GB of memory</li>
-         * <li><strong>mysql.st.12xlarge.25</strong>: 90 cores and 720 GB of memory</li>
+         * <li><strong>mysql.n2.medium.25</strong>: 2 cores, 4 GB</li>
+         * <li><strong>mysql.n4.medium.25</strong>: 2 cores, 8 GB</li>
+         * <li><strong>mysql.x8.medium.25</strong>: 2 cores, 16 GB</li>
+         * <li><strong>mysql.n2.large.25</strong>: 4 cores, 8 GB</li>
+         * <li><strong>mysql.n4.large.25</strong>: 4 cores, 16 GB</li>
+         * <li><strong>mysql.x8.large.25</strong>: 4 cores, 32 GB</li>
+         * <li><strong>mysql.n2.xlarge.25</strong>: 8 cores, 16 GB</li>
+         * <li><strong>mysql.n4.xlarge.25</strong>: 8 cores, 32 GB</li>
+         * <li><strong>mysql.x8.xlarge.25</strong>: 8 cores, 64 GB</li>
+         * <li><strong>mysql.n4.2xlarge.25</strong>: 16 cores, 64 GB</li>
+         * <li><strong>mysql.x8.2xlarge.25</strong>: 16 cores, 128 GB</li>
+         * <li><strong>mysql.x4.4xlarge.25</strong>: 32 cores, 128 GB</li>
+         * <li><strong>mysql.x8.4xlarge.25</strong>: 32 cores, 256 GB</li>
+         * <li><strong>mysql.st.8xlarge.25</strong>: 60 cores, 470 GB</li>
+         * <li><strong>mysql.st.12xlarge.25</strong>: 90 cores, 720 GB</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -622,7 +762,7 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         public String dnNodeClassCode;
 
         /**
-         * <p>The number of data nodes (DNs).</p>
+         * <p>The number of DN nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -631,7 +771,7 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         public Integer dnNodeCount;
 
         /**
-         * <p>The disk space size of the storage node, in GB.</p>
+         * <p>The size of the disk space for the storage node. Unit: GB.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -649,7 +789,7 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         public String engine;
 
         /**
-         * <p>The database DPI engine version. Default value: 2.0.</p>
+         * <p>The DPI engine version. Default value: 2.0.</p>
          * 
          * <strong>example:</strong>
          * <p>2.0 | 3.0</p>
@@ -658,7 +798,7 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         public String engineVersion;
 
         /**
-         * <p>The expiration time. The format is yyyy-MM-ddTHH:mm:ss.sss+0000 (UTC time).</p>
+         * <p>The expiration time. The time is in the yyyy-MM-ddTHH:mm:ss.sss+0000 format and follows the UTC standard.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-08-31T16:00:00.000+0000</p>
@@ -680,7 +820,7 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         public String expired;
 
         /**
-         * <p>The name of the global database network (GDN) instance.</p>
+         * <p>The GDN instance name.</p>
          * 
          * <strong>example:</strong>
          * <p>gdn-zkrkuykqglbizdhm</p>
@@ -689,13 +829,13 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         public String gdnInstanceName;
 
         /**
-         * <p>The list of GDN members.</p>
+         * <p>The GDN member list.</p>
          */
         @NameInMap("GdnMemberList")
         public java.util.List<DescribeDBInstanceAttributeResponseBodyDBInstanceGdnMemberList> gdnMemberList;
 
         /**
-         * <p>The GDN role.</p>
+         * <p>The role in the global database network (GDN).</p>
          * 
          * <strong>example:</strong>
          * <p>master | standby</p>
@@ -740,12 +880,12 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         /**
          * <p>The lock mode of the instance. Valid values:</p>
          * <ul>
-         * <li><strong>Unlock</strong>: The instance is running normally.</li>
-         * <li><strong>ManualLock</strong>: The instance is manually locked.</li>
-         * <li><strong>LockByExpiration</strong>: The instance is automatically locked upon expiration.</li>
-         * <li><strong>LockByRestoration</strong>: The instance is automatically locked before a rollback.</li>
-         * <li><strong>LockByDiskQuota</strong>: The instance is automatically locked when the storage space is exhausted.</li>
-         * <li><strong>LockReadInstanceByDiskQuota</strong>: The read-only instance is automatically locked when the storage space is exhausted.</li>
+         * <li><strong>Unlock</strong>: normal</li>
+         * <li><strong>ManualLock</strong>: manually locked</li>
+         * <li><strong>LockByExpiration</strong>: automatically locked due to expiration</li>
+         * <li><strong>LockByRestoration</strong>: automatically locked before a rollback</li>
+         * <li><strong>LockByDiskQuota</strong>: automatically locked due to full storage space</li>
+         * <li><strong>LockReadInstanceByDiskQuota</strong>: automatically locked due to full storage space of the read-only instance</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -755,7 +895,7 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         public String lockMode;
 
         /**
-         * <p>The end time of the maintenance window. The time is in UTC. Add 8 hours to obtain the maintenance window displayed in the console.</p>
+         * <p>The end time of the maintenance window. The time is in UTC. To obtain the maintenance window displayed in the console, add 8 hours to the UTC time.</p>
          * 
          * <strong>example:</strong>
          * <p>06:00</p>
@@ -764,7 +904,7 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         public String maintainEndTime;
 
         /**
-         * <p>The start time of the maintenance window. The time is in UTC. Add 8 hours to obtain the maintenance window displayed in the console.</p>
+         * <p>The start time of the maintenance window. The time is in UTC. To obtain the maintenance window displayed in the console, add 8 hours to the UTC time.</p>
          * 
          * <strong>example:</strong>
          * <p>06:00</p>
@@ -782,7 +922,7 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         public String minorVersion;
 
         /**
-         * <p>The network type of the instance. Only VPC is supported, which indicates a virtual private cloud (VPC).</p>
+         * <p>The network type of the instance. Only VPC is supported, which indicates a virtual private cloud.</p>
          * 
          * <strong>example:</strong>
          * <p>VPC</p>
@@ -838,7 +978,7 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         public java.util.List<String> readDBInstances;
 
         /**
-         * <p>The region of the instance.</p>
+         * <p>The region where the instance resides.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -847,7 +987,7 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The resource group ID.</p>
+         * <p>The ID of the resource group.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-*********</p>
@@ -856,9 +996,9 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         public String resourceGroupId;
 
         /**
-         * <p>The status of the three-role mode. Valid values:</p>
+         * <p>Indicates whether the three-role mode is enabled. Valid values:</p>
          * <ul>
-         * <li><strong>false</strong>: disabled</li>
+         * <li><strong>false</strong>: not enabled</li>
          * <li><strong>true</strong>: enabled</li>
          * </ul>
          * 
@@ -869,12 +1009,12 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         public Boolean rightsSeparationEnabled;
 
         /**
-         * <p>The status of the three-role mode. Valid values:</p>
+         * <p>The three-role mode status. Valid values:</p>
          * <ul>
-         * <li><strong>disabled</strong>: The feature is disabled.</li>
-         * <li><strong>enabled</strong>: The feature is enabled.</li>
-         * <li><strong>processing</strong>: The feature is being configured.</li>
-         * <li><strong>unknown</strong>: The status is unknown, which may be caused by a connection failure to the instance.</li>
+         * <li><strong>disabled</strong>: not enabled</li>
+         * <li><strong>enabled</strong>: enabled</li>
+         * <li><strong>processing</strong>: processing</li>
+         * <li><strong>unknown</strong>: unknown, which may be caused by instance connection failures</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -884,13 +1024,13 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         public String rightsSeparationStatus;
 
         /**
-         * <p>Indicates whether the search engine is activated.</p>
+         * <p>Specifies whether the search engine is activated.</p>
          */
         @NameInMap("SearchEnabled")
         public Boolean searchEnabled;
 
         /**
-         * <p>Indicates whether the search engine is activated.</p>
+         * <p>Specifies whether the search engine is activated.</p>
          */
         @NameInMap("SearchInstance")
         public DescribeDBInstanceAttributeResponseBodyDBInstanceSearchInstance searchInstance;
@@ -918,10 +1058,16 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         public String series;
 
         /**
-         * <p>Valid values:</p>
+         * <p>The summary of serverless configurations and current resources. This field is not returned for instances with defined specifications.</p>
+         */
+        @NameInMap("ServerlessSummary")
+        public DescribeDBInstanceAttributeResponseBodyDBInstanceServerlessSummary serverlessSummary;
+
+        /**
+         * <p>The specification category. Valid values:</p>
          * <ul>
-         * <li>exclusive: Exclusive.</li>
-         * <li>general: General.</li>
+         * <li>exclusive: Dedicated.</li>
+         * <li>general: General-purpose.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -949,7 +1095,7 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         public String storageType;
 
         /**
-         * <p>The amount of storage used, in bytes.</p>
+         * <p>The used storage space, in bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>17042505728</p>
@@ -964,7 +1110,7 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         public java.util.List<DescribeDBInstanceAttributeResponseBodyDBInstanceTagSet> tagSet;
 
         /**
-         * <p>The third zone.</p>
+         * <p>The tertiary zone.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-shenzhen-e</p>
@@ -975,8 +1121,8 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         /**
          * <p>The topology type. Valid values:</p>
          * <ul>
-         * <li><strong>3azones</strong>: Three-zone deployment.</li>
-         * <li><strong>1azone</strong>: Single-zone deployment.</li>
+         * <li><strong>3azones</strong>: Three-zone deployment</li>
+         * <li><strong>1azone</strong>: single zone</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -1018,7 +1164,7 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         public String vSwitchId;
 
         /**
-         * <p>The zone where the instance is located.</p>
+         * <p>The zone where the instance is deployed.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou-a</p>
@@ -1437,6 +1583,14 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         }
         public String getSeries() {
             return this.series;
+        }
+
+        public DescribeDBInstanceAttributeResponseBodyDBInstance setServerlessSummary(DescribeDBInstanceAttributeResponseBodyDBInstanceServerlessSummary serverlessSummary) {
+            this.serverlessSummary = serverlessSummary;
+            return this;
+        }
+        public DescribeDBInstanceAttributeResponseBodyDBInstanceServerlessSummary getServerlessSummary() {
+            return this.serverlessSummary;
         }
 
         public DescribeDBInstanceAttributeResponseBodyDBInstance setSpecCategory(String specCategory) {

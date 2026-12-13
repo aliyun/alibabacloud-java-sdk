@@ -1350,6 +1350,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             request.extraParamsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.extraParams, "ExtraParams", "json");
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.serverlessConfiguration)) {
+            request.serverlessConfigurationShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.serverlessConfiguration, "ServerlessConfiguration", "json");
+        }
+
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.autoRenew)) {
             query.put("AutoRenew", request.autoRenew);
@@ -1365,6 +1369,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.cnClass)) {
             query.put("CnClass", request.cnClass);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.cpuType)) {
+            query.put("CpuType", request.cpuType);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.DBNodeClass)) {
@@ -1445,6 +1453,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.series)) {
             query.put("Series", request.series);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.serverlessConfigurationShrink)) {
+            query.put("ServerlessConfiguration", request.serverlessConfigurationShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.specCategory)) {
+            query.put("SpecCategory", request.specCategory);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.specificationComplete)) {
+            query.put("SpecificationComplete", request.specificationComplete);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.storageType)) {
@@ -1920,7 +1940,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>&lt;props=&quot;china&quot;&gt;For more information about instance accounts, see <a href="https://help.aliyun.com/document_detail/172163.html">Account management</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a PolarDB-X Search instance.</p>
+     * <p>Creates a PolarDBX Search instance.</p>
      * 
      * @param request CreateOpenSearchRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2031,7 +2051,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>&lt;props=&quot;china&quot;&gt;For more information about instance accounts, see <a href="https://help.aliyun.com/document_detail/172163.html">Account management</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a PolarDB-X Search instance.</p>
+     * <p>Creates a PolarDBX Search instance.</p>
      * 
      * @param request CreateOpenSearchRequest
      * @return CreateOpenSearchResponse
@@ -3479,7 +3499,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Calls the DeleteDBInstance operation to delete an instance.</p>
+     * <p>Deletes an instance.</p>
      * 
      * @param request DeleteDBInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3515,7 +3535,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Calls the DeleteDBInstance operation to delete an instance.</p>
+     * <p>Deletes an instance.</p>
      * 
      * @param request DeleteDBInstanceRequest
      * @return DeleteDBInstanceResponse
@@ -5697,10 +5717,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation retrieves the list of custom endpoints configured by users to facilitate the management and viewing of private connections or VPC endpoint service settings.</p>
+     * <p>This operation retrieves the list of custom endpoints configured by the user to facilitate the management and viewing of PrivateLink or VPC endpoint service settings.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the attributes of an instance.</p>
+     * <p>Queries the attributes of an instance.</p>
      * 
      * @param request DescribeDBInstanceAttributeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5740,10 +5760,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation retrieves the list of custom endpoints configured by users to facilitate the management and viewing of private connections or VPC endpoint service settings.</p>
+     * <p>This operation retrieves the list of custom endpoints configured by the user to facilitate the management and viewing of PrivateLink or VPC endpoint service settings.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the attributes of an instance.</p>
+     * <p>Queries the attributes of an instance.</p>
      * 
      * @param request DescribeDBInstanceAttributeRequest
      * @return DescribeDBInstanceAttributeResponse
@@ -6013,7 +6033,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the topology information of an instance.</p>
+     * <p>Queries the topology information of an instance.</p>
      * 
      * @param request DescribeDBInstanceTopologyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6061,7 +6081,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the topology information of an instance.</p>
+     * <p>Queries the topology information of an instance.</p>
      * 
      * @param request DescribeDBInstanceTopologyRequest
      * @return DescribeDBInstanceTopologyResponse
@@ -9020,7 +9040,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the task list of an instance.</p>
+     * <p>Retrieves the list of tasks for an instance.</p>
      * 
      * @param request DescribeTasksRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9088,7 +9108,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the task list of an instance.</p>
+     * <p>Retrieves the list of tasks for an instance.</p>
      * 
      * @param request DescribeTasksRequest
      * @return DescribeTasksResponse
@@ -9100,7 +9120,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the current status of an upgrade or conversion task from a standard instance to an enterprise instance.</p>
+     * <p>Queries the current status of a task that upgrades or converts a standard instance to an Enterprise instance.</p>
      * 
      * @param request DescribeTransformStatusRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9140,7 +9160,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the current status of an upgrade or conversion task from a standard instance to an enterprise instance.</p>
+     * <p>Queries the current status of a task that upgrades or converts a standard instance to an Enterprise instance.</p>
      * 
      * @param request DescribeTransformStatusRequest
      * @return DescribeTransformStatusResponse
@@ -11876,10 +11896,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Specify the target instance and Key. The API operation executes the corresponding read-only SHOW query based on the Key. To specify a database or table, pass the original name, and the API operation constructs the query. If you call this operation as a RAM user, you must have the <code>polardbx:QueryShow</code> permission on the target instance.
-     * For Enterprise Edition, the compute node is queried. For Standard Edition, the primary storage node is queried. The available query types, Full support, and returned columns vary with the version and kernel capabilities. If the target instance cannot execute the selected query, the API operation may return <code>UnsupportedCapability</code>.
-     * Each page turn triggers a new query. Real-time data such as sessions, locks, and transactions may change between two calls. If a single query returns more than 5,000 rows or a single page exceeds 60 KiB, <code>MetaQueryResultExceeded</code> is returned. If a single page is too large, reduce PageSize.
-     * The following table lists the SQL statements executed by default. <code>{db}</code> and <code>{table}</code> are taken from DatabaseName and TableName, respectively. Queries that require a database name but do not include it in the SQL statement are executed in the specified database. When Full=true is passed, the API operation uses <code>SHOW FULL</code>, and support is determined by the target kernel. <code>?</code> represents the bound variable name.</p>
+     * <p>Pass the target instance and <code>Key</code>. The API executes the corresponding read-only SHOW query based on the <code>Key</code>. When a database or table needs to be specified, pass the original name, and the API constructs the query. When calling with a RAM identity, the <code>polardbx:QueryShow</code> permission on the target instance is required.
+     * For Enterprise Edition, the compute node is queried. For Standard Edition, the primary storage node is queried. The available query types, <code>Full</code> support, and returned columns vary with the version and kernel capabilities. If the target instance cannot execute the selected query, the API may return <code>UnsupportedCapability</code>.
+     * Each page turn triggers a new query. Real-time data such as sessions, locks, and transactions may change between two calls. If a single query result exceeds 5,000 rows or a single page result exceeds 60 KiB, <code>MetaQueryResultExceeded</code> is returned. If a single page is too large, reduce <code>PageSize</code>.
+     * The following table lists the SQL statements executed by default. <code>{db}</code> and <code>{table}</code> are taken from <code>DatabaseName</code> and <code>TableName</code> respectively. Queries that require a database name but do not include it in the SQL statement are executed in the specified database. When <code>Full=true</code> is passed, the API uses <code>SHOW FULL</code>, and the target kernel determines whether it is supported. <code>?</code> represents the bound variable name.</p>
      * <table>
      * <thead>
      * <tr>
@@ -11890,145 +11910,145 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tr>
      * </thead>
      * <tbody><tr>
-     * <td>DATABASES</td>
+     * <td><code>DATABASES</code></td>
      * <td>Database list</td>
      * <td>None</td>
      * <td><code>SHOW DATABASES</code></td>
      * </tr>
      * <tr>
-     * <td>CREATE_DATABASE</td>
+     * <td><code>CREATE_DATABASE</code></td>
      * <td>Database definition</td>
      * <td>Database name</td>
      * <td><code>SHOW CREATE DATABASE `{db}`</code></td>
      * </tr>
      * <tr>
-     * <td>CREATE_TABLE</td>
+     * <td><code>CREATE_TABLE</code></td>
      * <td>Table definition</td>
      * <td>Database name, table name</td>
      * <td><code>SHOW CREATE TABLE `{db}`.`{table}`</code></td>
      * </tr>
      * <tr>
-     * <td>TABLES</td>
-     * <td>List of tables and views in a database</td>
+     * <td><code>TABLES</code></td>
+     * <td>List of tables and views in the database</td>
      * <td>Database name</td>
      * <td><code>SHOW TABLES FROM `{db}`</code></td>
      * </tr>
      * <tr>
-     * <td>BROADCASTS</td>
+     * <td><code>BROADCASTS</code></td>
      * <td>Broadcast table list</td>
      * <td>Database name</td>
      * <td><code>SHOW BROADCASTS</code></td>
      * </tr>
      * <tr>
-     * <td>TABLEGROUP</td>
+     * <td><code>TABLEGROUP</code></td>
      * <td>Table group information</td>
      * <td>Database name</td>
      * <td><code>SHOW TABLEGROUP</code></td>
      * </tr>
      * <tr>
-     * <td>TOPOLOGY</td>
-     * <td>Physical topology of a table</td>
+     * <td><code>TOPOLOGY</code></td>
+     * <td>Physical topology of the table</td>
      * <td>Database name, table name</td>
      * <td><code>SHOW TOPOLOGY FROM `{db}`.`{table}`</code></td>
      * </tr>
      * <tr>
-     * <td>TABLE_INFO</td>
+     * <td><code>TABLE_INFO</code></td>
      * <td>Detailed table information</td>
      * <td>Database name, table name</td>
      * <td><code>SHOW TABLE INFO `{db}`.`{table}`</code></td>
      * </tr>
      * <tr>
-     * <td>STORAGE</td>
+     * <td><code>STORAGE</code></td>
      * <td>Storage node information</td>
      * <td>None</td>
      * <td><code>SHOW STORAGE</code></td>
      * </tr>
      * <tr>
-     * <td>DS</td>
+     * <td><code>DS</code></td>
      * <td>Data source information</td>
      * <td>None</td>
      * <td><code>SHOW DS</code></td>
      * </tr>
      * <tr>
-     * <td>PROCESSLIST</td>
+     * <td><code>PROCESSLIST</code></td>
      * <td>Sessions and executing statements</td>
      * <td>None</td>
      * <td><code>SHOW PROCESSLIST</code></td>
      * </tr>
      * <tr>
-     * <td>PHYSICAL_PROCESSLIST</td>
+     * <td><code>PHYSICAL_PROCESSLIST</code></td>
      * <td>Sessions on physical storage nodes</td>
      * <td>None</td>
      * <td><code>SHOW PHYSICAL_PROCESSLIST</code></td>
      * </tr>
      * <tr>
-     * <td>TRANS</td>
+     * <td><code>TRANS</code></td>
      * <td>Active transactions</td>
      * <td>Database name</td>
      * <td><code>SHOW TRANS</code></td>
      * </tr>
      * <tr>
-     * <td>COLUMNAR_TRANS</td>
+     * <td><code>COLUMNAR_TRANS</code></td>
      * <td>Column store transactions</td>
      * <td>Database name</td>
      * <td><code>SHOW COLUMNAR TRANS</code></td>
      * </tr>
      * <tr>
-     * <td>LOCAL_DEADLOCKS</td>
+     * <td><code>LOCAL_DEADLOCKS</code></td>
      * <td>Local deadlocks</td>
      * <td>None</td>
      * <td><code>SHOW LOCAL DEADLOCKS</code></td>
      * </tr>
      * <tr>
-     * <td>GLOBAL_DEADLOCKS</td>
+     * <td><code>GLOBAL_DEADLOCKS</code></td>
      * <td>Global deadlocks</td>
      * <td>None</td>
      * <td><code>SHOW GLOBAL DEADLOCKS</code></td>
      * </tr>
      * <tr>
-     * <td>METADATA_LOCK</td>
-     * <td>Metadata locks of a table</td>
+     * <td><code>METADATA_LOCK</code></td>
+     * <td>Metadata locks of the table</td>
      * <td>Database name, table name</td>
      * <td><code>SHOW METADATA LOCK `{db}`.`{table}`</code></td>
      * </tr>
      * <tr>
-     * <td>VARIABLES</td>
+     * <td><code>VARIABLES</code></td>
      * <td>Global variables</td>
-     * <td>Variable name (optional)</td>
-     * <td><code>SHOW GLOBAL VARIABLES</code>. If VariableName is passed, <code>SHOW GLOBAL VARIABLES WHERE Variable_name = ?</code> is executed.</td>
+     * <td>Variable name can be passed</td>
+     * <td><code>SHOW GLOBAL VARIABLES</code>. When <code>VariableName</code> is passed, <code>SHOW GLOBAL VARIABLES WHERE Variable_name = ?</code> is executed.</td>
      * </tr>
      * <tr>
-     * <td>STATS</td>
+     * <td><code>STATS</code></td>
      * <td>Instance running statistics</td>
      * <td>None</td>
      * <td><code>SHOW STATS</code></td>
      * </tr>
      * <tr>
-     * <td>DDL</td>
+     * <td><code>DDL</code></td>
      * <td>DDL job list</td>
      * <td>Database name</td>
      * <td><code>SHOW DDL</code></td>
      * </tr>
      * <tr>
-     * <td>DDL_RESULT</td>
+     * <td><code>DDL_RESULT</code></td>
      * <td>DDL job execution results</td>
      * <td>Database name</td>
      * <td><code>SHOW DDL RESULT</code></td>
      * </tr>
      * <tr>
-     * <td>DDL_STATUS</td>
+     * <td><code>DDL_STATUS</code></td>
      * <td>DDL job execution status</td>
      * <td>Database name</td>
      * <td><code>SHOW DDL STATUS</code></td>
      * </tr>
      * <tr>
-     * <td>CCL_RULES</td>
+     * <td><code>CCL_RULES</code></td>
      * <td>Concurrency control rules</td>
      * <td>None</td>
      * <td><code>SHOW CCL_RULES</code></td>
      * </tr>
      * <tr>
-     * <td>SEQUENCES</td>
+     * <td><code>SEQUENCES</code></td>
      * <td>Sequence list</td>
      * <td>Database name</td>
      * <td><code>SHOW SEQUENCES</code></td>
@@ -12036,7 +12056,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tbody></table>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the database and table definitions, sessions, transactions, locks, and running status of a PolarDB-X instance based on the query type, and returns the results for the specified page.</p>
+     * <p>Queries the database and table definitions, sessions, transactions, locks, and running status of a PolarDB-X instance by query type, and returns the results of a specified page.</p>
      * 
      * @param request QueryShowRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12100,10 +12120,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Specify the target instance and Key. The API operation executes the corresponding read-only SHOW query based on the Key. To specify a database or table, pass the original name, and the API operation constructs the query. If you call this operation as a RAM user, you must have the <code>polardbx:QueryShow</code> permission on the target instance.
-     * For Enterprise Edition, the compute node is queried. For Standard Edition, the primary storage node is queried. The available query types, Full support, and returned columns vary with the version and kernel capabilities. If the target instance cannot execute the selected query, the API operation may return <code>UnsupportedCapability</code>.
-     * Each page turn triggers a new query. Real-time data such as sessions, locks, and transactions may change between two calls. If a single query returns more than 5,000 rows or a single page exceeds 60 KiB, <code>MetaQueryResultExceeded</code> is returned. If a single page is too large, reduce PageSize.
-     * The following table lists the SQL statements executed by default. <code>{db}</code> and <code>{table}</code> are taken from DatabaseName and TableName, respectively. Queries that require a database name but do not include it in the SQL statement are executed in the specified database. When Full=true is passed, the API operation uses <code>SHOW FULL</code>, and support is determined by the target kernel. <code>?</code> represents the bound variable name.</p>
+     * <p>Pass the target instance and <code>Key</code>. The API executes the corresponding read-only SHOW query based on the <code>Key</code>. When a database or table needs to be specified, pass the original name, and the API constructs the query. When calling with a RAM identity, the <code>polardbx:QueryShow</code> permission on the target instance is required.
+     * For Enterprise Edition, the compute node is queried. For Standard Edition, the primary storage node is queried. The available query types, <code>Full</code> support, and returned columns vary with the version and kernel capabilities. If the target instance cannot execute the selected query, the API may return <code>UnsupportedCapability</code>.
+     * Each page turn triggers a new query. Real-time data such as sessions, locks, and transactions may change between two calls. If a single query result exceeds 5,000 rows or a single page result exceeds 60 KiB, <code>MetaQueryResultExceeded</code> is returned. If a single page is too large, reduce <code>PageSize</code>.
+     * The following table lists the SQL statements executed by default. <code>{db}</code> and <code>{table}</code> are taken from <code>DatabaseName</code> and <code>TableName</code> respectively. Queries that require a database name but do not include it in the SQL statement are executed in the specified database. When <code>Full=true</code> is passed, the API uses <code>SHOW FULL</code>, and the target kernel determines whether it is supported. <code>?</code> represents the bound variable name.</p>
      * <table>
      * <thead>
      * <tr>
@@ -12114,145 +12134,145 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tr>
      * </thead>
      * <tbody><tr>
-     * <td>DATABASES</td>
+     * <td><code>DATABASES</code></td>
      * <td>Database list</td>
      * <td>None</td>
      * <td><code>SHOW DATABASES</code></td>
      * </tr>
      * <tr>
-     * <td>CREATE_DATABASE</td>
+     * <td><code>CREATE_DATABASE</code></td>
      * <td>Database definition</td>
      * <td>Database name</td>
      * <td><code>SHOW CREATE DATABASE `{db}`</code></td>
      * </tr>
      * <tr>
-     * <td>CREATE_TABLE</td>
+     * <td><code>CREATE_TABLE</code></td>
      * <td>Table definition</td>
      * <td>Database name, table name</td>
      * <td><code>SHOW CREATE TABLE `{db}`.`{table}`</code></td>
      * </tr>
      * <tr>
-     * <td>TABLES</td>
-     * <td>List of tables and views in a database</td>
+     * <td><code>TABLES</code></td>
+     * <td>List of tables and views in the database</td>
      * <td>Database name</td>
      * <td><code>SHOW TABLES FROM `{db}`</code></td>
      * </tr>
      * <tr>
-     * <td>BROADCASTS</td>
+     * <td><code>BROADCASTS</code></td>
      * <td>Broadcast table list</td>
      * <td>Database name</td>
      * <td><code>SHOW BROADCASTS</code></td>
      * </tr>
      * <tr>
-     * <td>TABLEGROUP</td>
+     * <td><code>TABLEGROUP</code></td>
      * <td>Table group information</td>
      * <td>Database name</td>
      * <td><code>SHOW TABLEGROUP</code></td>
      * </tr>
      * <tr>
-     * <td>TOPOLOGY</td>
-     * <td>Physical topology of a table</td>
+     * <td><code>TOPOLOGY</code></td>
+     * <td>Physical topology of the table</td>
      * <td>Database name, table name</td>
      * <td><code>SHOW TOPOLOGY FROM `{db}`.`{table}`</code></td>
      * </tr>
      * <tr>
-     * <td>TABLE_INFO</td>
+     * <td><code>TABLE_INFO</code></td>
      * <td>Detailed table information</td>
      * <td>Database name, table name</td>
      * <td><code>SHOW TABLE INFO `{db}`.`{table}`</code></td>
      * </tr>
      * <tr>
-     * <td>STORAGE</td>
+     * <td><code>STORAGE</code></td>
      * <td>Storage node information</td>
      * <td>None</td>
      * <td><code>SHOW STORAGE</code></td>
      * </tr>
      * <tr>
-     * <td>DS</td>
+     * <td><code>DS</code></td>
      * <td>Data source information</td>
      * <td>None</td>
      * <td><code>SHOW DS</code></td>
      * </tr>
      * <tr>
-     * <td>PROCESSLIST</td>
+     * <td><code>PROCESSLIST</code></td>
      * <td>Sessions and executing statements</td>
      * <td>None</td>
      * <td><code>SHOW PROCESSLIST</code></td>
      * </tr>
      * <tr>
-     * <td>PHYSICAL_PROCESSLIST</td>
+     * <td><code>PHYSICAL_PROCESSLIST</code></td>
      * <td>Sessions on physical storage nodes</td>
      * <td>None</td>
      * <td><code>SHOW PHYSICAL_PROCESSLIST</code></td>
      * </tr>
      * <tr>
-     * <td>TRANS</td>
+     * <td><code>TRANS</code></td>
      * <td>Active transactions</td>
      * <td>Database name</td>
      * <td><code>SHOW TRANS</code></td>
      * </tr>
      * <tr>
-     * <td>COLUMNAR_TRANS</td>
+     * <td><code>COLUMNAR_TRANS</code></td>
      * <td>Column store transactions</td>
      * <td>Database name</td>
      * <td><code>SHOW COLUMNAR TRANS</code></td>
      * </tr>
      * <tr>
-     * <td>LOCAL_DEADLOCKS</td>
+     * <td><code>LOCAL_DEADLOCKS</code></td>
      * <td>Local deadlocks</td>
      * <td>None</td>
      * <td><code>SHOW LOCAL DEADLOCKS</code></td>
      * </tr>
      * <tr>
-     * <td>GLOBAL_DEADLOCKS</td>
+     * <td><code>GLOBAL_DEADLOCKS</code></td>
      * <td>Global deadlocks</td>
      * <td>None</td>
      * <td><code>SHOW GLOBAL DEADLOCKS</code></td>
      * </tr>
      * <tr>
-     * <td>METADATA_LOCK</td>
-     * <td>Metadata locks of a table</td>
+     * <td><code>METADATA_LOCK</code></td>
+     * <td>Metadata locks of the table</td>
      * <td>Database name, table name</td>
      * <td><code>SHOW METADATA LOCK `{db}`.`{table}`</code></td>
      * </tr>
      * <tr>
-     * <td>VARIABLES</td>
+     * <td><code>VARIABLES</code></td>
      * <td>Global variables</td>
-     * <td>Variable name (optional)</td>
-     * <td><code>SHOW GLOBAL VARIABLES</code>. If VariableName is passed, <code>SHOW GLOBAL VARIABLES WHERE Variable_name = ?</code> is executed.</td>
+     * <td>Variable name can be passed</td>
+     * <td><code>SHOW GLOBAL VARIABLES</code>. When <code>VariableName</code> is passed, <code>SHOW GLOBAL VARIABLES WHERE Variable_name = ?</code> is executed.</td>
      * </tr>
      * <tr>
-     * <td>STATS</td>
+     * <td><code>STATS</code></td>
      * <td>Instance running statistics</td>
      * <td>None</td>
      * <td><code>SHOW STATS</code></td>
      * </tr>
      * <tr>
-     * <td>DDL</td>
+     * <td><code>DDL</code></td>
      * <td>DDL job list</td>
      * <td>Database name</td>
      * <td><code>SHOW DDL</code></td>
      * </tr>
      * <tr>
-     * <td>DDL_RESULT</td>
+     * <td><code>DDL_RESULT</code></td>
      * <td>DDL job execution results</td>
      * <td>Database name</td>
      * <td><code>SHOW DDL RESULT</code></td>
      * </tr>
      * <tr>
-     * <td>DDL_STATUS</td>
+     * <td><code>DDL_STATUS</code></td>
      * <td>DDL job execution status</td>
      * <td>Database name</td>
      * <td><code>SHOW DDL STATUS</code></td>
      * </tr>
      * <tr>
-     * <td>CCL_RULES</td>
+     * <td><code>CCL_RULES</code></td>
      * <td>Concurrency control rules</td>
      * <td>None</td>
      * <td><code>SHOW CCL_RULES</code></td>
      * </tr>
      * <tr>
-     * <td>SEQUENCES</td>
+     * <td><code>SEQUENCES</code></td>
      * <td>Sequence list</td>
      * <td>Database name</td>
      * <td><code>SHOW SEQUENCES</code></td>
@@ -12260,7 +12280,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tbody></table>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the database and table definitions, sessions, transactions, locks, and running status of a PolarDB-X instance based on the query type, and returns the results for the specified page.</p>
+     * <p>Queries the database and table definitions, sessions, transactions, locks, and running status of a PolarDB-X instance by query type, and returns the results of a specified page.</p>
      * 
      * @param request QueryShowRequest
      * @return QueryShowResponse
@@ -13284,12 +13304,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("Series", request.series);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.serverlessConfiguration)) {
+            query.put("ServerlessConfiguration", request.serverlessConfiguration);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.sourceInstanceRegion)) {
             query.put("SourceInstanceRegion", request.sourceInstanceRegion);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.storageType)) {
             query.put("StorageType", request.storageType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.targetMode)) {
+            query.put("TargetMode", request.targetMode);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.tertiaryZone)) {

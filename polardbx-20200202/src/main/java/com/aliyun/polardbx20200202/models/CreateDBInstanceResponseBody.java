@@ -5,6 +5,15 @@ import com.aliyun.tea.*;
 
 public class CreateDBInstanceResponseBody extends TeaModel {
     /**
+     * <p>The Serverless configuration version number. The value increments after the configuration is changed.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1</p>
+     */
+    @NameInMap("ConfigVersion")
+    public Long configVersion;
+
+    /**
      * <p>The name of the created instance.</p>
      * 
      * <strong>example:</strong>
@@ -31,9 +40,26 @@ public class CreateDBInstanceResponseBody extends TeaModel {
     @NameInMap("RequestId")
     public String requestId;
 
+    /**
+     * <p>The current status of the Serverless operation or configuration.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>ACTIVE</p>
+     */
+    @NameInMap("Status")
+    public String status;
+
     public static CreateDBInstanceResponseBody build(java.util.Map<String, ?> map) throws Exception {
         CreateDBInstanceResponseBody self = new CreateDBInstanceResponseBody();
         return TeaModel.build(map, self);
+    }
+
+    public CreateDBInstanceResponseBody setConfigVersion(Long configVersion) {
+        this.configVersion = configVersion;
+        return this;
+    }
+    public Long getConfigVersion() {
+        return this.configVersion;
     }
 
     public CreateDBInstanceResponseBody setDBInstanceName(String DBInstanceName) {
@@ -58,6 +84,14 @@ public class CreateDBInstanceResponseBody extends TeaModel {
     }
     public String getRequestId() {
         return this.requestId;
+    }
+
+    public CreateDBInstanceResponseBody setStatus(String status) {
+        this.status = status;
+        return this;
+    }
+    public String getStatus() {
+        return this.status;
     }
 
 }
