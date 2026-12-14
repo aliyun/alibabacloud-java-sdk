@@ -6,15 +6,12 @@ import com.aliyun.tea.*;
 public class DescribeBackupClientsResponseBody extends TeaModel {
     /**
      * <p>The backup clients.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>{&quot;Client&quot;: []}</p>
      */
     @NameInMap("Clients")
     public java.util.List<DescribeBackupClientsResponseBodyClients> clients;
 
     /**
-     * <p>The return code. A value of 200 indicates success.</p>
+     * <p>The return code. A value of 200 indicates that the request was successful.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -23,7 +20,7 @@ public class DescribeBackupClientsResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The return message. If the request is successful, &quot;successful&quot; is returned. If the request fails, an error message is returned.</p>
+     * <p>The returned message. If the request is successful, successful is returned. If the request fails, the corresponding error message is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -32,7 +29,7 @@ public class DescribeBackupClientsResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The page number. Pages start from 1. Default value: 1.</p>
+     * <p>The number of the page to return. Pages start from 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -41,7 +38,7 @@ public class DescribeBackupClientsResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page. Valid values: 1 to 99. Default value: 10.</p>
+     * <p>The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -59,10 +56,10 @@ public class DescribeBackupClientsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request is successful. Valid values:</p>
+     * <p>Indicates whether the request was successful. Valid values:</p>
      * <ul>
-     * <li>true: The request is successful.</li>
-     * <li>false: The request fails.</li>
+     * <li>true: The request was successful.</li>
+     * <li>false: The request failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -151,7 +148,7 @@ public class DescribeBackupClientsResponseBody extends TeaModel {
 
     public static class DescribeBackupClientsResponseBodyClientsSettings extends TeaModel {
         /**
-         * <p>Indicates whether to trigger an alert for partially completed jobs. This parameter takes effect only for local file backup and ECS File Backup Standard Edition.</p>
+         * <p>Specifies whether to trigger an alert for partially completed jobs. This parameter takes effect only for local file backup and ECS File Backup Standard Edition.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -176,9 +173,9 @@ public class DescribeBackupClientsResponseBody extends TeaModel {
         /**
          * <p>The data plane proxy settings. Valid values:</p>
          * <ul>
-         * <li><strong>DISABLE</strong>: no proxy</li>
-         * <li><strong>USE_CONTROL_PROXY</strong> (default): same as the control plane configuration</li>
-         * <li><strong>CUSTOM</strong>: custom configuration (HTTP protocol)</li>
+         * <li><strong>DISABLE</strong>: do not use a proxy</li>
+         * <li><strong>USE_CONTROL_PROXY</strong> (default): use the same configuration as the control plane</li>
+         * <li><strong>CUSTOM</strong>: use custom configuration (HTTP protocol)</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -230,6 +227,7 @@ public class DescribeBackupClientsResponseBody extends TeaModel {
          * <hr>
          */
         @NameInMap("ProxyPassword")
+        @Deprecated
         public String proxyPassword;
 
         /**
@@ -251,7 +249,7 @@ public class DescribeBackupClientsResponseBody extends TeaModel {
         public String proxyUser;
 
         /**
-         * <p>Indicates whether to use HTTPS to transmit data plane data. Valid values:</p>
+         * <p>Specifies whether to use HTTPS to transmit data plane data. Valid values:</p>
          * <ul>
          * <li>true: HTTPS is used.</li>
          * <li>false: HTTP is used.</li>
@@ -324,6 +322,7 @@ public class DescribeBackupClientsResponseBody extends TeaModel {
             return this.proxyHost;
         }
 
+        @Deprecated
         public DescribeBackupClientsResponseBodyClientsSettings setProxyPassword(String proxyPassword) {
             this.proxyPassword = proxyPassword;
             return this;
@@ -362,9 +361,9 @@ public class DescribeBackupClientsResponseBody extends TeaModel {
         /**
          * <p>The tag key of the vault. Valid values of N: 1 to 20.</p>
          * <ul>
-         * <li>The tag key cannot start with <code>aliyun</code> or <code>acs:</code>. </li>
-         * <li>The tag key cannot contain <code>http://</code> or <code>https://</code>.</li>
-         * <li>The tag key cannot be an empty string.</li>
+         * <li>The key cannot start with <code>aliyun</code> or <code>acs:</code>. </li>
+         * <li>The key cannot contain <code>http://</code> or <code>https://</code>.</li>
+         * <li>The key cannot be an empty string.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -376,9 +375,9 @@ public class DescribeBackupClientsResponseBody extends TeaModel {
         /**
          * <p>The tag value of the vault. Valid values of N: 1 to 20.</p>
          * <ul>
-         * <li>The tag value cannot start with <code>aliyun</code> or <code>acs:</code>. </li>
-         * <li>The tag value cannot contain <code>http://</code> or <code>https://</code>.</li>
-         * <li>The tag value cannot be an empty string.</li>
+         * <li>The value cannot start with <code>aliyun</code> or <code>acs:</code>. </li>
+         * <li>The value cannot contain <code>http://</code> or <code>https://</code>.</li>
+         * <li>The value cannot be an empty string.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -412,10 +411,10 @@ public class DescribeBackupClientsResponseBody extends TeaModel {
 
     public static class DescribeBackupClientsResponseBodyClients extends TeaModel {
         /**
-         * <p>Indicates whether the client is a hardware monitoring all-in-one client. Valid values:</p>
+         * <p>Indicates whether the client is a hardware monitoring appliance client. Valid values:</p>
          * <ul>
-         * <li>true: The client is a hardware monitoring all-in-one client.</li>
-         * <li>false: The client is not a hardware monitoring all-in-one client.</li>
+         * <li>true: The client is a hardware monitoring appliance client.</li>
+         * <li>false: The client is not a hardware monitoring appliance client.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -440,8 +439,8 @@ public class DescribeBackupClientsResponseBody extends TeaModel {
         /**
          * <p>The protection status of the backup client. Valid values:</p>
          * <ul>
-         * <li><strong>UNPROTECTED</strong>: unprotected</li>
-         * <li><strong>PROTECTED</strong>: protected</li>
+         * <li><strong>UNPROTECTED</strong>: the server is unprotected</li>
+         * <li><strong>PROTECTED</strong>: the server is protected</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -498,8 +497,8 @@ public class DescribeBackupClientsResponseBody extends TeaModel {
         /**
          * <p>The instance ID.</p>
          * <ul>
-         * <li>If the client type is ECS file backup client, this parameter indicates the ECS instance ID.</li>
-         * <li>If the client type is local file backup client, this parameter indicates the hardware fingerprint generated based on system information.</li>
+         * <li>If the client is an ECS file backup client, this parameter indicates the ECS instance ID.</li>
+         * <li>If the client is a local file backup client, this parameter indicates the hardware fingerprint generated based on system information.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -518,7 +517,7 @@ public class DescribeBackupClientsResponseBody extends TeaModel {
         public String instanceName;
 
         /**
-         * <p>The last heartbeat time of the backup client. The time is a UNIX timestamp. Unit: seconds.</p>
+         * <p>The time when the last heartbeat was sent from the backup client. The time is a UNIX timestamp. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1554347313</p>

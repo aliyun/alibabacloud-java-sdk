@@ -18,7 +18,7 @@ public class DescribeBackupClientsShrinkRequest extends TeaModel {
      * <ul>
      * <li><strong>ECS_CLIENT</strong>: ECS file backup client.</li>
      * <li><strong>CONTAINER_CLIENT</strong>: container backup client.</li>
-     * <li><strong>LOCAL_CLIENT</strong>: local NAS backup, CPFS backup, archiving, or data synchronization client.</li>
+     * <li><strong>LOCAL_CLIENT</strong>: local NAS backup, CPFS backup, archive, or data synchronization client.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -75,7 +75,7 @@ public class DescribeBackupClientsShrinkRequest extends TeaModel {
     public java.util.List<DescribeBackupClientsShrinkRequestFilters> filters;
 
     /**
-     * <p>The ECS instance IDs.</p>
+     * <p>The list of ECS instance IDs.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;i-*********************&quot;]</p>
@@ -84,7 +84,7 @@ public class DescribeBackupClientsShrinkRequest extends TeaModel {
     public String instanceIdsShrink;
 
     /**
-     * <p>The page number. Pages start from 1. Default value: 1.</p>
+     * <p>The number of the page to return. Pages start from 1. Default value: 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -93,7 +93,7 @@ public class DescribeBackupClientsShrinkRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page. Valid values: 1 to 99. Default value: 10.</p>
+     * <p>The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -103,9 +103,6 @@ public class DescribeBackupClientsShrinkRequest extends TeaModel {
 
     /**
      * <p>The tag information.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>33738719#</p>
      */
     @NameInMap("Tag")
     public java.util.List<DescribeBackupClientsShrinkRequestTag> tag;
@@ -246,9 +243,9 @@ public class DescribeBackupClientsShrinkRequest extends TeaModel {
         /**
          * <p>The tag key of the vault. Valid values of N: 1 to 20.</p>
          * <ul>
-         * <li>The tag key cannot start with <code>aliyun</code> or <code>acs:</code>. </li>
-         * <li>The tag key cannot contain <code>http://</code> or <code>https://</code>.</li>
-         * <li>The tag key cannot be an empty string.</li>
+         * <li>The key cannot start with <code>aliyun</code> or <code>acs:</code>. </li>
+         * <li>The key cannot contain <code>http://</code> or <code>https://</code>.</li>
+         * <li>The key cannot be an empty string.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -260,9 +257,9 @@ public class DescribeBackupClientsShrinkRequest extends TeaModel {
         /**
          * <p>The tag value of the vault. Valid values of N: 1 to 20.</p>
          * <ul>
-         * <li>The tag value cannot start with <code>aliyun</code> or <code>acs:</code>. </li>
-         * <li>The tag value cannot contain <code>http://</code> or <code>https://</code>.</li>
-         * <li>The tag value cannot be an empty string.</li>
+         * <li>The value cannot start with <code>aliyun</code> or <code>acs:</code>. </li>
+         * <li>The value cannot contain <code>http://</code> or <code>https://</code>.</li>
+         * <li>The value cannot be an empty string.</li>
          * </ul>
          * 
          * <strong>example:</strong>

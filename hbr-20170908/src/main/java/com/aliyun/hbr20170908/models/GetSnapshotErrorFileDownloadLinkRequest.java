@@ -14,7 +14,7 @@ public class GetSnapshotErrorFileDownloadLinkRequest extends TeaModel {
     public String clientId;
 
     /**
-     * <p>The file that records backup failure information, including information about partially completed backups. Set the value to the ErrorFile field returned by operations such as ListSnapshots. The value is typically the backup job ID with a .csv suffix. Temporary report files that start with temp/ are also supported.</p>
+     * <p>The file that records backup failure information, including information about partially completed backups. The value is the ErrorFile field returned by operations such as ListSnapshots. It is usually the backup job ID with a .csv suffix. Temporary report files starting with temp/ are also supported.</p>
      * 
      * <strong>example:</strong>
      * <p>job-000***gb6_0.csv</p>
@@ -23,7 +23,7 @@ public class GetSnapshotErrorFileDownloadLinkRequest extends TeaModel {
     public String errorFile;
 
     /**
-     * <p><strong>[Deprecated]</strong> Do not specify this parameter.</p>
+     * <p>Deprecated. Do not specify this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>Deprecated</p>

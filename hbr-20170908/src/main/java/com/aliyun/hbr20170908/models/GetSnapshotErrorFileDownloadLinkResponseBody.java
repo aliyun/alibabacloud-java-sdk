@@ -14,7 +14,7 @@ public class GetSnapshotErrorFileDownloadLinkResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The returned message. The value is typically successful if the request is successful, or the corresponding error message if an error occurs.</p>
+     * <p>The return message. successful is returned if the request is successful. If an error occurs, the corresponding error message is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>successful</p>
@@ -42,7 +42,7 @@ public class GetSnapshotErrorFileDownloadLinkResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The download URL of the error file. The URL is a signed temporary Object Storage Service (OSS) URL and is valid for 1 hour.</p>
+     * <p>The download URL of the error file. It is a signed temporary Object Storage Service (OSS) URL that is valid for 1 hour.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://a-hbr-temp-cn-hangzhou.oss-cn-hangzhou.aliyuncs.com/job-000***gb6_0.csv?Expires=1649406469&OSSAccessKeyId=LTAI************&Signature=26%2B***KU8%3D">https://a-hbr-temp-cn-hangzhou.oss-cn-hangzhou.aliyuncs.com/job-000***gb6_0.csv?Expires=1649406469&amp;OSSAccessKeyId=LTAI************&amp;Signature=26%2B***KU8%3D</a></p>

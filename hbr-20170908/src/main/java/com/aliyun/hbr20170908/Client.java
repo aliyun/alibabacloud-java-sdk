@@ -5136,7 +5136,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the download URL of the error file for a backup point, which records backup failure information.</p>
+     * <p>Retrieves the download link for a backup point error file that records backup failure information.</p>
      * 
      * @param request GetSnapshotErrorFileDownloadLinkRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5180,7 +5180,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the download URL of the error file for a backup point, which records backup failure information.</p>
+     * <p>Retrieves the download link for a backup point error file that records backup failure information.</p>
      * 
      * @param request GetSnapshotErrorFileDownloadLinkRequest
      * @return GetSnapshotErrorFileDownloadLinkResponse
@@ -6791,6 +6791,62 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public UpdatePolicyV2Response updatePolicyV2(UpdatePolicyV2Request request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.updatePolicyV2WithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Updates the expiration time of a backup point.</p>
+     * 
+     * @param request UpdateSnapshotExpireTimeRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateSnapshotExpireTimeResponse
+     */
+    public UpdateSnapshotExpireTimeResponse updateSnapshotExpireTimeWithOptions(UpdateSnapshotExpireTimeRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.expireTime)) {
+            query.put("ExpireTime", request.expireTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.snapshotId)) {
+            query.put("SnapshotId", request.snapshotId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sourceType)) {
+            query.put("SourceType", request.sourceType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.vaultId)) {
+            query.put("VaultId", request.vaultId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateSnapshotExpireTime"),
+            new TeaPair("version", "2017-09-08"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateSnapshotExpireTimeResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Updates the expiration time of a backup point.</p>
+     * 
+     * @param request UpdateSnapshotExpireTimeRequest
+     * @return UpdateSnapshotExpireTimeResponse
+     */
+    public UpdateSnapshotExpireTimeResponse updateSnapshotExpireTime(UpdateSnapshotExpireTimeRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.updateSnapshotExpireTimeWithOptions(request, runtime);
     }
 
     /**
