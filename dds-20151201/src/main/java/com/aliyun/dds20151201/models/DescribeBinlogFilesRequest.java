@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeBinlogFilesRequest extends TeaModel {
     /**
-     * <p>The binlog ID. This parameter is not currently supported.</p>
+     * <p>The ID of the binary logs. This parameter is not supported.</p>
      * 
      * <strong>example:</strong>
      * <p>null</p>
@@ -14,7 +14,7 @@ public class DescribeBinlogFilesRequest extends TeaModel {
     public String binlogId;
 
     /**
-     * <p>The ID of the instance. If the instance is a sharded cluster, you must also specify the <strong>NodeId</strong> parameter.</p>
+     * <p>The instance ID. If this parameter is set to the ID of a sharded cluster instance, you must also specify the <strong>nodeid</strong> parameter.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,9 +24,9 @@ public class DescribeBinlogFilesRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The region where the cross-region backup is stored.</p>
+     * <p>The region where the geo-redundancy backup resides.</p>
      * <blockquote>
-     * <p>This parameter is required when you query cross-region backups.</p>
+     * <p>This parameter is required when you query geo-redundancy backups.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -36,7 +36,7 @@ public class DescribeBinlogFilesRequest extends TeaModel {
     public String destRegion;
 
     /**
-     * <p>The end time of the query. The time must be later than the start time. The time is in the <em>yyyy-MM-dd</em>T<em>HH:mm:ss.xxx</em>Z format. The time is displayed in UTC.</p>
+     * <p>The end time of the query. The end time must be later than the start time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss.xxx</i>Z format. The time must be in UTC.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -46,9 +46,9 @@ public class DescribeBinlogFilesRequest extends TeaModel {
     public String endTime;
 
     /**
-     * <p>The ID of the mongos node or shard node in the sharded cluster instance.</p>
+     * <p>Instance ID of the mongos or shard node in a sharded cluster instance.</p>
      * <blockquote>
-     * <p>This parameter is applicable only to sharded cluster instances.</p>
+     * <p>This parameter is valid only when the <strong>DBInstanceId</strong> parameter is set to instance ID of a sharded cluster instance.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -82,7 +82,7 @@ public class DescribeBinlogFilesRequest extends TeaModel {
     public Long pageSize;
 
     /**
-     * <p>The ID of the region.</p>
+     * <p>The region ID.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-zhangjiakou</p>
@@ -106,10 +106,10 @@ public class DescribeBinlogFilesRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The region of the source instance for a cross-region backup.</p>
+     * <p>The region where the source instance for geo-redundancy backup resides.</p>
      * <blockquote>
      * <ul>
-     * <li>This parameter is required when you query cross-region backups.</li>
+     * <li>This parameter is required when you query geo-redundancy backups.</li>
      * </ul>
      * </blockquote>
      * 
@@ -120,7 +120,7 @@ public class DescribeBinlogFilesRequest extends TeaModel {
     public String srcRegion;
 
     /**
-     * <p>The start time of the query. The time is in the <em>yyyy-MM-dd</em>T<em>HH:mm:ss.xxx</em>Z format. The time is displayed in UTC.</p>
+     * <p>The start time of the query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss.xxx</i>Z format. The time must be in UTC.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

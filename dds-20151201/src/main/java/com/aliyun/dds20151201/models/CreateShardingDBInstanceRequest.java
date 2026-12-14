@@ -8,11 +8,11 @@ public class CreateShardingDBInstanceRequest extends TeaModel {
      * <p>The password of the root account. The password must meet the following requirements:</p>
      * <ul>
      * <li>It must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.</li>
-     * <li>Special characters include !@#$%^&amp;*()_+-=.</li>
+     * <li>Special characters include ! @ # $ % ^ &amp; * ( ) _ + - =</li>
      * <li>It must be 8 to 32 characters in length.</li>
      * </ul>
      * <blockquote>
-     * <p>For more information about how to troubleshoot connection failures caused by special characters in database connection string, see <a href="https://help.aliyun.com/document_detail/471568.html">What do I do if a connection failure occurs because the username or password in database connection string contains special characters?</a>.</p>
+     * <p>For more information about how to resolve the issue where database connection fails because the account password in database connection string contains special characters, see <a href="https://help.aliyun.com/document_detail/471568.html">What do I do if database connection to an ApsaraDB for MongoDB instance fails because the account password in database connection string contains special characters?</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -28,7 +28,7 @@ public class CreateShardingDBInstanceRequest extends TeaModel {
      * <li><strong>false</strong>: disables auto-renewal. In this case, you must manually renew the instance. This is the default value.</li>
      * </ul>
      * <blockquote>
-     * <p>This parameter is valid and optional only when the <strong>ChargeType</strong> parameter is set to <strong>PrePaid</strong>.</p>
+     * <p>This parameter is available only when the <strong>ChargeType</strong> parameter is set to <strong>PrePaid</strong>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -38,7 +38,7 @@ public class CreateShardingDBInstanceRequest extends TeaModel {
     public String autoRenew;
 
     /**
-     * <p>The cluster backup ID.</p>
+     * <p>The ID of the cluster backup.</p>
      * <blockquote>
      * <ul>
      * <li>This parameter is required only when RestoreType is set to 2 or 3.</li>
@@ -54,8 +54,8 @@ public class CreateShardingDBInstanceRequest extends TeaModel {
     /**
      * <p>The billing method of the instance. Valid values:</p>
      * <ul>
-     * <li><strong>PostPaid</strong>: pay-as-you-go. This is the default value.</li>
-     * <li><strong>PrePaid</strong>: subscription.</li>
+     * <li><strong>PostPaid</strong>: Pay-as-you-go. This is the default value.</li>
+     * <li><strong>PrePaid</strong>: Subscription.</li>
      * </ul>
      * <blockquote>
      * <p>If you set this parameter to <strong>PrePaid</strong>, you must also specify the <strong>Period</strong> parameter.</p>
@@ -68,7 +68,7 @@ public class CreateShardingDBInstanceRequest extends TeaModel {
     public String chargeType;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+     * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>ETnLKlblzczshOTUbOCz****</p>
@@ -77,17 +77,17 @@ public class CreateShardingDBInstanceRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The information about the Configserver node.</p>
+     * <p>The information of the Configserver nodes.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("ConfigServer")
     public java.util.List<CreateShardingDBInstanceRequestConfigServer> configServer;
 
     /**
-     * <p>The instance name. The name must meet the following requirements:</p>
+     * <p>The instance name. The value must meet the following requirements:</p>
      * <ul>
-     * <li>It must start with a letter.</li>
-     * <li>It can contain digits, letters, underscores (_), periods (.), and hyphens (-).</li>
+     * <li>It must start with a letter or Chinese character.</li>
+     * <li>It can contain digits, Chinese characters, letters, underscores (_), periods (.), and hyphens (-).</li>
      * <li>It must be 2 to 256 characters in length.</li>
      * </ul>
      * 
@@ -107,11 +107,9 @@ public class CreateShardingDBInstanceRequest extends TeaModel {
     public String destRegion;
 
     /**
-     * <p>Specifies whether to perform a dry run on the request. Valid values:</p>
-     * <ul>
-     * <li>true: performs a dry run without executing the actual request. The system checks the request parameters, request format, service limits, and available resources. If the request fails the dry run, the system returns an error. If the request passes the dry run, the system returns the DryRunOperation error code.</li>
-     * <li>false: sends a normal request and executes the operation after the request passes the dry run. This is the default value.</li>
-     * </ul>
+     * <p>Specifies whether to perform a dry run on the request. Valid values:
+     * true: performs a dry run without executing the actual request. The system checks the request parameters, request format, service limits, and available resources. If the request fails the dry run, the corresponding error code is returned. If the request passes the dry run, the DryRunOperation error code is returned.
+     * false: performs a dry run and executes the actual request if the request passes the dry run. This is the default value.</p>
      */
     @NameInMap("DryRun")
     public Boolean dryRun;
@@ -126,7 +124,7 @@ public class CreateShardingDBInstanceRequest extends TeaModel {
     public Boolean encrypted;
 
     /**
-     * <p>The custom key ID.</p>
+     * <p>The ID of the custom key.</p>
      * 
      * <strong>example:</strong>
      * <p>2axxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx</p>
@@ -145,7 +143,7 @@ public class CreateShardingDBInstanceRequest extends TeaModel {
     public String engine;
 
     /**
-     * <p>The database version. Valid values:</p>
+     * <p>The database version number. Valid values:</p>
      * <ul>
      * <li><strong>8.0</strong></li>
      * <li><strong>7.0</strong></li>
@@ -157,8 +155,8 @@ public class CreateShardingDBInstanceRequest extends TeaModel {
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>For more information about the constraints on storage engines and versions, see <a href="https://help.aliyun.com/document_detail/61906.html">Versions and storage engines</a>.</li>
-     * <li>When you call this operation to clone an instance, the value of this parameter must be the same as that of the source instance.</li>
+     * <li>For more information about the constraints on storage DPI engines and versions, see <a href="https://help.aliyun.com/document_detail/61906.html">Versions and storage DPI engines</a>.</li>
+     * <li>When you invoke this operation to clone instance, the value of this parameter must be the same as that of the source instance.</li>
      * </ul>
      * </blockquote>
      * <p>This parameter is required.</p>
@@ -170,7 +168,7 @@ public class CreateShardingDBInstanceRequest extends TeaModel {
     public String engineVersion;
 
     /**
-     * <p>The global IP address whitelist templates of the instance. Separate multiple templates with commas (,). Each template must be unique.</p>
+     * <p>The global IP address whitelist templates of the instance. Separate multiple templates with commas (,). Duplicate templates are not allowed.</p>
      * 
      * <strong>example:</strong>
      * <p>g-qxieqf40xjst1ngpr3jz</p>
@@ -202,7 +200,7 @@ public class CreateShardingDBInstanceRequest extends TeaModel {
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>This parameter is valid only when the instance uses cloud disks.</li>
+     * <li>This parameter is available only when the instance uses cloud disks.</li>
      * <li>The value of this parameter cannot be the same as the value of <strong>ZoneId</strong> or <strong>SecondaryZoneId</strong>.</li>
      * <li>For more information about the multi-zone deployment policy for sharded cluster instances, see <a href="https://help.aliyun.com/document_detail/117865.html">Create a multi-zone sharded cluster instance</a>.</li>
      * </ul>
@@ -215,7 +213,7 @@ public class CreateShardingDBInstanceRequest extends TeaModel {
     public String hiddenZoneId;
 
     /**
-     * <p>The maintenance end time.</p>
+     * <p>The end time of the maintenance window.</p>
      * 
      * <strong>example:</strong>
      * <p>22:00Z</p>
@@ -224,7 +222,7 @@ public class CreateShardingDBInstanceRequest extends TeaModel {
     public String maintainEndTime;
 
     /**
-     * <p>The maintenance start time.</p>
+     * <p>The start time of the maintenance window.</p>
      * 
      * <strong>example:</strong>
      * <p>18:00Z</p>
@@ -233,7 +231,7 @@ public class CreateShardingDBInstanceRequest extends TeaModel {
     public String maintainStartTime;
 
     /**
-     * <p>The information about the mongos nodes.</p>
+     * <p>The information of the mongos nodes.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Mongos")
@@ -249,6 +247,12 @@ public class CreateShardingDBInstanceRequest extends TeaModel {
     @NameInMap("NetworkType")
     public String networkType;
 
+    /**
+     * <p>Specifies whether to enable the search node.</p>
+     */
+    @NameInMap("OpenSearch")
+    public Boolean openSearch;
+
     @NameInMap("OwnerAccount")
     public String ownerAccount;
 
@@ -259,7 +263,7 @@ public class CreateShardingDBInstanceRequest extends TeaModel {
      * <p>The subscription duration of the instance. Unit: months.</p>
      * <p>Valid values: <strong>1</strong> to <strong>9</strong>, <strong>12</strong>, <strong>24</strong>, <strong>36</strong>, and <strong>60</strong>.</p>
      * <blockquote>
-     * <p>This parameter is required and valid only when the <strong>ChargeType</strong> parameter is set to <strong>PrePaid</strong>.</p>
+     * <p>This parameter is required only when the <strong>ChargeType</strong> parameter is set to <strong>PrePaid</strong>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -269,7 +273,7 @@ public class CreateShardingDBInstanceRequest extends TeaModel {
     public Integer period;
 
     /**
-     * <p>The access protocol type. Valid values:</p>
+     * <p>The type of the access protocol. Valid values:</p>
      * <ul>
      * <li><strong>mongodb</strong>: MongoDB protocol.</li>
      * <li><strong>dynamodb</strong>: DynamoDB protocol.</li>
@@ -301,7 +305,7 @@ public class CreateShardingDBInstanceRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The information about the shard nodes.</p>
+     * <p>The information of the shard nodes.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("ReplicaSet")
@@ -317,9 +321,9 @@ public class CreateShardingDBInstanceRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The point in time to which you want to restore the instance. You can specify any point in time within the last seven days. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.</p>
+     * <p>The point in time to which you want to recover the instance. You can specify any point in time within the last seven days. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.</p>
      * <blockquote>
-     * <p>You must specify this parameter only when you call this operation to clone an instance. You must also specify the <strong>SrcDBInstanceId</strong> parameter.</p>
+     * <p>You must specify this parameter only when you invoke this operation to clone instance. You must also specify the <strong>SrcDBInstanceId</strong> parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -329,11 +333,11 @@ public class CreateShardingDBInstanceRequest extends TeaModel {
     public String restoreTime;
 
     /**
-     * <p>The backup restoration type. Valid values:</p>
+     * <p>The backup recover instance.</p>
      * <ul>
-     * <li>1: restore the instance to a specified point in time.</li>
-     * <li>2: restore a released instance to a specified backup set.</li>
-     * <li>3: restore the instance to a specified geo-redundant backup set.</li>
+     * <li>1: recover the instance to a specified point in time</li>
+     * <li>2: recover a released instance to a specified backup set</li>
+     * <li>3: recover the instance to a specified geo-redundancy set</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -341,6 +345,33 @@ public class CreateShardingDBInstanceRequest extends TeaModel {
      */
     @NameInMap("RestoreType")
     public String restoreType;
+
+    /**
+     * <p>The search node specifications.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>mdb.shard.2x.large.d</p>
+     */
+    @NameInMap("SearchClass")
+    public String searchClass;
+
+    /**
+     * <p>The number of search nodes. Default value: 2.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>2</p>
+     */
+    @NameInMap("SearchCount")
+    public Integer searchCount;
+
+    /**
+     * <p>The storage capacity of the search node. Unit: GB.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>20</p>
+     */
+    @NameInMap("SearchStorage")
+    public Integer searchStorage;
 
     /**
      * <p>The secondary zone 1 for multi-zone deployment. Valid values:</p>
@@ -364,7 +395,7 @@ public class CreateShardingDBInstanceRequest extends TeaModel {
      * <li><strong>eu-central-1b</strong>: Frankfurt Zone B.</li>
      * <li><strong>eu-central-1c</strong>: Frankfurt Zone C.<blockquote>
      * <ul>
-     * <li>This parameter is valid only when the instance uses cloud disks.</li>
+     * <li>This parameter is available only when the instance uses cloud disks.</li>
      * <li>The value of this parameter cannot be the same as the value of <strong>ZoneId</strong> or <strong>HiddenZoneId</strong>.</li>
      * <li>For more information about the multi-zone deployment policy for sharded cluster instances, see <a href="https://help.aliyun.com/document_detail/117865.html">Create a multi-zone sharded cluster instance</a>.</li>
      * </ul>
@@ -379,16 +410,16 @@ public class CreateShardingDBInstanceRequest extends TeaModel {
     public String secondaryZoneId;
 
     /**
-     * <p>The IP address whitelist of the instance. Separate multiple IP addresses with commas (,). Each IP address must be unique. The following formats are supported:</p>
+     * <p>The IP address whitelist of the instance. Separate multiple IP addresses with commas (,). Duplicate IP addresses are not allowed. The following formats are supported:</p>
      * <ul>
      * <li>0.0.0.0/0</li>
      * <li>IP addresses, such as 10.23.12.24.</li>
-     * <li>CIDR blocks, such as 10.23.12.0/24. 24 indicates the length of the prefix in the CIDR block, and the prefix length ranges from 1 to 32.</li>
+     * <li>CIDR blocks, such as 10.23.12.0/24. 24 indicates the length of the prefix in the CIDR block, and the prefix length is 1 to 32.</li>
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>You can add up to 1,000 IP addresses or CIDR blocks to the whitelist of an instance. The total number of IP addresses and CIDR blocks in all whitelist groups cannot exceed 1,000.</li>
-     * <li>0.0.0.0/0 indicates that all IP addresses can access the databases of the instance. This is a high-risk setting. Configure this setting with caution.</li>
+     * <li>You can add up to 1,000 IP addresses or CIDR blocks to the whitelist of an instance. The total number of IP addresses or CIDR blocks in all whitelist groups cannot exceed 1,000.</li>
+     * <li>0.0.0.0/0 indicates that all IP addresses can access the instance. This is a high-risk setting. Proceed with caution.</li>
      * </ul>
      * </blockquote>
      * 
@@ -399,9 +430,9 @@ public class CreateShardingDBInstanceRequest extends TeaModel {
     public String securityIPList;
 
     /**
-     * <p>The ID of the source instance.</p>
+     * <p>The source instance ID.</p>
      * <blockquote>
-     * <p>You must specify this parameter only when you call this operation to clone an instance. You must also specify the <strong>RestoreTime</strong> parameter.</p>
+     * <p>You must specify this parameter only when you invoke this operation to clone instance. You must also specify the <strong>RestoreTime</strong> parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -411,11 +442,11 @@ public class CreateShardingDBInstanceRequest extends TeaModel {
     public String srcDBInstanceId;
 
     /**
-     * <p>The region of the source instance.</p>
+     * <p>The area of the source instance.</p>
      * <blockquote>
      * <ul>
-     * <li>This parameter is required when the backup restoration type is rebuilding a deleted instance.</li>
-     * <li>This parameter is required when the backup restoration type is cloning from a geo-redundant backup.</li>
+     * <li>This parameter is required when the backup recover type is rebuilding a deleted instance.</li>
+     * <li>This parameter is required when the backup recover type is cloning from a geo-redundancy.</li>
      * </ul>
      * </blockquote>
      * 
@@ -426,11 +457,11 @@ public class CreateShardingDBInstanceRequest extends TeaModel {
     public String srcRegion;
 
     /**
-     * <p>The storage engine of the instance. Set the value to <strong>WiredTiger</strong>.</p>
+     * <p>The storage DPI engine of the instance. Set the value to <strong>WiredTiger</strong>.</p>
      * <blockquote>
      * <ul>
-     * <li>When you call this operation to clone an instance, the value of this parameter must be the same as that of the source instance.</li>
-     * <li>For more information about the constraints on storage engines and versions, see <a href="https://help.aliyun.com/document_detail/61906.html">Versions and storage engines</a>.</li>
+     * <li>When you invoke this operation to clone instance, the value of this parameter must be the same as that of the source instance.</li>
+     * <li>For more information about the constraints on storage DPI engines and versions, see <a href="https://help.aliyun.com/document_detail/61906.html">Versions and storage DPI engines</a>.</li>
      * </ul>
      * </blockquote>
      * 
@@ -450,8 +481,8 @@ public class CreateShardingDBInstanceRequest extends TeaModel {
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>Instances of version 4.4 or later support only cloud disks. If you do not specify this parameter, <strong>cloud_essd1</strong> is selected by default.</li>
-     * <li>Instances of version 4.2 or earlier support only local disks. If you do not specify this parameter, <strong>local_ssd</strong> is selected by default.</li>
+     * <li>Instances that run MongoDB 4.4 or later support only cloud disks. If you do not specify this parameter, <strong>cloud_essd1</strong> is selected by default.</li>
+     * <li>Instances that run MongoDB 4.2 or earlier support only local disks. If you do not specify this parameter, <strong>local_ssd</strong> is selected by default.</li>
      * </ul>
      * </blockquote>
      * 
@@ -657,6 +688,14 @@ public class CreateShardingDBInstanceRequest extends TeaModel {
         return this.networkType;
     }
 
+    public CreateShardingDBInstanceRequest setOpenSearch(Boolean openSearch) {
+        this.openSearch = openSearch;
+        return this;
+    }
+    public Boolean getOpenSearch() {
+        return this.openSearch;
+    }
+
     public CreateShardingDBInstanceRequest setOwnerAccount(String ownerAccount) {
         this.ownerAccount = ownerAccount;
         return this;
@@ -753,6 +792,30 @@ public class CreateShardingDBInstanceRequest extends TeaModel {
         return this.restoreType;
     }
 
+    public CreateShardingDBInstanceRequest setSearchClass(String searchClass) {
+        this.searchClass = searchClass;
+        return this;
+    }
+    public String getSearchClass() {
+        return this.searchClass;
+    }
+
+    public CreateShardingDBInstanceRequest setSearchCount(Integer searchCount) {
+        this.searchCount = searchCount;
+        return this;
+    }
+    public Integer getSearchCount() {
+        return this.searchCount;
+    }
+
+    public CreateShardingDBInstanceRequest setSearchStorage(Integer searchStorage) {
+        this.searchStorage = searchStorage;
+        return this;
+    }
+    public Integer getSearchStorage() {
+        return this.searchStorage;
+    }
+
     public CreateShardingDBInstanceRequest setSecondaryZoneId(String secondaryZoneId) {
         this.secondaryZoneId = secondaryZoneId;
         return this;
@@ -845,8 +908,8 @@ public class CreateShardingDBInstanceRequest extends TeaModel {
         /**
          * <p>The specifications of the Configserver node. Valid values:</p>
          * <ul>
-         * <li><strong>mdb.shard.2x.xlarge.d</strong>: 4 cores, 8 GB (dedicated). This specification is supported only by instances of version 4.4 or later.</li>
-         * <li><strong>dds.cs.mid</strong>: 1 core, 2 GB (general-purpose). This specification is supported only by instances of version 4.2 or earlier.</li>
+         * <li><strong>mdb.shard.2x.xlarge.d</strong>: 4 cores, 8 GB (dedicated). This specification is supported only by instances that run MongoDB 4.4 or later.</li>
+         * <li><strong>dds.cs.mid</strong>: 1 core, 2 GB (general-purpose). This specification is supported only by instances that run MongoDB 4.2 or earlier.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -897,7 +960,7 @@ public class CreateShardingDBInstanceRequest extends TeaModel {
          * <p>The specifications of the mongos node. For more information, see <a href="https://help.aliyun.com/document_detail/311414.html">Sharded cluster instance types</a>.</p>
          * <blockquote>
          * <ul>
-         * <li><strong>N</strong> in the parameter name specifies the Nth mongos node. For example, <strong>Mongos.2.Class</strong> specifies the specifications of the second mongos node.</li>
+         * <li><strong>N</strong> in the parameter name specifies the sequence number of the mongos node. For example, <strong>Mongos.2.Class</strong> specifies the specifications of the second mongos node.</li>
          * <li>Valid values of <strong>N</strong>: <strong>2</strong> to <strong>32</strong>.</li>
          * </ul>
          * </blockquote>
@@ -929,7 +992,7 @@ public class CreateShardingDBInstanceRequest extends TeaModel {
          * <p>The specifications of the shard node. For more information, see <a href="https://help.aliyun.com/document_detail/311414.html">Sharded cluster instance types</a>.</p>
          * <blockquote>
          * <ul>
-         * <li><strong>N</strong> in the parameter name specifies the Nth shard node. For example, <strong>ReplicaSet.2.Class</strong> specifies the specifications of the second shard node.</li>
+         * <li><strong>N</strong> in the parameter name specifies the sequence number of the shard node. For example, <strong>ReplicaSet.2.Class</strong> specifies the specifications of the second shard node.</li>
          * <li>Valid values of <strong>N</strong>: <strong>2</strong> to <strong>32</strong>.</li>
          * </ul>
          * </blockquote>
@@ -945,7 +1008,7 @@ public class CreateShardingDBInstanceRequest extends TeaModel {
          * <p>The number of read-only nodes in the shard node.</p>
          * <p>Valid values: <strong>0</strong> to <strong>5</strong>. Default value: <strong>0</strong>.</p>
          * <blockquote>
-         * <p><strong>N</strong> in the parameter name specifies the Nth shard node. For example, <strong>ReplicaSet.2.ReadonlyReplicas</strong> specifies the number of read-only nodes in the second shard node.</p>
+         * <p><strong>N</strong> in the parameter name specifies the sequence number of the shard node. For example, <strong>ReplicaSet.2.ReadonlyReplicas</strong> specifies the number of read-only nodes in the second shard node.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -959,7 +1022,7 @@ public class CreateShardingDBInstanceRequest extends TeaModel {
          * <blockquote>
          * <ul>
          * <li>The valid values are subject to the instance specifications. For more information, see <a href="https://help.aliyun.com/document_detail/311414.html">Sharded cluster instance types</a>.</li>
-         * <li><strong>N</strong> in the parameter name specifies the Nth shard node. For example, <strong>ReplicaSet.2.Storage</strong> specifies the storage capacity of the second shard node.</li>
+         * <li><strong>N</strong> in the parameter name specifies the sequence number of the shard node. For example, <strong>ReplicaSet.2.Storage</strong> specifies the storage capacity of the second shard node.</li>
          * </ul>
          * </blockquote>
          * <p>This parameter is required.</p>
@@ -1003,9 +1066,11 @@ public class CreateShardingDBInstanceRequest extends TeaModel {
 
     public static class CreateShardingDBInstanceRequestTag extends TeaModel {
         /**
-         * <p>The tag key.</p>
+         * <p>The key of the tag.</p>
          * <blockquote>
-         * <p><strong>N</strong> in the parameter name specifies the Nth tag. For example, <strong>Tag.1.Key</strong> specifies the key of the first tag, and <strong>Tag.2.Key</strong> specifies the key of the second tag.</p>
+         * <ul>
+         * <li><strong>N</strong> in the parameter name specifies the sequence number of the tag. For example, <strong>Tag.1.Key</strong> specifies the key of the first tag, and <strong>Tag.2.Key</strong> specifies the key of the second tag.</li>
+         * </ul>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1015,9 +1080,9 @@ public class CreateShardingDBInstanceRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value.</p>
+         * <p>The value of the tag.</p>
          * <blockquote>
-         * <p><strong>N</strong> in the parameter name specifies the Nth tag. For example, <strong>Tag.1.Value</strong> specifies the value of the first tag, and <strong>Tag.2.Value</strong> specifies the value of the second tag.</p>
+         * <p><strong>N</strong> in the parameter name specifies the sequence number of the tag. For example, <strong>Tag.1.Value</strong> specifies the value of the first tag, and <strong>Tag.2.Value</strong> specifies the value of the second tag.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

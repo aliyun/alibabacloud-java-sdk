@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeRenewalPriceResponseBody extends TeaModel {
     /**
-     * <p>The order details.</p>
+     * <p>The order information list.</p>
      */
     @NameInMap("Order")
     public DescribeRenewalPriceResponseBodyOrder order;
@@ -19,15 +19,9 @@ public class DescribeRenewalPriceResponseBody extends TeaModel {
     @NameInMap("RequestId")
     public String requestId;
 
-    /**
-     * <p>Details of the available promotion rules.</p>
-     */
     @NameInMap("Rules")
     public DescribeRenewalPriceResponseBodyRules rules;
 
-    /**
-     * <p>The sub-order details.</p>
-     */
     @NameInMap("SubOrders")
     public DescribeRenewalPriceResponseBodySubOrders subOrders;
 
@@ -181,14 +175,11 @@ public class DescribeRenewalPriceResponseBody extends TeaModel {
     }
 
     public static class DescribeRenewalPriceResponseBodyOrder extends TeaModel {
-        /**
-         * <p>The coupon details.</p>
-         */
         @NameInMap("Coupons")
         public DescribeRenewalPriceResponseBodyOrderCoupons coupons;
 
         /**
-         * <p>The currency of the transaction.</p>
+         * <p>The currency.</p>
          * 
          * <strong>example:</strong>
          * <p>USD</p>
@@ -197,7 +188,7 @@ public class DescribeRenewalPriceResponseBody extends TeaModel {
         public String currency;
 
         /**
-         * <p>The total discount amount for the order.</p>
+         * <p>The discount amount of the order.</p>
          * 
          * <strong>example:</strong>
          * <p>1144.8</p>
@@ -206,7 +197,7 @@ public class DescribeRenewalPriceResponseBody extends TeaModel {
         public Float discountAmount;
 
         /**
-         * <p>The original amount for the order.</p>
+         * <p>The original price of the order.</p>
          * 
          * <strong>example:</strong>
          * <p>1144.8</p>
@@ -214,14 +205,11 @@ public class DescribeRenewalPriceResponseBody extends TeaModel {
         @NameInMap("OriginalAmount")
         public Float originalAmount;
 
-        /**
-         * <p>The matched rule IDs.</p>
-         */
         @NameInMap("RuleIds")
         public DescribeRenewalPriceResponseBodyOrderRuleIds ruleIds;
 
         /**
-         * <p>The final trade amount for the order.</p>
+         * <p>The actual transaction price of the order.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>

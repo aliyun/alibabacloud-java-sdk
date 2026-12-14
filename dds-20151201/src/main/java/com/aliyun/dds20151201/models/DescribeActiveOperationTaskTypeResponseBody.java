@@ -14,7 +14,7 @@ public class DescribeActiveOperationTaskTypeResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The O\&amp;M tasks.</p>
+     * <p>The O&amp;M tasks.</p>
      */
     @NameInMap("TypeList")
     public java.util.List<DescribeActiveOperationTaskTypeResponseBodyTypeList> typeList;

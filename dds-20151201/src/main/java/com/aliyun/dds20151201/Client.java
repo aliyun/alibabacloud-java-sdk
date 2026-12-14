@@ -747,7 +747,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The instance status must be running when you invoke the CreateBackup operation.</p>
+     * <p>The instance status must be Running when you invoke the CreateBackup operation.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a backup for an ApsaraDB for MongoDB instance.</p>
@@ -765,6 +765,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.backupRetentionPeriod)) {
             query.put("BackupRetentionPeriod", request.backupRetentionPeriod);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.comment)) {
+            query.put("Comment", request.comment);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.DBInstanceId)) {
@@ -806,7 +810,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The instance status must be running when you invoke the CreateBackup operation.</p>
+     * <p>The instance status must be Running when you invoke the CreateBackup operation.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a backup for an ApsaraDB for MongoDB instance.</p>
@@ -822,7 +826,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.
-     * For more information about ApsaraDB for MongoDB instance specifications, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance specifications</a>.
+     * For the specifications of ApsaraDB for MongoDB instances, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance specifications</a>.
      * To create a sharded cluster instance, call the <a href="https://help.aliyun.com/document_detail/61884.html">CreateShardingDBInstance</a> operation.</p>
      * 
      * <b>summary</b> : 
@@ -923,6 +927,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("NetworkType", request.networkType);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.openSearch)) {
+            query.put("OpenSearch", request.openSearch);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.ownerAccount)) {
             query.put("OwnerAccount", request.ownerAccount);
         }
@@ -969,6 +977,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.restoreType)) {
             query.put("RestoreType", request.restoreType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.searchClass)) {
+            query.put("SearchClass", request.searchClass);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.searchCount)) {
+            query.put("SearchCount", request.searchCount);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.searchStorage)) {
+            query.put("SearchStorage", request.searchStorage);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.secondaryZoneId)) {
@@ -1035,7 +1055,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.
-     * For more information about ApsaraDB for MongoDB instance specifications, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance specifications</a>.
+     * For the specifications of ApsaraDB for MongoDB instances, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance specifications</a>.
      * To create a sharded cluster instance, call the <a href="https://help.aliyun.com/document_detail/61884.html">CreateShardingDBInstance</a> operation.</p>
      * 
      * <b>summary</b> : 
@@ -1368,8 +1388,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public CreateNodeRoleTagResponse createNodeRoleTagWithOptions(CreateNodeRoleTagRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.DBInstanceId)) {
             query.put("DBInstanceId", request.DBInstanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
+            query.put("DryRun", request.dryRun);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.ownerAccount)) {
@@ -1515,6 +1543,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("NetworkType", request.networkType);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.openSearch)) {
+            query.put("OpenSearch", request.openSearch);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.ownerAccount)) {
             query.put("OwnerAccount", request.ownerAccount);
         }
@@ -1561,6 +1593,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.restoreType)) {
             query.put("RestoreType", request.restoreType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.searchClass)) {
+            query.put("SearchClass", request.searchClass);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.searchCount)) {
+            query.put("SearchCount", request.searchCount);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.searchStorage)) {
+            query.put("SearchStorage", request.searchStorage);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.secondaryZoneId)) {
@@ -1879,16 +1923,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>When you invoke this operation, the instance must meet the following requirements: </p>
+     * <p>When you invoke this operation, the instance must meet the following conditions: </p>
      * <ul>
      * <li>The instance status is Running.</li>
      * <li>The instance is a sharded cluster instance.</li>
      * <li>The billing method of the instance is pay-as-you-go.</li>
-     * <li>The number of shard or mongos nodes in the instance is greater than 2.</li>
+     * <li>The number of shard or Mongos nodes in the instance must be greater than 2.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a shard or mongos node from an ApsaraDB for MongoDB sharded cluster instance.</p>
+     * <p>Deletes a shard or Mongos node from a MongoDB sharded cluster instance.</p>
      * 
      * @param request DeleteNodeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1903,6 +1947,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.DBInstanceId)) {
             query.put("DBInstanceId", request.DBInstanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
+            query.put("DryRun", request.dryRun);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.nodeId)) {
@@ -1944,16 +1992,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>When you invoke this operation, the instance must meet the following requirements: </p>
+     * <p>When you invoke this operation, the instance must meet the following conditions: </p>
      * <ul>
      * <li>The instance status is Running.</li>
      * <li>The instance is a sharded cluster instance.</li>
      * <li>The billing method of the instance is pay-as-you-go.</li>
-     * <li>The number of shard or mongos nodes in the instance is greater than 2.</li>
+     * <li>The number of shard or Mongos nodes in the instance must be greater than 2.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a shard or mongos node from an ApsaraDB for MongoDB sharded cluster instance.</p>
+     * <p>Deletes a shard or Mongos node from a MongoDB sharded cluster instance.</p>
      * 
      * @param request DeleteNodeRequest
      * @return DeleteNodeResponse
@@ -3082,8 +3130,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This operation returns product sales constraint information, which includes the allowed values for engines, instance types, and storage types in a specified region or zone. This information does not reflect real-time inventory availability and should not be used to determine whether resources are available. To evaluate whether a specific instance type has available inventory in a zone and whether an instance can be created, call the <a href="https://www.alibabacloud.com/help/en/mongodb/developer-reference/api-dds-2015-12-01-evaluateresource">EvaluateResource</a> operation.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Queries the available resources in the specified zone.</p>
+     * <p>Queries the list of instance types available for sale in a specified zone, which reflects product sales constraints rather than real-time inventory.</p>
      * 
      * @param request DescribeAvailableResourceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3162,8 +3213,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This operation returns product sales constraint information, which includes the allowed values for engines, instance types, and storage types in a specified region or zone. This information does not reflect real-time inventory availability and should not be used to determine whether resources are available. To evaluate whether a specific instance type has available inventory in a zone and whether an instance can be created, call the <a href="https://www.alibabacloud.com/help/en/mongodb/developer-reference/api-dds-2015-12-01-evaluateresource">EvaluateResource</a> operation.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Queries the available resources in the specified zone.</p>
+     * <p>Queries the list of instance types available for sale in a specified zone, which reflects product sales constraints rather than real-time inventory.</p>
      * 
      * @param request DescribeAvailableResourceRequest
      * @return DescribeAvailableResourceResponse
@@ -3595,7 +3649,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Query log backup files for an ApsaraDB for MongoDB instance.</p>
+     * <p>Queries the log backup files of an ApsaraDB for MongoDB instance.</p>
      * 
      * @param request DescribeBinlogFilesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3683,7 +3737,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Query log backup files for an ApsaraDB for MongoDB instance.</p>
+     * <p>Queries the log backup files of an ApsaraDB for MongoDB instance.</p>
      * 
      * @param request DescribeBinlogFilesRequest
      * @return DescribeBinlogFilesResponse
@@ -3696,10 +3750,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <p>For sharded cluster instances with cloud disks created before October 19, 2023, you must call the <a href="https://help.aliyun.com/document_detail/2587931.html">TransferClusterBackup</a> operation to convert shard backups to cluster backups before calling this operation.
-     * Sharded cluster instances with cloud disks created on or after October 19, 2023 use cluster backups by default.</p>
+     * For sharded cluster instances with cloud disks created on or after October 19, 2023, cluster backups are used by default.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the cluster backup sets of an ApsaraDB for MongoDB sharded cluster instance with cloud disks.</p>
+     * <p>Queries the cluster backup sets of an ApsaraDB for MongoDB sharded cluster instance that uses cloud disks.</p>
      * 
      * @param request DescribeClusterBackupsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3788,10 +3842,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <p>For sharded cluster instances with cloud disks created before October 19, 2023, you must call the <a href="https://help.aliyun.com/document_detail/2587931.html">TransferClusterBackup</a> operation to convert shard backups to cluster backups before calling this operation.
-     * Sharded cluster instances with cloud disks created on or after October 19, 2023 use cluster backups by default.</p>
+     * For sharded cluster instances with cloud disks created on or after October 19, 2023, cluster backups are used by default.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the cluster backup sets of an ApsaraDB for MongoDB sharded cluster instance with cloud disks.</p>
+     * <p>Queries the cluster backup sets of an ApsaraDB for MongoDB sharded cluster instance that uses cloud disks.</p>
      * 
      * @param request DescribeClusterBackupsRequest
      * @return DescribeClusterBackupsResponse
@@ -3891,7 +3945,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of an ApsaraDB for MongoDB instance.</p>
+     * <p>Queries the information of ApsaraDB for MongoDB instances.</p>
      * 
      * @param request DescribeDBInstanceAttributeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3955,7 +4009,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of an ApsaraDB for MongoDB instance.</p>
+     * <p>Queries the information of ApsaraDB for MongoDB instances.</p>
      * 
      * @param request DescribeDBInstanceAttributeRequest
      * @return DescribeDBInstanceAttributeResponse
@@ -4499,11 +4553,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>&lt;props=&quot;china&quot;&gt;By default, this operation queries the list of replica set instances (including single-node instances). If the request parameter <strong>DBInstanceType</strong> is not specified, the default value of this parameter is <strong>replicate</strong>. To query the list of sharded cluster instances, set <strong>DBInstanceType</strong> to <strong>sharding</strong>. To query the list of Serverless instances, set <strong>DBInstanceType</strong> to <strong>serverless</strong>.
-     * &lt;props=&quot;intl&quot;&gt;By default, this operation queries the list of replica set instances (including single-node instances). If the request parameter <strong>DBInstanceType</strong> is not specified, the default value of this parameter is <strong>replicate</strong>. To query the list of sharded cluster instances, set <strong>DBInstanceType</strong> to <strong>sharding</strong>.</p>
+     * <p>&lt;props=&quot;china&quot;&gt;By default, this operation queries a list of replica set instances (including standalone instances). If the <strong>DBInstanceType</strong> request parameter is not specified, the default value is <strong>replicate</strong>. To query a list of sharded cluster instances, set <strong>DBInstanceType</strong> to <strong>sharding</strong>. To query a list of serverless instances, set <strong>DBInstanceType</strong> to <strong>serverless</strong>.
+     * &lt;props=&quot;intl&quot;&gt;By default, this operation queries a list of replica set instances (including standalone instances). If the <strong>DBInstanceType</strong> request parameter is not specified, the default value is <strong>replicate</strong>. To query a list of sharded cluster instances, set <strong>DBInstanceType</strong> to <strong>sharding</strong>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of MongoDB instances.</p>
+     * <p>Queries a list of ApsaraDB for MongoDB instances.</p>
      * 
      * @param request DescribeDBInstancesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4558,6 +4612,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.expired)) {
             query.put("Expired", request.expired);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.keyId)) {
+            query.put("KeyId", request.keyId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.networkType)) {
@@ -4635,11 +4693,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>&lt;props=&quot;china&quot;&gt;By default, this operation queries the list of replica set instances (including single-node instances). If the request parameter <strong>DBInstanceType</strong> is not specified, the default value of this parameter is <strong>replicate</strong>. To query the list of sharded cluster instances, set <strong>DBInstanceType</strong> to <strong>sharding</strong>. To query the list of Serverless instances, set <strong>DBInstanceType</strong> to <strong>serverless</strong>.
-     * &lt;props=&quot;intl&quot;&gt;By default, this operation queries the list of replica set instances (including single-node instances). If the request parameter <strong>DBInstanceType</strong> is not specified, the default value of this parameter is <strong>replicate</strong>. To query the list of sharded cluster instances, set <strong>DBInstanceType</strong> to <strong>sharding</strong>.</p>
+     * <p>&lt;props=&quot;china&quot;&gt;By default, this operation queries a list of replica set instances (including standalone instances). If the <strong>DBInstanceType</strong> request parameter is not specified, the default value is <strong>replicate</strong>. To query a list of sharded cluster instances, set <strong>DBInstanceType</strong> to <strong>sharding</strong>. To query a list of serverless instances, set <strong>DBInstanceType</strong> to <strong>serverless</strong>.
+     * &lt;props=&quot;intl&quot;&gt;By default, this operation queries a list of replica set instances (including standalone instances). If the <strong>DBInstanceType</strong> request parameter is not specified, the default value is <strong>replicate</strong>. To query a list of sharded cluster instances, set <strong>DBInstanceType</strong> to <strong>sharding</strong>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of MongoDB instances.</p>
+     * <p>Queries a list of ApsaraDB for MongoDB instances.</p>
      * 
      * @param request DescribeDBInstancesRequest
      * @return DescribeDBInstancesResponse
@@ -5397,7 +5455,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the release notes of minor engine versions for a MongoDB instance.</p>
+     * <p>Queries the release notes of minor versions for a MongoDB instance.</p>
      * 
      * @param request DescribeKernelReleaseNotesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5406,6 +5464,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public DescribeKernelReleaseNotesResponse describeKernelReleaseNotesWithOptions(DescribeKernelReleaseNotesRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.characterType)) {
+            query.put("CharacterType", request.characterType);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.kernelVersion)) {
             query.put("KernelVersion", request.kernelVersion);
         }
@@ -5445,7 +5507,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the release notes of minor engine versions for a MongoDB instance.</p>
+     * <p>Queries the release notes of minor versions for a MongoDB instance.</p>
      * 
      * @param request DescribeKernelReleaseNotesRequest
      * @return DescribeKernelReleaseNotesResponse
@@ -5840,6 +5902,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("DBInstances", request.DBInstances);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.ignoreExistingNodes)) {
+            query.put("IgnoreExistingNodes", request.ignoreExistingNodes);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.orderParamOut)) {
             query.put("OrderParamOut", request.orderParamOut);
         }
@@ -6128,7 +6194,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>This operation applies to subscription MongoDB instances.</p>
      * 
      * <b>summary</b> : 
-     * <p>Get the price to renew a specific MongoDB instance for one month.</p>
+     * <p>Queries the price of renewing a specified MongoDB instance for one month.</p>
      * 
      * @param request DescribeRenewalPriceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6187,7 +6253,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>This operation applies to subscription MongoDB instances.</p>
      * 
      * <b>summary</b> : 
-     * <p>Get the price to renew a specific MongoDB instance for one month.</p>
+     * <p>Queries the price of renewing a specified MongoDB instance for one month.</p>
      * 
      * @param request DescribeRenewalPriceRequest
      * @return DescribeRenewalPriceResponse
@@ -6899,7 +6965,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries all tags in a specified region.</p>
+     * <p>Queries all tags in a specified region for ApsaraDB for MongoDB.</p>
      * 
      * @param request DescribeTagsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6959,7 +7025,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries all tags in a specified region.</p>
+     * <p>Queries all tags in a specified region for ApsaraDB for MongoDB.</p>
      * 
      * @param request DescribeTagsRequest
      * @return DescribeTagsResponse
@@ -7221,13 +7287,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation evaluates resources for ApsaraDB for MongoDB replica set and sharded cluster instances. It supports resource evaluation for creating replica set and sharded cluster instances, changing instance specifications, and adding nodes to sharded cluster instances.</p>
+     * <p>This operation is applicable to evaluating resources for ApsaraDB for MongoDB replica set and sharded cluster instances. It supports resource evaluation for purchasing new replica set and sharded cluster instances, changing instance specifications, and adding nodes to sharded clusters.</p>
      * <blockquote>
-     * <p>You can call this operation up to 200 times per minute. Exceeding this limit triggers throttling.</p>
+     * <p>You can call this operation up to 200 times per minute. If the limit is exceeded, traffic is throttled.
+     * To query the list of available instance types in a specified zone (based on sales constraints rather than real-time inventory), use the <a href="https://www.alibabacloud.com/help/en/mongodb/developer-reference/api-dds-2015-12-01-describeavailableresource">DescribeAvailableResource</a> operation.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Evaluates whether sufficient resources are available before you create an instance or change the specifications of an instance.</p>
+     * <p>Evaluates whether sufficient resources are available before purchasing a new instance or changing the specifications of an instance.</p>
      * 
      * @param request EvaluateResourceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7311,13 +7378,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation evaluates resources for ApsaraDB for MongoDB replica set and sharded cluster instances. It supports resource evaluation for creating replica set and sharded cluster instances, changing instance specifications, and adding nodes to sharded cluster instances.</p>
+     * <p>This operation is applicable to evaluating resources for ApsaraDB for MongoDB replica set and sharded cluster instances. It supports resource evaluation for purchasing new replica set and sharded cluster instances, changing instance specifications, and adding nodes to sharded clusters.</p>
      * <blockquote>
-     * <p>You can call this operation up to 200 times per minute. Exceeding this limit triggers throttling.</p>
+     * <p>You can call this operation up to 200 times per minute. If the limit is exceeded, traffic is throttled.
+     * To query the list of available instance types in a specified zone (based on sales constraints rather than real-time inventory), use the <a href="https://www.alibabacloud.com/help/en/mongodb/developer-reference/api-dds-2015-12-01-describeavailableresource">DescribeAvailableResource</a> operation.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Evaluates whether sufficient resources are available before you create an instance or change the specifications of an instance.</p>
+     * <p>Evaluates whether sufficient resources are available before purchasing a new instance or changing the specifications of an instance.</p>
      * 
      * @param request EvaluateResourceRequest
      * @return EvaluateResourceResponse
@@ -8349,10 +8417,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is applicable only to pay-as-you-go instances.</p>
+     * <p>Applies only to pay-as-you-go instances.</p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies instance release protection configuration.</p>
+     * <p>Configures release protection for an instance.</p>
      * 
      * @param request ModifyDBInstanceAttributeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8361,12 +8429,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ModifyDBInstanceAttributeResponse modifyDBInstanceAttributeWithOptions(ModifyDBInstanceAttributeRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.DBInstanceId)) {
             query.put("DBInstanceId", request.DBInstanceId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.DBInstanceReleaseProtection)) {
             query.put("DBInstanceReleaseProtection", request.DBInstanceReleaseProtection);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
+            query.put("DryRun", request.dryRun);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.ownerAccount)) {
@@ -8404,10 +8480,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is applicable only to pay-as-you-go instances.</p>
+     * <p>Applies only to pay-as-you-go instances.</p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies instance release protection configuration.</p>
+     * <p>Configures release protection for an instance.</p>
      * 
      * @param request ModifyDBInstanceAttributeRequest
      * @return ModifyDBInstanceAttributeResponse
@@ -8419,7 +8495,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies instance configuration</p>
+     * <p>Modifies the configuration of an instance.</p>
      * 
      * @param request ModifyDBInstanceConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8428,6 +8504,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ModifyDBInstanceConfigResponse modifyDBInstanceConfigWithOptions(ModifyDBInstanceConfigRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.configName)) {
             query.put("ConfigName", request.configName);
         }
@@ -8438,6 +8518,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.DBInstanceId)) {
             query.put("DBInstanceId", request.DBInstanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
+            query.put("DryRun", request.dryRun);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.ownerAccount)) {
@@ -8475,7 +8559,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies instance configuration</p>
+     * <p>Modifies the configuration of an instance.</p>
      * 
      * @param request ModifyDBInstanceConfigRequest
      * @return ModifyDBInstanceConfigResponse
@@ -8660,7 +8744,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>This feature is not supported if the disk space is less than 40 GB.</li>
      * <li>Only Upgrade/Downgrade to the cloud_auto cloud disk type is supported.</li>
-     * <li>The interval between two modifications of the IOPS provisioned performance for a single instance must exceed one hour. For more information, see <a href="https://help.aliyun.com/document_detail/413275.html">Modify the performance configurations of an ESSD AutoPL cloud disk</a>.</li>
+     * <li>The interval between two modifications of the IOPS provisioned performance for a single instance must be more than one hour. For more information, see <a href="https://help.aliyun.com/document_detail/413275.html">Modify the performance configuration of an ESSD AutoPL cloud disk</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -8685,6 +8769,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("BusinessInfo", request.businessInfo);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.couponNo)) {
             query.put("CouponNo", request.couponNo);
         }
@@ -8695,6 +8783,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.dbInstanceStorageType)) {
             query.put("DbInstanceStorageType", request.dbInstanceStorageType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
+            query.put("DryRun", request.dryRun);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.extraParam)) {
@@ -8735,7 +8827,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>This feature is not supported if the disk space is less than 40 GB.</li>
      * <li>Only Upgrade/Downgrade to the cloud_auto cloud disk type is supported.</li>
-     * <li>The interval between two modifications of the IOPS provisioned performance for a single instance must exceed one hour. For more information, see <a href="https://help.aliyun.com/document_detail/413275.html">Modify the performance configurations of an ESSD AutoPL cloud disk</a>.</li>
+     * <li>The interval between two modifications of the IOPS provisioned performance for a single instance must be more than one hour. For more information, see <a href="https://help.aliyun.com/document_detail/413275.html">Modify the performance configuration of an ESSD AutoPL cloud disk</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -8751,7 +8843,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the maintenance window of an ApsaraDB for MongoDB instance.</p>
+     * <p>Modifies the maintenance window of a MongoDB instance.</p>
      * 
      * @param request ModifyDBInstanceMaintainTimeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8760,8 +8852,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ModifyDBInstanceMaintainTimeResponse modifyDBInstanceMaintainTimeWithOptions(ModifyDBInstanceMaintainTimeRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.DBInstanceId)) {
             query.put("DBInstanceId", request.DBInstanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
+            query.put("DryRun", request.dryRun);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.maintainEndTime)) {
@@ -8807,7 +8907,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the maintenance window of an ApsaraDB for MongoDB instance.</p>
+     * <p>Modifies the maintenance window of a MongoDB instance.</p>
      * 
      * @param request ModifyDBInstanceMaintainTimeRequest
      * @return ModifyDBInstanceMaintainTimeResponse
@@ -8820,16 +8920,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Due to changes in the monitoring collection granularity adjustment feature, this operation is only applicable to the previous version of the MongoDB console.
-     * To use this operation, the instance must meet the following requirements:</p>
+     * <p>Due to changes in the monitoring collection granularity adjustment feature, this operation is only applicable to the legacy MongoDB console.
+     * When you call this operation, the instance must meet the following requirements:</p>
      * </blockquote>
      * <ul>
-     * <li>A replica set or sharded cluster instance is used.</li>
-     * <li>MongoDB 3.4 (the latest minor version) or MongoDB 4.0 is selected.</li>
+     * <li>The instance is a replica set instance or a sharded cluster instance.</li>
+     * <li>The instance runs MongoDB 3.4 (latest minor version) or 4.0.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Set the monitoring collection granularity for a MongoDB instance.</p>
+     * <p>Sets the monitoring collection granularity for a MongoDB instance.</p>
      * 
      * @param request ModifyDBInstanceMonitorRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8838,8 +8938,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ModifyDBInstanceMonitorResponse modifyDBInstanceMonitorWithOptions(ModifyDBInstanceMonitorRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.DBInstanceId)) {
             query.put("DBInstanceId", request.DBInstanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
+            query.put("DryRun", request.dryRun);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.granularity)) {
@@ -8882,16 +8990,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Due to changes in the monitoring collection granularity adjustment feature, this operation is only applicable to the previous version of the MongoDB console.
-     * To use this operation, the instance must meet the following requirements:</p>
+     * <p>Due to changes in the monitoring collection granularity adjustment feature, this operation is only applicable to the legacy MongoDB console.
+     * When you call this operation, the instance must meet the following requirements:</p>
      * </blockquote>
      * <ul>
-     * <li>A replica set or sharded cluster instance is used.</li>
-     * <li>MongoDB 3.4 (the latest minor version) or MongoDB 4.0 is selected.</li>
+     * <li>The instance is a replica set instance or a sharded cluster instance.</li>
+     * <li>The instance runs MongoDB 3.4 (latest minor version) or 4.0.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Set the monitoring collection granularity for a MongoDB instance.</p>
+     * <p>Sets the monitoring collection granularity for a MongoDB instance.</p>
      * 
      * @param request ModifyDBInstanceMonitorRequest
      * @return ModifyDBInstanceMonitorResponse
@@ -9188,10 +9296,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.
-     * This operation is applicable only to ApsaraDB for MongoDB &lt;props=&quot;china&quot;&gt;<ph>standalone instances, replica set instances, and serverless instances</ph>&lt;props=&quot;intl&quot;&gt;<ph>standalone instances and replica set instances</ph>. To modify the configurations of a sharded cluster instance, you can call the <a href="https://help.aliyun.com/document_detail/61923.html">ModifyNodeSpec</a>, <a href="https://help.aliyun.com/document_detail/61911.html">CreateNode</a>, <a href="https://help.aliyun.com/document_detail/61922.html">DeleteNode</a>, or <a href="https://help.aliyun.com/document_detail/61816.html">ModifyNodeSpecBatch</a> operation based on your business requirements.</p>
+     * This operation is applicable only to ApsaraDB for MongoDB &lt;props=&quot;china&quot;&gt;<ph>standalone instances, replica set instances, and serverless instances</ph>&lt;props=&quot;intl&quot;&gt;<ph>standalone instances and replica set instances</ph>. To modify the configurations of a sharded cluster instance, call the <a href="https://help.aliyun.com/document_detail/61923.html">ModifyNodeSpec</a>, <a href="https://help.aliyun.com/document_detail/61911.html">CreateNode</a>, <a href="https://help.aliyun.com/document_detail/61922.html">DeleteNode</a>, or <a href="https://help.aliyun.com/document_detail/61816.html">ModifyNodeSpecBatch</a> operation based on your business requirements.</p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the specifications or storage space of ApsaraDB for MongoDB standalone instances, replica set instances, and serverless instances. Serverless instances are supported only on the China site.</p>
+     * <p>Modifies the specifications or storage capacity of an ApsaraDB for MongoDB standalone instance, replica set instance, or serverless instance. Serverless instances are supported only on the China site.</p>
      * 
      * @param request ModifyDBInstanceSpecRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9230,6 +9338,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.DBInstanceStorage)) {
             query.put("DBInstanceStorage", request.DBInstanceStorage);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.deleteRoleIds)) {
+            query.put("DeleteRoleIds", request.deleteRoleIds);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
@@ -9320,10 +9432,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.
-     * This operation is applicable only to ApsaraDB for MongoDB &lt;props=&quot;china&quot;&gt;<ph>standalone instances, replica set instances, and serverless instances</ph>&lt;props=&quot;intl&quot;&gt;<ph>standalone instances and replica set instances</ph>. To modify the configurations of a sharded cluster instance, you can call the <a href="https://help.aliyun.com/document_detail/61923.html">ModifyNodeSpec</a>, <a href="https://help.aliyun.com/document_detail/61911.html">CreateNode</a>, <a href="https://help.aliyun.com/document_detail/61922.html">DeleteNode</a>, or <a href="https://help.aliyun.com/document_detail/61816.html">ModifyNodeSpecBatch</a> operation based on your business requirements.</p>
+     * This operation is applicable only to ApsaraDB for MongoDB &lt;props=&quot;china&quot;&gt;<ph>standalone instances, replica set instances, and serverless instances</ph>&lt;props=&quot;intl&quot;&gt;<ph>standalone instances and replica set instances</ph>. To modify the configurations of a sharded cluster instance, call the <a href="https://help.aliyun.com/document_detail/61923.html">ModifyNodeSpec</a>, <a href="https://help.aliyun.com/document_detail/61911.html">CreateNode</a>, <a href="https://help.aliyun.com/document_detail/61922.html">DeleteNode</a>, or <a href="https://help.aliyun.com/document_detail/61816.html">ModifyNodeSpecBatch</a> operation based on your business requirements.</p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the specifications or storage space of ApsaraDB for MongoDB standalone instances, replica set instances, and serverless instances. Serverless instances are supported only on the China site.</p>
+     * <p>Modifies the specifications or storage capacity of an ApsaraDB for MongoDB standalone instance, replica set instance, or serverless instance. Serverless instances are supported only on the China site.</p>
      * 
      * @param request ModifyDBInstanceSpecRequest
      * @return ModifyDBInstanceSpecResponse
@@ -9649,14 +9761,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a>.
-     * This operation is applicable to subscription instances.</p>
+     * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.
+     * This operation applies only to subscription instances.</p>
      * <blockquote>
-     * <p> When auto-renewal is enabled, your payment will be collected nine days before the expiration date of ApsaraDB for MongoDB. Ensure that your account has sufficient balance.</p>
+     * <p>Auto-renewal payments are deducted 9 days before the service expires. Make sure that your account balance is sufficient.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Enables or disables auto-renewal for an ApsaraDB for MongoDB instance.</p>
+     * <p>Configures auto-renewal for an ApsaraDB for MongoDB instance.</p>
      * 
      * @param request ModifyInstanceAutoRenewalAttributeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9669,8 +9781,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("AutoRenew", request.autoRenew);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.DBInstanceId)) {
             query.put("DBInstanceId", request.DBInstanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
+            query.put("DryRun", request.dryRun);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.duration)) {
@@ -9716,14 +9836,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a>.
-     * This operation is applicable to subscription instances.</p>
+     * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.
+     * This operation applies only to subscription instances.</p>
      * <blockquote>
-     * <p> When auto-renewal is enabled, your payment will be collected nine days before the expiration date of ApsaraDB for MongoDB. Ensure that your account has sufficient balance.</p>
+     * <p>Auto-renewal payments are deducted 9 days before the service expires. Make sure that your account balance is sufficient.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Enables or disables auto-renewal for an ApsaraDB for MongoDB instance.</p>
+     * <p>Configures auto-renewal for an ApsaraDB for MongoDB instance.</p>
      * 
      * @param request ModifyInstanceAutoRenewalAttributeRequest
      * @return ModifyInstanceAutoRenewalAttributeResponse
@@ -9821,13 +9941,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB before you call this operation.</p>
+     * <p>Before calling this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.</p>
      * <blockquote>
      * <p>This operation is applicable only to sharded cluster instances.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the specifications and storage space of nodes in a MongoDB sharded cluster instance.</p>
+     * <p>Modifies the specifications and storage space of nodes in an ApsaraDB for MongoDB sharded cluster instance.</p>
      * 
      * @param request ModifyNodeSpecRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9858,6 +9978,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.DBInstanceId)) {
             query.put("DBInstanceId", request.DBInstanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
+            query.put("DryRun", request.dryRun);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.effectiveTime)) {
@@ -9943,13 +10067,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB before you call this operation.</p>
+     * <p>Before calling this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.</p>
      * <blockquote>
      * <p>This operation is applicable only to sharded cluster instances.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the specifications and storage space of nodes in a MongoDB sharded cluster instance.</p>
+     * <p>Modifies the specifications and storage space of nodes in an ApsaraDB for MongoDB sharded cluster instance.</p>
      * 
      * @param request ModifyNodeSpecRequest
      * @return ModifyNodeSpecResponse
@@ -9961,10 +10085,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.
-     *  This operation is applicable only to ApsaraDB for MongoDB sharded cluster instances.
-     * When you perform batch upgrade or decrease the quota on multiple sharded cluster instances, the target specifications are subject to certain constraints. For example, for storage capacity expansion, the target capacity must be greater than or equal to the current capacity. If the specifications of multiple sharded cluster instances are inconsistent, the system randomly selects the specifications of one sharded cluster instance to construct the constraints, which may cause the upgrade or decrease the quota to fail.
-     * If the batch upgrade or decrease the quota process is not Normal, we recommend that you use the ModifyNodeSpec operation to perform an Upgrade/Downgrade on a single sharded cluster instance.</p>
+     * <p>Before calling this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.
+     * This operation is applicable only to ApsaraDB for MongoDB sharded cluster instances.
+     * When you perform batch operations to upgrade or decrease the quota for multiple sharded cluster instances, the target specifications are subject to certain constraints. For example, during storage capacity expansion, the target capacity must be greater than or equal to the current capacity. If the specifications of multiple sharded cluster instances are inconsistent, the system randomly selects the specifications of one sharded cluster instance to construct the constraint conditions, which may result in the failure to upgrade or decrease the quota. If the batch upgrade or decrease the quota cannot be performed normally, we recommend that you use the ModifyNodeSpec operation to Upgrade/Downgrade a single sharded cluster instance.</p>
      * 
      * <b>summary</b> : 
      * <p>Modifies the configurations of one or more Mongos or shard nodes in an ApsaraDB for MongoDB sharded cluster instance.</p>
@@ -9998,6 +10121,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.DBInstanceId)) {
             query.put("DBInstanceId", request.DBInstanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
+            query.put("DryRun", request.dryRun);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.effectiveTime)) {
@@ -10067,10 +10194,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.
-     *  This operation is applicable only to ApsaraDB for MongoDB sharded cluster instances.
-     * When you perform batch upgrade or decrease the quota on multiple sharded cluster instances, the target specifications are subject to certain constraints. For example, for storage capacity expansion, the target capacity must be greater than or equal to the current capacity. If the specifications of multiple sharded cluster instances are inconsistent, the system randomly selects the specifications of one sharded cluster instance to construct the constraints, which may cause the upgrade or decrease the quota to fail.
-     * If the batch upgrade or decrease the quota process is not Normal, we recommend that you use the ModifyNodeSpec operation to perform an Upgrade/Downgrade on a single sharded cluster instance.</p>
+     * <p>Before calling this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB.
+     * This operation is applicable only to ApsaraDB for MongoDB sharded cluster instances.
+     * When you perform batch operations to upgrade or decrease the quota for multiple sharded cluster instances, the target specifications are subject to certain constraints. For example, during storage capacity expansion, the target capacity must be greater than or equal to the current capacity. If the specifications of multiple sharded cluster instances are inconsistent, the system randomly selects the specifications of one sharded cluster instance to construct the constraint conditions, which may result in the failure to upgrade or decrease the quota. If the batch upgrade or decrease the quota cannot be performed normally, we recommend that you use the ModifyNodeSpec operation to Upgrade/Downgrade a single sharded cluster instance.</p>
      * 
      * <b>summary</b> : 
      * <p>Modifies the configurations of one or more Mongos or shard nodes in an ApsaraDB for MongoDB sharded cluster instance.</p>
@@ -10901,7 +11027,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to restart an instance, or to restart a specific shard or mongos node in a sharded cluster instance.</p>
+     * <p>You can call this operation to restart an instance or a specific shard or mongos node in a sharded cluster instance.</p>
      * 
      * <b>summary</b> : 
      * <p>Restarts a MongoDB instance.</p>
@@ -10913,8 +11039,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public RestartDBInstanceResponse restartDBInstanceWithOptions(RestartDBInstanceRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.DBInstanceId)) {
             query.put("DBInstanceId", request.DBInstanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
+            query.put("DryRun", request.dryRun);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.nodeId)) {
@@ -10968,7 +11102,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to restart an instance, or to restart a specific shard or mongos node in a sharded cluster instance.</p>
+     * <p>You can call this operation to restart an instance or a specific shard or mongos node in a sharded cluster instance.</p>
      * 
      * <b>summary</b> : 
      * <p>Restarts a MongoDB instance.</p>
@@ -10999,8 +11133,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public RestartNodeResponse restartNodeWithOptions(RestartNodeRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.DBInstanceId)) {
             query.put("DBInstanceId", request.DBInstanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
+            query.put("DryRun", request.dryRun);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.nodeId)) {
@@ -11069,16 +11211,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The instance must be running when you call this operation.</p>
+     * <p>When you invoke this operation, the required instance status is Running.</p>
      * <blockquote>
-     * </blockquote>
      * <ul>
-     * <li>This operation is applicable to replica set instances and sharded cluster instances, but cannot be performed on standalone instances.</li>
-     * <li>On replica set instances, the switch is performed between instances. On sharded cluster instances, the switch is performed between shards.</li>
+     * <li>This operation is applicable to replica set instances and sharded cluster instances. Standalone instances are not supported.</li>
+     * <li>For a replica set instance, the switchover is performed at the instance level. For a sharded cluster instance, the switchover is performed at the shard level.</li>
      * </ul>
+     * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Switches the primary and secondary nodes for an ApsaraDB for MongoDB instance.</p>
+     * <p>Switches the primary and secondary nodes of a MongoDB instance.</p>
      * 
      * @param request SwitchDBInstanceHARequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11087,8 +11229,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public SwitchDBInstanceHAResponse switchDBInstanceHAWithOptions(SwitchDBInstanceHARequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.DBInstanceId)) {
             query.put("DBInstanceId", request.DBInstanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
+            query.put("DryRun", request.dryRun);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.nodeId)) {
@@ -11138,16 +11288,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The instance must be running when you call this operation.</p>
+     * <p>When you invoke this operation, the required instance status is Running.</p>
      * <blockquote>
-     * </blockquote>
      * <ul>
-     * <li>This operation is applicable to replica set instances and sharded cluster instances, but cannot be performed on standalone instances.</li>
-     * <li>On replica set instances, the switch is performed between instances. On sharded cluster instances, the switch is performed between shards.</li>
+     * <li>This operation is applicable to replica set instances and sharded cluster instances. Standalone instances are not supported.</li>
+     * <li>For a replica set instance, the switchover is performed at the instance level. For a sharded cluster instance, the switchover is performed at the shard level.</li>
      * </ul>
+     * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Switches the primary and secondary nodes for an ApsaraDB for MongoDB instance.</p>
+     * <p>Switches the primary and secondary nodes of a MongoDB instance.</p>
      * 
      * @param request SwitchDBInstanceHARequest
      * @return SwitchDBInstanceHAResponse
@@ -11327,19 +11477,107 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Ensure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB before you call this operation.
+     * <p>Invokes the TransformDBInstanceToEcs operation to perform the instance migration of an ApsaraDB for MongoDB database instance from the local disk architecture to the cloud disk (ECS) architecture. Returns the order ID upon successful migration.</p>
+     * <blockquote>
+     * <ul>
+     * <li>Only pay-as-you-go instances are supported.</li>
+     * </ul>
+     * </blockquote>
+     * 
+     * <b>summary</b> : 
+     * <p>Migrates an instance from the local disk architecture to the cloud disk architecture.</p>
+     * 
+     * @param request TransformDBInstanceToEcsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return TransformDBInstanceToEcsResponse
+     */
+    public TransformDBInstanceToEcsResponse transformDBInstanceToEcsWithOptions(TransformDBInstanceToEcsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.autoPay)) {
+            query.put("AutoPay", request.autoPay);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.couponNo)) {
+            query.put("CouponNo", request.couponNo);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.DBInstanceId)) {
+            query.put("DBInstanceId", request.DBInstanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.DBInstanceStorageType)) {
+            query.put("DBInstanceStorageType", request.DBInstanceStorageType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.effectiveTime)) {
+            query.put("EffectiveTime", request.effectiveTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.orderType)) {
+            query.put("OrderType", request.orderType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.storage)) {
+            query.put("Storage", request.storage);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.targetClass)) {
+            query.put("TargetClass", request.targetClass);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "TransformDBInstanceToEcs"),
+            new TeaPair("version", "2015-12-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new TransformDBInstanceToEcsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Invokes the TransformDBInstanceToEcs operation to perform the instance migration of an ApsaraDB for MongoDB database instance from the local disk architecture to the cloud disk (ECS) architecture. Returns the order ID upon successful migration.</p>
+     * <blockquote>
+     * <ul>
+     * <li>Only pay-as-you-go instances are supported.</li>
+     * </ul>
+     * </blockquote>
+     * 
+     * <b>summary</b> : 
+     * <p>Migrates an instance from the local disk architecture to the cloud disk architecture.</p>
+     * 
+     * @param request TransformDBInstanceToEcsRequest
+     * @return TransformDBInstanceToEcsResponse
+     */
+    public TransformDBInstanceToEcsResponse transformDBInstanceToEcs(TransformDBInstanceToEcsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.transformDBInstanceToEcsWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB before you call this operation.
      * When you call this operation, the instance must meet the following requirements:</p>
      * <ul>
-     * <li>The instance status is Running.</li>
-     * <li>The instance does not have unpaid orders for billing method transform.</li>
-     * <li>The instance type is not a legacy instance type (an instance type that is no longer available). For more information about legacy instance types, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance types</a>.<blockquote>
+     * <li>The instance is in the Running state.</li>
+     * <li>The instance does not have unpaid orders for changing the billing method.</li>
+     * <li>The instance type is not a legacy instance type (no longer available for sale). For more information about legacy instance types, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance types</a>.<blockquote>
      * <p>To change the billing method of an instance of a legacy instance type, call the <a href="https://help.aliyun.com/document_detail/61816.html">ModifyDBInstanceSpec</a> or <a href="https://help.aliyun.com/document_detail/61923.html">ModifyNodeSpec</a> operation to change the instance type first.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Transforms the billing method of an ApsaraDB for MongoDB database instance by converting a pay-as-you-go instance to an upfront subscription instance or a subscription instance to a pay-as-you-go instance.</p>
+     * <p>Converts the billing method of an ApsaraDB for MongoDB instance from pay-as-you-go to subscription, or from subscription to pay-as-you-go.</p>
      * 
      * @param request TransformInstanceChargeTypeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11364,8 +11602,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("ChargeType", request.chargeType);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.couponNo)) {
             query.put("CouponNo", request.couponNo);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
+            query.put("DryRun", request.dryRun);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
@@ -11415,19 +11661,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Ensure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB before you call this operation.
+     * <p>Make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/mongodb/detail">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing">pricing</a> of ApsaraDB for MongoDB before you call this operation.
      * When you call this operation, the instance must meet the following requirements:</p>
      * <ul>
-     * <li>The instance status is Running.</li>
-     * <li>The instance does not have unpaid orders for billing method transform.</li>
-     * <li>The instance type is not a legacy instance type (an instance type that is no longer available). For more information about legacy instance types, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance types</a>.<blockquote>
+     * <li>The instance is in the Running state.</li>
+     * <li>The instance does not have unpaid orders for changing the billing method.</li>
+     * <li>The instance type is not a legacy instance type (no longer available for sale). For more information about legacy instance types, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance types</a>.<blockquote>
      * <p>To change the billing method of an instance of a legacy instance type, call the <a href="https://help.aliyun.com/document_detail/61816.html">ModifyDBInstanceSpec</a> or <a href="https://help.aliyun.com/document_detail/61923.html">ModifyNodeSpec</a> operation to change the instance type first.</p>
      * </blockquote>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Transforms the billing method of an ApsaraDB for MongoDB database instance by converting a pay-as-you-go instance to an upfront subscription instance or a subscription instance to a pay-as-you-go instance.</p>
+     * <p>Converts the billing method of an ApsaraDB for MongoDB instance from pay-as-you-go to subscription, or from subscription to pay-as-you-go.</p>
      * 
      * @param request TransformInstanceChargeTypeRequest
      * @return TransformInstanceChargeTypeResponse
@@ -11651,20 +11897,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The instance must be in the running state when you call this operation.</p>
+     * <p>When you invoke this operation, the instance status must be Running.</p>
      * <blockquote>
      * <ul>
-     * <li><p>The available database versions depend on the storage engine used by the instance. For more information, see <a href="https://help.aliyun.com/document_detail/398673.html">Upgrades of MongoDB major versions</a>. You can also call the <a href="https://help.aliyun.com/document_detail/141355.html">DescribeAvailableEngineVersion</a> operation to query the available database versions.</p>
-     * </li>
-     * <li><p>You cannot downgrade the MongoDB version of an instance after you upgrade it.</p>
-     * </li>
-     * <li><p>The instance is automatically restarted for two to three times during the upgrade process. Make sure that you upgrade the instance during off-peak hours.</p>
-     * </li>
+     * <li>The storage DPI engine of the instance imposes constraints on the selection of database versions. For details, see <a href="https://help.aliyun.com/document_detail/398673.html">MongoDB database version upgrade instructions</a>. You can also invoke the <a href="https://help.aliyun.com/document_detail/141355.html">DescribeAvailableEngineVersion</a> operation to query the versions to which the instance can be upgraded.</li>
+     * <li>After you upgrade the database version, you cannot downgrade it.</li>
+     * <li>During the upgrade procedure, the instance is automatically restarted two or three times. Make sure that you execute the upgrade during off-peak hours.</li>
      * </ul>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Upgrades the database version of an ApsaraDB for MongoDB instance.</p>
+     * <p>Upgrades the database version of a MongoDB instance.</p>
      * 
      * @param request UpgradeDBInstanceEngineVersionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11673,8 +11916,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public UpgradeDBInstanceEngineVersionResponse upgradeDBInstanceEngineVersionWithOptions(UpgradeDBInstanceEngineVersionRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.DBInstanceId)) {
             query.put("DBInstanceId", request.DBInstanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
+            query.put("DryRun", request.dryRun);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.engineVersion)) {
@@ -11720,20 +11971,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The instance must be in the running state when you call this operation.</p>
+     * <p>When you invoke this operation, the instance status must be Running.</p>
      * <blockquote>
      * <ul>
-     * <li><p>The available database versions depend on the storage engine used by the instance. For more information, see <a href="https://help.aliyun.com/document_detail/398673.html">Upgrades of MongoDB major versions</a>. You can also call the <a href="https://help.aliyun.com/document_detail/141355.html">DescribeAvailableEngineVersion</a> operation to query the available database versions.</p>
-     * </li>
-     * <li><p>You cannot downgrade the MongoDB version of an instance after you upgrade it.</p>
-     * </li>
-     * <li><p>The instance is automatically restarted for two to three times during the upgrade process. Make sure that you upgrade the instance during off-peak hours.</p>
-     * </li>
+     * <li>The storage DPI engine of the instance imposes constraints on the selection of database versions. For details, see <a href="https://help.aliyun.com/document_detail/398673.html">MongoDB database version upgrade instructions</a>. You can also invoke the <a href="https://help.aliyun.com/document_detail/141355.html">DescribeAvailableEngineVersion</a> operation to query the versions to which the instance can be upgraded.</li>
+     * <li>After you upgrade the database version, you cannot downgrade it.</li>
+     * <li>During the upgrade procedure, the instance is automatically restarted two or three times. Make sure that you execute the upgrade during off-peak hours.</li>
      * </ul>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Upgrades the database version of an ApsaraDB for MongoDB instance.</p>
+     * <p>Upgrades the database version of a MongoDB instance.</p>
      * 
      * @param request UpgradeDBInstanceEngineVersionRequest
      * @return UpgradeDBInstanceEngineVersionResponse
@@ -11745,16 +11993,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>When you call the UpgradeDBInstanceKernelVersion operation, the instance must be in the Running state.</p>
+     * <p>When you invoke the UpgradeDBInstanceKernelVersion operation, the instance status must be Running.</p>
      * <blockquote>
      * <ul>
-     * <li>The UpgradeDBInstanceKernelVersion operation is applicable to replica set and sharded cluster instances, but not to standalone instances.</li>
-     * <li>The instance will be restarted once during the upgrade. Call this operation during off-peak hours.</li>
+     * <li>The UpgradeDBInstanceKernelVersion operation applies to replica set instances and sharded cluster instances. Standalone instances are not supported.</li>
+     * <li>During the upgrade procedure, the instance is restarted once. Execute this operation during off-peak hours.</li>
      * </ul>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Upgrades the minor version of an ApsaraDB for MongoDB instance.</p>
+     * <p>Upgrades the minor database version of a MongoDB instance.</p>
      * 
      * @param request UpgradeDBInstanceKernelVersionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -11763,8 +12011,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public UpgradeDBInstanceKernelVersionResponse upgradeDBInstanceKernelVersionWithOptions(UpgradeDBInstanceKernelVersionRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.characterType)) {
+            query.put("CharacterType", request.characterType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.DBInstanceId)) {
             query.put("DBInstanceId", request.DBInstanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
+            query.put("DryRun", request.dryRun);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.ownerAccount)) {
@@ -11806,16 +12066,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>When you call the UpgradeDBInstanceKernelVersion operation, the instance must be in the Running state.</p>
+     * <p>When you invoke the UpgradeDBInstanceKernelVersion operation, the instance status must be Running.</p>
      * <blockquote>
      * <ul>
-     * <li>The UpgradeDBInstanceKernelVersion operation is applicable to replica set and sharded cluster instances, but not to standalone instances.</li>
-     * <li>The instance will be restarted once during the upgrade. Call this operation during off-peak hours.</li>
+     * <li>The UpgradeDBInstanceKernelVersion operation applies to replica set instances and sharded cluster instances. Standalone instances are not supported.</li>
+     * <li>During the upgrade procedure, the instance is restarted once. Execute this operation during off-peak hours.</li>
      * </ul>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Upgrades the minor version of an ApsaraDB for MongoDB instance.</p>
+     * <p>Upgrades the minor database version of a MongoDB instance.</p>
      * 
      * @param request UpgradeDBInstanceKernelVersionRequest
      * @return UpgradeDBInstanceKernelVersionResponse

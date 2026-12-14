@@ -126,7 +126,7 @@ public class DescribeHistoryTasksResponseBody extends TeaModel {
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p><code>{\\&quot;steps\\&quot;:[{\\&quot;action_info\\&quot;:{\\&quot;Waiting\\&quot;:[\\&quot;modifySwitchTime\\&quot;]},\\&quot;step_name\\&quot;:\\&quot;exec_task\\&quot;}]}</code></p>
+         * <p><code>{\&quot;steps\&quot;:[{\&quot;action_info\&quot;:{\&quot;Waiting\&quot;:[\&quot;modifySwitchTime\&quot;]},\&quot;step_name\&quot;:\&quot;exec_task\&quot;}]}</code></p>
          */
         @NameInMap("ActionInfo")
         public String actionInfo;
@@ -168,7 +168,7 @@ public class DescribeHistoryTasksResponseBody extends TeaModel {
         public String dbType;
 
         /**
-         * <p>The end time of the performed O\&amp;M task. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
+         * <p>The end time of the performed O&amp;M task. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-03-16T02:59Z</p>
@@ -249,7 +249,7 @@ public class DescribeHistoryTasksResponseBody extends TeaModel {
         public Integer remainTime;
 
         /**
-         * <p>The start time of the performed O\&amp;M task. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
+         * <p>The start time of the performed O&amp;M task. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-02-11T02:33Z</p>
@@ -286,7 +286,7 @@ public class DescribeHistoryTasksResponseBody extends TeaModel {
          * <p>The details of the task. The task details vary based on the value of the taskType parameter.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;callerUid\&quot;:\&quot;test\&quot;}</p>
+         * <p>{&quot;callerUid&quot;:&quot;test&quot;}</p>
          */
         @NameInMap("TaskDetail")
         public String taskDetail;

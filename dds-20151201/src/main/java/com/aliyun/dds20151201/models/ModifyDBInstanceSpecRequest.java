@@ -14,8 +14,8 @@ public class ModifyDBInstanceSpecRequest extends TeaModel {
      * <p>Specifies whether to enable automatic payment for the instance. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: enables automatic payment. This is the default value. Make sure that your account has sufficient balance.
-     * &lt;props=&quot;china&quot;&gt;- <strong>false</strong>: disables automatic payment. You can manually pay for the order in the ApsaraDB for MongoDB console. Log on to the console, choose <strong>Expenses</strong> &gt; <strong>Expenses and Costs</strong> in the upper-right corner, choose <strong>Purchase Orders</strong> &gt; <strong>My Orders</strong> in the left-side navigation pane, and then find the target order on the <strong>Product Orders</strong> tab to complete the payment.
-     * &lt;props=&quot;intl&quot;&gt;- <strong>false</strong>: disables automatic payment. You can manually pay for the order in the ApsaraDB for MongoDB console. Log on to the console, choose <strong>Expenses</strong> &gt; <strong>Expenses and Costs</strong> in the upper-right corner, click <strong>Order Management</strong> in the left-side navigation pane, and then find the target order on the <strong>Product Orders</strong> page to complete the payment.</li>
+     * &lt;props=&quot;china&quot;&gt;- <strong>false</strong>: disables automatic payment. You must manually pay for the order in the console. Log on to the ApsaraDB for MongoDB console. In the upper-right corner of the page, choose <strong>Expenses</strong> &gt; <strong>Expenses and Costs</strong>. In the left-side navigation pane, choose <strong>Orders</strong> &gt; <strong>My Orders</strong>. On the <strong>Orders</strong> tab, find the order and complete the payment.
+     * &lt;props=&quot;intl&quot;&gt;- <strong>false</strong>: disables automatic payment. You must manually pay for the order in the console. Log on to the ApsaraDB for MongoDB console. In the upper-right corner of the page, choose <strong>Expenses</strong> &gt; <strong>Expenses and Costs</strong>. In the left-side navigation pane, click <strong>Order Management</strong>. On the <strong>Orders</strong> page, find the order and complete the payment.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -34,7 +34,7 @@ public class ModifyDBInstanceSpecRequest extends TeaModel {
     public String businessInfo;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. The value must be unique across different requests and can be up to 64 ASCII characters in length. The value cannot contain non-ASCII characters.</p>
+     * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. Make sure that the value is unique across different requests. The value can be up to 64 ASCII characters in length and cannot contain non-ASCII characters.</p>
      * 
      * <strong>example:</strong>
      * <p>qwertyui1234567</p>
@@ -59,11 +59,11 @@ public class ModifyDBInstanceSpecRequest extends TeaModel {
      * <p>The instance type. &lt;props=&quot;intl&quot;&gt;<ph>For more information, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance types</a>. You can also call the <a href="https://help.aliyun.com/document_detail/149719.html">DescribeAvailableResource</a> operation to query instance types.</ph>
      * &lt;props=&quot;china&quot;&gt;</p>
      * <ul>
-     * <li>For standalone instances and replica set instances, this parameter specifies the instance type. For more information, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance types</a>. You can also call the <a href="https://help.aliyun.com/document_detail/149719.html">DescribeAvailableResource</a> operation to query the instance types of standalone instances and replica set instances.</li>
-     * <li>For serverless instances, this parameter specifies the compute specifications of the instance. Valid values: 100 to 8000.</li>
+     * <li>For standalone instances and replica set instances, set this parameter to the instance type. For more information, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance types</a>. You can also call the <a href="https://help.aliyun.com/document_detail/149719.html">DescribeAvailableResource</a> operation to query the instance types of standalone instances and replica set instances.</li>
+     * <li>For serverless instances, set this parameter to the compute specifications of the instance. Valid values: 100 to 8000.</li>
      * </ul>
      * <blockquote>
-     * <p>You must specify at least one of the <strong>DBInstanceClass</strong> and <strong>DBInstanceStorage</strong> parameters.</p>
+     * <p>You must specify at least one of this parameter and the <strong>DBInstanceStorage</strong> parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -83,16 +83,16 @@ public class ModifyDBInstanceSpecRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The instance storage. &lt;props=&quot;intl&quot;&gt;<ph>Valid values: 10 to 3000. Unit: GB. Step size: 10 GB. The valid values are subject to the instance type. For details, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance types</a>.</ph></p>
+     * <p>The storage capacity of the instance. &lt;props=&quot;intl&quot;&gt;<ph>Valid values: 10 to 3000. Unit: GB. The value must be a multiple of 10. The instance storage capacity is subject to the instance type. For more information, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance types</a>.</ph></p>
      * <p>&lt;props=&quot;china&quot;&gt;</p>
      * <ul>
-     * <li>For standalone instances and replica set instances, valid values are 10 to 3000. Unit: GB. Step size: 10 GB. The valid values are subject to the instance type. For details, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance types</a>.</li>
-     * <li>For serverless instances, valid values are 1 to 100. Unit: GB. Step size: 1 GB.</li>
+     * <li>For standalone instances and replica set instances, valid values are 10 to 3000. Unit: GB. The value must be a multiple of 10. The instance storage capacity is subject to the instance type. For more information, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance types</a>.</li>
+     * <li>For serverless instances, valid values are 1 to 100. Unit: GB. The value must be a multiple of 1.</li>
      * </ul>
      * <blockquote>
      * <ul>
      * <li>You must specify at least one of this parameter and the <strong>DBInstanceClass</strong> parameter.</li>
-     * <li>You cannot decrease the quota of storage space.</li>
+     * <li>You cannot downgrade the storage capacity.</li>
      * </ul>
      * </blockquote>
      * 
@@ -103,9 +103,20 @@ public class ModifyDBInstanceSpecRequest extends TeaModel {
     public String DBInstanceStorage;
 
     /**
-     * <p>Specifies whether to perform a dry run on the request. Valid values:
-     * true: performs a dry run without calling the operation. The system checks the request parameters, request format, business limits, and inventory. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, the DryRunOperation error code is returned.
-     * false: sends the normal request and directly performs the operation after the request passes the check. This is the default value.</p>
+     * <p>The IDs of the replica nodes to delete.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1004,2001</p>
+     */
+    @NameInMap("DeleteRoleIds")
+    public String deleteRoleIds;
+
+    /**
+     * <p>Specifies whether to perform a dry run on the request. Valid values:</p>
+     * <ul>
+     * <li>true: performs a dry run without calling the operation. The system checks the request parameters, request format, service limits, and inventory. If the request fails the dry run, the system returns an error. If the request passes the dry run, the system returns the DryRunOperation error code.</li>
+     * <li>false: sends the request. This is the default value. If the request passes the dry run, the system directly performs the operation.</li>
+     * </ul>
      */
     @NameInMap("DryRun")
     public Boolean dryRun;
@@ -143,7 +154,7 @@ public class ModifyDBInstanceSpecRequest extends TeaModel {
      * <li><strong>DOWNGRADE</strong>: downgrades the configurations.</li>
      * </ul>
      * <blockquote>
-     * <p>This parameter is available only when the billing method of the instance is subscription.</p>
+     * <p>You can specify this parameter only when the instance uses the subscription billing method.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -160,9 +171,9 @@ public class ModifyDBInstanceSpecRequest extends TeaModel {
 
     /**
      * <p>The number of read-only nodes. Valid values: <strong>0</strong> to <strong>5</strong>.</p>
-     * <p>If the network type of the instance includes only the <strong>classic network</strong> and <strong>VPC</strong>, you must enable Internet access or release the classic network before you can change the <strong>number of read-only nodes</strong>.</p>
+     * <p>If the instance is connected to both the <strong>classic network</strong> and a <strong>VPC</strong>, you must enable Internet access or release the classic network before you can change the <strong>number of read-only nodes</strong>.</p>
      * <blockquote>
-     * <p>You can log on to the ApsaraDB for MongoDB console and view the enabled network types on the <strong>Database Connections</strong> page.</p>
+     * <p>You can log on to the ApsaraDB for MongoDB console and go to the <strong>Database Connections</strong> page to view the enabled network types.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -224,12 +235,12 @@ public class ModifyDBInstanceSpecRequest extends TeaModel {
     /**
      * <p>The destination zone for the hidden node when you cloud disk instance across zones and change its configurations at the same time.</p>
      * <blockquote>
-     * <p>Notice: This parameter is supported only for instances that use cloud disks.</notice>
+     * <p>Notice: This parameter is supported only for instances with cloud disks.</notice>
      * Notice: The value of this parameter cannot be the same as the value of the TargetZoneId or TargetSecondaryZoneId parameter.</notice></p>
      * </blockquote>
      * <blockquote>
      * <ul>
-     * <li>You need to specify this parameter only when you cloud disk instance across zones and change its configurations at the same time.</li>
+     * <li>You must specify this parameter only when you cloud disk instance across zones and change its configurations at the same time.</li>
      * <li>This parameter is available only for multi-zone migration.</li>
      * <li>The destination zone and the current zone of the instance must be in the same region.</li>
      * <li>You can call the <a href="https://help.aliyun.com/document_detail/61933.html">DescribeRegions</a> operation to query zone IDs.</li>
@@ -245,10 +256,10 @@ public class ModifyDBInstanceSpecRequest extends TeaModel {
     /**
      * <p>The destination zone for the secondary node when you cloud disk instance across zones and change its configurations at the same time.</p>
      * <blockquote>
-     * <p>Notice: This parameter is supported only for instances that use cloud disks.</notice>
+     * <p>Notice: This parameter is supported only for instances with cloud disks.</notice>
      * Notice: The value of this parameter cannot be the same as the value of the TargetZoneId or TargetHiddenZoneId parameter.</notice></p>
      * <ul>
-     * <li>You need to specify this parameter only when you cloud disk instance across zones and change its configurations at the same time.</li>
+     * <li>You must specify this parameter only when you cloud disk instance across zones and change its configurations at the same time.</li>
      * <li>This parameter is available only for multi-zone migration.</li>
      * <li>The destination zone and the current zone of the instance must be in the same region.</li>
      * <li>You can call the <a href="https://help.aliyun.com/document_detail/61933.html">DescribeRegions</a> operation to query zone IDs.</li>
@@ -264,9 +275,9 @@ public class ModifyDBInstanceSpecRequest extends TeaModel {
     /**
      * <p>The ID of the destination vSwitch when you cloud disk instance across zones and change its configurations at the same time.</p>
      * <blockquote>
-     * <p>Notice: This parameter is supported only for instances that use cloud disks.</notice></p>
+     * <p>Notice: This parameter is supported only for instances with cloud disks.</notice></p>
      * <ul>
-     * <li>You need to specify this parameter only when you cloud disk instance across zones and change its configurations at the same time.</li>
+     * <li>You must specify this parameter only when you cloud disk instance across zones and change its configurations at the same time.</li>
      * </ul>
      * </blockquote>
      * 
@@ -277,12 +288,12 @@ public class ModifyDBInstanceSpecRequest extends TeaModel {
     public String targetVswitchId;
 
     /**
-     * <p>The destination active zone for instance migration during a configuration change across zones.</p>
+     * <p>The destination zone for the instance migration when you migrate the instance across zones and change its configurations at the same time. The instance will be active in this zone after migration.</p>
      * <blockquote>
      * <p>Notice: This parameter is supported only for cloud disk instances.</notice>
      * Notice: The value of this parameter cannot be the same as the value of the TargetSecondaryZoneId or TargetHiddenZoneId parameter.</notice></p>
      * <ul>
-     * <li>You need to specify this parameter only during a configuration change across zones.</li>
+     * <li>You must specify this parameter only when you migrate the instance across zones and change its configurations at the same time.</li>
      * <li>The destination zone and the current zone of the instance must be in the same region.</li>
      * <li>You can call the <a href="https://help.aliyun.com/document_detail/61933.html">DescribeRegions</a> operation to query zone IDs.</li>
      * </ul>
@@ -361,6 +372,14 @@ public class ModifyDBInstanceSpecRequest extends TeaModel {
     }
     public String getDBInstanceStorage() {
         return this.DBInstanceStorage;
+    }
+
+    public ModifyDBInstanceSpecRequest setDeleteRoleIds(String deleteRoleIds) {
+        this.deleteRoleIds = deleteRoleIds;
+        return this;
+    }
+    public String getDeleteRoleIds() {
+        return this.deleteRoleIds;
     }
 
     public ModifyDBInstanceSpecRequest setDryRun(Boolean dryRun) {

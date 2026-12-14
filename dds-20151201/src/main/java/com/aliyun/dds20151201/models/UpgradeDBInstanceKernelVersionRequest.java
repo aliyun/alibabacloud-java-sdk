@@ -5,7 +5,25 @@ import com.aliyun.tea.*;
 
 public class UpgradeDBInstanceKernelVersionRequest extends TeaModel {
     /**
-     * <p>The ID of the instance.</p>
+     * <p>The instance type. If you set this parameter to &quot;search&quot;, the search node is upgraded. If you do not specify this parameter, the original regular nodes in the instance are upgraded.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>search</p>
+     */
+    @NameInMap("CharacterType")
+    public String characterType;
+
+    /**
+     * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. The value must be unique across different requests and can be up to 64 ASCII characters in length. The value cannot contain non-ASCII characters.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>qwertyui1234567</p>
+     */
+    @NameInMap("ClientToken")
+    public String clientToken;
+
+    /**
+     * <p>The instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -13,6 +31,17 @@ public class UpgradeDBInstanceKernelVersionRequest extends TeaModel {
      */
     @NameInMap("DBInstanceId")
     public String DBInstanceId;
+
+    /**
+     * <p>Specifies whether to perform a dry run on the request. Valid values:</p>
+     * <ul>
+     * <li>true: performs a dry run without calling the operation. The system checks items such as request parameters, request format, business limits, and inventory. If the request fails the check, the corresponding error is returned. If the request passes the check, the DryRunOperation error code is returned.</li>
+     * <li>false: sends a normal request and directly performs the operation if the request passes the check.
+     * Default value: false.</li>
+     * </ul>
+     */
+    @NameInMap("DryRun")
+    public Boolean dryRun;
 
     @NameInMap("OwnerAccount")
     public String ownerAccount;
@@ -27,10 +56,10 @@ public class UpgradeDBInstanceKernelVersionRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The time when to perform the upgrade. Valid values:</p>
+     * <p>The upgrade mode for the instance version. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: immediately performs the upgrade.</li>
-     * <li><strong>1</strong>: performs the upgrade during the maintenance window.</li>
+     * <li>0: immediate upgrade</li>
+     * <li>1: upgrade within the maintenance window</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -44,12 +73,36 @@ public class UpgradeDBInstanceKernelVersionRequest extends TeaModel {
         return TeaModel.build(map, self);
     }
 
+    public UpgradeDBInstanceKernelVersionRequest setCharacterType(String characterType) {
+        this.characterType = characterType;
+        return this;
+    }
+    public String getCharacterType() {
+        return this.characterType;
+    }
+
+    public UpgradeDBInstanceKernelVersionRequest setClientToken(String clientToken) {
+        this.clientToken = clientToken;
+        return this;
+    }
+    public String getClientToken() {
+        return this.clientToken;
+    }
+
     public UpgradeDBInstanceKernelVersionRequest setDBInstanceId(String DBInstanceId) {
         this.DBInstanceId = DBInstanceId;
         return this;
     }
     public String getDBInstanceId() {
         return this.DBInstanceId;
+    }
+
+    public UpgradeDBInstanceKernelVersionRequest setDryRun(Boolean dryRun) {
+        this.dryRun = dryRun;
+        return this;
+    }
+    public Boolean getDryRun() {
+        return this.dryRun;
     }
 
     public UpgradeDBInstanceKernelVersionRequest setOwnerAccount(String ownerAccount) {

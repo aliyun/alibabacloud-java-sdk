@@ -27,7 +27,7 @@ public class DescribeDBInstancesRequest extends TeaModel {
     public String connectionDomain;
 
     /**
-     * <p>The instance specification. For more information about valid values, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance specifications</a>.</p>
+     * <p>The instance specifications. For more information, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance specifications</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>dds.mongo.mid</p>
@@ -38,13 +38,13 @@ public class DescribeDBInstancesRequest extends TeaModel {
     /**
      * <p>The instance name. The name must meet the following requirements:</p>
      * <ul>
-     * <li>It must start with a Chinese character or a letter.</li>
-     * <li>It can contain digits, Chinese characters, letters, underscores (_), and hyphens (-).</li>
+     * <li>It must start with a letter or a Chinese character.</li>
+     * <li>It can contain digits, letters, Chinese characters, underscores (_), and hyphens (-).</li>
      * <li>It must be 2 to 256 characters in length.</li>
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>TestDatabase</p>
+     * <p>Test database</p>
      */
     @NameInMap("DBInstanceDescription")
     public String DBInstanceDescription;
@@ -59,7 +59,7 @@ public class DescribeDBInstancesRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The instance status. For more details about valid values, see <a href="https://help.aliyun.com/document_detail/63870.html">Instance status table</a>.</p>
+     * <p>The instance status. For details, see <a href="https://help.aliyun.com/document_detail/63870.html">Instance status table</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>Running</p>
@@ -71,9 +71,9 @@ public class DescribeDBInstancesRequest extends TeaModel {
      * <p>The instance type. Valid values: </p>
      * <ul>
      * <li><strong>sharding</strong>: sharded cluster instance.</li>
-     * <li><strong>replicate</strong>: default value. Replica set instance or single-node instance.
+     * <li><strong>replicate</strong>: replica set and standalone instances (default).
      *  &lt;props=&quot;china&quot;&gt;</li>
-     * <li><strong>serverless</strong>: Serverless instance.</li>
+     * <li><strong>serverless</strong>: serverless instance.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -83,12 +83,12 @@ public class DescribeDBInstancesRequest extends TeaModel {
     public String DBInstanceType;
 
     /**
-     * <p>Specifies whether to filter standard or test instances.</p>
-     * <ol>
-     * <li>Single-node instances and DBFS instances: customized</li>
-     * <li>Standard instances (replica set and sharded cluster): standard</li>
-     * <li>Default (displays all instances): default</li>
-     * </ol>
+     * <p>Specifies whether to filter standard instances or test instances. Valid values:</p>
+     * <ul>
+     * <li><strong>customized</strong>: standalone instances and DBFS instances.</li>
+     * <li><strong>standard</strong>: standard instances, including replica set and sharded cluster instances.</li>
+     * <li><strong>default</strong>: all instances (default).</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>default</p>
@@ -124,7 +124,8 @@ public class DescribeDBInstancesRequest extends TeaModel {
     public String engineVersion;
 
     /**
-     * <p>The expiration time of the instance in the yyyy-MM-ddTHH:mm:ssZ format (UTC). This parameter is used to filter instances whose expiration time is earlier than or equal to the specified time.</p>
+     * <p>The expiration time of the instance. Specify the time in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * This parameter is used to filter instances whose expiration time is earlier than or equal to the specified time.</p>
      * 
      * <strong>example:</strong>
      * <p>2019-12-26T16:00:00Z</p>
@@ -135,8 +136,8 @@ public class DescribeDBInstancesRequest extends TeaModel {
     /**
      * <p>The expiration status of the instance. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: expired.</li>
-     * <li><strong>false</strong>: not expired.</li>
+     * <li><strong>true</strong>: The instance has expired.</li>
+     * <li><strong>false</strong>: The instance has not expired.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -144,6 +145,15 @@ public class DescribeDBInstancesRequest extends TeaModel {
      */
     @NameInMap("Expired")
     public String expired;
+
+    /**
+     * <p>The KMS key ID. If you specify this parameter, only instances that use this key for storage encryption (cloud disk encryption or TDE) are returned. If you do not specify this parameter, instances are not filtered by key, and all instances are returned. You can combine this parameter with other filter conditions such as DBInstanceId to perform an intersection query. Note: Instances with column encryption (encryption in transit, not encrypted at rest) are not included in key-based queries.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>5862xxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx</p>
+     */
+    @NameInMap("KeyId")
+    public String keyId;
 
     /**
      * <p>The network type of the instance. Valid values:</p>
@@ -188,7 +198,7 @@ public class DescribeDBInstancesRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/61933.html">DescribeRegions</a> operation to query the region ID.</p>
+     * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/61933.html">DescribeRegions</a> operation to query region IDs.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -232,7 +242,7 @@ public class DescribeDBInstancesRequest extends TeaModel {
     public java.util.List<DescribeDBInstancesRequestTag> tag;
 
     /**
-     * <p>The vSwitch ID of the VPC.</p>
+     * <p>The vSwitch ID.</p>
      * 
      * <strong>example:</strong>
      * <p>vsw-bp1vj604nj5a9zz74****</p>
@@ -250,7 +260,7 @@ public class DescribeDBInstancesRequest extends TeaModel {
     public String vpcId;
 
     /**
-     * <p>The zone ID. You can call the <a href="https://help.aliyun.com/document_detail/61933.html">DescribeRegions</a> operation to query the zone ID.</p>
+     * <p>The zone ID. You can call the <a href="https://help.aliyun.com/document_detail/61933.html">DescribeRegions</a> operation to query zone IDs.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou-b</p>
@@ -357,6 +367,14 @@ public class DescribeDBInstancesRequest extends TeaModel {
     }
     public String getExpired() {
         return this.expired;
+    }
+
+    public DescribeDBInstancesRequest setKeyId(String keyId) {
+        this.keyId = keyId;
+        return this;
+    }
+    public String getKeyId() {
+        return this.keyId;
     }
 
     public DescribeDBInstancesRequest setNetworkType(String networkType) {
@@ -475,9 +493,9 @@ public class DescribeDBInstancesRequest extends TeaModel {
         /**
          * <p>The tag key of the instance. Valid values of N: <strong>1</strong> to <strong>20</strong>.</p>
          * <ul>
-         * <li>The tag key cannot start with <code>aliyun</code>, <code>acs:</code>, <code>http://</code>, or <code>https://</code>.</li>
-         * <li>The tag key can be up to 64 characters in length.</li>
-         * <li>The tag key cannot be an empty string.</li>
+         * <li>It cannot start with <code>aliyun</code>, <code>acs:</code>, <code>http://</code>, or <code>https://</code>.</li>
+         * <li>It can be up to 64 characters in length.</li>
+         * <li>It cannot be an empty string.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -489,9 +507,9 @@ public class DescribeDBInstancesRequest extends TeaModel {
         /**
          * <p>The tag value of the instance. Valid values of N: <strong>1</strong> to <strong>20</strong>.</p>
          * <ul>
-         * <li>The tag value cannot start with <code>aliyun</code>, <code>acs:</code>, <code>http://</code>, or <code>https://</code>.</li>
-         * <li>The tag value can be up to 128 characters in length.</li>
-         * <li>The tag value can be an empty string.</li>
+         * <li>It cannot start with <code>aliyun</code>, <code>acs:</code>, <code>http://</code>, or <code>https://</code>.</li>
+         * <li>It can be up to 128 characters in length.</li>
+         * <li>The tag value can be empty.</li>
          * </ul>
          * 
          * <strong>example:</strong>

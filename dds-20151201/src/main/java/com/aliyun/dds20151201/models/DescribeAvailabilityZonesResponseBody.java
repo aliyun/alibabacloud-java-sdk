@@ -68,7 +68,7 @@ public class DescribeAvailabilityZonesResponseBody extends TeaModel {
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>杭州 可用区H</p>
+         * <p>Hangzhou Zone H</p>
          */
         @NameInMap("ZoneName")
         public String zoneName;

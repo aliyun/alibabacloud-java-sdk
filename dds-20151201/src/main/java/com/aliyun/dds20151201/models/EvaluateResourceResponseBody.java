@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class EvaluateResourceResponseBody extends TeaModel {
     /**
-     * <p>Indicates whether sufficient resources are available in the current region. Valid values:</p>
+     * <p>Indicates whether resources are available in the current region. Valid values:</p>
      * <ul>
      * <li><strong>1</strong>: Sufficient resources are available.</li>
-     * <li><strong>0</strong>: Insufficient resources are available.</li>
+     * <li><strong>0</strong>: Resources are insufficient.</li>
      * </ul>
      * 
      * <strong>example:</strong>

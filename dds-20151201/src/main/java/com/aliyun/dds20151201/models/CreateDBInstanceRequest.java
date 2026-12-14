@@ -8,11 +8,11 @@ public class CreateDBInstanceRequest extends TeaModel {
      * <p>The password of the root account. The password must meet the following requirements:</p>
      * <ul>
      * <li>It must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.</li>
-     * <li>Special characters include !@#$%^&amp;*()_+-=.</li>
+     * <li>Special characters include ! @ # $ % ^ &amp; * ( ) _ + - =</li>
      * <li>It must be 8 to 32 characters in length.</li>
      * </ul>
      * <blockquote>
-     * <p>For more information about how to resolve the issue where database connection fails due to special characters in the account password in the connection string, see <a href="https://help.aliyun.com/document_detail/471568.html">What do I do if the connection to an ApsaraDB for MongoDB instance fails because the username or password in the connection string contains special characters?</a>.</p>
+     * <p>For more information about how to troubleshoot the issue where the database connection fails because the account password in the connection string contains special characters, see <a href="https://help.aliyun.com/document_detail/471568.html">What do I do if the connection to an ApsaraDB for MongoDB instance fails because the account password in the connection string contains special characters?</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -24,8 +24,8 @@ public class CreateDBInstanceRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable auto-renewal for the instance. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: enables auto-renewal.</li>
-     * <li><strong>false</strong>: disables auto-renewal. In this case, you must manually renew the instance. This is the default value.</li>
+     * <li><strong>true</strong>: Enables auto-renewal.</li>
+     * <li><strong>false</strong>: Disables auto-renewal. Manual renewal is required. This is the default value.</li>
      * </ul>
      * <blockquote>
      * <p>This parameter is valid and optional only when the <strong>ChargeType</strong> parameter is set to <strong>PrePaid</strong>.</p>
@@ -38,9 +38,9 @@ public class CreateDBInstanceRequest extends TeaModel {
     public String autoRenew;
 
     /**
-     * <p>The ID of the backup set. You can call the <a href="https://help.aliyun.com/document_detail/62172.html">DescribeBackups</a> operation to query the backup set ID.</p>
+     * <p>The ID of the backup set. You can invoke the <a href="https://help.aliyun.com/document_detail/62172.html">DescribeBackups</a> operation to query the backup set ID.</p>
      * <blockquote>
-     * <p>This parameter is required only when you call this operation to clone an instance from a backup set. You must also specify the <strong>SrcDBInstanceId</strong> parameter.</p>
+     * <p>This parameter is required only when you invoke this operation to clone instance from a backup set. You must also specify the <strong>SrcDBInstanceId</strong> parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -61,8 +61,8 @@ public class CreateDBInstanceRequest extends TeaModel {
     /**
      * <p>The billing method of the instance. Valid values:</p>
      * <ul>
-     * <li><strong>PostPaid</strong>: pay-as-you-go. This is the default value.</li>
-     * <li><strong>PrePaid</strong>: subscription.</li>
+     * <li><strong>PostPaid</strong>: Pay-as-you-go. This is the default value.</li>
+     * <li><strong>PrePaid</strong>: Subscription.</li>
      * </ul>
      * <blockquote>
      * <p>When this parameter is set to <strong>PrePaid</strong>, you must also specify the <strong>Period</strong> parameter.</p>
@@ -75,7 +75,7 @@ public class CreateDBInstanceRequest extends TeaModel {
     public String chargeType;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. The value must be unique across different requests and can be up to 64 ASCII characters in length. The value cannot contain non-ASCII characters.</p>
+     * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The value can be up to 64 ASCII characters in length and cannot contain non-ASCII characters.</p>
      * 
      * <strong>example:</strong>
      * <p>ETnLKlblzczshOTUbOCz****</p>
@@ -89,8 +89,8 @@ public class CreateDBInstanceRequest extends TeaModel {
     /**
      * <p>Specifies whether to use a coupon. Valid values:</p>
      * <ul>
-     * <li><strong>default</strong> or <strong>null</strong>: uses a coupon. This is the default value.</li>
-     * <li><strong>youhuiquan_promotion_option_id_for_blank</strong>: does not use a coupon.</li>
+     * <li><strong>default</strong> or <strong>null</strong>: Uses a coupon. This is the default value.</li>
+     * <li><strong>youhuiquan_promotion_option_id_for_blank</strong>: Does not use a coupon.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -110,10 +110,10 @@ public class CreateDBInstanceRequest extends TeaModel {
     public String DBInstanceClass;
 
     /**
-     * <p>The name of the instance. The name must meet the following requirements:</p>
+     * <p>The instance name. The name must meet the following requirements:</p>
      * <ul>
      * <li>It must start with a letter or a Chinese character.</li>
-     * <li>It can contain digits, letters, Chinese characters, underscores (_), periods (.), and hyphens (-).</li>
+     * <li>It can contain letters, digits, Chinese characters, underscores (_), periods (.), and hyphens (-).</li>
      * <li>It must be 2 to 256 characters in length.</li>
      * </ul>
      * 
@@ -124,7 +124,7 @@ public class CreateDBInstanceRequest extends TeaModel {
     public String DBInstanceDescription;
 
     /**
-     * <p>The instance storage. Unit: GB.</p>
+     * <p>The instance storage space. Unit: GB.</p>
      * <p>The valid values are subject to the instance type. For details, see <a href="https://help.aliyun.com/document_detail/311410.html">Replica set instance types</a>.</p>
      * <p>This parameter is required.</p>
      * 
@@ -135,9 +135,9 @@ public class CreateDBInstanceRequest extends TeaModel {
     public Integer DBInstanceStorage;
 
     /**
-     * <p>The name of the database.</p>
+     * <p>The names of the databases.</p>
      * <blockquote>
-     * <p>When you call this operation to clone an instance, you can specify this parameter to specify the databases to be cloned. If you do not specify this parameter, all databases of the instance are cloned.</p>
+     * <p>When you invoke this operation to clone instance, you can specify this parameter to clone specific databases. If you do not specify this parameter, all databases of the instance are cloned.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -149,8 +149,8 @@ public class CreateDBInstanceRequest extends TeaModel {
     /**
      * <p>Specifies whether to perform a dry run on the request. Valid values:</p>
      * <ul>
-     * <li>true: performs a dry run without calling the operation. The system checks items such as request parameters, request format, business limits, and inventory. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned.</li>
-     * <li>false (default): sends a normal request. After the check succeeds, the operation is directly executed.</li>
+     * <li>true: Performs a dry run without calling the operation. The system checks the request parameters, request format, service limits, and available resources. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.</li>
+     * <li>false: Sends the request. If the request passes the check, the operation is performed. Default value: false.</li>
      * </ul>
      */
     @NameInMap("DryRun")
@@ -198,7 +198,7 @@ public class CreateDBInstanceRequest extends TeaModel {
      * <p>When you call this operation to clone clone instance or restore clone instance from the recycle bin, the value of this parameter must be the same as that of the source instance.</p>
      * </blockquote>
      * <blockquote>
-     * <p>Warning: Versions 3.4 and earlier are no longer available for sale.</p>
+     * <p>Warning: Versions 3.4 and earlier are no longer available for purchase.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -218,7 +218,7 @@ public class CreateDBInstanceRequest extends TeaModel {
     public String globalSecurityGroupIds;
 
     /**
-     * <p>The zone where the hidden node resides. You can specify this parameter for multi-zone deployment. Valid values:</p>
+     * <p>The zone ID of the hidden node. You can specify this parameter to implement multi-zone deployment. Valid values:</p>
      * <ul>
      * <li><strong>cn-hangzhou-g</strong>: Hangzhou Zone G.</li>
      * <li><strong>cn-hangzhou-h</strong>: Hangzhou Zone H.</li>
@@ -241,7 +241,7 @@ public class CreateDBInstanceRequest extends TeaModel {
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>This parameter is active only when the instance uses cloud disks.</li>
+     * <li>This parameter is active only when the instance uses a cloud disk.</li>
      * <li>The value of this parameter cannot be the same as the value of the <strong>ZoneId</strong> or <strong>SecondaryZoneId</strong> parameter.</li>
      * </ul>
      * </blockquote>
@@ -280,6 +280,12 @@ public class CreateDBInstanceRequest extends TeaModel {
     @NameInMap("NetworkType")
     public String networkType;
 
+    /**
+     * <p>Specifies whether to enable the search node.</p>
+     */
+    @NameInMap("OpenSearch")
+    public Boolean openSearch;
+
     @NameInMap("OwnerAccount")
     public String ownerAccount;
 
@@ -287,8 +293,8 @@ public class CreateDBInstanceRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The subscription duration of the instance. Unit: month.</p>
-     * <p>Valid values: <strong>1</strong> to <strong>9</strong> (integers), <strong>12</strong>, <strong>24</strong>, <strong>36</strong>, and <strong>60</strong>.</p>
+     * <p>The subscription duration of the instance. Unit: months.</p>
+     * <p>Valid values: <strong>1</strong> to <strong>9</strong>, <strong>12</strong>, <strong>24</strong>, <strong>36</strong>, and <strong>60</strong>.</p>
      * <blockquote>
      * <p>This parameter is required and valid only when the <strong>ChargeType</strong> parameter is set to <strong>PrePaid</strong>.</p>
      * </blockquote>
@@ -309,7 +315,7 @@ public class CreateDBInstanceRequest extends TeaModel {
     public Long provisionedIops;
 
     /**
-     * <p>The number of <strong>read-only nodes</strong> in the replica set instance. Valid values: <strong>0</strong> to <strong>5</strong> (integers). Default value: <strong>0</strong>.</p>
+     * <p>The number of <strong>read-only nodes</strong> in the replica set instance. Valid values: <strong>0</strong> to <strong>5</strong>. Default value: <strong>0</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -333,7 +339,7 @@ public class CreateDBInstanceRequest extends TeaModel {
     /**
      * <p>The number of <strong>primary and secondary nodes</strong> in the replica set instance. Valid values:</p>
      * <ul>
-     * <li><strong>3</strong> (default)</li>
+     * <li><strong>3</strong>: This is the default value.</li>
      * <li><strong>5</strong></li>
      * <li><strong>7</strong></li>
      * </ul>
@@ -357,9 +363,9 @@ public class CreateDBInstanceRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The point in time to which you want to restore the instance. You can specify any point in time within the last seven days. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.</p>
+     * <p>The point in time to which you want to recover the instance. You can specify any point in time within the last seven days. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.</p>
      * <blockquote>
-     * <p>This parameter is required only when you call this operation to clone an instance to a specific point in time. You must also specify the <strong>SrcDBInstanceId</strong> parameter.</p>
+     * <p>This parameter is required only when you invoke this operation to clone instance to a specific point in time. You must also specify the <strong>SrcDBInstanceId</strong> parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -369,12 +375,12 @@ public class CreateDBInstanceRequest extends TeaModel {
     public String restoreTime;
 
     /**
-     * <p>The backup restoration type of the instance. Valid values:</p>
+     * <p>Recover the instance from a backup.</p>
      * <ul>
-     * <li>0: restores the instance to a specified backup set</li>
-     * <li>1: restores the instance to a specified point in time</li>
-     * <li>2: restores a released instance to a specified backup set</li>
-     * <li>3: restores the instance to a specified geo-redundancy backup set</li>
+     * <li>0: Recover the instance to a specified backup set.</li>
+     * <li>1: Recover the instance to a specified point in time.</li>
+     * <li>2: Recover a released instance to a specified backup set.</li>
+     * <li>3: Recover the instance to a specified geo-redundancy backup set.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -384,7 +390,34 @@ public class CreateDBInstanceRequest extends TeaModel {
     public String restoreType;
 
     /**
-     * <p>The zone where the secondary node resides. You can specify this parameter for multi-zone deployment. Valid values:</p>
+     * <p>The node specifications of the search node.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>mdb.shard.2x.large.d</p>
+     */
+    @NameInMap("SearchClass")
+    public String searchClass;
+
+    /**
+     * <p>The number of search nodes. Default value: 2.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>2</p>
+     */
+    @NameInMap("SearchCount")
+    public Integer searchCount;
+
+    /**
+     * <p>The storage capacity of the search node. Unit: GB.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>20</p>
+     */
+    @NameInMap("SearchStorage")
+    public Integer searchStorage;
+
+    /**
+     * <p>The zone ID of the secondary node. You can specify this parameter to implement multi-zone deployment. Valid values:</p>
      * <ul>
      * <li><strong>cn-hangzhou-g</strong>: Hangzhou Zone G.</li>
      * <li><strong>cn-hangzhou-h</strong>: Hangzhou Zone H.</li>
@@ -407,7 +440,7 @@ public class CreateDBInstanceRequest extends TeaModel {
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>This parameter is active only when the instance uses cloud disks.</li>
+     * <li>This parameter is active only when the instance uses a cloud disk.</li>
      * <li>The value of this parameter cannot be the same as the value of the <strong>ZoneId</strong> or <strong>HiddenZoneId</strong> parameter.</li>
      * </ul>
      * </blockquote>
@@ -419,16 +452,16 @@ public class CreateDBInstanceRequest extends TeaModel {
     public String secondaryZoneId;
 
     /**
-     * <p>The IP address whitelist of the instance. Separate multiple IP addresses with commas (,). Duplicate IP addresses are not allowed. The following three formats are supported:</p>
+     * <p>The IP address whitelist of the instance. Separate multiple IP addresses with commas (,). Duplicate IP addresses are not allowed. The following formats are supported:</p>
      * <ul>
      * <li>0.0.0.0/0</li>
      * <li>IP address format, such as 10.23.12.24.</li>
-     * <li>CIDR format, such as 10.23.12.0/24. 24 indicates the length of the prefix in the CIDR block, and the valid range is 1 to 32.</li>
+     * <li>CIDR block format, such as 10.23.12.0/24. 24 indicates the length of the prefix in the CIDR block, and the valid range is 1 to 32.</li>
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>You can add up to 1,000 IP addresses or CIDR blocks to each instance. The total number of IP addresses or CIDR blocks in all IP address whitelist groups cannot exceed 1,000.</li>
-     * <li>0.0.0.0/0 indicates that all IP addresses can access the databases of the instance. This is a high-risk setting. Proceed with caution.</li>
+     * <li>You can add up to 1,000 IP addresses or CIDR blocks to the whitelist of an instance. The total number of IP addresses or CIDR blocks in all whitelist groups cannot exceed 1,000.</li>
+     * <li>0.0.0.0/0 indicates that all IP addresses can access the instance. This is a high-risk setting. Configure this setting with caution.</li>
      * </ul>
      * </blockquote>
      * 
@@ -441,7 +474,7 @@ public class CreateDBInstanceRequest extends TeaModel {
     /**
      * <p>The source instance ID.</p>
      * <blockquote>
-     * <p>When you call this operation to clone an instance, you must specify this parameter and the <strong>BackupId</strong> or <strong>RestoreTime</strong> parameter. When you call this operation to restore a revoked instance, you only need to specify this parameter, and you do not need to specify the <strong>BackupId</strong> or <strong>RestoreTime</strong> parameter.</p>
+     * <p>When you invoke this operation to clone instance, you must specify this parameter and the <strong>BackupId</strong> or <strong>RestoreTime</strong> parameter. When you invoke this operation to recover a revoked instance, you only need to specify this parameter, and you do not need to specify the <strong>BackupId</strong> or <strong>RestoreTime</strong> parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -451,7 +484,7 @@ public class CreateDBInstanceRequest extends TeaModel {
     public String srcDBInstanceId;
 
     /**
-     * <p>The region where the source instance resides.</p>
+     * <p>The region of the source instance.</p>
      * <blockquote>
      * <ul>
      * <li>This parameter is required when the backup restoration type is 2 or 3.</li>
@@ -469,7 +502,7 @@ public class CreateDBInstanceRequest extends TeaModel {
      * <blockquote>
      * <ul>
      * <li>When you call this operation to clone clone instance or restore clone instance from the recycle bin, the value of this parameter must be the same as that of the source instance.</li>
-     * <li>For more information about the constraints on the selection of storage engines and versions, see <a href="https://help.aliyun.com/document_detail/61906.html">Versions and storage engines</a>.</li>
+     * <li>For more information about the constraints on storage engines and versions, see <a href="https://help.aliyun.com/document_detail/61906.html">Versions and storage engines</a>.</li>
      * </ul>
      * </blockquote>
      * 
@@ -486,11 +519,11 @@ public class CreateDBInstanceRequest extends TeaModel {
      * <li><strong>cloud_essd2</strong>: PL2 ESSD.</li>
      * <li><strong>cloud_essd3</strong>: PL3 ESSD.</li>
      * <li><strong>cloud_auto</strong>: ESSD AutoPL cloud disk.</li>
-     * <li><strong>local_ssd</strong>: local SSD.</li>
+     * <li><strong>local_ssd</strong>: Local SSD.</li>
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>If you specify cloud_essd1 when you purchase a standalone instance, the instance actually uses a cloud_essd cloud disk.</li>
+     * <li>If you purchase a standalone instance and specify cloud_essd1, the instance actually uses an ESSD cloud disk.</li>
      * <li>ESSD AutoPL cloud disks are supported only on the Alibaba Cloud China site.</li>
      * <li>The default value for instances of version 4.4 and later is <strong>cloud_essd1</strong>.</li>
      * <li>The default value for instances of version 4.2 and earlier is <strong>local_ssd</strong>.</li>
@@ -723,6 +756,14 @@ public class CreateDBInstanceRequest extends TeaModel {
         return this.networkType;
     }
 
+    public CreateDBInstanceRequest setOpenSearch(Boolean openSearch) {
+        this.openSearch = openSearch;
+        return this;
+    }
+    public Boolean getOpenSearch() {
+        return this.openSearch;
+    }
+
     public CreateDBInstanceRequest setOwnerAccount(String ownerAccount) {
         this.ownerAccount = ownerAccount;
         return this;
@@ -817,6 +858,30 @@ public class CreateDBInstanceRequest extends TeaModel {
     }
     public String getRestoreType() {
         return this.restoreType;
+    }
+
+    public CreateDBInstanceRequest setSearchClass(String searchClass) {
+        this.searchClass = searchClass;
+        return this;
+    }
+    public String getSearchClass() {
+        return this.searchClass;
+    }
+
+    public CreateDBInstanceRequest setSearchCount(Integer searchCount) {
+        this.searchCount = searchCount;
+        return this;
+    }
+    public Integer getSearchCount() {
+        return this.searchCount;
+    }
+
+    public CreateDBInstanceRequest setSearchStorage(Integer searchStorage) {
+        this.searchStorage = searchStorage;
+        return this;
+    }
+    public Integer getSearchStorage() {
+        return this.searchStorage;
     }
 
     public CreateDBInstanceRequest setSecondaryZoneId(String secondaryZoneId) {

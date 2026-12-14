@@ -7,11 +7,11 @@ public class ModifyInstanceAutoRenewalAttributeRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable auto-renewal. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong></li>
-     * <li><strong>false</strong></li>
+     * <li><strong>true</strong>: enables auto-renewal.</li>
+     * <li><strong>false</strong>: disables auto-renewal.</li>
      * </ul>
      * <blockquote>
-     * <p> If this parameter is set to <strong>true</strong>, you must set the <strong>Duration</strong> parameter.</p>
+     * <p>When this parameter is set to <strong>true</strong>, you must also specify the <strong>Duration</strong> parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -22,7 +22,16 @@ public class ModifyInstanceAutoRenewalAttributeRequest extends TeaModel {
     public String autoRenew;
 
     /**
-     * <p>The ID of the instance.</p>
+     * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>qwertyui1234567</p>
+     */
+    @NameInMap("ClientToken")
+    public String clientToken;
+
+    /**
+     * <p>The instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -32,9 +41,20 @@ public class ModifyInstanceAutoRenewalAttributeRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The auto-renewal period. Valid values: <strong>1</strong> to <strong>12</strong>. Unit: month.</p>
+     * <p>Specifies whether to perform a dry run on the request. Valid values:</p>
+     * <ul>
+     * <li>true: performs a dry run without calling the operation. The system checks the request parameters, request format, service limits, and available resources. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.</li>
+     * <li>false (default): sends the request. If the request passes the dry run, the operation is performed.</li>
+     * </ul>
+     */
+    @NameInMap("DryRun")
+    public Boolean dryRun;
+
+    /**
+     * <p>The auto-renewal duration. Unit: months.</p>
+     * <p>Valid values: <strong>1</strong> to <strong>12</strong>.</p>
      * <blockquote>
-     * <p> This parameter is valid only when <strong>AutoRenew</strong> is set to <strong>true</strong>.</p>
+     * <p>This parameter is available and required only when the <strong>AutoRenew</strong> parameter is set to <strong>true</strong>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -50,7 +70,7 @@ public class ModifyInstanceAutoRenewalAttributeRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The region ID of the instance. You can call the <a href="https://help.aliyun.com/document_detail/62010.html">DescribeDBInstanceAttribute</a> operation to query the region ID of the instance.</p>
+     * <p>The region ID of the instance. You can call the <a href="https://help.aliyun.com/document_detail/62010.html">DescribeDBInstanceAttribute</a> operation to query the region ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -78,12 +98,28 @@ public class ModifyInstanceAutoRenewalAttributeRequest extends TeaModel {
         return this.autoRenew;
     }
 
+    public ModifyInstanceAutoRenewalAttributeRequest setClientToken(String clientToken) {
+        this.clientToken = clientToken;
+        return this;
+    }
+    public String getClientToken() {
+        return this.clientToken;
+    }
+
     public ModifyInstanceAutoRenewalAttributeRequest setDBInstanceId(String DBInstanceId) {
         this.DBInstanceId = DBInstanceId;
         return this;
     }
     public String getDBInstanceId() {
         return this.DBInstanceId;
+    }
+
+    public ModifyInstanceAutoRenewalAttributeRequest setDryRun(Boolean dryRun) {
+        this.dryRun = dryRun;
+        return this;
+    }
+    public Boolean getDryRun() {
+        return this.dryRun;
     }
 
     public ModifyInstanceAutoRenewalAttributeRequest setDuration(String duration) {

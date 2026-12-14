@@ -26,7 +26,7 @@ public class EvaluateResourceRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The database engine. Set the value to <strong>MongoDB</strong>.</p>
+     * <p>The database engine. Valid value: <strong>MongoDB</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>MongoDB</p>
@@ -53,7 +53,7 @@ public class EvaluateResourceRequest extends TeaModel {
     /**
      * <p>The number of read-only nodes in the instance. Valid values: <strong>1</strong> to <strong>5</strong>.</p>
      * <blockquote>
-     * <p>This parameter is not required for standalone instances<ph props ="china"> or serverless instances</ph>.</p>
+     * <p>This parameter is not required for standalone instances<ph props ="china"> and serverless instances</ph>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -63,7 +63,7 @@ public class EvaluateResourceRequest extends TeaModel {
     public String readonlyReplicas;
 
     /**
-     * <p>The region ID. You can call <a href="https://help.aliyun.com/document_detail/61933.html">DescribeRegions</a> to query available regions.</p>
+     * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/61933.html">DescribeRegions</a> operation to query available regions.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -75,11 +75,11 @@ public class EvaluateResourceRequest extends TeaModel {
     /**
      * <p>The number of nodes in the instance.</p>
      * <ul>
-     * <li><p>For a standalone instance, set the value to <strong>1</strong>.</p>
+     * <li><p>Set the value to <strong>1</strong> for a standalone instance.</p>
      * </li>
-     * <li><p>For an instance with shared storage, set the value to <strong>2</strong>.</p>
+     * <li><p>Set the value to <strong>2</strong> for a shared storage instance.</p>
      * </li>
-     * <li><p>For a replica set instance, valid values are <strong>3</strong>, <strong>5</strong>, and <strong>7</strong>.</p>
+     * <li><p>Valid values for a replica set instance: <strong>3</strong>, <strong>5</strong>, and <strong>7</strong>.</p>
      * </li>
      * </ul>
      * <p>&lt;props=&quot;china&quot;&gt;</p>
@@ -101,7 +101,7 @@ public class EvaluateResourceRequest extends TeaModel {
 
     /**
      * <p>The shard information of the sharded cluster instance. This parameter is required when you evaluate resources for a sharded cluster instance.</p>
-     * <p>When you evaluate resources for a new sharded cluster instance, you must specify the specifications of each shard in a JSON-formatted character string. Example:</p>
+     * <p>When you evaluate resources for purchasing a new sharded cluster instance, you must specify the specifications of each shard in a JSON-formatted character string. Example:</p>
      * <pre><code>{
      *      &quot;ConfigSvrs&quot;:
      *          [{&quot;Storage&quot;:20,&quot;DBInstanceClass&quot;:&quot;dds.cs.mid&quot;}],
@@ -111,23 +111,23 @@ public class EvaluateResourceRequest extends TeaModel {
      *          [{&quot;Storage&quot;:50,&quot;DBInstanceClass&quot;:&quot;dds.shard.standard&quot;},{&quot;Storage&quot;:50,&quot;DBInstanceClass&quot;:&quot;dds.shard.standard&quot;},   {&quot;Storage&quot;:50,&quot;DBInstanceClass&quot;:&quot;dds.shard.standard&quot;}]
      *  }
      * </code></pre>
-     * <p>The parameter descriptions in the example are as follows:</p>
+     * <p>The metric description in the example is as follows:</p>
      * <ul>
-     * <li>ConfigSvrs: the Configserver nodes.</li>
-     * <li>Mongos: the mongos nodes.</li>
-     * <li>Shards: the shard nodes.</li>
+     * <li>ConfigSvrs: the ConfigServer node.</li>
+     * <li>Mongos: the mongos node.</li>
+     * <li>Shards: the shard node.</li>
      * <li>Storage: the storage capacity of the target shard.</li>
-     * <li>DBInstanceClass: the instance type of the target shard. For more information, see <a href="https://help.aliyun.com/document_detail/311414.html">Sharded cluster instance types</a>.</li>
+     * <li>DBInstanceClass: the instance type of the target shard. For more details, see <a href="https://help.aliyun.com/document_detail/311414.html">Sharded cluster instance types</a>.</li>
      * </ul>
-     * <p>When you evaluate resources for upgrading or downgrading a sharded cluster instance, you only need to specify the node information in a JSON-formatted character string. Example:</p>
+     * <p>When you evaluate resources for the Upgrade/Downgrade of a sharded cluster instance, you only need to specify the node information in a JSON-formatted character string. Example:</p>
      * <pre><code>{
      *      &quot;NodeId&quot;: &quot;d-bp147c4d9ca7****&quot;, &quot;NodeClass&quot;: &quot;dds.shard.standard&quot;
      * } 
      * </code></pre>
-     * <p>The parameter descriptions in the example are as follows:</p>
+     * <p>The metric description in the example is as follows:</p>
      * <ul>
      * <li>NodeId: the ID of the target node.</li>
-     * <li>NodeClass: the instance type of the target node. For more information, see <a href="https://help.aliyun.com/document_detail/311414.html">Sharded cluster instance types</a>.</li>
+     * <li>NodeClass: the instance type of the target node. For more details, see <a href="https://help.aliyun.com/document_detail/311414.html">Sharded cluster instance types</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -149,7 +149,7 @@ public class EvaluateResourceRequest extends TeaModel {
     public String storage;
 
     /**
-     * <p>The zone ID. You can call <a href="https://help.aliyun.com/document_detail/61933.html">DescribeRegions</a> to query available zones.</p>
+     * <p>The zone ID. You can call the <a href="https://help.aliyun.com/document_detail/61933.html">DescribeRegions</a> operation to query available zones.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

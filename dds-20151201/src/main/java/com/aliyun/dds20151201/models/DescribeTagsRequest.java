@@ -7,7 +7,7 @@ public class DescribeTagsRequest extends TeaModel {
     /**
      * <p>The token used to start the next query to retrieve more results.</p>
      * <blockquote>
-     * <p>This parameter is not required in the first query. If not all results are returned in one query, you can pass in the NextToken value returned in the previous query to perform the query again.</p>
+     * <p>You do not need to specify this parameter for the first query. If a single query does not return all results, you can pass the NextToken value returned in the previous response to continue the query.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -23,7 +23,7 @@ public class DescribeTagsRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The region ID of the instance. You can call the <a href="https://help.aliyun.com/document_detail/61933.html">DescribeRegions</a> operation to query the most recent region list.</p>
+     * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/61933.html">DescribeRegions</a> operation to query the region ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

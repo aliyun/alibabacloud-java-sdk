@@ -17,7 +17,7 @@ public class DescribePriceResponseBody extends TeaModel {
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;autoPay\&quot;:false}&quot;</p>
+     * <p>{&quot;autoPay&quot;:false}&quot;</p>
      */
     @NameInMap("OrderParams")
     public String orderParams;
@@ -294,7 +294,7 @@ public class DescribePriceResponseBody extends TeaModel {
         public String activityName;
 
         /**
-         * <p>The price after discount.</p>
+         * <p>The final price after the discount.</p>
          * 
          * <strong>example:</strong>
          * <p>20522.4</p>
@@ -312,7 +312,7 @@ public class DescribePriceResponseBody extends TeaModel {
         public Double finalPromFee;
 
         /**
-         * <p>The promotion ID.</p>
+         * <p>The discount ID.</p>
          * 
          * <strong>example:</strong>
          * <p>wanhua_activity</p>
@@ -397,10 +397,10 @@ public class DescribePriceResponseBody extends TeaModel {
 
     public static class DescribePriceResponseBodyOrderDepreciateInfo extends TeaModel {
         /**
-         * <p>The price reduction ratio.</p>
+         * <p>The price reduction rate.</p>
          * 
          * <strong>example:</strong>
-         * <p>30%</p>
+         * <p>0.26</p>
          */
         @NameInMap("CheapRate")
         public Double cheapRate;
@@ -424,7 +424,7 @@ public class DescribePriceResponseBody extends TeaModel {
          * <p>The price difference discount (displayed in the total order price).</p>
          * 
          * <strong>example:</strong>
-         * <p>**</p>
+         * <p>0</p>
          */
         @NameInMap("Differential")
         public Double differential;
@@ -433,7 +433,7 @@ public class DescribePriceResponseBody extends TeaModel {
          * <p>The name of the price difference discount.</p>
          * 
          * <strong>example:</strong>
-         * <p>XXXXX</p>
+         * <p>Sample discount</p>
          */
         @NameInMap("DifferentialName")
         public String differentialName;
@@ -448,7 +448,7 @@ public class DescribePriceResponseBody extends TeaModel {
         public Boolean isContractActivity;
 
         /**
-         * <p>Indicates whether the price reduction margin is displayed.</p>
+         * <p>Specifies whether to display the price reduction margin.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -469,7 +469,7 @@ public class DescribePriceResponseBody extends TeaModel {
          * <p>The equivalent monthly price.</p>
          * 
          * <strong>example:</strong>
-         * <p>**</p>
+         * <p>847.66</p>
          */
         @NameInMap("MonthPrice")
         public Double monthPrice;
@@ -654,10 +654,10 @@ public class DescribePriceResponseBody extends TeaModel {
         public String message;
 
         /**
-         * <p>The list of promotion information.</p>
+         * <p>The list of promotion activity information.</p>
          * 
          * <strong>example:</strong>
-         * <p>&quot;[{\&quot;activityCategory\&quot;:\&quot;discount\&quot;,\&quot;activityExtInfo\&quot;:{\&quot;noUseYouhuiquan\&quot;:\&quot;true\&quot;,\&quot;activityId\&quot;:\&quot;191156098xxxx\&quot;,\&quot;activityExtraAttr\&quot;:\&quot;{\\\&quot;forbiddenCpsProfit\\\&quot;:\\\&quot;true\\\&quot;,\\\&quot;forbiddenCouponsRestricted\\\&quot;:\\\&quot;true\\\&quot;,\\\&quot;forbiddenAmbassadorProfit\\\&quot;:\\\&quot;true\\\&quot;}\&quot;,\&quot;isActivityIdFromWanHuaTong\&quot;:\&quot;true\&quot;,\&quot;isContractActivity\&quot;:\&quot;false\&quot;},\&quot;canPromFee\&quot;:906130,\&quot;optionCode\&quot;:\&quot;wanhua_activity\&quot;,\&quot;promotionName\&quot;:\&quot;FY24--MongoDB replica set--first purchase--1-year * discount--ft first purchase benefit\&quot;,\&quot;promotionOptionNo\&quot;:\&quot;19115609882xxxx\&quot;,\&quot;promotionRuleIdList\&quot;:[2091xxxx],\&quot;selected\&quot;:true,\&quot;targetArticleItemCodes\&quot;:[]},{\&quot;activityCategory\&quot;:\&quot;discount\&quot;,\&quot;activityExtInfo\&quot;:{\&quot;activityId\&quot;:\&quot;1018040010xxxxx\&quot;,\&quot;wanHuaOrderExpireSec\&quot;:\&quot;604800\&quot;,\&quot;isActivityIdFromWanHuaTong\&quot;:\&quot;true\&quot;,\&quot;isContractActivity\&quot;:\&quot;false\&quot;},\&quot;canPromFee\&quot;:339799,\&quot;optionCode\&quot;:\&quot;wanhua_activity\&quot;,\&quot;promotionName\&quot;:\&quot;FY24--MongoDB annual discount\&quot;,\&quot;promotionOptionNo\&quot;:\&quot;10180400107xxxxx\&quot;,\&quot;promotionRuleIdList\&quot;:[xxxxx],\&quot;selected\&quot;:false,\&quot;targetArticleItemCodes\&quot;:[]}]&quot;</p>
+         * <p>&quot;[{&quot;activityCategory&quot;:&quot;discount&quot;,&quot;activityExtInfo&quot;:{&quot;noUseYouhuiquan&quot;:&quot;true&quot;,&quot;activityId&quot;:&quot;191156098xxxx&quot;,&quot;activityExtraAttr&quot;:&quot;{\&quot;forbiddenCpsProfit\&quot;:\&quot;true\&quot;,\&quot;forbiddenCouponsRestricted\&quot;:\&quot;true\&quot;,\&quot;forbiddenAmbassadorProfit\&quot;:\&quot;true\&quot;}&quot;,&quot;isActivityIdFromWanHuaTong&quot;:&quot;true&quot;,&quot;isContractActivity&quot;:&quot;false&quot;},&quot;canPromFee&quot;:906130,&quot;optionCode&quot;:&quot;wanhua_activity&quot;,&quot;promotionName&quot;:&quot;FY24--MongoDB replica set--first purchase--1-year * discount--FT first purchase benefit&quot;,&quot;promotionOptionNo&quot;:&quot;19115609882xxxx&quot;,&quot;promotionRuleIdList&quot;:[2091xxxx],&quot;selected&quot;:true,&quot;targetArticleItemCodes&quot;:[]},{&quot;activityCategory&quot;:&quot;discount&quot;,&quot;activityExtInfo&quot;:{&quot;activityId&quot;:&quot;1018040010xxxxx&quot;,&quot;wanHuaOrderExpireSec&quot;:&quot;604800&quot;,&quot;isActivityIdFromWanHuaTong&quot;:&quot;true&quot;,&quot;isContractActivity&quot;:&quot;false&quot;},&quot;canPromFee&quot;:339799,&quot;optionCode&quot;:&quot;wanhua_activity&quot;,&quot;promotionName&quot;:&quot;FY24--MongoDB annual discount&quot;,&quot;promotionOptionNo&quot;:&quot;10180400107xxxxx&quot;,&quot;promotionRuleIdList&quot;:[xxxxx],&quot;selected&quot;:false,&quot;targetArticleItemCodes&quot;:[]}]&quot;</p>
          */
         @NameInMap("OptionalPromotions")
         public String optionalPromotions;
@@ -672,10 +672,10 @@ public class DescribePriceResponseBody extends TeaModel {
         public String originalAmount;
 
         /**
-         * <p>The matched promotions.</p>
+         * <p>The matched promotion activities.</p>
          * 
          * <strong>example:</strong>
-         * <p>[{\&quot;finalPromFee\&quot;:90xxx,\&quot;optionCode\&quot;:\&quot;wanhua_activity\&quot;,\&quot;promType\&quot;:\&quot;discount\&quot;,\&quot;promotionId\&quot;:2091xxxx,\&quot;promotionName\&quot;:\&quot;New users purchasing ApsaraDB for MongoDB replica set for 1 year enjoy * discount, limited to 1 instance\&quot;}]&quot;</p>
+         * <p>[{&quot;finalPromFee&quot;:90xxx,&quot;optionCode&quot;:&quot;wanhua_activity&quot;,&quot;promType&quot;:&quot;discount&quot;,&quot;promotionId&quot;:2091xxxx,&quot;promotionName&quot;:&quot;New users purchasing ApsaraDB for MongoDB replica set for 1 year enjoy * discount, limited to 1 instance&quot;}]&quot;</p>
          */
         @NameInMap("PromDetailList")
         public String promDetailList;
@@ -684,7 +684,7 @@ public class DescribePriceResponseBody extends TeaModel {
         public DescribePriceResponseBodyOrderRuleIds ruleIds;
 
         /**
-         * <p>Indicates whether the discount information is displayed.</p>
+         * <p>Specifies whether to display the discount information.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -693,7 +693,7 @@ public class DescribePriceResponseBody extends TeaModel {
         public Boolean showDiscountInfo;
 
         /**
-         * <p>The discounted price.</p>
+         * <p>The discount price.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -702,7 +702,7 @@ public class DescribePriceResponseBody extends TeaModel {
         public Double standDiscountPrice;
 
         /**
-         * <p>The standard discounted price.</p>
+         * <p>The discounted price.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>

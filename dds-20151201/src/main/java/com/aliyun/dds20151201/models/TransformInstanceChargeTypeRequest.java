@@ -5,14 +5,12 @@ import com.aliyun.tea.*;
 
 public class TransformInstanceChargeTypeRequest extends TeaModel {
     /**
-     * <p>Specifies whether automatic payment is enabled for the order. Valid values:</p>
+     * <p>Specifies whether the order is automatically paid. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: enables automatic payment for the order.</li>
-     * <li><strong>false</strong>: requires manual payment for the order.</li>
+     * <li><strong>true</strong>: The order is automatically paid.</li>
+     * <li><strong>false</strong>: The order is manually paid.</li>
      * </ul>
-     * <blockquote>
      * <p>Default value: <strong>true</strong>.</p>
-     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -26,9 +24,7 @@ public class TransformInstanceChargeTypeRequest extends TeaModel {
      * <li><strong>true</strong>: enables auto-renewal.</li>
      * <li><strong>false</strong>: disables auto-renewal.</li>
      * </ul>
-     * <blockquote>
      * <p>Default value: <strong>false</strong>.</p>
-     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -37,7 +33,7 @@ public class TransformInstanceChargeTypeRequest extends TeaModel {
     public String autoRenew;
 
     /**
-     * <p>The additional parameter for business information.</p>
+     * <p>The additional business information.</p>
      * 
      * <strong>example:</strong>
      * <p>{“ActivityId&quot;:&quot;000000000&quot;}</p>
@@ -60,6 +56,15 @@ public class TransformInstanceChargeTypeRequest extends TeaModel {
     public String chargeType;
 
     /**
+     * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>qwertyui1234567</p>
+     */
+    @NameInMap("ClientToken")
+    public String clientToken;
+
+    /**
      * <p>Specifies whether to use a coupon. Valid values:</p>
      * <ul>
      * <li><strong>default</strong> or <strong>null</strong> (default): uses a coupon.</li>
@@ -71,6 +76,16 @@ public class TransformInstanceChargeTypeRequest extends TeaModel {
      */
     @NameInMap("CouponNo")
     public String couponNo;
+
+    /**
+     * <p>Specifies whether to perform a dry run on the request. Valid values:</p>
+     * <ul>
+     * <li>true: performs a dry run without calling the operation. The system checks the request parameters, request format, service limits, and available resources. If the request fails the dry run, the system returns an error. If the request passes the dry run, the system returns the DryRunOperation error code.</li>
+     * <li>false (default): sends the request. If the request passes the dry run, the system performs the operation.</li>
+     * </ul>
+     */
+    @NameInMap("DryRun")
+    public Boolean dryRun;
 
     /**
      * <p>The instance ID.</p>
@@ -106,8 +121,8 @@ public class TransformInstanceChargeTypeRequest extends TeaModel {
     /**
      * <p>The unit of the subscription duration. Valid values:</p>
      * <ul>
-     * <li><strong>Month</strong>: months.</li>
-     * <li><strong>Year</strong>: years.</li>
+     * <li><strong>Month</strong>: month.</li>
+     * <li><strong>Year</strong>: year.</li>
      * </ul>
      * <p>Default value: Month.</p>
      * 
@@ -160,12 +175,28 @@ public class TransformInstanceChargeTypeRequest extends TeaModel {
         return this.chargeType;
     }
 
+    public TransformInstanceChargeTypeRequest setClientToken(String clientToken) {
+        this.clientToken = clientToken;
+        return this;
+    }
+    public String getClientToken() {
+        return this.clientToken;
+    }
+
     public TransformInstanceChargeTypeRequest setCouponNo(String couponNo) {
         this.couponNo = couponNo;
         return this;
     }
     public String getCouponNo() {
         return this.couponNo;
+    }
+
+    public TransformInstanceChargeTypeRequest setDryRun(Boolean dryRun) {
+        this.dryRun = dryRun;
+        return this;
+    }
+    public Boolean getDryRun() {
+        return this.dryRun;
     }
 
     public TransformInstanceChargeTypeRequest setInstanceId(String instanceId) {

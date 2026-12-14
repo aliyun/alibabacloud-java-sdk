@@ -11,7 +11,7 @@ public class ModifyTaskInfoRequest extends TeaModel {
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;recoverMode\&quot;:\&quot;immediate\&quot;}</p>
+     * <p>{&quot;recoverMode&quot;:&quot;immediate&quot;}</p>
      */
     @NameInMap("ActionParams")
     public String actionParams;

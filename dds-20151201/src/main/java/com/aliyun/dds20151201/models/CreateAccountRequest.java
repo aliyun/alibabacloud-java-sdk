@@ -72,7 +72,7 @@ public class CreateAccountRequest extends TeaModel {
 
     /**
      * <p>The database to which the account belongs (authentication database).<br>
-     * Default value: <code>admin</code>.<br>Rules: If this parameter is left empty, the request is allowed and the downstream system processes it as <code>admin</code>. If this parameter is specified, the length must be 1 to 63 characters. The value cannot contain <code>/</code>, <code>\\</code>, <code>.</code>, spaces, <code>&quot;</code>, or <code>$</code>, and cannot be <code>local</code>. Otherwise, <code>InvalidParameter</code> is returned.</p>
+     * Default value: <code>admin</code>.<br>Rules: If this parameter is left empty, the request is allowed and the downstream system processes it as <code>admin</code>. If this parameter is specified, the length must be 1 to 63 characters. The value cannot contain <code>/</code>, <code>\</code>, <code>.</code>, spaces, <code>&quot;</code>, or <code>$</code>, and cannot be <code>local</code>. Otherwise, <code>InvalidParameter</code> is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>admin</p>
@@ -202,7 +202,7 @@ public class CreateAccountRequest extends TeaModel {
     public static class CreateAccountRequestRoles extends TeaModel {
         /**
          * <p>The database to which the account belongs (authentication database).<br>
-         * Default value: <code>admin</code>.<br>Rules: If this parameter is left empty, the request is allowed and the downstream system processes it as <code>admin</code>. If this parameter is specified, the length must be 1 to 63 characters. The value cannot contain <code>/</code>, <code>\\</code>, <code>.</code>, spaces, <code>&quot;</code>, or <code>$</code>, and cannot be <code>local</code>. Otherwise, <code>InvalidParameter</code> is returned.</p>
+         * Default value: <code>admin</code>.<br>Rules: If this parameter is left empty, the request is allowed and the downstream system processes it as <code>admin</code>. If this parameter is specified, the length must be 1 to 63 characters. The value cannot contain <code>/</code>, <code>\</code>, <code>.</code>, spaces, <code>&quot;</code>, or <code>$</code>, and cannot be <code>local</code>. Otherwise, <code>InvalidParameter</code> is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>admin</p>

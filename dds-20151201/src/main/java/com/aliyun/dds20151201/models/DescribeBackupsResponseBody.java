@@ -139,8 +139,18 @@ public class DescribeBackupsResponseBody extends TeaModel {
         @NameInMap("BackupType")
         public String backupType;
 
+        /**
+         * <strong>example:</strong>
+         * <p>Backup_Comment</p>
+         */
+        @NameInMap("Comment")
+        public String comment;
+
         @NameInMap("EngineVersion")
         public String engineVersion;
+
+        @NameInMap("HasSearchBackup")
+        public Boolean hasSearchBackup;
 
         @NameInMap("IsAvail")
         public Boolean isAvail;
@@ -270,12 +280,28 @@ public class DescribeBackupsResponseBody extends TeaModel {
             return this.backupType;
         }
 
+        public DescribeBackupsResponseBodyBackupsBackup setComment(String comment) {
+            this.comment = comment;
+            return this;
+        }
+        public String getComment() {
+            return this.comment;
+        }
+
         public DescribeBackupsResponseBodyBackupsBackup setEngineVersion(String engineVersion) {
             this.engineVersion = engineVersion;
             return this;
         }
         public String getEngineVersion() {
             return this.engineVersion;
+        }
+
+        public DescribeBackupsResponseBodyBackupsBackup setHasSearchBackup(Boolean hasSearchBackup) {
+            this.hasSearchBackup = hasSearchBackup;
+            return this;
+        }
+        public Boolean getHasSearchBackup() {
+            return this.hasSearchBackup;
         }
 
         public DescribeBackupsResponseBodyBackupsBackup setIsAvail(Boolean isAvail) {

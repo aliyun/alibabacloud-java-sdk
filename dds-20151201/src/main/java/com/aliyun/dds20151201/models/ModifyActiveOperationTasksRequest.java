@@ -7,7 +7,7 @@ public class ModifyActiveOperationTasksRequest extends TeaModel {
     /**
      * <p>The IDs of the O&amp;M tasks. Separate multiple IDs with commas (,).</p>
      * <blockquote>
-     * <p>You can call the DescribeActiveOperationTasks operation to retrieve the O&amp;M task IDs.</p>
+     * <p>You can call the DescribeActiveOperationTasks operation to obtain the O&amp;M task IDs.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -20,11 +20,11 @@ public class ModifyActiveOperationTasksRequest extends TeaModel {
     /**
      * <p>Specifies whether to immediately enter the execution scheduling phase. Valid values:</p>
      * <ul>
-     * <li>0: No. This is the default value.</li>
-     * <li>1: Yes.<blockquote>
+     * <li>0: no. This is the default value.</li>
+     * <li>1: yes.<blockquote>
      * <ul>
-     * <li>If this parameter is set to 0, SwitchTime takes effect. If this parameter is set to 1, SwitchTime does not take effect, the task start time is set to the current time, and the switchover time is automatically calculated based on the new start time.</li>
-     * <li>Immediately entering the execution scheduling phase does not mean an immediate switchover. Instead, the task immediately enters the preparing state, and the switchover is performed after the preparation is complete. You can call the DescribeActiveOperationTasks operation and check the value of the PrepareInterval response parameter to obtain the preparation time.</li>
+     * <li>If you set this parameter to 0, the SwitchTime parameter takes effect. If you set this parameter to 1, the SwitchTime parameter does not take effect. The task start time is set to the current time, and the switchover time is automatically calculated based on the new start time.</li>
+     * <li>Immediately entering the execution scheduling phase does not mean an immediate switchover. Instead, the task immediately enters the preparing state. The switchover is performed after the preparation is complete. You can call the DescribeActiveOperationTasks operation and obtain the preparation time from the value of the PrepareInterval response parameter.</li>
      * </ul>
      * </blockquote>
      * </li>
@@ -58,9 +58,9 @@ public class ModifyActiveOperationTasksRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The scheduled switchover time to be set. Specify the time in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
+     * <p>The scheduled switchover time to set. Specify the time in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
      * <blockquote>
-     * <p>The time cannot be later than the latest operation time. You can call the DescribeActiveOperationTasks operation and check the value of the Deadline response parameter to obtain the latest operation time.</p>
+     * <p>The time cannot be later than the deadline. You can call the DescribeActiveOperationTasks operation and obtain the deadline from the value of the Deadline response parameter.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

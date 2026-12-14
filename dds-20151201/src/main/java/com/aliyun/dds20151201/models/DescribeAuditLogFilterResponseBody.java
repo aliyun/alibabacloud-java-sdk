@@ -7,7 +7,7 @@ public class DescribeAuditLogFilterResponseBody extends TeaModel {
     /**
      * <p>The type of the audit log entries. Valid values:</p>
      * <ul>
-     * <li><p><strong>admin</strong>: O\&amp;M and management operations</p>
+     * <li><p><strong>admin</strong>: O&amp;M and management operations</p>
      * </li>
      * <li><p><strong>slow</strong>: slow query logs</p>
      * </li>

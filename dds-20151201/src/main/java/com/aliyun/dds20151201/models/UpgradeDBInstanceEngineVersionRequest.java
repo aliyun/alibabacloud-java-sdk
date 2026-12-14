@@ -5,7 +5,16 @@ import com.aliyun.tea.*;
 
 public class UpgradeDBInstanceEngineVersionRequest extends TeaModel {
     /**
-     * <p>The ID of the instance.</p>
+     * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. Make sure that the value is unique across different requests and contains a maximum of 64 ASCII characters. The value cannot contain non-ASCII characters.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>qwertyui1234567</p>
+     */
+    @NameInMap("ClientToken")
+    public String clientToken;
+
+    /**
+     * <p>The instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,9 +24,19 @@ public class UpgradeDBInstanceEngineVersionRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The database version to which you want to upgrade. Valid values: <strong>3.4</strong>, <strong>4.0</strong>, and <strong>4.2</strong>.</p>
+     * <p>Specifies whether to perform a dry run on the request. Valid values:</p>
+     * <ul>
+     * <li>true: Performs a dry run without actually calling the operation. The system checks items such as request parameters, request format, business limits, and inventory. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned.</li>
+     * <li>false (default): Sends a normal request and directly executes the operation after the check succeeds.</li>
+     * </ul>
+     */
+    @NameInMap("DryRun")
+    public Boolean dryRun;
+
+    /**
+     * <p>The target database version for the upgrade.</p>
      * <blockquote>
-     * <p>This database version must be later than the current database version of the instance.</p>
+     * <p>The storage engine of the instance imposes constraints on the selection of database versions. For more information, see <a href="https://help.aliyun.com/document_detail/398673.html">MongoDB database version upgrade instructions</a>. You can also call the <a href="https://help.aliyun.com/document_detail/468471.html">DescribeAvailableEngineVersion</a> operation to query the versions to which the instance can be upgraded.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -40,12 +59,10 @@ public class UpgradeDBInstanceEngineVersionRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The time when to perform the upgrade. Valid values:</p>
+     * <p>The upgrade mode for the instance version. Valid values:</p>
      * <ul>
-     * <li><p><strong>0</strong>: immediately performs the upgrade.</p>
-     * </li>
-     * <li><p><strong>1</strong>: performs the upgrade during the maintenance window.</p>
-     * </li>
+     * <li>0: Immediate upgrade.</li>
+     * <li>1: Upgrade within the maintenance window.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -59,12 +76,28 @@ public class UpgradeDBInstanceEngineVersionRequest extends TeaModel {
         return TeaModel.build(map, self);
     }
 
+    public UpgradeDBInstanceEngineVersionRequest setClientToken(String clientToken) {
+        this.clientToken = clientToken;
+        return this;
+    }
+    public String getClientToken() {
+        return this.clientToken;
+    }
+
     public UpgradeDBInstanceEngineVersionRequest setDBInstanceId(String DBInstanceId) {
         this.DBInstanceId = DBInstanceId;
         return this;
     }
     public String getDBInstanceId() {
         return this.DBInstanceId;
+    }
+
+    public UpgradeDBInstanceEngineVersionRequest setDryRun(Boolean dryRun) {
+        this.dryRun = dryRun;
+        return this;
+    }
+    public Boolean getDryRun() {
+        return this.dryRun;
     }
 
     public UpgradeDBInstanceEngineVersionRequest setEngineVersion(String engineVersion) {

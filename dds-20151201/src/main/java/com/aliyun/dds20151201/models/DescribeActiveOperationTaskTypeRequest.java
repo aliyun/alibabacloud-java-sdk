@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class DescribeActiveOperationTaskTypeRequest extends TeaModel {
     /**
-     * <p>Specifies whether to return historical O\&amp;M tasks. Valid values:</p>
+     * <p>Specifies whether to return historical O&amp;M tasks. Valid values:</p>
      * <ul>
-     * <li><p><strong>0</strong> (default): The system returns only pending O\&amp;M tasks.</p>
+     * <li><p><strong>0</strong> (default): The system returns only pending O&amp;M tasks.</p>
      * </li>
-     * <li><p><strong>1</strong>: The system returns historical O\&amp;M tasks.</p>
+     * <li><p><strong>1</strong>: The system returns historical O&amp;M tasks.</p>
      * </li>
      * </ul>
      * 

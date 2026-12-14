@@ -477,6 +477,15 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         @NameInMap("CurrentKernelVersion")
         public String currentKernelVersion;
 
+        /**
+         * <p>draining：数据迁移中；drained：数据已迁空。未返回时不能据此认定迁移完成。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>draining</p>
+         */
+        @NameInMap("DrainStatus")
+        public String drainStatus;
+
         @NameInMap("EbsBandwidth")
         public Integer ebsBandwidth;
 
@@ -544,6 +553,14 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         }
         public String getCurrentKernelVersion() {
             return this.currentKernelVersion;
+        }
+
+        public DescribeDBInstanceAttributeResponseBodyDBInstancesDBInstanceShardListShardAttribute setDrainStatus(String drainStatus) {
+            this.drainStatus = drainStatus;
+            return this;
+        }
+        public String getDrainStatus() {
+            return this.drainStatus;
         }
 
         public DescribeDBInstanceAttributeResponseBodyDBInstancesDBInstanceShardListShardAttribute setEbsBandwidth(Integer ebsBandwidth) {

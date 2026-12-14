@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyNodeSpecBatchRequest extends TeaModel {
     /**
-     * <p>Specifies whether to automatically align the primary node to the primary zone after operations such as configuration changes for a multi-zone instance. If you choose not to align the node, one primary/secondary switchover (transient connection) is prevented. Default value: true.</p>
+     * <p>Specifies whether to automatically align the primary node to the primary zone after operations such as configuration changes for a multi-zone instance. If you choose not to align the primary node, a primary/secondary switchover (transient connection) is avoided. Default value: true.</p>
      */
     @NameInMap("AlignPrimaryZone")
     public Boolean alignPrimaryZone;
@@ -14,8 +14,8 @@ public class ModifyNodeSpecBatchRequest extends TeaModel {
      * <p>Specifies whether to enable automatic payment. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: enables automatic payment. Make sure that your account has sufficient balance.
-     * &lt;props=&quot;china&quot;&gt;- <strong>false</strong>: disables automatic payment. You can log on to the ApsaraDB for MongoDB console, choose <strong>Expenses</strong> &gt; <strong>Expenses and Costs</strong> in the upper-right corner, choose <strong>Orders</strong> &gt; <strong>My Orders</strong> in the left-side navigation pane, and then find the target order on the <strong>Orders</strong> tab to complete the payment.
-     * &lt;props=&quot;intl&quot;&gt;- <strong>false</strong>: disables automatic payment. You can log on to the ApsaraDB for MongoDB console, choose <strong>Expenses</strong> &gt; <strong>Expenses and Costs</strong> in the upper-right corner, click <strong>Order Management</strong> in the left-side navigation pane, and then find the target order on the <strong>Orders</strong> page to complete the payment.</li>
+     * &lt;props=&quot;china&quot;&gt;- <strong>false</strong>: disables automatic payment. You can log on to the ApsaraDB for MongoDB console, choose <strong>Billing</strong> &gt; <strong>Expenses and Costs</strong> in the upper-right corner, and then choose <strong>Orders</strong> &gt; <strong>My Orders</strong> in the left-side navigation pane. On the <strong>Orders</strong> tab, find the target order and complete the payment.
+     * &lt;props=&quot;intl&quot;&gt;- <strong>false</strong>: disables automatic payment. You can log on to the ApsaraDB for MongoDB console, choose <strong>Billing</strong> &gt; <strong>Expenses and Costs</strong> in the upper-right corner, and then click <strong>Order Management</strong> in the left-side navigation pane. On the <strong>Orders</strong> page, find the target order and complete the payment.</li>
      * </ul>
      * <p>Default value: <strong>true</strong>.</p>
      * 
@@ -35,7 +35,7 @@ public class ModifyNodeSpecBatchRequest extends TeaModel {
     public String businessInfo;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the token, but you must ensure that it is unique among different requests. The token can contain a maximum of 64 ASCII characters and cannot contain non-ASCII characters.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>ETnLKlblzczshOTUbOCz****</p>
@@ -57,7 +57,7 @@ public class ModifyNodeSpecBatchRequest extends TeaModel {
     public String couponNo;
 
     /**
-     * <p>The instance ID of the instance whose configurations you want to modify.</p>
+     * <p>The instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -67,15 +67,26 @@ public class ModifyNodeSpecBatchRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
+     * <p>Specifies whether to perform a dry run on the request. Valid values:</p>
+     * <ul>
+     * <li>true: performs a dry run without calling the operation. The system checks the request parameters, request format, service limits, and available resources. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.</li>
+     * <li>false: sends the request. If the request passes the check, the operation is performed.
+     * Default value: false.</li>
+     * </ul>
+     */
+    @NameInMap("DryRun")
+    public Boolean dryRun;
+
+    /**
      * <p>The effective period of the configuration change. Valid values:</p>
      * <ul>
      * <li><strong>Immediately</strong>: The configuration change takes effect immediately.</li>
-     * <li><strong>MaintainTime</strong>: The configuration change takes effect during the maintenance window of the instance.</li>
+     * <li><strong>MaintainTime</strong>: The configuration change takes effect within the maintenance window of the instance.</li>
      * </ul>
      * <blockquote>
      * <ul>
      * <li>You can invoke the <a href="https://help.aliyun.com/document_detail/62008.html">ModifyDBInstanceMaintainTime</a> operation to modify the maintenance window of the instance.</li>
-     * <li>You can invoke the <a href="https://help.aliyun.com/document_detail/62010.html">DescribeDBInstanceAttribute</a> operation to view the maintenance window of the instance.</li>
+     * <li>You can invoke the <a href="https://help.aliyun.com/document_detail/62010.html">DescribeDBInstanceAttribute</a> operation to query the maintenance window of the instance.</li>
      * </ul>
      * </blockquote>
      * <p>Default value: <strong>Immediately</strong>.</p>
@@ -87,7 +98,7 @@ public class ModifyNodeSpecBatchRequest extends TeaModel {
     public String effectiveTime;
 
     /**
-     * <p>The specifications of the Mongos or shard nodes to be modified. For more information, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance types</a>.</p>
+     * <p>The specifications of the Mongos or shard nodes whose configurations you want to modify. For more information, see <a href="https://help.aliyun.com/document_detail/57141.html">Instance types</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -134,14 +145,14 @@ public class ModifyNodeSpecBatchRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The destination zone of the hidden node when you migrate the instance across zones and change its configurations at the same time.</p>
+     * <p>The destination zone of the hidden node when you cloud disk instance across zones and change its configurations at the same time.</p>
      * <blockquote>
-     * <p>Notice: This parameter is supported only for cloud disk instances.</notice>
+     * <p>Notice: This parameter is supported only for instances with cloud disks.</notice>
      * Notice: The value of this parameter cannot be the same as the value of the TargetZoneId or TargetSecondaryZoneId parameter.</notice></p>
      * </blockquote>
      * <blockquote>
      * <ul>
-     * <li>You must specify this parameter only when you migrate the instance across zones and change its configurations at the same time.</li>
+     * <li>This parameter is required only when you cloud disk instance across zones and change its configurations at the same time.</li>
      * </ul>
      * </blockquote>
      * 
@@ -152,12 +163,12 @@ public class ModifyNodeSpecBatchRequest extends TeaModel {
     public String targetHiddenZoneId;
 
     /**
-     * <p>The destination zone of the secondary node when you migrate the instance across zones and change its configurations at the same time.</p>
+     * <p>The destination zone of the secondary node when you cloud disk instance across zones and change its configurations at the same time.</p>
      * <blockquote>
-     * <p>Notice: This parameter is supported only for cloud disk instances.</notice>
+     * <p>Notice: This parameter is supported only for instances with cloud disks.</notice>
      * Notice: The value of this parameter cannot be the same as the value of the TargetZoneId or TargetHiddenZoneId parameter.</notice></p>
      * <ul>
-     * <li>You must specify this parameter only when you migrate the instance across zones and change its configurations at the same time.</li>
+     * <li>This parameter is required only when you cloud disk instance across zones and change its configurations at the same time.</li>
      * </ul>
      * </blockquote>
      * 
@@ -168,11 +179,11 @@ public class ModifyNodeSpecBatchRequest extends TeaModel {
     public String targetSecondaryZoneId;
 
     /**
-     * <p>The ID of the destination vSwitch when you migrate the instance across zones and change its configurations at the same time.</p>
+     * <p>The ID of the destination vSwitch when you cloud disk instance across zones and change its configurations at the same time.</p>
      * <blockquote>
-     * <p>Notice: This parameter is supported only for cloud disk instances.</notice></p>
+     * <p>Notice: This parameter is supported only for instances with cloud disks.</notice></p>
      * <ul>
-     * <li>You must specify this parameter only when you migrate the instance across zones and change its configurations at the same time.</li>
+     * <li>This parameter is required only when you cloud disk instance across zones and change its configurations at the same time.</li>
      * </ul>
      * </blockquote>
      * 
@@ -183,12 +194,12 @@ public class ModifyNodeSpecBatchRequest extends TeaModel {
     public String targetVswitchId;
 
     /**
-     * <p>The destination zone of the primary node when you migrate the instance across zones and change its configurations at the same time.</p>
+     * <p>The destination zone of the primary node when you cloud disk instance across zones and change its configurations at the same time.</p>
      * <blockquote>
-     * <p>Notice: This parameter is supported only for cloud disk instances.</notice>
+     * <p>Notice: This parameter is supported only for instances with cloud disks.</notice>
      * Notice: The value of this parameter cannot be the same as the value of the TargetSecondaryZoneId or TargetHiddenZoneId parameter.</notice></p>
      * <ul>
-     * <li>You must specify this parameter only when you migrate the instance across zones and change its configurations at the same time.</li>
+     * <li>This parameter is required only when you cloud disk instance across zones and change its configurations at the same time.</li>
      * </ul>
      * </blockquote>
      * 
@@ -249,6 +260,14 @@ public class ModifyNodeSpecBatchRequest extends TeaModel {
     }
     public String getDBInstanceId() {
         return this.DBInstanceId;
+    }
+
+    public ModifyNodeSpecBatchRequest setDryRun(Boolean dryRun) {
+        this.dryRun = dryRun;
+        return this;
+    }
+    public Boolean getDryRun() {
+        return this.dryRun;
     }
 
     public ModifyNodeSpecBatchRequest setEffectiveTime(String effectiveTime) {

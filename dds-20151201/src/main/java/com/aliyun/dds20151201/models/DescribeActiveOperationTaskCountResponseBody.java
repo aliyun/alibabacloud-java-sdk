@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class DescribeActiveOperationTaskCountResponseBody extends TeaModel {
     /**
-     * <p>Indicates whether any O\&amp;M tasks need pop-up windows to notify users actions. Valid values:</p>
+     * <p>Indicates whether any O&amp;M tasks need pop-up windows to notify users actions. Valid values:</p>
      * <ul>
-     * <li><p><strong>0</strong>: No O\&amp;M tasks need pop-up windows to notify users actions.</p>
+     * <li><p><strong>0</strong>: No O&amp;M tasks need pop-up windows to notify users actions.</p>
      * </li>
-     * <li><p><strong>1</strong>: Some O\&amp;M tasks need pop-up windows to notify users actions.</p>
+     * <li><p><strong>1</strong>: Some O&amp;M tasks need pop-up windows to notify users actions.</p>
      * </li>
      * </ul>
      * 
@@ -29,7 +29,7 @@ public class DescribeActiveOperationTaskCountResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The number of pending O\&amp;M tasks.</p>
+     * <p>The number of pending O&amp;M tasks.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>

@@ -7,9 +7,9 @@ public class ModifyDBInstanceDiskTypeRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable automatic payment. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: enables automatic payment. Make sure that your account has sufficient balance.
-     * &lt;props=&quot;china&quot;&gt;- <strong>false</strong>: disables automatic payment. You can manually pay for the order in the console. Log on to the ApsaraDB for MongoDB console. In the upper-right corner of the page, choose <strong>Expenses</strong> &gt; <strong>Expenses and Costs</strong>. In the left-side navigation pane, choose <strong>Orders</strong> &gt; <strong>My Orders</strong>. On the <strong>Orders</strong> tab, find the target order and complete the payment.
-     * &lt;props=&quot;intl&quot;&gt;- <strong>false</strong>: disables automatic payment. You can manually pay for the order in the console. Log on to the ApsaraDB for MongoDB console. In the upper-right corner of the page, choose <strong>Expenses</strong> &gt; <strong>Expenses and Costs</strong>. In the left-side navigation pane, click <strong>Order Management</strong>. On the <strong>Orders</strong> page, find the target order and complete the payment.</li>
+     * <li><strong>true</strong>: Automatic payment. Make sure that your account has sufficient balance.
+     * &lt;props=&quot;china&quot;&gt;- <strong>false</strong>: Manual payment in the console. Log on to the ApsaraDB for MongoDB console. In the upper-right corner of the page, choose <strong>Expenses and Costs</strong> &gt; <strong>Expenses and Costs</strong>. In the left-side navigation pane, choose <strong>Orders</strong> &gt; <strong>My Orders</strong>. On the <strong>Orders</strong> tab, find the target order and complete the payment.
+     * &lt;props=&quot;intl&quot;&gt;- <strong>false</strong>: Manual payment in the console. Log on to the ApsaraDB for MongoDB console. In the upper-right corner of the page, choose <strong>Expenses and Costs</strong> &gt; <strong>Expenses and Costs</strong>. In the left-side navigation pane, click <strong>Order Management</strong>. On the <strong>Orders</strong> page, find the target order and complete the payment.</li>
      * </ul>
      * <p>Default value: <strong>true</strong>.</p>
      * 
@@ -22,8 +22,8 @@ public class ModifyDBInstanceDiskTypeRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable auto-renewal. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: enables auto-renewal.</li>
-     * <li><strong>false</strong>: disables auto-renewal.</li>
+     * <li><strong>true</strong>: Enables auto-renewal.</li>
+     * <li><strong>false</strong>: Disables auto-renewal.</li>
      * </ul>
      * <p>Default value: <strong>false</strong>.</p>
      * 
@@ -41,6 +41,15 @@ public class ModifyDBInstanceDiskTypeRequest extends TeaModel {
      */
     @NameInMap("BusinessInfo")
     public String businessInfo;
+
+    /**
+     * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the parameter value on the client side. The value must be unique across different requests and can be up to 64 ASCII characters in length. The value cannot contain non-ASCII characters.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>qwertyui1234567</p>
+     */
+    @NameInMap("ClientToken")
+    public String clientToken;
 
     /**
      * <p>The coupon code. Default value: <code>youhuiquan_promotion_option_id_for_blank</code>.</p>
@@ -67,7 +76,7 @@ public class ModifyDBInstanceDiskTypeRequest extends TeaModel {
      * <li><strong>cloud_auto</strong>: ESSD AutoPL cloud disk.</li>
      * </ul>
      * <blockquote>
-     * <p>Prerequisite: The disk space of the instance must be at least 40 GB before you call this operation. If the disk space is insufficient, call ModifyDBInstanceSpec to expand the disk.</p>
+     * <p>Prerequisites: The disk space of the instance must be no less than 40 GB before you call this operation. If the disk space is insufficient, call ModifyDBInstanceSpec to expand the disk first.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -75,6 +84,16 @@ public class ModifyDBInstanceDiskTypeRequest extends TeaModel {
      */
     @NameInMap("DbInstanceStorageType")
     public String dbInstanceStorageType;
+
+    /**
+     * <p>Specifies whether to perform a dry run on the request. Valid values:</p>
+     * <ul>
+     * <li>true: Performs a dry run without calling the operation. The system checks the request parameters, request format, business limits, and inventory. If the request fails the check, the corresponding error is returned. If the request passes the check, the DryRunOperation error code is returned.</li>
+     * <li>false (default): Sends a normal request and directly performs the operation after the request passes the check.</li>
+     * </ul>
+     */
+    @NameInMap("DryRun")
+    public Boolean dryRun;
 
     /**
      * <p>The additional parameter.</p>
@@ -86,10 +105,10 @@ public class ModifyDBInstanceDiskTypeRequest extends TeaModel {
     public String extraParam;
 
     /**
-     * <p>The specification change type. Valid values:</p>
+     * <p>The configuration change type. Valid values:</p>
      * <ul>
-     * <li><strong>UPGRADE</strong>: upgrades the configurations.</li>
-     * <li><strong>DOWNGRADE</strong>: downgrades the configurations.</li>
+     * <li><strong>UPGRADE</strong>: Upgrades the configuration.</li>
+     * <li><strong>DOWNGRADE</strong>: Downgrades the configuration.</li>
      * </ul>
      * <blockquote>
      * <p>This parameter is available only when the billing method of the instance is subscription.</p>
@@ -104,7 +123,7 @@ public class ModifyDBInstanceDiskTypeRequest extends TeaModel {
     /**
      * <p>The provisioned performance (IOPS). Valid values: 0 to 50,000.</p>
      * <blockquote>
-     * <p>If DbInstanceStorageType is set to cloud_auto, this parameter is conditionally required and can be set to 0. If this parameter is not specified, the API returns InvalidParameter.</p>
+     * <p>If DbInstanceStorageType is set to cloud_auto, this parameter is conditionally required and can be set to 0. If this parameter is not provided, the API returns InvalidParameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -145,6 +164,14 @@ public class ModifyDBInstanceDiskTypeRequest extends TeaModel {
         return this.businessInfo;
     }
 
+    public ModifyDBInstanceDiskTypeRequest setClientToken(String clientToken) {
+        this.clientToken = clientToken;
+        return this;
+    }
+    public String getClientToken() {
+        return this.clientToken;
+    }
+
     public ModifyDBInstanceDiskTypeRequest setCouponNo(String couponNo) {
         this.couponNo = couponNo;
         return this;
@@ -167,6 +194,14 @@ public class ModifyDBInstanceDiskTypeRequest extends TeaModel {
     }
     public String getDbInstanceStorageType() {
         return this.dbInstanceStorageType;
+    }
+
+    public ModifyDBInstanceDiskTypeRequest setDryRun(Boolean dryRun) {
+        this.dryRun = dryRun;
+        return this;
+    }
+    public Boolean getDryRun() {
+        return this.dryRun;
     }
 
     public ModifyDBInstanceDiskTypeRequest setExtraParam(String extraParam) {

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeAvailableResourceRequest extends TeaModel {
     /**
-     * <p>The instance type of the instance.</p>
+     * <p>The instance type.</p>
      * 
      * <strong>example:</strong>
      * <p>dds.mongo.standard</p>
@@ -14,12 +14,10 @@ public class DescribeAvailableResourceRequest extends TeaModel {
     public String DBInstanceClass;
 
     /**
-     * <p>The architecture of the instance. Valid values:</p>
+     * <p>The database type of the instance. Valid values:</p>
      * <ul>
-     * <li><p><strong>normal</strong>: replica set instance</p>
-     * </li>
-     * <li><p><strong>sharding</strong>: sharded cluster instance</p>
-     * </li>
+     * <li><strong>normal</strong>: replica set instance.</li>
+     * <li><strong>sharding</strong>: sharded cluster instance.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -29,7 +27,7 @@ public class DescribeAvailableResourceRequest extends TeaModel {
     public String dbType;
 
     /**
-     * <p>The major engine version of the instance.</p>
+     * <p>The database engine version.</p>
      * 
      * <strong>example:</strong>
      * <p>5.0</p>
@@ -38,12 +36,10 @@ public class DescribeAvailableResourceRequest extends TeaModel {
     public String engineVersion;
 
     /**
-     * <p>The billing method of the instance. Valid values:</p>
+     * <p>The billing method. Valid values:</p>
      * <ul>
-     * <li><p><strong>PrePaid</strong> (default): subscription</p>
-     * </li>
-     * <li><p><strong>PostPaid</strong>: pay-as-you-go</p>
-     * </li>
+     * <li><strong>PrePaid</strong> (default): subscription.</li>
+     * <li><strong>PostPaid</strong>: pay-as-you-go.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -59,7 +55,7 @@ public class DescribeAvailableResourceRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The ID of the region. You can call the <a href="https://help.aliyun.com/document_detail/61933.html">DescribeRegions</a> operation to query the latest available regions.</p>
+     * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/61933.html">DescribeRegions</a> operation to query available regions.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -69,7 +65,7 @@ public class DescribeAvailableResourceRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The number of nodes, only applicable to replica sets.</p>
+     * <p>The number of nodes. This parameter is applicable only to replica set instances.</p>
      * 
      * <strong>example:</strong>
      * <p>3</p>
@@ -78,7 +74,7 @@ public class DescribeAvailableResourceRequest extends TeaModel {
     public String replicationFactor;
 
     /**
-     * <p>The ID of the resource group.</p>
+     * <p>The resource group ID.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfmyiu4ekp****</p>
@@ -93,20 +89,15 @@ public class DescribeAvailableResourceRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The storage type of the instance. Valid values:</p>
+     * <p>The storage type. Valid values:</p>
      * <ul>
-     * <li><p>local_ssd: local SSD</p>
-     * </li>
-     * <li><p>cloud_essd1: PL1 enhanced SSD (ESSD)</p>
-     * </li>
-     * <li><p>cloud_essd2: PL2 ESSD</p>
-     * </li>
-     * <li><p>cloud_essd3: PL3 ESSD</p>
-     * </li>
-     * <li><p>cloud_auto: ESSD AutoPL disk</p>
-     * </li>
+     * <li>local_ssd: local SSD.</li>
+     * <li>cloud_essd1: PL1 ESSD.</li>
+     * <li>cloud_essd2: PL2 ESSD.</li>
+     * <li>cloud_essd3: PL3 ESSD.</li>
+     * <li>cloud_auto: AutoPL cloud disk.</li>
      * </ul>
-     * <p>This parameter is empty by default, which indicates all types of storage resources are queried.</p>
+     * <p>Default value: empty, which indicates that all storage types are queried.</p>
      * 
      * <strong>example:</strong>
      * <p>local_ssd</p>
@@ -118,7 +109,7 @@ public class DescribeAvailableResourceRequest extends TeaModel {
     public String storageType;
 
     /**
-     * <p>The ID of the zone. You can call the <a href="https://help.aliyun.com/document_detail/61933.html">DescribeRegions</a> operation to query the available zones.</p>
+     * <p>The zone ID. You can call the <a href="https://help.aliyun.com/document_detail/61933.html">DescribeRegions</a> operation to query available zones.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou-h</p>
