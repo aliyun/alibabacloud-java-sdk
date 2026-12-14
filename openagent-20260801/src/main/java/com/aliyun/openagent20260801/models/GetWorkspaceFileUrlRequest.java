@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetWorkspaceFileUrlRequest extends TeaModel {
     /**
-     * <p>The relative path of the file to be downloaded in the workspace, which is obtained from the files[].path field returned by the file list operation.</p>
+     * <p>The relative path of the file to download in the workspace. This value is obtained from the files[].path field returned by the file list API operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

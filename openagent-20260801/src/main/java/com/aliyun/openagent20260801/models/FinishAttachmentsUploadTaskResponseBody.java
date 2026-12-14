@@ -25,7 +25,7 @@ public class FinishAttachmentsUploadTaskResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. A value of true indicates success.</p>
+     * <p>Indicates whether the request is successful. A value of true indicates success.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

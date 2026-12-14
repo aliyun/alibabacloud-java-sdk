@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAuthorizedJobSchedulesResponseBody extends TeaModel {
     /**
-     * <p>The paginated list of scheduled tasks for which you have artifact viewing permissions.</p>
+     * <p>The paginated list of scheduled tasks with artifact viewing permissions.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("data")
@@ -49,7 +49,7 @@ public class ListAuthorizedJobSchedulesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request is successful. A value of true indicates success.</p>
+     * <p>Indicates whether the request is successful. A value of true indicates that the request is successful.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("success")
@@ -110,7 +110,7 @@ public class ListAuthorizedJobSchedulesResponseBody extends TeaModel {
 
     public static class ListAuthorizedJobSchedulesResponseBodyDataJobSchedules extends TeaModel {
         /**
-         * <p>The ID of the scheduled task. You can pass this ID to ListJobScheduleArtifacts to query the list of artifacts under this task.</p>
+         * <p>The ID of the scheduled task. You can pass this ID to ListJobScheduleArtifacts to query the artifacts of the task.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -130,7 +130,7 @@ public class ListAuthorizedJobSchedulesResponseBody extends TeaModel {
         public String jobScheduleName;
 
         /**
-         * <p>The current scheduling expression of the scheduled task, such as a Cron expression, rate(...), or at(...).</p>
+         * <p>The current schedule expression of the scheduled task, such as a Cron expression, rate(...), or at(...).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -140,7 +140,7 @@ public class ListAuthorizedJobSchedulesResponseBody extends TeaModel {
         public String scheduleExpression;
 
         /**
-         * <p>The scheduling type. Valid values: CRON (Cron expression scheduling), RATE (fixed-interval scheduling), and AT (one-time trigger scheduling).</p>
+         * <p>The schedule type. Valid values: CRON (Cron expression-based scheduling), RATE (fixed-interval scheduling), and AT (one-time scheduling).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -150,7 +150,7 @@ public class ListAuthorizedJobSchedulesResponseBody extends TeaModel {
         public String scheduleType;
 
         /**
-         * <p>The start time when the schedule takes effect, in ISO 8601 format with a time zone. If no start time is configured, null is returned.</p>
+         * <p>The start time when the schedule takes effect, in ISO 8601 format with time zone. If no start time is configured, null is returned.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -163,12 +163,7 @@ public class ListAuthorizedJobSchedulesResponseBody extends TeaModel {
         public String startTime;
 
         /**
-         * <p>The enablement status of the scheduled task. Valid values:</p>
-         * <ul>
-         * <li>Enabled: The task is enabled.</li>
-         * <li>Disabled: The task is disabled.
-         * Enabled and disabled tasks are returned as long as they have valid artifacts.</li>
-         * </ul>
+         * <p>The status of the scheduled task. Valid values: Enabled and Disabled. Both enabled and disabled tasks are returned as long as they contain valid artifacts.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -234,14 +229,14 @@ public class ListAuthorizedJobSchedulesResponseBody extends TeaModel {
 
     public static class ListAuthorizedJobSchedulesResponseBodyData extends TeaModel {
         /**
-         * <p>The list of scheduled tasks for which you have artifact viewing permissions and that have valid artifacts.</p>
+         * <p>The list of scheduled tasks for which you have artifact viewing permissions and that contain valid artifacts.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("jobSchedules")
         public java.util.List<ListAuthorizedJobSchedulesResponseBodyDataJobSchedules> jobSchedules;
 
         /**
-         * <p>The maximum number of entries per page that takes effect for this query.</p>
+         * <p>The maximum number of entries returned on a single page for the current query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

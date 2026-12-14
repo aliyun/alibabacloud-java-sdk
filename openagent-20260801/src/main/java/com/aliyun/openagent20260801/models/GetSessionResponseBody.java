@@ -77,7 +77,7 @@ public class GetSessionResponseBody extends TeaModel {
         public String lastRunId;
 
         /**
-         * <p>The status of the most recent run. Valid values: <code>PENDING</code> (Pending), <code>RUNNING</code> (Running), <code>WAITING_USER</code> (Waiting for interrupt handling), <code>COMPLETED</code> (Completed), <code>FAILED</code> (Failed), <code>CANCELLED</code> (Cancelled), and <code>REJECTED</code> (Rejected).</p>
+         * <p>The status of the most recent run. Valid values: <code>PENDING</code> (pending), <code>RUNNING</code> (running), <code>WAITING_USER</code> (waiting for interrupt handling), <code>COMPLETED</code> (completed), <code>FAILED</code> (failed), <code>CANCELLED</code> (cancelled), and <code>REJECTED</code> (rejected).</p>
          * 
          * <strong>example:</strong>
          * <p>COMPLETED</p>
@@ -86,7 +86,7 @@ public class GetSessionResponseBody extends TeaModel {
         public String lastRunStatus;
 
         /**
-         * <p>The ID of the model most recently selected for the session. This parameter is not returned if no model is selected.</p>
+         * <p>The ID of the model most recently selected for the session. This field is not returned if no model has been selected.</p>
          * 
          * <strong>example:</strong>
          * <p>qwen4-max</p>
@@ -116,7 +116,7 @@ public class GetSessionResponseBody extends TeaModel {
         public String sessionId;
 
         /**
-         * <p>The session status. Valid values: <code>IDLE</code> (Idle), <code>ACTIVE</code> (Running), <code>WAITING_USER_INPUT</code> (Waiting for user input), <code>WAITING_APPROVAL</code> (Waiting for approval), <code>WAITING_OUT_OF_BAND_APPROVAL</code> (Waiting for out-of-band approval), and <code>CLOSED</code> (Closed).</p>
+         * <p>The session status. Valid values: <code>IDLE</code> (idle), <code>ACTIVE</code> (running), <code>WAITING_USER_INPUT</code> (waiting for user input), <code>WAITING_APPROVAL</code> (waiting for user confirmation), <code>WAITING_OUT_OF_BAND_APPROVAL</code> (waiting for out-of-band approval), and <code>CLOSED</code> (closed).</p>
          * 
          * <strong>example:</strong>
          * <p>IDLE</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListWorkspaceFilesResponseBody extends TeaModel {
     /**
-     * <p>The list of files in the session workspace and pagination information.</p>
+     * <p>The list of session workspace files and pagination information.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("data")
@@ -125,7 +125,7 @@ public class ListWorkspaceFilesResponseBody extends TeaModel {
         public java.util.List<ListWorkspaceFilesResponseBodyDataFiles> files;
 
         /**
-         * <p>The maximum number of entries returned on a single page for this query.</p>
+         * <p>The maximum number of entries returned on a single page for the current query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -135,7 +135,7 @@ public class ListWorkspaceFilesResponseBody extends TeaModel {
         public Integer maxResults;
 
         /**
-         * <p>The pagination cursor for the next page. If this value is empty or not returned, the last page has been reached.</p>
+         * <p>The pagination cursor for the next page. If this parameter is empty or not returned, the last page has been reached.</p>
          * 
          * <strong>example:</strong>
          * <p>eyJjdXJzb3IiOiJleGFtcGxlIn0=</p>

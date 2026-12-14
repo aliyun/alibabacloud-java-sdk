@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class FinishAttachmentsUploadTaskRequest extends TeaModel {
     /**
-     * <p>The lowercase file name extension without a leading dot. This value must be the same as the one specified when the upload task is created.</p>
+     * <p>The lowercase file extension without a leading dot. Keep this value consistent with the one used when creating the upload task.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class FinishAttachmentsUploadTaskRequest extends TeaModel {
     public String sourceName;
 
     /**
-     * <p>The relative path of the file in the session workspace. This value must be the same as the workspacePath returned when the upload task is created.</p>
+     * <p>The relative path of the file in the session workspace. Keep this value consistent with the workspacePath returned when creating the upload task.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

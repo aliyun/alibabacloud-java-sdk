@@ -5,14 +5,14 @@ import com.aliyun.tea.*;
 
 public class ListJobScheduleArtifactsResponseBody extends TeaModel {
     /**
-     * <p>The paging list and statistics information of artifacts for the specified scheduled node.</p>
+     * <p>The paging list and statistics of artifacts for the specified scheduled task.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("data")
     public ListJobScheduleArtifactsResponseBodyData data;
 
     /**
-     * <p>The business error code. This field is not returned when the request is successful.</p>
+     * <p>The business error code. This field is not returned if the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>InvalidParameter</p>
@@ -21,7 +21,7 @@ public class ListJobScheduleArtifactsResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The HTTP status code. This field is not returned when the request is successful.</p>
+     * <p>The HTTP status code. This field is not returned if the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>400</p>
@@ -30,7 +30,7 @@ public class ListJobScheduleArtifactsResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The error message. This field is not returned when the request is successful.</p>
+     * <p>The error message. This field is not returned if the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>The request parameters are invalid</p>
@@ -110,7 +110,7 @@ public class ListJobScheduleArtifactsResponseBody extends TeaModel {
 
     public static class ListJobScheduleArtifactsResponseBodyDataItems extends TeaModel {
         /**
-         * <p>The file type of the artifact. Valid values: image, document, spreadsheet, ppt, html, code, and other.</p>
+         * <p>The file type of the artifact. Valid values: image (images), document (documents), spreadsheet (spreadsheets), ppt (presentations), html (web pages), code (code files), and other (others).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -199,7 +199,7 @@ public class ListJobScheduleArtifactsResponseBody extends TeaModel {
         public String sourceName;
 
         /**
-         * <p>The source type of the artifact. Valid values: CONVERSATION and SCHEDULED_TASK. This operation always returns SCHEDULED_TASK.</p>
+         * <p>The source type of the artifact. Valid values: CONVERSATION (regular conversation) and SCHEDULED_TASK (scheduled task). This operation always returns SCHEDULED_TASK.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -296,7 +296,7 @@ public class ListJobScheduleArtifactsResponseBody extends TeaModel {
         public java.util.List<ListJobScheduleArtifactsResponseBodyDataItems> items;
 
         /**
-         * <p>The maximum number of entries per page that takes effect for this query.</p>
+         * <p>The maximum number of records per page that takes effect for this query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -319,7 +319,7 @@ public class ListJobScheduleArtifactsResponseBody extends TeaModel {
         public String nextToken;
 
         /**
-         * <p>The total number of artifacts that meet the current filter conditions.</p>
+         * <p>The total number of artifacts that match the current filter conditions.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

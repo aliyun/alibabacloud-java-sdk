@@ -69,7 +69,7 @@ public class CreateAttachmentsUploadTaskResponseBody extends TeaModel {
         public String expiresAt;
 
         /**
-         * <p>The attachment file ID, which is returned by the upload task creation API.</p>
+         * <p>The ID of the attachment file, returned by the upload task creation API.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -79,17 +79,17 @@ public class CreateAttachmentsUploadTaskResponseBody extends TeaModel {
         public String fileId;
 
         /**
-         * <p>The set of signature fields required for form-based direct upload. When uploading the file, you must submit all key-value pairs as form fields exactly as they are.</p>
+         * <p>The set of signature fields required for direct form-based upload. When uploading the file, you must submit all key-value pairs as form fields exactly as they are.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>exampleKey</p>
+         * <p>{&quot;key&quot;:&quot;source/att_12345678.md&quot;,&quot;policy&quot;:&quot;eyJleHBpcmF0aW9uIjoiMjAyNi0wMS0wMVQwMDoxNTowMFoifQ==&quot;,&quot;x-oss-signature-version&quot;:&quot;OSS4-HMAC-SHA256&quot;}</p>
          */
         @NameInMap("formFields")
         public java.util.Map<String, String> formFields;
 
         /**
-         * <p>The destination HTTPS URL for form-based direct upload of the file (HTTP POST multipart/form-data).</p>
+         * <p>The destination HTTPS URL for direct form-based upload of the file (HTTP POST multipart/form-data).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -99,7 +99,7 @@ public class CreateAttachmentsUploadTaskResponseBody extends TeaModel {
         public String uploadUrl;
 
         /**
-         * <p>The relative path of the file in the session workspace, which is consistent with the workspacePath returned when the upload task is created.</p>
+         * <p>The relative path of the file in the session workspace. This path is consistent with the workspacePath returned when the upload task is created.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -95,7 +95,7 @@ public class CreateSessionResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The time when the session was last updated, in ISO 8601 format.</p>
+         * <p>The last update time of the session in ISO 8601 format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-01-01T00:00:00Z</p>

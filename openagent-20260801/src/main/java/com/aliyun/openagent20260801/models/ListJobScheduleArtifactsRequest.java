@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListJobScheduleArtifactsRequest extends TeaModel {
     /**
-     * <p>Filters artifacts by file type. Separate multiple types with commas. Valid values: image, document, spreadsheet, ppt, html, code, and other. If you do not specify this parameter or leave it empty, artifacts are not filtered by type.</p>
+     * <p>Filters artifacts by file type. Separate multiple types with commas to form a union. Valid values: image (images), document (documents), spreadsheet (spreadsheets), ppt (presentations), html (web pages), code (code files), and other (others). If this parameter is not specified or is empty, no filtering by type is applied.</p>
      * 
      * <strong>example:</strong>
      * <p>document,spreadsheet</p>
@@ -14,7 +14,7 @@ public class ListJobScheduleArtifactsRequest extends TeaModel {
     public String fileTypes;
 
     /**
-     * <p>Filters artifacts by a literal substring of the actual file name. The path and source name are not matched. Maximum length: 1024 characters. If you do not specify this parameter or specify an empty string, artifacts are not filtered by file name.</p>
+     * <p>Filters artifacts by a literal substring of the actual file name. The path and source name are not matched. The maximum length is 1,024 characters. If this parameter is not specified or is an empty string, no filtering by file name is applied.</p>
      * 
      * <strong>example:</strong>
      * <p>report</p>
@@ -23,7 +23,7 @@ public class ListJobScheduleArtifactsRequest extends TeaModel {
     public String keyword;
 
     /**
-     * <p>The maximum number of entries to return on a single page. Valid values: 1 to 100. Default value: 20.</p>
+     * <p>The maximum number of records to return per page. Valid values: 1 to 100. Default value: 20.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -32,7 +32,7 @@ public class ListJobScheduleArtifactsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination cursor. Maximum length: 2048 characters. Do not specify this parameter for the first query. For subsequent queries, keep the filter conditions unchanged and pass the non-empty nextToken returned in the response of the previous page.</p>
+     * <p>The pagination cursor. The maximum length is 2,048 characters. Do not specify this parameter for the first query. For subsequent queries, keep the filter conditions unchanged and pass the non-empty nextToken returned in the previous response as is.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJ2IjoyLCJpZCI6MTIzNDV9</p>
