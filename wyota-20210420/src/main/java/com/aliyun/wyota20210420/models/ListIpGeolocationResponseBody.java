@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListIpGeolocationResponseBody extends TeaModel {
     /**
-     * <p>The status code that indicates the business processing result. You can use this code along with the error message for troubleshooting when a call fails.</p>
+     * <p>The status code that indicates the business processing result. If the call fails, you can use this code along with the error message for troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>PARAM_ERROR</p>
@@ -47,7 +47,7 @@ public class ListIpGeolocationResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call is successful. Valid values: true: The call is successful. false: The call failed.</p>
+     * <p>Indicates whether the call is successful. Valid values: true: successful, false: failed.</p>
      */
     @NameInMap("Success")
     public Boolean success;
@@ -107,7 +107,7 @@ public class ListIpGeolocationResponseBody extends TeaModel {
 
     public static class ListIpGeolocationResponseBodyData extends TeaModel {
         /**
-         * <p>The list of locations for the public IP addresses of terminals.</p>
+         * <p>The list of locations of the public IP addresses of terminals.</p>
          */
         @NameInMap("LocationLists")
         public java.util.List<String> locationLists;

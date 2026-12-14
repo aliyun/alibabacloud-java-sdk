@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteEnvTestReportResponseBody extends TeaModel {
     /**
-     * <p>The status code that indicates the business processing result. If the call fails, you can use this code along with the error message for troubleshooting.</p>
+     * <p>The status code that indicates the business processing result. You can use this code along with the error message to troubleshoot failures.</p>
      * 
      * <strong>example:</strong>
      * <p>PARAM_ERROR</p>
@@ -32,7 +32,7 @@ public class DeleteEnvTestReportResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID used to locate the call.</p>
+     * <p>The ID of the request, which is used to trace the call.</p>
      * 
      * <strong>example:</strong>
      * <p>00000000-0000-4000-8000-000000000001</p>

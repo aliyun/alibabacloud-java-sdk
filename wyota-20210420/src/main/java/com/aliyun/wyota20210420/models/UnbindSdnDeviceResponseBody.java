@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UnbindSdnDeviceResponseBody extends TeaModel {
     /**
-     * <p>The status code that indicates the business processing result. If the call fails, you can troubleshoot the issue based on the error message.</p>
+     * <p>The status code that indicates the processing result. If the call fails, you can use this code along with the error message for troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>PARAM_ERROR</p>
@@ -14,7 +14,7 @@ public class UnbindSdnDeviceResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The processing result of disassociating the device.</p>
+     * <p>The result of the device disassociation operation.</p>
      */
     @NameInMap("Data")
     public Boolean data;
@@ -38,7 +38,7 @@ public class UnbindSdnDeviceResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID, which is used to trace the call.</p>
+     * <p>The request ID used to trace the call.</p>
      * 
      * <strong>example:</strong>
      * <p>00000000-0000-4000-8000-000000000001</p>

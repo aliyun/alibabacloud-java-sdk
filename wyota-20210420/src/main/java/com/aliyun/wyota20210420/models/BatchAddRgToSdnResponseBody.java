@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class BatchAddRgToSdnResponseBody extends TeaModel {
     /**
-     * <p>The status code that indicates the business processing result. If the call fails, you can troubleshoot the issue by using this code and the error message.</p>
+     * <p>The status code that indicates the business processing result. If the call fails, you can troubleshoot the issue based on this code and the error message.</p>
      * 
      * <strong>example:</strong>
      * <p>PARAM_ERROR</p>
@@ -23,7 +23,7 @@ public class BatchAddRgToSdnResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The error message returned when the call fails.</p>
+     * <p>The error message returned if the call fails.</p>
      * 
      * <strong>example:</strong>
      * <p>parameter error</p>
@@ -32,7 +32,7 @@ public class BatchAddRgToSdnResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID used to trace the call.</p>
+     * <p>The request ID used to locate the call.</p>
      * 
      * <strong>example:</strong>
      * <p>00000000-0000-4000-8000-000000000001</p>
@@ -41,7 +41,7 @@ public class BatchAddRgToSdnResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call was successful. A value of true indicates that the call was successful, and a value of false indicates that the call failed.</p>
+     * <p>Indicates whether the call was successful. A value of true indicates success, and a value of false indicates failure.</p>
      */
     @NameInMap("Success")
     public Boolean success;

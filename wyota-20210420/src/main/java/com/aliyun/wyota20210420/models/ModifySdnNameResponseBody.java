@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifySdnNameResponseBody extends TeaModel {
     /**
-     * <p>The status code that indicates the processing result. If the call fails, you can use this code and the error message for troubleshooting.</p>
+     * <p>The status code that indicates the business processing result. If the call fails, you can use this code along with the error message for troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>PARAM_ERROR</p>
@@ -32,7 +32,7 @@ public class ModifySdnNameResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID, which is used to identify the call.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>00000000-0000-4000-8000-000000000001</p>
@@ -41,7 +41,11 @@ public class ModifySdnNameResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call is successful. A value of true indicates success, and a value of false indicates failure.</p>
+     * <p>Indicates whether the call was successful. Valid values:</p>
+     * <ul>
+     * <li>true: The call was successful.</li>
+     * <li>false: The call failed.</li>
+     * </ul>
      */
     @NameInMap("Success")
     public Boolean success;

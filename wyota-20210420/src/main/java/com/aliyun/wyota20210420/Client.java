@@ -200,7 +200,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds the specified resource groups to a virtual Express Connect circuit in batches.</p>
+     * <p>Adds the specified resource groups to a virtual circuit in batches.</p>
      * 
      * @param request BatchAddRgToSdnRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -244,7 +244,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds the specified resource groups to a virtual Express Connect circuit in batches.</p>
+     * <p>Adds the specified resource groups to a virtual circuit in batches.</p>
      * 
      * @param request BatchAddRgToSdnRequest
      * @return BatchAddRgToSdnResponse
@@ -1712,6 +1712,84 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>To verify a management application, pass the InvitationCode returned during creation. A single user can have multiple invitation codes. A Status of USED indicates that the code has been bound, and BindTime is the completion time. If Status is ACTIVE and Uuid has a value, the device has occupied the code, but the binding is still pending confirmation. Only when an exact match record simultaneously meets the conditions of Status being ACTIVE, Expired being true, and Uuid being empty, it indicates that the code has expired and is not occupied by any device. If no record is found or an error occurs during the call, the binding result of the code cannot be determined.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Performs a paging query for user-specific terminal management invitation codes under the current Alibaba Cloud account to check the usage status, validity period, and attached terminals of specified invitation codes.</p>
+     * 
+     * @param request ListUserInvitationCodesRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListUserInvitationCodesResponse
+     */
+    public ListUserInvitationCodesResponse listUserInvitationCodesWithOptions(ListUserInvitationCodesRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.endUserId)) {
+            body.put("EndUserId", request.endUserId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.invitationCode)) {
+            body.put("InvitationCode", request.invitationCode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageNumber)) {
+            body.put("PageNumber", request.pageNumber);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            body.put("PageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.searchKeyword)) {
+            body.put("SearchKeyword", request.searchKeyword);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.status)) {
+            body.put("Status", request.status);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.terminalGroupId)) {
+            body.put("TerminalGroupId", request.terminalGroupId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.userName)) {
+            body.put("UserName", request.userName);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListUserInvitationCodes"),
+            new TeaPair("version", "2021-04-20"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListUserInvitationCodesResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>To verify a management application, pass the InvitationCode returned during creation. A single user can have multiple invitation codes. A Status of USED indicates that the code has been bound, and BindTime is the completion time. If Status is ACTIVE and Uuid has a value, the device has occupied the code, but the binding is still pending confirmation. Only when an exact match record simultaneously meets the conditions of Status being ACTIVE, Expired being true, and Uuid being empty, it indicates that the code has expired and is not occupied by any device. If no record is found or an error occurs during the call, the binding result of the code cannot be determined.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Performs a paging query for user-specific terminal management invitation codes under the current Alibaba Cloud account to check the usage status, validity period, and attached terminals of specified invitation codes.</p>
+     * 
+     * @param request ListUserInvitationCodesRequest
+     * @return ListUserInvitationCodesResponse
+     */
+    public ListUserInvitationCodesResponse listUserInvitationCodes(ListUserInvitationCodesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listUserInvitationCodesWithOptions(request, runtime);
+    }
+
+    /**
      * <b>summary</b> : 
      * <p>Queries the distribution of endpoint versions.</p>
      * 
@@ -1773,7 +1851,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the name of a virtual leased line in a specified workspace.</p>
+     * <p>Modifies the name of a virtual private line in a specified workspace.</p>
      * 
      * @param request ModifySdnNameRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1817,7 +1895,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the name of a virtual leased line in a specified workspace.</p>
+     * <p>Modifies the name of a virtual private line in a specified workspace.</p>
      * 
      * @param request ModifySdnNameRequest
      * @return ModifySdnNameResponse
@@ -2148,7 +2226,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Disassociates the specified on-premises device.</p>
+     * <p>Disassociates a specified on-premises device.</p>
      * 
      * @param request UnbindSdnDeviceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2180,7 +2258,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Disassociates the specified on-premises device.</p>
+     * <p>Disassociates a specified on-premises device.</p>
      * 
      * @param request UnbindSdnDeviceRequest
      * @return UnbindSdnDeviceResponse

@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.aliyun</groupId>
   <artifactId>wyota20210420</artifactId>
-  <version>3.3.0</version>
+  <version>3.4.0</version>
   <packaging>jar</packaging>
   <name>wyota20210420</name>
   <description>Alibaba Cloud wyota (20210420) SDK for Java
@@ -66,7 +66,7 @@
     <dependency>
       <groupId>com.aliyun</groupId>
       <artifactId>alibabacloud-gateway-pop</artifactId>
-      <version>0.1.7</version>
+      <version>0.1.8</version>
     </dependency>
   </dependencies>
   <build>

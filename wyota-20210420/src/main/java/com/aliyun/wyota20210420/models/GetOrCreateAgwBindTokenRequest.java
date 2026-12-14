@@ -14,7 +14,7 @@ public class GetOrCreateAgwBindTokenRequest extends TeaModel {
     public String mainBizType;
 
     /**
-     * <p>The ID of the terminal group.</p>
+     * <p>The group ID.</p>
      * 
      * <strong>example:</strong>
      * <p>tg-example</p>

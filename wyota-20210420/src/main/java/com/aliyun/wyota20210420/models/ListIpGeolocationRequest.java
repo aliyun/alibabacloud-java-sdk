@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListIpGeolocationRequest extends TeaModel {
     /**
-     * <p>The device type. Valid values: 0: Hardware terminal. 1: Software terminal.</p>
+     * <p>The device type. Valid values: 0: hardware terminal, 1: software terminal.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
