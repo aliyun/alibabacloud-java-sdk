@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GenerateTokenByAuthorizationServerRequest extends TeaModel {
     /**
-     * <p>Federated application credential name.</p>
+     * <p>The application federated credential name.</p>
      * 
      * <strong>example:</strong>
      * <p>testxxxxx</p>
@@ -14,7 +14,7 @@ public class GenerateTokenByAuthorizationServerRequest extends TeaModel {
     public String applicationFederatedCredentialName;
 
     /**
-     * <p>Client assertion.</p>
+     * <p>The client assertion.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJraWQiOiJLRVlLZ0Iyxxxxx</p>
@@ -23,7 +23,7 @@ public class GenerateTokenByAuthorizationServerRequest extends TeaModel {
     public String clientAssertion;
 
     /**
-     * <p>Client assertion type.</p>
+     * <p>The client assertion type.</p>
      * 
      * <strong>example:</strong>
      * <p>urn:ietf:params:oauth:client-assertion-type:jwt-bearer</p>
@@ -32,8 +32,7 @@ public class GenerateTokenByAuthorizationServerRequest extends TeaModel {
     public String clientAssertionType;
 
     /**
-     * <p>Client ID.</p>
-     * <p>This parameter is required.</p>
+     * <p>The client ID.</p>
      * 
      * <strong>example:</strong>
      * <p>app_mkv7rgt4d7i4u7zqtzev2mxxxx</p>
@@ -42,7 +41,7 @@ public class GenerateTokenByAuthorizationServerRequest extends TeaModel {
     public String clientId;
 
     /**
-     * <p>Client key.</p>
+     * <p>The client secret.</p>
      * 
      * <strong>example:</strong>
      * <p>CSEHDcHcrUKHw1CuxkJEHPveWRxxxxx</p>
@@ -51,7 +50,7 @@ public class GenerateTokenByAuthorizationServerRequest extends TeaModel {
     public String clientSecret;
 
     /**
-     * <p>Client certificate.</p>
+     * <p>The client certificate.</p>
      * 
      * <strong>example:</strong>
      * <p>testxxxxx</p>
@@ -60,7 +59,7 @@ public class GenerateTokenByAuthorizationServerRequest extends TeaModel {
     public String clientX509;
 
     /**
-     * <p>Intermediate certificate list.</p>
+     * <p>The list of intermediate certificates.</p>
      * 
      * <strong>example:</strong>
      * <p>testxxxxx</p>
@@ -69,7 +68,7 @@ public class GenerateTokenByAuthorizationServerRequest extends TeaModel {
     public String clientX509Chain;
 
     /**
-     * <p>Authorization code. Required when grant_type is authorization_code.</p>
+     * <p>The authorization code. Required when grant_type is set to authorization_code for the authorization code grant type.</p>
      * 
      * <strong>example:</strong>
      * <p>CO541xY59EsKniV2wvWDXZ4jiKxxxxx</p>
@@ -78,16 +77,16 @@ public class GenerateTokenByAuthorizationServerRequest extends TeaModel {
     public String code;
 
     /**
-     * <p>You can validate the code.</p>
+     * <p>The code verifier.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxxxx</p>
+     * <p>dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk</p>
      */
     @NameInMap("code_verifier")
     public String codeVerifier;
 
     /**
-     * <p>Device code. Required when grant_type is urn:ietf:params:oauth:grant-type:device_code.</p>
+     * <p>The device code. Required when grant_type is set to urn:ietf:params:oauth:grant-type:device_code for the device authorization grant type.</p>
      * 
      * <strong>example:</strong>
      * <p>DCxxxxxx</p>
@@ -96,7 +95,7 @@ public class GenerateTokenByAuthorizationServerRequest extends TeaModel {
     public String deviceCode;
 
     /**
-     * <p>Grant type.</p>
+     * <p>The grant type.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -106,7 +105,7 @@ public class GenerateTokenByAuthorizationServerRequest extends TeaModel {
     public String grantType;
 
     /**
-     * <p>Password.</p>
+     * <p>The user password.</p>
      * 
      * <strong>example:</strong>
      * <p>testxxxxx</p>
@@ -115,7 +114,7 @@ public class GenerateTokenByAuthorizationServerRequest extends TeaModel {
     public String password;
 
     /**
-     * <p>Redirection URI. Required when grant_type is authorization_code. Must match the redirect_uri used in the authorization code request.</p>
+     * <p>The redirect URI. Required when grant_type is set to authorization_code for the authorization code grant type. The value must be identical to the redirect URI used in the authorization code request.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://example.com/xxxxx">https://example.com/xxxxx</a></p>
@@ -124,7 +123,7 @@ public class GenerateTokenByAuthorizationServerRequest extends TeaModel {
     public String redirectUri;
 
     /**
-     * <p>Refresh token.</p>
+     * <p>The refresh token.</p>
      * 
      * <strong>example:</strong>
      * <p>RTxxxxx</p>
@@ -133,7 +132,7 @@ public class GenerateTokenByAuthorizationServerRequest extends TeaModel {
     public String refreshToken;
 
     /**
-     * <p>Scope.</p>
+     * <p>The scope.</p>
      * 
      * <strong>example:</strong>
      * <p>openid</p>
@@ -142,7 +141,7 @@ public class GenerateTokenByAuthorizationServerRequest extends TeaModel {
     public String scope;
 
     /**
-     * <p>Username.</p>
+     * <p>The username.</p>
      * 
      * <strong>example:</strong>
      * <p>userxxxxx</p>

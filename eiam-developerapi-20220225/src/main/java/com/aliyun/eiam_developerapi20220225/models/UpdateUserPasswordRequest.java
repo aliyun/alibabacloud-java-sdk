@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class UpdateUserPasswordRequest extends TeaModel {
     /**
-     * <p>The new password. For the password requirements, see the password policy in the console.</p>
+     * <p>The new password. For password rules, refer to the password policy description in the console.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxxx</p>
+     * <p>ExamplePassword123!</p>
      */
     @NameInMap("password")
     public String password;

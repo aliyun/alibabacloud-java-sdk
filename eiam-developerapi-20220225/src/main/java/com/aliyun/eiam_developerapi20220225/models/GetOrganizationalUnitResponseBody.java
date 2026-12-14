@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetOrganizationalUnitResponseBody extends TeaModel {
     /**
-     * <p>The time when the organizational unit was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+     * <p>The creation time. The value is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1652083425923</p>
@@ -14,10 +14,10 @@ public class GetOrganizationalUnitResponseBody extends TeaModel {
     public Long createTime;
 
     /**
-     * <p>The description of the organizational unit.</p>
+     * <p>The description.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxxxx</p>
+     * <p>R&amp;D department</p>
      */
     @NameInMap("description")
     public String description;
@@ -32,7 +32,7 @@ public class GetOrganizationalUnitResponseBody extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The external ID of the organizational unit.</p>
+     * <p>The external ID.</p>
      * 
      * <strong>example:</strong>
      * <p>id_wovwffm62xifdziem7an7xxxxx</p>
@@ -41,7 +41,7 @@ public class GetOrganizationalUnitResponseBody extends TeaModel {
     public String organizationalUnitExternalId;
 
     /**
-     * <p>The ID of the organizational unit.</p>
+     * <p>The organizational unit ID.</p>
      * 
      * <strong>example:</strong>
      * <p>ou_wovwffm62xifdziem7an7xxxxx</p>
@@ -50,7 +50,7 @@ public class GetOrganizationalUnitResponseBody extends TeaModel {
     public String organizationalUnitId;
 
     /**
-     * <p>The name of the organizational unit.</p>
+     * <p>The organizational unit name.</p>
      * 
      * <strong>example:</strong>
      * <p>name001</p>
@@ -59,7 +59,7 @@ public class GetOrganizationalUnitResponseBody extends TeaModel {
     public String organizationalUnitName;
 
     /**
-     * <p>The source ID of the organizational unit.</p>
+     * <p>The source ID.</p>
      * 
      * <strong>example:</strong>
      * <p>id_wovwffm62xifdziem7an7xxxxx</p>
@@ -68,16 +68,12 @@ public class GetOrganizationalUnitResponseBody extends TeaModel {
     public String organizationalUnitSourceId;
 
     /**
-     * <p>The source type of the organizational unit. Valid values:</p>
+     * <p>The source type. Valid values:</p>
      * <ul>
-     * <li><p>build_in: The organizational unit was created in Identity as a Service (IDaaS).</p>
-     * </li>
-     * <li><p>ding_talk: The organizational unit was imported from DingTalk.</p>
-     * </li>
-     * <li><p>ad: The organizational unit was imported from Microsoft Active Directory (AD).</p>
-     * </li>
-     * <li><p>ldap: The organizational unit was imported from a Lightweight Directory Access Protocol (LDAP) service.</p>
-     * </li>
+     * <li>build_in: Self-managed.</li>
+     * <li>ding_talk: Imported from DingTalk.</li>
+     * <li>ad: Imported from AD.</li>
+     * <li>ldap: Imported from LDAP.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -87,7 +83,7 @@ public class GetOrganizationalUnitResponseBody extends TeaModel {
     public String organizationalUnitSourceType;
 
     /**
-     * <p>The ID of the parent organizational unit.</p>
+     * <p>The parent organizational unit ID.</p>
      * 
      * <strong>example:</strong>
      * <p>ou_wovwffm62xifdziem7an7xxxxx</p>
@@ -96,7 +92,7 @@ public class GetOrganizationalUnitResponseBody extends TeaModel {
     public String parentId;
 
     /**
-     * <p>The time when the organizational unit was last updated. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+     * <p>The last update time. The value is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1652083425923</p>

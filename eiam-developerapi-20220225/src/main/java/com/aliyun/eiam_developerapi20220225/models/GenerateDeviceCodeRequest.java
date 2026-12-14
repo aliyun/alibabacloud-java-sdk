@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class GenerateDeviceCodeRequest extends TeaModel {
     /**
-     * <p>The authorization scope.</p>
+     * <p>The scope.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>openid</p>
      */
     @NameInMap("scope")
     public String scope;

@@ -8,7 +8,7 @@ public class PatchOrganizationalUnitRequest extends TeaModel {
      * <p>The description of the organizational unit.</p>
      * 
      * <strong>example:</strong>
-     * <p>测试组织</p>
+     * <p>Test organization</p>
      */
     @NameInMap("description")
     public String description;

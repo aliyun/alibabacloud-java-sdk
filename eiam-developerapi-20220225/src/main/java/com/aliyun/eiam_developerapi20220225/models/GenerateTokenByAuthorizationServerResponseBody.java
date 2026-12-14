@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GenerateTokenByAuthorizationServerResponseBody extends TeaModel {
     /**
-     * <p>Access credential.</p>
+     * <p>The access token.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJraWQiOiJLRVlLZ0Iyxxxxx</p>
@@ -14,7 +14,7 @@ public class GenerateTokenByAuthorizationServerResponseBody extends TeaModel {
     public String accessToken;
 
     /**
-     * <p>Expiration time of the access credential, as a UNIX timestamp in seconds.</p>
+     * <p>The expiration time of the access token. The value is a UNIX timestamp in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1653288641</p>
@@ -23,7 +23,7 @@ public class GenerateTokenByAuthorizationServerResponseBody extends TeaModel {
     public Long expiresAt;
 
     /**
-     * <p>Validity period of the access credential, in seconds.</p>
+     * <p>The validity period of the access token, in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1200</p>
@@ -32,7 +32,7 @@ public class GenerateTokenByAuthorizationServerResponseBody extends TeaModel {
     public Long expiresIn;
 
     /**
-     * <p>Identity credential.</p>
+     * <p>The ID token.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJraWQiOiJLRVlLZ0Iyxxxxx</p>
@@ -41,7 +41,7 @@ public class GenerateTokenByAuthorizationServerResponseBody extends TeaModel {
     public String idToken;
 
     /**
-     * <p>Refresh token.</p>
+     * <p>The refresh token.</p>
      * 
      * <strong>example:</strong>
      * <p>ATxxxxx</p>
@@ -50,7 +50,7 @@ public class GenerateTokenByAuthorizationServerResponseBody extends TeaModel {
     public String refreshToken;
 
     /**
-     * <p>Scope.</p>
+     * <p>The scope.</p>
      * 
      * <strong>example:</strong>
      * <p>openid</p>
@@ -59,7 +59,7 @@ public class GenerateTokenByAuthorizationServerResponseBody extends TeaModel {
     public String scope;
 
     /**
-     * <p>Token type.</p>
+     * <p>The token type.</p>
      * 
      * <strong>example:</strong>
      * <p>Bearer</p>

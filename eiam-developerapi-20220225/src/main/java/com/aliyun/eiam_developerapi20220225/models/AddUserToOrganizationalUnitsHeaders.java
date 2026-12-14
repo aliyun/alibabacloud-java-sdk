@@ -8,8 +8,7 @@ public class AddUserToOrganizationalUnitsHeaders extends TeaModel {
     public java.util.Map<String, String> commonHeaders;
 
     /**
-     * <p>The authentication information.
-     * Format: Bearer ${access_token}.</p>
+     * <p>The authentication information. Format: Bearer ${access_token}. Example: Bearer ATxxxx.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

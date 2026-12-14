@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RevokeAuthenticationTokenByConsumerRequest extends TeaModel {
     /**
-     * <p>Consumer ID of the authentication token.</p>
+     * <p>The ID of the authentication token consumer.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class RevokeAuthenticationTokenByConsumerRequest extends TeaModel {
     public String consumerId;
 
     /**
-     * <p>Credential provider identifier.</p>
+     * <p>The identifier of the credential provider.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

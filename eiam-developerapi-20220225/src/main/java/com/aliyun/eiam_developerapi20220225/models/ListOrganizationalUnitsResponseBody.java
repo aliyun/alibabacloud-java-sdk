@@ -54,7 +54,7 @@ public class ListOrganizationalUnitsResponseBody extends TeaModel {
          * <p>The description of the organization.</p>
          * 
          * <strong>example:</strong>
-         * <p>测试组织</p>
+         * <p>Test organization</p>
          */
         @NameInMap("description")
         public String description;
@@ -69,7 +69,7 @@ public class ListOrganizationalUnitsResponseBody extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>The external ID of the organization. This ID is used to map external data to the organization\&quot;s data in IDaaS. The default value is the IDaaS organization ID.</p>
+         * <p>The external ID of the organization. This ID is used to map external data to the organization&quot;s data in IDaaS. The default value is the IDaaS organization ID.</p>
          * <p>Note: The external ID must be unique for the same source type and source ID.</p>
          * 
          * <strong>example:</strong>
@@ -98,7 +98,7 @@ public class ListOrganizationalUnitsResponseBody extends TeaModel {
 
         /**
          * <p>The source ID of the organization.</p>
-         * <p>For the \<code>build_in\\</code> type, the default value is the instance ID. For other types, the value is the enterprise ID from the source. For example, if the source is DingTalk, the value is the \<code>corpId\\</code> of the DingTalk enterprise.</p>
+         * <p>For the `build_in` type, the default value is the instance ID. For other types, the value is the enterprise ID from the source. For example, if the source is DingTalk, the value is the `corpId` of the DingTalk enterprise.</p>
          * 
          * <strong>example:</strong>
          * <p>idaas_ue2jvisn35ea5lmthk267xxxxx</p>
@@ -109,13 +109,13 @@ public class ListOrganizationalUnitsResponseBody extends TeaModel {
         /**
          * <p>The source type of the organization. Valid values:</p>
          * <ul>
-         * <li><p>\<code>build_in\\</code>: The organization is created in IDaaS.</p>
+         * <li><p>`build_in`: The organization is created in IDaaS.</p>
          * </li>
-         * <li><p>\<code>ding_talk\\</code>: The organization is imported from DingTalk.</p>
+         * <li><p>`ding_talk`: The organization is imported from DingTalk.</p>
          * </li>
-         * <li><p>\<code>ad\\</code>: The organization is imported from Active Directory (AD).</p>
+         * <li><p>`ad`: The organization is imported from Active Directory (AD).</p>
          * </li>
-         * <li><p>\<code>ldap\\</code>: The organization is imported from LDAP.</p>
+         * <li><p>`ldap`: The organization is imported from LDAP.</p>
          * </li>
          * </ul>
          * 

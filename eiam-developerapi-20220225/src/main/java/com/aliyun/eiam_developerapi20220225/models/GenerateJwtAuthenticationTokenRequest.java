@@ -5,14 +5,14 @@ import com.aliyun.tea.*;
 
 public class GenerateJwtAuthenticationTokenRequest extends TeaModel {
     /**
-     * <p>The \<code>aud\\</code> field of the JWT.</p>
+     * <p>The aud field of the JWT.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("audiences")
     public java.util.List<String> audiences;
 
     /**
-     * <p>Credential provider identity.</p>
+     * <p>The credential provider identifier.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -22,11 +22,13 @@ public class GenerateJwtAuthenticationTokenRequest extends TeaModel {
     public String credentialProviderIdentifier;
 
     /**
-     * <p>Custom claims.</p>
+     * <p>The custom claims.</p>
      * <blockquote>
-     * <p>Notice: </p>
+     * <p>Notice: The claims are in key-value pairs, where the keys must be of the string type.</p>
      * </blockquote>
-     * <p>Key-value pairs. Keys must be strings.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;department&quot;:&quot;engineering&quot;}</p>
      */
     @NameInMap("customClaims")
     public java.util.Map<String, ?> customClaims;
@@ -41,7 +43,7 @@ public class GenerateJwtAuthenticationTokenRequest extends TeaModel {
     public Integer expiration;
 
     /**
-     * <p>Whether the generated JWT needs to include a &quot;derived short token&quot;.</p>
+     * <p>Specifies whether to include a derived short token when generating the JWT.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -50,7 +52,7 @@ public class GenerateJwtAuthenticationTokenRequest extends TeaModel {
     public Boolean includeDerivedShortToken;
 
     /**
-     * <p>The \<code>iss\\</code> field of the JWT.</p>
+     * <p>The iss field of the JWT.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://test.issuer.com">https://test.issuer.com</a></p>
@@ -59,7 +61,7 @@ public class GenerateJwtAuthenticationTokenRequest extends TeaModel {
     public String issuer;
 
     /**
-     * <p>The \<code>sub\\</code> field of the JWT.</p>
+     * <p>The sub field of the JWT.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

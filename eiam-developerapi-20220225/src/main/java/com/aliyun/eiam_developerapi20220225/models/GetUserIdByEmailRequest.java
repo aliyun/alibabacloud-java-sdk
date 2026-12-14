@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetUserIdByEmailRequest extends TeaModel {
     /**
-     * <p>The email address of the user who owns the account.</p>
+     * <p>The email address of the account.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

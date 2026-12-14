@@ -8,13 +8,13 @@ public class GenerateDeviceCodeResponseBody extends TeaModel {
      * <p>The device code.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxxxx</p>
+     * <p>DCxxxxxx</p>
      */
     @NameInMap("device_code")
     public String deviceCode;
 
     /**
-     * <p>The time when the token expires. This value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+     * <p>The expiration time in the UNIX timestamp format, in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1653288641</p>
@@ -23,7 +23,7 @@ public class GenerateDeviceCodeResponseBody extends TeaModel {
     public Long expiresAt;
 
     /**
-     * <p>The remaining validity period of the device code. Unit: seconds.</p>
+     * <p>The validity period in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1200</p>
@@ -32,7 +32,7 @@ public class GenerateDeviceCodeResponseBody extends TeaModel {
     public Long expiresIn;
 
     /**
-     * <p>The timeout period of the request token. Unit: seconds.</p>
+     * <p>The timeout period for requesting the token endpoint, in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>5</p>
@@ -44,7 +44,7 @@ public class GenerateDeviceCodeResponseBody extends TeaModel {
      * <p>The user authorization code.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxxxx</p>
+     * <p>ABCD-EFGH</p>
      */
     @NameInMap("user_code")
     public String userCode;

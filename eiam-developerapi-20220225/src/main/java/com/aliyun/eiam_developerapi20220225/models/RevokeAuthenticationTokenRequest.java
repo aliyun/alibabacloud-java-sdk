@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class RevokeAuthenticationTokenRequest extends TeaModel {
     /**
-     * <p>Original authentication token.</p>
+     * <p>The plaintext of the authentication token.</p>
      * <blockquote>
-     * <p>You can pass either the original authentication token or a derived short token.</p>
+     * <p>You can pass either the plaintext of the authentication token or a derived short token of the authentication token.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -18,16 +18,13 @@ public class RevokeAuthenticationTokenRequest extends TeaModel {
     public String token;
 
     /**
-     * <p>Authentication token type hint.</p>
+     * <p>The type hint of the authentication token.</p>
      * <blockquote>
-     * <p>Notice: </p>
+     * <p>Notice: Currently, no value is required.</p>
      * </blockquote>
-     * <p>Currently, no value is required.</p>
      * 
      * <strong>example:</strong>
-     * <ul>
-     * <li></li>
-     * </ul>
+     * <p>access_token</p>
      */
     @NameInMap("token_type_hint")
     public String tokenTypeHint;

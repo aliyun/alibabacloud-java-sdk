@@ -15,7 +15,7 @@ public class ReinstateAuthenticationTokenByConsumerRequest extends TeaModel {
     public String consumerId;
 
     /**
-     * <p>The credential provider identifier.</p>
+     * <p>The identifier of the credential provider.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

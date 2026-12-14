@@ -5,22 +5,22 @@ import com.aliyun.tea.*;
 
 public class CreateUserRequest extends TeaModel {
     /**
-     * <p>A list of custom fields for the account.</p>
+     * <p>The list of extended fields for the account.</p>
      */
     @NameInMap("customFields")
     public java.util.List<CreateUserRequestCustomFields> customFields;
 
     /**
-     * <p>The account description. The maximum length is 256 characters.</p>
+     * <p>The description of the account. The maximum length is 256 characters.</p>
      * 
      * <strong>example:</strong>
-     * <p>测试账户</p>
+     * <p>Test account</p>
      */
     @NameInMap("description")
     public String description;
 
     /**
-     * <p>The display name. The maximum length is 128 characters.</p>
+     * <p>The display name of the account. The maximum length is 128 characters.</p>
      * 
      * <strong>example:</strong>
      * <p>display_name001</p>
@@ -29,7 +29,7 @@ public class CreateUserRequest extends TeaModel {
     public String displayName;
 
     /**
-     * <p>The email address. The local-part of the address can contain uppercase and lowercase letters, digits, periods (<code>.</code>), underscores (<code>_</code>), and hyphens (<code>-</code>). The maximum length is 128 characters.</p>
+     * <p>The email address. The email prefix can contain uppercase and lowercase letters, digits, periods (.), underscores (_), and hyphens (-). The maximum length is 128 characters.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="mailto:example@example.com">example@example.com</a></p>
@@ -38,7 +38,7 @@ public class CreateUserRequest extends TeaModel {
     public String email;
 
     /**
-     * <p>Specifies whether the email is verified. This parameter is required if <code>email</code> is set. Typically, set this to <code>true</code>.</p>
+     * <p>Specifies whether the email address is verified. This field is required if the email address is specified. Set this parameter to true if no special business requirements exist.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -47,10 +47,10 @@ public class CreateUserRequest extends TeaModel {
     public Boolean emailVerified;
 
     /**
-     * <p>The account password. For password complexity rules, see the password policy in the IDaaS console.</p>
+     * <p>The account password. For password rules, refer to the password policy in the IDaaS console.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxxxx</p>
+     * <p>ExamplePassword123!</p>
      */
     @NameInMap("password")
     public String password;
@@ -62,7 +62,7 @@ public class CreateUserRequest extends TeaModel {
     public CreateUserRequestPasswordInitializationConfig passwordInitializationConfig;
 
     /**
-     * <p>The account phone number. It must be 6 to 15 digits long.</p>
+     * <p>The mobile phone number of the account. It must be 6 to 15 digits in length.</p>
      * 
      * <strong>example:</strong>
      * <p>156xxxxxxx</p>
@@ -71,7 +71,7 @@ public class CreateUserRequest extends TeaModel {
     public String phoneNumber;
 
     /**
-     * <p>Specifies whether the phone number is verified. This parameter is required if <code>phoneNumber</code> is set. Typically, set this to <code>true</code>.</p>
+     * <p>Specifies whether the mobile phone number is verified. This field is required if the mobile phone number is specified. Set this parameter to true if no special business requirements exist.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -80,7 +80,7 @@ public class CreateUserRequest extends TeaModel {
     public Boolean phoneNumberVerified;
 
     /**
-     * <p>The phone region code. For example, the code for the Chinese mainland is <code>86</code>. Do not include a <code>00</code> prefix or a plus sign (<code>+</code>). This parameter is required if <code>phoneNumber</code> is set.</p>
+     * <p>The region code of the mobile phone number. Example: 86 for the Chinese mainland, without 00 or +. This parameter is required if the mobile phone number is specified.</p>
      * 
      * <strong>example:</strong>
      * <p>86</p>
@@ -99,7 +99,7 @@ public class CreateUserRequest extends TeaModel {
     public String primaryOrganizationalUnitId;
 
     /**
-     * <p>The external user ID, used to associate the account with an external system. The maximum length is 128 characters. If unspecified, it defaults to the account ID.</p>
+     * <p>The external ID of the account, which is used to associate the account with an external system. The maximum length is 128 characters. If this parameter is not specified, the account ID is used by default.</p>
      * 
      * <strong>example:</strong>
      * <p>user_d6sbsuumeta4h66ec3il7yxxxx</p>
@@ -108,7 +108,7 @@ public class CreateUserRequest extends TeaModel {
     public String userExternalId;
 
     /**
-     * <p>The username. It can contain letters, digits, and the following special characters: underscore (<code>_</code>), period (<code>.</code>), at sign (<code>@</code>), and hyphen (<code>-</code>). The maximum length is 256 characters.</p>
+     * <p>The username. It can contain letters, digits, and the following special characters: underscore (_), period (.), at sign (@), and hyphen (-). The maximum length is 256 characters.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -228,7 +228,7 @@ public class CreateUserRequest extends TeaModel {
 
     public static class CreateUserRequestCustomFields extends TeaModel {
         /**
-         * <p>The name of the custom field. You can view the field\&quot;s data type and value range in the IDaaS console.</p>
+         * <p>The identifier of the extended field. You can view the detailed information of the corresponding extended field value, including the type and value range, in the console.</p>
          * 
          * <strong>example:</strong>
          * <p>age</p>
@@ -237,7 +237,7 @@ public class CreateUserRequest extends TeaModel {
         public String fieldName;
 
         /**
-         * <p>The value of the custom field.</p>
+         * <p>The value of the extended field.</p>
          * 
          * <strong>example:</strong>
          * <p>fieldValue_001</p>
@@ -270,12 +270,10 @@ public class CreateUserRequest extends TeaModel {
 
     public static class CreateUserRequestPasswordInitializationConfig extends TeaModel {
         /**
-         * <p>The password forced update status. By default, this feature is disabled. Valid values:</p>
+         * <p>Specifies whether to force the user to change the password. By default, this feature is disabled. Valid values:</p>
          * <ul>
-         * <li><p><code>enabled</code>: Enables the feature.</p>
-         * </li>
-         * <li><p><code>disabled</code>: Disables the feature.</p>
-         * </li>
+         * <li>enabled: Enabled.</li>
+         * <li>disabled: Disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -285,12 +283,10 @@ public class CreateUserRequest extends TeaModel {
         public String passwordForcedUpdateStatus;
 
         /**
-         * <p>The priority of the password initialization policy. Valid values:</p>
+         * <p>The password initialization policy priority. By default, this parameter does not take effect. Valid values:</p>
          * <ul>
-         * <li><p><code>global</code>: Uses the instance-level password initialization policy and ignores the custom settings in this request. For more information, see the password initialization policy configuration in the IDaaS console.</p>
-         * </li>
-         * <li><p><code>custom</code>: Uses the custom password initialization policy defined in this request. This includes settings for forced password updates, the initialization type, and notification channels.</p>
-         * </li>
+         * <li>global: Global priority. The instance-level password initialization policy is used, and the password initialization settings specified in this request do not take effect. For more information, refer to the password initialization policy in the password-related policies.</li>
+         * <li>custom: Custom priority. The password initialization policy specified in this request takes effect, including whether to force password change, the password initialization method, and the notification channel.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -300,9 +296,9 @@ public class CreateUserRequest extends TeaModel {
         public String passwordInitializationPolicyPriority;
 
         /**
-         * <p>The password initialization type. Valid values:</p>
+         * <p>The password initialization method. Valid values:</p>
          * <ul>
-         * <li><code>random</code>: A randomly generated password.</li>
+         * <li>random: Random.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -312,12 +308,10 @@ public class CreateUserRequest extends TeaModel {
         public String passwordInitializationType;
 
         /**
-         * <p>The user notification channels. Valid values:</p>
+         * <p>The notification channels for the password. Valid values:</p>
          * <ul>
-         * <li><p><code>email</code>: Email</p>
-         * </li>
-         * <li><p><code>sms</code>: SMS</p>
-         * </li>
+         * <li>email: Email.</li>
+         * <li>sms: SMS.</li>
          * </ul>
          * 
          * <strong>example:</strong>

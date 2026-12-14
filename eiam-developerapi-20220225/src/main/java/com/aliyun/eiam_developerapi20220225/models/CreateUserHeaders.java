@@ -8,9 +8,7 @@ public class CreateUserHeaders extends TeaModel {
     public java.util.Map<String, String> commonHeaders;
 
     /**
-     * <p>The authentication information.
-     * Format: <code>Bearer ${access_token}</code>.
-     * Example: <code>Bearer ATxxxx</code>.</p>
+     * <p>The authorization information. Format: Bearer ${access_token}. Example: Bearer ATxxxx.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

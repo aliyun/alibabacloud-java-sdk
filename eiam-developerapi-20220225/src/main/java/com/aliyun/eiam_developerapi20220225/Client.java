@@ -8,6 +8,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "Eiam-developerapi";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "regional";
         this.checkConfig(config);
         this._endpoint = this.getEndpoint("eiam-developerapi", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -28,7 +31,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds an EIAM account to one or more EIAM organizations. These organizations serve as subordinate organizations for the account. If the account is already a member of a specified organization, no update is performed.</p>
+     * <p>Adds an EIAM account to multiple EIAM organizations as subordinate organizations. If the account already belongs to the specified organizations, no update is performed.</p>
      * 
      * @param request AddUserToOrganizationalUnitsRequest
      * @param headers AddUserToOrganizationalUnitsHeaders
@@ -71,7 +74,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds an EIAM account to one or more EIAM organizations. These organizations serve as subordinate organizations for the account. If the account is already a member of a specified organization, no update is performed.</p>
+     * <p>Adds an EIAM account to multiple EIAM organizations as subordinate organizations. If the account already belongs to the specified organizations, no update is performed.</p>
      * 
      * @param request AddUserToOrganizationalUnitsRequest
      * @return AddUserToOrganizationalUnitsResponse
@@ -84,7 +87,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds multiple Employee Identity and Access Management (EIAM) accounts to an EIAM group. If the accounts are already added to the specified group, no update is performed.</p>
+     * <p>Adds multiple EIAM accounts to an EIAM group. If an account already belongs to the group, no update is performed.</p>
      * 
      * @param request AddUsersToGroupRequest
      * @param headers AddUsersToGroupHeaders
@@ -127,7 +130,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Adds multiple Employee Identity and Access Management (EIAM) accounts to an EIAM group. If the accounts are already added to the specified group, no update is performed.</p>
+     * <p>Adds multiple EIAM accounts to an EIAM group. If an account already belongs to the group, no update is performed.</p>
      * 
      * @param request AddUsersToGroupRequest
      * @return AddUsersToGroupResponse
@@ -200,7 +203,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an organizational unit.</p>
+     * <p>Creates an organizational unit under a specified organization.</p>
      * 
      * @param request CreateOrganizationalUnitRequest
      * @param headers CreateOrganizationalUnitHeaders
@@ -255,7 +258,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an organizational unit.</p>
+     * <p>Creates an organizational unit under a specified organization.</p>
      * 
      * @param request CreateOrganizationalUnitRequest
      * @return CreateOrganizationalUnitResponse
@@ -268,7 +271,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a new EIAM account in a specified organization.</p>
+     * <p>Creates an EIAM account in a specified organization.</p>
      * 
      * @param request CreateUserRequest
      * @param headers CreateUserHeaders
@@ -359,7 +362,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a new EIAM account in a specified organization.</p>
+     * <p>Creates an EIAM account in a specified organization.</p>
      * 
      * @param request CreateUserRequest
      * @return CreateUserResponse
@@ -372,8 +375,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API uses an Access Token issued by IDaaS for identity authentication and authorization.
-     * Ensure that the Access Token you pass in has the &quot;Manage Static Credentials&quot; permission for the IDaaS built-in PAM application (Privileged Access Management).</p>
+     * <p>This API uses an access token issued by IDaaS for authentication and authorization.
+     * Ensure that the access token has the permission to manage static credentials for the built-in Privileged Access Management (PAM) application in IDaaS.</p>
      * <blockquote>
      * <p>The corresponding scope is <code>urn:cloud:idaas:pam|credential:manage</code>.</p>
      * </blockquote>
@@ -450,8 +453,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API uses an Access Token issued by IDaaS for identity authentication and authorization.
-     * Ensure that the Access Token you pass in has the &quot;Manage Static Credentials&quot; permission for the IDaaS built-in PAM application (Privileged Access Management).</p>
+     * <p>This API uses an access token issued by IDaaS for authentication and authorization.
+     * Ensure that the access token has the permission to manage static credentials for the built-in Privileged Access Management (PAM) application in IDaaS.</p>
      * <blockquote>
      * <p>The corresponding scope is <code>urn:cloud:idaas:pam|credential:manage</code>.</p>
      * </blockquote>
@@ -470,7 +473,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a group.</p>
+     * <p>Deletes a specified group.</p>
      * 
      * @param request DeleteGroupRequest
      * @param headers DeleteGroupHeaders
@@ -507,7 +510,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a group.</p>
+     * <p>Deletes a specified group.</p>
      * 
      * @param request DeleteGroupRequest
      * @return DeleteGroupResponse
@@ -520,7 +523,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes an organizational unit.</p>
+     * <p>Deletes a specified organizational unit.</p>
      * 
      * @param request DeleteOrganizationalUnitRequest
      * @param headers DeleteOrganizationalUnitHeaders
@@ -557,7 +560,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes an organizational unit.</p>
+     * <p>Deletes a specified organizational unit.</p>
      * 
      * @param request DeleteOrganizationalUnitRequest
      * @return DeleteOrganizationalUnitResponse
@@ -570,7 +573,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes an Employee Identity and Access Management (EIAM) account.</p>
+     * <p>Deletes an EIAM account.</p>
      * 
      * @param request DeleteUserRequest
      * @param headers DeleteUserHeaders
@@ -607,7 +610,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes an Employee Identity and Access Management (EIAM) account.</p>
+     * <p>Deletes an EIAM account.</p>
      * 
      * @param request DeleteUserRequest
      * @return DeleteUserResponse
@@ -670,7 +673,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Enables an Employee Identity and Access Management (EIAM) account.</p>
+     * <p>Enables a specified EIAM account.</p>
      * 
      * @param request EnableUserRequest
      * @param headers EnableUserHeaders
@@ -707,7 +710,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Enables an Employee Identity and Access Management (EIAM) account.</p>
+     * <p>Enables a specified EIAM account.</p>
      * 
      * @param request EnableUserRequest
      * @return EnableUserResponse
@@ -720,8 +723,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API authenticates and authorizes requests based on an Access Token issued by IDaaS.
-     * Ensure that the Access Token you provide has the function authorization to &quot;obtain authentication token&quot; for the IDaaS built-in PAM application (Privileged Access Management).</p>
+     * <p>This API performs authentication and authorization based on an access token issued by IDaaS.
+     * Make sure that the access token you pass has the functional authorization to access the built-in Privileged Access Management (PAM) application in IDaaS and obtain authentication tokens.</p>
      * <blockquote>
      * <p>The corresponding scope is <code>urn:cloud:idaas:pam|authentication_token:obtain</code>.</p>
      * </blockquote>
@@ -782,8 +785,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API authenticates and authorizes requests based on an Access Token issued by IDaaS.
-     * Ensure that the Access Token you provide has the function authorization to &quot;obtain authentication token&quot; for the IDaaS built-in PAM application (Privileged Access Management).</p>
+     * <p>This API performs authentication and authorization based on an access token issued by IDaaS.
+     * Make sure that the access token you pass has the functional authorization to access the built-in Privileged Access Management (PAM) application in IDaaS and obtain authentication tokens.</p>
      * <blockquote>
      * <p>The corresponding scope is <code>urn:cloud:idaas:pam|authentication_token:obtain</code>.</p>
      * </blockquote>
@@ -802,7 +805,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Generates a device code.</p>
+     * <p>Generates a device flow code.</p>
      * 
      * @param request GenerateDeviceCodeRequest
      * @param headers map
@@ -836,7 +839,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Generates a device code.</p>
+     * <p>Generates a device flow code.</p>
      * 
      * @param request GenerateDeviceCodeRequest
      * @return GenerateDeviceCodeResponse
@@ -849,14 +852,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API performs identity authentication and authorization using the Access Token issued by IDaaS.
-     * Ensure that the provided Access Token has the authorization to access the &quot;Obtain Authentication Token&quot; feature of the built-in Privileged Access Management (PAM) application in IDaaS.</p>
+     * <p>This API performs authentication and authorization based on an access token issued by IDaaS.
+     * Make sure that the passed access token has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain authentication tokens.</p>
      * <blockquote>
      * <p>The corresponding scope is <code>urn:cloud:idaas:pam|authentication_token:obtain</code>.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Generates a JSON Web Token (JWT) authentication token.</p>
+     * <p>Generates a JWT authentication token.</p>
      * 
      * @param request GenerateJwtAuthenticationTokenRequest
      * @param headers GenerateJwtAuthenticationTokenHeaders
@@ -923,14 +926,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API performs identity authentication and authorization using the Access Token issued by IDaaS.
-     * Ensure that the provided Access Token has the authorization to access the &quot;Obtain Authentication Token&quot; feature of the built-in Privileged Access Management (PAM) application in IDaaS.</p>
+     * <p>This API performs authentication and authorization based on an access token issued by IDaaS.
+     * Make sure that the passed access token has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain authentication tokens.</p>
      * <blockquote>
      * <p>The corresponding scope is <code>urn:cloud:idaas:pam|authentication_token:obtain</code>.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Generates a JSON Web Token (JWT) authentication token.</p>
+     * <p>Generates a JWT authentication token.</p>
      * 
      * @param request GenerateJwtAuthenticationTokenRequest
      * @return GenerateJwtAuthenticationTokenResponse
@@ -943,10 +946,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The following methods are supported: Authorization Code, Device Flow, Refresh Token, Client Credentials, and Password.</p>
-     * <h3>1. Authorization Code</h3>
-     * <p>Scenario: This is the standard OAuth 2.0 authorization code flow, which is suitable for web applications with frontend interaction.
-     * Example call:</p>
+     * <p>Supported grant types: authorization code, device flow, refresh token, client credentials, and password.</p>
+     * <h3>1. Authorization code grant (Authorization Code)</h3>
+     * <p>Applicable scenario: Standard OAuth 2.0 authorization code flow, suitable for web applications with frontend interaction.
+     * Call example:</p>
      * <pre><code>POST /v2/{instanceId}/{applicationId}/oauth2/token
      * Content-Type: application/x-www-form-urlencoded
      * grant_type=authorization_code
@@ -955,11 +958,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * &amp;client_id={client_id}
      * &amp;client_secret={client_secret}
      * </code></pre>
-     * <p>Parameters:
+     * <p>Parameter description:
      * ● code: The authorization code obtained from the authorization endpoint.
-     * ● redirect_uri: Must be the same as the redirect_uri that was used to obtain the authorization code.</p>
-     * <h3>1.1 Authorization Code for public clients</h3>
-     * <p>Scenario: This scenario is suitable for applications that cannot securely store a secret, such as single-page applications (SPAs) or native applications. In this flow, a client_secret is not required, but you must use the Proof Key for Code Exchange (PKCE) mechanism. Example call:</p>
+     * ● redirect_uri: Must be the same as the redirect_uri used when obtaining the code.</p>
+     * <h3>1.1 Authorization code grant for public clients</h3>
+     * <p>Applicable scenario: Suitable for applications that cannot securely store secrets, such as SPAs and native applications. In this flow, client_secret is not required, but the PKCE mechanism must be used. Call example:</p>
      * <pre><code>POST /v2/{instanceId}/{applicationId}/oauth2/token
      * Content-Type: application/x-www-form-urlencoded
      * grant_type=authorization_code
@@ -968,14 +971,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * &amp;client_id={client_id}
      * &amp;code_verifier={code_verifier}
      * </code></pre>
-     * <p>Parameters:
-     * ● code_verifier: The code verifier for the PKCE mechanism. The client generates it when initiating an authorization request and uses it to derive the \<code>code_challenge\\</code>. When exchanging for a token, you must submit this value. It must be identical to the value used to generate the \<code>code_challenge\\</code>.
-     * Java example for generating a code_verifier and code_challenge:</p>
+     * <p>Parameter description:
+     * ● code_verifier: The verification key in the PKCE mechanism. It is generated by the client when initiating the authorization request and is used to derive the code_challenge. When exchanging the token, this value must be submitted as is and must match the value used to generate the code_challenge.
+     * Java example for generating code_verifier and code_challenge:</p>
      * <pre><code class="language-java">String codeVerifier = Base64.getUrlEncoder().withoutPadding().encodeToString(new SecureRandom().generateSeed(43));
      * String codeChallenge = Base64.getUrlEncoder().withoutPadding().encodeToString(java.security.MessageDigest.getInstance(&quot;SHA-256&quot;).digest(codeVerifier.getBytes()));
      * </code></pre>
-     * <h3>2. Device Flow</h3>
-     * <p>Scenario: This scenario is suitable for input-constrained devices, such as TVs and IoT devices. Example call:</p>
+     * <h3>2. Device flow</h3>
+     * <p>Applicable scenario: Suitable for input-constrained devices such as TVs and IoT devices. Call example:</p>
      * <pre><code>POST /v2/{instanceId}/{applicationId}/oauth2/token
      * Content-Type: application/x-www-form-urlencoded
      * grant_type=urn:ietf:params:oauth:grant-type:device_code
@@ -983,17 +986,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * &amp;client_id={client_id}
      * &amp;client_secret={client_secret}
      * </code></pre>
-     * <p>To obtain the device code, first call <code>/oauth2/device/code</code> to retrieve the device_code and user_code.</p>
-     * <h3>2.1 Device Flow for public clients</h3>
-     * <p>Scenario: This scenario is used when interactive logon is not convenient and the client is a public client. Example call:</p>
+     * <p>Obtaining the device code: You must first call <code>/oauth2/device/code</code> to obtain the device_code and user_code.</p>
+     * <h3>2.1 Device flow for public clients</h3>
+     * <p>Applicable scenario: Suitable for public clients where interactive logon is inconvenient. Call example:</p>
      * <pre><code>POST /v2/{instanceId}/{applicationId}/oauth2/token
      * Content-Type: application/x-www-form-urlencoded
      * grant_type=urn:ietf:params:oauth:grant-type:device_code
      * &amp;device_code={device_code}
      * &amp;client_id={client_id}
      * </code></pre>
-     * <h3>3. Refresh Token</h3>
-     * <p>Scenario: This scenario uses a refresh_token to obtain a new access_token. Example call:</p>
+     * <h3>3. Refresh token</h3>
+     * <p>Applicable scenario: Use a refresh_token to obtain a new access_token. Call example:</p>
      * <pre><code>POST /v2/{instanceId}/{applicationId}/oauth2/token
      * Content-Type: application/x-www-form-urlencoded
      * grant_type=refresh_token
@@ -1001,8 +1004,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * &amp;client_id={client_id}
      * &amp;client_secret={client_secret}
      * </code></pre>
-     * <h3>4. Client Credentials</h3>
-     * <p>Scenario: This scenario is for server-to-server authentication without user involvement. Example call:</p>
+     * <h3>4. Client credentials grant</h3>
+     * <p>Applicable scenario: Server-to-server authentication without user involvement. Call example:</p>
      * <pre><code>POST /v2/{instanceId}/{applicationId}/oauth2/token
      * Content-Type: application/x-www-form-urlencoded
      * grant_type=client_credentials
@@ -1010,8 +1013,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * &amp;client_secret={client_secret}
      * &amp;scope={scope}
      * </code></pre>
-     * <h3>5. Password</h3>
-     * <p>Scenario: This scenario uses traditional username and password authentication. Use this method with caution. Example call:</p>
+     * <h3>5. Password grant</h3>
+     * <p>Applicable scenario: Traditional username and password authentication (use with caution). Call example:</p>
      * <pre><code>POST /v2/{instanceId}/{applicationId}/oauth2/token
      * Content-Type: application/x-www-form-urlencoded
      * grant_type=password
@@ -1022,7 +1025,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </code></pre>
      * 
      * <b>summary</b> : 
-     * <p>Generates an access token for an application in a specified IDaaS instance based on credential information.</p>
+     * <p>Generates an access token for an application in a specified IDaaS EIAM instance by using credential information.</p>
      * 
      * @param request GenerateTokenRequest
      * @param headers map
@@ -1100,10 +1103,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The following methods are supported: Authorization Code, Device Flow, Refresh Token, Client Credentials, and Password.</p>
-     * <h3>1. Authorization Code</h3>
-     * <p>Scenario: This is the standard OAuth 2.0 authorization code flow, which is suitable for web applications with frontend interaction.
-     * Example call:</p>
+     * <p>Supported grant types: authorization code, device flow, refresh token, client credentials, and password.</p>
+     * <h3>1. Authorization code grant (Authorization Code)</h3>
+     * <p>Applicable scenario: Standard OAuth 2.0 authorization code flow, suitable for web applications with frontend interaction.
+     * Call example:</p>
      * <pre><code>POST /v2/{instanceId}/{applicationId}/oauth2/token
      * Content-Type: application/x-www-form-urlencoded
      * grant_type=authorization_code
@@ -1112,11 +1115,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * &amp;client_id={client_id}
      * &amp;client_secret={client_secret}
      * </code></pre>
-     * <p>Parameters:
+     * <p>Parameter description:
      * ● code: The authorization code obtained from the authorization endpoint.
-     * ● redirect_uri: Must be the same as the redirect_uri that was used to obtain the authorization code.</p>
-     * <h3>1.1 Authorization Code for public clients</h3>
-     * <p>Scenario: This scenario is suitable for applications that cannot securely store a secret, such as single-page applications (SPAs) or native applications. In this flow, a client_secret is not required, but you must use the Proof Key for Code Exchange (PKCE) mechanism. Example call:</p>
+     * ● redirect_uri: Must be the same as the redirect_uri used when obtaining the code.</p>
+     * <h3>1.1 Authorization code grant for public clients</h3>
+     * <p>Applicable scenario: Suitable for applications that cannot securely store secrets, such as SPAs and native applications. In this flow, client_secret is not required, but the PKCE mechanism must be used. Call example:</p>
      * <pre><code>POST /v2/{instanceId}/{applicationId}/oauth2/token
      * Content-Type: application/x-www-form-urlencoded
      * grant_type=authorization_code
@@ -1125,14 +1128,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * &amp;client_id={client_id}
      * &amp;code_verifier={code_verifier}
      * </code></pre>
-     * <p>Parameters:
-     * ● code_verifier: The code verifier for the PKCE mechanism. The client generates it when initiating an authorization request and uses it to derive the \<code>code_challenge\\</code>. When exchanging for a token, you must submit this value. It must be identical to the value used to generate the \<code>code_challenge\\</code>.
-     * Java example for generating a code_verifier and code_challenge:</p>
+     * <p>Parameter description:
+     * ● code_verifier: The verification key in the PKCE mechanism. It is generated by the client when initiating the authorization request and is used to derive the code_challenge. When exchanging the token, this value must be submitted as is and must match the value used to generate the code_challenge.
+     * Java example for generating code_verifier and code_challenge:</p>
      * <pre><code class="language-java">String codeVerifier = Base64.getUrlEncoder().withoutPadding().encodeToString(new SecureRandom().generateSeed(43));
      * String codeChallenge = Base64.getUrlEncoder().withoutPadding().encodeToString(java.security.MessageDigest.getInstance(&quot;SHA-256&quot;).digest(codeVerifier.getBytes()));
      * </code></pre>
-     * <h3>2. Device Flow</h3>
-     * <p>Scenario: This scenario is suitable for input-constrained devices, such as TVs and IoT devices. Example call:</p>
+     * <h3>2. Device flow</h3>
+     * <p>Applicable scenario: Suitable for input-constrained devices such as TVs and IoT devices. Call example:</p>
      * <pre><code>POST /v2/{instanceId}/{applicationId}/oauth2/token
      * Content-Type: application/x-www-form-urlencoded
      * grant_type=urn:ietf:params:oauth:grant-type:device_code
@@ -1140,17 +1143,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * &amp;client_id={client_id}
      * &amp;client_secret={client_secret}
      * </code></pre>
-     * <p>To obtain the device code, first call <code>/oauth2/device/code</code> to retrieve the device_code and user_code.</p>
-     * <h3>2.1 Device Flow for public clients</h3>
-     * <p>Scenario: This scenario is used when interactive logon is not convenient and the client is a public client. Example call:</p>
+     * <p>Obtaining the device code: You must first call <code>/oauth2/device/code</code> to obtain the device_code and user_code.</p>
+     * <h3>2.1 Device flow for public clients</h3>
+     * <p>Applicable scenario: Suitable for public clients where interactive logon is inconvenient. Call example:</p>
      * <pre><code>POST /v2/{instanceId}/{applicationId}/oauth2/token
      * Content-Type: application/x-www-form-urlencoded
      * grant_type=urn:ietf:params:oauth:grant-type:device_code
      * &amp;device_code={device_code}
      * &amp;client_id={client_id}
      * </code></pre>
-     * <h3>3. Refresh Token</h3>
-     * <p>Scenario: This scenario uses a refresh_token to obtain a new access_token. Example call:</p>
+     * <h3>3. Refresh token</h3>
+     * <p>Applicable scenario: Use a refresh_token to obtain a new access_token. Call example:</p>
      * <pre><code>POST /v2/{instanceId}/{applicationId}/oauth2/token
      * Content-Type: application/x-www-form-urlencoded
      * grant_type=refresh_token
@@ -1158,8 +1161,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * &amp;client_id={client_id}
      * &amp;client_secret={client_secret}
      * </code></pre>
-     * <h3>4. Client Credentials</h3>
-     * <p>Scenario: This scenario is for server-to-server authentication without user involvement. Example call:</p>
+     * <h3>4. Client credentials grant</h3>
+     * <p>Applicable scenario: Server-to-server authentication without user involvement. Call example:</p>
      * <pre><code>POST /v2/{instanceId}/{applicationId}/oauth2/token
      * Content-Type: application/x-www-form-urlencoded
      * grant_type=client_credentials
@@ -1167,8 +1170,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * &amp;client_secret={client_secret}
      * &amp;scope={scope}
      * </code></pre>
-     * <h3>5. Password</h3>
-     * <p>Scenario: This scenario uses traditional username and password authentication. Use this method with caution. Example call:</p>
+     * <h3>5. Password grant</h3>
+     * <p>Applicable scenario: Traditional username and password authentication (use with caution). Call example:</p>
      * <pre><code>POST /v2/{instanceId}/{applicationId}/oauth2/token
      * Content-Type: application/x-www-form-urlencoded
      * grant_type=password
@@ -1179,7 +1182,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </code></pre>
      * 
      * <b>summary</b> : 
-     * <p>Generates an access token for an application in a specified IDaaS instance based on credential information.</p>
+     * <p>Generates an access token for an application in a specified IDaaS EIAM instance by using credential information.</p>
      * 
      * @param request GenerateTokenRequest
      * @return GenerateTokenResponse
@@ -1192,7 +1195,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>The token endpoint for an instance-level authorization server.</p>
+     * <p>Generates an application authentication token from the instance-level authorization server token endpoint.</p>
      * 
      * @param request GenerateTokenByAuthorizationServerRequest
      * @param headers map
@@ -1286,7 +1289,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>The token endpoint for an instance-level authorization server.</p>
+     * <p>Generates an application authentication token from the instance-level authorization server token endpoint.</p>
      * 
      * @param request GenerateTokenByAuthorizationServerRequest
      * @return GenerateTokenByAuthorizationServerResponse
@@ -1363,7 +1366,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of a group.</p>
+     * <p>Queries the details of a specified group.</p>
      * 
      * @param request GetGroupRequest
      * @param headers GetGroupHeaders
@@ -1400,7 +1403,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of a group.</p>
+     * <p>Queries the details of a specified group.</p>
      * 
      * @param request GetGroupRequest
      * @return GetGroupResponse
@@ -1469,7 +1472,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the information about an organizational unit.</p>
+     * <p>Queries the details of a specified organizational unit.</p>
      * 
      * @param request GetOrganizationalUnitRequest
      * @param headers GetOrganizationalUnitHeaders
@@ -1506,7 +1509,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the information about an organizational unit.</p>
+     * <p>Queries the details of a specified organizational unit.</p>
      * 
      * @param request GetOrganizationalUnitRequest
      * @return GetOrganizationalUnitResponse
@@ -1583,7 +1586,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of an Employee Identity and Access Management (EIAM) account.</p>
+     * <p>Queries the details of an EIAM account.</p>
      * 
      * @param request GetUserRequest
      * @param headers GetUserHeaders
@@ -1620,7 +1623,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of an Employee Identity and Access Management (EIAM) account.</p>
+     * <p>Queries the details of an EIAM account.</p>
      * 
      * @param request GetUserRequest
      * @return GetUserResponse
@@ -1633,7 +1636,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the ID of an Employee Identity and Access Management (EIAM) account by email address.</p>
+     * <p>Retrieves the EIAM account ID by email address.</p>
      * 
      * @param request GetUserIdByEmailRequest
      * @param headers GetUserIdByEmailHeaders
@@ -1676,7 +1679,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the ID of an Employee Identity and Access Management (EIAM) account by email address.</p>
+     * <p>Retrieves the EIAM account ID by email address.</p>
      * 
      * @param request GetUserIdByEmailRequest
      * @return GetUserIdByEmailResponse
@@ -1915,10 +1918,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API uses an Access Token issued by IDaaS for identity authentication and authorization.
-     * Ensure that the Access Token you provide has the Query authentication tokens permission for the built-in Privileged Access Management (PAM) application in IDaaS.</p>
+     * <p>This API authenticates and authorizes requests based on an access token issued by IDaaS.
+     * Ensure that the provided access token is authorized to query authentication tokens in the built-in Privileged Access Management (PAM) application of IDaaS.</p>
      * <blockquote>
-     * <p>The required scope is <code>urn:cloud:idaas:pam|authentication_token:read</code>.</p>
+     * <p>The corresponding scope is <code>urn:cloud:idaas:pam|authentication_token:read</code>.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -1985,10 +1988,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API uses an Access Token issued by IDaaS for identity authentication and authorization.
-     * Ensure that the Access Token you provide has the Query authentication tokens permission for the built-in Privileged Access Management (PAM) application in IDaaS.</p>
+     * <p>This API authenticates and authorizes requests based on an access token issued by IDaaS.
+     * Ensure that the provided access token is authorized to query authentication tokens in the built-in Privileged Access Management (PAM) application of IDaaS.</p>
      * <blockquote>
-     * <p>The required scope is <code>urn:cloud:idaas:pam|authentication_token:read</code>.</p>
+     * <p>The corresponding scope is <code>urn:cloud:idaas:pam|authentication_token:read</code>.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -2381,14 +2384,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API authenticates and authorizes requests based on an Access Token issued by IDaaS.
-     * Ensure that the Access Token you provide has the &quot;Obtain Cloud Role Access Credential&quot; permission for the IDaaS built-in PAM application (Privileged Access Management).</p>
+     * <p>This API performs authentication and authorization based on an access token issued by IDaaS.
+     * Make sure that the access token passed in the request has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain cloud role access credentials.</p>
      * <blockquote>
      * <p>The corresponding scope is <code>urn:cloud:idaas:pam|cloud_account_role:obtain_access_credential</code>.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves temporary access credentials for a cloud account role (CloudAccountRole).</p>
+     * <p>Retrieves temporary access credentials for a cloud role.</p>
      * 
      * @param request ObtainCloudAccountRoleAccessCredentialRequest
      * @param headers ObtainCloudAccountRoleAccessCredentialHeaders
@@ -2435,14 +2438,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API authenticates and authorizes requests based on an Access Token issued by IDaaS.
-     * Ensure that the Access Token you provide has the &quot;Obtain Cloud Role Access Credential&quot; permission for the IDaaS built-in PAM application (Privileged Access Management).</p>
+     * <p>This API performs authentication and authorization based on an access token issued by IDaaS.
+     * Make sure that the access token passed in the request has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain cloud role access credentials.</p>
      * <blockquote>
      * <p>The corresponding scope is <code>urn:cloud:idaas:pam|cloud_account_role:obtain_access_credential</code>.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves temporary access credentials for a cloud account role (CloudAccountRole).</p>
+     * <p>Retrieves temporary access credentials for a cloud role.</p>
      * 
      * @param request ObtainCloudAccountRoleAccessCredentialRequest
      * @return ObtainCloudAccountRoleAccessCredentialResponse
@@ -2455,8 +2458,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API uses an Access Token issued by IDaaS for identity authentication and authorization.
-     * Ensure that the Access Token you pass in has the &quot;Obtain Static Credential&quot; permission for the IDaaS built-in PAM application (Privileged Access Management).</p>
+     * <p>This API performs authentication and authorization based on an access token issued by IDaaS.
+     * Ensure that the access token passed in has the functional authorization to obtain static credentials for the built-in Privileged Access Management (PAM) application in IDaaS.</p>
      * <blockquote>
      * <p>The corresponding scope is <code>urn:cloud:idaas:pam|credential:obtain</code>.</p>
      * </blockquote>
@@ -2505,8 +2508,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API uses an Access Token issued by IDaaS for identity authentication and authorization.
-     * Ensure that the Access Token you pass in has the &quot;Obtain Static Credential&quot; permission for the IDaaS built-in PAM application (Privileged Access Management).</p>
+     * <p>This API performs authentication and authorization based on an access token issued by IDaaS.
+     * Ensure that the access token passed in has the functional authorization to obtain static credentials for the built-in Privileged Access Management (PAM) application in IDaaS.</p>
      * <blockquote>
      * <p>The corresponding scope is <code>urn:cloud:idaas:pam|credential:obtain</code>.</p>
      * </blockquote>
@@ -2525,14 +2528,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API requires an access token issued by IDaaS for authentication and authorization.
-     * The provided access token must have permission to obtain authentication tokens for the built-in privileged access management (PAM) application in IDaaS.</p>
+     * <p>This API performs authentication and authorization based on an access token issued by IDaaS.
+     * Ensure that the provided access token is authorized to access the &quot;Obtain Authentication Token&quot; feature of the built-in Privileged Access Management (PAM) application in IDaaS.</p>
      * <blockquote>
      * <p>The corresponding scope is <code>urn:cloud:idaas:pam|authentication_token:obtain</code>.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Obtains a JWT authentication token.</p>
+     * <p>Retrieves the plaintext of a JWT authentication token.</p>
      * 
      * @param request ObtainJwtAuthenticationTokenRequest
      * @param headers ObtainJwtAuthenticationTokenHeaders
@@ -2579,14 +2582,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API requires an access token issued by IDaaS for authentication and authorization.
-     * The provided access token must have permission to obtain authentication tokens for the built-in privileged access management (PAM) application in IDaaS.</p>
+     * <p>This API performs authentication and authorization based on an access token issued by IDaaS.
+     * Ensure that the provided access token is authorized to access the &quot;Obtain Authentication Token&quot; feature of the built-in Privileged Access Management (PAM) application in IDaaS.</p>
      * <blockquote>
      * <p>The corresponding scope is <code>urn:cloud:idaas:pam|authentication_token:obtain</code>.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Obtains a JWT authentication token.</p>
+     * <p>Retrieves the plaintext of a JWT authentication token.</p>
      * 
      * @param request ObtainJwtAuthenticationTokenRequest
      * @return ObtainJwtAuthenticationTokenResponse
@@ -2599,7 +2602,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtain a JWT authentication token using a derived short token.</p>
+     * <p>Queries a JWT authentication token based on a derived short token.</p>
      * 
      * @param request ObtainJwtAuthenticationTokenByDerivedShortTokenRequest
      * @param headers map
@@ -2633,7 +2636,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtain a JWT authentication token using a derived short token.</p>
+     * <p>Queries a JWT authentication token based on a derived short token.</p>
      * 
      * @param request ObtainJwtAuthenticationTokenByDerivedShortTokenRequest
      * @return ObtainJwtAuthenticationTokenByDerivedShortTokenResponse
@@ -2914,16 +2917,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API uses an IDaaS-issued Access Token for identity authentication and authorization.
-     * Ensure that the Access Token you provide has the Manage authentication tokens permission for the IDaaS built-in Privileged Access Management (PAM) application.</p>
+     * <p>This API authenticates and authorizes requests based on an access token issued by IDaaS.
+     * Make sure that the access token you pass is authorized with the Manage Authentication Tokens permission for the built-in Privileged Access Management (PAM) application in IDaaS.</p>
      * <blockquote>
-     * <p>The required scope is <code>urn:cloud:idaas:pam|authentication_token:manage</code>.
-     * Notice: 
-     * Only JWT authentication tokens support this operation.</p>
+     * <p>The corresponding scope is <code>urn:cloud:idaas:pam|authentication_token:manage</code>.
+     * Notice: Currently, only JWT authentication tokens support this operation.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Reinstate an authentication token.</p>
+     * <p>Recovers an authentication token.</p>
      * 
      * @param request ReinstateAuthenticationTokenRequest
      * @param headers ReinstateAuthenticationTokenHeaders
@@ -2970,16 +2972,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API uses an IDaaS-issued Access Token for identity authentication and authorization.
-     * Ensure that the Access Token you provide has the Manage authentication tokens permission for the IDaaS built-in Privileged Access Management (PAM) application.</p>
+     * <p>This API authenticates and authorizes requests based on an access token issued by IDaaS.
+     * Make sure that the access token you pass is authorized with the Manage Authentication Tokens permission for the built-in Privileged Access Management (PAM) application in IDaaS.</p>
      * <blockquote>
-     * <p>The required scope is <code>urn:cloud:idaas:pam|authentication_token:manage</code>.
-     * Notice: 
-     * Only JWT authentication tokens support this operation.</p>
+     * <p>The corresponding scope is <code>urn:cloud:idaas:pam|authentication_token:manage</code>.
+     * Notice: Currently, only JWT authentication tokens support this operation.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Reinstate an authentication token.</p>
+     * <p>Recovers an authentication token.</p>
      * 
      * @param request ReinstateAuthenticationTokenRequest
      * @return ReinstateAuthenticationTokenResponse
@@ -2992,16 +2993,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API uses an access token issued by IDaaS to perform identity authentication and authorization.
-     * Ensure that the provided access token is authorized to access the Manage Authentication Token feature in the IDaaS built-in PAM (Privileged Access Management) application.</p>
+     * <p>This API authenticates and authorizes requests based on an access token issued by IDaaS.
+     * Ensure that the provided access token is authorized to manage authentication tokens in the built-in Privileged Access Management (PAM) application of IDaaS.</p>
      * <blockquote>
      * <p>The corresponding scope is <code>urn:cloud:idaas:pam|authentication_token:manage</code>.
-     * Notice: 
-     * This operation supports only JWT-type authentication tokens.</p>
+     * Notice: Currently, only JWT authentication tokens support this operation.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Reinstate an authentication token for a consumer.</p>
+     * <p>Recovers an authentication token based on the consumer.</p>
      * 
      * @param request ReinstateAuthenticationTokenByConsumerRequest
      * @param headers ReinstateAuthenticationTokenByConsumerHeaders
@@ -3048,16 +3048,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API uses an access token issued by IDaaS to perform identity authentication and authorization.
-     * Ensure that the provided access token is authorized to access the Manage Authentication Token feature in the IDaaS built-in PAM (Privileged Access Management) application.</p>
+     * <p>This API authenticates and authorizes requests based on an access token issued by IDaaS.
+     * Ensure that the provided access token is authorized to manage authentication tokens in the built-in Privileged Access Management (PAM) application of IDaaS.</p>
      * <blockquote>
      * <p>The corresponding scope is <code>urn:cloud:idaas:pam|authentication_token:manage</code>.
-     * Notice: 
-     * This operation supports only JWT-type authentication tokens.</p>
+     * Notice: Currently, only JWT authentication tokens support this operation.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Reinstate an authentication token for a consumer.</p>
+     * <p>Recovers an authentication token based on the consumer.</p>
      * 
      * @param request ReinstateAuthenticationTokenByConsumerRequest
      * @return ReinstateAuthenticationTokenByConsumerResponse
@@ -3182,12 +3181,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API uses an Access Token issued by IDaaS to perform identity authentication and authorization.
-     * Ensure that the Access Token is authorized to access the &quot;Manage Authentication Tokens&quot; feature of the built-in Privileged Access Management (PAM) application in IDaaS.</p>
+     * <p>This API uses an access token issued by IDaaS for authentication and authorization.
+     * Ensure that the provided access token is authorized to manage authentication tokens for the built-in Privileged Access Management (PAM) application in IDaaS.</p>
      * <blockquote>
      * <p>The corresponding scope is <code>urn:cloud:idaas:pam|authentication_token:manage</code>.
-     * Notice: 
-     * This operation currently supports only JWT authentication tokens.</p>
+     * Notice: Currently, only JWT-based authentication tokens support this operation.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -3238,12 +3236,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API uses an Access Token issued by IDaaS to perform identity authentication and authorization.
-     * Ensure that the Access Token is authorized to access the &quot;Manage Authentication Tokens&quot; feature of the built-in Privileged Access Management (PAM) application in IDaaS.</p>
+     * <p>This API uses an access token issued by IDaaS for authentication and authorization.
+     * Ensure that the provided access token is authorized to manage authentication tokens for the built-in Privileged Access Management (PAM) application in IDaaS.</p>
      * <blockquote>
      * <p>The corresponding scope is <code>urn:cloud:idaas:pam|authentication_token:manage</code>.
-     * Notice: 
-     * This operation currently supports only JWT authentication tokens.</p>
+     * Notice: Currently, only JWT-based authentication tokens support this operation.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -3260,16 +3257,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API uses an access token issued by IDaaS to authenticate and authorize requests.
-     * Make sure that the access token you provide has the \&quot;Manage authentication tokens\&quot; permission for the built-in Privileged Access Management (PAM) application in IDaaS.</p>
+     * <p>This API performs identity authentication and authorization based on the access token issued by IDaaS.
+     * Ensure that the access token you pass has the required permissions to access the &quot;Manage Authentication Tokens&quot; feature of the built-in Privileged Access Management (PAM) application in IDaaS.</p>
      * <blockquote>
-     * <p>The required scope is <code>urn:cloud:idaas:pam|authentication_token:manage</code>.
-     * Notice: 
-     * This operation can revoke only JWT authentication tokens.</p>
+     * <p>The corresponding scope is <code>urn:cloud:idaas:pam|authentication_token:manage</code>.
+     * Notice: Currently, only JWT authentication tokens support this operation.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Revokes an authentication token for a consumer.</p>
+     * <p>Revokes an authentication token based on the consumer.</p>
      * 
      * @param request RevokeAuthenticationTokenByConsumerRequest
      * @param headers RevokeAuthenticationTokenByConsumerHeaders
@@ -3316,16 +3312,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API uses an access token issued by IDaaS to authenticate and authorize requests.
-     * Make sure that the access token you provide has the \&quot;Manage authentication tokens\&quot; permission for the built-in Privileged Access Management (PAM) application in IDaaS.</p>
+     * <p>This API performs identity authentication and authorization based on the access token issued by IDaaS.
+     * Ensure that the access token you pass has the required permissions to access the &quot;Manage Authentication Tokens&quot; feature of the built-in Privileged Access Management (PAM) application in IDaaS.</p>
      * <blockquote>
-     * <p>The required scope is <code>urn:cloud:idaas:pam|authentication_token:manage</code>.
-     * Notice: 
-     * This operation can revoke only JWT authentication tokens.</p>
+     * <p>The corresponding scope is <code>urn:cloud:idaas:pam|authentication_token:manage</code>.
+     * Notice: Currently, only JWT authentication tokens support this operation.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Revokes an authentication token for a consumer.</p>
+     * <p>Revokes an authentication token based on the consumer.</p>
      * 
      * @param request RevokeAuthenticationTokenByConsumerRequest
      * @return RevokeAuthenticationTokenByConsumerResponse
@@ -3338,7 +3333,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Revokes an access token or refresh token.</p>
+     * <p>Revokes a specified access token or refresh token.</p>
      * 
      * @param request RevokeTokenRequest
      * @param headers map
@@ -3384,7 +3379,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Revokes an access token or refresh token.</p>
+     * <p>Revokes a specified access token or refresh token.</p>
      * 
      * @param request RevokeTokenRequest
      * @return RevokeTokenResponse
@@ -3453,7 +3448,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the password for a specified EIAM account.</p>
+     * <p>Updates the password information of a specified EIAM account.</p>
      * 
      * @param request UpdateUserPasswordRequest
      * @param headers UpdateUserPasswordHeaders
@@ -3496,7 +3491,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the password for a specified EIAM account.</p>
+     * <p>Updates the password information of a specified EIAM account.</p>
      * 
      * @param request UpdateUserPasswordRequest
      * @return UpdateUserPasswordResponse
@@ -3510,8 +3505,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Notice: 
-     * This operation is supported only for JSON Web Token (JWT) authentication tokens.</p>
+     * <p>Notice: Currently, only JWT authentication tokens support this operation.</notice></p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -3554,8 +3548,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Notice: 
-     * This operation is supported only for JSON Web Token (JWT) authentication tokens.</p>
+     * <p>Notice: Currently, only JWT authentication tokens support this operation.</notice></p>
      * </blockquote>
      * 
      * <b>summary</b> : 

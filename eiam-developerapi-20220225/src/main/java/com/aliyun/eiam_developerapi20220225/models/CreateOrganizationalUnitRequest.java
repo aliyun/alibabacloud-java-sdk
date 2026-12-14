@@ -5,17 +5,16 @@ import com.aliyun.tea.*;
 
 public class CreateOrganizationalUnitRequest extends TeaModel {
     /**
-     * <p>The description of the organizational unit.</p>
+     * <p>The description of the organizational unit. The maximum length is 128 characters.</p>
      * 
      * <strong>example:</strong>
-     * <p>测试组织</p>
+     * <p>Test organizational unit</p>
      */
     @NameInMap("description")
     public String description;
 
     /**
-     * <p>The external ID of the organizational unit. The external ID can be used to map external data to the data of the organizational unit in Employee Identity and Access Management (EIAM) of Identity as a Service (IDaaS). By default, the external ID is the organizational unit ID.</p>
-     * <p>For organizational units with the same source type and source ID, each organizational unit has a unique external ID.</p>
+     * <p>The external ID of the organizational unit. This ID is used to map external data to IDaaS organizational units. Default value: the ID of the IDaaS organizational unit. The maximum length is 64 characters.</p>
      * 
      * <strong>example:</strong>
      * <p>ou_wovwffm62xifdziem7an7xxxxx</p>
@@ -24,7 +23,7 @@ public class CreateOrganizationalUnitRequest extends TeaModel {
     public String organizationalUnitExternalId;
 
     /**
-     * <p>The name of the organizational unit.</p>
+     * <p>The name of the organizational unit. The maximum length is 64 characters.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

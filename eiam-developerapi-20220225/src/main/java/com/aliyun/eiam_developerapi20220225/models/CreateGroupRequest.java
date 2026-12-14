@@ -14,7 +14,7 @@ public class CreateGroupRequest extends TeaModel {
     public String groupExternalId;
 
     /**
-     * <p>The organization name.</p>
+     * <p>The group name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

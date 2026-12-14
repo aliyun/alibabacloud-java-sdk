@@ -8,9 +8,9 @@ public class RevokeAuthenticationTokenHeaders extends TeaModel {
     public java.util.Map<String, String> commonHeaders;
 
     /**
-     * <p>Authentication information. Format: Bearer ${access_token}.</p>
+     * <p>The authorization information. The format is Bearer ${access_token}.</p>
      * <blockquote>
-     * <p>Enter the Access Token issued by IDaaS.</p>
+     * <p>Enter the access token issued by IDaaS.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

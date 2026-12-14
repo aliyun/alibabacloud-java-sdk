@@ -23,7 +23,7 @@ public class GenerateTokenResponseBody extends TeaModel {
     public Long expiresAt;
 
     /**
-     * <p>The validity period of the token in seconds.</p>
+     * <p>The validity period, in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1200</p>
@@ -35,7 +35,7 @@ public class GenerateTokenResponseBody extends TeaModel {
      * <p>The ID token.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxxxx</p>
+     * <p>eyJraWQiOiJLRVlLZ0Iyxxxxx</p>
      */
     @NameInMap("id_token")
     public String idToken;
@@ -50,9 +50,11 @@ public class GenerateTokenResponseBody extends TeaModel {
     public String refreshToken;
 
     /**
-     * <p>The token type. Valid values:
-     * Basic - Basic type
-     * Bearer - Bearer type</p>
+     * <p>The token type. Valid values:</p>
+     * <ul>
+     * <li>Basic: Basic type.</li>
+     * <li>Bearer: Bearer type.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>Bearer</p>

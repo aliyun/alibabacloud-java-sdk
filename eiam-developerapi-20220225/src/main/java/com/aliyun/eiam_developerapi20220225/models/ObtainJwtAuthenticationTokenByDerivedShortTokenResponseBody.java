@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ObtainJwtAuthenticationTokenByDerivedShortTokenResponseBody extends TeaModel {
     /**
-     * <p>Authentication token ID.</p>
+     * <p>The authentication token ID.</p>
      * 
      * <strong>example:</strong>
      * <p>atntkn_01kqflm0sxxx8nmdc1cb5dskxxxxx</p>
@@ -14,9 +14,9 @@ public class ObtainJwtAuthenticationTokenByDerivedShortTokenResponseBody extends
     public String authenticationTokenId;
 
     /**
-     * <p>Type of the authentication token.</p>
+     * <p>The authentication token type.</p>
      * <blockquote>
-     * <p>The value is always <code>jwt</code>, indicating a JWT authentication token.</p>
+     * <p>Fixed value: <code>jwt</code>, which indicates a JWT authentication token.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -26,7 +26,7 @@ public class ObtainJwtAuthenticationTokenByDerivedShortTokenResponseBody extends
     public String authenticationTokenType;
 
     /**
-     * <p>ID of the authentication token consumer.</p>
+     * <p>The consumer ID of the authentication token.</p>
      * 
      * <strong>example:</strong>
      * <p>test_jwt_subject</p>
@@ -35,12 +35,10 @@ public class ObtainJwtAuthenticationTokenByDerivedShortTokenResponseBody extends
     public String consumerId;
 
     /**
-     * <p>Type of the authentication token consumer. Valid values:</p>
+     * <p>The consumer type of the authentication token. Valid values:</p>
      * <ul>
-     * <li><p>application</p>
-     * </li>
-     * <li><p>custom</p>
-     * </li>
+     * <li>application: application</li>
+     * <li>custom: custom type</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -50,7 +48,7 @@ public class ObtainJwtAuthenticationTokenByDerivedShortTokenResponseBody extends
     public String consumerType;
 
     /**
-     * <p>Creation time of the authentication token, as a UNIX timestamp in milliseconds.</p>
+     * <p>The creation time of the authentication token. The value is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1649830225000</p>
@@ -59,7 +57,7 @@ public class ObtainJwtAuthenticationTokenByDerivedShortTokenResponseBody extends
     public Long createTime;
 
     /**
-     * <p>ID of the authentication token creator.</p>
+     * <p>The creator ID of the authentication token.</p>
      * 
      * <strong>example:</strong>
      * <p>app_ngtkgrrxxxxktg5eao6z4xxxxx</p>
@@ -68,9 +66,9 @@ public class ObtainJwtAuthenticationTokenByDerivedShortTokenResponseBody extends
     public String creatorId;
 
     /**
-     * <p>Type of the authentication token creator. Valid values:</p>
+     * <p>The creator type of the authentication token. Valid values:</p>
      * <ul>
-     * <li>application</li>
+     * <li>application: application</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -80,7 +78,7 @@ public class ObtainJwtAuthenticationTokenByDerivedShortTokenResponseBody extends
     public String creatorType;
 
     /**
-     * <p>Credential provider ID.</p>
+     * <p>The credential provider ID.</p>
      * 
      * <strong>example:</strong>
      * <p>atp_01kr2cmj5gxxx4fvmls2e93dxxxxx</p>
@@ -89,7 +87,7 @@ public class ObtainJwtAuthenticationTokenByDerivedShortTokenResponseBody extends
     public String credentialProviderId;
 
     /**
-     * <p>Expiration time of the authentication token, as a UNIX timestamp in milliseconds.</p>
+     * <p>The expiration time of the authentication token. The value is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1772693568000</p>
@@ -98,7 +96,7 @@ public class ObtainJwtAuthenticationTokenByDerivedShortTokenResponseBody extends
     public Long expirationTime;
 
     /**
-     * <p>Instance ID.</p>
+     * <p>The instance ID.</p>
      * 
      * <strong>example:</strong>
      * <p>idaas_ue2jvisn35ea5lmthk267xxxxx</p>
@@ -107,7 +105,7 @@ public class ObtainJwtAuthenticationTokenByDerivedShortTokenResponseBody extends
     public String instanceId;
 
     /**
-     * <p>Content of the JWT authentication token.</p>
+     * <p>The content of the JWT authentication token.</p>
      */
     @NameInMap("jwtContent")
     public ObtainJwtAuthenticationTokenByDerivedShortTokenResponseBodyJwtContent jwtContent;
@@ -122,7 +120,7 @@ public class ObtainJwtAuthenticationTokenByDerivedShortTokenResponseBody extends
     public Boolean revoked;
 
     /**
-     * <p>Last update time of the authentication token, as a UNIX timestamp in milliseconds.</p>
+     * <p>The update time of the authentication token. The value is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1649830225000</p>
@@ -241,7 +239,7 @@ public class ObtainJwtAuthenticationTokenByDerivedShortTokenResponseBody extends
 
     public static class ObtainJwtAuthenticationTokenByDerivedShortTokenResponseBodyJwtContent extends TeaModel {
         /**
-         * <p>Derived short token for the JWT.</p>
+         * <p>The derived short token of the JWT.</p>
          * 
          * <strong>example:</strong>
          * <p>sk-Nx2vzxxxxxxxxxxxxxxxxx</p>
@@ -250,7 +248,7 @@ public class ObtainJwtAuthenticationTokenByDerivedShortTokenResponseBody extends
         public String derivedShortToken;
 
         /**
-         * <p>JWT content.</p>
+         * <p>The JWT content.</p>
          * 
          * <strong>example:</strong>
          * <p>eyJhbGciOixxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>

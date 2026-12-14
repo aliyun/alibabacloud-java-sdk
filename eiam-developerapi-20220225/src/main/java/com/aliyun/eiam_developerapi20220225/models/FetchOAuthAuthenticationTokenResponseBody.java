@@ -16,7 +16,7 @@ public class FetchOAuthAuthenticationTokenResponseBody extends TeaModel {
     /**
      * <p>The authentication token type.</p>
      * <blockquote>
-     * <p>The value is fixed as <code>oauth_access_token</code>, indicating an OAuth Access Token type authentication token.</p>
+     * <p>The value is fixed as <code>oauth_access_token</code>, which indicates an OAuth access token.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -44,7 +44,7 @@ public class FetchOAuthAuthenticationTokenResponseBody extends TeaModel {
     public String consumerType;
 
     /**
-     * <p>The creation time of the authentication token. This value is a UNIX timestamp in milliseconds.</p>
+     * <p>The time when the authentication token was created. The value is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1649830225000</p>
@@ -80,7 +80,7 @@ public class FetchOAuthAuthenticationTokenResponseBody extends TeaModel {
     public String credentialProviderId;
 
     /**
-     * <p>The expiration time of the authentication token. This value is a UNIX timestamp in milliseconds.</p>
+     * <p>The expiration time of the authentication token. The value is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1772693568000</p>
@@ -98,13 +98,13 @@ public class FetchOAuthAuthenticationTokenResponseBody extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The content of the OAuth Access Token type authentication token.</p>
+     * <p>The content of the OAuth access token.</p>
      */
     @NameInMap("oauthAccessTokenContent")
     public FetchOAuthAuthenticationTokenResponseBodyOauthAccessTokenContent oauthAccessTokenContent;
 
     /**
-     * <p>The authorization session of the OAuth user_federation flow. Returned during first-time authorization or when user interaction is required.</p>
+     * <p>The authorization session of the OAuth user_federation flow. This parameter is returned during the initial authorization or when user interaction is required.</p>
      */
     @NameInMap("oauthAuthorizationSession")
     public FetchOAuthAuthenticationTokenResponseBodyOauthAuthorizationSession oauthAuthorizationSession;
@@ -119,7 +119,7 @@ public class FetchOAuthAuthenticationTokenResponseBody extends TeaModel {
     public Boolean revoked;
 
     /**
-     * <p>The update time of the authentication token. This value is a UNIX timestamp in milliseconds.</p>
+     * <p>The time when the authentication token was updated. The value is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1649830225000</p>
@@ -246,7 +246,7 @@ public class FetchOAuthAuthenticationTokenResponseBody extends TeaModel {
 
     public static class FetchOAuthAuthenticationTokenResponseBodyOauthAccessTokenContent extends TeaModel {
         /**
-         * <p>The access_token field in the OAuth protocol token endpoint response.</p>
+         * <p>The access_token field in the token endpoint response of the OAuth protocol.</p>
          * 
          * <strong>example:</strong>
          * <p>DgEBAGP2xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -255,7 +255,7 @@ public class FetchOAuthAuthenticationTokenResponseBody extends TeaModel {
         public String accessTokenValue;
 
         /**
-         * <p>The scope field in the OAuth protocol token endpoint response.</p>
+         * <p>The scope field in the token endpoint response of the OAuth protocol.</p>
          * 
          * <strong>example:</strong>
          * <p>example:test_01 example:test_02</p>
@@ -264,7 +264,7 @@ public class FetchOAuthAuthenticationTokenResponseBody extends TeaModel {
         public String scope;
 
         /**
-         * <p>The token_type field in the OAuth protocol token endpoint response.</p>
+         * <p>The token_type field in the token endpoint response of the OAuth protocol.</p>
          * 
          * <strong>example:</strong>
          * <p>Bearer</p>

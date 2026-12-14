@@ -33,7 +33,9 @@ public class RevokeTokenRequest extends TeaModel {
     public String token;
 
     /**
-     * <p>The type of the token. Valid values: access_token refresh_token</p>
+     * <p>The token type. Valid values:
+     * access_token
+     * refresh_token</p>
      * 
      * <strong>example:</strong>
      * <p>access_token</p>
