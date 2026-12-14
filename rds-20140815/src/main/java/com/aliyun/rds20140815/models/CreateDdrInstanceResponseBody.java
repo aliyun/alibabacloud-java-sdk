@@ -35,7 +35,7 @@ public class CreateDdrInstanceResponseBody extends TeaModel {
     public String orderId;
 
     /**
-     * <p>The port number of the new instance.</p>
+     * <p>The connection port of the new instance.</p>
      * <blockquote>
      * <p>The <strong>DBInstanceNetType</strong> parameter determines whether the port is an internal port or a public port.</p>
      * </blockquote>

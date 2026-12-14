@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifySQLCatalogProfileResponseBody extends TeaModel {
     /**
-     * <p>The current version of the profile and user edits. When you modify the profile, set ExpectedProfileVersion to the most recently read version.</p>
+     * <p>The current version of the profile and user edits. When modifying, use the recently read version as ExpectedProfileVersion.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,7 @@ public class ModifySQLCatalogProfileResponseBody extends TeaModel {
     public Long profileVersion;
 
     /**
-     * <p>The request ID, used for troubleshooting. This is not an asynchronous task ID.</p>
+     * <p>The ID of the request, which is used for troubleshooting. This is not an asynchronous task ID.</p>
      * 
      * <strong>example:</strong>
      * <p>00000000-0000-0000-0000-000000000000</p>
@@ -23,7 +23,7 @@ public class ModifySQLCatalogProfileResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The status of the current object. For a profile task, READY indicates that the task is complete, whereas PENDING or PROCESSING indicates that the task is accepted or being executed. For the data watermark status, you must check it together with CompleteThrough.</p>
+     * <p>The status of the current object. For profile tasks, READY indicates completion, while PENDING or PROCESSING only indicates that the task is accepted or being executed. The data watermark status must be evaluated together with CompleteThrough.</p>
      * 
      * <strong>example:</strong>
      * <p>READY</p>
@@ -32,7 +32,7 @@ public class ModifySQLCatalogProfileResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>The asynchronous task identifier. Use DescribeTaskInfo to query switch tasks. For profile tasks, read the result back by using ProfileStatus and ProfileTaskId in the template details.</p>
+     * <p>The ID of the asynchronous task. Use DescribeTaskInfo to query switch tasks. For profile tasks, read the status back through ProfileStatus and ProfileTaskId in the template details.</p>
      * 
      * <strong>example:</strong>
      * <p>00000000-0000-0000-0000-000000000001</p>
@@ -41,7 +41,7 @@ public class ModifySQLCatalogProfileResponseBody extends TeaModel {
     public String taskId;
 
     /**
-     * <p>The SQL template identifier, in the format of t2_ followed by 64 lowercase hexadecimal characters. You can obtain this identifier from the template list of the current instance.</p>
+     * <p>The ID of the SQL template. The format is t2_ followed by 64 lowercase hexadecimal characters. You can obtain it from the template list of the current instance.</p>
      * 
      * <strong>example:</strong>
      * <p>t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</p>

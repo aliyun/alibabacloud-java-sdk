@@ -15,7 +15,7 @@ public class AggregateAuditLogsShrinkRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>Specifies whether to perform only validation and scan volume estimation without actual execution.</p>
+     * <p>Specifies whether to perform only validation and estimate the scan volume without actual execution.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -43,7 +43,7 @@ public class AggregateAuditLogsShrinkRequest extends TeaModel {
     public String filterShrink;
 
     /**
-     * <p>The list of dimensions for aggregation grouping.</p>
+     * <p>The list of aggregation grouping dimensions.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;account&quot;]</p>
@@ -61,7 +61,7 @@ public class AggregateAuditLogsShrinkRequest extends TeaModel {
     public Integer limit;
 
     /**
-     * <p>The list of measure definitions for aggregation.</p>
+     * <p>The list of aggregation metric definitions.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;Function&quot;:&quot;COUNT&quot;,&quot;Field&quot;:&quot;account&quot;,&quot;Alias&quot;:&quot;execution_count&quot;,&quot;Percentile&quot;:95,&quot;Filter&quot;:{&quot;Operator&quot;:&quot;EQ&quot;,&quot;Field&quot;:&quot;account&quot;,&quot;Value&quot;:&quot;example_user&quot;,&quot;Filters&quot;:[{&quot;Operator&quot;:&quot;EQ&quot;,&quot;Field&quot;:&quot;account&quot;,&quot;Value&quot;:&quot;example_user&quot;}],&quot;Values&quot;:[&quot;example_user&quot;]}}]</p>
@@ -70,7 +70,7 @@ public class AggregateAuditLogsShrinkRequest extends TeaModel {
     public String measuresShrink;
 
     /**
-     * <p>The cursor for the next page. This token is bound to the fixed snapshot selected in the initial request, along with its filter, group by, measure, and order by conditions. These conditions must remain unchanged during pagination.</p>
+     * <p>The cursor for the next page. This token is bound to the fixed snapshot selected in the initial request and its filtering, grouping, metric, and sorting conditions. These conditions must remain unchanged during pagination.</p>
      * 
      * <strong>example:</strong>
      * <p>opaque-token-from-previous-response</p>
@@ -79,7 +79,7 @@ public class AggregateAuditLogsShrinkRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The client-facing node of the MySQL cluster, such as rn-xxx. Filters events within filtered query time window based on the host and port of the current node, without tracing historical node ownership. If omitted, filtered query remains at the instance level.</p>
+     * <p>The MySQL cluster client-facing node rn-xxx. Filters events within filtered query time window based on the current node host and port, without tracing historical node ownership. If omitted, filtered query remains at the instance level.</p>
      * 
      * <strong>example:</strong>
      * <p>rn-example</p>
@@ -97,7 +97,7 @@ public class AggregateAuditLogsShrinkRequest extends TeaModel {
     public String orderByShrink;
 
     /**
-     * <p>The ID of the region where the instance resides. The request uses the ApsaraDB RDS endpoint of this region.</p>
+     * <p>The region ID of the instance. The request uses the RDS endpoint of this region.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -126,7 +126,7 @@ public class AggregateAuditLogsShrinkRequest extends TeaModel {
     public String startTime;
 
     /**
-     * <p>The configuration for time bucket aggregation.</p>
+     * <p>The time bucket aggregation configuration.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;Field&quot;:&quot;account&quot;,&quot;Interval&quot;:&quot;1h&quot;,&quot;Alias&quot;:&quot;execution_count&quot;}</p>

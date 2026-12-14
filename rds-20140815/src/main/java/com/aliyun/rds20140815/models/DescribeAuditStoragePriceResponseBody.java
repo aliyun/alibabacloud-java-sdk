@@ -14,7 +14,7 @@ public class DescribeAuditStoragePriceResponseBody extends TeaModel {
     public Boolean billable;
 
     /**
-     * <p>The billable storage bytes in the latest sample. If AssumedStorageGB is not specified, this value is divided by 2^30 to serve as the estimated capacity. This is not a billing amount.</p>
+     * <p>The billable storage bytes in the latest sample. If AssumedStorageGB is not specified, this value is divided by 2^30 to serve as the estimated capacity. This is not a bill amount.</p>
      * 
      * <strong>example:</strong>
      * <p>1073741824</p>
@@ -23,7 +23,7 @@ public class DescribeAuditStoragePriceResponseBody extends TeaModel {
     public Long billableStorageBytes;
 
     /**
-     * <p>The currency of the catalog price. Valid values: CNY for the Chinese site and USD for the international site. The currency is determined by the site of the calling account and the actual quote, and is not converted based on the browser language.</p>
+     * <p>The currency of the catalog price. CNY is used for the Chinese site, and USD is used for the international site. The currency is determined by the site of the calling account and the actual quote, and is not converted based on the browser language.</p>
      * 
      * <strong>example:</strong>
      * <p>CNY</p>
@@ -52,7 +52,7 @@ public class DescribeAuditStoragePriceResponseBody extends TeaModel {
     /**
      * <p>The source of the estimated capacity. Valid values:</p>
      * <ul>
-     * <li>ASSUMED: Uses the AssumedStorageGB value from the request.</li>
+     * <li>ASSUMED: Uses the AssumedStorageGB value in the request.</li>
      * <li>LATEST_SAMPLE: Uses the latest billable usage sample.</li>
      * <li>NONE: No estimated capacity is available, and the cost is not returned.</li>
      * </ul>
@@ -64,7 +64,7 @@ public class DescribeAuditStoragePriceResponseBody extends TeaModel {
     public String estimateSource;
 
     /**
-     * <p>The linear estimated cost when the capacity remains constant, represented as a decimal string. The value is calculated as EstimatedStorageGB × UnitPrice × EstimateHours, and the currency is specified by Currency. This is not a billed or discounted price. This field is omitted if the price is unavailable or no capacity is available.</p>
+     * <p>The linear estimated cost when the capacity remains constant, represented as a decimal string. The value is calculated as EstimatedStorageGB × UnitPrice × EstimateHours, and the currency is specified by Currency. This is not a bill or discounted price. This field is omitted if the price is unavailable or no capacity is available.</p>
      * 
      * <strong>example:</strong>
      * <p>0.27</p>
@@ -82,7 +82,7 @@ public class DescribeAuditStoragePriceResponseBody extends TeaModel {
     public String estimatedStorageGB;
 
     /**
-     * <p>The end time of the hour to which the usage belongs. The value is a UTC UNIX timestamp in seconds.</p>
+     * <p>The end time of the hour to which the usage belongs, in UTC UNIX timestamp format, in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1796914800</p>
@@ -91,7 +91,7 @@ public class DescribeAuditStoragePriceResponseBody extends TeaModel {
     public Long hourEndUtc;
 
     /**
-     * <p>The start time of the hour to which the usage belongs. The value is a UTC UNIX timestamp in seconds.</p>
+     * <p>The start time of the hour to which the usage belongs, in UTC UNIX timestamp format, in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1796911200</p>
@@ -103,7 +103,7 @@ public class DescribeAuditStoragePriceResponseBody extends TeaModel {
      * <p>The price availability status. Valid values:</p>
      * <ul>
      * <li>AVAILABLE: The catalog unit price is retrieved.</li>
-     * <li>UNAVAILABLE: The price is temporarily unavailable. When the value is UNAVAILABLE, the Currency, UnitPrice, PriceUnit, and EstimatedCost fields are omitted, and a zero price is not returned. The retrieved usage fields are still retained.</li>
+     * <li>UNAVAILABLE: The price is temporarily unavailable. When the value is UNAVAILABLE, the Currency, UnitPrice, PriceUnit, and EstimatedCost fields are omitted, and a zero price is not returned. The retrieved usage fields are retained.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -122,7 +122,7 @@ public class DescribeAuditStoragePriceResponseBody extends TeaModel {
     public String priceUnit;
 
     /**
-     * <p>The region where the instance resides. This region is consistent with the RDS endpoint used for the current request.</p>
+     * <p>The region of the instance, which is consistent with the ApsaraDB RDS endpoint used for this request.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-beijing</p>
@@ -140,7 +140,7 @@ public class DescribeAuditStoragePriceResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The actual completion time of the sampling. The value is a UTC UNIX timestamp in seconds.</p>
+     * <p>The actual completion time of the sampling, in UTC UNIX timestamp format, in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1796915894</p>
@@ -149,7 +149,7 @@ public class DescribeAuditStoragePriceResponseBody extends TeaModel {
     public Long sampleFinishedAtUtc;
 
     /**
-     * <p>The actual start time of the sampling. The value is a UTC UNIX timestamp in seconds.</p>
+     * <p>The actual start time of the sampling, in UTC UNIX timestamp format, in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1796915892</p>
@@ -158,7 +158,7 @@ public class DescribeAuditStoragePriceResponseBody extends TeaModel {
     public Long sampleStartedAtUtc;
 
     /**
-     * <p>The time when the billing settlement for the hour to which the usage belongs is completed. The value is a UTC UNIX timestamp in seconds.</p>
+     * <p>The time when the billing settlement for the hour to which the usage belongs is completed, in UTC UNIX timestamp format, in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1796915903</p>
@@ -167,7 +167,7 @@ public class DescribeAuditStoragePriceResponseBody extends TeaModel {
     public Long sealedAtUtc;
 
     /**
-     * <p>The total physical storage bytes of all data files in the latest sample. This field is not returned if no sample is available. This is not a cost value.</p>
+     * <p>The total physical storage bytes of all DATA files in the latest sample. This field is not returned if no sample is available. This is not a cost value.</p>
      * 
      * <strong>example:</strong>
      * <p>1073741824</p>
@@ -176,7 +176,7 @@ public class DescribeAuditStoragePriceResponseBody extends TeaModel {
     public Long storageBytes;
 
     /**
-     * <p>The catalog unit price for SQL asset storage, represented as a decimal string. For the unit, see PriceUnit. This is not the discounted transaction price.</p>
+     * <p>The catalog unit price of SQL asset storage, represented as a decimal string. For the unit, see PriceUnit. This is not the discounted transaction price.</p>
      * 
      * <strong>example:</strong>
      * <p>0.00025</p>

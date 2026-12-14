@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class DescribeDBInstanceAttributeRequest extends TeaModel {
     /**
-     * <p>The instance ID. You can call the DescribeDBInstances operation to obtain the ID.</p>
+     * <p>The instance ID. You can call the DescribeDBInstances operation to obtain the instance ID.</p>
      * <blockquote>
-     * <p><warning>Do not specify multiple instance IDs for batch queries. Otherwise, the query will time out and fail.</warning></p>
+     * <p>Warning: Do not specify multiple instance IDs for batch queries at the same time. Otherwise, the query will time out and fail.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyIntelligentAuditRequest extends TeaModel {
     /**
-     * <p>The number of days to retain SQL asset details. If this parameter is omitted, the existing configuration is retained. Default value for the first time: 7.</p>
+     * <p>The number of days to retain SQL asset details. If omitted, the existing configuration is retained. Default value when enabled for the first time: 7.</p>
      * 
      * <strong>example:</strong>
      * <p>30</p>
@@ -38,10 +38,10 @@ public class ModifyIntelligentAuditRequest extends TeaModel {
     public String DBInstanceName;
 
     /**
-     * <p>Specifies whether to retain the legacy SLS SQL asset delivery. If this parameter is omitted, the existing configuration is retained. Default value for the first time: <strong>true</strong>. Valid values:</p>
+     * <p>Specifies whether to retain legacy SLS SQL asset delivery. If omitted, the existing configuration is retained. Default value when enabled for the first time: <strong>true</strong>. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: Retains the legacy SLS SQL asset delivery.</li>
-     * <li><strong>false</strong>: Does not retain the legacy SLS SQL asset delivery.</li>
+     * <li><strong>true</strong>: Retains legacy SLS SQL asset delivery.</li>
+     * <li><strong>false</strong>: Does not retain legacy SLS SQL asset delivery.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -51,7 +51,7 @@ public class ModifyIntelligentAuditRequest extends TeaModel {
     public Boolean keepOldAudit;
 
     /**
-     * <p>The region ID. You can call the DescribeRegions operation to query the region ID.</p>
+     * <p>The region ID. You can call DescribeRegions to query the region ID.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>

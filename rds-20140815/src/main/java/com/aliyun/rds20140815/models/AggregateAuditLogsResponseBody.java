@@ -232,7 +232,7 @@ public class AggregateAuditLogsResponseBody extends TeaModel {
 
     public static class AggregateAuditLogsResponseBodyColumns extends TeaModel {
         /**
-         * <p>The historical aggregation capability marker. Grouping is subject to Groupable, and aggregate functions are subject to the SupportedAggregateFunctions of the column.</p>
+         * <p>The historical aggregation capability flag. Grouping is subject to Groupable, and aggregate functions are subject to the SupportedAggregateFunctions of this column.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -250,7 +250,7 @@ public class AggregateAuditLogsResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>Specifies whether the column can be used as a filter field. This is also subject to the limits of SupportedOperators.</p>
+         * <p>Specifies whether the column can be used as a filter field. This is also restricted by SupportedOperators.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -259,7 +259,7 @@ public class AggregateAuditLogsResponseBody extends TeaModel {
         public Boolean filterable;
 
         /**
-         * <p>The field name. The original name returned by the current schema is used during the query.</p>
+         * <p>The field name. The original name returned by the current schema is used in queries.</p>
          * 
          * <strong>example:</strong>
          * <p>account</p>
@@ -286,7 +286,7 @@ public class AggregateAuditLogsResponseBody extends TeaModel {
         public Boolean sortable;
 
         /**
-         * <p>The filter operators supported by the field. Arbitrary operators cannot be used simply because the field is readable.</p>
+         * <p>The filter operators supported by this field. Do not use arbitrary operators simply because the field is readable.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;EQ&quot;]</p>
@@ -295,7 +295,7 @@ public class AggregateAuditLogsResponseBody extends TeaModel {
         public java.util.List<String> supportedOperators;
 
         /**
-         * <p>The logical type of the field. Numerical, Boolean, time, and null values are processed based on the type.</p>
+         * <p>The logical type of the field. Numeric, Boolean, time, and null values are processed based on this type.</p>
          * 
          * <strong>example:</strong>
          * <p>string</p>
@@ -376,7 +376,7 @@ public class AggregateAuditLogsResponseBody extends TeaModel {
 
     public static class AggregateAuditLogsResponseBodyDataCompleteness extends TeaModel {
         /**
-         * <p>The watermark of committed data in ISO 8601 format. If it is earlier than the request end time, the entire window cannot be claimed as complete.</p>
+         * <p>The watermark of committed data in ISO 8601 format. If this time is earlier than the request end time, the entire window cannot be claimed as complete.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-12-01T00:00:00Z</p>

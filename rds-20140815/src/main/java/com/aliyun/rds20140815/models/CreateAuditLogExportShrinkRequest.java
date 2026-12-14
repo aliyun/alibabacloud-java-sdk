@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateAuditLogExportShrinkRequest extends TeaModel {
     /**
-     * <p>The idempotency token. The same token for the same instance returns the same export task.</p>
+     * <p>The idempotency token. The same token under the same instance returns the same export task.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class CreateAuditLogExportShrinkRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The end time of the export task. The time must be in RFC 3339 format.</p>
+     * <p>The end time of the export task in RFC 3339 format.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -53,7 +53,7 @@ public class CreateAuditLogExportShrinkRequest extends TeaModel {
     public String fieldsShrink;
 
     /**
-     * <p>The filter conditions. The conditions must be consistent with those in QueryAuditLogs.</p>
+     * <p>The filter conditions, which are consistent with those in QueryAuditLogs.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;Operator&quot;:&quot;EQ&quot;,&quot;Field&quot;:&quot;account&quot;,&quot;Value&quot;:&quot;example_user&quot;,&quot;Values&quot;:[&quot;example_user&quot;],&quot;Filters&quot;:[{&quot;Operator&quot;:&quot;EQ&quot;,&quot;Field&quot;:&quot;account&quot;,&quot;Value&quot;:&quot;example_user&quot;}]}</p>
@@ -62,7 +62,7 @@ public class CreateAuditLogExportShrinkRequest extends TeaModel {
     public String filterShrink;
 
     /**
-     * <p>The list of sorting rules.</p>
+     * <p>The list of sorting collations.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;Field&quot;:&quot;account&quot;,&quot;Direction&quot;:&quot;DESC&quot;}]</p>
@@ -81,7 +81,7 @@ public class CreateAuditLogExportShrinkRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The start time of the export task. The time must be in RFC 3339 format.</p>
+     * <p>The start time of the export task in RFC 3339 format.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

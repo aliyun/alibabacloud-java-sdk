@@ -68,7 +68,7 @@ public class QueryAuditLogsResponseBody extends TeaModel {
     public String queryId;
 
     /**
-     * <p>The list of SQL asset detail records. Records use a dynamic key-value structure, and field types are defined by the columns with the same names in Columns.</p>
+     * <p>The list of SQL asset detail records. Each record is a dynamic key-value structure, and the field types are defined by the columns with the same names in Columns.</p>
      * 
      * <strong>example:</strong>
      * <p>[{}]</p>
@@ -249,7 +249,7 @@ public class QueryAuditLogsResponseBody extends TeaModel {
 
     public static class QueryAuditLogsResponseBodyColumns extends TeaModel {
         /**
-         * <p>The historical aggregation capability marker. Grouping is subject to Groupable, and aggregate functions are subject to SupportedAggregateFunctions of the column.</p>
+         * <p>The historical aggregation capability flag. Grouping is subject to Groupable, and aggregate functions are subject to the SupportedAggregateFunctions of the column.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -303,7 +303,7 @@ public class QueryAuditLogsResponseBody extends TeaModel {
         public Boolean sortable;
 
         /**
-         * <p>The filter operators supported by the field. Not all operators can be used simply because the field is readable.</p>
+         * <p>The filter operators supported by the field. Arbitrary operators cannot be used simply because the field is readable.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;EQ&quot;]</p>
@@ -312,7 +312,7 @@ public class QueryAuditLogsResponseBody extends TeaModel {
         public java.util.List<String> supportedOperators;
 
         /**
-         * <p>The logical type of the field. Numerical, Boolean, time, and null values are processed based on this type.</p>
+         * <p>The logical type of the field. Values such as numbers, booleans, timestamps, and nulls are processed based on this type.</p>
          * 
          * <strong>example:</strong>
          * <p>string</p>
@@ -393,7 +393,7 @@ public class QueryAuditLogsResponseBody extends TeaModel {
 
     public static class QueryAuditLogsResponseBodyDataCompleteness extends TeaModel {
         /**
-         * <p>The watermark of committed data in ISO 8601 format. If this is earlier than the request end time, the entire window cannot be claimed as complete.</p>
+         * <p>The committed data watermark in ISO 8601 format. If this is earlier than the request end time, the entire window cannot be claimed as complete.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-12-01T00:00:00Z</p>
@@ -402,7 +402,7 @@ public class QueryAuditLogsResponseBody extends TeaModel {
         public String completeThrough;
 
         /**
-         * <p>The estimated data lake ingestion lag, in seconds. A missing value indicates that the lag is unknown and is not padded with 0.</p>
+         * <p>The estimated data ingestion lag in seconds. A missing value indicates that the lag is unknown and is not defaulted to 0.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -487,7 +487,7 @@ public class QueryAuditLogsResponseBody extends TeaModel {
         public Long returnedRows;
 
         /**
-         * <p>The number of bytes scanned in this query. This is not equal to the number of bytes returned or downloaded.</p>
+         * <p>The number of bytes scanned by this query. This is not equal to the number of bytes returned or downloaded.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -496,7 +496,7 @@ public class QueryAuditLogsResponseBody extends TeaModel {
         public Long scannedBytes;
 
         /**
-         * <p>The number of rows scanned in this query. This is not equal to the number of rows returned.</p>
+         * <p>The number of rows scanned by this query. This is not equal to the number of rows returned.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

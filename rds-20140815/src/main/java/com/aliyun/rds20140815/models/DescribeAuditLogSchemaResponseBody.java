@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeAuditLogSchemaResponseBody extends TeaModel {
     /**
-     * <p>The summary of the service field policy and the current lake capability version. Re-obtain this when changes occur.</p>
+     * <p>The summary of the service field policy and the current lake capability version. Re-obtain this information after it changes.</p>
      * 
      * <strong>example:</strong>
      * <p>example</p>
@@ -23,7 +23,7 @@ public class DescribeAuditLogSchemaResponseBody extends TeaModel {
     public java.util.List<DescribeAuditLogSchemaResponseBodyColumns> columns;
 
     /**
-     * <p>The logical table name for SQL asset details.</p>
+     * <p>The logical table name of SQL asset details.</p>
      * 
      * <strong>example:</strong>
      * <p>example</p>
@@ -32,7 +32,7 @@ public class DescribeAuditLogSchemaResponseBody extends TeaModel {
     public String logicalTable;
 
     /**
-     * <p>The maximum number of aggregate measures.</p>
+     * <p>The maximum number of aggregate metrics.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -68,7 +68,7 @@ public class DescribeAuditLogSchemaResponseBody extends TeaModel {
     public Integer maxFilterNodes;
 
     /**
-     * <p>The upper limit on the total number of filter values in the entire request list.</p>
+     * <p>The maximum total number of list filter values in the entire request.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -140,7 +140,7 @@ public class DescribeAuditLogSchemaResponseBody extends TeaModel {
     public java.util.List<String> supportedAggregateFunctions;
 
     /**
-     * <p>The aggregate functions that allow an attached filter.</p>
+     * <p>The aggregate functions that allow attached filters.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;example&quot;]</p>
@@ -158,7 +158,7 @@ public class DescribeAuditLogSchemaResponseBody extends TeaModel {
     public java.util.List<String> supportedTimeBuckets;
 
     /**
-     * <p>Specifies whether dry-run queries are supported.</p>
+     * <p>Indicates whether dry-run queries are supported.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -167,7 +167,7 @@ public class DescribeAuditLogSchemaResponseBody extends TeaModel {
     public Boolean supportsDryRun;
 
     /**
-     * <p>Specifies whether the source fields required for MySQL cluster NodeId queries are available. This applies only to QueryAuditLogs and AggregateAuditLogs.</p>
+     * <p>Indicates whether the source fields required for NodeId queries in MySQL clusters are available. This applies only to QueryAuditLogs and AggregateAuditLogs.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -352,7 +352,7 @@ public class DescribeAuditLogSchemaResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>Specifies whether the column can be used as a filter field. This is also subject to the limits of SupportedOperators.</p>
+         * <p>Indicates whether the column can be used as a filter field. This is also subject to the limits of SupportedOperators.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -361,7 +361,7 @@ public class DescribeAuditLogSchemaResponseBody extends TeaModel {
         public Boolean filterable;
 
         /**
-         * <p>Specifies whether the column can be used as a grouping dimension. This cannot be inferred from Aggregatable.</p>
+         * <p>Indicates whether the column can be used as a grouping dimension. This cannot be inferred from Aggregatable.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -388,7 +388,7 @@ public class DescribeAuditLogSchemaResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>Specifies whether the column allows null values. Missing values cannot be forcibly converted to zero or empty strings.</p>
+         * <p>Indicates whether the column allows null values. Missing values cannot be forcibly converted to zero or empty strings.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -397,7 +397,7 @@ public class DescribeAuditLogSchemaResponseBody extends TeaModel {
         public Boolean nullable;
 
         /**
-         * <p>Specifies whether detail selection and export are allowed.</p>
+         * <p>Indicates whether detail selection and export are allowed.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -415,7 +415,7 @@ public class DescribeAuditLogSchemaResponseBody extends TeaModel {
         public Boolean sensitive;
 
         /**
-         * <p>Specifies whether the column can be used as an OrderBy field.</p>
+         * <p>Indicates whether the column can be used as an OrderBy field.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -433,7 +433,7 @@ public class DescribeAuditLogSchemaResponseBody extends TeaModel {
         public java.util.List<String> supportedAggregateFunctions;
 
         /**
-         * <p>The filter operators supported by the field. You cannot use arbitrary operators just because the field is readable.</p>
+         * <p>The supported filter operators for the field. You cannot use arbitrary operators just because the field is readable.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;EQ&quot;]</p>
@@ -451,7 +451,7 @@ public class DescribeAuditLogSchemaResponseBody extends TeaModel {
         public String textMatchMode;
 
         /**
-         * <p>The logical type of the field. Process numeric, Boolean, time, and null values according to the type.</p>
+         * <p>The logical type of the field. Process numeric, Boolean, time, and null values based on the type.</p>
          * 
          * <strong>example:</strong>
          * <p>string</p>

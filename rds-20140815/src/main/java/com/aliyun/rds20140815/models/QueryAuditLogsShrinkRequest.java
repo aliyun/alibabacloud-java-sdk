@@ -34,7 +34,7 @@ public class QueryAuditLogsShrinkRequest extends TeaModel {
     public String endTime;
 
     /**
-     * <p>The list of fields to return.</p>
+     * <p>The list of returned fields.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;account&quot;,&quot;db_name&quot;,&quot;sql_command_type&quot;]</p>
@@ -43,7 +43,7 @@ public class QueryAuditLogsShrinkRequest extends TeaModel {
     public String fieldsShrink;
 
     /**
-     * <p>The filter conditions. Single conditions support all operators. AND, OR, and NOT support one-level scalar sub-conditions. For complex expressions, split them into multiple structured QueryAuditLogs or AggregateAuditLogs requests.</p>
+     * <p>The filter conditions. A single condition supports all operators. AND, OR, and NOT support one level of scalar subconditions. Split complex expressions into multiple structured QueryAuditLogs or AggregateAuditLogs requests.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;Operator&quot;:&quot;EQ&quot;,&quot;Field&quot;:&quot;account&quot;,&quot;Value&quot;:&quot;example_user&quot;,&quot;Filters&quot;:[{&quot;Operator&quot;:&quot;EQ&quot;,&quot;Field&quot;:&quot;account&quot;,&quot;Value&quot;:&quot;example_user&quot;}],&quot;Values&quot;:[&quot;example_user&quot;]}</p>
@@ -52,7 +52,7 @@ public class QueryAuditLogsShrinkRequest extends TeaModel {
     public String filterShrink;
 
     /**
-     * <p>The maximum number of records to return for a single query. Valid values: 1 to 10000. Default value: 100. The actual number of records that can be returned is limited by the response size.</p>
+     * <p>The maximum number of records to return in a single query. Valid values: 1 to 10000. Default value: 100. The actual number of records that can be returned is limited by the response size.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -70,7 +70,7 @@ public class QueryAuditLogsShrinkRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The customer-facing node of the MySQL cluster, such as rn-xxx. Filters events within filtered query time window by the current node host and port, without tracing historical node ownership. If omitted, filtered query remains at the instance level.</p>
+     * <p>The customer-facing node rn-xxx of the MySQL cluster. Filters events within filtered query time window by the current node host and port, without tracing historical node ownership. If omitted, filtered query remains at the instance level.</p>
      * 
      * <strong>example:</strong>
      * <p>rn-example</p>
@@ -88,7 +88,7 @@ public class QueryAuditLogsShrinkRequest extends TeaModel {
     public String orderByShrink;
 
     /**
-     * <p>The ID of the region where the instance resides. The request uses the RDS endpoint of this region.</p>
+     * <p>The region ID of the instance. The request uses the ApsaraDB RDS endpoint of this region.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeIntelligentAuditConfigsRequest extends TeaModel {
     /**
-     * <p>The configuration status filter for discovery mode. If this parameter is not specified, the server processes it as ACTIVE by default.</p>
+     * <p>The configuration status filter for discovery mode. If this parameter is not specified, the server processes it as ACTIVE.</p>
      * 
      * <strong>example:</strong>
      * <p>ACTIVE</p>
@@ -14,7 +14,7 @@ public class DescribeIntelligentAuditConfigsRequest extends TeaModel {
     public String auditStatus;
 
     /**
-     * <p>The list of instance IDs, separated by commas. Up to 100 instances are supported. If this parameter is left empty, the system directly discovers instances that have SQL assets enabled for the current account in the specified region.</p>
+     * <p>The list of instance IDs. Separate multiple IDs with commas. A maximum of 100 instances can be specified. If this parameter is left empty, the system discovers instances that have SQL assets enabled for the current account in the specified region.</p>
      * 
      * <strong>example:</strong>
      * <p>rm-uf6wjk5xxxxxxx,rm-bp1xxxxxxx</p>
@@ -23,7 +23,7 @@ public class DescribeIntelligentAuditConfigsRequest extends TeaModel {
     public String DBInstanceNames;
 
     /**
-     * <p>The number of instances per page in discovery mode. If this parameter is not specified, the server processes it as 100 by default. The maximum value is 500.</p>
+     * <p>The number of instances per page in discovery mode. If this parameter is not specified, the server processes it as 100. The maximum value is 500.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -32,7 +32,7 @@ public class DescribeIntelligentAuditConfigsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination cursor for discovery mode. Do not specify this parameter for the first request. For subsequent requests, pass the NextToken value returned in the response as is.</p>
+     * <p>The pagination cursor for discovery mode. Do not specify this parameter for the first request. For subsequent requests, pass the NextToken value returned in the response.</p>
      * 
      * <strong>example:</strong>
      * <p>opaque-token-from-previous-response</p>

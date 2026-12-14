@@ -15,7 +15,7 @@ public class ModifySQLCatalogProfileShrinkRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The read profile version, used for concurrent update checks.</p>
+     * <p>The profile version that was read, which is used for concurrent update checks.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class ModifySQLCatalogProfileShrinkRequest extends TeaModel {
     public Long expectedProfileVersion;
 
     /**
-     * <p>The profile fields that are manually confirmed or revised. Pass an empty object to clear the manual profile.</p>
+     * <p>The manually confirmed or revised profile fields. Pass an empty object to clear the manual profile.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -45,7 +45,7 @@ public class ModifySQLCatalogProfileShrinkRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The tags of the template. You can specify up to 20 tags. Pass an empty array to clear the tags.</p>
+     * <p>The tags of the template. A maximum of 20 tags are allowed. Pass an empty array to clear the tags.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -14,7 +14,7 @@ public class DescribeAuditStoragePriceRequest extends TeaModel {
     public Float assumedStorageGB;
 
     /**
-     * <p>The instance ID. The instance must be an ApsaraDB RDS for MySQL instance that is owned by or authorized for the current caller. The region is determined by the endpoint. Example: rm-example.</p>
+     * <p>The instance ID. The instance must be an ApsaraDB RDS for MySQL instance owned by or authorized for the current caller. The region is determined by the endpoint. Example: rm-example.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

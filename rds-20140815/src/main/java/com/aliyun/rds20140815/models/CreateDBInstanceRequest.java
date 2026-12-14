@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class CreateDBInstanceRequest extends TeaModel {
     /**
-     * <p>The number of ApsaraDB RDS for MySQL instances to create. This parameter is applicable only when you create multiple ApsaraDB RDS for MySQL instances at a time.</p>
+     * <p>The number of ApsaraDB RDS for MySQL instances that you want to create. This parameter is applicable only when you create multiple ApsaraDB RDS for MySQL instances at a time.</p>
      * <p>Valid values: <strong>1</strong> to <strong>20</strong>. Default value: <strong>1</strong>.</p>
      * <blockquote>
      * <ul>
      * <li>When you create multiple ApsaraDB RDS for MySQL instances, you can use the <strong>Tag.Key</strong> and <strong>Tag.Value</strong> parameters to add tags to the instances in the same batch. This facilitates instance management by tag after the instances are created.</li>
-     * <li>After multiple ApsaraDB RDS for MySQL instances are created, the operation returns only the <strong>TaskId</strong>, <strong>RequestId</strong>, and <strong>Message</strong> parameters, and does not return other detail parameters. To query the details of a specific instance, you can call the DescribeDBInstanceAttribute operation.</li>
-     * <li>If <strong>Engine</strong> is not set to <strong>MySQL</strong> and the value of this parameter is greater than <strong>1</strong>, the operation fails and returns the error code InvalidParam.Engine.</li>
+     * <li>After multiple ApsaraDB RDS for MySQL instances are created, the operation returns only the <strong>TaskId</strong>, <strong>RequestId</strong>, and <strong>Message</strong> parameters. Other detail parameters are not returned. To query the details of a specific instance, you can call the DescribeDBInstanceAttribute operation.</li>
+     * <li>If <strong>Engine</strong> is not set to <strong>MySQL</strong> and the value of this parameter is greater than <strong>1</strong>, the operation fails and returns the error code <code>InvalidParam.Engine</code>.</li>
      * </ul>
      * </blockquote>
      * 
@@ -24,10 +24,8 @@ public class CreateDBInstanceRequest extends TeaModel {
     /**
      * <p>Specifies whether to automatically create a proxy. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: enables automatic creation. By default, a general-purpose proxy is created.</p>
-     * </li>
-     * <li><p><strong>false</strong>: disables automatic creation.</p>
-     * </li>
+     * <li><strong>true</strong>: enables automatic creation. By default, a general-purpose proxy is created.</li>
+     * <li><strong>false</strong>: disables automatic creation.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -39,11 +37,11 @@ public class CreateDBInstanceRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable automatic payment. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: enables automatic payment. You must ensure that your account balance is sufficient.</li>
+     * <li><strong>true</strong>: enables automatic payment. Make sure that your account balance is sufficient.</li>
      * <li><strong>false</strong>: generates an order but does not deduct fees.</li>
      * </ul>
      * <blockquote>
-     * <p>Default value: true. If your payment method has an insufficient balance, you can set AutoPay to false. In this case, an unpaid order is generated, and you can log on to the ApsaraDB RDS console to complete the payment.</p>
+     * <p>The default value is true. If your payment method has an insufficient balance, you can set AutoPay to false. In this case, an unpaid order is generated, and you can log on to the ApsaraDB RDS console to complete the payment.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -72,7 +70,7 @@ public class CreateDBInstanceRequest extends TeaModel {
     public String autoRenew;
 
     /**
-     * <p>Specifies whether to enable or disable automatic minor version upgrades. Valid values:</p>
+     * <p>Specifies whether to enable automatic minor engine version upgrades. Valid values:</p>
      * <ul>
      * <li><strong>Auto</strong>: Enabled.</li>
      * <li><strong>Manual</strong>: Disabled.</li>
@@ -87,8 +85,8 @@ public class CreateDBInstanceRequest extends TeaModel {
     /**
      * <p>Specifies whether to use a voucher. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: uses a voucher.</li>
-     * <li><strong>false</strong>: does not use a voucher. This is the default value.</li>
+     * <li><strong>true</strong></li>
+     * <li><strong>false</strong>. This is the default value.</li>
      * </ul>
      * <blockquote>
      * <p>If you use a voucher and later need to downgrade the instance, the amount deducted by the voucher will not be refunded.</p>
@@ -101,14 +99,14 @@ public class CreateDBInstanceRequest extends TeaModel {
     public Boolean autoUseCoupon;
 
     /**
-     * <p>The configuration information for Babelfish for ApsaraDB RDS for PostgreSQL.</p>
+     * <p>The configuration information of Babelfish for ApsaraDB RDS for PostgreSQL.</p>
      * <p>Configuration format: {&quot;babelfishEnabled&quot;:&quot;true&quot;,&quot;migrationMode&quot;:&quot;xxxxxxx&quot;,&quot;masterUsername&quot;:&quot;xxxxxxx&quot;,&quot;masterUserPassword&quot;:&quot;xxxxxxxx&quot;}</p>
      * <p>Parameter description:</p>
      * <ul>
-     * <li><strong>babelfishEnabled</strong>: specifies whether to enable Babelfish. Set the value to <strong>true</strong> to enable Babelfish. By default, Babelfish is disabled if this parameter is not specified.</li>
-     * <li><strong>migrationMode</strong>: the database mode. Set the value to <strong>single-db</strong> for the single-database mode, or <strong>multi-db</strong> for the multi-database mode.</li>
-     * <li><strong>masterUsername</strong>: the initial administrator account. The username can contain lowercase letters, digits, and underscores (_). It must start with a letter and end with a letter or digit. It can be up to 63 characters in length and cannot start with pg.</li>
-     * <li><strong>masterUserPassword</strong>: the password of the administrator account. The password must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. It must be 8 to 32 characters in length. Special characters include ! @ # $ % ^ &amp; * () _ + - =.</li>
+     * <li><strong>babelfishEnabled</strong>: Specifies whether to enable Babelfish. Set the value to <strong>true</strong> to enable Babelfish. By default, Babelfish is disabled.</li>
+     * <li><strong>migrationMode</strong>: The database mode. Set the value to <strong>single-db</strong> for the single-database mode or <strong>multi-db</strong> for the multi-database mode.</li>
+     * <li><strong>masterUsername</strong>: The initial administrator account. The username must be 1 to 63 characters in length and can contain lowercase letters, digits, and underscores (_). It must start with a letter and end with a letter or digit. It cannot start with pg.</li>
+     * <li><strong>masterUserPassword</strong>: The password of the administrator account. The password must be 8 to 32 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include <code>! @ # $ % ^ &amp; * () _ + - =</code>.</li>
      * </ul>
      * <blockquote>
      * <p>This parameter is applicable only to ApsaraDB RDS for PostgreSQL instances. For more information about Babelfish for ApsaraDB RDS for PostgreSQL, see <a href="https://help.aliyun.com/document_detail/428613.html">Babelfish overview</a>.</p>
@@ -126,9 +124,9 @@ public class CreateDBInstanceRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable the I/O performance burst feature for premium performance cloud disks. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: enables the feature.</li>
-     * <li><strong>false</strong>: shutdown.<blockquote>
-     * <p>For more information about the I/O performance burst feature for premium performance cloud disks, see <a href="https://help.aliyun.com/document_detail/2340501.html">What are premium performance cloud disks?</a>.</p>
+     * <li><strong>true</strong>: enabled.</li>
+     * <li><strong>false</strong>: disabled.<blockquote>
+     * <p>For more information about the I/O performance burst feature for premium performance cloud disks, see <a href="https://help.aliyun.com/document_detail/2340501.html">What is a premium performance cloud disk?</a>.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -154,11 +152,11 @@ public class CreateDBInstanceRequest extends TeaModel {
      * <li><p>Regular instances</p>
      * <ul>
      * <li><strong>Basic</strong>: Basic Edition.</li>
-     * <li><strong>HighAvailability</strong>: high availability series.</li>
+     * <li><strong>HighAvailability</strong>: High Availability series.</li>
      * <li><strong>cluster</strong>: Cluster Edition for MySQL or PostgreSQL.</li>
      * <li><strong>AlwaysOn</strong>: Cluster Edition for SQL Server.</li>
-     * <li><strong>Finance</strong>: RDS Enterprise Edition.<blockquote>
-     * <p>This parameter is required when you create a SQL Server Cluster Edition&lt;props=&quot;china&quot;&gt;, Basic Edition Standard Edition, or Basic Edition Enterprise Edition instance. For example, when you create a Basic Edition 2022 Cluster Edition (2022_ent) instance, you must set this parameter to Basic.</p>
+     * <li><strong>Finance</strong>: Enterprise Edition.<blockquote>
+     * <p>This parameter is required when you create a SQL Server Enterprise Edition Cluster instance&lt;props=&quot;china&quot;&gt;, RDS Enterprise Edition Standard instance, or RDS Enterprise Edition Enterprise instance. For example, if you create RDS Enterprise Edition 2022 Enterprise Cluster instance (2022_ent), you must set this parameter to Basic.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -166,8 +164,8 @@ public class CreateDBInstanceRequest extends TeaModel {
      * <li><p>Serverless instances</p>
      * <ul>
      * <li><strong>serverless_basic</strong>: Serverless Basic Edition. This value is applicable only to MySQL and PostgreSQL.</li>
-     * <li><strong>serverless_standard</strong>: Serverless high availability series. This value is applicable only to MySQL and PostgreSQL.</li>
-     * <li><strong>serverless_ha</strong>: SQL Server Serverless high availability series.</li>
+     * <li><strong>serverless_standard</strong>: Serverless High Availability series. This value is applicable only to MySQL and PostgreSQL.</li>
+     * <li><strong>serverless_ha</strong>: SQL Server Serverless High Availability series.</li>
      * </ul>
      * <blockquote>
      * <p>This parameter is required when PayType is set to Serverless.</p>
@@ -182,7 +180,7 @@ public class CreateDBInstanceRequest extends TeaModel {
     public String category;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+     * <p>The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>ETnLKlblzczshOTUbOCz****</p>
@@ -193,8 +191,8 @@ public class CreateDBInstanceRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable the <a href="https://help.aliyun.com/document_detail/2701832.html">data archiving</a> feature for premium performance cloud disks. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: enables the feature.</li>
-     * <li><strong>false</strong>: shutdown.</li>
+     * <li><strong>true</strong>: enabled.</li>
+     * <li><strong>false</strong>: disabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -209,9 +207,9 @@ public class CreateDBInstanceRequest extends TeaModel {
      * <li><strong>Standard</strong>: standard access mode.</li>
      * <li><strong>Safe</strong>: database proxy mode.</li>
      * </ul>
-     * <p>By default, the system allocates an access mode.</p>
+     * <p>The default value is allocated by the system.</p>
      * <blockquote>
-     * <p>SQL Server 2012, 2016, and 2017 instances only support the standard access mode.</p>
+     * <p>SQL Server 2012, 2016, and 2017 instances support only the standard access mode.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -222,7 +220,7 @@ public class CreateDBInstanceRequest extends TeaModel {
 
     /**
      * <p>The internal endpoint of the database.</p>
-     * <p>Endpoint format: xxx.mysql.rds.aliyuncs.com, where xxx is the prefix of the instance ID, such as rm-uf6wjk5***.</p>
+     * <p>Endpoint format: <code>xxx.mysql.rds.aliyuncs.com</code>, where <code>xxx</code> is the prefix of the instance ID, such as rm-uf6wjk5***.</p>
      * 
      * <strong>example:</strong>
      * <p>rm-uf6wjk5****.mysql.rds.aliyuncs.com</p>
@@ -231,10 +229,10 @@ public class CreateDBInstanceRequest extends TeaModel {
     public String connectionString;
 
     /**
-     * <p>The strategy for creating multiple instances at a time. This parameter takes effect only when <strong>Amount</strong> is greater than 1. Valid values:</p>
+     * <p>The policy for creating multiple instances at a time. This parameter takes effect only when <strong>Amount</strong> is greater than 1. Valid values:</p>
      * <ul>
-     * <li><strong>Atomicity</strong>: atomic strategy. All instances in the same batch are created successfully, or if one instance fails to be created, all instances fail to be created. This is the default value.</li>
-     * <li><strong>Partial</strong>: non-atomic strategy. The creation of an instance is not affected by other instances in the same batch.</li>
+     * <li><strong>Atomicity</strong>: atomicity. All instances in the same batch are created successfully, or if one instance fails to be created, all instances fail to be created. This is the default value.</li>
+     * <li><strong>Partial</strong>: non-atomicity. The creation of an instance is not affected by other instances in the same batch.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -244,23 +242,23 @@ public class CreateDBInstanceRequest extends TeaModel {
     public String createStrategy;
 
     /**
-     * <p>The custom extension parameter used to pass additional information internally.</p>
+     * <p>The custom extension parameter used to pass additional internal information.</p>
      * 
      * <strong>example:</strong>
-     * <p>Internal reserved field. You do not need to specify it</p>
+     * <p>Internal reserved field. You do not need to specify this parameter</p>
      */
     @NameInMap("CustomExtraInfo")
     public String customExtraInfo;
 
     /**
-     * <p>The instance type. You can specify a standard or YiTian instance type. For more details, see <a href="https://help.aliyun.com/document_detail/26312.html">Primary instance types</a>.</p>
+     * <p>The instance type. You can specify a standard or YiTian instance type. For details, see <a href="https://help.aliyun.com/document_detail/26312.html">Primary instance types</a>.</p>
      * <p>To create a Serverless instance, set this parameter to one of the following values:</p>
      * <ul>
      * <li>MySQL Basic Edition: <strong>mysql.n2.serverless.1c</strong></li>
-     * <li>MySQL high availability series: <strong>mysql.n2.serverless.2c</strong></li>
+     * <li>MySQL High Availability series: <strong>mysql.n2.serverless.2c</strong></li>
      * <li>SQL Server: <strong>mssql.mem2.serverless.s2</strong></li>
      * <li>PostgreSQL Basic Edition: <strong>pg.n2.serverless.1c</strong></li>
-     * <li>PostgreSQL high availability series: <strong>pg.n2.serverless.2c</strong></li>
+     * <li>PostgreSQL High Availability series: <strong>pg.n2.serverless.2c</strong></li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -271,7 +269,7 @@ public class CreateDBInstanceRequest extends TeaModel {
     public String DBInstanceClass;
 
     /**
-     * <p>The instance name. The name must be 2 to 255 characters in length. It must start with a letter or a Chinese character and can contain letters, Chinese characters, digits, and hyphens (-).</p>
+     * <p>The name of the instance. The name must be 2 to 255 characters in length. It must start with a letter or a Chinese character and can contain letters, Chinese characters, digits, and hyphens (-).</p>
      * <blockquote>
      * <p>It cannot start with http:// or https://.</p>
      * </blockquote>
@@ -293,7 +291,7 @@ public class CreateDBInstanceRequest extends TeaModel {
     public String DBInstanceNetType;
 
     /**
-     * <p>Instance storage capacity of the instance. Unit: GB. Instance storage capacity increases in increments of 5 GB. For more information about the valid values, see <a href="https://help.aliyun.com/document_detail/26312.html">Instance types</a>.</p>
+     * <p>The instance storage. Unit: GB. The value increases in increments of 5 GB. For more information about the valid values, see <a href="https://help.aliyun.com/document_detail/26312.html">Instance types</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -305,7 +303,7 @@ public class CreateDBInstanceRequest extends TeaModel {
     /**
      * <p>The instance storage type. Valid values:</p>
      * <ul>
-     * <li><strong>local_ssd</strong>: high-performance local SSD (recommended).</li>
+     * <li><strong>local_ssd</strong>: Premium Local SSD (recommended).</li>
      * <li><strong>general_essd</strong>: premium performance cloud disk (recommended).</li>
      * <li><strong>cloud_essd</strong>: PL1 ESSD.</li>
      * <li><strong>cloud_essd2</strong>: PL2 ESSD.</li>
@@ -314,11 +312,11 @@ public class CreateDBInstanceRequest extends TeaModel {
      * </ul>
      * <p>The default value of this parameter is automatically determined based on the instance type specified by <strong>DBInstanceClass</strong>:</p>
      * <ul>
-     * <li>If the instance type is a high-performance local SSD type, the default value is <strong>local_ssd</strong>.</li>
+     * <li>If the instance type is a Premium Local SSD type, the default value is <strong>local_ssd</strong>.</li>
      * <li>If the instance type is a cloud disk type, the default value is <strong>cloud_essd</strong>.</li>
      * </ul>
      * <blockquote>
-     * <p>Serverless instances only support PL1 ESSDs and premium performance cloud disks.</p>
+     * <p>Serverless instances support only PL1 ESSDs and premium performance cloud disks.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -341,9 +339,9 @@ public class CreateDBInstanceRequest extends TeaModel {
     public String DBIsIgnoreCase;
 
     /**
-     * <p>The ID of the parameter template. You can call the DescribeParameterGroups operation to query the parameter template ID.</p>
+     * <p>The ID of the parameter template. You can call the DescribeParameterGroups operation to query parameter templates.</p>
      * <blockquote>
-     * <p>This parameter is supported only for MySQL and PostgreSQL. If you do not specify this parameter, the default parameter template is used. You can also create a custom parameter template and use it here.</p>
+     * <p>This parameter is supported only by MySQL and PostgreSQL. If you do not specify this parameter, the default parameter template is used. You can also create a custom parameter template and use it here.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -356,19 +354,19 @@ public class CreateDBInstanceRequest extends TeaModel {
      * <p>The time zone of the instance. This parameter takes effect only when <strong>Engine</strong> is set to <strong>MySQL</strong> or <strong>PostgreSQL</strong>.</p>
      * <ul>
      * <li>If <strong>Engine</strong> is set to <strong>MySQL</strong>:<ul>
-     * <li>This parameter specifies the UTC time zone. Valid values: <strong>-12:59</strong> to <strong>+13:00</strong>.</li>
+     * <li>The parameter settings configure the UTC time zone. Valid values: <strong>-12:59</strong> to <strong>+13:00</strong>.</li>
      * <li>For an instance with Premium Local SSDs, you can use a named time zone, such as Asia/Hong_Kong. For more information about named time zones, see <a href="https://help.aliyun.com/document_detail/297356.html">Named time zones</a>.</li>
      * </ul>
      * </li>
      * <li>If <strong>Engine</strong> is set to <strong>PostgreSQL</strong>:<ul>
      * <li>This parameter specifies a named time zone. UTC time zones are not supported. For more information about named time zones, see <a href="https://help.aliyun.com/document_detail/297356.html">Named time zones</a>.</li>
-     * <li>This parameter can be configured only when the instance uses cloud disks.</li>
+     * <li>This parameter can be configured only for ApsaraDB RDS for PostgreSQL instances with cloud disks.</li>
      * </ul>
      * </li>
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>You can set the time zone when you purchase a primary instance. Read-only instances do not support parameter settings and inherit the time zone of the primary instance.</li>
+     * <li>You can set the time zone when you purchase a primary instance. Read-only instances do not support time zone settings and inherit the time zone of the primary instance.</li>
      * <li>If you do not specify this parameter, the system selects the default time zone based on the region where the instance is created.</li>
      * </ul>
      * </blockquote>
@@ -381,10 +379,10 @@ public class CreateDBInstanceRequest extends TeaModel {
 
     /**
      * <p>The ID of the dedicated host group.</p>
-     * <p>Specify this parameter when you create an ApsaraDB RDS instance in a dedicated cluster.</p>
+     * <p>This parameter is required when you create an ApsaraDB RDS instance in a dedicated cluster.</p>
      * <ul>
-     * <li>You can call the DescribeDedicatedHostGroups operation to query dedicated host groups.</li>
-     * <li>If you have not created a dedicated host group, you can call the CreateDedicatedHostGroup operation to create one.</li>
+     * <li>You can call the DescribeDedicatedHostGroups operation to query RDS host group information.</li>
+     * <li>If you have not created an RDS host group, you can call the CreateDedicatedHostGroup operation to create one.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -396,8 +394,8 @@ public class CreateDBInstanceRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable the release protection feature for the instance. This feature is supported only for pay-as-you-go instances. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: enables the feature.</li>
-     * <li><strong>false</strong>: disables the feature. This is the default value.</li>
+     * <li><strong>true</strong></li>
+     * <li><strong>false</strong>. This is the default value.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -407,10 +405,10 @@ public class CreateDBInstanceRequest extends TeaModel {
     public Boolean deletionProtection;
 
     /**
-     * <p>Specifies whether to perform a precheck on the instance creation operation. Valid values:</p>
+     * <p>Specifies whether to perform a precheck before the instance is created. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: performs a precheck but does not create the instance. The check items include request parameters, request format, business limits, and inventory.</li>
-     * <li><strong>false</strong>: sends a normal request and creates the instance directly after the check passes. This is the default value.</li>
+     * <li><strong>true</strong>: performs a precheck but does not create the instance. The system checks the request parameters, request format, service limits, and inventory.</li>
+     * <li><strong>false</strong>: sends a normal request and creates the instance after the request passes the precheck. This is the default value.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -419,16 +417,26 @@ public class CreateDBInstanceRequest extends TeaModel {
     @NameInMap("DryRun")
     public Boolean dryRun;
 
+    /**
+     * <p>Specifies whether to enable the Lakehouse feature. Valid values:</p>
+     * <ul>
+     * <li><strong>true</strong></li>
+     * <li><strong>false</strong></li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>false</p>
+     */
     @NameInMap("EnableLakehouse")
     public Boolean enableLakehouse;
 
     /**
      * <p>The ID of the key used for cloud disk encryption in the same region. If you specify this parameter, cloud disk encryption is enabled and cannot be disabled. You must also specify <strong>RoleARN</strong>.</p>
-     * <p>You can view the key ID in the Key Management Service (KMS) console or create a new key. For more information, see <a href="https://help.aliyun.com/document_detail/181610.html">Create a CMK</a>.</p>
+     * <p>You can view the key ID or create a new key in the Key Management Service (KMS) console. For more information, see <a href="https://help.aliyun.com/document_detail/181610.html">Create a key</a>.</p>
      * <blockquote>
      * <ul>
      * <li>For ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and ApsaraDB RDS for SQL Server, you do not need to specify this parameter. You only need to specify <strong>RoleARN</strong> to use the service key to create an instance with cloud disk encryption enabled.</li>
-     * <li>You can use RAM authorization to require RAM users to enable cloud disk encryption when they create instances. If cloud disk encryption is not enabled, the instances cannot be created. The following RAM policy configuration is used:
+     * <li>If RAM authorization requires RAM users to enable cloud disk encryption when they create instances, the instances cannot be created if cloud disk encryption is not enabled. Configure the following RAM policy for the RAM user:
      * <code>{&quot;Version&quot;:&quot;1&quot;,&quot;Statement&quot;:[{&quot;Effect&quot;:&quot;Deny&quot;,&quot;Action&quot;:&quot;rds:CreateDBInstance&quot;,&quot;Resource&quot;:&quot;*&quot;,&quot;Condition&quot;:{&quot;StringEquals&quot;:{&quot;rds:DiskEncryptionRequired&quot;:&quot;false&quot;}}}]}</code>
      * Warning: This configuration also affects the CreateOrder operation for creating instances in the console.</li>
      * </ul>
@@ -461,7 +469,7 @@ public class CreateDBInstanceRequest extends TeaModel {
      * <ul>
      * <li>Regular instances<ul>
      * <li>MySQL: <strong>5.5</strong>, <strong>5.6</strong>, <strong>5.7</strong>, <strong>8.0</strong>, and <strong>8.4</strong></li>
-     * <li>SQL Server: <strong>08r2_ent_ha</strong> (cloud disk edition, discontinued), <strong>2008r2</strong> (high-performance local SSD edition, discontinued), <strong>2012</strong> (Enterprise Edition Basic), <strong>2012_ent_ha</strong>, <strong>2012_std_ha</strong>, <strong>2012_web</strong>, <strong>2014_ent_ha</strong>, <strong>2014_std_ha</strong>, <strong>2016_ent_ha</strong>, <strong>2016_std_ha</strong>, <strong>2016_web</strong>, <strong>2017_ent</strong>, <strong>2017_std_ha</strong>, <strong>2017_web</strong>, <strong>2019_ent</strong>, <strong>2019_std_ha</strong>, <strong>2019_web</strong>, <strong>2022_ent</strong>, <strong>2022_std_ha</strong>, <strong>2022_web</strong>, <strong>2025_ent</strong>, and <strong>2025_std</strong></li>
+     * <li>SQL Server: <strong>08r2_ent_ha</strong> (cloud disk edition, discontinued), <strong>2008r2</strong> (Premium Local SSD, discontinued), <strong>2012</strong> (Single-node Enterprise Edition), <strong>2012_ent_ha</strong>, <strong>2012_std_ha</strong>, <strong>2012_web</strong>, <strong>2014_ent_ha</strong>, <strong>2014_std_ha</strong>, <strong>2016_ent_ha</strong>, <strong>2016_std_ha</strong>, <strong>2016_web</strong>, <strong>2017_ent</strong>, <strong>2017_std_ha</strong>, <strong>2017_web</strong>, <strong>2019_ent</strong>, <strong>2019_std_ha</strong>, <strong>2019_web</strong>, <strong>2022_ent</strong>, <strong>2022_std_ha</strong>, <strong>2022_web</strong>, <strong>2025_ent</strong>, and <strong>2025_std</strong></li>
      * <li>PostgreSQL: <strong>10.0</strong>, <strong>11.0</strong>, <strong>12.0</strong>, <strong>13.0</strong>, <strong>14.0</strong>, <strong>15.0</strong>, <strong>16.0</strong>, <strong>17.0</strong>, and <strong>18.0</strong></li>
      * <li>MariaDB: <strong>10.3</strong> and <strong>10.6</strong></li>
      * </ul>
@@ -476,9 +484,9 @@ public class CreateDBInstanceRequest extends TeaModel {
      * <blockquote>
      * <ul>
      * <li>MariaDB does not support Serverless instances.</li>
-     * <li>For SQL Server instances, _ent indicates the Cluster Edition, _ent_ha indicates the Enterprise Edition, _std_ha indicates the Standard Edition, and _web indicates the Web Edition.</li>
+     * <li>For SQL Server instances, <code>_ent</code> indicates the Enterprise Edition Cluster, <code>_ent_ha</code> indicates the Enterprise Edition, <code>_std_ha</code> indicates the Standard Edition, and <code>_web</code> indicates the Web Edition.</li>
      * <li>SQL Server 2014 instances are not available on the international site.</li>
-     * <li>Babelfish for ApsaraDB RDS for PostgreSQL instances only support major version 15.0.</li>
+     * <li>Babelfish for ApsaraDB RDS for PostgreSQL instances support only major version 15.0.</li>
      * </ul>
      * </blockquote>
      * <p>This parameter is required.</p>
@@ -490,10 +498,10 @@ public class CreateDBInstanceRequest extends TeaModel {
     public String engineVersion;
 
     /**
-     * <p>Specifies whether to enable <a href="https://help.aliyun.com/document_detail/2856526.html">native replication for ApsaraDB RDS for MySQL</a>. Valid values:</p>
+     * <p>Specifies whether to enable or disable <a href="https://help.aliyun.com/document_detail/2856526.html">native replication for ApsaraDB RDS for MySQL</a>. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: enables the feature.</li>
-     * <li><strong>false</strong>: disables the feature.</li>
+     * <li><strong>true</strong>: Enabled.</li>
+     * <li><strong>false</strong>: Disabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -510,9 +518,9 @@ public class CreateDBInstanceRequest extends TeaModel {
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>ApsaraDB RDS for MySQL cloud disk instances only support VPCs. You must set this parameter to <strong>VPC</strong>.</li>
-     * <li>ApsaraDB RDS for PostgreSQL and ApsaraDB RDS for MariaDB instances only support VPCs. You must set this parameter to <strong>VPC</strong>.</li>
-     * <li>ApsaraDB RDS for SQL Server Basic Edition and Web Edition instances support both the classic network and VPCs. Other instances only support VPCs. You must set this parameter to <strong>VPC</strong>.</li>
+     * <li>ApsaraDB RDS for MySQL cloud disk instances support only VPCs. You must set this parameter to <strong>VPC</strong>.</li>
+     * <li>ApsaraDB RDS for PostgreSQL and ApsaraDB RDS for MariaDB instances support only VPCs. You must set this parameter to <strong>VPC</strong>.</li>
+     * <li>ApsaraDB RDS for SQL Server Basic Edition and Web Edition instances support both the classic network and VPCs. Other instances support only VPCs. You must set this parameter to <strong>VPC</strong>.</li>
      * </ul>
      * </blockquote>
      * 
@@ -525,8 +533,8 @@ public class CreateDBInstanceRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable the <a href="https://help.aliyun.com/document_detail/2527067.html">Buffer Pool Extension (BPE)</a> feature for premium performance cloud disks. Valid values:</p>
      * <ul>
-     * <li><strong>1</strong>: enables the feature.</li>
-     * <li><strong>0</strong>: disables the feature.</li>
+     * <li><strong>1</strong></li>
+     * <li><strong>0</strong></li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -538,8 +546,8 @@ public class CreateDBInstanceRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable the <a href="https://help.aliyun.com/document_detail/2858761.html">16KB atomic write</a> feature. Valid values:</p>
      * <ul>
-     * <li><strong>optimized</strong>: enables the feature.</li>
-     * <li><strong>none</strong>: disables the feature. This is the default value.</li>
+     * <li><strong>optimized</strong></li>
+     * <li><strong>none</strong>. This is the default value.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -553,7 +561,7 @@ public class CreateDBInstanceRequest extends TeaModel {
      * <ul>
      * <li><strong>Postpaid</strong>: pay-as-you-go.</li>
      * <li><strong>Prepaid</strong>: subscription.</li>
-     * <li><strong>Serverless</strong>: Serverless billing method. MariaDB instances are not supported. For more information, see <a href="https://help.aliyun.com/document_detail/411291.html">Overview of ApsaraDB RDS for MySQL Serverless instances</a>, <a href="https://help.aliyun.com/document_detail/604344.html">Overview of ApsaraDB RDS for SQL Server Serverless instances</a>, and <a href="https://help.aliyun.com/document_detail/607742.html">Overview of ApsaraDB RDS for PostgreSQL Serverless instances</a>.<blockquote>
+     * <li><strong>Serverless</strong>: serverless billing method. MariaDB instances are not supported. For more information, see <a href="https://help.aliyun.com/document_detail/411291.html">Overview of ApsaraDB RDS for MySQL Serverless instances</a>, <a href="https://help.aliyun.com/document_detail/604344.html">Overview of ApsaraDB RDS for SQL Server Serverless instances</a>, and <a href="https://help.aliyun.com/document_detail/607742.html">Overview of ApsaraDB RDS for PostgreSQL Serverless instances</a>.<blockquote>
      * <p>The system automatically generates an order and completes the payment. You do not need to manually confirm the payment.</p>
      * </blockquote>
      * </li>
@@ -567,13 +575,13 @@ public class CreateDBInstanceRequest extends TeaModel {
     public String payType;
 
     /**
-     * <p>The subscription period unit of the subscription instance. Valid values:</p>
+     * <p>The subscription period of the subscription instance. Valid values:</p>
      * <ul>
-     * <li><strong>Year</strong>: year.</li>
-     * <li><strong>Month</strong>: month.</li>
+     * <li><strong>Year</strong>: yearly subscription.</li>
+     * <li><strong>Month</strong>: monthly subscription.</li>
      * </ul>
      * <blockquote>
-     * <p>This parameter is required when <strong>PayType</strong> is set to <strong>Prepaid</strong>.</p>
+     * <p>This parameter is required if <strong>PayType</strong> is set to <strong>Prepaid</strong>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -583,7 +591,7 @@ public class CreateDBInstanceRequest extends TeaModel {
     public String period;
 
     /**
-     * <p>The port used to initialize the instance upon creation. Valid values:</p>
+     * <p>The port that is used to connect to the instance. You can initialize the port when you create the instance. Valid values:</p>
      * <ul>
      * <li>MySQL: 1000 to 65534</li>
      * <li>PostgreSQL, SQL Server, and MariaDB: 1000 to 5999</li>
@@ -636,7 +644,7 @@ public class CreateDBInstanceRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The global resource descriptor (ARN) of the RAM role that is used for the authorization of the ApsaraDB RDS service account to access KMS. You can call the CheckCloudResourceAuthorized operation to query the resource descriptor.</p>
+     * <p>The global resource descriptor (ARN) for the authorization of the ApsaraDB RDS service account by the Alibaba Cloud account to access KMS. You can call the CheckCloudResourceAuthorized operation to query the ARN descriptor.</p>
      * <blockquote>
      * <p>Notice: You must specify <strong>RoleARN</strong> when you enable cloud disk encryption.</p>
      * </blockquote>
@@ -650,8 +658,8 @@ public class CreateDBInstanceRequest extends TeaModel {
     /**
      * <p>The <a href="https://help.aliyun.com/document_detail/43185.html">IP address whitelist</a> of the instance. Separate multiple IP addresses or CIDR blocks with commas (,). Duplicate IP addresses or CIDR blocks are not allowed. You can add up to 1,000 IP addresses or CIDR blocks to the whitelist of a single instance. The following formats are supported:</p>
      * <ul>
-     * <li>IP addresses, such as 10.10.XX.XX.</li>
-     * <li>CIDR blocks, such as 10.10.XX.XX/24. The number 24 indicates the length of the prefix in the CIDR block, and the prefix length ranges from 1 to 32.</li>
+     * <li>IP address format. Example: 10.10.XX.XX.</li>
+     * <li>CIDR format. Example: 10.10.XX.XX/24. In this example, 24 indicates the length of the prefix in the CIDR block, and the valid values of the prefix length range from 1 to 32.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -662,7 +670,7 @@ public class CreateDBInstanceRequest extends TeaModel {
     public String securityIPList;
 
     /**
-     * <p>The settings for the Serverless instance. This parameter is required when you create a Serverless instance.</p>
+     * <p>The settings of the Serverless instance. This parameter is required when you create a Serverless instance.</p>
      * <blockquote>
      * <p>MariaDB does not support Serverless instances.</p>
      * </blockquote>
@@ -671,13 +679,13 @@ public class CreateDBInstanceRequest extends TeaModel {
     public CreateDBInstanceRequestServerlessConfig serverlessConfig;
 
     /**
-     * <p>Specifies whether to enable automatic storage expansion. This parameter is supported only for MySQL and PostgreSQL. Valid values:</p>
+     * <p>Specifies whether to enable automatic storage expansion. This feature is supported only by MySQL and PostgreSQL. Valid values:</p>
      * <ul>
-     * <li><strong>Enable</strong>: enables automatic storage expansion.</li>
-     * <li><strong>Disable</strong>: disables automatic storage expansion. This is the default value.</li>
+     * <li><strong>Enable</strong></li>
+     * <li><strong>Disable</strong>. This is the default value.</li>
      * </ul>
      * <blockquote>
-     * <p>You can also call the ModifyDasInstanceConfig operation to adjust this setting after the instance is created. For more information, see <a href="https://help.aliyun.com/document_detail/173826.html">Configure automatic storage expansion</a>.</p>
+     * <p>You can also call the ModifyDasInstanceConfig operation to adjust this setting after the instance is created. For more information, see <a href="https://help.aliyun.com/document_detail/173826.html">Enable automatic storage expansion</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -687,7 +695,7 @@ public class CreateDBInstanceRequest extends TeaModel {
     public String storageAutoScale;
 
     /**
-     * <p>The threshold percentage that triggers automatic storage expansion. Valid values:</p>
+     * <p>The threshold that triggers automatic storage expansion. Unit: %. Valid values:</p>
      * <ul>
      * <li><strong>10</strong></li>
      * <li><strong>20</strong></li>
@@ -696,7 +704,7 @@ public class CreateDBInstanceRequest extends TeaModel {
      * <li><strong>50</strong></li>
      * </ul>
      * <blockquote>
-     * <p>This parameter is required when <strong>StorageAutoScale</strong> is set to <strong>Enable</strong>.</p>
+     * <p>This parameter is required if <strong>StorageAutoScale</strong> is set to <strong>Enable</strong>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -706,11 +714,11 @@ public class CreateDBInstanceRequest extends TeaModel {
     public Integer storageThreshold;
 
     /**
-     * <p>The upper limit of the total storage capacity for automatic storage expansion. Automatic storage expansion does not cause the total storage capacity of the instance to exceed this value. Unit: GB.</p>
+     * <p>The upper limit of the total storage capacity for automatic storage expansion. Automatic expansion does not cause the total storage capacity of the instance to exceed this value. Unit: GB.</p>
      * <blockquote>
      * <ul>
      * <li>The value must be greater than or equal to 0.</li>
-     * <li>This parameter is required when <strong>StorageAutoScale</strong> is set to <strong>Enable</strong>.</li>
+     * <li>This parameter is required if <strong>StorageAutoScale</strong> is set to <strong>Enable</strong>.</li>
      * </ul>
      * </blockquote>
      * 
@@ -721,7 +729,7 @@ public class CreateDBInstanceRequest extends TeaModel {
     public Integer storageUpperBound;
 
     /**
-     * <p>Deprecated. You do not need to specify this parameter.</p>
+     * <p><strong>[Deprecated]</strong> This parameter is deprecated. You do not need to configure it.</p>
      * 
      * <strong>example:</strong>
      * <p>gbk</p>
@@ -737,10 +745,10 @@ public class CreateDBInstanceRequest extends TeaModel {
 
     /**
      * <p>The ID of the host on which the logger instance is created in the dedicated cluster.</p>
-     * <p>This parameter is required when you create an RDS Enterprise Edition instance in a dedicated cluster. If you do not specify this parameter, the system allocates a host by default.</p>
+     * <p>This parameter is required when you create an RDS Enterprise Edition instance in a dedicated cluster. If you do not specify this parameter, the system automatically allocates a host.</p>
      * <ul>
-     * <li>You can invoke the DescribeDedicatedHosts operation to query the host information in the dedicated cluster.</li>
-     * <li>If you do not have a host, you can invoke the CreateDedicatedHost operation to add one.</li>
+     * <li>You can call the DescribeDedicatedHosts operation to query the hosts in the dedicated cluster.</li>
+     * <li>If you do not have a host, you can call the CreateDedicatedHost operation to add one.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -753,8 +761,8 @@ public class CreateDBInstanceRequest extends TeaModel {
      * <p>The ID of the host on which the primary instance is created in the dedicated cluster.</p>
      * <p>This parameter is required when you create an instance in a dedicated cluster. If you do not specify this parameter, the system automatically assigns a host.</p>
      * <ul>
-     * <li>You can call the DescribeDedicatedHosts operation to query the host information in the dedicated cluster.</li>
-     * <li>If you do not have a host, you can call the CreateDedicatedHost operation to add one.</li>
+     * <li>You can call the DescribeDedicatedHosts operation to query the hosts in the dedicated cluster.</li>
+     * <li>If no host is available, you can call the CreateDedicatedHost operation to add one.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -764,11 +772,11 @@ public class CreateDBInstanceRequest extends TeaModel {
     public String targetDedicatedHostIdForMaster;
 
     /**
-     * <p>The ID of the host on which the secondary instance is created in the dedicated cluster.</p>
-     * <p>This parameter is required when you create a high availability series or RDS Enterprise Edition instance in a dedicated cluster. If you do not specify this parameter, the system allocates a host by default.</p>
+     * <p>The ID of the host for the secondary instance in a dedicated cluster.</p>
+     * <p>This parameter is required when you create an ApsaraDB RDS High-availability Edition or RDS Enterprise Edition instance in a dedicated cluster. If you do not specify this parameter, the system automatically assigns a host.</p>
      * <ul>
-     * <li>You can invoke the DescribeDedicatedHosts operation to query the host information in the dedicated cluster.</li>
-     * <li>If you do not have a host, you can invoke the CreateDedicatedHost operation to add one.</li>
+     * <li>You can call the DescribeDedicatedHosts operation to query host information in an ApsaraDB RDS dedicated cluster.</li>
+     * <li>If you do not have a host, you can call the CreateDedicatedHost operation to add one.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -778,26 +786,26 @@ public class CreateDBInstanceRequest extends TeaModel {
     public String targetDedicatedHostIdForSlave;
 
     /**
-     * <p>The minor engine version of the instance. This parameter is required only when you create a MySQL or PostgreSQL instance.
+     * <p>Specifies the minor engine version of the RDS instance to create. This parameter is required only when creating a MySQL or PostgreSQL instance.
      * Format:</p>
      * <ul>
-     * <li><p>MySQL: <Instance version>_<Numeric version number>. Examples: rds_20200229, xcluster_20200229, and xcluster80_20200229. Description:</p>
+     * <li><p>MySQL: <code>&lt;instance edition&gt;_&lt;numeric version number&gt;</code>. Examples: <code>rds_20200229</code>, <code>xcluster_20200229</code>, or <code>xcluster80_20200229</code>. Description:</p>
      * <ul>
-     * <li>rds: high availability series or Basic Edition.</li>
+     * <li>rds: High-availability Edition or Basic Edition.</li>
      * <li>xcluster: MySQL 5.7 RDS Enterprise Edition.</li>
      * <li>xcluster80: MySQL 8.0 RDS Enterprise Edition.</li>
      * </ul>
      * <blockquote>
-     * <p>You can invoke the DescribeDBMiniEngineVersions operation to query the numeric version number. For more information about the differences between versions, see <a href="https://help.aliyun.com/document_detail/96060.html">AliSQL release notes</a>.</p>
+     * <p>You can query the numeric version number by calling the DescribeDBMiniEngineVersions operation. For differences between versions, see <a href="https://help.aliyun.com/document_detail/96060.html">AliSQL minor engine version release notes</a>.</p>
      * </blockquote>
      * </li>
-     * <li><p>PostgreSQL: rds_postgres_<Major version>00_<Minor version number>. Example: rds_postgres_1400_20220830. Description:</p>
+     * <li><p>PostgreSQL: <code>rds_postgres_&lt;major version&gt;00_&lt;minor version number&gt;</code>. Example: <code>rds_postgres_1400_20220830</code>. Description:</p>
      * <ul>
      * <li>1400: The major version of PostgreSQL is 14.</li>
-     * <li>20220830: The minor kernel version of AliPG. You can invoke the DescribeDBMiniEngineVersions operation to query the minor kernel version. For more information about the differences between versions, see <a href="https://help.aliyun.com/document_detail/126002.html">PostgreSQL release notes</a>.</li>
+     * <li>20220830: The minor engine version of AliPG. You can query it by calling the DescribeDBMiniEngineVersions operation. For differences between versions, see <a href="https://help.aliyun.com/document_detail/126002.html">PostgreSQL minor engine version release notes</a>.</li>
      * </ul>
      * <blockquote>
-     * <p>If Babelfish is enabled in <strong>BabelfishConfig</strong>, the minor engine version format for an ApsaraDB RDS for PostgreSQL instance is rds_postgres_<Major version>00_<AliPG minor engine version>_babelfish.</p>
+     * <p>If Babelfish is enabled in <strong>BabelfishConfig</strong>, the minor engine version format for the ApsaraDB RDS for PostgreSQL instance is <code>rds_postgres_&lt;major version&gt;00_&lt;AliPG minor engine version&gt;_babelfish</code>.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -811,11 +819,11 @@ public class CreateDBInstanceRequest extends TeaModel {
     /**
      * <p>The subscription duration. Valid values:</p>
      * <ul>
-     * <li>If <strong>Period</strong> is set to <strong>Year</strong>, valid values for <strong>UsedTime</strong> are <strong>1</strong> to <strong>5</strong>.</li>
-     * <li>If <strong>Period</strong> is set to <strong>Month</strong>, valid values for <strong>UsedTime</strong> are <strong>1</strong> to <strong>11</strong>.</li>
+     * <li>If <strong>Period</strong> is set to <strong>Year</strong>, the valid values of <strong>UsedTime</strong> are <strong>1</strong> to <strong>5</strong>.</li>
+     * <li>If <strong>Period</strong> is set to <strong>Month</strong>, the valid values of <strong>UsedTime</strong> are <strong>1</strong> to <strong>11</strong>.</li>
      * </ul>
      * <blockquote>
-     * <p>This parameter is required when <strong>PayType</strong> is set to <strong>Prepaid</strong>.</p>
+     * <p>This parameter is required if <strong>PayType</strong> is set to <strong>Prepaid</strong>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -855,10 +863,10 @@ public class CreateDBInstanceRequest extends TeaModel {
     /**
      * <p>The vSwitch ID.</p>
      * <ul>
-     * <li><strong>Zone mapping</strong>: The zone of the vSwitch specified by VSwitchId must match the zone of the primary node (ZoneId) and the zone of the secondary node (ZoneIdSlave1). If you specify two vSwitch IDs, their sequence must match the sequence of ZoneId and ZoneIdSlave1.</li>
+     * <li><strong>Zone mapping</strong>: The zone of the vSwitch specified by VSwitchId must correspond to the zone of the primary node (ZoneId) and the zone of the secondary node (ZoneIdSlave1). If you specify two vSwitch IDs, their order must match the order of ZoneId and ZoneIdSlave1.</li>
      * <li><strong>Network type limit</strong>: <strong>InstanceNetworkType</strong> must be set to <strong>VPC</strong>.</li>
-     * <li><strong>Multiple vSwitches</strong>: If you specify <strong>ZoneIdSlave1</strong> and the value is not <strong>Auto</strong>, you must specify two vSwitch IDs and separate them with commas (,).</li>
-     * <li><strong>Character limit</strong>: VSwitchId cannot contain special characters such as spaces, exclamation marks (!), number signs (#), currency symbols (¥), ampersands (&amp;), and percent signs (%).</li>
+     * <li><strong>Multiple vSwitches</strong>: If you specify <strong>ZoneIdSlave1</strong> and the value is not <strong>Auto</strong>, you must specify two vSwitch IDs and separate them with a comma (,).</li>
+     * <li><strong>Character limits</strong>: VSwitchId cannot contain special characters such as spaces, <code>!</code>, <code>#</code>, <code>￥</code>, <code>&amp;</code>, and <code>%</code>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -868,8 +876,8 @@ public class CreateDBInstanceRequest extends TeaModel {
     public String vSwitchId;
 
     /**
-     * <p>The whitelist template list.
-     * To configure multiple IP addresses, separate the IP addresses or CIDR blocks with commas (,). Do not add spaces before or after the commas. Example: 192.168.0.1,172.16.213.9.</p>
+     * <p>The whitelist.
+     * When you need to configure multiple IP addresses, separate the IP addresses or CIDR blocks with commas (,). Do not add spaces before or after the commas. Example: <code>192.168.0.1,172.16.213.9</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>192.168.0.1,172.16.213.9</p>
@@ -881,9 +889,9 @@ public class CreateDBInstanceRequest extends TeaModel {
      * <p>The zone ID of the primary node.</p>
      * <ul>
      * <li>If you specify a VPC and a vSwitch, you must set this parameter to the zone ID of the vSwitch. Otherwise, the instance cannot be created.</li>
-     * <li>For a high availability series instance, you must also specify <strong>ZoneIdSlave1</strong> to determine whether the instance uses a single-zone deployment or a multi-zone deployment.</li>
+     * <li>For a High Availability series instance, you must also specify <strong>ZoneIdSlave1</strong> to determine whether the instance uses a single-zone deployment or a multi-zone deployment.</li>
      * <li>For an RDS Enterprise Edition instance, you must also specify <strong>ZoneIdSlave1</strong> and <strong>ZoneIdSlave2</strong> to determine whether the instance uses a single-zone deployment or a multi-zone deployment.</li>
-     * <li>For a Cluster Edition instance, you must also specify <strong>ZoneIdSlave1</strong> for a two-node instance, and <strong>ZoneIdSlave1</strong> and <strong>ZoneIdSlave2</strong> for a three-node instance.</li>
+     * <li>For an ApsaraDB RDS Cluster Edition instance, you must also specify <strong>ZoneIdSlave1</strong> for a two-node instance, and <strong>ZoneIdSlave1</strong> and <strong>ZoneIdSlave2</strong> for a three-node instance.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -895,9 +903,9 @@ public class CreateDBInstanceRequest extends TeaModel {
     /**
      * <p>The zone ID of the secondary node.</p>
      * <ul>
-     * <li>If you set this parameter to <strong>Auto</strong>, the instance uses a multi-zone deployment, and the system automatically selects an active zone for the secondary node.</li>
+     * <li>If you set this parameter to <strong>Auto</strong>, the instance uses a multi-zone deployment and the system automatically selects a zone for the secondary node.</li>
      * <li>If you set this parameter to the same value as <strong>ZoneId</strong>, the instance uses a single-zone deployment.</li>
-     * <li>If you set this parameter to a value different from <strong>ZoneId</strong>, the instance uses a multi-zone deployment.</li>
+     * <li>If you set this parameter to a different value from <strong>ZoneId</strong>, the instance uses a multi-zone deployment.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -907,7 +915,7 @@ public class CreateDBInstanceRequest extends TeaModel {
     public String zoneIdSlave1;
 
     /**
-     * <p>The zone ID of the second secondary node. ApsaraDB RDS for MySQL Cluster Edition instances support the creation of one or two secondary nodes when you create the instance. If you need to create two secondary nodes, you can use this parameter to specify the zone of the second secondary node.</p>
+     * <p>The zone ID of the second secondary node. ApsaraDB RDS for MySQL Cluster Edition instances support the creation of one or two secondary nodes when you create an instance. If you want to create two secondary nodes, you can use this parameter to specify the zone of the second secondary node.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou-d</p>
@@ -1436,8 +1444,8 @@ public class CreateDBInstanceRequest extends TeaModel {
         /**
          * <p>Specifies whether to enable the smart pause and start feature for the Serverless instance. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: enables the feature.</li>
-         * <li><strong>false</strong>: disables the feature. This is the default value.</li>
+         * <li><strong>true</strong></li>
+         * <li><strong>false</strong>. This is the default value.</li>
          * </ul>
          * <blockquote>
          * <p>This parameter is required only for MySQL and PostgreSQL Serverless instances. If no connections are established within 10 minutes, the instance enters the paused state. When a connection is established, the instance automatically resumes.</p>
@@ -1450,14 +1458,14 @@ public class CreateDBInstanceRequest extends TeaModel {
         public Boolean autoPause;
 
         /**
-         * <p>The maximum number of RDS capacity units (RCUs) for automatic scaling of the instance. Valid values:</p>
+         * <p>The maximum number of RDS Capacity Units (RCUs) for automatic scaling. Valid values:</p>
          * <ul>
          * <li>MySQL: <strong>1</strong> to <strong>32</strong></li>
          * <li>SQL Server: <strong>2</strong> to <strong>16</strong></li>
          * <li>PostgreSQL: <strong>1</strong> to <strong>14</strong></li>
          * </ul>
          * <blockquote>
-         * <p>The value of this parameter must be greater than or equal to <strong>MinCapacity</strong>, and only integers are supported.</p>
+         * <p>The value of this parameter must be greater than or equal to the value of <strong>MinCapacity</strong>. Only <strong>integers</strong> are supported.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1467,14 +1475,14 @@ public class CreateDBInstanceRequest extends TeaModel {
         public Double maxCapacity;
 
         /**
-         * <p>The minimum number of RCUs for automatic scaling of the instance. Valid values:</p>
+         * <p>The minimum number of RCUs for automatic scaling. Valid values:</p>
          * <ul>
          * <li>MySQL: <strong>0.5</strong> to <strong>32</strong></li>
          * <li>SQL Server: <strong>2</strong> to <strong>16</strong> (only integers are supported)</li>
          * <li>PostgreSQL: <strong>0.5</strong> to <strong>14</strong></li>
          * </ul>
          * <blockquote>
-         * <p>The value of this parameter must be less than or equal to <strong>MaxCapacity</strong>.</p>
+         * <p>The value of this parameter must be less than or equal to the value of <strong>MaxCapacity</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1486,13 +1494,13 @@ public class CreateDBInstanceRequest extends TeaModel {
         /**
          * <p>Specifies whether to enable forced elastic scaling for the Serverless instance. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: enables the feature.</li>
-         * <li><strong>false</strong>: disables the feature. This is the default value.</li>
+         * <li><strong>true</strong></li>
+         * <li><strong>false</strong>. This is the default value.</li>
          * </ul>
          * <blockquote>
          * <ul>
-         * <li>This parameter is required only for MySQL and PostgreSQL Serverless instances. After you enable this feature, the instance may be unavailable for 30 to 120 seconds during forced scaling. Use this feature with caution based on your actual situation.</li>
-         * <li>Elastic scaling of instance RCUs usually takes effect immediately. However, in some special cases, such as when a large transaction is being executed, the scaling cannot be completed immediately. In this case, you can enable this parameter to perform forced scaling.</li>
+         * <li>This parameter is required only for MySQL and PostgreSQL Serverless instances. After you enable this feature, the instance may be unavailable for 30 to 120 seconds during forced scaling. Use this feature with caution based on your business requirements.</li>
+         * <li>Elastic scaling of RCUs usually takes effect immediately. However, in some special cases, such as when a large transaction is being executed, the scaling cannot be completed immediately. In this case, you can enable this parameter to force the scaling.</li>
          * </ul>
          * </blockquote>
          * 
@@ -1543,11 +1551,11 @@ public class CreateDBInstanceRequest extends TeaModel {
 
     public static class CreateDBInstanceRequestTag extends TeaModel {
         /**
-         * <p>The tag key. Specify this parameter to bind a tag to the instance.</p>
+         * <p>The tag key. You can specify this parameter to add a tag to the instance.</p>
          * <ul>
-         * <li>If the specified tag key already exists, the tag key is directly bound to the instance. You can call the ListTagResources operation to query existing tags.</li>
-         * <li>If the specified tag key does not exist, the tag key is created and then bound to the instance.</li>
-         * <li>Empty strings are not allowed.</li>
+         * <li>If the specified tag key already exists, the tag key is directly added to the instance. You can call the ListTagResources operation to query existing tags.</li>
+         * <li>If the specified tag key does not exist, the system creates the tag key and adds it to the instance.</li>
+         * <li>The tag key cannot be an empty string.</li>
          * <li>This parameter must be used together with <strong>Tag.Value</strong>.</li>
          * </ul>
          * 
@@ -1558,10 +1566,10 @@ public class CreateDBInstanceRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value corresponding to the tag key. Specify this parameter to bind a tag to the instance.</p>
+         * <p>The tag value that corresponds to the tag key. You can specify this parameter to add a tag to the instance.</p>
          * <ul>
-         * <li>If the specified tag value exists for the corresponding tag key, the tag value is directly bound to the instance. You can call the ListTagResources operation to query existing tags.</li>
-         * <li>If the specified tag value does not exist for the corresponding tag key, the tag value is created and then bound to the instance.</li>
+         * <li>If the specified tag value exists for the corresponding tag key, the tag value is directly added to the instance. You can call the ListTagResources operation to query existing tags.</li>
+         * <li>If the specified tag value does not exist for the corresponding tag key, the system creates the tag value and adds it to the instance.</li>
          * <li>This parameter must be used together with <strong>Tag.Key</strong>.</li>
          * </ul>
          * 

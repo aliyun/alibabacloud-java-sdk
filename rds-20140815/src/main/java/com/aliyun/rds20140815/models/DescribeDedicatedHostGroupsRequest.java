@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDedicatedHostGroupsRequest extends TeaModel {
     /**
-     * <p>The ID of the dedicated cluster.</p>
+     * <p>The dedicated cluster ID.</p>
      * 
      * <strong>example:</strong>
      * <p>dhg-7a9xxxxxxxx</p>
@@ -16,9 +16,9 @@ public class DescribeDedicatedHostGroupsRequest extends TeaModel {
     /**
      * <p>The host image used to query dedicated clusters. Valid values:</p>
      * <ul>
-     * <li><strong>WindowsWithMssqlStdLicense</strong>: Windows (with SQL Server Standard Edition license).</li>
-     * <li><strong>WindowsWithMssqlEntLisence</strong>: Windows (with SQL Server Enterprise Edition license).</li>
-     * <li><strong>WindowsWithMssqlWebLisence</strong>: Windows (with SQL Server Web Edition license).</li>
+     * <li><strong>WindowsWithMssqlStdLicense</strong>: Windows (including the SQL Server Standard Edition license).</li>
+     * <li><strong>WindowsWithMssqlEntLisence</strong>: Windows (including the SQL Server Enterprise Edition license).</li>
+     * <li><strong>WindowsWithMssqlWebLisence</strong>: Windows (including the SQL Server Web Edition license).</li>
      * <li><strong>AliLinux</strong>: Linux.</li>
      * </ul>
      * 

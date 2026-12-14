@@ -15,7 +15,7 @@ public class DescribeAuditDataFreshnessRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The ID of the region where the instance resides. The request uses the ApsaraDB RDS endpoint of this region.</p>
+     * <p>The region ID of the instance. The request uses the ApsaraDB RDS endpoint in this region.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

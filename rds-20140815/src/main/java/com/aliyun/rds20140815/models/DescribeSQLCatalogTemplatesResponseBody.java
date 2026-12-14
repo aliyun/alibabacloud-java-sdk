@@ -14,7 +14,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
     public DescribeSQLCatalogTemplatesResponseBodyDataCompleteness dataCompleteness;
 
     /**
-     * <p>The catalog release version for this read operation, which is used to interpret the version and pagination consistency of template facts.</p>
+     * <p>The catalog release version for this read operation, used to interpret the version and pagination consistency of template facts.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -23,7 +23,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
     public Long generation;
 
     /**
-     * <p>The source commit watermark for the template facts in ISO 8601 format. This is not a proof of end-to-end zero data loss from the source to the data lake.</p>
+     * <p>The source commit watermark for template facts in ISO 8601 format. This is not a proof of end-to-end zero data loss from the source to the data lake.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-12-01T00:00:00Z</p>
@@ -32,7 +32,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
     public String latestSourceCompleteThrough;
 
     /**
-     * <p>The source snapshot identifier corresponding to the currently published template facts. This identifier cannot be parsed by the client.</p>
+     * <p>The source snapshot identifier corresponding to the currently published template facts. This cannot be parsed by the client.</p>
      * 
      * <strong>example:</strong>
      * <p>example</p>
@@ -41,7 +41,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
     public String latestSourceSnapshotId;
 
     /**
-     * <p>The opaque cursor for the next page. To retrieve the next page, keep all other parameters identical and replace only this value. An empty value indicates that the read view is fully consumed. If the cursor expires, restart the query from the first page.</p>
+     * <p>The opaque cursor for the next page. When fetching the next page, keep all other parameters identical and only replace this value. An empty value indicates that the read view is fully consumed. If the cursor expires, restart the query from the first page.</p>
      * 
      * <strong>example:</strong>
      * <p>opaque-token-from-previous-response</p>
@@ -68,7 +68,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The statistics mode. ROLLING_7_DAYS represents the catalog fact window, and QUERY_RANGE represents the user-specified time window. Do not mix metrics between modes.</p>
+     * <p>The statistics mode. ROLLING_7_DAYS represents the catalog fact window, and QUERY_RANGE represents the user-specified time window. Metrics from different modes must not be mixed.</p>
      * 
      * <strong>example:</strong>
      * <p>ROLLING_7_DAYS</p>
@@ -77,7 +77,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
     public String statisticsWindow;
 
     /**
-     * <p>The list of SQL template profiles. The list does not return the template text or anomaly evidence.</p>
+     * <p>The SQL template profile list. The list does not return template text or anomaly evidence.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;TemplateId&quot;:&quot;t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;,&quot;TemplateSQLSHA256&quot;:&quot;example&quot;,&quot;TemplateSQLFullBytes&quot;:1,&quot;TemplateSQLStoredBytes&quot;:1,&quot;TemplateSQLTruncated&quot;:false,&quot;SQLType&quot;:&quot;SELECT&quot;,&quot;DatabaseName&quot;:&quot;example_db&quot;,&quot;TableNames&quot;:[&quot;example_table&quot;],&quot;ParameterVersion&quot;:&quot;example&quot;,&quot;ParameterHash&quot;:&quot;example&quot;,&quot;ExecutionCountTotal&quot;:1,&quot;ExecutionCount30Days&quot;:1,&quot;UsageWindowStart&quot;:&quot;2026-12-01T00:00:00Z&quot;,&quot;UsageWindowEnd&quot;:&quot;2026-12-01T00:00:00Z&quot;,&quot;ErrorCount30Days&quot;:1,&quot;ErrorRate30Days&quot;:&quot;example&quot;,&quot;AverageLatencyMicroseconds30Days&quot;:1,&quot;MaximumLatencyMicroseconds30Days&quot;:1,&quot;P95LatencyMicroseconds30Days&quot;:1,&quot;RowsExamined30Days&quot;:1,&quot;AffectedRows30Days&quot;:1,&quot;FirstSeenAt&quot;:&quot;2026-12-01T00:00:00Z&quot;,&quot;LastSeenAt&quot;:&quot;2026-12-01T00:00:00Z&quot;,&quot;AnomalyFlags&quot;:[&quot;example&quot;],&quot;SourceSnapshotId&quot;:&quot;example&quot;,&quot;SourceCompleteThrough&quot;:&quot;2026-12-01T00:00:00Z&quot;,&quot;UpdatedGeneration&quot;:1,&quot;ExecutionCount7Days&quot;:1,&quot;ErrorCount7Days&quot;:1,&quot;ErrorRate7Days&quot;:&quot;0.0100000000&quot;,&quot;LatencySampleCount7Days&quot;:1,&quot;AverageLatencyMicroseconds7Days&quot;:1,&quot;MaximumLatencyMicroseconds7Days&quot;:1,&quot;P95LatencyMicroseconds7Days&quot;:1,&quot;P99LatencyMicroseconds7Days&quot;:1,&quot;RowsExamined7Days&quot;:1,&quot;AffectedRows7Days&quot;:1,&quot;FactsAsOf&quot;:&quot;2026-12-01T00:00:00Z&quot;,&quot;CoverageStart&quot;:&quot;2026-12-01T00:00:00Z&quot;,&quot;CoverageMode&quot;:&quot;coverage-mode-from-response&quot;,&quot;CurrentTop&quot;:true,&quot;ProfileStatus&quot;:&quot;READY&quot;,&quot;ProfileTaskId&quot;:&quot;00000000-0000-0000-0000-000000000001&quot;,&quot;Profile&quot;:{},&quot;ManualProfile&quot;:{},&quot;Tags&quot;:[&quot;example&quot;],&quot;ThrottleRuleReferences&quot;:[{}],&quot;AlertRuleReferences&quot;:[{}],&quot;ProfileVersion&quot;:1,&quot;SQLDigest&quot;:&quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;,&quot;TemplateSQL&quot;:&quot;SELECT id FROM example_table WHERE id = ?&quot;,&quot;CatalogAvailable&quot;:false,&quot;WindowMetrics&quot;:{&quot;ExecutionCount&quot;:1,&quot;ErrorCount&quot;:1,&quot;AverageLatencyMicroseconds&quot;:1,&quot;MaximumLatencyMicroseconds&quot;:1,&quot;RowsExamined&quot;:1},&quot;TableList&quot;:&quot;example_table&quot;}]</p>
@@ -86,7 +86,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
     public java.util.List<DescribeSQLCatalogTemplatesResponseBodyTemplates> templates;
 
     /**
-     * <p>The window trend granularity. Valid values: 1m, 5m, 15m, 1h, 6h, and 1d. If this parameter is omitted, the service selects a granularity that meets the data point budget.</p>
+     * <p>The window trend granularity. Valid values: 1m, 5m, 15m, 1h, 6h, and 1d. If omitted, the service selects a granularity that meets the data point budget.</p>
      * 
      * <strong>example:</strong>
      * <p>1h</p>
@@ -95,7 +95,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
     public String timeBucketInterval;
 
     /**
-     * <p>The trend time buckets for the template. The standard mode uses existing calendar-day facts, and the window mode uses the specified time window. Missing coverage cannot be filled with zeros.</p>
+     * <p>The time buckets for template trends. The standard mode uses existing daily facts, while the window mode uses the specified time window. Missing coverage cannot be filled with zeros.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;TemplateId&quot;:&quot;t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;,&quot;BucketStart&quot;:&quot;2026-12-01T00:00:00Z&quot;,&quot;ExecutionCount&quot;:1}]</p>
@@ -104,7 +104,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
     public java.util.List<DescribeSQLCatalogTemplatesResponseBodyTrendPoints> trendPoints;
 
     /**
-     * <p>The fixed top 5 members selected by total execution count across the full window, independent of ranking metrics.</p>
+     * <p>The top 5 members selected by total execution count across the full window, independent of ranking metrics.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;TemplateId&quot;:&quot;t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;,&quot;TemplateSQLSHA256&quot;:&quot;example&quot;,&quot;TemplateSQLFullBytes&quot;:1,&quot;TemplateSQLStoredBytes&quot;:1,&quot;TemplateSQLTruncated&quot;:false,&quot;SQLType&quot;:&quot;SELECT&quot;,&quot;DatabaseName&quot;:&quot;example_db&quot;,&quot;TableNames&quot;:[&quot;example_table&quot;],&quot;ParameterVersion&quot;:&quot;example&quot;,&quot;ParameterHash&quot;:&quot;example&quot;,&quot;ExecutionCountTotal&quot;:1,&quot;ExecutionCount30Days&quot;:1,&quot;UsageWindowStart&quot;:&quot;2026-12-01T00:00:00Z&quot;,&quot;UsageWindowEnd&quot;:&quot;2026-12-01T00:00:00Z&quot;,&quot;ErrorCount30Days&quot;:1,&quot;ErrorRate30Days&quot;:&quot;example&quot;,&quot;AverageLatencyMicroseconds30Days&quot;:1,&quot;MaximumLatencyMicroseconds30Days&quot;:1,&quot;P95LatencyMicroseconds30Days&quot;:1,&quot;RowsExamined30Days&quot;:1,&quot;AffectedRows30Days&quot;:1,&quot;FirstSeenAt&quot;:&quot;2026-12-01T00:00:00Z&quot;,&quot;LastSeenAt&quot;:&quot;2026-12-01T00:00:00Z&quot;,&quot;AnomalyFlags&quot;:[&quot;example&quot;],&quot;SourceSnapshotId&quot;:&quot;example&quot;,&quot;SourceCompleteThrough&quot;:&quot;2026-12-01T00:00:00Z&quot;,&quot;UpdatedGeneration&quot;:1,&quot;ExecutionCount7Days&quot;:1,&quot;ErrorCount7Days&quot;:1,&quot;ErrorRate7Days&quot;:&quot;0.0100000000&quot;,&quot;LatencySampleCount7Days&quot;:1,&quot;AverageLatencyMicroseconds7Days&quot;:1,&quot;MaximumLatencyMicroseconds7Days&quot;:1,&quot;P95LatencyMicroseconds7Days&quot;:1,&quot;P99LatencyMicroseconds7Days&quot;:1,&quot;RowsExamined7Days&quot;:1,&quot;AffectedRows7Days&quot;:1,&quot;FactsAsOf&quot;:&quot;2026-12-01T00:00:00Z&quot;,&quot;CoverageStart&quot;:&quot;2026-12-01T00:00:00Z&quot;,&quot;CoverageMode&quot;:&quot;coverage-mode-from-response&quot;,&quot;CurrentTop&quot;:true,&quot;ProfileStatus&quot;:&quot;READY&quot;,&quot;ProfileTaskId&quot;:&quot;00000000-0000-0000-0000-000000000001&quot;,&quot;Profile&quot;:{},&quot;ManualProfile&quot;:{},&quot;Tags&quot;:[&quot;example&quot;],&quot;ThrottleRuleReferences&quot;:[{}],&quot;AlertRuleReferences&quot;:[{}],&quot;ProfileVersion&quot;:1,&quot;SQLDigest&quot;:&quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;,&quot;CatalogAvailable&quot;:false,&quot;TemplateSQL&quot;:&quot;SELECT id FROM example_table WHERE id = ?&quot;,&quot;WindowMetrics&quot;:{&quot;ExecutionCount&quot;:1,&quot;ErrorCount&quot;:1,&quot;AverageLatencyMicroseconds&quot;:1,&quot;MaximumLatencyMicroseconds&quot;:1,&quot;RowsExamined&quot;:1}}]</p>
@@ -249,7 +249,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
 
     public static class DescribeSQLCatalogTemplatesResponseBodyDataCompleteness extends TeaModel {
         /**
-         * <p>The data watermark in ISO 8601 format. The entire window cannot be considered complete if this timestamp is earlier than the request end time.</p>
+         * <p>The submitted data watermark in ISO 8601 format. The entire window cannot be considered complete if this time is earlier than the request end time.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-12-01T00:00:00Z</p>
@@ -258,7 +258,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public String completeThrough;
 
         /**
-         * <p>The current data completeness status. Combine this with CompleteThrough to determine the window coverage. The status itself does not prove end-to-end zero data loss.</p>
+         * <p>The current data completeness status. Use this in conjunction with CompleteThrough to determine window coverage. The status itself does not prove end-to-end zero data loss.</p>
          * 
          * <strong>example:</strong>
          * <p>READY</p>
@@ -291,7 +291,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
 
     public static class DescribeSQLCatalogTemplatesResponseBodyTemplatesWindowMetrics extends TeaModel {
         /**
-         * <p>The average execution duration in the specified window in microseconds. This value can be a decimal.</p>
+         * <p>The average execute duration in the specified window in microseconds. This can be a decimal value.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -300,7 +300,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public Double averageLatencyMicroseconds;
 
         /**
-         * <p>The number of failed executions in the specified window.</p>
+         * <p>The number of failed executions within the specified window.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -318,7 +318,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public Long executionCount;
 
         /**
-         * <p>The maximum execution duration in the specified window in microseconds.</p>
+         * <p>The maximum execute duration in the specified window in microseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -420,7 +420,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public java.util.List<String> anomalyFlags;
 
         /**
-         * <p>The reserved 30-day average execution duration field in microseconds. The current implementation may not return this field.</p>
+         * <p>The reserved 30-day average execute duration field in microseconds. The current implementation may not return this field.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -429,7 +429,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public Long averageLatencyMicroseconds30Days;
 
         /**
-         * <p>The average execution duration in the current 7-day window in microseconds. This field can be empty when there are no duration samples.</p>
+         * <p>The average execute duration in the current 7-day window in microseconds. This can be empty when there are no duration samples.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -447,7 +447,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public Boolean catalogAvailable;
 
         /**
-         * <p>The fact coverage mode identifier, which is used to interpret the current data coverage. This does not equate to end-to-end integrity certification.</p>
+         * <p>The fact coverage mode identifier used to interpret the current data coverage. This does not equate to end-to-end integrity certification.</p>
          * 
          * <strong>example:</strong>
          * <p>coverage-mode-from-response</p>
@@ -456,7 +456,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public String coverageMode;
 
         /**
-         * <p>The earliest time actually covered by the current facts. You cannot fill the previously uncovered time with zeros.</p>
+         * <p>The earliest time actually covered by the current facts. Uncovered time prior to this must not be padded with zeros.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-12-01T00:00:00Z</p>
@@ -465,7 +465,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public String coverageStart;
 
         /**
-         * <p>Indicates whether the template belongs to the top set maintained by the current service. This is not a ranking of all templates in the instance.</p>
+         * <p>Indicates whether the template belongs to the top set maintained by the current service. This is not a ranking of all templates across the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -474,7 +474,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public Boolean currentTop;
 
         /**
-         * <p>The primary database name. The request uses equality filtering. If the returned value is empty, you cannot substitute it with another database.</p>
+         * <p>The primary database name. The request uses equality filtering. If the returned value is empty, the client must not substitute it with another database.</p>
          * 
          * <strong>example:</strong>
          * <p>example_db</p>
@@ -510,7 +510,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public String errorRate30Days;
 
         /**
-         * <p>The decimal string ratio of the error count to the execution count. This is not a percentage. Multiply by 100 to display it as a percentage.</p>
+         * <p>The decimal character string ratio of the error count to the execute count. This is not a percentage. Multiply by 100 to display as a percentage.</p>
          * 
          * <strong>example:</strong>
          * <p>0.0100000000</p>
@@ -519,7 +519,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public String errorRate7Days;
 
         /**
-         * <p>The reserved 30-day execution count field. The current standard catalog relies on the 7-day field and does not treat the absence of this field as 0.</p>
+         * <p>The reserved 30-day execute count field. The current standard catalog relies on the 7-day field and does not treat the absence of this field as 0.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -528,7 +528,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public Long executionCount30Days;
 
         /**
-         * <p>The number of SQL executions within the current 7-day fact window. For actual coverage, see UsageWindowStart, UsageWindowEnd, CoverageStart, and FactsAsOf.</p>
+         * <p>The number of SQL executions within the current 7-day fact window. For actual coverage, refer to UsageWindowStart, UsageWindowEnd, CoverageStart, and FactsAsOf.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -537,7 +537,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public Long executionCount7Days;
 
         /**
-         * <p>The reserved cumulative execution count field. The current standard catalog does not guarantee the return of cumulative values.</p>
+         * <p>The reserved cumulative execute count field. The current standard catalog does not guarantee the return of cumulative values.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -573,7 +573,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public String lastSeenAt;
 
         /**
-         * <p>The number of samples used for latency statistics in the current 7-day window. This does not necessarily equal the total number of executions.</p>
+         * <p>The number of samples used for duration statistics in the current 7-day window. This does not necessarily equal the total execute count.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -591,7 +591,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public java.util.Map<String, ?> manualProfile;
 
         /**
-         * <p>The reserved 30-day maximum execution duration field in microseconds. The current implementation may not return this field.</p>
+         * <p>The reserved 30-day maximum execute duration field in microseconds. The current implementation may not return this field.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -600,7 +600,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public Long maximumLatencyMicroseconds30Days;
 
         /**
-         * <p>The maximum execution duration in the current 7-day window in microseconds.</p>
+         * <p>The maximum execute duration in the current 7-day window in microseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -618,7 +618,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public Long p95LatencyMicroseconds30Days;
 
         /**
-         * <p>The reserved 7-day P95 latency field in microseconds. This field is empty when there is no valid percentile and is not replaced by the average or maximum value.</p>
+         * <p>The reserved 7-day P95 latency field in microseconds. This is empty when there is no valid percentile and is not replaced by the average or maximum value.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -627,7 +627,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public Long p95LatencyMicroseconds7Days;
 
         /**
-         * <p>The reserved 7-day P99 latency field in microseconds. This field is empty when there is no valid percentile.</p>
+         * <p>The reserved 7-day P99 latency field in microseconds. This is empty when there is no valid percentile.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -654,7 +654,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public String parameterVersion;
 
         /**
-         * <p>The AI-generated profile object. This field can be empty when no profile is available. The object members have a dynamic structure and must not be treated as verified business or execution plan facts.</p>
+         * <p>The AI-generated profile object. This can be empty when no profile is available. Object members have a dynamic structure and must not be treated as verified business or execution plan facts.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -663,7 +663,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public java.util.Map<String, ?> profile;
 
         /**
-         * <p>The profile status, such as NONE, PENDING, PROCESSING, READY, or FAILED. NONE indicates that no profile is available. READY does not mean that the SQL statement is optimized.</p>
+         * <p>The profile status, such as NONE, PENDING, PROCESSING, READY, or FAILED. NONE indicates that no profile is available. READY does not mean that the SQL has been optimized.</p>
          * 
          * <strong>example:</strong>
          * <p>READY</p>
@@ -672,7 +672,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public String profileStatus;
 
         /**
-         * <p>The identifier of the currently visible profile task. This field may be empty and does not equate to the instance switch task ID.</p>
+         * <p>The identifier of the currently visible profile task. This may be empty and is not equivalent to the instance switch task ID.</p>
          * 
          * <strong>example:</strong>
          * <p>00000000-0000-0000-0000-000000000001</p>
@@ -681,7 +681,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public String profileTaskId;
 
         /**
-         * <p>The current version of the profile and user edits. During modifications, use the recently read version as ExpectedProfileVersion.</p>
+         * <p>The current version of the profile and user edits. When modifying, use the recently read version as ExpectedProfileVersion.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -708,7 +708,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public Long rowsExamined7Days;
 
         /**
-         * <p>The available native SQL digest. This field may be empty. You must not reverse-engineer this value from the TemplateId.</p>
+         * <p>The available native SQL digest. This may be empty and must not be reverse-engineered from the TemplateId.</p>
          * 
          * <strong>example:</strong>
          * <p>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</p>
@@ -717,7 +717,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public String SQLDigest;
 
         /**
-         * <p>The SQL type, such as SELECT. In the standard catalog mode, this is used for equality filtering. The window mode does not accept this filter condition.</p>
+         * <p>The SQL type, such as SELECT. In standard catalog mode, this is used for equality filtering. Window mode does not accept this filter condition.</p>
          * 
          * <strong>example:</strong>
          * <p>SELECT</p>
@@ -744,7 +744,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public String sourceSnapshotId;
 
         /**
-         * <p>The native table name text. The original value from the data lake is retained. Completeness is not guaranteed, and the value is not split by commas.</p>
+         * <p>The native table name text. This retains the original value from the data lake side, does not guarantee completeness, and is not split by commas.</p>
          * 
          * <strong>example:</strong>
          * <p>example_table</p>
@@ -753,7 +753,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public String tableList;
 
         /**
-         * <p>The list of table names referenced by historical SQL statements. This does not prove that the tables currently exist, nor is it a complete list of tables in the instance.</p>
+         * <p>The list of table names referenced by historical SQL statements. This does not prove that the tables currently exist, nor is it a complete list of tables for the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;example_table&quot;]</p>
@@ -762,7 +762,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public java.util.List<String> tableNames;
 
         /**
-         * <p>The list of user tags. This field must be provided during modifications. A maximum of 20 tags are allowed. Each tag must be 1 to 64 UTF-8 bytes after leading and trailing whitespaces are removed. Pass an empty array to clear the tags.</p>
+         * <p>The list of user tags. This must be provided during modifications, with a maximum of 20 tags. Each tag must be 1 to 64 UTF-8 bytes after trimming leading and trailing whitespace. Pass an empty array to clear all tags.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;example&quot;]</p>
@@ -771,7 +771,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public java.util.List<String> tags;
 
         /**
-         * <p>The SQL template identifier, in the format of t2_ followed by 64 lowercase hexadecimal characters. It is obtained from the template list of the current instance.</p>
+         * <p>The SQL template identifier, formatted as t2_ followed by 64 lowercase hexadecimal characters. It is obtained from the template list of the current instance.</p>
          * 
          * <strong>example:</strong>
          * <p>t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</p>
@@ -780,7 +780,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public String templateId;
 
         /**
-         * <p>The parameterized SQL template text. This is returned only when IncludeSQL is explicitly enabled in an allowed request mode. This field may contain business-sensitive information.</p>
+         * <p>The parameterized SQL template text. This is returned only when IncludeSQL is explicitly enabled in an allowed request mode. It may contain business-sensitive information.</p>
          * 
          * <strong>example:</strong>
          * <p>SELECT id FROM example_table WHERE id = ?</p>
@@ -789,7 +789,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public String templateSQL;
 
         /**
-         * <p>The reserved full template text UTF-8 byte array field. The current implementation may not return this field.</p>
+         * <p>The reserved full template text UTF-8 byte count field. The current implementation may not return this field.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -798,7 +798,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public Long templateSQLFullBytes;
 
         /**
-         * <p>The reserved template text digest field. The current implementation may not return this field. The client must not fabricate this value.</p>
+         * <p>The reserved template text digest field. The current implementation may not return this field, and the client must not fabricate it.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -807,7 +807,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public String templateSQLSHA256;
 
         /**
-         * <p>The reserved stored template text UTF-8 byte array field. The current implementation may not return this field.</p>
+         * <p>The reserved stored template text UTF-8 byte count field. The current implementation may not return this field.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -825,7 +825,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public Boolean templateSQLTruncated;
 
         /**
-         * <p>The references to associated SQL throttling rules. The dynamic object is not an authorization or parameter for creating throttling rules.</p>
+         * <p>The references to associated SQL throttling rules. Dynamic objects are not authorizations or parameters for creating throttling rules.</p>
          * 
          * <strong>example:</strong>
          * <p>[{}]</p>
@@ -834,7 +834,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public java.util.List<java.util.Map<String, ?>> throttleRuleReferences;
 
         /**
-         * <p>The reserved template update version field. The current implementation may not return this field. You cannot infer that the template is not updated based on the absence of this field.</p>
+         * <p>The reserved template update generation field. The current implementation may not return this field. The absence of this field does not imply that the template has not been updated.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -861,7 +861,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public String usageWindowStart;
 
         /**
-         * <p>The metrics for the user-specified query time window. Interpret these metrics separately from the 7-day catalog fact fields.</p>
+         * <p>The metrics for the user-specified query time window. These are interpreted separately from the 7-day catalog fact fields.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;ExecutionCount&quot;:1,&quot;ErrorCount&quot;:1,&quot;AverageLatencyMicroseconds&quot;:1,&quot;MaximumLatencyMicroseconds&quot;:1,&quot;RowsExamined&quot;:1}</p>
@@ -1328,7 +1328,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public Long executionCount;
 
         /**
-         * <p>The SQL template identifier, in the format of t2_ followed by 64 lowercase hexadecimal characters. It is obtained from the template list of the current instance.</p>
+         * <p>The SQL template identifier, formatted as t2_ followed by 64 lowercase hexadecimal characters. It is obtained from the template list of the current instance.</p>
          * 
          * <strong>example:</strong>
          * <p>t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</p>
@@ -1369,7 +1369,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
 
     public static class DescribeSQLCatalogTemplatesResponseBodyTrendTemplatesWindowMetrics extends TeaModel {
         /**
-         * <p>The average latency of executed SQL statements in microseconds for the specified window. The value can be a decimal.</p>
+         * <p>The average execute duration in microseconds for the specified window. This value can be a decimal.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1378,7 +1378,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public Double averageLatencyMicroseconds;
 
         /**
-         * <p>The number of failed executions in the specified window.</p>
+         * <p>The number of failed executions within the specified window.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1396,7 +1396,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public Long executionCount;
 
         /**
-         * <p>The maximum latency of executed SQL statements in microseconds for the specified window.</p>
+         * <p>The maximum execute duration in microseconds for the specified window.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1498,7 +1498,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public java.util.List<String> anomalyFlags;
 
         /**
-         * <p>The reserved 30-day average latency of executed SQL statements in microseconds. The current implementation may not return this field.</p>
+         * <p>The reserved field for the 30-day average execute duration in microseconds. The current implementation may not return this field.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1507,7 +1507,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public Long averageLatencyMicroseconds30Days;
 
         /**
-         * <p>The average latency of executed SQL statements in microseconds for the current 7-calendar-day window. This field can be null if no latency samples are available.</p>
+         * <p>The average execute duration in microseconds for the current 7-day window. This field can be empty if no latency samples are available.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1525,7 +1525,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public Boolean catalogAvailable;
 
         /**
-         * <p>The fact coverage mode identifier, which is used to interpret the current data coverage. This does not equate to end-to-end integrity certification.</p>
+         * <p>The fact coverage mode identifier used to interpret the current data coverage. This does not equate to end-to-end integrity certification.</p>
          * 
          * <strong>example:</strong>
          * <p>coverage-mode-from-response</p>
@@ -1534,7 +1534,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public String coverageMode;
 
         /**
-         * <p>The earliest time actually covered by the current facts. You cannot fill the previously uncovered time with zeros.</p>
+         * <p>The earliest time actually covered by the current facts. Uncovered time prior to this must not be padded with zeros.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-12-01T00:00:00Z</p>
@@ -1543,7 +1543,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public String coverageStart;
 
         /**
-         * <p>Indicates whether the template belongs to the top set maintained by the current service. This is not a ranking of all templates in the instance.</p>
+         * <p>Indicates whether the template belongs to the top set maintained by the current service. This is not a ranking of all templates across the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -1552,7 +1552,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public Boolean currentTop;
 
         /**
-         * <p>The primary database name. The request uses equality filtering. If the returned value is empty, you cannot substitute it with another database.</p>
+         * <p>The primary database name. The request uses equality filtering. If the returned value is empty, the client must not substitute it with another database.</p>
          * 
          * <strong>example:</strong>
          * <p>example_db</p>
@@ -1588,7 +1588,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public String errorRate30Days;
 
         /**
-         * <p>The decimal string ratio of the error count to the count of executed SQL statements, not a percentage. Multiply by 100 to display as a percentage.</p>
+         * <p>The decimal character string ratio of the error count to the execute count, not a percentage. Multiply by 100 to display as a percentage.</p>
          * 
          * <strong>example:</strong>
          * <p>0.0100000000</p>
@@ -1597,7 +1597,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public String errorRate7Days;
 
         /**
-         * <p>The reserved 30-day count of executed SQL statements. The current standard catalog relies on the 7-day field and does not treat missing values as zero.</p>
+         * <p>The reserved field for the 30-day execute count. The current standard catalog relies on the 7-day field and does not treat missing values as 0.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1606,7 +1606,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public Long executionCount30Days;
 
         /**
-         * <p>The number of SQL executions within the current 7-day fact window. For actual coverage, see UsageWindowStart, UsageWindowEnd, CoverageStart, and FactsAsOf.</p>
+         * <p>The number of SQL executions within the current 7-day fact window. For actual coverage, refer to UsageWindowStart, UsageWindowEnd, CoverageStart, and FactsAsOf.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1615,7 +1615,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public Long executionCount7Days;
 
         /**
-         * <p>The reserved cumulative count of executed SQL statements. The current standard catalog does not guarantee the return of cumulative values.</p>
+         * <p>The reserved field for the cumulative execute count. The current standard catalog does not guarantee the return of cumulative values.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1651,7 +1651,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public String lastSeenAt;
 
         /**
-         * <p>The number of samples used for latency statistics in the current 7-day window. This does not necessarily equal the total number of executions.</p>
+         * <p>The number of samples used for latency statistics in the current 7-day window. This value does not necessarily equal the total execute count.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1669,7 +1669,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public java.util.Map<String, ?> manualProfile;
 
         /**
-         * <p>The reserved 30-day maximum latency of executed SQL statements in microseconds. The current implementation may not return this field.</p>
+         * <p>The reserved field for the 30-day maximum execute duration in microseconds. The current implementation may not return this field.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1678,7 +1678,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public Long maximumLatencyMicroseconds30Days;
 
         /**
-         * <p>The maximum latency of executed SQL statements in microseconds for the current 7-calendar-day window.</p>
+         * <p>The maximum execute duration in microseconds for the current 7-day window.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1696,7 +1696,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public Long p95LatencyMicroseconds30Days;
 
         /**
-         * <p>The reserved 7-day P95 latency field in microseconds. This field is empty when there is no valid percentile and is not replaced by the average or maximum value.</p>
+         * <p>The reserved 7-day P95 latency field in microseconds. This is empty when there is no valid percentile and is not replaced by the average or maximum value.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1705,7 +1705,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public Long p95LatencyMicroseconds7Days;
 
         /**
-         * <p>The reserved 7-day P99 latency field in microseconds. This field is empty when there is no valid percentile.</p>
+         * <p>The reserved 7-day P99 latency field in microseconds. This is empty when there is no valid percentile.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1732,7 +1732,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public String parameterVersion;
 
         /**
-         * <p>The AI-generated profile object. This field can be empty when no profile is available. The object members have a dynamic structure and must not be treated as verified business or execution plan facts.</p>
+         * <p>The AI-generated profile object. This can be empty when no profile is available. Object members have a dynamic structure and must not be treated as verified business or execution plan facts.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -1741,7 +1741,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public java.util.Map<String, ?> profile;
 
         /**
-         * <p>The profile status, such as NONE, PENDING, PROCESSING, READY, or FAILED. NONE indicates that no profile is available. READY does not mean that the SQL statement is optimized.</p>
+         * <p>The profile status, such as NONE, PENDING, PROCESSING, READY, or FAILED. NONE indicates that no profile is available. READY does not mean that the SQL has been optimized.</p>
          * 
          * <strong>example:</strong>
          * <p>READY</p>
@@ -1750,7 +1750,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public String profileStatus;
 
         /**
-         * <p>The identifier of the currently visible profile task. This field may be empty and does not equate to the instance switch task ID.</p>
+         * <p>The identifier of the currently visible profile task. This may be empty and is not equivalent to the instance switch task ID.</p>
          * 
          * <strong>example:</strong>
          * <p>00000000-0000-0000-0000-000000000001</p>
@@ -1759,7 +1759,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public String profileTaskId;
 
         /**
-         * <p>The current version of the profile and user edits. During modifications, use the recently read version as ExpectedProfileVersion.</p>
+         * <p>The current version of the profile and user edits. When modifying, use the recently read version as ExpectedProfileVersion.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1786,7 +1786,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public Long rowsExamined7Days;
 
         /**
-         * <p>The available native SQL digest. This field may be empty. You must not reverse-engineer this value from the TemplateId.</p>
+         * <p>The available native SQL digest. This may be empty and must not be reverse-engineered from the TemplateId.</p>
          * 
          * <strong>example:</strong>
          * <p>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</p>
@@ -1795,7 +1795,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public String SQLDigest;
 
         /**
-         * <p>The SQL type, such as SELECT. In the standard catalog mode, this is used for equality filtering. The window mode does not accept this filter condition.</p>
+         * <p>The SQL type, such as SELECT. In standard catalog mode, this is used for equality filtering. Window mode does not accept this filter condition.</p>
          * 
          * <strong>example:</strong>
          * <p>SELECT</p>
@@ -1822,7 +1822,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public String sourceSnapshotId;
 
         /**
-         * <p>The list of table names referenced by historical SQL statements. This does not prove that the tables currently exist, nor is it a complete list of tables in the instance.</p>
+         * <p>The list of table names referenced by historical SQL statements. This does not prove that the tables currently exist, nor is it a complete list of tables for the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;example_table&quot;]</p>
@@ -1831,7 +1831,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public java.util.List<String> tableNames;
 
         /**
-         * <p>The list of user tags. This field must be provided during modifications. A maximum of 20 tags are allowed. Each tag must be 1 to 64 UTF-8 bytes after leading and trailing whitespaces are removed. Pass an empty array to clear the tags.</p>
+         * <p>The list of user tags. This must be provided during modifications, with a maximum of 20 tags. Each tag must be 1 to 64 UTF-8 bytes after trimming leading and trailing whitespace. Pass an empty array to clear all tags.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;example&quot;]</p>
@@ -1840,7 +1840,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public java.util.List<String> tags;
 
         /**
-         * <p>The SQL template identifier, in the format of t2_ followed by 64 lowercase hexadecimal characters. It is obtained from the template list of the current instance.</p>
+         * <p>The SQL template identifier, formatted as t2_ followed by 64 lowercase hexadecimal characters. It is obtained from the template list of the current instance.</p>
          * 
          * <strong>example:</strong>
          * <p>t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</p>
@@ -1849,7 +1849,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public String templateId;
 
         /**
-         * <p>The parameterized SQL template text. This is returned only when IncludeSQL is explicitly enabled in an allowed request mode. This field may contain business-sensitive information.</p>
+         * <p>The parameterized SQL template text. This is returned only when IncludeSQL is explicitly enabled in an allowed request mode. It may contain business-sensitive information.</p>
          * 
          * <strong>example:</strong>
          * <p>SELECT id FROM example_table WHERE id = ?</p>
@@ -1858,7 +1858,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public String templateSQL;
 
         /**
-         * <p>The reserved full template text UTF-8 byte array field. The current implementation may not return this field.</p>
+         * <p>The reserved full template text UTF-8 byte count field. The current implementation may not return this field.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1867,7 +1867,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public Long templateSQLFullBytes;
 
         /**
-         * <p>The reserved template text digest field. The current implementation may not return this field. The client must not fabricate this value.</p>
+         * <p>The reserved template text digest field. The current implementation may not return this field, and the client must not fabricate it.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -1876,7 +1876,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public String templateSQLSHA256;
 
         /**
-         * <p>The reserved stored template text UTF-8 byte array field. The current implementation may not return this field.</p>
+         * <p>The reserved stored template text UTF-8 byte count field. The current implementation may not return this field.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1894,7 +1894,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public Boolean templateSQLTruncated;
 
         /**
-         * <p>The references to associated SQL throttling rules. The dynamic object is not an authorization or parameter for creating throttling rules.</p>
+         * <p>The references to associated SQL throttling rules. Dynamic objects are not authorizations or parameters for creating throttling rules.</p>
          * 
          * <strong>example:</strong>
          * <p>[{}]</p>
@@ -1903,7 +1903,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public java.util.List<java.util.Map<String, ?>> throttleRuleReferences;
 
         /**
-         * <p>The reserved template update version field. The current implementation may not return this field. You cannot infer that the template is not updated based on the absence of this field.</p>
+         * <p>The reserved template update generation field. The current implementation may not return this field. The absence of this field does not imply that the template has not been updated.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1930,7 +1930,7 @@ public class DescribeSQLCatalogTemplatesResponseBody extends TeaModel {
         public String usageWindowStart;
 
         /**
-         * <p>The metrics for the user-specified query time window. Interpret these metrics separately from the 7-day catalog fact fields.</p>
+         * <p>The metrics for the user-specified query time window. These are interpreted separately from the 7-day catalog fact fields.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;ExecutionCount&quot;:1,&quot;ErrorCount&quot;:1,&quot;AverageLatencyMicroseconds&quot;:1,&quot;MaximumLatencyMicroseconds&quot;:1,&quot;RowsExamined&quot;:1}</p>
