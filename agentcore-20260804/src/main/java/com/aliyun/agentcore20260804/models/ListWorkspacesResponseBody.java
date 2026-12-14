@@ -323,6 +323,13 @@ public class ListWorkspacesResponseBody extends TeaModel {
         public String regionId;
 
         /**
+         * <strong>example:</strong>
+         * <p>rg-acfm1234567890</p>
+         */
+        @NameInMap("resourceGroupId")
+        public String resourceGroupId;
+
+        /**
          * <p>The workspace status. Valid values: Initializing, Initialized, Deleting, and Deleted.</p>
          * 
          * <strong>example:</strong>
@@ -384,6 +391,14 @@ public class ListWorkspacesResponseBody extends TeaModel {
         }
         public String getRegionId() {
             return this.regionId;
+        }
+
+        public ListWorkspacesResponseBodyItems setResourceGroupId(String resourceGroupId) {
+            this.resourceGroupId = resourceGroupId;
+            return this;
+        }
+        public String getResourceGroupId() {
+            return this.resourceGroupId;
         }
 
         public ListWorkspacesResponseBodyItems setStatus(String status) {

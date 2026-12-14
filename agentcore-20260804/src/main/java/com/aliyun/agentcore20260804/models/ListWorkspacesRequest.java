@@ -23,6 +23,15 @@ public class ListWorkspacesRequest extends TeaModel {
     public String nextToken;
 
     /**
+     * <p>指定时仅返回属于该资源组的工作空间。</p>
+     * 
+     * <strong>example:</strong>
+     * <p>rg-acfm1234567890</p>
+     */
+    @NameInMap("resourceGroupId")
+    public String resourceGroupId;
+
+    /**
      * <p>The number of workspaces to skip.</p>
      * 
      * <strong>example:</strong>
@@ -50,6 +59,14 @@ public class ListWorkspacesRequest extends TeaModel {
     }
     public String getNextToken() {
         return this.nextToken;
+    }
+
+    public ListWorkspacesRequest setResourceGroupId(String resourceGroupId) {
+        this.resourceGroupId = resourceGroupId;
+        return this;
+    }
+    public String getResourceGroupId() {
+        return this.resourceGroupId;
     }
 
     public ListWorkspacesRequest setSkip(Integer skip) {

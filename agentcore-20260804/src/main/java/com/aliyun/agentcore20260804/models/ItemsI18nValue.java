@@ -5,15 +5,6 @@ import com.aliyun.tea.*;
 
 public class ItemsI18nValue extends TeaModel {
     /**
-     * <p>The MCP service description in the specified language.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>MCP service for querying knowledge bases</p>
-     */
-    @NameInMap("description")
-    public String description;
-
-    /**
      * <p>The MCP marketplace template name in the specified language.</p>
      * 
      * <strong>example:</strong>
@@ -21,6 +12,15 @@ public class ItemsI18nValue extends TeaModel {
      */
     @NameInMap("name")
     public String name;
+
+    /**
+     * <p>The MCP service description in the specified language.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>MCP service for querying knowledge bases</p>
+     */
+    @NameInMap("description")
+    public String description;
 
     /**
      * <p>The readme of the MCP marketplace template in the specified language.</p>
@@ -36,20 +36,20 @@ public class ItemsI18nValue extends TeaModel {
         return TeaModel.build(map, self);
     }
 
-    public ItemsI18nValue setDescription(String description) {
-        this.description = description;
-        return this;
-    }
-    public String getDescription() {
-        return this.description;
-    }
-
     public ItemsI18nValue setName(String name) {
         this.name = name;
         return this;
     }
     public String getName() {
         return this.name;
+    }
+
+    public ItemsI18nValue setDescription(String description) {
+        this.description = description;
+        return this;
+    }
+    public String getDescription() {
+        return this.description;
     }
 
     public ItemsI18nValue setReadme(String readme) {

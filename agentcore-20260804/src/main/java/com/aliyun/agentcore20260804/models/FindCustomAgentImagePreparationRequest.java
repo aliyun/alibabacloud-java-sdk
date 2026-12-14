@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class FindCustomAgentImagePreparationRequest extends TeaModel {
     /**
-     * <p>The idempotency token passed as a query parameter. Required when explicitly submitting customImage or container.type=custom. Optional for ACR image and code package submissions. The value must be 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens. Reuse the same token for retries of the same submission. Using the same token for different parameters is rejected.</p>
+     * <p>The idempotency token passed as a query parameter. This parameter is required when explicitly submitting a customImage or container.type=custom, and is optional for ACR image and code package submissions. The length is 1 to 128 characters. Letters, digits, periods, underscores, colons, and hyphens are allowed. Reuse the same token for retries of the same submission. Using the same token for different parameters will be rejected.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

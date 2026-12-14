@@ -540,10 +540,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, an actual size of 1 byte to 50 MiB, and the content type. By using the metadata and chunking configuration saved during acceptance, the system enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that remains the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the system resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.</p>
+     * <p>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved during acceptance, the server enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the server resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a late Complete request returns a status conflict and must not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, an actual size of 1 byte to 50 MiB, and the content type. By using the metadata and chunking configuration saved during acceptance, the system enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that remains the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the system resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.</p>
+     * <p>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved during acceptance, the server enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the server resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a late Complete request returns a status conflict and must not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.</p>
      * 
      * @param tmpReq CompleteAssetUploadRequest
      * @param headers map
@@ -583,10 +583,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, an actual size of 1 byte to 50 MiB, and the content type. By using the metadata and chunking configuration saved during acceptance, the system enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that remains the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the system resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.</p>
+     * <p>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved during acceptance, the server enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the server resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a late Complete request returns a status conflict and must not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, an actual size of 1 byte to 50 MiB, and the content type. By using the metadata and chunking configuration saved during acceptance, the system enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that remains the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the system resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.</p>
+     * <p>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved during acceptance, the server enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the server resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a late Complete request returns a status conflict and must not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.</p>
      * 
      * @param request CompleteAssetUploadRequest
      * @return CompleteAssetUploadResponse
@@ -865,11 +865,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates an IM channel for an agent to route messages from instant messaging platforms to the agent.
-     * When you create the channel, it is bound to a publicly accessible service endpoint (<code>ServiceEndpoint</code>). After the channel is created, you can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentIMChannel">GetAgentIMChannel</a> to query its configuration and status.</p>
+     * <p>Creates an IM channel for an agent to route messages from instant messaging platforms to the agent. During creation, a publicly accessible service endpoint (<code>ServiceEndpoint</code>) is bound. After the channel is created, you can query its configuration and status by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentIMChannel">GetAgentIMChannel</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates an IM channel for a specified agent and binds it to a publicly accessible service endpoint.</p>
+     * <p>Creates an IM channel for a specified agent and binds it to a publicly accessible ServiceEndpoint.</p>
      * 
      * @param tmpReq CreateAgentIMChannelRequest
      * @param headers map
@@ -915,11 +914,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates an IM channel for an agent to route messages from instant messaging platforms to the agent.
-     * When you create the channel, it is bound to a publicly accessible service endpoint (<code>ServiceEndpoint</code>). After the channel is created, you can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentIMChannel">GetAgentIMChannel</a> to query its configuration and status.</p>
+     * <p>Creates an IM channel for an agent to route messages from instant messaging platforms to the agent. During creation, a publicly accessible service endpoint (<code>ServiceEndpoint</code>) is bound. After the channel is created, you can query its configuration and status by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentIMChannel">GetAgentIMChannel</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates an IM channel for a specified agent and binds it to a publicly accessible service endpoint.</p>
+     * <p>Creates an IM channel for a specified agent and binds it to a publicly accessible ServiceEndpoint.</p>
      * 
      * @param request CreateAgentIMChannelRequest
      * @return CreateAgentIMChannelResponse
@@ -1052,7 +1050,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Saves the currently effective configuration of a specified managed or custom agent as an immutable fixed version, and archives the version template and artifacts. This operation only saves the version and does not deploy an instance. Other types of agents, such as external agents, do not support versions and return AgentVersionSubtypeUnsupported. The latest release of the agent must be effective, meaning latestSpecVersion is equal to effectiveSpecVersion. The system generates an incrementing version number, agentVersion, such as v1 and v2, for each agent. The version number is unique within the agent, and the sequence numbers of deleted versions are not reused. This version number is used to query and delete versions, and for server endpoint references. Each agent can retain up to 50 undeleted versions. If the limit is reached, AgentVersionQuotaExceeded is returned. You can continue to save versions after deleting unused ones. Duplicate submissions with the same versionName and release serial number return the existing version and are not subject to the limit. If the versionName is the same but the release serial number is different, AgentVersionAlreadyExists is returned.</p>
+     * <p>Saves the currently effective configuration of a specified managed or custom agent as an immutable fixed version, and archives the version template and artifacts. This operation only saves the version and does not deploy an instance. Other types of agents, such as external agents, do not support versions and return AgentVersionSubtypeUnsupported. The latest publication of the agent must be effective, meaning latestSpecVersion is equal to effectiveSpecVersion. The system generates an incrementing version number, agentVersion, such as v1 and v2, for each agent. The version number is unique within the agent, and the sequence numbers of deleted versions are not reused. This version number is used for querying and deleting versions, and for referencing versions in service endpoints. Each agent can retain up to 50 undeleted versions. If the limit is reached, AgentVersionQuotaExceeded is returned. You can continue to save versions after deleting unused ones. Duplicate submissions with the same versionName and publication sequence number return the existing version and are not subject to the limit. If the versionName is the same but the publication sequence number is different, AgentVersionAlreadyExists is returned.</p>
      * 
      * <b>summary</b> : 
      * <p>Saves an agent version.</p>
@@ -1101,7 +1099,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Saves the currently effective configuration of a specified managed or custom agent as an immutable fixed version, and archives the version template and artifacts. This operation only saves the version and does not deploy an instance. Other types of agents, such as external agents, do not support versions and return AgentVersionSubtypeUnsupported. The latest release of the agent must be effective, meaning latestSpecVersion is equal to effectiveSpecVersion. The system generates an incrementing version number, agentVersion, such as v1 and v2, for each agent. The version number is unique within the agent, and the sequence numbers of deleted versions are not reused. This version number is used to query and delete versions, and for server endpoint references. Each agent can retain up to 50 undeleted versions. If the limit is reached, AgentVersionQuotaExceeded is returned. You can continue to save versions after deleting unused ones. Duplicate submissions with the same versionName and release serial number return the existing version and are not subject to the limit. If the versionName is the same but the release serial number is different, AgentVersionAlreadyExists is returned.</p>
+     * <p>Saves the currently effective configuration of a specified managed or custom agent as an immutable fixed version, and archives the version template and artifacts. This operation only saves the version and does not deploy an instance. Other types of agents, such as external agents, do not support versions and return AgentVersionSubtypeUnsupported. The latest publication of the agent must be effective, meaning latestSpecVersion is equal to effectiveSpecVersion. The system generates an incrementing version number, agentVersion, such as v1 and v2, for each agent. The version number is unique within the agent, and the sequence numbers of deleted versions are not reused. This version number is used for querying and deleting versions, and for referencing versions in service endpoints. Each agent can retain up to 50 undeleted versions. If the limit is reached, AgentVersionQuotaExceeded is returned. You can continue to save versions after deleting unused ones. Duplicate submissions with the same versionName and publication sequence number return the existing version and are not subject to the limit. If the versionName is the same but the publication sequence number is different, AgentVersionAlreadyExists is returned.</p>
      * 
      * <b>summary</b> : 
      * <p>Saves an agent version.</p>
@@ -2018,19 +2016,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates a SCIM access token to authorize an enterprise identity system to send user provisioning requests to AgentCore. For example, when you plan to replace the token used by the enterprise identity system, you can create a new token first and revoke the old token after the switchover is complete.
-     * SCIM is a user provisioning protocol. The enterprise identity system sends user information by using the receiving endpoint and access token.</p>
-     * <h3>Prerequisites</h3>
-     * <p>A CustomSSO binding is created, and the SCIM receiving endpoint is enabled by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM">PrepareIdentityProviderSCIM</a>.
-     * A maximum of two SCIM credentials can be retained in the same user pool. When the limit is reached, query existing credentials by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderSCIMCredentials">ListIdentityProviderSCIMCredentials</a> and revoke the credentials that are no longer in use.</p>
-     * <h3>How to use the credential after creation</h3>
-     * <p><strong>Step 1:</strong> Save the plaintext of the token in the response. The token is returned only upon creation. You can only query the credential summary later.
+     * <p>Creates a SCIM access token to authorize an enterprise identity system to send user provisioning requests to AgentCore. For example, if you plan to replace the token used by your enterprise identity system, you can create a new token first and revoke the old one after the switchover is complete.
+     * SCIM is a user provisioning protocol. The enterprise identity system sends user information by using the receiving endpoint and the access token.</p>
+     * <h3>Before you begin</h3>
+     * <p>A <code>CustomSSO</code> binding is created, and the SCIM receiving endpoint is enabled by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM">PrepareIdentityProviderSCIM</a>.
+     * A maximum of two SCIM credentials can be retained in the same user pool. If the limit is reached, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderSCIMCredentials">ListIdentityProviderSCIMCredentials</a> to view existing credentials and revoke the credentials that are no longer in use.</p>
+     * <h3>What to do next</h3>
+     * <p><strong>Step 1:</strong> Save the plaintext of the <code>token</code> in the response. The token is returned only when it is created. You can only query the credential summary later.
      * <strong>Step 2:</strong> Configure the receiving endpoint and the new token in the enterprise identity system.
-     * <strong>Step 3:</strong> After you confirm that the enterprise identity system uses the new token, revoke the old token by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/DeleteIdentityProviderSCIMCredential">DeleteIdentityProviderSCIMCredential</a> as needed.
-     * If the creation response is lost, query the credential list to verify the creation result. This avoids duplicate creation and consuming the credential quota. The user synchronization switch is configured separately by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a>.</p>
+     * <strong>Step 3:</strong> After you confirm that the enterprise identity system uses the new token, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/DeleteIdentityProviderSCIMCredential">DeleteIdentityProviderSCIMCredential</a> to revoke the old token as needed.
+     * If the creation response is lost, query the credential list to verify the creation result. This prevents duplicate creations that consume the credential quota. The user synchronization switch is configured separately by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Issues a SCIM credential explicitly and returns the plaintext token only in the current response. A maximum of two credentials are allowed per pool. This operation does not automatically revoke old credentials or enable AgentCore user synchronization.</p>
+     * <p>Issues a SCIM credential explicitly and returns the plaintext token only for the current request. A maximum of two credentials are allowed per pool. This operation does not automatically revoke old credentials or enable AgentCore user synchronization.</p>
      * 
      * @param request CreateIdentityProviderSCIMCredentialRequest
      * @param headers map
@@ -2058,19 +2056,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates a SCIM access token to authorize an enterprise identity system to send user provisioning requests to AgentCore. For example, when you plan to replace the token used by the enterprise identity system, you can create a new token first and revoke the old token after the switchover is complete.
-     * SCIM is a user provisioning protocol. The enterprise identity system sends user information by using the receiving endpoint and access token.</p>
-     * <h3>Prerequisites</h3>
-     * <p>A CustomSSO binding is created, and the SCIM receiving endpoint is enabled by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM">PrepareIdentityProviderSCIM</a>.
-     * A maximum of two SCIM credentials can be retained in the same user pool. When the limit is reached, query existing credentials by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderSCIMCredentials">ListIdentityProviderSCIMCredentials</a> and revoke the credentials that are no longer in use.</p>
-     * <h3>How to use the credential after creation</h3>
-     * <p><strong>Step 1:</strong> Save the plaintext of the token in the response. The token is returned only upon creation. You can only query the credential summary later.
+     * <p>Creates a SCIM access token to authorize an enterprise identity system to send user provisioning requests to AgentCore. For example, if you plan to replace the token used by your enterprise identity system, you can create a new token first and revoke the old one after the switchover is complete.
+     * SCIM is a user provisioning protocol. The enterprise identity system sends user information by using the receiving endpoint and the access token.</p>
+     * <h3>Before you begin</h3>
+     * <p>A <code>CustomSSO</code> binding is created, and the SCIM receiving endpoint is enabled by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM">PrepareIdentityProviderSCIM</a>.
+     * A maximum of two SCIM credentials can be retained in the same user pool. If the limit is reached, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderSCIMCredentials">ListIdentityProviderSCIMCredentials</a> to view existing credentials and revoke the credentials that are no longer in use.</p>
+     * <h3>What to do next</h3>
+     * <p><strong>Step 1:</strong> Save the plaintext of the <code>token</code> in the response. The token is returned only when it is created. You can only query the credential summary later.
      * <strong>Step 2:</strong> Configure the receiving endpoint and the new token in the enterprise identity system.
-     * <strong>Step 3:</strong> After you confirm that the enterprise identity system uses the new token, revoke the old token by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/DeleteIdentityProviderSCIMCredential">DeleteIdentityProviderSCIMCredential</a> as needed.
-     * If the creation response is lost, query the credential list to verify the creation result. This avoids duplicate creation and consuming the credential quota. The user synchronization switch is configured separately by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a>.</p>
+     * <strong>Step 3:</strong> After you confirm that the enterprise identity system uses the new token, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/DeleteIdentityProviderSCIMCredential">DeleteIdentityProviderSCIMCredential</a> to revoke the old token as needed.
+     * If the creation response is lost, query the credential list to verify the creation result. This prevents duplicate creations that consume the credential quota. The user synchronization switch is configured separately by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Issues a SCIM credential explicitly and returns the plaintext token only in the current response. A maximum of two credentials are allowed per pool. This operation does not automatically revoke old credentials or enable AgentCore user synchronization.</p>
+     * <p>Issues a SCIM credential explicitly and returns the plaintext token only for the current request. A maximum of two credentials are allowed per pool. This operation does not automatically revoke old credentials or enable AgentCore user synchronization.</p>
      * 
      * @param request CreateIdentityProviderSCIMCredentialRequest
      * @return CreateIdentityProviderSCIMCredentialResponse
@@ -2083,25 +2081,25 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Synchronizes users from an enterprise identity provider to a workspace based on the saved department scope. This operation is suitable for importing users for the first time or manually updating workspace users after adjusting the synchronization scope.</p>
+     * <p>Synchronizes users from an enterprise identity source to a workspace based on the saved department scope. This is applicable for importing users for the first time or manually updating workspace users after adjusting the synchronization scope.</p>
      * <h3>Prerequisites</h3>
      * <ul>
-     * <li>The identity provider is configured and its status is <code>READY</code>. You can also re-initiate the synchronization if the status is <code>SYNC_FAILED</code> after a previous synchronization failure.</li>
-     * <li>The user pool is ready and no identity provider operations are in progress.</li>
+     * <li>The identity source is configured and its status is <code>READY</code>. You can also re-initiate the synchronization if the status is <code>SYNC_FAILED</code> after a previous synchronization failure.</li>
+     * <li>The user pool is ready, and no identity source operations are in progress.</li>
      * <li>Manual synchronization uses the saved <code>syncScope</code>. You do not need to enable <code>syncEnabled</code>, which is used for subsequent address book change synchronization.</li>
      * </ul>
-     * <h3>Steps to synchronize by department</h3>
-     * <p><strong>Step 1:</strong> Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments">ListIdentityProviderDepartments</a> to query departments and select the scope to synchronize.
-     * <strong>Step 2:</strong> Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a> to save the <code>syncScope</code>, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> to wait for the configuration processing to complete.
+     * <h3>Steps for synchronizing by department</h3>
+     * <p><strong>Step 1:</strong> Query departments by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments">ListIdentityProviderDepartments</a> and select the scope to be synchronized.
+     * <strong>Step 2:</strong> Save the <code>syncScope</code> by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a>, and then wait for the configuration processing to complete by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>.
      * <strong>Step 3:</strong> Call this operation to initiate the synchronization and save the returned <code>taskId</code>.
-     * <strong>Step 4:</strong> Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSyncJob">GetIdentityProviderSyncJob</a> to query the progress. After the synchronization is complete, view the workspace user list.
-     * If you want to select departments before the initial synchronization, set <code>syncOnBind=false</code> when creating the identity provider, and then perform the preceding steps.</p>
+     * <strong>Step 4:</strong> Query the progress by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSyncJob">GetIdentityProviderSyncJob</a>. After the synchronization is complete, view the workspace user list.
+     * If you want to select departments before the initial synchronization, set <code>syncOnBind=false</code> when creating the identity source, and then perform the preceding steps.</p>
      * <h3>Synchronization results and re-execution</h3>
      * <p>Synchronization is subject to the maximum number of users allowed in the workspace. Narrowing the synchronization scope does not automatically delete users that have already been synchronized.
-     * Each successful initiation creates a new synchronization task. If a request times out or the response is lost, check the identity provider status by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> before deciding whether to resubmit the request.</p>
+     * A new synchronization task is created for each successful initiation. If a request times out or the response is lost, check the identity source status by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> before deciding whether to resubmit the request.</p>
      * 
      * <b>summary</b> : 
-     * <p>Initiates a manual synchronization of an identity provider.</p>
+     * <p>Initiates a manual synchronization of an identity source.</p>
      * 
      * @param request CreateIdentityProviderSyncJobRequest
      * @param headers map
@@ -2129,25 +2127,25 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Synchronizes users from an enterprise identity provider to a workspace based on the saved department scope. This operation is suitable for importing users for the first time or manually updating workspace users after adjusting the synchronization scope.</p>
+     * <p>Synchronizes users from an enterprise identity source to a workspace based on the saved department scope. This is applicable for importing users for the first time or manually updating workspace users after adjusting the synchronization scope.</p>
      * <h3>Prerequisites</h3>
      * <ul>
-     * <li>The identity provider is configured and its status is <code>READY</code>. You can also re-initiate the synchronization if the status is <code>SYNC_FAILED</code> after a previous synchronization failure.</li>
-     * <li>The user pool is ready and no identity provider operations are in progress.</li>
+     * <li>The identity source is configured and its status is <code>READY</code>. You can also re-initiate the synchronization if the status is <code>SYNC_FAILED</code> after a previous synchronization failure.</li>
+     * <li>The user pool is ready, and no identity source operations are in progress.</li>
      * <li>Manual synchronization uses the saved <code>syncScope</code>. You do not need to enable <code>syncEnabled</code>, which is used for subsequent address book change synchronization.</li>
      * </ul>
-     * <h3>Steps to synchronize by department</h3>
-     * <p><strong>Step 1:</strong> Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments">ListIdentityProviderDepartments</a> to query departments and select the scope to synchronize.
-     * <strong>Step 2:</strong> Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a> to save the <code>syncScope</code>, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> to wait for the configuration processing to complete.
+     * <h3>Steps for synchronizing by department</h3>
+     * <p><strong>Step 1:</strong> Query departments by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments">ListIdentityProviderDepartments</a> and select the scope to be synchronized.
+     * <strong>Step 2:</strong> Save the <code>syncScope</code> by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a>, and then wait for the configuration processing to complete by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>.
      * <strong>Step 3:</strong> Call this operation to initiate the synchronization and save the returned <code>taskId</code>.
-     * <strong>Step 4:</strong> Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSyncJob">GetIdentityProviderSyncJob</a> to query the progress. After the synchronization is complete, view the workspace user list.
-     * If you want to select departments before the initial synchronization, set <code>syncOnBind=false</code> when creating the identity provider, and then perform the preceding steps.</p>
+     * <strong>Step 4:</strong> Query the progress by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSyncJob">GetIdentityProviderSyncJob</a>. After the synchronization is complete, view the workspace user list.
+     * If you want to select departments before the initial synchronization, set <code>syncOnBind=false</code> when creating the identity source, and then perform the preceding steps.</p>
      * <h3>Synchronization results and re-execution</h3>
      * <p>Synchronization is subject to the maximum number of users allowed in the workspace. Narrowing the synchronization scope does not automatically delete users that have already been synchronized.
-     * Each successful initiation creates a new synchronization task. If a request times out or the response is lost, check the identity provider status by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> before deciding whether to resubmit the request.</p>
+     * A new synchronization task is created for each successful initiation. If a request times out or the response is lost, check the identity source status by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a> before deciding whether to resubmit the request.</p>
      * 
      * <b>summary</b> : 
-     * <p>Initiates a manual synchronization of an identity provider.</p>
+     * <p>Initiates a manual synchronization of an identity source.</p>
      * 
      * @param request CreateIdentityProviderSyncJobRequest
      * @return CreateIdentityProviderSyncJobResponse
@@ -2316,7 +2314,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>Creates an agent by using a platform-managed runtime framework. This corresponds to the &quot;Managed Harness&quot; creation method in the console, where you can configure the model, instructions, and skills.</p>
      * <h3>Required configurations</h3>
-     * <p>Submit name, model, and runtime. The runtime parameter must include both compute and sessionPolicy. The agent is deployed and run by the platform. You do not need to provide a code package or container image.</p>
+     * <p>Submit <code>name</code>, <code>model</code>, and <code>runtime</code>. The <code>runtime</code> parameter must include both <code>compute</code> and <code>sessionPolicy</code>. The agent is deployed and run by the platform, so you do not need to provide a code package or container image.</p>
      * <h3>Harness and model</h3>
      * <table>
      * <thead>
@@ -2326,15 +2324,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tr>
      * </thead>
      * <tbody><tr>
-     * <td>qwenpaw</td>
-     * <td>If harness is omitted during creation, this type is used by default. Set model.modelConnectionId to the workspace model connection ID, and set model.modelName to the name of the model created under this connection.</td>
+     * <td><code>qwenpaw</code></td>
+     * <td>This type is used by default if <code>harness</code> is omitted during creation. Set <code>model.modelConnectionId</code> to the workspace model connection ID, and set <code>model.modelName</code> to the name of the model created under this connection.</td>
      * </tr>
      * <tr>
-     * <td>qodercli</td>
-     * <td>The qodercli connector must be enabled in the workspace. Set model.modelConnectionId to the model identifier returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectorModels">ListConnectorModels</a>. model.modelName can be omitted.</td>
+     * <td><code>qodercli</code></td>
+     * <td>The qodercli connector must be enabled in the workspace. Set <code>model.modelConnectionId</code> to the model identifier returned by <code>ListConnectorModels</code>. <code>model.modelName</code> can be omitted.</td>
      * </tr>
      * <tr>
-     * <td>harness is an object, such as {&quot;type&quot;:&quot;qwenpaw&quot;}. For qodercli, set harness.configuration.connectorServiceAccountKey to the account key record ID returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectors">ListConnectors</a>, not the original service account key. This field can be omitted if there is only one key record, but must be specified if there are multiple records. connectorServiceAccountName is the account name. Do not specify these two binding fields for qwenpaw.</td>
+     * <td><code>harness</code> is an object, such as <code>{&quot;type&quot;:&quot;qwenpaw&quot;}</code>. For qodercli, set <code>harness.configuration.connectorServiceAccountKey</code> to the account key record ID returned by <code>ListConnectors</code>, not the original service account key. This parameter can be omitted if there is only one key record, but must be specified if there are multiple records. <code>connectorServiceAccountName</code> is the account name. Do not specify these two binding fields for qwenpaw.</td>
      * <td></td>
      * </tr>
      * <tr>
@@ -2343,11 +2341,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tr>
      * </tbody></table>
      * <h3>Instructions, templates, and skills</h3>
-     * <p>skills uses the skill names in the workspace AI registry. If sourceType is set to REFERENCE, versions are referenced by versionSelector: use LABEL with a tag name, or VERSION with a specific version number. If the selector is omitted, LABEL/latest is used. If sourceType is set to STATIC, static files bundled with the package are used, and no version selector is provided.
-     * For template.aiRegistry, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, instruction, promptVariables, and subAgents are derived from the template, and the corresponding fields in the current request do not take effect. Explicit skills and template skills are recorded separately. You can query the target and effective versions by using configuredSkills and skills.
-     * If no template is used, you can set instructions by using instruction, declare variables by using promptVariables, and configure up to 20 sub-agents by using subAgents. The name and instruction of each sub-agent cannot be empty, and the name of each sub-agent must be unique. Tools currently use tools[].type set to MCP.</p>
+     * <p><code>skills</code> uses the skill names in the workspace AI registry. If <code>sourceType=REFERENCE</code>, versions are referenced by <code>versionSelector</code>: use <code>LABEL</code> with a tag name, or <code>VERSION</code> with a specific version number. If the selector is omitted, <code>LABEL/latest</code> is used. If <code>sourceType=STATIC</code>, static files bundled with the package are used, and no version selector is provided.
+     * For <code>template.aiRegistry</code>, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, <code>instruction</code>, <code>promptVariables</code>, and <code>subAgents</code> are derived from the template, and the corresponding fields in the current request do not take effect. Explicit skills and template skills are recorded separately. You can query the target and effective versions by using <code>configuredSkills</code> and <code>skills</code>.
+     * If no template is used, you can set instructions by using <code>instruction</code>, declare variables by using <code>promptVariables</code>, and configure up to 20 sub-agents by using <code>subAgents</code>. The name and instruction of each sub-agent cannot be empty, and the name of each sub-agent must be unique. Tools currently use <code>tools[].type=MCP</code>.</p>
      * <h3>Runtime configurations and mounts</h3>
-     * <p>Omitted fields in runtime.hpa use the following default values:</p>
+     * <p>Omitted fields in <code>runtime.hpa</code> use the following default values:</p>
      * <table>
      * <thead>
      * <tr>
@@ -2357,63 +2355,63 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tr>
      * </thead>
      * <tbody><tr>
-     * <td>enabled</td>
-     * <td>false</td>
+     * <td><code>enabled</code></td>
+     * <td><code>false</code></td>
      * <td>Specifies whether to enable elastic scaling.</td>
      * </tr>
      * <tr>
-     * <td>minSandboxCount</td>
-     * <td>1</td>
+     * <td><code>minSandboxCount</code></td>
+     * <td><code>1</code></td>
      * <td>The minimum number of instances. Valid values: 0 to 100.</td>
      * </tr>
      * <tr>
-     * <td>maxSandboxCount</td>
-     * <td>10</td>
+     * <td><code>maxSandboxCount</code></td>
+     * <td><code>10</code></td>
      * <td>The maximum number of instances. Valid values: 0 to 100. The value cannot be less than the minimum number.</td>
      * </tr>
      * <tr>
-     * <td>maxConcurrentSessionsPerSandbox</td>
-     * <td>20</td>
-     * <td>The maximum number of concurrent sessions per instance. Valid values: 1 to 20.</td>
+     * <td><code>maxConcurrentSessionsPerSandbox</code></td>
+     * <td><code>20</code></td>
+     * <td>The maximum number of concurrent sessions per instance. Valid values: 1 to 100.</td>
      * </tr>
      * <tr>
-     * <td>sessionTtlSeconds</td>
-     * <td>600</td>
-     * <td>The maximum idle time for a session, in seconds. Valid values: 60 to 86400.</td>
+     * <td><code>sessionTtlSeconds</code></td>
+     * <td><code>600</code></td>
+     * <td>The maximum idle time of a session, in seconds. Valid values: 20 to 86400.</td>
      * </tr>
      * <tr>
-     * <td>If sessionPolicy.type is set to ISOLATED_HEADER_FIELD, you must provide headerName. Do not specify this field for other policies.</td>
-     * <td></td>
-     * <td></td>
-     * </tr>
-     * <tr>
-     * <td>If network is provided, you must specify both accessInternet.enabled and accessVpc.enabled. Actual access is restricted by the workspace network configurations.</td>
+     * <td>If <code>sessionPolicy.type=ISOLATED_HEADER_FIELD</code>, you must provide <code>headerName</code>. Do not specify this parameter for other policies.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>The total number of ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path in the container, such as /data/train. It cannot conflict with platform-reserved directories, and cannot be duplicated or form parent-child directory overwrites.</td>
+     * <td>If <code>network</code> is provided, you must specify both <code>accessInternet.enabled</code> and <code>accessVpc.enabled</code>. Actual access is restricted by the workspace network configurations.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>File mounts are used to allow the agent to access persistent data. When using AgenticFS, you can first complete the access point authorization by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl">GetWorkspaceAgenticFsMountRamAuthorizeUrl</a>.</td>
+     * <td>The total number of <code>ossMounts</code> and <code>agenticFsMounts</code> cannot exceed 10. The mount target <code>mountPath</code> uses an absolute path in the container, such as <code>/data/train</code>. It cannot conflict with platform-reserved directories, and cannot be duplicated or form parent-child directory overwrites.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>The path for an OSS mount must be a non-empty directory prefix in a bucket. The server for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The path is an existing non-empty relative directory in the access point. You cannot mount the root directory of the access point. If readOnly is omitted, the default value is false.</td>
+     * <td>File mounts are used to allow the agent to access persistent data. When you use AgenticFS, you can first complete the access point authorization by using <code>GetWorkspaceAgenticFsMountRamAuthorizeUrl</code>.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>environment.variables configures environment variables, and environment.credentialReferences references workspace credentials. Environment variable names must be non-empty and unique, and values must be strings.</td>
+     * <td>The <code>path</code> for an OSS mount must be a non-empty directory prefix in a bucket. The <code>server</code> for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The <code>path</code> is an existing non-empty relative directory in the access point. You cannot mount the root directory of the access point. If <code>readOnly</code> is omitted, the default value is <code>false</code>.</td>
+     * <td></td>
+     * <td></td>
+     * </tr>
+     * <tr>
+     * <td><code>environment.variables</code> configures environment variables, and <code>environment.credentialReferences</code> references workspace credentials. Environment variable names must be non-empty and unique, and values must be strings.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * </tbody></table>
      * <h3>Query deployment results</h3>
-     * <p>A successful response indicates that the request is accepted. Save the agentId and use <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetManagedAgent">GetManagedAgent</a> to query latestVersionStatus, status, and sandboxPhaseCounts to confirm the configuration processing and instance status. clientToken is a reserved query parameter and currently does not provide idempotency guarantees.</p>
+     * <p>A successful response indicates that the request is accepted. Save the <code>agentId</code> and use <code>GetManagedAgent</code> to query <code>latestVersionStatus</code>, <code>status</code>, and <code>sandboxPhaseCounts</code> to confirm the configuration processing and instance status. <code>clientToken</code> is a reserved query parameter and currently does not provide idempotency guarantees.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a managed Harness agent in a specified workspace, configures the harness, model, skills, and runtime resources, and deploys the agent asynchronously.</p>
@@ -2464,7 +2462,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>Creates an agent by using a platform-managed runtime framework. This corresponds to the &quot;Managed Harness&quot; creation method in the console, where you can configure the model, instructions, and skills.</p>
      * <h3>Required configurations</h3>
-     * <p>Submit name, model, and runtime. The runtime parameter must include both compute and sessionPolicy. The agent is deployed and run by the platform. You do not need to provide a code package or container image.</p>
+     * <p>Submit <code>name</code>, <code>model</code>, and <code>runtime</code>. The <code>runtime</code> parameter must include both <code>compute</code> and <code>sessionPolicy</code>. The agent is deployed and run by the platform, so you do not need to provide a code package or container image.</p>
      * <h3>Harness and model</h3>
      * <table>
      * <thead>
@@ -2474,15 +2472,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tr>
      * </thead>
      * <tbody><tr>
-     * <td>qwenpaw</td>
-     * <td>If harness is omitted during creation, this type is used by default. Set model.modelConnectionId to the workspace model connection ID, and set model.modelName to the name of the model created under this connection.</td>
+     * <td><code>qwenpaw</code></td>
+     * <td>This type is used by default if <code>harness</code> is omitted during creation. Set <code>model.modelConnectionId</code> to the workspace model connection ID, and set <code>model.modelName</code> to the name of the model created under this connection.</td>
      * </tr>
      * <tr>
-     * <td>qodercli</td>
-     * <td>The qodercli connector must be enabled in the workspace. Set model.modelConnectionId to the model identifier returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectorModels">ListConnectorModels</a>. model.modelName can be omitted.</td>
+     * <td><code>qodercli</code></td>
+     * <td>The qodercli connector must be enabled in the workspace. Set <code>model.modelConnectionId</code> to the model identifier returned by <code>ListConnectorModels</code>. <code>model.modelName</code> can be omitted.</td>
      * </tr>
      * <tr>
-     * <td>harness is an object, such as {&quot;type&quot;:&quot;qwenpaw&quot;}. For qodercli, set harness.configuration.connectorServiceAccountKey to the account key record ID returned by <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectors">ListConnectors</a>, not the original service account key. This field can be omitted if there is only one key record, but must be specified if there are multiple records. connectorServiceAccountName is the account name. Do not specify these two binding fields for qwenpaw.</td>
+     * <td><code>harness</code> is an object, such as <code>{&quot;type&quot;:&quot;qwenpaw&quot;}</code>. For qodercli, set <code>harness.configuration.connectorServiceAccountKey</code> to the account key record ID returned by <code>ListConnectors</code>, not the original service account key. This parameter can be omitted if there is only one key record, but must be specified if there are multiple records. <code>connectorServiceAccountName</code> is the account name. Do not specify these two binding fields for qwenpaw.</td>
      * <td></td>
      * </tr>
      * <tr>
@@ -2491,11 +2489,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tr>
      * </tbody></table>
      * <h3>Instructions, templates, and skills</h3>
-     * <p>skills uses the skill names in the workspace AI registry. If sourceType is set to REFERENCE, versions are referenced by versionSelector: use LABEL with a tag name, or VERSION with a specific version number. If the selector is omitted, LABEL/latest is used. If sourceType is set to STATIC, static files bundled with the package are used, and no version selector is provided.
-     * For template.aiRegistry, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, instruction, promptVariables, and subAgents are derived from the template, and the corresponding fields in the current request do not take effect. Explicit skills and template skills are recorded separately. You can query the target and effective versions by using configuredSkills and skills.
-     * If no template is used, you can set instructions by using instruction, declare variables by using promptVariables, and configure up to 20 sub-agents by using subAgents. The name and instruction of each sub-agent cannot be empty, and the name of each sub-agent must be unique. Tools currently use tools[].type set to MCP.</p>
+     * <p><code>skills</code> uses the skill names in the workspace AI registry. If <code>sourceType=REFERENCE</code>, versions are referenced by <code>versionSelector</code>: use <code>LABEL</code> with a tag name, or <code>VERSION</code> with a specific version number. If the selector is omitted, <code>LABEL/latest</code> is used. If <code>sourceType=STATIC</code>, static files bundled with the package are used, and no version selector is provided.
+     * For <code>template.aiRegistry</code>, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, <code>instruction</code>, <code>promptVariables</code>, and <code>subAgents</code> are derived from the template, and the corresponding fields in the current request do not take effect. Explicit skills and template skills are recorded separately. You can query the target and effective versions by using <code>configuredSkills</code> and <code>skills</code>.
+     * If no template is used, you can set instructions by using <code>instruction</code>, declare variables by using <code>promptVariables</code>, and configure up to 20 sub-agents by using <code>subAgents</code>. The name and instruction of each sub-agent cannot be empty, and the name of each sub-agent must be unique. Tools currently use <code>tools[].type=MCP</code>.</p>
      * <h3>Runtime configurations and mounts</h3>
-     * <p>Omitted fields in runtime.hpa use the following default values:</p>
+     * <p>Omitted fields in <code>runtime.hpa</code> use the following default values:</p>
      * <table>
      * <thead>
      * <tr>
@@ -2505,63 +2503,63 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tr>
      * </thead>
      * <tbody><tr>
-     * <td>enabled</td>
-     * <td>false</td>
+     * <td><code>enabled</code></td>
+     * <td><code>false</code></td>
      * <td>Specifies whether to enable elastic scaling.</td>
      * </tr>
      * <tr>
-     * <td>minSandboxCount</td>
-     * <td>1</td>
+     * <td><code>minSandboxCount</code></td>
+     * <td><code>1</code></td>
      * <td>The minimum number of instances. Valid values: 0 to 100.</td>
      * </tr>
      * <tr>
-     * <td>maxSandboxCount</td>
-     * <td>10</td>
+     * <td><code>maxSandboxCount</code></td>
+     * <td><code>10</code></td>
      * <td>The maximum number of instances. Valid values: 0 to 100. The value cannot be less than the minimum number.</td>
      * </tr>
      * <tr>
-     * <td>maxConcurrentSessionsPerSandbox</td>
-     * <td>20</td>
-     * <td>The maximum number of concurrent sessions per instance. Valid values: 1 to 20.</td>
+     * <td><code>maxConcurrentSessionsPerSandbox</code></td>
+     * <td><code>20</code></td>
+     * <td>The maximum number of concurrent sessions per instance. Valid values: 1 to 100.</td>
      * </tr>
      * <tr>
-     * <td>sessionTtlSeconds</td>
-     * <td>600</td>
-     * <td>The maximum idle time for a session, in seconds. Valid values: 60 to 86400.</td>
+     * <td><code>sessionTtlSeconds</code></td>
+     * <td><code>600</code></td>
+     * <td>The maximum idle time of a session, in seconds. Valid values: 20 to 86400.</td>
      * </tr>
      * <tr>
-     * <td>If sessionPolicy.type is set to ISOLATED_HEADER_FIELD, you must provide headerName. Do not specify this field for other policies.</td>
-     * <td></td>
-     * <td></td>
-     * </tr>
-     * <tr>
-     * <td>If network is provided, you must specify both accessInternet.enabled and accessVpc.enabled. Actual access is restricted by the workspace network configurations.</td>
+     * <td>If <code>sessionPolicy.type=ISOLATED_HEADER_FIELD</code>, you must provide <code>headerName</code>. Do not specify this parameter for other policies.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>The total number of ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path in the container, such as /data/train. It cannot conflict with platform-reserved directories, and cannot be duplicated or form parent-child directory overwrites.</td>
+     * <td>If <code>network</code> is provided, you must specify both <code>accessInternet.enabled</code> and <code>accessVpc.enabled</code>. Actual access is restricted by the workspace network configurations.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>File mounts are used to allow the agent to access persistent data. When using AgenticFS, you can first complete the access point authorization by using <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl">GetWorkspaceAgenticFsMountRamAuthorizeUrl</a>.</td>
+     * <td>The total number of <code>ossMounts</code> and <code>agenticFsMounts</code> cannot exceed 10. The mount target <code>mountPath</code> uses an absolute path in the container, such as <code>/data/train</code>. It cannot conflict with platform-reserved directories, and cannot be duplicated or form parent-child directory overwrites.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>The path for an OSS mount must be a non-empty directory prefix in a bucket. The server for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The path is an existing non-empty relative directory in the access point. You cannot mount the root directory of the access point. If readOnly is omitted, the default value is false.</td>
+     * <td>File mounts are used to allow the agent to access persistent data. When you use AgenticFS, you can first complete the access point authorization by using <code>GetWorkspaceAgenticFsMountRamAuthorizeUrl</code>.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>environment.variables configures environment variables, and environment.credentialReferences references workspace credentials. Environment variable names must be non-empty and unique, and values must be strings.</td>
+     * <td>The <code>path</code> for an OSS mount must be a non-empty directory prefix in a bucket. The <code>server</code> for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The <code>path</code> is an existing non-empty relative directory in the access point. You cannot mount the root directory of the access point. If <code>readOnly</code> is omitted, the default value is <code>false</code>.</td>
+     * <td></td>
+     * <td></td>
+     * </tr>
+     * <tr>
+     * <td><code>environment.variables</code> configures environment variables, and <code>environment.credentialReferences</code> references workspace credentials. Environment variable names must be non-empty and unique, and values must be strings.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * </tbody></table>
      * <h3>Query deployment results</h3>
-     * <p>A successful response indicates that the request is accepted. Save the agentId and use <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetManagedAgent">GetManagedAgent</a> to query latestVersionStatus, status, and sandboxPhaseCounts to confirm the configuration processing and instance status. clientToken is a reserved query parameter and currently does not provide idempotency guarantees.</p>
+     * <p>A successful response indicates that the request is accepted. Save the <code>agentId</code> and use <code>GetManagedAgent</code> to query <code>latestVersionStatus</code>, <code>status</code>, and <code>sandboxPhaseCounts</code> to confirm the configuration processing and instance status. <code>clientToken</code> is a reserved query parameter and currently does not provide idempotency guarantees.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a managed Harness agent in a specified workspace, configures the harness, model, skills, and runtime resources, and deploys the agent asynchronously.</p>
@@ -2839,10 +2837,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates a connection for model creation in a specified workspace, and configures the upstream model service address, invoke protocol, and access credentials.</p>
+     * <p>Creates a model connection in a specified workspace and configures the upstream model service endpoint, invoke protocol, and access credentials for model creation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a connection for model creation in a specified workspace, and configures the upstream model service address, invoke protocol, and access credentials.</p>
+     * <p>Creates a model connection in a specified workspace and configures the upstream model service endpoint, invoke protocol, and access credentials for model creation.</p>
      * 
      * @param tmpReq CreateModelConnectionRequest
      * @param headers map
@@ -2888,10 +2886,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates a connection for model creation in a specified workspace, and configures the upstream model service address, invoke protocol, and access credentials.</p>
+     * <p>Creates a model connection in a specified workspace and configures the upstream model service endpoint, invoke protocol, and access credentials for model creation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a connection for model creation in a specified workspace, and configures the upstream model service address, invoke protocol, and access credentials.</p>
+     * <p>Creates a model connection in a specified workspace and configures the upstream model service endpoint, invoke protocol, and access credentials for model creation.</p>
      * 
      * @param request CreateModelConnectionRequest
      * @return CreateModelConnectionResponse
@@ -3223,11 +3221,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.
-     * After the workspace is created, you can use the returned workspace ID to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace">GetWorkspace</a> to query the details, and then manage agents and associated resources in the workspace. For network configuration fields and their dependencies, see the request parameters table.</p>
+     * <p>Create an AgentCore workspace as a resource scope for organizing agents, models, MCP servers, and collaboration configurations.
+     * After successful creation, you can use the returned workspace ID to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace">GetWorkspace</a> to query details, and subsequently manage agents and associated resources in this workspace. For network configuration fields and their dependencies, see the request parameters table.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.</p>
+     * <p>Create an AgentCore workspace as a resource scope for organizing agents, models, MCP servers, and collaboration configurations.</p>
      * 
      * @param tmpReq CreateWorkspaceRequest
      * @param headers map
@@ -3245,6 +3243,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
             query.put("clientToken", request.clientToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("regionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceGroupId)) {
+            query.put("resourceGroupId", request.resourceGroupId);
         }
 
         java.util.Map<String, Object> body = new java.util.HashMap<>();
@@ -3273,11 +3279,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.
-     * After the workspace is created, you can use the returned workspace ID to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace">GetWorkspace</a> to query the details, and then manage agents and associated resources in the workspace. For network configuration fields and their dependencies, see the request parameters table.</p>
+     * <p>Create an AgentCore workspace as a resource scope for organizing agents, models, MCP servers, and collaboration configurations.
+     * After successful creation, you can use the returned workspace ID to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace">GetWorkspace</a> to query details, and subsequently manage agents and associated resources in this workspace. For network configuration fields and their dependencies, see the request parameters table.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.</p>
+     * <p>Create an AgentCore workspace as a resource scope for organizing agents, models, MCP servers, and collaboration configurations.</p>
      * 
      * @param request CreateWorkspaceRequest
      * @return CreateWorkspaceResponse
@@ -3678,10 +3684,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Deletes a saved fixed version of a specified managed or custom agent. Versions that are still referenced by service endpoints cannot be deleted, and the system-maintained latest version cannot be deleted.</p>
+     * <p>Deletes a saved fixed version of a specified managed or custom agent. You cannot delete versions that are still referenced by service endpoints or the system-maintained latest version.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes an agent version.</p>
+     * <p>Deletes a saved fixed version of a specified managed or custom agent.</p>
      * 
      * @param request DeleteAgentVersionRequest
      * @param headers map
@@ -3715,10 +3721,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Deletes a saved fixed version of a specified managed or custom agent. Versions that are still referenced by service endpoints cannot be deleted, and the system-maintained latest version cannot be deleted.</p>
+     * <p>Deletes a saved fixed version of a specified managed or custom agent. You cannot delete versions that are still referenced by service endpoints or the system-maintained latest version.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes an agent version.</p>
+     * <p>Deletes a saved fixed version of a specified managed or custom agent.</p>
      * 
      * @param request DeleteAgentVersionRequest
      * @return DeleteAgentVersionResponse
@@ -4082,15 +4088,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <p>Revokes a SCIM access token to deactivate an old token or clean up unused or expired credentials.
-     * SCIM tokens are used to authorize enterprise identity systems to send user provisioning requests to user pools. After revocation, the enterprise identity system can no longer use the token to access the SCIM endpoint.</p>
+     * A SCIM token is used to authorize an enterprise identity system to send user provisioning requests to a user pool. After revocation, the enterprise identity system can no longer use the token to access the SCIM endpoint.</p>
      * <h3>Usage</h3>
-     * <p><strong>Step 1:</strong> Query the credential list by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderSCIMCredentials">ListIdentityProviderSCIMCredentials</a> to obtain the target credentialId.
+     * <p><strong>Step 1:</strong> Query the credential list by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderSCIMCredentials">ListIdentityProviderSCIMCredentials</a> to obtain the target <code>credentialId</code>.
      * <strong>Step 2:</strong> If the enterprise identity system is still using the token, configure another valid token for it first.
      * <strong>Step 3:</strong> Call this operation to revoke the target credential, and then refresh the list to confirm the result.
      * This operation only revokes the specified token. Synchronized users, other tokens, logon configurations, and the user synchronization switch are retained. To disable user synchronization, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Revokes a specified SCIM credential. This operation does not trigger automatic creation of a new token, modify the access configuration synchronization switch, or disable SAML logon.</p>
+     * <p>Revokes a specified SCIM credential. This operation does not automatically create a new token, modify the access configuration synchronization switch, or disable SAML logon.</p>
      * 
      * @param request DeleteIdentityProviderSCIMCredentialRequest
      * @param headers map
@@ -4119,15 +4125,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <p>Revokes a SCIM access token to deactivate an old token or clean up unused or expired credentials.
-     * SCIM tokens are used to authorize enterprise identity systems to send user provisioning requests to user pools. After revocation, the enterprise identity system can no longer use the token to access the SCIM endpoint.</p>
+     * A SCIM token is used to authorize an enterprise identity system to send user provisioning requests to a user pool. After revocation, the enterprise identity system can no longer use the token to access the SCIM endpoint.</p>
      * <h3>Usage</h3>
-     * <p><strong>Step 1:</strong> Query the credential list by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderSCIMCredentials">ListIdentityProviderSCIMCredentials</a> to obtain the target credentialId.
+     * <p><strong>Step 1:</strong> Query the credential list by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderSCIMCredentials">ListIdentityProviderSCIMCredentials</a> to obtain the target <code>credentialId</code>.
      * <strong>Step 2:</strong> If the enterprise identity system is still using the token, configure another valid token for it first.
      * <strong>Step 3:</strong> Call this operation to revoke the target credential, and then refresh the list to confirm the result.
      * This operation only revokes the specified token. Synchronized users, other tokens, logon configurations, and the user synchronization switch are retained. To disable user synchronization, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Revokes a specified SCIM credential. This operation does not trigger automatic creation of a new token, modify the access configuration synchronization switch, or disable SAML logon.</p>
+     * <p>Revokes a specified SCIM credential. This operation does not automatically create a new token, modify the access configuration synchronization switch, or disable SAML logon.</p>
      * 
      * @param request DeleteIdentityProviderSCIMCredentialRequest
      * @return DeleteIdentityProviderSCIMCredentialResponse
@@ -4142,9 +4148,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>Deletes the image cache association in a workspace and checks agent references and instance usage before submission.</p>
      * <h3>Deletion conditions</h3>
-     * <p>The deletion request is rejected if the cache is still referenced by an agent with the cache switch enabled, or if the cache is still in use by instances or being released. You can first query <code>agentCount</code>, <code>canDelete</code>, and <code>deleteBlockReason</code> by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache">GetImageCache</a>.</p>
+     * <p>The deletion request is rejected if the cache is still referenced by an agent with the cache switch enabled, or if the cache is still in use by instances or being released. You can first query agentCount, canDelete, and deleteBlockReason by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache">GetImageCache</a>.</p>
      * <h3>Query results</h3>
-     * <p>The <code>imageId</code> in the response corresponds to this request. The current implementation of <code>deletionPending</code> returns <code>false</code>. To check whether the cache is still visible, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache">GetImageCache</a> or <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListImageCaches">ListImageCaches</a>.
+     * <p>The imageId in the response corresponds to this request. The current implementation of deletionPending returns false. To confirm whether the cache is still visible, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache">GetImageCache</a> or <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListImageCaches">ListImageCaches</a>.
      * This operation deletes the cache association in the specified workspace. It does not delete the source ACR repository or the source image.</p>
      * 
      * <b>summary</b> : 
@@ -4188,9 +4194,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>Deletes the image cache association in a workspace and checks agent references and instance usage before submission.</p>
      * <h3>Deletion conditions</h3>
-     * <p>The deletion request is rejected if the cache is still referenced by an agent with the cache switch enabled, or if the cache is still in use by instances or being released. You can first query <code>agentCount</code>, <code>canDelete</code>, and <code>deleteBlockReason</code> by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache">GetImageCache</a>.</p>
+     * <p>The deletion request is rejected if the cache is still referenced by an agent with the cache switch enabled, or if the cache is still in use by instances or being released. You can first query agentCount, canDelete, and deleteBlockReason by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache">GetImageCache</a>.</p>
      * <h3>Query results</h3>
-     * <p>The <code>imageId</code> in the response corresponds to this request. The current implementation of <code>deletionPending</code> returns <code>false</code>. To check whether the cache is still visible, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache">GetImageCache</a> or <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListImageCaches">ListImageCaches</a>.
+     * <p>The imageId in the response corresponds to this request. The current implementation of deletionPending returns false. To confirm whether the cache is still visible, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache">GetImageCache</a> or <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListImageCaches">ListImageCaches</a>.
      * This operation deletes the cache association in the specified workspace. It does not delete the source ACR repository or the source image.</p>
      * 
      * <b>summary</b> : 
@@ -4615,10 +4621,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Submits an asynchronous deletion task for a specified model connection. The connection cannot be deleted if it has associated models or runtime references.</p>
+     * <p>Submits an asynchronous deletion task for a specified model connection. The connection cannot be deleted if associated models or runtime references exist.</p>
      * 
      * <b>summary</b> : 
-     * <p>Submits an asynchronous deletion task for a specified model connection. The connection cannot be deleted if it has associated models or runtime references.</p>
+     * <p>Submits an asynchronous deletion task for a specified model connection. The connection cannot be deleted if associated models or runtime references exist.</p>
      * 
      * @param request DeleteModelConnectionRequest
      * @param headers map
@@ -4652,10 +4658,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Submits an asynchronous deletion task for a specified model connection. The connection cannot be deleted if it has associated models or runtime references.</p>
+     * <p>Submits an asynchronous deletion task for a specified model connection. The connection cannot be deleted if associated models or runtime references exist.</p>
      * 
      * <b>summary</b> : 
-     * <p>Submits an asynchronous deletion task for a specified model connection. The connection cannot be deleted if it has associated models or runtime references.</p>
+     * <p>Submits an asynchronous deletion task for a specified model connection. The connection cannot be deleted if associated models or runtime references exist.</p>
      * 
      * @param request DeleteModelConnectionRequest
      * @return DeleteModelConnectionResponse
@@ -4926,7 +4932,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <p>Deletes a workspace that is no longer in use and ends the management lifecycle of the workspace.
-     * If you repeatedly delete the same workspace that is in the <code>Deleting</code> or <code>Deleted</code> state, the API operation processes the request based on idempotence.</p>
+     * Repeated requests to delete the same workspace in the <code>Deleting</code> or <code>Deleted</code> state are processed idempotently.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes a workspace that is no longer in use and ends the management lifecycle of the workspace.</p>
@@ -4938,8 +4944,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
      */
     public DeleteWorkspaceResponse deleteWorkspaceWithOptions(String workspaceId, DeleteWorkspaceRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
-            new TeaPair("headers", headers)
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
         ));
         com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
             new TeaPair("action", "DeleteWorkspace"),
@@ -4958,7 +4970,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <p>Deletes a workspace that is no longer in use and ends the management lifecycle of the workspace.
-     * If you repeatedly delete the same workspace that is in the <code>Deleting</code> or <code>Deleted</code> state, the API operation processes the request based on idempotence.</p>
+     * Repeated requests to delete the same workspace in the <code>Deleting</code> or <code>Deleted</code> state are processed idempotently.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes a workspace that is no longer in use and ends the management lifecycle of the workspace.</p>
@@ -5227,10 +5239,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Uses the <code>clientToken</code> from a create or update request to retrieve a custom image preparation task, which allows you to continue querying the processing progress if the request response is lost.</p>
+     * <p>Uses the <code>clientToken</code> from a create or update request to retrieve a custom image preparation task. This allows you to continue querying the processing progress if the request response is lost.</p>
      * <h3>Search scope</h3>
      * <p>Pass the <code>clientToken</code> used when submitting <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateCustomAgent">CreateCustomAgent</a> or <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateCustomAgent">UpdateCustomAgent</a> as a query parameter, and use the original workspace.
-     * The preparation task can be retrieved only if the acceptance result of that submission includes <code>imagePreparation</code>. If no corresponding preparation task exists, a resource not found error is returned.</p>
+     * The preparation task can be retrieved only if the submission result includes <code>imagePreparation</code>. If no corresponding preparation task exists, a resource not found error is returned.</p>
      * <h3>Query phases</h3>
      * <table>
      * <thead>
@@ -5253,11 +5265,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tr>
      * <tr>
      * <td><code>HEALTH_CHECKING</code></td>
-     * <td>Waiting for the target version instance to be ready.</td>
+     * <td>Waiting for the target version instances to be ready.</td>
      * </tr>
      * <tr>
      * <td><code>SUCCEEDED</code></td>
-     * <td>The target version is deployed successfully.</td>
+     * <td>The target version deployment succeeded.</td>
      * </tr>
      * <tr>
      * <td><code>FAILED</code></td>
@@ -5265,10 +5277,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tr>
      * <tr>
      * <td><code>CANCELLED</code></td>
-     * <td>The target version has been replaced by a subsequent configuration or canceled.</td>
+     * <td>The target version was replaced by a subsequent configuration or canceled.</td>
      * </tr>
      * <tr>
-     * <td>After the task is found, you can use the <code>preparationId</code> to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation">GetCustomAgentImagePreparation</a> for continuous queries.</td>
+     * <td>After you find the task, you can use preparationId to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation">GetCustomAgentImagePreparation</a> to continuously query the task status.</td>
      * <td></td>
      * </tr>
      * </tbody></table>
@@ -5308,10 +5320,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Uses the <code>clientToken</code> from a create or update request to retrieve a custom image preparation task, which allows you to continue querying the processing progress if the request response is lost.</p>
+     * <p>Uses the <code>clientToken</code> from a create or update request to retrieve a custom image preparation task. This allows you to continue querying the processing progress if the request response is lost.</p>
      * <h3>Search scope</h3>
      * <p>Pass the <code>clientToken</code> used when submitting <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateCustomAgent">CreateCustomAgent</a> or <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateCustomAgent">UpdateCustomAgent</a> as a query parameter, and use the original workspace.
-     * The preparation task can be retrieved only if the acceptance result of that submission includes <code>imagePreparation</code>. If no corresponding preparation task exists, a resource not found error is returned.</p>
+     * The preparation task can be retrieved only if the submission result includes <code>imagePreparation</code>. If no corresponding preparation task exists, a resource not found error is returned.</p>
      * <h3>Query phases</h3>
      * <table>
      * <thead>
@@ -5334,11 +5346,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tr>
      * <tr>
      * <td><code>HEALTH_CHECKING</code></td>
-     * <td>Waiting for the target version instance to be ready.</td>
+     * <td>Waiting for the target version instances to be ready.</td>
      * </tr>
      * <tr>
      * <td><code>SUCCEEDED</code></td>
-     * <td>The target version is deployed successfully.</td>
+     * <td>The target version deployment succeeded.</td>
      * </tr>
      * <tr>
      * <td><code>FAILED</code></td>
@@ -5346,10 +5358,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tr>
      * <tr>
      * <td><code>CANCELLED</code></td>
-     * <td>The target version has been replaced by a subsequent configuration or canceled.</td>
+     * <td>The target version was replaced by a subsequent configuration or canceled.</td>
      * </tr>
      * <tr>
-     * <td>After the task is found, you can use the <code>preparationId</code> to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation">GetCustomAgentImagePreparation</a> for continuous queries.</td>
+     * <td>After you find the task, you can use preparationId to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation">GetCustomAgentImagePreparation</a> to continuously query the task status.</td>
      * <td></td>
      * </tr>
      * </tbody></table>
@@ -7409,12 +7421,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <thead>
      * <tr>
      * <th><code>status</code></th>
-     * <th>Description</th>
+     * <th>Meaning</th>
      * </tr>
      * </thead>
      * <tbody><tr>
      * <td><code>PENDING</code></td>
-     * <td>Preparing. Continue querying.</td>
+     * <td>Preparing. Continue to query.</td>
      * </tr>
      * <tr>
      * <td><code>READY</code></td>
@@ -7438,7 +7450,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tr>
      * </tbody></table>
      * <h3>Usage and deletion</h3>
-     * <p><code>agentCount</code> indicates the number of agents that have the cache switch enabled and reference this cache. <code>canDelete</code> and <code>deleteBlockReason</code> indicate whether the cache can be deleted and the reason for blocking deletion. Deletion requests will recheck the usage.
+     * <p><code>agentCount</code> indicates the number of agents that have enabled the cache switch and reference this cache. <code>canDelete</code> and <code>deleteBlockReason</code> indicate whether the cache can be deleted and the reason for blocking deletion. Deletion requests will recheck the usage.
      * The query scope of this operation is determined by <code>regionId</code>, <code>workspaceId</code>, and <code>imageId</code>.</p>
      * 
      * <b>summary</b> : 
@@ -7486,12 +7498,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <thead>
      * <tr>
      * <th><code>status</code></th>
-     * <th>Description</th>
+     * <th>Meaning</th>
      * </tr>
      * </thead>
      * <tbody><tr>
      * <td><code>PENDING</code></td>
-     * <td>Preparing. Continue querying.</td>
+     * <td>Preparing. Continue to query.</td>
      * </tr>
      * <tr>
      * <td><code>READY</code></td>
@@ -7515,7 +7527,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tr>
      * </tbody></table>
      * <h3>Usage and deletion</h3>
-     * <p><code>agentCount</code> indicates the number of agents that have the cache switch enabled and reference this cache. <code>canDelete</code> and <code>deleteBlockReason</code> indicate whether the cache can be deleted and the reason for blocking deletion. Deletion requests will recheck the usage.
+     * <p><code>agentCount</code> indicates the number of agents that have enabled the cache switch and reference this cache. <code>canDelete</code> and <code>deleteBlockReason</code> indicate whether the cache can be deleted and the reason for blocking deletion. Deletion requests will recheck the usage.
      * The query scope of this operation is determined by <code>regionId</code>, <code>workspaceId</code>, and <code>imageId</code>.</p>
      * 
      * <b>summary</b> : 
@@ -9443,10 +9455,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paging query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabling status. If assetId is specified, sorting by chunkSeq is applied, and the nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting by assetId and chunkSeq is applied, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.</p>
+     * <p>Performs a paging query for the currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabled status. If assetId is specified, sorting is by chunkSeq, and nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting is by assetId and chunkSeq, and a full-knowledge-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.</p>
      * 
      * <b>summary</b> : 
-     * <p>Performs a paging query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabling status. If assetId is specified, sorting by chunkSeq is applied, and the nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting by assetId and chunkSeq is applied, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.</p>
+     * <p>Performs a paging query for the currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabled status. If assetId is specified, sorting is by chunkSeq, and nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting is by assetId and chunkSeq, and a full-knowledge-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.</p>
      * 
      * @param request ListChunksRequest
      * @param headers map
@@ -9496,10 +9508,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paging query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabling status. If assetId is specified, sorting by chunkSeq is applied, and the nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting by assetId and chunkSeq is applied, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.</p>
+     * <p>Performs a paging query for the currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabled status. If assetId is specified, sorting is by chunkSeq, and nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting is by assetId and chunkSeq, and a full-knowledge-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.</p>
      * 
      * <b>summary</b> : 
-     * <p>Performs a paging query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabling status. If assetId is specified, sorting by chunkSeq is applied, and the nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting by assetId and chunkSeq is applied, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.</p>
+     * <p>Performs a paging query for the currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabled status. If assetId is specified, sorting is by chunkSeq, and nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting is by assetId and chunkSeq, and a full-knowledge-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.</p>
      * 
      * @param request ListChunksRequest
      * @return ListChunksResponse
@@ -12101,6 +12113,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
             query.put("nextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceGroupId)) {
+            query.put("resourceGroupId", request.resourceGroupId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.skip)) {
@@ -15868,6 +15884,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         }
 
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
             query.put("clientToken", request.clientToken);
         }

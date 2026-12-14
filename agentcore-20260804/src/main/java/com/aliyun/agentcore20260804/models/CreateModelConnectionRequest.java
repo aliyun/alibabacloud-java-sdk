@@ -84,7 +84,7 @@ public class CreateModelConnectionRequest extends TeaModel {
 
     public static class CreateModelConnectionRequestBodyGovernanceFallbackConfig extends TeaModel {
         /**
-         * <p>The fallback target. A value of null indicates that the target is cleared, but the switch is retained.</p>
+         * <p>The fallback target. A null value indicates that the target is cleared, but the switch is retained.</p>
          * 
          * <strong>if can be null:</strong>
          * <p>true</p>
@@ -93,7 +93,7 @@ public class CreateModelConnectionRequest extends TeaModel {
         public CreateModelConnectionRequestBodyGovernanceFallbackConfigTarget target;
 
         /**
-         * <p>The trigger scope. UPSTREAM_ONLY indicates upstream errors only. GATEWAY_AND_UPSTREAM indicates both gateway and upstream errors.</p>
+         * <p>The trigger scope. Valid values: UPSTREAM_ONLY (upstream errors only) and GATEWAY_AND_UPSTREAM (gateway and upstream errors).</p>
          * 
          * <strong>example:</strong>
          * <p>UPSTREAM_ONLY</p>
@@ -126,7 +126,7 @@ public class CreateModelConnectionRequest extends TeaModel {
 
     public static class CreateModelConnectionRequestBodyGovernanceFallback extends TeaModel {
         /**
-         * <p>The fallback parameters. When this parameter is passed, the entire configuration is replaced. Null values are not accepted.</p>
+         * <p>The fallback parameters. The entire configuration is replaced when this parameter is passed. Null values are not accepted.</p>
          * 
          * <strong>if can be null:</strong>
          * <p>false</p>
@@ -135,7 +135,7 @@ public class CreateModelConnectionRequest extends TeaModel {
         public CreateModelConnectionRequestBodyGovernanceFallbackConfig config;
 
         /**
-         * <p>Specifies whether to enable the feature. If the feature is disabled, the parameters are retained. If the feature is enabled and the target is empty, the fallback is not executed.</p>
+         * <p>Specifies whether to enable the feature. If disabled, the parameters are retained. If enabled and the target is empty, the fallback is not executed.</p>
          */
         @NameInMap("enabled")
         public Boolean enabled;
@@ -190,7 +190,7 @@ public class CreateModelConnectionRequest extends TeaModel {
 
     public static class CreateModelConnectionRequestBodyGovernanceRetry extends TeaModel {
         /**
-         * <p>The basic retry parameters. When this parameter is passed, the entire configuration is replaced. Null values are not accepted.</p>
+         * <p>The basic retry parameters. The entire configuration is replaced when this parameter is passed. Null values are not accepted.</p>
          * 
          * <strong>if can be null:</strong>
          * <p>false</p>
@@ -199,7 +199,7 @@ public class CreateModelConnectionRequest extends TeaModel {
         public CreateModelConnectionRequestBodyGovernanceRetryConfig config;
 
         /**
-         * <p>Specifies whether to enable the feature. If this parameter is missing, the original value is retained.</p>
+         * <p>Specifies whether to enable the feature. If this parameter is not specified, the original value is retained.</p>
          */
         @NameInMap("enabled")
         public Boolean enabled;
@@ -229,7 +229,7 @@ public class CreateModelConnectionRequest extends TeaModel {
 
     public static class CreateModelConnectionRequestBodyGovernanceTimeoutConfig extends TeaModel {
         /**
-         * <p>The timeout period in seconds. The value must be a non-negative integer. A value of 0 indicates no limit.</p>
+         * <p>The timeout period in seconds. The value must be a non-negative integer. A value of 0 indicates no limit for this item.</p>
          * 
          * <strong>example:</strong>
          * <p>60</p>
@@ -254,7 +254,7 @@ public class CreateModelConnectionRequest extends TeaModel {
 
     public static class CreateModelConnectionRequestBodyGovernanceTimeout extends TeaModel {
         /**
-         * <p>The request timeout parameters. When this parameter is passed, the entire configuration is replaced. Null values are not accepted.</p>
+         * <p>The request timeout parameters. The entire configuration is replaced when this parameter is passed. Null values are not accepted.</p>
          * 
          * <strong>if can be null:</strong>
          * <p>false</p>
@@ -263,7 +263,7 @@ public class CreateModelConnectionRequest extends TeaModel {
         public CreateModelConnectionRequestBodyGovernanceTimeoutConfig config;
 
         /**
-         * <p>Specifies whether to enable the feature. If this parameter is missing, the original value is retained.</p>
+         * <p>Specifies whether to enable the feature. If this parameter is not specified, the original value is retained.</p>
          */
         @NameInMap("enabled")
         public Boolean enabled;
@@ -350,7 +350,7 @@ public class CreateModelConnectionRequest extends TeaModel {
         public java.util.List<String> apiKeys;
 
         /**
-         * <p>The description of the model connection. The description can be up to 255 characters in length.</p>
+         * <p>The description of the model connection. The maximum length is 255 characters.</p>
          * 
          * <strong>example:</strong>
          * <p>description</p>
@@ -359,7 +359,7 @@ public class CreateModelConnectionRequest extends TeaModel {
         public String description;
 
         /**
-         * <p>The absolute HTTP or HTTPS URL of the upstream model service. The URL can be up to 1,024 characters in length.</p>
+         * <p>The absolute HTTP or HTTPS URL of the upstream model service. The maximum length is 1,024 characters.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -378,7 +378,7 @@ public class CreateModelConnectionRequest extends TeaModel {
         public CreateModelConnectionRequestBodyGovernance governance;
 
         /**
-         * <p>The name of the model connection. The name must be 1 to 128 non-whitespace characters in length.</p>
+         * <p>The name of the model connection. The value must be 1 to 128 non-whitespace characters in length.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -388,7 +388,7 @@ public class CreateModelConnectionRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The model invoke protocol. Currently, only OpenAI/v1 is supported. If the Settings are not specified during model creation, this default value is used.</p>
+         * <p>The model invoke protocol. Currently, only OpenAI/v1 is supported. If Settings are not specified during model creation, this default value is used.</p>
          * 
          * <strong>example:</strong>
          * <p>OpenAI/v1</p>
@@ -397,7 +397,7 @@ public class CreateModelConnectionRequest extends TeaModel {
         public String protocol;
 
         /**
-         * <p>The model provider type. Predefined providers can be queried by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListPredefinedModelProviders">ListPredefinedModelProviders</a>. The custom, anthropic, and gemini types are also supported.</p>
+         * <p>The model provider type. Predefined providers can be queried by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListPredefinedModelProviders">ListPredefinedModelProviders</a>. In addition, custom, anthropic, and gemini are supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CompleteAssetUploadRequest extends TeaModel {
     /**
-     * <p>Explicitly specifies the upload session returned by BeginAssetUpload to prevent delayed confirmations from affecting subsequent uploads.</p>
+     * <p>Explicitly specifies the upload session returned by BeginAssetUpload to prevent late confirmations from affecting subsequent uploads.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("body")

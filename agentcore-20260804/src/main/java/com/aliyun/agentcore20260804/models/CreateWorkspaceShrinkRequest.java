@@ -19,6 +19,24 @@ public class CreateWorkspaceShrinkRequest extends TeaModel {
     @NameInMap("clientToken")
     public String clientToken;
 
+    /**
+     * <p>The region ID where the workspace is located.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cn-hangzhou</p>
+     */
+    @NameInMap("regionId")
+    public String regionId;
+
+    /**
+     * <p>The resource group to which the workspace belongs. If omitted, the default resource group of the account is used.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>rg-acfm1234567890</p>
+     */
+    @NameInMap("resourceGroupId")
+    public String resourceGroupId;
+
     public static CreateWorkspaceShrinkRequest build(java.util.Map<String, ?> map) throws Exception {
         CreateWorkspaceShrinkRequest self = new CreateWorkspaceShrinkRequest();
         return TeaModel.build(map, self);
@@ -38,6 +56,22 @@ public class CreateWorkspaceShrinkRequest extends TeaModel {
     }
     public String getClientToken() {
         return this.clientToken;
+    }
+
+    public CreateWorkspaceShrinkRequest setRegionId(String regionId) {
+        this.regionId = regionId;
+        return this;
+    }
+    public String getRegionId() {
+        return this.regionId;
+    }
+
+    public CreateWorkspaceShrinkRequest setResourceGroupId(String resourceGroupId) {
+        this.resourceGroupId = resourceGroupId;
+        return this;
+    }
+    public String getResourceGroupId() {
+        return this.resourceGroupId;
     }
 
 }

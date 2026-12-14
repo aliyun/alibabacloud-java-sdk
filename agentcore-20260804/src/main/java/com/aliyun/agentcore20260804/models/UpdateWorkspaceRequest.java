@@ -5,6 +5,15 @@ import com.aliyun.tea.*;
 
 public class UpdateWorkspaceRequest extends TeaModel {
     /**
+     * <p>工作空间所在的地域 ID。</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cn-hangzhou</p>
+     */
+    @NameInMap("RegionId")
+    public String regionId;
+
+    /**
      * <p>The update workspace request body.</p>
      */
     @NameInMap("body")
@@ -22,6 +31,14 @@ public class UpdateWorkspaceRequest extends TeaModel {
     public static UpdateWorkspaceRequest build(java.util.Map<String, ?> map) throws Exception {
         UpdateWorkspaceRequest self = new UpdateWorkspaceRequest();
         return TeaModel.build(map, self);
+    }
+
+    public UpdateWorkspaceRequest setRegionId(String regionId) {
+        this.regionId = regionId;
+        return this;
+    }
+    public String getRegionId() {
+        return this.regionId;
     }
 
     public UpdateWorkspaceRequest setBody(UpdateWorkspaceRequestBody body) {

@@ -78,7 +78,7 @@ public class CreateAgentIMChannelRequest extends TeaModel {
 
     public static class CreateAgentIMChannelRequestBody extends TeaModel {
         /**
-         * <p>The channel behavior configuration.</p>
+         * <p>The channel behavior configuration. The first phase supports controlling the display of the thinking process and tool calling.</p>
          */
         @NameInMap("channelConfig")
         public CreateAgentIMChannelRequestBodyChannelConfig channelConfig;
@@ -94,7 +94,7 @@ public class CreateAgentIMChannelRequest extends TeaModel {
         public String channelType;
 
         /**
-         * <p>The channel credentials. You must pass all credential fields and ensure that the field values are non-empty strings. For DingTalk, use clientID and clientSecret. For Lark, use appId and appSecret. For WeCom, use botId and secret.</p>
+         * <p>The channel credentials. All fields must be provided and their values must be non-empty strings. For DingTalk, use clientID and clientSecret. For Lark, use appId and appSecret. For WeCom, use botId and secret.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("credential")
@@ -107,7 +107,7 @@ public class CreateAgentIMChannelRequest extends TeaModel {
         public Boolean enabled;
 
         /**
-         * <p>Optional. For high-code agents, you can specify the protocol supported by the selected service endpoint. If you do not specify this parameter, the system automatically selects a protocol. If both protocols are supported, AG-UI is preferred.</p>
+         * <p>Optional. For high-code agents, you can specify the protocol supported by the selected service endpoint. If not specified, the protocol is automatically selected. If both protocols are supported, AG-UI is preferred.</p>
          * 
          * <strong>example:</strong>
          * <p>OPENAI_CHAT_COMPLETIONS</p>
@@ -116,7 +116,7 @@ public class CreateAgentIMChannelRequest extends TeaModel {
         public String protocolType;
 
         /**
-         * <p>The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public address.</p>
+         * <p>The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public access address.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetAgentIMChannelResponseBody extends TeaModel {
     /**
-     * <p>The business status code. The value is SUCCESS if the request is successful.</p>
+     * <p>The business status code. The value is SUCCESS for a successful request.</p>
      * 
      * <strong>example:</strong>
      * <p>SUCCESS</p>
@@ -20,7 +20,7 @@ public class GetAgentIMChannelResponseBody extends TeaModel {
     public GetAgentIMChannelResponseBodyData data;
 
     /**
-     * <p>The HTTP status code. The value is 200 if the request is successful.</p>
+     * <p>The HTTP status code. The value is 200 for a successful request.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -29,7 +29,7 @@ public class GetAgentIMChannelResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The message about the request processing result.</p>
+     * <p>The request processing result message.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -143,7 +143,7 @@ public class GetAgentIMChannelResponseBody extends TeaModel {
 
     public static class GetAgentIMChannelResponseBodyDataCredentialSummary extends TeaModel {
         /**
-         * <p>The list of configured secret field names, excluding secret values.</p>
+         * <p>The list of configured secret field names. Secret values are not included.</p>
          */
         @NameInMap("configuredSecretFields")
         public java.util.List<String> configuredSecretFields;
@@ -200,7 +200,7 @@ public class GetAgentIMChannelResponseBody extends TeaModel {
         public String appliedProtocolType;
 
         /**
-         * <p>The behavior configuration of the channel.</p>
+         * <p>The channel behavior configuration.</p>
          */
         @NameInMap("channelConfig")
         public GetAgentIMChannelResponseBodyDataChannelConfig channelConfig;
@@ -224,7 +224,7 @@ public class GetAgentIMChannelResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The credential summary of the channel. Only non-sensitive fields and configured secret field names are returned. Secret values are not returned.</p>
+         * <p>The channel credential summary. Only non-sensitive fields and configured secret field names are returned. Secret values are not returned.</p>
          */
         @NameInMap("credentialSummary")
         public GetAgentIMChannelResponseBodyDataCredentialSummary credentialSummary;
@@ -236,7 +236,7 @@ public class GetAgentIMChannelResponseBody extends TeaModel {
         public Boolean enabled;
 
         /**
-         * <p>The public network access URL of the attached ServiceEndpoint.</p>
+         * <p>The public network access URL of the attached service endpoint.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://agent.example.com">https://agent.example.com</a></p>
@@ -254,7 +254,7 @@ public class GetAgentIMChannelResponseBody extends TeaModel {
         public String imChannelId;
 
         /**
-         * <p>The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public IP address.</p>
+         * <p>The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public access address.</p>
          * 
          * <strong>example:</strong>
          * <p>se-1</p>
@@ -263,7 +263,7 @@ public class GetAgentIMChannelResponseBody extends TeaModel {
         public String serviceEndpointId;
 
         /**
-         * <p>The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (delete failed).</p>
+         * <p>The IM channel status. Valid values: CREATING (Creating), READY (Ready), UPDATING (Updating), FAILED (Failed), DELETING (Deleting), and DELETE_FAILED (Delete failed).</p>
          * 
          * <strong>example:</strong>
          * <p>READY</p>
