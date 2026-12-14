@@ -23,7 +23,7 @@ public class DescribeVpcFirewallZoneRequest extends TeaModel {
     public String environment;
 
     /**
-     * <p>The language type.</p>
+     * <p>The language.</p>
      * 
      * <strong>example:</strong>
      * <p>zh</p>
