@@ -54,13 +54,13 @@ public class GetMissionResponseBody extends TeaModel {
     public String displayName;
 
     /**
-     * <p>Indicates whether the mission is enabled.</p>
+     * <p>Specifies whether the mission is enabled.</p>
      */
     @NameInMap("enabled")
     public Boolean enabled;
 
     /**
-     * <p>The name of the mission. The name can contain lowercase letters, digits, hyphens (-), and underscores (_). It must start with a lowercase letter or a digit and cannot exceed 64 characters in length.</p>
+     * <p>The name of the mission. The name can contain lowercase letters, digits, hyphens (-), and underscores (_). It must start with a lowercase letter or a digit and be up to 64 characters in length.</p>
      * 
      * <strong>example:</strong>
      * <p>daily-ops-mission</p>
@@ -100,7 +100,7 @@ public class GetMissionResponseBody extends TeaModel {
     public String updateTime;
 
     /**
-     * <p>The custom variable key-value pairs at the mission level. This is a JSON object where the values are strings.</p>
+     * <p>The key-value pairs of custom variables at the mission level. The variables are represented as a JSON object with string values.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;workspace&quot;:&quot;default-workspace&quot;,&quot;region&quot;:&quot;cn-hangzhou&quot;}</p>
@@ -219,12 +219,7 @@ public class GetMissionResponseBody extends TeaModel {
 
     public static class GetMissionResponseBodyBlueprintCalendar extends TeaModel {
         /**
-         * <p>(Reserved field. Not currently supported.) The concurrent execution policy. Valid values:</p>
-         * <ul>
-         * <li>skip: Skips the current trigger if the previous task is not completed.</li>
-         * <li>queue: Queues the task for execution.
-         * Default value: skip.</li>
-         * </ul>
+         * <p>(Reserved field. Not supported.) The concurrent execution policy. Valid values: skip (skips the current trigger if the previous task is not completed) and queue (queues the task for execution). Default value: skip.</p>
          * 
          * <strong>example:</strong>
          * <p>skip</p>
@@ -233,7 +228,7 @@ public class GetMissionResponseBody extends TeaModel {
         public String concurrencyPolicy;
 
         /**
-         * <p>(Reserved field. Not currently supported.) The trigger delay time in seconds. Valid values: 0 to 86400. Default value: 0.</p>
+         * <p>(Reserved field. Not supported.) The trigger delay time in seconds. Valid values: 0 to 86400. Default value: 0.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -242,16 +237,16 @@ public class GetMissionResponseBody extends TeaModel {
         public Integer delay;
 
         /**
-         * <p>(Reserved field. Not currently supported.) The description of the blueprint. The length cannot exceed 512 characters.</p>
+         * <p>(Reserved field. Not supported.) The description of the blueprint. The length cannot exceed 512 characters.</p>
          * 
          * <strong>example:</strong>
-         * <p>Periodically checks the health status of core services daily and outputs an inspection report</p>
+         * <p>Checks the health status of core services daily on a schedule and outputs an inspection report</p>
          */
         @NameInMap("description")
         public String description;
 
         /**
-         * <p>(Reserved field. Not currently supported.) The display name of the blueprint. The length cannot exceed 255 characters.</p>
+         * <p>(Reserved field. Not supported.) The display name of the blueprint. The length cannot exceed 255 characters.</p>
          * 
          * <strong>example:</strong>
          * <p>Daily health inspection</p>
@@ -260,13 +255,13 @@ public class GetMissionResponseBody extends TeaModel {
         public String displayName;
 
         /**
-         * <p>(Reserved field. Not currently supported.) Specifies whether the blueprint is enabled.</p>
+         * <p>(Reserved field. Not supported.) Specifies whether the blueprint is enabled.</p>
          */
         @NameInMap("enabled")
         public Boolean enabled;
 
         /**
-         * <p>(Reserved field. Not currently supported.) The unique identifier of the blueprint. It must be unique within the current mission and be 1 to 64 characters in length.</p>
+         * <p>(Reserved field. Not supported.) The unique identifier of the blueprint. It must be unique within the current mission and be 1 to 64 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>calendar-daily-check</p>
@@ -275,7 +270,7 @@ public class GetMissionResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>(Reserved field. Not currently supported.) The task scheduling priority. Valid values: 1 to 10. A larger value indicates a higher priority. Default value: 1.</p>
+         * <p>(Reserved field. Not supported.) The task scheduling priority. Valid values: 1 to 10. A larger value indicates a higher priority. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -284,16 +279,16 @@ public class GetMissionResponseBody extends TeaModel {
         public Integer priority;
 
         /**
-         * <p>(Reserved field. Not currently supported.) The execution instruction (prompt) passed to the digital employee when the task is triggered. The length cannot exceed 65,536 characters.</p>
+         * <p>(Reserved field. Not supported.) The execution instruction (prompt) passed to the digital employee when the task is triggered. The length cannot exceed 65,536 characters.</p>
          * 
          * <strong>example:</strong>
-         * <p>Check the error logs and latency metrics of core services over the past 24 hours, and output an inspection summary</p>
+         * <p>Check the error logs and latency metrics of core services over the past 24 hours and output an inspection summary</p>
          */
         @NameInMap("prompt")
         public String prompt;
 
         /**
-         * <p>(Reserved field. Not currently supported.) The iCalendar RRULE recurrence rule expression that complies with RFC 5545. The length cannot exceed 1,024 characters.</p>
+         * <p>(Reserved field. Not supported.) The iCalendar RRULE recurrence rule expression that complies with RFC 5545. The length cannot exceed 1,024 characters.</p>
          * 
          * <strong>example:</strong>
          * <p>FREQ=WEEKLY;BYDAY=MO,WE,FR;BYHOUR=9;BYMINUTE=0</p>
@@ -302,13 +297,13 @@ public class GetMissionResponseBody extends TeaModel {
         public String rrule;
 
         /**
-         * <p>(Reserved field. Not currently supported.) Specifies whether to trigger execution immediately after creation or enabling. Do not use this field.</p>
+         * <p>(Reserved field. Not supported.) Specifies whether to trigger execution immediately after creation or enabling. Do not use this field.</p>
          */
         @NameInMap("runImmediately")
         public Boolean runImmediately;
 
         /**
-         * <p>(Reserved field. Not currently supported.) The scheduling time zone in the ±HHMM format. Default value: +0800.</p>
+         * <p>(Reserved field. Not supported.) The scheduling time zone in the ±HHMM format. Default value: +0800.</p>
          * 
          * <strong>example:</strong>
          * <p>+0800</p>
@@ -317,7 +312,7 @@ public class GetMissionResponseBody extends TeaModel {
         public String timeZone;
 
         /**
-         * <p>(Reserved field. Not currently supported.) The timeout period for a single task execution in seconds. Valid values: 60 to 7200. Default value: 3600.</p>
+         * <p>(Reserved field. Not supported.) The timeout period for a single task execution in seconds. Valid values: 60 to 7200. Default value: 3600.</p>
          * 
          * <strong>example:</strong>
          * <p>3600</p>
@@ -326,7 +321,7 @@ public class GetMissionResponseBody extends TeaModel {
         public Integer timeoutSeconds;
 
         /**
-         * <p>(Reserved field. Not currently supported.) The custom variable key-value pairs passed to the blueprint task. The value is a JSON object where values are strings.</p>
+         * <p>(Reserved field. Not supported.) The custom variable key-value pairs passed to the blueprint task, formatted as a JSON object with string values.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;workspace&quot;:&quot;default-workspace&quot;,&quot;env&quot;:&quot;prod&quot;}</p>
@@ -447,12 +442,7 @@ public class GetMissionResponseBody extends TeaModel {
 
     public static class GetMissionResponseBodyBlueprintCron extends TeaModel {
         /**
-         * <p>The concurrent execution policy. Valid values:</p>
-         * <ul>
-         * <li>skip: Skips the current trigger if the previous task is not completed.</li>
-         * <li>queue: Queues the task for execution.
-         * Default value: skip.</li>
-         * </ul>
+         * <p>The concurrent execution policy. Valid values: skip (skips the current trigger if the previous task is not completed) and queue (queues the task for execution). Default value: skip.</p>
          * 
          * <strong>example:</strong>
          * <p>skip</p>
@@ -482,7 +472,7 @@ public class GetMissionResponseBody extends TeaModel {
          * <p>The description of the blueprint. The length cannot exceed 512 characters.</p>
          * 
          * <strong>example:</strong>
-         * <p>Periodically checks the health status of core services daily and outputs an inspection report</p>
+         * <p>Checks the health status of core services daily on a schedule and outputs an inspection report</p>
          */
         @NameInMap("description")
         public String description;
@@ -524,13 +514,13 @@ public class GetMissionResponseBody extends TeaModel {
          * <p>The execution instruction (prompt) passed to the digital employee when the task is triggered. The length cannot exceed 65,536 characters.</p>
          * 
          * <strong>example:</strong>
-         * <p>Check the error logs and latency metrics of core services over the past 24 hours, and output an inspection summary</p>
+         * <p>Check the error logs and latency metrics of core services over the past 24 hours and output an inspection summary</p>
          */
         @NameInMap("prompt")
         public String prompt;
 
         /**
-         * <p>Reserved field. Not currently supported. Specifies whether to trigger execution immediately after creation or enabling. Do not use this field.</p>
+         * <p>Reserved field. Not supported. Specifies whether to trigger execution immediately after creation or enabling. Do not use this field.</p>
          */
         @NameInMap("runImmediately")
         public Boolean runImmediately;
@@ -554,7 +544,7 @@ public class GetMissionResponseBody extends TeaModel {
         public Integer timeoutSeconds;
 
         /**
-         * <p>The custom variable key-value pairs passed to the blueprint task. The value is a JSON object where values are strings.</p>
+         * <p>The custom variable key-value pairs passed to the blueprint task, formatted as a JSON object with string values.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;workspace&quot;:&quot;default-workspace&quot;,&quot;env&quot;:&quot;prod&quot;}</p>
@@ -675,12 +665,7 @@ public class GetMissionResponseBody extends TeaModel {
 
     public static class GetMissionResponseBodyBlueprintEvent extends TeaModel {
         /**
-         * <p>The concurrent execution control policy for event triggers. Settings:</p>
-         * <ul>
-         * <li>skip: skips the current trigger if the number of nodes in concurrent execution reaches maxConcurrency.</li>
-         * <li>queue: does not queue the node currently and will execute as a direct trigger.
-         * Default value: skip.</li>
-         * </ul>
+         * <p>The concurrent execution control policy for event triggers. If set to skip, the current trigger is skipped when the number of concurrent tasks reaches maxConcurrency. If set to queue, tasks are not currently queued and are executed as direct triggers. Default value: skip.</p>
          * 
          * <strong>example:</strong>
          * <p>skip</p>
@@ -701,7 +686,7 @@ public class GetMissionResponseBody extends TeaModel {
          * <p>The description of the blueprint. The length cannot exceed 512 characters.</p>
          * 
          * <strong>example:</strong>
-         * <p>Periodically checks the health status of core services daily and outputs an inspection report</p>
+         * <p>Checks the health status of core services daily on a schedule and outputs an inspection report</p>
          */
         @NameInMap("description")
         public String description;
@@ -731,7 +716,7 @@ public class GetMissionResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>The name of the Simple Log Service (SLS) Logstore to which the event source belongs. This parameter must be specified together with project.</p>
+         * <p>The name of the SLS Logstore to which the event source belongs. This parameter must be specified together with project.</p>
          * 
          * <strong>example:</strong>
          * <p>service-error-logstore</p>
@@ -770,13 +755,13 @@ public class GetMissionResponseBody extends TeaModel {
          * <p>The execution instruction (prompt) passed to the digital employee when the task is triggered. The length cannot exceed 65,536 characters.</p>
          * 
          * <strong>example:</strong>
-         * <p>Check the error logs and latency metrics of core services over the past 24 hours, and output an inspection summary</p>
+         * <p>Check the error logs and latency metrics of core services over the past 24 hours and output an inspection summary</p>
          */
         @NameInMap("prompt")
         public String prompt;
 
         /**
-         * <p>The SPL statement for event filtering. It must start with an asterisk (*) and use pipe filtering (for example, * | where level = &quot;ERROR&quot;). If this parameter is left empty, all events are forwarded.</p>
+         * <p>The Search Processing Language (SPL) statement for event filtering. It must start with an asterisk (*) and use pipe filtering, such as * | where level = &quot;ERROR&quot;. If left empty, all events are forwarded.</p>
          * 
          * <strong>example:</strong>
          * <ul>
@@ -787,7 +772,7 @@ public class GetMissionResponseBody extends TeaModel {
         public String spl;
 
         /**
-         * <p>The task timeout period in seconds. Valid values: 60 to 7200. Default value: 3600. Automatic event triggers do not currently enforce timeout cancellation based on this value. It is only used to check the time window for incomplete tasks when manually triggered through RunMissionTask.</p>
+         * <p>The task timeout period in seconds. Valid values: 60 to 7200. Default value: 3600. Automatic event triggers do not currently cancel tasks based on this timeout value. It is only used to check the time window for incomplete tasks when manually triggered by using RunMissionTask.</p>
          * 
          * <strong>example:</strong>
          * <p>3600</p>
@@ -796,7 +781,7 @@ public class GetMissionResponseBody extends TeaModel {
         public Integer timeoutSeconds;
 
         /**
-         * <p>The custom variable key-value pairs passed to the blueprint task. The value is a JSON object where values are strings.</p>
+         * <p>The custom variable key-value pairs passed to the blueprint task, formatted as a JSON object with string values.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;workspace&quot;:&quot;default-workspace&quot;,&quot;env&quot;:&quot;prod&quot;}</p>
@@ -805,7 +790,7 @@ public class GetMissionResponseBody extends TeaModel {
         public java.util.Map<String, ?> variables;
 
         /**
-         * <p>The name of the observable workspace to which the listened events belong. You can specify this parameter alone or in combination with project or logstore.</p>
+         * <p>The name of the observability workspace to which the listened events belong. You can specify this parameter alone or use it together with project and logstore.</p>
          * 
          * <strong>example:</strong>
          * <p>default-workspace</p>
@@ -942,13 +927,13 @@ public class GetMissionResponseBody extends TeaModel {
 
     public static class GetMissionResponseBodyBlueprint extends TeaModel {
         /**
-         * <p>Reserved field. Not currently supported. The list of calendar-based scheduled blueprints. Do not use this field.</p>
+         * <p>Reserved field. Not supported. The list of calendar-based scheduled blueprints. Do not use this field.</p>
          */
         @NameInMap("calendar")
         public java.util.List<GetMissionResponseBodyBlueprintCalendar> calendar;
 
         /**
-         * <p>The list of cron timed scheduling blueprints.</p>
+         * <p>The list of cron-based timed scheduling blueprints.</p>
          */
         @NameInMap("cron")
         public java.util.List<GetMissionResponseBodyBlueprintCron> cron;
@@ -992,7 +977,7 @@ public class GetMissionResponseBody extends TeaModel {
 
     public static class GetMissionResponseBodyConfiguration extends TeaModel {
         /**
-         * <p>Reserved field. Not currently supported. The maximum credit quota for the mission. Currently, this value is only saved and echoed back, and does not trigger quota interception. Do not rely on this field.</p>
+         * <p>Reserved field. Not supported. The maximum credit quota for the mission. Currently, it is only saved and echoed back without triggering quota interception. Do not rely on this field.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -1001,7 +986,7 @@ public class GetMissionResponseBody extends TeaModel {
         public Integer credits;
 
         /**
-         * <p>The user-defined extended configuration key-value pairs. The value is a JSON object where values only support strings. The platform only persistently saves and echoes back the configuration without parsing the specific content.</p>
+         * <p>The user-defined extended configuration key-value pairs, formatted as a JSON object with string values. The platform only persistently saves and echoes back the configuration without parsing the specific content.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;reportLanguage&quot;:&quot;zh-CN&quot;}</p>
@@ -1010,7 +995,7 @@ public class GetMissionResponseBody extends TeaModel {
         public java.util.Map<String, ?> customConfig;
 
         /**
-         * <p>Specifies whether to enable login-free share links for task report artifacts.</p>
+         * <p>Specifies whether to enable the logon-free sharing link for task report artifacts.</p>
          */
         @NameInMap("enableShareToken")
         public Boolean enableShareToken;
@@ -1025,13 +1010,13 @@ public class GetMissionResponseBody extends TeaModel {
         public String modelConfig;
 
         /**
-         * <p>The execution plan description of the mission in Markdown text. This parameter is optional and is used to guide task execution after configuration. If it is not empty, the length must be 256 to 40,960 bytes.</p>
+         * <p>The execution plan description of the mission in Markdown text. This parameter is optional and is used to guide task execution after configuration. If not empty, the length must be 256 to 40,960 bytes.</p>
          * 
          * <strong>example:</strong>
          * <h1>Daily inspection plan</h1>
          * <ol>
          * <li>Check the error rate and latency changes of core services in the target workspace over the past 24 hours.</li>
-         * <li>Summarize anomaly alerts, locate the root cause, generate an inspection report, and send it to the notification channel.</li>
+         * <li>Summarize anomaly alerting, locate the root cause, generate an inspection report, and send it to the notification channel.</li>
          * </ol>
          */
         @NameInMap("plan")
@@ -1086,19 +1071,19 @@ public class GetMissionResponseBody extends TeaModel {
 
     public static class GetMissionResponseBodyNotification extends TeaModel {
         /**
-         * <p>Reserved field. This field is not currently supported. The voice call notification channel is disabled. Do not use this field.</p>
+         * <p>Reserved field. This field is currently not supported. The voice call notification channel is disabled. Do not use this field.</p>
          */
         @NameInMap("call")
         public java.util.List<String> call;
 
         /**
-         * <p>The notification receiving target mapping grouped by IM platform identifier. The identifier is in lowercase and supports dingtalk, feishu, lark, wecom, slack, and msteams.</p>
+         * <p>The mapping of notification receiving targets grouped by IM platform identifier. The identifier is in lowercase and supports dingtalk, feishu, lark, wecom, slack, and msteams.</p>
          */
         @NameInMap("connector")
         public java.util.Map<String, java.util.List<MissionConnectorTarget>> connector;
 
         /**
-         * <p>Reserved field. This field is not currently supported. The contact group notification channel is not active. Do not use this field.</p>
+         * <p>Reserved field. This field is currently not supported. The contact group notification channel is not active. Do not use this field.</p>
          */
         @NameInMap("contactGroup")
         public java.util.List<String> contactGroup;
@@ -1116,13 +1101,13 @@ public class GetMissionResponseBody extends TeaModel {
         public java.util.List<String> email;
 
         /**
-         * <p>The list of CloudMonitor Lark chatbot IDs.</p>
+         * <p>The list of Lark chatbot IDs for CloudMonitor.</p>
          */
         @NameInMap("feishu")
         public java.util.List<String> feishu;
 
         /**
-         * <p>The list of CloudMonitor Slack chatbot IDs.</p>
+         * <p>The list of CloudMonitor Slack bot IDs.</p>
          */
         @NameInMap("slack")
         public java.util.List<String> slack;
@@ -1134,13 +1119,13 @@ public class GetMissionResponseBody extends TeaModel {
         public java.util.List<String> sms;
 
         /**
-         * <p>The list of CloudMonitor custom alert webhook IDs.</p>
+         * <p>The list of custom alert webhook IDs for CloudMonitor.</p>
          */
         @NameInMap("webhook")
         public java.util.List<String> webhook;
 
         /**
-         * <p>The list of CloudMonitor WeCom chatbot IDs.</p>
+         * <p>The list of CloudMonitor WeCom bot IDs.</p>
          */
         @NameInMap("wechat")
         public java.util.List<String> wechat;
@@ -1234,13 +1219,13 @@ public class GetMissionResponseBody extends TeaModel {
 
     public static class GetMissionResponseBodyNotificationPolicy extends TeaModel {
         /**
-         * <p>The mapping of human-in-the-loop (HIL) interactive card recipients grouped by IM platform identifier. The identifiers are in lowercase and support dingtalk, feishu, lark, wecom, slack, and msteams.</p>
+         * <p>The mapping of human-in-the-loop (HIL) interactive card recipients grouped by IM platform identifier. Supported lowercase identifiers include dingtalk, feishu, lark, wecom, slack, and msteams.</p>
          */
         @NameInMap("hilChannels")
         public java.util.Map<String, java.util.List<MissionConnectorTarget>> hilChannels;
 
         /**
-         * <p>The ID of the region associated with the notification policy. You must specify this parameter together with workspace.</p>
+         * <p>The ID of the region associated with the notification policy. This parameter must be specified together with workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -1249,7 +1234,7 @@ public class GetMissionResponseBody extends TeaModel {
         public String region;
 
         /**
-         * <p>The name of the observability workspace associated with the notification policy. You must specify this parameter together with region.</p>
+         * <p>The name of the observability workspace associated with the notification policy. This parameter must be specified together with region.</p>
          * 
          * <strong>example:</strong>
          * <p>default-workspace</p>

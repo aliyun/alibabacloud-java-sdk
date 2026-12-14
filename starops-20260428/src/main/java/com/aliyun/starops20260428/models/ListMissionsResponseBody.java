@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListMissionsResponseBody extends TeaModel {
     /**
-     * <p>The actual maximum number of records returned per page in this query.</p>
+     * <p>The actual maximum number of records returned per page for this query.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -93,13 +93,13 @@ public class ListMissionsResponseBody extends TeaModel {
 
     public static class ListMissionsResponseBodyMissionsNotificationPolicy extends TeaModel {
         /**
-         * <p>The mapping of human-in-the-loop (HIL) interactive card recipients, grouped by IM platform identifier. The identifier must be in lowercase. Valid values: dingtalk, feishu, lark, wecom, slack, and msteams.</p>
+         * <p>The mapping of human-in-the-loop (HIL) interactive card receiving targets, grouped by IM platform identifier. The identifiers are in lowercase and support dingtalk, feishu, lark, wecom, slack, and msteams.</p>
          */
         @NameInMap("hilChannels")
         public java.util.Map<String, java.util.List<MissionConnectorTarget>> hilChannels;
 
         /**
-         * <p>The ID of the region associated with the notification policy. This parameter must be specified together with workspace.</p>
+         * <p>The ID of the region associated with the notification policy. It must be specified together with the workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -108,7 +108,7 @@ public class ListMissionsResponseBody extends TeaModel {
         public String region;
 
         /**
-         * <p>The name of the observability workspace associated with the notification policy. This parameter must be specified together with region.</p>
+         * <p>The name of the observability workspace associated with the notification policy. It must be specified together with the region.</p>
          * 
          * <strong>example:</strong>
          * <p>default-workspace</p>
@@ -158,7 +158,7 @@ public class ListMissionsResponseBody extends TeaModel {
         public String cloudProduct;
 
         /**
-         * <p>The creation time of the mission, in the ISO 8601 UTC format (YYYY-MM-DDTHH:mm:ssZ).</p>
+         * <p>The time when the mission was created. The time is in the ISO 8601 UTC format (YYYY-MM-DDTHH:mm:ssZ).</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
          * 
          * <strong>example:</strong>
@@ -186,7 +186,7 @@ public class ListMissionsResponseBody extends TeaModel {
         public String displayName;
 
         /**
-         * <p>Indicates whether the mission is enabled.</p>
+         * <p>Specifies whether the mission is enabled overall.</p>
          */
         @NameInMap("enabled")
         public Boolean enabled;
@@ -207,7 +207,7 @@ public class ListMissionsResponseBody extends TeaModel {
         public ListMissionsResponseBodyMissionsNotificationPolicy notificationPolicy;
 
         /**
-         * <p>The last update time of the mission, in the ISO 8601 UTC format (YYYY-MM-DDTHH:mm:ssZ).</p>
+         * <p>The time when the mission was last updated. The time is in the ISO 8601 UTC format (YYYY-MM-DDTHH:mm:ssZ).</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
          * 
          * <strong>example:</strong>

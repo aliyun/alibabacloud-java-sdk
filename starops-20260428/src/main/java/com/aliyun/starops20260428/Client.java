@@ -915,7 +915,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Deletes a specified mission and its associated scheduling configurations.</p>
+     * <p>Deletes the specified mission and its associated scheduling configurations.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes a mission.</p>
@@ -946,7 +946,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Deletes a specified mission and its associated scheduling configurations.</p>
+     * <p>Deletes the specified mission and its associated scheduling configurations.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes a mission.</p>
@@ -1589,10 +1589,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the complete definition of a mission by name, including its basic information, scheduling blueprint, runtime configuration, variables, and notification policies.</p>
+     * <p>Queries the complete definition of a mission by its name, including the basic information, scheduling blueprint, runtime configuration, variables, and notification policies.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the complete configuration information of a specified mission.</p>
+     * <p>Queries the full configuration of a specified mission.</p>
      * 
      * @param request GetMissionRequest
      * @param headers map
@@ -1620,10 +1620,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the complete definition of a mission by name, including its basic information, scheduling blueprint, runtime configuration, variables, and notification policies.</p>
+     * <p>Queries the complete definition of a mission by its name, including the basic information, scheduling blueprint, runtime configuration, variables, and notification policies.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the complete configuration information of a specified mission.</p>
+     * <p>Queries the full configuration of a specified mission.</p>
      * 
      * @param request GetMissionRequest
      * @return GetMissionResponse
@@ -2147,7 +2147,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the list of missions under the current account by using paging. You can filter the results by digital employee name.</p>
+     * <p>Performs a paged query to list missions under the current account. Supports paging and filtering by digital employee name.</p>
      * 
      * <b>summary</b> : 
      * <p>Lists missions.</p>
@@ -2192,7 +2192,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the list of missions under the current account by using paging. You can filter the results by digital employee name.</p>
+     * <p>Performs a paged query to list missions under the current account. Supports paging and filtering by digital employee name.</p>
      * 
      * <b>summary</b> : 
      * <p>Lists missions.</p>
@@ -2369,6 +2369,79 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>Performs a paging query for tasks under a specified mission. Supports filtering by blueprint ID, task status, and trigger time range, and summarizes the number of tasks by status. Tasks are returned in descending order of trigger time.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Lists the tasks of a mission.</p>
+     * 
+     * @param request ListTasksRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListTasksResponse
+     */
+    public ListTasksResponse listTasksWithOptions(String name, ListTasksRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.blueprintId)) {
+            query.put("blueprintId", request.blueprintId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.endTime)) {
+            query.put("endTime", request.endTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("maxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("nextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.startTime)) {
+            query.put("startTime", request.startTime);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.status)) {
+            query.put("status", request.status);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListTasks"),
+            new TeaPair("version", "2026-04-28"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/mission/" + com.aliyun.openapiutil.Client.getEncodeParam(name) + "/tasks"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListTasksResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Performs a paging query for tasks under a specified mission. Supports filtering by blueprint ID, task status, and trigger time range, and summarizes the number of tasks by status. Tasks are returned in descending order of trigger time.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Lists the tasks of a mission.</p>
+     * 
+     * @param request ListTasksRequest
+     * @return ListTasksResponse
+     */
+    public ListTasksResponse listTasks(String name, ListTasksRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listTasksWithOptions(name, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Lists sessions.</p>
      * 
      * <b>summary</b> : 
@@ -2495,7 +2568,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Immediately triggers a task execution for an enabled blueprint under a specified Mission and returns the generated session ID and task ID.</p>
+     * <p>Immediately triggers a task execution for an enabled blueprint under the specified Mission and returns the generated session ID and task ID.</p>
      * 
      * <b>summary</b> : 
      * <p>Runs a Mission blueprint.</p>
@@ -2526,7 +2599,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Immediately triggers a task execution for an enabled blueprint under a specified Mission and returns the generated session ID and task ID.</p>
+     * <p>Immediately triggers a task execution for an enabled blueprint under the specified Mission and returns the generated session ID and task ID.</p>
      * 
      * <b>summary</b> : 
      * <p>Runs a Mission blueprint.</p>
@@ -2859,7 +2932,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and sub-fields under configuration that are not passed in retain their original values. The digitalEmployeeName and variables fields cannot be modified.</p>
+     * <p>Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and subfields under configuration that are not provided retain their original values. The digitalEmployeeName and variables fields cannot be modified.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates the configuration of a specified mission.</p>
@@ -2928,7 +3001,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and sub-fields under configuration that are not passed in retain their original values. The digitalEmployeeName and variables fields cannot be modified.</p>
+     * <p>Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and subfields under configuration that are not provided retain their original values. The digitalEmployeeName and variables fields cannot be modified.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates the configuration of a specified mission.</p>

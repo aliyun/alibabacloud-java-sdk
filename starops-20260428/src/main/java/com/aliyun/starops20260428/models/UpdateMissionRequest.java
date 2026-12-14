@@ -11,7 +11,7 @@ public class UpdateMissionRequest extends TeaModel {
     public UpdateMissionRequestBlueprint blueprint;
 
     /**
-     * <p>The runtime configuration of the mission. Sub-fields that are not passed in retain their original values.</p>
+     * <p>The runtime configuration of the mission. Subfields that are not provided retain their original values.</p>
      */
     @NameInMap("configuration")
     public UpdateMissionRequestConfiguration configuration;
@@ -26,7 +26,7 @@ public class UpdateMissionRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The name of the associated digital employee. You must pass in the original digital employee name when calling this operation. This field cannot be modified through the update operation.</p>
+     * <p>The name of the associated digital employee. You must pass the original digital employee name when calling this operation. This field cannot be modified through the update operation.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -45,25 +45,25 @@ public class UpdateMissionRequest extends TeaModel {
     public String displayName;
 
     /**
-     * <p>The overall enablement status of the mission. Setting this parameter to true or false synchronously starts or stops the subordinate blueprints. If you do not specify this parameter, the original status is retained.</p>
+     * <p>Specifies the overall enablement status of the mission. Setting this parameter to true or false synchronously starts or stops the subordinate blueprints. If this parameter is not specified, the original status is retained.</p>
      */
     @NameInMap("enabled")
     public Boolean enabled;
 
     /**
-     * <p>The notification configuration for a mission, which includes a list of CloudMonitor notification recipient IDs (up to 10 recipients, excluding connectors) and IM connector receiving targets.</p>
+     * <p>The mission notification configuration, including a list of CloudMonitor notification recipient IDs (the total number of recipients, excluding connectors, must not exceed 10) and IM connector receiving targets.</p>
      */
     @NameInMap("notification")
     public UpdateMissionRequestNotification notification;
 
     /**
-     * <p>The notification policy configuration for the mission, which includes the event routing region, workspace, and human-in-the-loop (HIL) notification channels.</p>
+     * <p>The mission notification policy configuration, which includes the event routing region, workspace, and human-in-the-loop (HIL) notification channels.</p>
      */
     @NameInMap("notificationPolicy")
     public UpdateMissionRequestNotificationPolicy notificationPolicy;
 
     /**
-     * <p>The custom variables at the mission level. The variables are key-value pairs in a JSON object, where the values are strings. The variables cannot be modified after creation. If you pass this field during an update, it is ignored and the original values are retained.</p>
+     * <p>The mission-level custom variable key-value pairs (JSON object, where values are strings). These variables cannot be modified after creation. If this field is passed during an update, it is ignored and the original values are retained.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;workspace&quot;:&quot;default-workspace&quot;,&quot;region&quot;:&quot;cn-hangzhou&quot;}</p>
@@ -150,7 +150,7 @@ public class UpdateMissionRequest extends TeaModel {
 
     public static class UpdateMissionRequestBlueprintCalendar extends TeaModel {
         /**
-         * <p>(Reserved field. Not supported.) The concurrent execution policy. Valid values:</p>
+         * <p>(Reserved field. Not currently supported.) The concurrent execution policy. Valid values:</p>
          * <ul>
          * <li>skip: Skips the current trigger if the previous task is not completed.</li>
          * <li>queue: Queues the task for execution.
@@ -164,7 +164,7 @@ public class UpdateMissionRequest extends TeaModel {
         public String concurrencyPolicy;
 
         /**
-         * <p>(Reserved field. Not supported.) The trigger delay time in seconds. Valid values: 0 to 86400. Default value: 0.</p>
+         * <p>(Reserved field. Not currently supported.) The trigger delay time in seconds. Valid values: 0 to 86400. Default value: 0.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -173,7 +173,7 @@ public class UpdateMissionRequest extends TeaModel {
         public Integer delay;
 
         /**
-         * <p>(Reserved field. Not supported.) The description of the blueprint. The description can be up to 512 characters in length.</p>
+         * <p>(Reserved field. Not currently supported.) The description of the blueprint. The description can be up to 512 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>Periodically checks the health status of core services daily and outputs an inspection report</p>
@@ -182,7 +182,7 @@ public class UpdateMissionRequest extends TeaModel {
         public String description;
 
         /**
-         * <p>(Reserved field. Not supported.) The display name of the blueprint. The name can be up to 255 characters in length.</p>
+         * <p>(Reserved field. Not currently supported.) The display name of the blueprint. The name can be up to 255 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>Daily health inspection</p>
@@ -191,7 +191,7 @@ public class UpdateMissionRequest extends TeaModel {
         public String displayName;
 
         /**
-         * <p>(Reserved field. Not supported.) The unique identifier of the blueprint. The ID must be unique within the current mission and can be 1 to 64 characters in length.</p>
+         * <p>(Reserved field. Not currently supported.) The unique identifier of the blueprint. The identifier must be unique within the current mission and can be 1 to 64 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>calendar-daily-check</p>
@@ -200,7 +200,7 @@ public class UpdateMissionRequest extends TeaModel {
         public String id;
 
         /**
-         * <p>(Reserved field. Not supported.) The task scheduling priority. Valid values: 1 to 10. A larger value indicates a higher priority. Default value: 1.</p>
+         * <p>(Reserved field. Not currently supported.) The task scheduling priority. Valid values: 1 to 10. A larger value indicates a higher priority. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -209,7 +209,7 @@ public class UpdateMissionRequest extends TeaModel {
         public Integer priority;
 
         /**
-         * <p>(Reserved field. Not supported.) The execution instruction (prompt) passed to the digital employee when the task is triggered. The prompt can be up to 65,536 characters in length.</p>
+         * <p>(Reserved field. Not currently supported.) The execution instruction (prompt) passed to the digital employee when the task is triggered. The prompt can be up to 65,536 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>Check the error logs and latency metrics of core services over the past 24 hours and output an inspection summary</p>
@@ -218,7 +218,7 @@ public class UpdateMissionRequest extends TeaModel {
         public String prompt;
 
         /**
-         * <p>(Reserved field. Not supported.) The iCalendar RRULE recurrence rule expression that complies with RFC 5545. The expression can be up to 1,024 characters in length.</p>
+         * <p>(Reserved field. Not currently supported.) The iCalendar RRULE recurrence rule expression that complies with RFC 5545. The expression can be up to 1,024 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>FREQ=WEEKLY;BYDAY=MO,WE,FR;BYHOUR=9;BYMINUTE=0</p>
@@ -227,13 +227,13 @@ public class UpdateMissionRequest extends TeaModel {
         public String rrule;
 
         /**
-         * <p>(Reserved field. Not supported.) Specifies whether to trigger an execution immediately after creation or enablement. Do not use this field.</p>
+         * <p>(Reserved field. Not currently supported.) Specifies whether to trigger an execution immediately after creation or enablement. Do not use this field.</p>
          */
         @NameInMap("runImmediately")
         public Boolean runImmediately;
 
         /**
-         * <p>(Reserved field. Not supported.) The scheduling time zone. The format is ±HHMM. Default value: +0800.</p>
+         * <p>(Reserved field. Not currently supported.) The scheduling time zone. The format is ±HHMM. Default value: +0800.</p>
          * 
          * <strong>example:</strong>
          * <p>+0800</p>
@@ -242,7 +242,7 @@ public class UpdateMissionRequest extends TeaModel {
         public String timeZone;
 
         /**
-         * <p>(Reserved field. Not supported.) The timeout period for a single task execution in seconds. Valid values: 60 to 7200. Default value: 3600.</p>
+         * <p>(Reserved field. Not currently supported.) The timeout period for a single task execution in seconds. Valid values: 60 to 7200. Default value: 3600.</p>
          * 
          * <strong>example:</strong>
          * <p>3600</p>
@@ -251,7 +251,7 @@ public class UpdateMissionRequest extends TeaModel {
         public Integer timeoutSeconds;
 
         /**
-         * <p>(Reserved field. Not supported.) The custom variable key-value pairs passed to the blueprint task. The variables are specified as a JSON object where values are strings.</p>
+         * <p>(Reserved field. Not currently supported.) The custom variable key-value pairs passed to the blueprint task. The variables are specified as a JSON object where values are strings.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;workspace&quot;:&quot;default-workspace&quot;,&quot;env&quot;:&quot;prod&quot;}</p>
@@ -414,7 +414,7 @@ public class UpdateMissionRequest extends TeaModel {
         public String displayName;
 
         /**
-         * <p>The unique identifier of the blueprint. The ID must be unique within the current mission and can be 1 to 64 characters in length.</p>
+         * <p>The unique identifier of the blueprint. The identifier must be unique within the current mission and can be 1 to 64 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>cron-daily-check</p>
@@ -441,7 +441,7 @@ public class UpdateMissionRequest extends TeaModel {
         public String prompt;
 
         /**
-         * <p>Reserved field. Not supported. Specifies whether to trigger an execution immediately after creation or enablement. Do not use this field.</p>
+         * <p>Reserved field. Not currently supported. Specifies whether to trigger an execution immediately after creation or enablement. Do not use this field.</p>
          */
         @NameInMap("runImmediately")
         public Boolean runImmediately;
@@ -578,10 +578,10 @@ public class UpdateMissionRequest extends TeaModel {
 
     public static class UpdateMissionRequestBlueprintEvent extends TeaModel {
         /**
-         * <p>The concurrent execution control policy for event triggers. Valid values:</p>
+         * <p>The concurrent control policy for event triggers. Valid values:</p>
          * <ul>
-         * <li>skip: Skips the current trigger if the number of concurrent tasks has reached maxConcurrency.</li>
-         * <li>queue: Does not queue tasks currently and processes them as direct triggers.
+         * <li>skip: If set to skip, the current trigger is skipped when the number of tasks that execute concurrently reaches maxConcurrency.</li>
+         * <li>queue: If set to queue, tasks are not currently queued and are processed as direct triggers.
          * Default value: skip.</li>
          * </ul>
          * 
@@ -592,7 +592,7 @@ public class UpdateMissionRequest extends TeaModel {
         public String concurrencyPolicy;
 
         /**
-         * <p>The debounce time window for event aggregation in seconds. Valid values: 60 to 3600. Default value: 300.</p>
+         * <p>The event aggregation debounce time window in seconds. Valid values: 60 to 3600. Default value: 300.</p>
          * 
          * <strong>example:</strong>
          * <p>300</p>
@@ -619,7 +619,7 @@ public class UpdateMissionRequest extends TeaModel {
         public String displayName;
 
         /**
-         * <p>The unique identifier of the blueprint. The ID must be unique within the current mission and can be 1 to 64 characters in length.</p>
+         * <p>The unique identifier of the blueprint. The identifier must be unique within the current mission and can be 1 to 64 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>event-daily-check</p>
@@ -673,7 +673,7 @@ public class UpdateMissionRequest extends TeaModel {
         public String prompt;
 
         /**
-         * <p>The Search Processing Language (SPL) statement for event filtering. The statement must start with an asterisk (*) and use pipe filtering, such as * | where level = &quot;ERROR&quot;. If this field is left empty, all events are forwarded.</p>
+         * <p>The Search Processing Language (SPL) statement for event filtering. The statement must start with an asterisk (*) and use pipe filtering (for example, * | where level = &quot;ERROR&quot;). If left empty, all events are forwarded.</p>
          * 
          * <strong>example:</strong>
          * <ul>
@@ -684,7 +684,7 @@ public class UpdateMissionRequest extends TeaModel {
         public String spl;
 
         /**
-         * <p>The task timeout period in seconds. Valid values: 60 to 7200. Default value: 3600. Automatic event triggers do not currently enforce timeout cancellation based on this value. It is only used to check the time window for incomplete tasks when manually triggered through RunMissionTask.</p>
+         * <p>The task timeout period in seconds. Valid values: 60 to 7200. Default value: 3600. Automatic event triggers currently do not cancel tasks based on this timeout value. This value is only used to check the time window for incomplete tasks when manually triggered through RunMissionTask.</p>
          * 
          * <strong>example:</strong>
          * <p>3600</p>
@@ -702,7 +702,7 @@ public class UpdateMissionRequest extends TeaModel {
         public java.util.Map<String, ?> variables;
 
         /**
-         * <p>The name of the observable workspace to which the listened events belong. You can specify this field alone or in combination with project and logstore.</p>
+         * <p>The name of the observability workspace to which the monitored events belong. Specify either this field or project/logstore, or use them in combination.</p>
          * 
          * <strong>example:</strong>
          * <p>default-workspace</p>
@@ -831,7 +831,7 @@ public class UpdateMissionRequest extends TeaModel {
 
     public static class UpdateMissionRequestBlueprint extends TeaModel {
         /**
-         * <p>Reserved field. Not supported. The list of calendar-based scheduling blueprints. Do not use this field.</p>
+         * <p>Reserved field. Not currently supported. The list of calendar-based scheduled blueprints. Do not use this field.</p>
          */
         @NameInMap("calendar")
         public java.util.List<UpdateMissionRequestBlueprintCalendar> calendar;
@@ -881,7 +881,7 @@ public class UpdateMissionRequest extends TeaModel {
 
     public static class UpdateMissionRequestConfiguration extends TeaModel {
         /**
-         * <p>Reserved field. Not supported. The maximum credit quota for the mission. Currently, this value is only saved and displayed, and does not trigger quota interception. Do not rely on this field.</p>
+         * <p>Reserved field. Not currently supported. The maximum credit quota for the mission. Currently, this value is only saved and displayed, and does not trigger quota interception. Do not rely on this field.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -899,13 +899,13 @@ public class UpdateMissionRequest extends TeaModel {
         public java.util.Map<String, ?> customConfig;
 
         /**
-         * <p>Specifies whether to enable login-free sharing links for task report artifacts.</p>
+         * <p>Specifies whether to enable a login-free sharing link for task report artifacts.</p>
          */
         @NameInMap("enableShareToken")
         public Boolean enableShareToken;
 
         /**
-         * <p>The JSON string for model configuration. Supports specifying provider and modelId (must be provided in pairs), as well as inference parameters such as temperature, maxTokens, contextWindow, enableThinking, thinkingBudget, preserveThinking, and reasoningEffort.</p>
+         * <p>The JSON string for model configuration. Supports specifying provider and modelId (which must be provided in pairs), as well as inference parameters such as temperature, maxTokens, contextWindow, enableThinking, thinkingBudget, preserveThinking, and reasoningEffort.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;provider&quot;:&quot;qwen&quot;,&quot;modelId&quot;:&quot;qwen3-max&quot;,&quot;temperature&quot;:0.3}</p>
@@ -914,13 +914,13 @@ public class UpdateMissionRequest extends TeaModel {
         public String modelConfig;
 
         /**
-         * <p>The execution plan description of the mission in Markdown text. This field is optional and is used to guide task execution after configuration. When not empty, the length must be 256 to 40,960 bytes.</p>
+         * <p>The execution plan description of the mission in Markdown text. This field is optional. If configured, it is used to guide task execution. If not empty, the length must be 256 to 40,960 bytes.</p>
          * 
          * <strong>example:</strong>
          * <h1>Daily inspection plan</h1>
          * <ol>
          * <li>Check the error rate and latency changes of core services in the target workspace over the past 24 hours.</li>
-         * <li>Summarize anomaly alerts, locate the root cause, generate an inspection report, and send it to the notification channel.</li>
+         * <li>Summarize anomaly alerting and locate the root cause, generate an inspection report, and send it to the notification channel.</li>
          * </ol>
          */
         @NameInMap("plan")
@@ -975,19 +975,19 @@ public class UpdateMissionRequest extends TeaModel {
 
     public static class UpdateMissionRequestNotification extends TeaModel {
         /**
-         * <p>Reserved field. This field is not supported. The voice notification channel is disabled. Do not use this field.</p>
+         * <p>Reserved field. This field is not currently supported. The voice notification channel is currently disabled. Do not use this field.</p>
          */
         @NameInMap("call")
         public java.util.List<String> call;
 
         /**
-         * <p>The mapping of notification receiving targets grouped by IM platform identifier in lowercase. Supported platforms include dingtalk, feishu, lark, wecom, slack, and msteams.</p>
+         * <p>The notification recipient mapping grouped by IM platform identifier (lowercase; supported values: dingtalk, feishu, lark, wecom, slack, and msteams).</p>
          */
         @NameInMap("connector")
         public java.util.Map<String, java.util.List<MissionConnectorTarget>> connector;
 
         /**
-         * <p>Reserved field. This field is not supported. The contact group notification channel is not active. Do not use this field.</p>
+         * <p>Reserved field. This field is not currently supported. The contact group notification channel is not currently active. Do not use this field.</p>
          */
         @NameInMap("contactGroup")
         public java.util.List<String> contactGroup;
@@ -999,7 +999,7 @@ public class UpdateMissionRequest extends TeaModel {
         public java.util.List<String> dingtalk;
 
         /**
-         * <p>The list of CloudMonitor contact IDs. Each contact must have an email address configured.</p>
+         * <p>The list of CloudMonitor contact IDs (the contacts must have email addresses configured).</p>
          */
         @NameInMap("email")
         public java.util.List<String> email;
@@ -1017,7 +1017,7 @@ public class UpdateMissionRequest extends TeaModel {
         public java.util.List<String> slack;
 
         /**
-         * <p>The list of CloudMonitor contact IDs. Each contact must have a phone number configured.</p>
+         * <p>The list of CloudMonitor contact IDs (the contacts must have phone numbers configured).</p>
          */
         @NameInMap("sms")
         public java.util.List<String> sms;
@@ -1123,7 +1123,7 @@ public class UpdateMissionRequest extends TeaModel {
 
     public static class UpdateMissionRequestNotificationPolicy extends TeaModel {
         /**
-         * <p>The mapping of human-in-the-loop (HIL) interactive card receiving targets grouped by IM platform identifier in lowercase. Supported platforms include dingtalk, feishu, lark, wecom, slack, and msteams.</p>
+         * <p>The human-in-the-loop (HIL) interactive card recipient mapping grouped by IM platform identifier (lowercase; supported values: dingtalk, feishu, lark, wecom, slack, and msteams).</p>
          */
         @NameInMap("hilChannels")
         public java.util.Map<String, java.util.List<MissionConnectorTarget>> hilChannels;

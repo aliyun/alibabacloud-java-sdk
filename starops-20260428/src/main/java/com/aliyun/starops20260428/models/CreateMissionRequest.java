@@ -45,7 +45,7 @@ public class CreateMissionRequest extends TeaModel {
     public String displayName;
 
     /**
-     * <p>Specifies whether the mission is enabled. Default value: true. You cannot set this parameter to false during creation if an event-type blueprint is configured.</p>
+     * <p>Specifies whether the mission is enabled. Default value: true. You cannot set this parameter to false during creation when an event-type blueprint is configured.</p>
      */
     @NameInMap("enabled")
     public Boolean enabled;
@@ -61,19 +61,19 @@ public class CreateMissionRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The notification configuration for a mission, including a list of CloudMonitor notification recipient IDs (the total number of recipients excluding connectors must not exceed 10) and IM connector receiving targets.</p>
+     * <p>The mission notification configuration, which includes a list of CloudMonitor notification recipient IDs (the total count excluding connectors must not exceed 10) and IM connector receiving targets.</p>
      */
     @NameInMap("notification")
     public CreateMissionRequestNotification notification;
 
     /**
-     * <p>The notification policy configuration for the mission, including the event routing region, workspace, and human-in-the-loop (HIL) notification channels.</p>
+     * <p>The mission notification policy configuration, which includes the event routing region, workspace, and human-in-the-loop (HIL) notification channels.</p>
      */
     @NameInMap("notificationPolicy")
     public CreateMissionRequestNotificationPolicy notificationPolicy;
 
     /**
-     * <p>The custom variable key-value pairs at the mission level. The value is a JSON object with string values. You can optionally specify workspace or project as the default observability context. If specified, resource ownership is verified. You can also optionally specify region to indicate the region where the workspace resides.</p>
+     * <p>The mission-level custom variable key-value pairs in a JSON object with string values. You can optionally specify workspace or project as the default observability context, which triggers resource ownership verification. You can also optionally specify region to indicate the region of the workspace.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;workspace&quot;:&quot;default-workspace&quot;,&quot;region&quot;:&quot;cn-hangzhou&quot;}</p>
@@ -168,12 +168,7 @@ public class CreateMissionRequest extends TeaModel {
 
     public static class CreateMissionRequestBlueprintCalendar extends TeaModel {
         /**
-         * <p>(Reserved field. Not supported.) The concurrent execution policy. Valid values:</p>
-         * <ul>
-         * <li>skip: Skips the current trigger if the previous task is not completed.</li>
-         * <li>queue: Queues the task for execution.
-         * Default value: skip.</li>
-         * </ul>
+         * <p>(Reserved field. Not supported.) The concurrent execution policy. Valid values: skip (skips the current trigger if the previous task is not completed) and queue (queues the task for execution). Default value: skip.</p>
          * 
          * <strong>example:</strong>
          * <p>skip</p>
@@ -382,12 +377,7 @@ public class CreateMissionRequest extends TeaModel {
 
     public static class CreateMissionRequestBlueprintCron extends TeaModel {
         /**
-         * <p>The concurrent execution policy. Valid values:</p>
-         * <ul>
-         * <li>skip: Skips the current trigger if the previous task is not completed.</li>
-         * <li>queue: Queues the task for execution.
-         * Default value: skip.</li>
-         * </ul>
+         * <p>The concurrent execution policy. Valid values: skip (skips the current trigger if the previous task is not completed) and queue (queues the task for execution). Default value: skip.</p>
          * 
          * <strong>example:</strong>
          * <p>skip</p>
@@ -596,12 +586,7 @@ public class CreateMissionRequest extends TeaModel {
 
     public static class CreateMissionRequestBlueprintEvent extends TeaModel {
         /**
-         * <p>The concurrent execution control policy for event triggers. Settings:</p>
-         * <ul>
-         * <li>skip: Skips the current trigger if the number of nodes in concurrent execution reaches the maxConcurrency value.</li>
-         * <li>queue: Does not currently queue nodes, but will execute them as direct triggers.
-         * Default value: skip.</li>
-         * </ul>
+         * <p>The concurrent execution control policy for event triggers. When Settings is skip, if the number of nodes in concurrent execution has reached maxConcurrency, the current trigger is skipped. When Settings is queue, nodes are not currently queued and are triggered to execute directly. Default value: skip.</p>
          * 
          * <strong>example:</strong>
          * <p>skip</p>
@@ -610,7 +595,7 @@ public class CreateMissionRequest extends TeaModel {
         public String concurrencyPolicy;
 
         /**
-         * <p>The event aggregation debounce time window in seconds. Valid values: 60 to 3600. Default value: 300.</p>
+         * <p>The debounce time window for event aggregation in seconds. Valid values: 60 to 3600. Default value: 300.</p>
          * 
          * <strong>example:</strong>
          * <p>300</p>
@@ -646,7 +631,7 @@ public class CreateMissionRequest extends TeaModel {
         public String id;
 
         /**
-         * <p>The name of the Simple Log Service Logstore to which the event source belongs. You must specify this parameter together with project.</p>
+         * <p>The name of the Simple Log Service (SLS) Logstore to which the event source belongs. This parameter must be specified together with project.</p>
          * 
          * <strong>example:</strong>
          * <p>service-error-logstore</p>
@@ -673,7 +658,7 @@ public class CreateMissionRequest extends TeaModel {
         public Integer priority;
 
         /**
-         * <p>The name of the Simple Log Service project to which the event source belongs. You must specify this parameter together with logstore.</p>
+         * <p>The name of the Simple Log Service (SLS) project to which the event source belongs. This parameter must be specified together with logstore.</p>
          * 
          * <strong>example:</strong>
          * <p>ops-log-project</p>
@@ -691,7 +676,7 @@ public class CreateMissionRequest extends TeaModel {
         public String prompt;
 
         /**
-         * <p>The Search Processing Language (SPL) statement for event filtering. The statement must start with an asterisk (*) and use pipe filtering, such as * | where level = &quot;ERROR&quot;. If you leave this parameter empty, all events are forwarded.</p>
+         * <p>The Search Processing Language (SPL) statement for event filtering. The statement must start with an asterisk (*) and use pipe filtering, such as * | where level = &quot;ERROR&quot;. If left empty, all events are forwarded.</p>
          * 
          * <strong>example:</strong>
          * <ul>
@@ -702,7 +687,7 @@ public class CreateMissionRequest extends TeaModel {
         public String spl;
 
         /**
-         * <p>The task timeout period in seconds. Valid values: 60 to 7200. Default value: 3600. Automatic event triggers currently do not cancel tasks based on this timeout value. This value is only used to check the time window for incomplete tasks when manually triggered by using RunMissionTask.</p>
+         * <p>The task timeout period in seconds. Valid values: 60 to 7200. Default value: 3600. Automatic event triggers do not currently cancel tasks based on this timeout value. This value is only used to check the time window for incomplete tasks when manually triggered by using RunMissionTask.</p>
          * 
          * <strong>example:</strong>
          * <p>3600</p>
@@ -720,7 +705,7 @@ public class CreateMissionRequest extends TeaModel {
         public java.util.Map<String, ?> variables;
 
         /**
-         * <p>The name of the observable workspace to which the listened events belong. You can specify this parameter or the project and logstore parameters, or use them together.</p>
+         * <p>The name of the observability workspace to which the listened events belong. You can specify this parameter or project/logstore, or use them together.</p>
          * 
          * <strong>example:</strong>
          * <p>default-workspace</p>
@@ -861,7 +846,7 @@ public class CreateMissionRequest extends TeaModel {
         public java.util.List<CreateMissionRequestBlueprintCron> cron;
 
         /**
-         * <p>The list of event-triggered blueprints based on log or workspace events.</p>
+         * <p>The list of event-triggered blueprints based on logs or workspace events.</p>
          */
         @NameInMap("event")
         public java.util.List<CreateMissionRequestBlueprintEvent> event;
@@ -917,13 +902,13 @@ public class CreateMissionRequest extends TeaModel {
         public java.util.Map<String, ?> customConfig;
 
         /**
-         * <p>Specifies whether to enable a logon-free sharing link for task report artifacts.</p>
+         * <p>Specifies whether to enable login-free sharing links for task report artifacts.</p>
          */
         @NameInMap("enableShareToken")
         public Boolean enableShareToken;
 
         /**
-         * <p>The JSON string for model configuration. You can specify the provider and modelId parameters, which must be provided in pairs, as well as inference parameters such as temperature, maxTokens, contextWindow, enableThinking, thinkingBudget, preserveThinking, and reasoningEffort.</p>
+         * <p>The JSON string for model configuration. You can specify provider and modelId, which must be provided in pairs, as well as inference parameters such as temperature, maxTokens, contextWindow, enableThinking, thinkingBudget, preserveThinking, and reasoningEffort.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;provider&quot;:&quot;qwen&quot;,&quot;modelId&quot;:&quot;qwen3-max&quot;,&quot;temperature&quot;:0.3}</p>
@@ -932,13 +917,13 @@ public class CreateMissionRequest extends TeaModel {
         public String modelConfig;
 
         /**
-         * <p>The execution plan description of the mission in Markdown text. This parameter is optional and is used to guide task execution after configuration. If specified, the length must be 256 to 40,960 bytes.</p>
+         * <p>The execution plan description of the mission in Markdown text. This parameter is optional and is used to guide task execution after configuration. If not empty, the length must be 256 to 40,960 bytes.</p>
          * 
          * <strong>example:</strong>
          * <h1>Daily inspection plan</h1>
          * <ol>
-         * <li>Check the error rate, concurrent requests, and latency changes of core services in the target workspace over the past 24 hours.</li>
-         * <li>Summarize anomaly alert and alerting records, locate the root cause, generate an inspection report, and send it to the notification channel.</li>
+         * <li>Check the error rate, latency changes, and concurrent traffic of core services in the target workspace over the past 24 hours.</li>
+         * <li>Summarize anomaly alert and alerting, locate the root cause, generate an inspection report, and send it to the notification channel.</li>
          * </ol>
          */
         @NameInMap("plan")
@@ -993,19 +978,19 @@ public class CreateMissionRequest extends TeaModel {
 
     public static class CreateMissionRequestNotification extends TeaModel {
         /**
-         * <p>Reserved field. This field is not supported. The voice notification channel is currently disabled. Do not use this field.</p>
+         * <p>Reserved field. This field is not currently supported. The voice notification channel is disabled. Do not use this field.</p>
          */
         @NameInMap("call")
         public java.util.List<String> call;
 
         /**
-         * <p>The mapping of notification targets grouped by IM platform identifier (lowercase; valid values include dingtalk, feishu, lark, wecom, slack, and msteams).</p>
+         * <p>The mapping of notification receiving targets grouped by IM platform identifier. Supported lowercase identifiers include dingtalk, feishu, lark, wecom, slack, and msteams.</p>
          */
         @NameInMap("connector")
         public java.util.Map<String, java.util.List<MissionConnectorTarget>> connector;
 
         /**
-         * <p>Reserved field. This field is not supported. The contact group notification channel is not currently active. Do not use this field.</p>
+         * <p>Reserved field. This field is not currently supported. The contact group notification channel is not active. Do not use this field.</p>
          */
         @NameInMap("contactGroup")
         public java.util.List<String> contactGroup;
@@ -1017,7 +1002,7 @@ public class CreateMissionRequest extends TeaModel {
         public java.util.List<String> dingtalk;
 
         /**
-         * <p>The list of CloudMonitor contact IDs. The contacts must have email addresses configured.</p>
+         * <p>The list of CloudMonitor contact IDs. The contacts must have an email address configured.</p>
          */
         @NameInMap("email")
         public java.util.List<String> email;
@@ -1035,7 +1020,7 @@ public class CreateMissionRequest extends TeaModel {
         public java.util.List<String> slack;
 
         /**
-         * <p>The list of CloudMonitor contact IDs. The contacts must have phone numbers configured.</p>
+         * <p>The list of CloudMonitor contact IDs. The contacts must have a mobile phone number configured.</p>
          */
         @NameInMap("sms")
         public java.util.List<String> sms;
@@ -1141,13 +1126,13 @@ public class CreateMissionRequest extends TeaModel {
 
     public static class CreateMissionRequestNotificationPolicy extends TeaModel {
         /**
-         * <p>The mapping of human-in-the-loop (HIL) interactive card targets grouped by IM platform identifier (lowercase; valid values include dingtalk, feishu, lark, wecom, slack, and msteams).</p>
+         * <p>The mapping of human-in-the-loop (HIL) interactive card receiving targets grouped by IM platform identifier. Supported lowercase identifiers include dingtalk, feishu, lark, wecom, slack, and msteams.</p>
          */
         @NameInMap("hilChannels")
         public java.util.Map<String, java.util.List<MissionConnectorTarget>> hilChannels;
 
         /**
-         * <p>The region ID associated with the notification policy. This parameter must be specified together with workspace.</p>
+         * <p>The ID of the region associated with the notification policy. This parameter must be specified together with workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
