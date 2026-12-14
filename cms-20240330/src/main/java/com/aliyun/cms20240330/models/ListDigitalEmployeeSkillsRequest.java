@@ -14,7 +14,7 @@ public class ListDigitalEmployeeSkillsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token for the next page. A null value indicates that no additional pages are available.</p>
+     * <p>The token for the next page. A null value indicates that no more pages are available.</p>
      * 
      * <strong>example:</strong>
      * <p>sjC5rekx93Ew7K7VcmI3wkBZBYQ-GphB2ilQu3zJCGxoZuicwyJznfo2riTjr-lq</p>

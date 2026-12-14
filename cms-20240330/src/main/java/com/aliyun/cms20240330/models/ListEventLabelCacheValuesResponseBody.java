@@ -14,7 +14,7 @@ public class ListEventLabelCacheValuesResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The unique identifier of the request, used for troubleshooting.</p>
+     * <p>The unique identifier of the request, which is used for troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>8FDE2569-626B-5176-9844-28877A*****</p>
@@ -23,7 +23,7 @@ public class ListEventLabelCacheValuesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The list of all matching tag values.</p>
+     * <p>The list of all matched tag values.</p>
      */
     @NameInMap("values")
     public java.util.List<String> values;

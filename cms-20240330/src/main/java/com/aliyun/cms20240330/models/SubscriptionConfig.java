@@ -6,9 +6,6 @@ import com.aliyun.tea.*;
 public class SubscriptionConfig extends TeaModel {
     /**
      * <p>The event content filtering conditions.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>{}</p>
      */
     @NameInMap("filterSetting")
     public FilterSetting filterSetting;
@@ -28,9 +25,6 @@ public class SubscriptionConfig extends TeaModel {
 
     /**
      * <p>The cross-workspace event routing (global subscription) settings.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>{}</p>
      */
     @NameInMap("workspaceFilterSetting")
     public WorkspaceFilterSetting workspaceFilterSetting;

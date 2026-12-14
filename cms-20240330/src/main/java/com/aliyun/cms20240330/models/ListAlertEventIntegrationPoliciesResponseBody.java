@@ -23,7 +23,7 @@ public class ListAlertEventIntegrationPoliciesResponseBody extends TeaModel {
      * <p>The pagination token.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxxxxxxxx</p>
+     * <p>OCAQV0pBqldexv7EidbIZw==</p>
      */
     @NameInMap("nextToken")
     public String nextToken;

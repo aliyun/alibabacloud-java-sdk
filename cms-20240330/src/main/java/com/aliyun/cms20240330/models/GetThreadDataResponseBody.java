@@ -32,7 +32,7 @@ public class GetThreadDataResponseBody extends TeaModel {
      * <p>The pagination cursor.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxxxxxxxx</p>
+     * <p>thread-next-page-2</p>
      */
     @NameInMap("nextToken")
     public String nextToken;
@@ -110,7 +110,7 @@ public class GetThreadDataResponseBody extends TeaModel {
 
     public static class GetThreadDataResponseBodyDataMessages extends TeaModel {
         /**
-         * <p>The list of invoked agents.</p>
+         * <p>The list of called agents.</p>
          */
         @NameInMap("agents")
         public java.util.List<java.util.Map<String, ?>> agents;
@@ -161,7 +161,7 @@ public class GetThreadDataResponseBody extends TeaModel {
         public String parentCallId;
 
         /**
-         * <p>The role of the message initiator.</p>
+         * <p>The role that initiated the message.</p>
          * 
          * <strong>example:</strong>
          * <p>user</p>
@@ -330,7 +330,7 @@ public class GetThreadDataResponseBody extends TeaModel {
         public java.util.List<GetThreadDataResponseBodyDataMessages> messages;
 
         /**
-         * <p>The request ID of the current message request.
+         * <p>The ID of the current message request.
          * The first request ID in the root data.</p>
          * 
          * <strong>example:</strong>
@@ -340,7 +340,7 @@ public class GetThreadDataResponseBody extends TeaModel {
         public String requestId;
 
         /**
-         * <p>The trace ID of the current message request.
+         * <p>The ID of the current message request.
          * The first trace ID in the root data.</p>
          * 
          * <strong>example:</strong>

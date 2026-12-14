@@ -5,9 +5,11 @@ import com.aliyun.tea.*;
 
 public class ListTransformersRequest extends TeaModel {
     /**
-     * <p>The sort order of the returned versions. Valid values:
-     * asc: Ascending order. 
-     * desc: Descending order.</p>
+     * <p>The sort order of the returned versions. Valid values:</p>
+     * <ul>
+     * <li>asc: Ascending order. </li>
+     * <li>desc: Descending order.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>asc</p>
@@ -16,7 +18,7 @@ public class ListTransformersRequest extends TeaModel {
     public String direction;
 
     /**
-     * <p>Specifies whether the event transformer is enabled.</p>
+     * <p>Specifies whether the event processing flow is enabled.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -25,7 +27,7 @@ public class ListTransformersRequest extends TeaModel {
     public Boolean enable;
 
     /**
-     * <p>The maximum number of results per page.</p>
+     * <p>The page size.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -37,13 +39,13 @@ public class ListTransformersRequest extends TeaModel {
      * <p>The pagination token.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxxxxxxxxx</p>
+     * <p>OCAQV0pBqldexv7EidbIZw==</p>
      */
     @NameInMap("nextToken")
     public String nextToken;
 
     /**
-     * <p>The field by which to sort the results.</p>
+     * <p>The sort field.</p>
      * 
      * <strong>example:</strong>
      * <p>id</p>
@@ -52,7 +54,7 @@ public class ListTransformersRequest extends TeaModel {
     public String orderBy;
 
     /**
-     * <p>The ID of the event transformer.</p>
+     * <p>The ID of the event processing flow.</p>
      * 
      * <strong>example:</strong>
      * <p>1123123123123</p>
@@ -61,10 +63,10 @@ public class ListTransformersRequest extends TeaModel {
     public String transformerId;
 
     /**
-     * <p>The name of the event transformer.</p>
+     * <p>The name of the event processing flow.</p>
      * 
      * <strong>example:</strong>
-     * <p>Test event transformer</p>
+     * <p>Test processing flow</p>
      */
     @NameInMap("transformerName")
     public String transformerName;

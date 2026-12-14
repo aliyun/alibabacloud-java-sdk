@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdatePrometheusViewResponseBody extends TeaModel {
     /**
-     * <p>The instance ID of the Prometheus view graph instance.</p>
+     * <p>The graph instance ID of the Prometheus view.</p>
      * 
      * <strong>example:</strong>
      * <p>rw-xxxxxx</p>

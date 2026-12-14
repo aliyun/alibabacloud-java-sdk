@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdatePrometheusViewRequest extends TeaModel {
     /**
-     * <p>The authentication-free read policy. IP CIDR blocks and VPC IDs are supported.</p>
+     * <p>The authentication-free read policy, which supports IP address ranges and VPC IDs.</p>
      * 
      * <strong>example:</strong>
      * <p>{
@@ -20,7 +20,6 @@ public class UpdatePrometheusViewRequest extends TeaModel {
      * }</p>
      */
     @NameInMap("authFreeReadPolicy")
-    @Deprecated
     public String authFreeReadPolicy;
 
     /**
@@ -30,7 +29,6 @@ public class UpdatePrometheusViewRequest extends TeaModel {
      * <p>true</p>
      */
     @NameInMap("enableAuthFreeRead")
-    @Deprecated
     public Boolean enableAuthFreeRead;
 
     /**
@@ -80,7 +78,6 @@ public class UpdatePrometheusViewRequest extends TeaModel {
         return TeaModel.build(map, self);
     }
 
-    @Deprecated
     public UpdatePrometheusViewRequest setAuthFreeReadPolicy(String authFreeReadPolicy) {
         this.authFreeReadPolicy = authFreeReadPolicy;
         return this;
@@ -89,7 +86,6 @@ public class UpdatePrometheusViewRequest extends TeaModel {
         return this.authFreeReadPolicy;
     }
 
-    @Deprecated
     public UpdatePrometheusViewRequest setEnableAuthFreeRead(Boolean enableAuthFreeRead) {
         this.enableAuthFreeRead = enableAuthFreeRead;
         return this;
@@ -158,7 +154,7 @@ public class UpdatePrometheusViewRequest extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The user ID.</p>
+         * <p>The ID of the user.</p>
          * 
          * <strong>example:</strong>
          * <p>16727123456789</p>

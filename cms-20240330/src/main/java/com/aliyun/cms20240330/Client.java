@@ -20,6 +20,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
             new TeaPair("ap-northeast-2", "metrics.ap-northeast-2.aliyuncs.com"),
             new TeaPair("ap-northeast-1", "metrics.ap-northeast-1.aliyuncs.com"),
             new TeaPair("ap-southeast-1", "metrics.ap-southeast-1.aliyuncs.com"),
+            new TeaPair("ap-southeast-2", "metrics.ap-southeast-2.aliyuncs.com"),
             new TeaPair("ap-southeast-3", "metrics.ap-southeast-3.aliyuncs.com"),
             new TeaPair("ap-southeast-5", "metrics.ap-southeast-5.aliyuncs.com"),
             new TeaPair("ap-southeast-6", "metrics.ap-southeast-6.aliyuncs.com"),
@@ -32,6 +33,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
             new TeaPair("cn-shanghai", "metrics.cn-shanghai.aliyuncs.com"),
             new TeaPair("cn-hongkong", "metrics.cn-hongkong.aliyuncs.com"),
             new TeaPair("cn-shenzhen", "metrics.cn-shenzhen.aliyuncs.com"),
+            new TeaPair("cn-nanjing", "metrics.cn-nanjing.aliyuncs.com"),
+            new TeaPair("cn-fuzhou", "metrics.cn-fuzhou.aliyuncs.com"),
             new TeaPair("cn-chengdu", "metrics.cn-chengdu.aliyuncs.com"),
             new TeaPair("cn-guangzhou", "metrics.cn-guangzhou.aliyuncs.com"),
             new TeaPair("cn-huhehaote", "metrics.cn-huhehaote.aliyuncs.com"),
@@ -39,8 +42,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             new TeaPair("us-southeast-1", "metrics.us-southeast-1.aliyuncs.com"),
             new TeaPair("eu-west-1", "metrics.eu-west-1.aliyuncs.com"),
             new TeaPair("eu-west-2", "metrics.eu-west-2.aliyuncs.com"),
+            new TeaPair("eu-west-3", "metrics.eu-west-3.aliyuncs.com"),
             new TeaPair("eu-central-1", "metrics.eu-central-1.aliyuncs.com"),
             new TeaPair("us-east-1", "metrics.us-east-1.aliyuncs.com"),
+            new TeaPair("sa-east-1", "metrics.sa-east-1.aliyuncs.com"),
             new TeaPair("us-west-1", "metrics.us-west-1.aliyuncs.com"),
             new TeaPair("na-south-1", "metrics.na-south-1.aliyuncs.com"),
             new TeaPair("me-east-1", "metrics.me-east-1.aliyuncs.com"),
@@ -9108,7 +9113,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of cached event tag values.</p>
+     * <p>Queries a list of cached event tag values.</p>
      * 
      * @param request ListEventLabelCacheValuesRequest
      * @param headers map
@@ -9154,7 +9159,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of cached event tag values.</p>
+     * <p>Queries a list of cached event tag values.</p>
      * 
      * @param request ListEventLabelCacheValuesRequest
      * @return ListEventLabelCacheValuesResponse
@@ -9167,10 +9172,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the incident list.</p>
+     * <p>Queries the list of incidents.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the incident list.</p>
+     * <p>Queries the list of incidents.</p>
      * 
      * @param request ListIncidentsRequest
      * @param headers map
@@ -9292,10 +9297,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the incident list.</p>
+     * <p>Queries the list of incidents.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the incident list.</p>
+     * <p>Queries the list of incidents.</p>
      * 
      * @param request ListIncidentsRequest
      * @return ListIncidentsResponse
@@ -11025,7 +11030,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries event transformers.</p>
+     * <p>Queries event processing flows.</p>
      * 
      * @param request ListTransformersRequest
      * @param headers map
@@ -11087,7 +11092,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries event transformers.</p>
+     * <p>Queries event processing flows.</p>
      * 
      * @param request ListTransformersRequest
      * @return ListTransformersResponse
@@ -11235,6 +11240,77 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.listUserNotifyHistoriesWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries installed add-on releases in the current region by workspace, add-on name, and environment type. Returns the release status, associated storage, and the entity query statement after intersecting with the entity types bound to the add-on.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries releases in the current region by workspace and add-on name. The region is derived solely from the endpoint.</p>
+     * 
+     * @param tmpReq ListWorkspaceAddonReleasesRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListWorkspaceAddonReleasesResponse
+     */
+    public ListWorkspaceAddonReleasesResponse listWorkspaceAddonReleasesWithOptions(String workspace, ListWorkspaceAddonReleasesRequest tmpReq, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        ListWorkspaceAddonReleasesShrinkRequest request = new ListWorkspaceAddonReleasesShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.addonName)) {
+            request.addonNameShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.addonName, "addonName", "simple");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.addonNameShrink)) {
+            query.put("addonName", request.addonNameShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.envType)) {
+            query.put("envType", request.envType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("maxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("nextToken", request.nextToken);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListWorkspaceAddonReleases"),
+            new TeaPair("version", "2024-03-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/workspaces/" + com.aliyun.openapiutil.Client.getEncodeParam(workspace) + "/addon-releases"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListWorkspaceAddonReleasesResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries installed add-on releases in the current region by workspace, add-on name, and environment type. Returns the release status, associated storage, and the entity query statement after intersecting with the entity types bound to the add-on.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries releases in the current region by workspace and add-on name. The region is derived solely from the endpoint.</p>
+     * 
+     * @param request ListWorkspaceAddonReleasesRequest
+     * @return ListWorkspaceAddonReleasesResponse
+     */
+    public ListWorkspaceAddonReleasesResponse listWorkspaceAddonReleases(String workspace, ListWorkspaceAddonReleasesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listWorkspaceAddonReleasesWithOptions(workspace, request, headers, runtime);
     }
 
     /**
@@ -13354,10 +13430,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>修改指定实例的原生 YAML、开源版本、OTLP 接收协议、TLS 凭证引用或客户自监控投递配置，也可请求恢复上一版运行配置。</p>
+     * <p>Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.</p>
      * 
      * <b>summary</b> : 
-     * <p>修改托管 Collector 实例</p>
+     * <p>Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.</p>
      * 
      * @param request UpdateManagedCollectorRequest
      * @param headers map
@@ -13423,10 +13499,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>修改指定实例的原生 YAML、开源版本、OTLP 接收协议、TLS 凭证引用或客户自监控投递配置，也可请求恢复上一版运行配置。</p>
+     * <p>Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.</p>
      * 
      * <b>summary</b> : 
-     * <p>修改托管 Collector 实例</p>
+     * <p>Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.</p>
      * 
      * @param request UpdateManagedCollectorRequest
      * @return UpdateManagedCollectorResponse

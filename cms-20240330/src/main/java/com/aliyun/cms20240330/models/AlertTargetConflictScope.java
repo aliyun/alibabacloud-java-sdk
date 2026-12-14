@@ -5,31 +5,40 @@ import com.aliyun.tea.*;
 
 public class AlertTargetConflictScope extends TeaModel {
     /**
-     * <p>固定为 CONTACT、CONTACT_GROUP、ALERT_ROBOT、WEBHOOK，字符串数组，不含排班。</p>
+     * <p>The list of object types, which is fixed to CONTACT, CONTACT_GROUP, ALERT_ROBOT, and WEBHOOK, returned as a string array and excluding on-call schedules.</p>
      */
     @NameInMap("objectTypes")
     public java.util.List<String> objectTypes;
 
     /**
-     * <p>布尔值，本期不承诺整户单瞬间快照，读取起止时间仍单独提供。</p>
+     * <p>The Boolean value that indicates whether a consistent snapshot is guaranteed during detection. For the current phase, an instantaneous snapshot for the entire account is not guaranteed, and the read start and end times are provided separately.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
      */
     @NameInMap("snapshotConsistentAcrossDetection")
     public Boolean snapshotConsistentAcrossDetection;
 
     /**
-     * <p>固定为 CMS、ARMS，类型为字符串数组。</p>
+     * <p>The list of source systems, which is fixed to CMS and ARMS and returned as a string array.</p>
      */
     @NameInMap("sourceSystems")
     public java.util.List<String> sourceSystems;
 
     /**
-     * <p>固定为 OBS，表示 CMS 2.0 对照对象。</p>
+     * <p>The target system, which is fixed to OBS and represents the reference object for CMS 2.0.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>OBS</p>
      */
     @NameInMap("targetSystem")
     public String targetSystem;
 
     /**
-     * <p>布尔值，本期固定账号完整范围，不按工作空间过滤。</p>
+     * <p>The Boolean value that indicates whether to filter by workspace. For the current phase, this is fixed to the full account scope and is not filtered by workspace.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
      */
     @NameInMap("workspaceFiltered")
     public Boolean workspaceFiltered;

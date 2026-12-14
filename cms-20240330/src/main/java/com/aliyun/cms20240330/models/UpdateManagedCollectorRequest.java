@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateManagedCollectorRequest extends TeaModel {
     /**
-     * <p>幂等令牌，非预检的创建和修改请求须提供。长度为 1 至 64 个可见 ASCII 字符；同一请求重试时沿用原值，不同配置变更使用新值。</p>
+     * <p>The idempotency token, which is required for create and update requests that are not dry runs. The token must be 1 to 64 printable ASCII characters in length. Use the original value when you retry the same request, and use a new value for different configuration changes.</p>
      * 
      * <strong>example:</strong>
      * <p>collector-create-20261210-001</p>
@@ -14,7 +14,7 @@ public class UpdateManagedCollectorRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>Collector 开源版本号。可选值由当前地域的 ListManagedCollectorRuntimeVersions 返回；切换版本时同时提交与目标版本匹配的完整 configYaml。</p>
+     * <p>The open-source version number of the Collector. Valid values are returned by ListManagedCollectorRuntimeVersions in the current region. When you switch versions, submit the complete configYaml that matches the target version at the same time.</p>
      * 
      * <strong>example:</strong>
      * <p>0.165.0</p>
@@ -23,7 +23,7 @@ public class UpdateManagedCollectorRequest extends TeaModel {
     public String collectorVersion;
 
     /**
-     * <p>该版本 Collector 使用的完整原生 YAML 字符串，UTF-8 编码不超过 256 KiB。OTLP receiver 协议须与选定的 protocols 一致；Trace pipeline 可引用平台注入的 otlp_grpc/arms exporter。</p>
+     * <p>The complete native YAML string used by this version of the Collector. The UTF-8 encoded string cannot exceed 256 KiB. The OTLP receiver protocols must be consistent with the selected protocols. The trace pipeline can reference the platform-injected otlp_grpc or arms exporter.</p>
      * 
      * <strong>example:</strong>
      * <p>receivers:\n  otlp:\n    protocols:\n      grpc: {}\n      http: {}\nprocessors:\n  batch: {}\nservice:\n  pipelines:\n    traces:\n      receivers: [otlp]\n      processors: [batch]\n      exporters: [otlp_grpc/arms]\n</p>
@@ -32,7 +32,7 @@ public class UpdateManagedCollectorRequest extends TeaModel {
     public String configYaml;
 
     /**
-     * <p>是否仅执行管控预检。true 只返回预检结果，不创建或更新实例；false 受理实际变更，默认 false。</p>
+     * <p>Specifies whether to perform only a control plane dry run. If you set this parameter to true, only the dry run result is returned, and no instance is created or updated. If you set this parameter to false, the actual changes are processed. Default value: false.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -41,7 +41,7 @@ public class UpdateManagedCollectorRequest extends TeaModel {
     public Boolean dryRun;
 
     /**
-     * <p>并发校验的实例修订号。先调用 GetManagedCollector 取得 collector.revision，再将该值原样传入；修订不匹配时本次修改不会受理。</p>
+     * <p>The instance revision number for concurrency validation. Call GetManagedCollector to obtain the collector.revision value and pass it as is. The update request is rejected if the revision does not match.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -50,7 +50,7 @@ public class UpdateManagedCollectorRequest extends TeaModel {
     public Long expectedVersion;
 
     /**
-     * <p>已开启的 OTLP 接收协议集合，可包含 grpc 和 http，分别对应 4317、4318 端口。</p>
+     * <p>The set of enabled OTLP receiver protocols. The set can include grpc and http, which correspond to ports 4317 and 4318, respectively.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;grpc&quot;, &quot;http&quot;]</p>
@@ -59,7 +59,7 @@ public class UpdateManagedCollectorRequest extends TeaModel {
     public java.util.List<String> protocols;
 
     /**
-     * <p>是否恢复上一版运行配置。true 时不与 collectorVersion、configYaml、protocols 或 tlsSecretRef 的新值同时提交；默认 false。</p>
+     * <p>Specifies whether to restore the previous running configuration. If you set this parameter to true, do not submit new values for collectorVersion, configYaml, protocols, or tlsSecretRef at the same time. Default value: false.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -68,13 +68,13 @@ public class UpdateManagedCollectorRequest extends TeaModel {
     public Boolean restorePrevious;
 
     /**
-     * <p>Collector 自监控日志和指标向客户 SLS Project 投递的配置或结果。</p>
+     * <p>The configuration or result of delivering Collector self-monitoring logs and metrics to a customer Simple Log Service (SLS) project.</p>
      */
     @NameInMap("telemetry")
     public UpdateManagedCollectorRequestTelemetry telemetry;
 
     /**
-     * <p>已授权的 OTLP 接收端双向 TLS 凭证引用名称。使用平台可解析的引用，不在本参数中提交证书或私钥正文。</p>
+     * <p>The reference name of the authorized mutual TLS credentials for the OTLP receiver. Use a reference that can be resolved by the platform. Do not submit the certificate or private key content in this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>collector-tls</p>
@@ -161,7 +161,11 @@ public class UpdateManagedCollectorRequest extends TeaModel {
 
     public static class UpdateManagedCollectorRequestTelemetry extends TeaModel {
         /**
-         * <p>是否向指定客户 SLS Project 投递 Collector 自监控日志和指标。true 表示开启，false 表示关闭。</p>
+         * <p>Specifies whether to deliver Collector self-monitoring logs and metrics to the specified customer SLS project. Valid values:</p>
+         * <ul>
+         * <li>true: Enabled.</li>
+         * <li>false: Disabled.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -170,7 +174,7 @@ public class UpdateManagedCollectorRequest extends TeaModel {
         public Boolean enabled;
 
         /**
-         * <p>客户自监控日志和指标的目标 SLS Project 名称。开启投递时使用当前账号下已存在、已授权的 Project。</p>
+         * <p>The name of the destination SLS project for customer self-monitoring logs and metrics. When delivery is enabled, use an existing and authorized project under the current account.</p>
          * 
          * <strong>example:</strong>
          * <p>collector-telemetry-example</p>
@@ -179,7 +183,7 @@ public class UpdateManagedCollectorRequest extends TeaModel {
         public String project;
 
         /**
-         * <p>自监控目标 SLS Project 所在的地域 ID；应与指定 Project 的实际地域一致。</p>
+         * <p>The region ID of the destination SLS project for self-monitoring. This value must be consistent with the actual region of the specified project.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-shanghai</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RenderAlertMetricResponseBody extends TeaModel {
     /**
-     * <p>The input metric ID used to confirm the request source.</p>
+     * <p>The input metric ID used to identify the request source.</p>
      * 
      * <strong>example:</strong>
      * <p>metric-group-123</p>
@@ -14,7 +14,7 @@ public class RenderAlertMetricResponseBody extends TeaModel {
     public String alertMetricId;
 
     /**
-     * <p>The rendered complete query expression that can be directly executed.</p>
+     * <p>The fully rendered query expression that can be directly executed.</p>
      * 
      * <strong>example:</strong>
      * <p>avg(container_cpu_usage_seconds_total{instance=&quot;i-abc123&quot;, region=&quot;cn-hangzhou&quot;}) by (pod)</p>

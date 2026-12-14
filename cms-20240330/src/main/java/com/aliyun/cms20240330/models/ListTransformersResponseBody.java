@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListTransformersResponseBody extends TeaModel {
     /**
-     * <p>The maximum number of results per page.</p>
+     * <p>The page size.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -17,7 +17,7 @@ public class ListTransformersResponseBody extends TeaModel {
      * <p>The pagination token.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxxxxxxxxx</p>
+     * <p>OCAQV0pBqldexv7EidbIZw==</p>
      */
     @NameInMap("nextToken")
     public String nextToken;
@@ -32,7 +32,7 @@ public class ListTransformersResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The list of event transformers.</p>
+     * <p>The list of event processing flows.</p>
      */
     @NameInMap("transformerList")
     public java.util.List<TransformerForView> transformerList;
