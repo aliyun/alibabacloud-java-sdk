@@ -148,11 +148,11 @@ public class SaveBatchTaskForCreatingOrderActivateRequest extends TeaModel {
          * <p>Specifies whether to use Alibaba Cloud DNS. Valid values: <strong>true</strong> and <strong>false</strong>. Default value: <strong>true</strong>.</p>
          * <blockquote>
          * <ul>
-         * <li>If this parameter is set to <strong>true</strong>, you do not need to specify the <strong>OrderActivateParam.N.Dns1</strong> and <strong>OrderActivateParam.N.Dns2</strong> parameters. Otherwise, the specified <strong>OrderActivateParam.N.Dns1</strong> and <strong>OrderActivateParam.N.Dns2</strong> parameters do not take effect.</li>
+         * <li>If you set this parameter to <strong>true</strong>, you do not need to specify the <strong>OrderActivateParam.N.Dns1</strong> and <strong>OrderActivateParam.N.Dns2</strong> parameters. Otherwise, the specified <strong>OrderActivateParam.N.Dns1</strong> and <strong>OrderActivateParam.N.Dns2</strong> parameters do not take effect.</li>
          * </ul>
          * </blockquote>
          * <ul>
-         * <li>If this parameter is set to <strong>false</strong>, you must also specify the <strong>OrderActivateParam.N.Dns1</strong> and <strong>OrderActivateParam.N.Dns2</strong> parameters.</li>
+         * <li>If you set this parameter to <strong>false</strong>, you must also specify the <strong>OrderActivateParam.N.Dns1</strong> and <strong>OrderActivateParam.N.Dns2</strong> parameters.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -162,7 +162,7 @@ public class SaveBatchTaskForCreatingOrderActivateRequest extends TeaModel {
         public Boolean aliyunDns;
 
         /**
-         * <p>The city name in English.</p>
+         * <p>The city in English.</p>
          * <blockquote>
          * <p>This parameter is available and required only when the <strong>OrderActivateParam.N.RegistrantProfileId</strong> parameter is not specified. If this parameter is not specified, the domain name registration fails.</p>
          * </blockquote>
@@ -222,7 +222,7 @@ public class SaveBatchTaskForCreatingOrderActivateRequest extends TeaModel {
         /**
          * <p>The domain name to be registered.</p>
          * <blockquote>
-         * <p>When you register a domain name, you must specify the domain name registrant information. Otherwise, the domain name registration fails. You can specify the domain name registrant information by using the OrderActivateParam.N.RegistrantProfileId parameter to associate a domain name registrant profile.</p>
+         * <p>When you register a domain name, you must specify the registrant information. If the registrant information is not specified, the domain name registration fails. You can specify the OrderActivateParam.N.RegistrantProfileId parameter to use a registrant profile that defines the registrant information.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -284,7 +284,7 @@ public class SaveBatchTaskForCreatingOrderActivateRequest extends TeaModel {
         public String postalCode;
 
         /**
-         * <p>The province name in English.</p>
+         * <p>The province in English.</p>
          * <blockquote>
          * <p>This parameter is available and required only when the <strong>OrderActivateParam.N.RegistrantProfileId</strong> parameter is not specified. If this parameter is not specified, the domain name registration fails.</p>
          * </blockquote>
@@ -320,7 +320,7 @@ public class SaveBatchTaskForCreatingOrderActivateRequest extends TeaModel {
         public String registrantOrganization;
 
         /**
-         * <p>The ID of the domain name registrant profile. The profile contains information such as the name of the domain name registrant, the domain name contact, the phone number, and the email address. You can only use the ID of a real-name verified domain name registrant profile to register a domain name. If you have created a domain name registrant profile, you can call the <a href="https://help.aliyun.com/document_detail/67701.html">QueryRegistrantProfiles</a> operation to query the profile ID.</p>
+         * <p>The ID of the domain name registrant profile. The profile contains information such as the name of the domain name registrant, the domain name contact, the phone number, and the email address. You can use only a real-name verified domain name registrant profile ID to register a domain name. If you have created a domain name registrant profile, you can call the <a href="https://help.aliyun.com/document_detail/67701.html">QueryRegistrantProfiles</a> operation to query the profile ID.</p>
          * <blockquote>
          * <p>After you specify this parameter, you do not need to specify the <strong>OrderActivateParam.N.RegistrantType</strong>, <strong>OrderActivateParam.N.ZhRegistrantOrganization</strong>, <strong>OrderActivateParam.N.ZhRegistrantName</strong>, <strong>OrderActivateParam.N.ZhProvince</strong>, <strong>OrderActivateParam.N.ZhCity</strong>, <strong>OrderActivateParam.N.ZhAddress</strong>, <strong>OrderActivateParam.N.RegistrantOrganization</strong>, <strong>OrderActivateParam.N.RegistrantName</strong>, <strong>OrderActivateParam.N.Province</strong>, <strong>OrderActivateParam.N.City</strong>, <strong>OrderActivateParam.N.Address</strong>, <strong>OrderActivateParam.N.PostalCode</strong>, <strong>OrderActivateParam.N.Country</strong>, <strong>OrderActivateParam.N.TelArea</strong>, <strong>OrderActivateParam.N.Telephone</strong>, <strong>OrderActivateParam.N.TelExt</strong>, and <strong>OrderActivateParam.N.Email</strong> parameters.</p>
          * </blockquote>
@@ -350,7 +350,7 @@ public class SaveBatchTaskForCreatingOrderActivateRequest extends TeaModel {
         /**
          * <p>The resource group ID.</p>
          * <blockquote>
-         * <p>If this parameter is not specified or the specified resource group ID does not exist, the default resource group ID is used.</p>
+         * <p>If you do not specify a resource group ID or the specified resource group ID does not exist, the default resource group ID is used.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -426,7 +426,7 @@ public class SaveBatchTaskForCreatingOrderActivateRequest extends TeaModel {
         public String zhAddress;
 
         /**
-         * <p>The city name in Chinese.</p>
+         * <p>The city in Chinese.</p>
          * <blockquote>
          * <p>This parameter is applicable only to the China site. This parameter is available and required only when the <strong>OrderActivateParam.N.RegistrantProfileId</strong> parameter is not specified. If this parameter is not specified, the domain name registration fails.</p>
          * </blockquote>
@@ -438,7 +438,7 @@ public class SaveBatchTaskForCreatingOrderActivateRequest extends TeaModel {
         public String zhCity;
 
         /**
-         * <p>The province name in Chinese.</p>
+         * <p>The province in Chinese.</p>
          * <blockquote>
          * <p>This parameter is applicable only to the China site. This parameter is available and required only when the <strong>OrderActivateParam.N.RegistrantProfileId</strong> parameter is not specified. If this parameter is not specified, the domain name registration fails.</p>
          * </blockquote>

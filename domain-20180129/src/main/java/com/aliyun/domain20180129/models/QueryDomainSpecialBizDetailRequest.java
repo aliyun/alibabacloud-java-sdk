@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueryDomainSpecialBizDetailRequest extends TeaModel {
     /**
-     * <p>The business ID.</p>
+     * <p>The service ID.</p>
      * 
      * <strong>example:</strong>
      * <p>123</p>
@@ -14,7 +14,7 @@ public class QueryDomainSpecialBizDetailRequest extends TeaModel {
     public Long bizId;
 
     /**
-     * <p>The IP address of the client.</p>
+     * <p>The client IP address.</p>
      * 
      * <strong>example:</strong>
      * <p>127.0.0.1</p>

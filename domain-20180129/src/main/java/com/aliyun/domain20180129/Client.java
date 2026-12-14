@@ -8,6 +8,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "Domain";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "central";
         this._endpointMap = TeaConverter.buildMap(
             new TeaPair("ap-southeast-1", "domain-intl.aliyuncs.com")
@@ -34,7 +37,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>After the task detail result is confirmed, it can no longer be queried from the <a href="https://help.aliyun.com/document_detail/69361.html">PollTaskResult</a> API.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke AcknowledgeTaskResult to confirm the task detail result.</p>
+     * <p>Confirms the result of a task detail.</p>
      * 
      * @param request AcknowledgeTaskResultRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -77,7 +80,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>After the task detail result is confirmed, it can no longer be queried from the <a href="https://help.aliyun.com/document_detail/69361.html">PollTaskResult</a> API.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke AcknowledgeTaskResult to confirm the task detail result.</p>
+     * <p>Confirms the result of a task detail.</p>
      * 
      * @param request AcknowledgeTaskResultRequest
      * @return AcknowledgeTaskResultResponse
@@ -89,7 +92,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>You can invoke BatchFuzzyMatchDomainSensitiveWord to batch check whether domain names contain sensitive words.</p>
+     * <p>Checks whether domain names contain sensitive words in batches.</p>
      * 
      * @param request BatchFuzzyMatchDomainSensitiveWordRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -129,7 +132,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>You can invoke BatchFuzzyMatchDomainSensitiveWord to batch check whether domain names contain sensitive words.</p>
+     * <p>Checks whether domain names contain sensitive words in batches.</p>
      * 
      * @param request BatchFuzzyMatchDomainSensitiveWordRequest
      * @return BatchFuzzyMatchDomainSensitiveWordResponse
@@ -141,7 +144,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Cancels real-name verification for a domain name.</p>
+     * <p>Cancels the real-name verification audit for a domain name.</p>
      * 
      * @param request CancelDomainVerificationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -185,7 +188,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Cancels real-name verification for a domain name.</p>
+     * <p>Cancels the real-name verification audit for a domain name.</p>
      * 
      * @param request CancelDomainVerificationRequest
      * @return CancelDomainVerificationResponse
@@ -197,7 +200,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke the CancelOperationAudit API to cancel a self-service operation audit.</p>
+     * <p>Cancels a self-service business audit.</p>
      * 
      * @param request CancelOperationAuditRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -233,7 +236,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke the CancelOperationAudit API to cancel a self-service operation audit.</p>
+     * <p>Cancels a self-service business audit.</p>
      * 
      * @param request CancelOperationAuditRequest
      * @return CancelOperationAuditResponse
@@ -301,7 +304,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke CancelTask to cancel an ongoing job.</p>
+     * <p>Cancels an ongoing task.</p>
      * 
      * @param request CancelTaskRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -341,7 +344,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke CancelTask to cancel an ongoing job.</p>
+     * <p>Cancels an ongoing task.</p>
      * 
      * @param request CancelTaskRequest
      * @return CancelTaskResponse
@@ -353,7 +356,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modify the resource group to which a domain name belongs.</p>
+     * <p>Modifies the resource group to which a domain name belongs.</p>
      * 
      * @param request ChangeResourceGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -401,7 +404,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modify the resource group to which a domain name belongs.</p>
+     * <p>Modifies the resource group to which a domain name belongs.</p>
      * 
      * @param request ChangeResourceGroupRequest
      * @return ChangeResourceGroupResponse
@@ -413,13 +416,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For the legitimacy requirements of domain names, see <a href="https://help.aliyun.com/document_detail/67788.html">Domain Name Legitimacy</a>.</p>
+     * <p>For domain name validity requirements, see <a href="https://help.aliyun.com/document_detail/67788.html">Domain name validity</a>.</p>
      * <blockquote>
-     * <p>The CheckDomain API has a frequency limit. The combined queries per second (QPS) limit for an Alibaba Cloud account and its RAM users is 10, and the total QPS limit for this API is 100.</p>
+     * <p>When you invoke the CheckDomain operation, frequency limits apply. The frequency limit for an Alibaba Cloud account and its Resource Access Management (RAM) users is 10 QPS, and the total frequency limit for the operation is 100 QPS.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the CheckDomain API to check whether a domain name can be registered.</p>
+     * <p>Checks whether a domain name can be registered.</p>
      * 
      * @param request CheckDomainRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -467,13 +470,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>For the legitimacy requirements of domain names, see <a href="https://help.aliyun.com/document_detail/67788.html">Domain Name Legitimacy</a>.</p>
+     * <p>For domain name validity requirements, see <a href="https://help.aliyun.com/document_detail/67788.html">Domain name validity</a>.</p>
      * <blockquote>
-     * <p>The CheckDomain API has a frequency limit. The combined queries per second (QPS) limit for an Alibaba Cloud account and its RAM users is 10, and the total QPS limit for this API is 100.</p>
+     * <p>When you invoke the CheckDomain operation, frequency limits apply. The frequency limit for an Alibaba Cloud account and its Resource Access Management (RAM) users is 10 QPS, and the total frequency limit for the operation is 100 QPS.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the CheckDomain API to check whether a domain name can be registered.</p>
+     * <p>Checks whether a domain name can be registered.</p>
      * 
      * @param request CheckDomainRequest
      * @return CheckDomainResponse
@@ -537,7 +540,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Calls CheckIntlFixPriceDomainStatus to check the status and price of an international fixed-price domain name that is on sale.</p>
+     * <p>Checks the status and price of international fixed-price domain names on sale.</p>
      * 
      * @param request CheckIntlFixPriceDomainStatusRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -569,7 +572,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Calls CheckIntlFixPriceDomainStatus to check the status and price of an international fixed-price domain name that is on sale.</p>
+     * <p>Checks the status and price of international fixed-price domain names on sale.</p>
      * 
      * @param request CheckIntlFixPriceDomainStatusRequest
      * @return CheckIntlFixPriceDomainStatusResponse
@@ -581,7 +584,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Detects the maximum number of years for which a domain name can be purchased or renewed.</p>
+     * <p>Checks the maximum number of years for which a domain name can be purchased or renewed.</p>
      * 
      * @param request CheckMaxYearOfServerLockRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -625,7 +628,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Detects the maximum number of years for which a domain name can be purchased or renewed.</p>
+     * <p>Checks the maximum number of years for which a domain name can be purchased or renewed.</p>
      * 
      * @param request CheckMaxYearOfServerLockRequest
      * @return CheckMaxYearOfServerLockResponse
@@ -637,7 +640,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Checks whether the domain name has a registry lock service request with the <strong>Processing</strong> status at the domain name registry.</p>
+     * <p>Checks whether a registry lock application for the domain name is in the processing state.</p>
      * 
      * @param request CheckProcessingServerLockApplyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -681,7 +684,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Checks whether the domain name has a registry lock service request with the <strong>Processing</strong> status at the domain name registry.</p>
+     * <p>Checks whether a registry lock application for the domain name is in the processing state.</p>
      * 
      * @param request CheckProcessingServerLockApplyRequest
      * @return CheckProcessingServerLockApplyResponse
@@ -693,7 +696,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke the CheckTransferInFeasibility API to validate whether a domain name can be transferred in.</p>
+     * <p>Checks whether a domain name can be transferred in.</p>
      * 
      * @param request CheckTransferInFeasibilityRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -737,7 +740,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke the CheckTransferInFeasibility API to validate whether a domain name can be transferred in.</p>
+     * <p>Checks whether a domain name can be transferred in.</p>
      * 
      * @param request CheckTransferInFeasibilityRequest
      * @return CheckTransferInFeasibilityResponse
@@ -749,10 +752,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Directly confirm the transfer-in mailbox.</p>
+     * <p>Directly confirms the transfer-in email address.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke ConfirmTransferInEmail to confirm the transfer-in mailbox.</p>
+     * <p>Confirms the transfer-in email address.</p>
      * 
      * @param request ConfirmTransferInEmailRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -796,10 +799,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Directly confirm the transfer-in mailbox.</p>
+     * <p>Directly confirms the transfer-in email address.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke ConfirmTransferInEmail to confirm the transfer-in mailbox.</p>
+     * <p>Confirms the transfer-in email address.</p>
      * 
      * @param request ConfirmTransferInEmailRequest
      * @return ConfirmTransferInEmailResponse
@@ -811,7 +814,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an international fixed-price domain name order by calling CreateIntlFixedPriceDomainOrder.</p>
+     * <p>Creates an international fixed-price domain name order.</p>
      * 
      * @param request CreateIntlFixedPriceDomainOrderRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -859,7 +862,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an international fixed-price domain name order by calling CreateIntlFixedPriceDomainOrder.</p>
+     * <p>Creates an international fixed-price domain name order.</p>
      * 
      * @param request CreateIntlFixedPriceDomainOrderRequest
      * @return CreateIntlFixedPriceDomainOrderResponse
@@ -871,7 +874,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Batch delete domain contact templates.</p>
+     * <p>Deletes multiple domain name registrant profiles.</p>
      * 
      * @param request DeleteContactTemplatesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -907,7 +910,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Batch delete domain contact templates.</p>
+     * <p>Deletes multiple domain name registrant profiles.</p>
      * 
      * @param request DeleteContactTemplatesRequest
      * @return DeleteContactTemplatesResponse
@@ -972,11 +975,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>If you want to use the email address again after deletion, you must complete email verification again.</p>
+     * <p>To continue using an email address after it is deleted, you must complete email verification again.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the DeleteEmailVerification API to delete an email address that has passed verification.</p>
+     * <p>Deletes email addresses that have passed email verification.</p>
      * 
      * @param request DeleteEmailVerificationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1017,11 +1020,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>If you want to use the email address again after deletion, you must complete email verification again.</p>
+     * <p>To continue using an email address after it is deleted, you must complete email verification again.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the DeleteEmailVerification API to delete an email address that has passed verification.</p>
+     * <p>Deletes email addresses that have passed email verification.</p>
      * 
      * @param request DeleteEmailVerificationRequest
      * @return DeleteEmailVerificationResponse
@@ -1038,7 +1041,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the DeleteRegistrantProfile API to delete a specified domain name registrant profile.</p>
+     * <p>Deletes a specified domain name registrant profile.</p>
      * 
      * @param request DeleteRegistrantProfileRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1083,7 +1086,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the DeleteRegistrantProfile API to delete a specified domain name registrant profile.</p>
+     * <p>Deletes a specified domain name registrant profile.</p>
      * 
      * @param request DeleteRegistrantProfileRequest
      * @return DeleteRegistrantProfileResponse
@@ -1095,7 +1098,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves information from the domain name knowledge base.</p>
+     * <p>Queries the domain name knowledge base.</p>
      * 
      * @param request DomainKnowledgeRetrieveRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1135,7 +1138,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves information from the domain name knowledge base.</p>
+     * <p>Queries the domain name knowledge base.</p>
      * 
      * @param request DomainKnowledgeRetrieveRequest
      * @return DomainKnowledgeRetrieveResponse
@@ -1147,7 +1150,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Cancel the special business process for a domain name</p>
+     * <p>Cancels the special business process for a domain name.</p>
      * 
      * @param request DomainSpecialBizCancelRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1185,7 +1188,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Cancel the special business process for a domain name</p>
+     * <p>Cancels the special business process for a domain name.</p>
      * 
      * @param request DomainSpecialBizCancelRequest
      * @return DomainSpecialBizCancelResponse
@@ -1249,7 +1252,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke FuzzyMatchDomainSensitiveWord to check whether a domain name contains sensitive words.</p>
+     * <p>Checks whether a domain name contains sensitive words.</p>
      * 
      * @param request FuzzyMatchDomainSensitiveWordRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1289,7 +1292,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke FuzzyMatchDomainSensitiveWord to check whether a domain name contains sensitive words.</p>
+     * <p>Checks whether a domain name contains sensitive words.</p>
      * 
      * @param request FuzzyMatchDomainSensitiveWordRequest
      * @return FuzzyMatchDomainSensitiveWordResponse
@@ -1301,7 +1304,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of domain names for fixed-price orders at the international site (alibabacloud.com).</p>
+     * <p>Retrieves the URL for the list of international fixed-price domain names for sale.</p>
      * 
      * @param request GetIntlFixPriceDomainListUrlRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1333,7 +1336,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of domain names for fixed-price orders at the international site (alibabacloud.com).</p>
+     * <p>Retrieves the URL for the list of international fixed-price domain names for sale.</p>
      * 
      * @param request GetIntlFixPriceDomainListUrlRequest
      * @return GetIntlFixPriceDomainListUrlResponse
@@ -1345,7 +1348,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke GetOperationOssUploadPolicy to obtain the storage information for review materials.</p>
+     * <p>Retrieves the storage information for audit materials.</p>
      * 
      * @param request GetOperationOssUploadPolicyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1381,7 +1384,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke GetOperationOssUploadPolicy to obtain the storage information for review materials.</p>
+     * <p>Retrieves the storage information for audit materials.</p>
      * 
      * @param request GetOperationOssUploadPolicyRequest
      * @return GetOperationOssUploadPolicyResponse
@@ -1393,7 +1396,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtain the authorization policy corresponding to the &quot;.restaurant&quot; and &quot;.trademark&quot; domain names.</p>
+     * <p>Retrieves the authorization policies for &quot;.restaurant&quot; and &quot;.trademark&quot; domain names.</p>
      * 
      * @param request GetQualificationUploadPolicyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1429,7 +1432,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtain the authorization policy corresponding to the &quot;.restaurant&quot; and &quot;.trademark&quot; domain names.</p>
+     * <p>Retrieves the authorization policies for &quot;.restaurant&quot; and &quot;.trademark&quot; domain names.</p>
      * 
      * @param request GetQualificationUploadPolicyRequest
      * @return GetQualificationUploadPolicyResponse
@@ -1441,7 +1444,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke the ListEmailVerification API to query the email verification list.</p>
+     * <p>Queries the email verification list.</p>
      * 
      * @param request ListEmailVerificationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1501,7 +1504,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke the ListEmailVerification API to query the email verification list.</p>
+     * <p>Queries the email verification list.</p>
      * 
      * @param request ListEmailVerificationRequest
      * @return ListEmailVerificationResponse
@@ -1513,7 +1516,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries information about domain names for which registry locks are enabled.</p>
+     * <p>Queries the registry lock list for domain names.</p>
      * 
      * @param request ListServerLockRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1593,7 +1596,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries information about domain names for which registry locks are enabled.</p>
+     * <p>Queries the registry lock list for domain names.</p>
      * 
      * @param request ListServerLockRequest
      * @return ListServerLockResponse
@@ -1605,7 +1608,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Call <code>LookupTmchNotice</code> to look up a trademark term from the TMCH by passing it as the <code>key</code>.</p>
+     * <p>Queries Trademark Clearinghouse (TMCH) information based on the specified claim key.</p>
      * 
      * @param request LookupTmchNoticeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1645,7 +1648,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Call <code>LookupTmchNotice</code> to look up a trademark term from the TMCH by passing it as the <code>key</code>.</p>
+     * <p>Queries Trademark Clearinghouse (TMCH) information based on the specified claim key.</p>
      * 
      * @param request LookupTmchNoticeRequest
      * @return LookupTmchNoticeResponse
@@ -1657,10 +1660,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API must be used together with <a href="~~AcknowledgeTaskResult~~">AcknowledgeTaskResult</a> to confirm job results. Once a job result is confirmed, the corresponding job record can no longer be queried through this API.</p>
+     * <p>This operation must be used together with <a href="~~AcknowledgeTaskResult~~">AcknowledgeTaskResult</a> to confirm task results. After a task result is confirmed, the corresponding task record can no longer be queried by using this operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke PollTaskResult to obtain a list of domain name job details that have completed execution (including jobs that succeeded or failed and exceeded the retry count).</p>
+     * <p>Queries the details of completed domain name tasks, including successful tasks and failed tasks that have exceeded the maximum number of retries.</p>
      * 
      * @param request PollTaskResultRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1720,10 +1723,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API must be used together with <a href="~~AcknowledgeTaskResult~~">AcknowledgeTaskResult</a> to confirm job results. Once a job result is confirmed, the corresponding job record can no longer be queried through this API.</p>
+     * <p>This operation must be used together with <a href="~~AcknowledgeTaskResult~~">AcknowledgeTaskResult</a> to confirm task results. After a task result is confirmed, the corresponding task record can no longer be queried by using this operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke PollTaskResult to obtain a list of domain name job details that have completed execution (including jobs that succeeded or failed and exceeded the retry count).</p>
+     * <p>Queries the details of completed domain name tasks, including successful tasks and failed tasks that have exceeded the maximum number of retries.</p>
      * 
      * @param request PollTaskResultRequest
      * @return PollTaskResultResponse
@@ -1738,7 +1741,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Search for domain names under your current Alibaba Cloud account that meet specific conditions. A maximum of <strong>5000</strong> entries are displayed. If the result reaches <strong>5000</strong> entries, narrow your search scope.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke QueryAdvancedDomainList to perform an advanced search of the domain name list.</p>
+     * <p>Performs an advanced search of the domain name list.</p>
      * 
      * @param request QueryAdvancedDomainListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1885,7 +1888,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Search for domain names under your current Alibaba Cloud account that meet specific conditions. A maximum of <strong>5000</strong> entries are displayed. If the result reaches <strong>5000</strong> entries, narrow your search scope.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke QueryAdvancedDomainList to perform an advanced search of the domain name list.</p>
+     * <p>Performs an advanced search of the domain name list.</p>
      * 
      * @param request QueryAdvancedDomainListRequest
      * @return QueryAdvancedDomainListResponse
@@ -1897,7 +1900,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke the QueryArtExtension API to query Art extension information.</p>
+     * <p>Queries the information about an Art extension.</p>
      * 
      * @param request QueryArtExtensionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1937,7 +1940,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke the QueryArtExtension API to query Art extension information.</p>
+     * <p>Queries the information about an Art extension.</p>
      * 
      * @param request QueryArtExtensionRequest
      * @return QueryArtExtensionResponse
@@ -1949,7 +1952,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Call QueryChangeLogList to get a paginated list of the operation logs.</p>
+     * <p>Queries the operation logs under your current Alibaba Cloud account by page.</p>
      * 
      * @param request QueryChangeLogListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2005,7 +2008,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Call QueryChangeLogList to get a paginated list of the operation logs.</p>
+     * <p>Queries the operation logs under your current Alibaba Cloud account by page.</p>
      * 
      * @param request QueryChangeLogListRequest
      * @return QueryChangeLogListResponse
@@ -2017,7 +2020,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke QueryContactInfo to query domain contact information.</p>
+     * <p>Queries the contact information of a domain name.</p>
      * 
      * @param request QueryContactInfoRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2061,7 +2064,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke QueryContactInfo to query domain contact information.</p>
+     * <p>Queries the contact information of a domain name.</p>
      * 
      * @param request QueryContactInfoRequest
      * @return QueryContactInfoResponse
@@ -2073,7 +2076,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke QueryDSRecord to query the DS records of a domain name.</p>
+     * <p>Queries the DS records of a domain name.</p>
      * 
      * @param request QueryDSRecordRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2113,7 +2116,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke QueryDSRecord to query the DS records of a domain name.</p>
+     * <p>Queries the DS records of a domain name.</p>
      * 
      * @param request QueryDSRecordRequest
      * @return QueryDSRecordResponse
@@ -2125,7 +2128,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the DNS host for a domain name.</p>
+     * <p>Queries the DNS host of a domain name.</p>
      * 
      * @param request QueryDnsHostRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2165,7 +2168,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the DNS host for a domain name.</p>
+     * <p>Queries the DNS host of a domain name.</p>
      * 
      * @param request QueryDnsHostRequest
      * @return QueryDnsHostResponse
@@ -2177,7 +2180,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke the QueryDomainAdminDivision API to query Chinese administrative regions.</p>
+     * <p>Queries Chinese administrative regions.</p>
      * 
      * @param request QueryDomainAdminDivisionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2213,7 +2216,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke the QueryDomainAdminDivision API to query Chinese administrative regions.</p>
+     * <p>Queries Chinese administrative regions.</p>
      * 
      * @param request QueryDomainAdminDivisionRequest
      * @return QueryDomainAdminDivisionResponse
@@ -2225,7 +2228,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Call <code>QueryDomainByDomainName</code> to retrieve information about a domain name.</p>
+     * <p>Queries the information about a domain name by domain name.</p>
      * 
      * @param request QueryDomainByDomainNameRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2265,7 +2268,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Call <code>QueryDomainByDomainName</code> to retrieve information about a domain name.</p>
+     * <p>Queries the information about a domain name by domain name.</p>
      * 
      * @param request QueryDomainByDomainNameRequest
      * @return QueryDomainByDomainNameResponse
@@ -2277,7 +2280,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Call <code>QueryDomainByInstanceId</code> to retrieve the basic information of a domain name by instance ID.</p>
+     * <p>Queries the basic information of a domain name based on the domain name instance ID.</p>
      * 
      * @param request QueryDomainByInstanceIdRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2317,7 +2320,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Call <code>QueryDomainByInstanceId</code> to retrieve the basic information of a domain name by instance ID.</p>
+     * <p>Queries the basic information of a domain name based on the domain name instance ID.</p>
      * 
      * @param request QueryDomainByInstanceIdRequest
      * @return QueryDomainByInstanceIdResponse
@@ -2329,7 +2332,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of domain groups.</p>
+     * <p>Queries the list of domain name groups.</p>
      * 
      * @param request QueryDomainGroupListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2381,7 +2384,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of domain groups.</p>
+     * <p>Queries the list of domain name groups.</p>
      * 
      * @param request QueryDomainGroupListRequest
      * @return QueryDomainGroupListResponse
@@ -2393,7 +2396,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Returns a paginated list of domain names in your account.</p>
+     * <p>Performs a paging query for the list of domain names under your account.</p>
      * 
      * @param request QueryDomainListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2501,7 +2504,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Returns a paginated list of domain names in your account.</p>
+     * <p>Performs a paging query for the list of domain names under your account.</p>
      * 
      * @param request QueryDomainListRequest
      * @return QueryDomainListResponse
@@ -2513,7 +2516,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke QueryDomainRealNameVerificationInfo to query real-name verification information for a domain name.</p>
+     * <p>Queries the real-name verification information of a domain name.</p>
      * 
      * @param request QueryDomainRealNameVerificationInfoRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2557,7 +2560,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke QueryDomainRealNameVerificationInfo to query real-name verification information for a domain name.</p>
+     * <p>Queries the real-name verification information of a domain name.</p>
      * 
      * @param request QueryDomainRealNameVerificationInfoRequest
      * @return QueryDomainRealNameVerificationInfoResponse
@@ -2623,7 +2626,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Query domain name special business details</p>
+     * <p>Queries the details of special domain name services.</p>
      * 
      * @param request QueryDomainSpecialBizDetailRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2661,7 +2664,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Query domain name special business details</p>
+     * <p>Queries the details of special domain name services.</p>
      * 
      * @param request QueryDomainSpecialBizDetailRequest
      * @return QueryDomainSpecialBizDetailResponse
@@ -2673,7 +2676,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Query domain special business details by domain name</p>
+     * <p>Queries the details of special domain name services for a domain name.</p>
      * 
      * @param request QueryDomainSpecialBizInfoByDomainRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2715,7 +2718,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Query domain special business details by domain name</p>
+     * <p>Queries the details of special domain name services for a domain name.</p>
      * 
      * @param request QueryDomainSpecialBizInfoByDomainRequest
      * @return QueryDomainSpecialBizInfoByDomainResponse
@@ -2727,7 +2730,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the available domain name suffixes.</p>
+     * <p>Queries the list of domain name suffixes for advanced search.</p>
      * 
      * @param request QueryDomainSuffixRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2763,7 +2766,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the available domain name suffixes.</p>
+     * <p>Queries the list of domain name suffixes for advanced search.</p>
      * 
      * @param request QueryDomainSuffixRequest
      * @return QueryDomainSuffixResponse
@@ -2775,7 +2778,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke the QueryEmailVerification API to query the email verification result.</p>
+     * <p>Queries the email verification result.</p>
      * 
      * @param request QueryEmailVerificationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2815,7 +2818,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke the QueryEmailVerification API to query the email verification result.</p>
+     * <p>Queries the email verification result.</p>
      * 
      * @param request QueryEmailVerificationRequest
      * @return QueryEmailVerificationResponse
@@ -2827,7 +2830,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke the QueryEnsAssociation API to query the wallet address attached in the ENS system.</p>
+     * <p>Queries the wallet address attached in the ENS system.</p>
      * 
      * @param request QueryEnsAssociationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2867,7 +2870,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke the QueryEnsAssociation API to query the wallet address attached in the ENS system.</p>
+     * <p>Queries the wallet address attached in the ENS system.</p>
      * 
      * @param request QueryEnsAssociationRequest
      * @return QueryEnsAssociationResponse
@@ -2879,7 +2882,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Query the reasons for real-name verification (including naming review) failure for a domain name.</p>
+     * <p>Queries the reasons for domain name real-name verification failures, including naming review failures.</p>
      * 
      * @param request QueryFailReasonForDomainRealNameVerificationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2923,7 +2926,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Query the reasons for real-name verification (including naming review) failure for a domain name.</p>
+     * <p>Queries the reasons for domain name real-name verification failures, including naming review failures.</p>
      * 
      * @param request QueryFailReasonForDomainRealNameVerificationRequest
      * @return QueryFailReasonForDomainRealNameVerificationResponse
@@ -2935,7 +2938,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke the QueryFailReasonForRegistrantProfileRealNameVerification API to query the reasons why identity verification for an information template failed the Review.</p>
+     * <p>Queries the reason for the real-name verification failure of a registrant profile.</p>
      * 
      * @param request QueryFailReasonForRegistrantProfileRealNameVerificationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2975,7 +2978,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke the QueryFailReasonForRegistrantProfileRealNameVerification API to query the reasons why identity verification for an information template failed the Review.</p>
+     * <p>Queries the reason for the real-name verification failure of a registrant profile.</p>
      * 
      * @param request QueryFailReasonForRegistrantProfileRealNameVerificationRequest
      * @return QueryFailReasonForRegistrantProfileRealNameVerificationResponse
@@ -2987,7 +2990,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Query the reasons for qualification verification failure for &quot;.restaurant&quot; and &quot;.trademark&quot; domain names.</p>
+     * <p>Queries the reasons for qualification verification failures of &quot;.restaurant&quot; and &quot;.trademark&quot; domain names.</p>
      * 
      * @param request QueryFailingReasonListForQualificationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3035,7 +3038,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Query the reasons for qualification verification failure for &quot;.restaurant&quot; and &quot;.trademark&quot; domain names.</p>
+     * <p>Queries the reasons for qualification verification failures of &quot;.restaurant&quot; and &quot;.trademark&quot; domain names.</p>
      * 
      * @param request QueryFailingReasonListForQualificationRequest
      * @return QueryFailingReasonListForQualificationResponse
@@ -3047,7 +3050,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of international fixed-price orders by calling QueryIntlFixedPriceOrderList.</p>
+     * <p>Queries the list of international fixed-price orders.</p>
      * 
      * @param request QueryIntlFixedPriceOrderListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3091,7 +3094,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of international fixed-price orders by calling QueryIntlFixedPriceOrderList.</p>
+     * <p>Queries the list of international fixed-price orders.</p>
      * 
      * @param request QueryIntlFixedPriceOrderListRequest
      * @return QueryIntlFixedPriceOrderListResponse
@@ -3103,7 +3106,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke QueryLocalEnsAssociation to query the ENS binding address recorded in the Alibaba Cloud system.</p>
+     * <p>Queries the ENS binding address recorded in the Alibaba Cloud system.</p>
      * 
      * @param request QueryLocalEnsAssociationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3143,7 +3146,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke QueryLocalEnsAssociation to query the ENS binding address recorded in the Alibaba Cloud system.</p>
+     * <p>Queries the ENS binding address recorded in the Alibaba Cloud system.</p>
      * 
      * @param request QueryLocalEnsAssociationRequest
      * @return QueryLocalEnsAssociationResponse
@@ -3155,7 +3158,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke the QueryOperationAuditInfoDetail API to query the details of a self-service operation review record.</p>
+     * <p>Queries the details of audit records for self-service operations.</p>
      * 
      * @param request QueryOperationAuditInfoDetailRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3191,7 +3194,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke the QueryOperationAuditInfoDetail API to query the details of a self-service operation review record.</p>
+     * <p>Queries the details of audit records for self-service operations.</p>
      * 
      * @param request QueryOperationAuditInfoDetailRequest
      * @return QueryOperationAuditInfoDetailResponse
@@ -3203,7 +3206,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>You can invoke QueryOperationAuditInfoList to query the list of review records for self-service operations.</p>
+     * <p>Queries the audit records for self-service operations.</p>
      * 
      * @param request QueryOperationAuditInfoListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3255,7 +3258,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>You can invoke QueryOperationAuditInfoList to query the list of review records for self-service operations.</p>
+     * <p>Queries the audit records for self-service operations.</p>
      * 
      * @param request QueryOperationAuditInfoListRequest
      * @return QueryOperationAuditInfoListResponse
@@ -3323,7 +3326,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke the QueryRegistrantProfileRealNameVerificationInfo API to query the identity verification documents of an information template.</p>
+     * <p>Queries the real-name verification materials of a registrant profile.</p>
      * 
      * @param request QueryRegistrantProfileRealNameVerificationInfoRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3367,7 +3370,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke the QueryRegistrantProfileRealNameVerificationInfo API to query the identity verification documents of an information template.</p>
+     * <p>Queries the real-name verification materials of a registrant profile.</p>
      * 
      * @param request QueryRegistrantProfileRealNameVerificationInfoRequest
      * @return QueryRegistrantProfileRealNameVerificationInfoResponse
@@ -3379,10 +3382,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can pass in optional parameters to help you find registrant profiles more precisely. For example:</p>
+     * <p>You can specify optional parameters to search for registrant profiles more accurately. Examples:</p>
      * <ul>
-     * <li>If you already know the ID of a registrant profile, you can pass in the registrant profile ID to query detailed profile information.</li>
-     * <li>If you do not know the ID of a registrant profile, you can pass in parameters such as the domain name registrant name to query detailed profile information.</li>
+     * <li>If you know the ID of the registrant profile, you can specify the ID to query the detailed profile information.</li>
+     * <li>If you do not know the ID of the registrant profile, you can specify parameters such as the domain name registrant name to query the detailed profile information.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -3466,10 +3469,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can pass in optional parameters to help you find registrant profiles more precisely. For example:</p>
+     * <p>You can specify optional parameters to search for registrant profiles more accurately. Examples:</p>
      * <ul>
-     * <li>If you already know the ID of a registrant profile, you can pass in the registrant profile ID to query detailed profile information.</li>
-     * <li>If you do not know the ID of a registrant profile, you can pass in parameters such as the domain name registrant name to query detailed profile information.</li>
+     * <li>If you know the ID of the registrant profile, you can specify the ID to query the detailed profile information.</li>
+     * <li>If you do not know the ID of the registrant profile, you can specify parameters such as the domain name registrant name to query the detailed profile information.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -3485,7 +3488,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Query the registry lock details of a domain name.</p>
+     * <p>Queries the details of the registry lock for a domain name.</p>
      * 
      * @param request QueryServerLockRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3525,7 +3528,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Query the registry lock details of a domain name.</p>
+     * <p>Queries the details of the registry lock for a domain name.</p>
      * 
      * @param request QueryServerLockRequest
      * @return QueryServerLockResponse
@@ -3537,7 +3540,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>You can invoke QueryTaskDetailHistory to perform a paged query on the detail history list of a specified domain name job.</p>
+     * <p>Queries the history list of details for a specified domain name node by paging.</p>
      * 
      * @param request QueryTaskDetailHistoryRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3597,7 +3600,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>You can invoke QueryTaskDetailHistory to perform a paged query on the detail history list of a specified domain name job.</p>
+     * <p>Queries the history list of details for a specified domain name node by paging.</p>
      * 
      * @param request QueryTaskDetailHistoryRequest
      * @return QueryTaskDetailHistoryResponse
@@ -3609,7 +3612,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details list of a specified domain name task by paging.</p>
+     * <p>Queries a paginated list of task details for a specified domain name.</p>
      * 
      * @param request QueryTaskDetailListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3669,7 +3672,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details list of a specified domain name task by paging.</p>
+     * <p>Queries a paginated list of task details for a specified domain name.</p>
      * 
      * @param request QueryTaskDetailListRequest
      * @return QueryTaskDetailListResponse
@@ -3681,7 +3684,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>You can invoke QueryTaskInfoHistory to perform a paged query of the domain name job history list under your account.</p>
+     * <p>Invokes QueryTaskInfoHistory to perform a paging query for the history of domain name nodes in your account.</p>
      * 
      * @param request QueryTaskInfoHistoryRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3737,7 +3740,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>You can invoke QueryTaskInfoHistory to perform a paged query of the domain name job history list under your account.</p>
+     * <p>Invokes QueryTaskInfoHistory to perform a paging query for the history of domain name nodes in your account.</p>
      * 
      * @param request QueryTaskInfoHistoryRequest
      * @return QueryTaskInfoHistoryResponse
@@ -3749,7 +3752,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke QueryTaskList to perform a paged query of the domain name job list under your account.</p>
+     * <p>Queries a paginated list of domain name tasks under your account.</p>
      * 
      * @param request QueryTaskListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3801,7 +3804,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke QueryTaskList to perform a paged query of the domain name job list under your account.</p>
+     * <p>Queries a paginated list of domain name tasks under your account.</p>
      * 
      * @param request QueryTaskListRequest
      * @return QueryTaskListResponse
@@ -3813,7 +3816,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke QueryTransferInByInstanceId to query domain name transfer-in information by instance ID.</p>
+     * <p>Queries the domain name transfer-in information based on the instance ID.</p>
      * 
      * @param request QueryTransferInByInstanceIdRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3853,7 +3856,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke QueryTransferInByInstanceId to query domain name transfer-in information by instance ID.</p>
+     * <p>Queries the domain name transfer-in information based on the instance ID.</p>
      * 
      * @param request QueryTransferInByInstanceIdRequest
      * @return QueryTransferInByInstanceIdResponse
@@ -3865,7 +3868,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke QueryTransferInList to query the domain name transfer-in list.</p>
+     * <p>Queries the domain name transfer-in list.</p>
      * 
      * @param request QueryTransferInListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3925,7 +3928,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke QueryTransferInList to query the domain name transfer-in list.</p>
+     * <p>Queries the domain name transfer-in list.</p>
      * 
      * @param request QueryTransferInListRequest
      * @return QueryTransferInListResponse
@@ -3937,7 +3940,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke QueryTransferOutInfo to query domain name transfer-out information.</p>
+     * <p>Queries domain name transfer-out information.</p>
      * 
      * @param request QueryTransferOutInfoRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3977,7 +3980,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke QueryTransferOutInfo to query domain name transfer-out information.</p>
+     * <p>Queries domain name transfer-out information.</p>
      * 
      * @param request QueryTransferOutInfoRequest
      * @return QueryTransferOutInfoResponse
@@ -3998,7 +4001,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the RegistrantProfileRealNameVerification API to submit real-name verification for an information template.</p>
+     * <p>Submits real-name verification for a registrant profile.</p>
      * 
      * @param request RegistrantProfileRealNameVerificationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4061,7 +4064,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the RegistrantProfileRealNameVerification API to submit real-name verification for an information template.</p>
+     * <p>Submits real-name verification for a registrant profile.</p>
      * 
      * @param request RegistrantProfileRealNameVerificationRequest
      * @return RegistrantProfileRealNameVerificationResponse
@@ -4073,7 +4076,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke the ResendEmailVerification API to resend the verification email.</p>
+     * <p>Resends the verification email.</p>
      * 
      * @param request ResendEmailVerificationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4113,7 +4116,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke the ResendEmailVerification API to resend the verification email.</p>
+     * <p>Resends the verification email.</p>
      * 
      * @param request ResendEmailVerificationRequest
      * @return ResendEmailVerificationResponse
@@ -4177,7 +4180,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke SaveBatchDomainRemark to batch save domain name remarks.</p>
+     * <p>Saves the remarks of multiple domain names at a time.</p>
      * 
      * @param request SaveBatchDomainRemarkRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4221,7 +4224,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke SaveBatchDomainRemark to batch save domain name remarks.</p>
+     * <p>Saves the remarks of multiple domain names at a time.</p>
      * 
      * @param request SaveBatchDomainRemarkRequest
      * @return SaveBatchDomainRemarkResponse
@@ -4291,16 +4294,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Starting from March 1, 2022, domain names can only be registered by using real-name verified domain name registrant profiles. Passing registrant information directly to register domain names is no longer supported.
-     * To register a domain name, you must specify associated domain name to be registered, associated domain name registrant information, and the DNS servers. You must associate associated domain name registrant information by using the ID of a real-name verified domain name registrant profile. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.</p>
+     * <p>Starting from March 1, 2022, you can associated domain names only by using real-name verified domain name registrant profiles. Passing registrant information directly to associated domain names is no longer supported.
+     * To register a domain name, you must specify the domain name to be registered, the registrant information, and the DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.</p>
      * <blockquote>
      * <ul>
      * <li>The total number of domain names registered per week cannot exceed 100,000.</li>
-     * <li>Registration payments can only be made by using the account cash balance. Credit limits are not supported.</li>
+     * <li>Registration fees can be paid only by using the account cash balance. Credit limits are not supported.</li>
      * </ul>
      * </blockquote>
      * <ul>
-     * <li>The request parameter format for the <strong>SaveBatchTaskForCreatingOrderActivate</strong> operation is OrderActivateParam.N.*, where N represents the sequence number of associated domain name.
+     * <li>In the <strong>SaveBatchTaskForCreatingOrderActivate</strong> operation, the request parameters are in the format of OrderActivateParam.N.*, where N represents the sequence number of the domain name.
      * To query the task execution result, call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation.</li>
      * </ul>
      * 
@@ -4361,16 +4364,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Starting from March 1, 2022, domain names can only be registered by using real-name verified domain name registrant profiles. Passing registrant information directly to register domain names is no longer supported.
-     * To register a domain name, you must specify associated domain name to be registered, associated domain name registrant information, and the DNS servers. You must associate associated domain name registrant information by using the ID of a real-name verified domain name registrant profile. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.</p>
+     * <p>Starting from March 1, 2022, you can associated domain names only by using real-name verified domain name registrant profiles. Passing registrant information directly to associated domain names is no longer supported.
+     * To register a domain name, you must specify the domain name to be registered, the registrant information, and the DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.</p>
      * <blockquote>
      * <ul>
      * <li>The total number of domain names registered per week cannot exceed 100,000.</li>
-     * <li>Registration payments can only be made by using the account cash balance. Credit limits are not supported.</li>
+     * <li>Registration fees can be paid only by using the account cash balance. Credit limits are not supported.</li>
      * </ul>
      * </blockquote>
      * <ul>
-     * <li>The request parameter format for the <strong>SaveBatchTaskForCreatingOrderActivate</strong> operation is OrderActivateParam.N.*, where N represents the sequence number of associated domain name.
+     * <li>In the <strong>SaveBatchTaskForCreatingOrderActivate</strong> operation, the request parameters are in the format of OrderActivateParam.N.*, where N represents the sequence number of the domain name.
      * To query the task execution result, call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation.</li>
      * </ul>
      * 
@@ -4387,10 +4390,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can query the job execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">Query Task Detail List</a> API.</p>
+     * <p>To query the task execution results, call the <a href="https://help.aliyun.com/document_detail/67710.html">Query task detail list</a> operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SaveBatchTaskForCreatingOrderRedeem API to submit a batch domain redeem job.</p>
+     * <p>Submits a batch domain name redeem task.</p>
      * 
      * @param request SaveBatchTaskForCreatingOrderRedeemRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4446,10 +4449,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can query the job execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">Query Task Detail List</a> API.</p>
+     * <p>To query the task execution results, call the <a href="https://help.aliyun.com/document_detail/67710.html">Query task detail list</a> operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SaveBatchTaskForCreatingOrderRedeem API to submit a batch domain redeem job.</p>
+     * <p>Submits a batch domain name redeem task.</p>
      * 
      * @param request SaveBatchTaskForCreatingOrderRedeemRequest
      * @return SaveBatchTaskForCreatingOrderRedeemResponse
@@ -4461,7 +4464,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>To query the task result, call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation.</p>
+     * <p>Call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation to query the task execution result.</p>
      * 
      * <b>summary</b> : 
      * <p>Submits a batch domain name renewal task.</p>
@@ -4520,7 +4523,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>To query the task result, call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation.</p>
+     * <p>Call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation to query the task execution result.</p>
      * 
      * <b>summary</b> : 
      * <p>Submits a batch domain name renewal task.</p>
@@ -4538,7 +4541,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>You can query the job execution result by invoking the QueryTaskDetailList API. For more information, see <a href="https://help.aliyun.com/document_detail/67710.htm?spm=a2c4g.11186623.0.0.5096389cgV6sng">QueryTaskDetailList</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SaveBatchTaskForCreatingOrderTransfer API to submit a batch domain name transfer-in job.</p>
+     * <p>Submits a batch domain name transfer-in task.</p>
      * 
      * @param request SaveBatchTaskForCreatingOrderTransferRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4597,7 +4600,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>You can query the job execution result by invoking the QueryTaskDetailList API. For more information, see <a href="https://help.aliyun.com/document_detail/67710.htm?spm=a2c4g.11186623.0.0.5096389cgV6sng">QueryTaskDetailList</a>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SaveBatchTaskForCreatingOrderTransfer API to submit a batch domain name transfer-in job.</p>
+     * <p>Submits a batch domain name transfer-in task.</p>
      * 
      * @param request SaveBatchTaskForCreatingOrderTransferRequest
      * @return SaveBatchTaskForCreatingOrderTransferResponse
@@ -4609,10 +4612,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can query the task execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> API.</p>
+     * <p>Query the task execution results by calling the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SaveBatchTaskForDomainNameProxyService API to submit a batch domain name proxy service job.</p>
+     * <p>Submits a batch task for the domain name privacy protection service.</p>
      * 
      * @param request SaveBatchTaskForDomainNameProxyServiceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4660,10 +4663,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can query the task execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> API.</p>
+     * <p>Query the task execution results by calling the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SaveBatchTaskForDomainNameProxyService API to submit a batch domain name proxy service job.</p>
+     * <p>Submits a batch task for the domain name privacy protection service.</p>
      * 
      * @param request SaveBatchTaskForDomainNameProxyServiceRequest
      * @return SaveBatchTaskForDomainNameProxyServiceResponse
@@ -4733,10 +4736,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>To query the task result, call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> API.</p>
+     * <p>To query the task execution results, call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Submits a batch task to modify the DNS servers for the specified domain names.</p>
+     * <p>Submits a batch task to modify the DNS servers of domain names.</p>
      * 
      * @param request SaveBatchTaskForModifyingDomainDnsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4784,10 +4787,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>To query the task result, call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> API.</p>
+     * <p>To query the task execution results, call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Submits a batch task to modify the DNS servers for the specified domain names.</p>
+     * <p>Submits a batch task to modify the DNS servers of domain names.</p>
      * 
      * @param request SaveBatchTaskForModifyingDomainDnsRequest
      * @return SaveBatchTaskForModifyingDomainDnsResponse
@@ -4799,10 +4802,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>To query task execution results, call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> API.</p>
+     * <p>To query the task execution results, call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Call the SaveBatchTaskForReserveDropListDomain API to submit a batch task for domain reservation.</p>
+     * <p>Submits a batch task to reserve dropped Wanwang domain names.</p>
      * 
      * @param request SaveBatchTaskForReserveDropListDomainRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4838,10 +4841,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>To query task execution results, call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> API.</p>
+     * <p>To query the task execution results, call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Call the SaveBatchTaskForReserveDropListDomain API to submit a batch task for domain reservation.</p>
+     * <p>Submits a batch task to reserve dropped Wanwang domain names.</p>
      * 
      * @param request SaveBatchTaskForReserveDropListDomainRequest
      * @return SaveBatchTaskForReserveDropListDomainResponse
@@ -4853,10 +4856,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This is an asynchronous operation. After submitting the task, call <code>QueryTaskDetailList</code> to check its status.</p>
+     * <p>Query the task execution results by calling the QueryTaskDetailList operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Submits a batch transfer-out task for multiple domain names using their authorization codes.</p>
+     * <p>Submits a batch transfer-out task based on an authorization code.</p>
      * 
      * @param request SaveBatchTaskForTransferOutByAuthorizationCodeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4888,10 +4891,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This is an asynchronous operation. After submitting the task, call <code>QueryTaskDetailList</code> to check its status.</p>
+     * <p>Query the task execution results by calling the QueryTaskDetailList operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Submits a batch transfer-out task for multiple domain names using their authorization codes.</p>
+     * <p>Submits a batch transfer-out task based on an authorization code.</p>
      * 
      * @param request SaveBatchTaskForTransferOutByAuthorizationCodeRequest
      * @return SaveBatchTaskForTransferOutByAuthorizationCodeResponse
@@ -4903,10 +4906,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>To check the result of the task, call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> API.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation to query the task execution results.</p>
      * 
      * <b>summary</b> : 
-     * <p>Call SaveBatchTaskForTransferProhibitionLock to enable or disable the transfer prohibition lock for multiple domain names.</p>
+     * <p>Submits a batch task to enable the transfer prohibition lock.</p>
      * 
      * @param request SaveBatchTaskForTransferProhibitionLockRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4950,10 +4953,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>To check the result of the task, call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> API.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation to query the task execution results.</p>
      * 
      * <b>summary</b> : 
-     * <p>Call SaveBatchTaskForTransferProhibitionLock to enable or disable the transfer prohibition lock for multiple domain names.</p>
+     * <p>Submits a batch task to enable the transfer prohibition lock.</p>
      * 
      * @param request SaveBatchTaskForTransferProhibitionLockRequest
      * @return SaveBatchTaskForTransferProhibitionLockResponse
@@ -4965,10 +4968,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>To check the status of the task, call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> operation.</p>
+     * <p>Call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> operation to query the task execution result.</p>
      * 
      * <b>summary</b> : 
-     * <p>Submits a batch task to enable or disable the update prohibition lock for one or more domain names.</p>
+     * <p>Submits a batch task for the update prohibition lock.</p>
      * 
      * @param request SaveBatchTaskForUpdateProhibitionLockRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5012,10 +5015,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>To check the status of the task, call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> operation.</p>
+     * <p>Call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> operation to query the task execution result.</p>
      * 
      * <b>summary</b> : 
-     * <p>Submits a batch task to enable or disable the update prohibition lock for one or more domain names.</p>
+     * <p>Submits a batch task for the update prohibition lock.</p>
      * 
      * @param request SaveBatchTaskForUpdateProhibitionLockRequest
      * @return SaveBatchTaskForUpdateProhibitionLockResponse
@@ -5027,10 +5030,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can query the job execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">Query Task Detail List</a> API.</p>
+     * <p>To query the task execution result, call the <a href="https://help.aliyun.com/document_detail/67710.html">Query task detail list</a> operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Submit a domain information modification job with new contact information.</p>
+     * <p>Submits a domain name information modification task with new contact information.</p>
      * 
      * @param request SaveBatchTaskForUpdatingContactInfoByNewContactRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5146,10 +5149,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can query the job execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">Query Task Detail List</a> API.</p>
+     * <p>To query the task execution result, call the <a href="https://help.aliyun.com/document_detail/67710.html">Query task detail list</a> operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Submit a domain information modification job with new contact information.</p>
+     * <p>Submits a domain name information modification task with new contact information.</p>
      * 
      * @param request SaveBatchTaskForUpdatingContactInfoByNewContactRequest
      * @return SaveBatchTaskForUpdatingContactInfoByNewContactResponse
@@ -5161,10 +5164,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>To check the task result, call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation to query the task execution result.</p>
      * 
      * <b>summary</b> : 
-     * <p>Call SaveBatchTaskForUpdatingContactInfoByRegistrantProfileId to update the contact information of one or more domain names by using a registrant profile.</p>
+     * <p>Submits a batch task to update domain name information by registrant profile ID.</p>
      * 
      * @param request SaveBatchTaskForUpdatingContactInfoByRegistrantProfileIdRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5216,10 +5219,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>To check the task result, call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation to query the task execution result.</p>
      * 
      * <b>summary</b> : 
-     * <p>Call SaveBatchTaskForUpdatingContactInfoByRegistrantProfileId to update the contact information of one or more domain names by using a registrant profile.</p>
+     * <p>Submits a batch task to update domain name information by registrant profile ID.</p>
      * 
      * @param request SaveBatchTaskForUpdatingContactInfoByRegistrantProfileIdRequest
      * @return SaveBatchTaskForUpdatingContactInfoByRegistrantProfileIdResponse
@@ -5231,7 +5234,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke the SaveDomainGroup API to create or update a domain name group.</p>
+     * <p>Creates or updates a domain name group.</p>
      * 
      * @param request SaveDomainGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5275,7 +5278,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke the SaveDomainGroup API to create or update a domain name group.</p>
+     * <p>Creates or updates a domain name group.</p>
      * 
      * @param request SaveDomainGroupRequest
      * @return SaveDomainGroupResponse
@@ -5290,7 +5293,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>The domain name registrant profile contains registrant information. When you create or update a registrant profile, we recommend that you fill in all registrant information according to your actual situation and ensure consistency between the Chinese and English versions. To avoid faults during domain name registry review, we recommend entering all English registrant information in lowercase letters. For specific requirements, see the parameter descriptions below.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SaveRegistrantProfile API to create or update a domain name registrant profile.</p>
+     * <p>Creates or updates a domain name registrant profile.</p>
      * 
      * @param request SaveRegistrantProfileRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5409,7 +5412,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>The domain name registrant profile contains registrant information. When you create or update a registrant profile, we recommend that you fill in all registrant information according to your actual situation and ensure consistency between the Chinese and English versions. To avoid faults during domain name registry review, we recommend entering all English registrant information in lowercase letters. For specific requirements, see the parameter descriptions below.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SaveRegistrantProfile API to create or update a domain name registrant profile.</p>
+     * <p>Creates or updates a domain name registrant profile.</p>
      * 
      * @param request SaveRegistrantProfileRequest
      * @return SaveRegistrantProfileResponse
@@ -5421,7 +5424,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke the SaveRegistrantProfileRealNameVerification API to save domain contact and certificate information.</p>
+     * <p>Saves the contact and certificate information for a domain name.</p>
      * 
      * @param request SaveRegistrantProfileRealNameVerificationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5545,7 +5548,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke the SaveRegistrantProfileRealNameVerification API to save domain contact and certificate information.</p>
+     * <p>Saves the contact and certificate information for a domain name.</p>
      * 
      * @param request SaveRegistrantProfileRealNameVerificationRequest
      * @return SaveRegistrantProfileRealNameVerificationResponse
@@ -5560,7 +5563,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>You can query the job execution result by using the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> API.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SaveSingleTaskForAddingDSRecord API to submit a job for creating a DS record.</p>
+     * <p>Submits a task to create a DS record.</p>
      * 
      * @param request SaveSingleTaskForAddingDSRecordRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5619,7 +5622,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>You can query the job execution result by using the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> API.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SaveSingleTaskForAddingDSRecord API to submit a job for creating a DS record.</p>
+     * <p>Submits a task to create a DS record.</p>
      * 
      * @param request SaveSingleTaskForAddingDSRecordRequest
      * @return SaveSingleTaskForAddingDSRecordResponse
@@ -5631,10 +5634,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This is an asynchronous operation. To check the task\&quot;s status, call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> API.</p>
+     * <p>Call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> operation to query the task execution result.</p>
      * 
      * <b>summary</b> : 
-     * <p>Submits a task for a quick transfer-out of a domain name.</p>
+     * <p>Submits a fast domain name transfer-out task.</p>
      * 
      * @param request SaveSingleTaskForApplyQuickTransferOutOpenlyRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5674,10 +5677,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This is an asynchronous operation. To check the task\&quot;s status, call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> API.</p>
+     * <p>Call the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> operation to query the task execution result.</p>
      * 
      * <b>summary</b> : 
-     * <p>Submits a task for a quick transfer-out of a domain name.</p>
+     * <p>Submits a fast domain name transfer-out task.</p>
      * 
      * @param request SaveSingleTaskForApplyQuickTransferOutOpenlyRequest
      * @return SaveSingleTaskForApplyQuickTransferOutOpenlyResponse
@@ -5806,7 +5809,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>You can query the job execution result by invoking the QueryTaskDetailList API (<del>67710</del>).</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SaveSingleTaskForCancelingTransferIn API to submit a job to cancel a domain name transfer-in.</p>
+     * <p>Submits a task to cancel a domain name transfer-in.</p>
      * 
      * @param request SaveSingleTaskForCancelingTransferInRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5849,7 +5852,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>You can query the job execution result by invoking the QueryTaskDetailList API (<del>67710</del>).</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SaveSingleTaskForCancelingTransferIn API to submit a job to cancel a domain name transfer-in.</p>
+     * <p>Submits a task to cancel a domain name transfer-in.</p>
      * 
      * @param request SaveSingleTaskForCancelingTransferInRequest
      * @return SaveSingleTaskForCancelingTransferInResponse
@@ -5864,7 +5867,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>You can query the job execution result by invoking the QueryTaskDetailList API (<del>67710</del>).</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SaveSingleTaskForCancelingTransferOut API to submit a job to cancel a domain name transfer-out.</p>
+     * <p>Submits a task to cancel a domain name transfer-out.</p>
      * 
      * @param request SaveSingleTaskForCancelingTransferOutRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5907,7 +5910,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>You can query the job execution result by invoking the QueryTaskDetailList API (<del>67710</del>).</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SaveSingleTaskForCancelingTransferOut API to submit a job to cancel a domain name transfer-out.</p>
+     * <p>Submits a task to cancel a domain name transfer-out.</p>
      * 
      * @param request SaveSingleTaskForCancelingTransferOutRequest
      * @return SaveSingleTaskForCancelingTransferOutResponse
@@ -5919,10 +5922,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can query the task execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> API.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation to query the task execution result.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke SaveSingleTaskForCreatingDnsHost to submit a single job for creating a DNS host.</p>
+     * <p>Submits a single task to create a DNS host.</p>
      * 
      * @param request SaveSingleTaskForCreatingDnsHostRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5970,10 +5973,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You can query the task execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> API.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation to query the task execution result.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke SaveSingleTaskForCreatingDnsHost to submit a single job for creating a DNS host.</p>
+     * <p>Submits a single task to create a DNS host.</p>
      * 
      * @param request SaveSingleTaskForCreatingDnsHostRequest
      * @return SaveSingleTaskForCreatingDnsHostResponse
@@ -5986,8 +5989,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <p>Starting from March 1, 2022, you can associated domain names only by using real-name verified domain name registrant profiles. Passing registrant information directly to associated domain names is no longer supported.
-     * To register a domain name, you must specify the domain name, registrant information, and DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. You can use the default Alibaba Cloud DNS servers or specify custom DNS servers.
-     * You can call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation to query the task execution result.</p>
+     * To register a domain name, you must specify the domain name to be registered, the registrant information, and the DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.
+     * To query the task execution result, call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation.</p>
      * 
      * <b>summary</b> : 
      * <p>Submits a domain name registration task.</p>
@@ -6155,8 +6158,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <p>Starting from March 1, 2022, you can associated domain names only by using real-name verified domain name registrant profiles. Passing registrant information directly to associated domain names is no longer supported.
-     * To register a domain name, you must specify the domain name, registrant information, and DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. You can use the default Alibaba Cloud DNS servers or specify custom DNS servers.
-     * You can call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation to query the task execution result.</p>
+     * To register a domain name, you must specify the domain name to be registered, the registrant information, and the DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.
+     * To query the task execution result, call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation.</p>
      * 
      * <b>summary</b> : 
      * <p>Submits a domain name registration task.</p>
@@ -6174,7 +6177,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>You can query the job execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> API.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke SaveSingleTaskForCreatingOrderRedeem to submit a domain redeem job.</p>
+     * <p>Submits a domain name redemption task.</p>
      * 
      * @param request SaveSingleTaskForCreatingOrderRedeemRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6237,7 +6240,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>You can query the job execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> API.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke SaveSingleTaskForCreatingOrderRedeem to submit a domain redeem job.</p>
+     * <p>Submits a domain name redemption task.</p>
      * 
      * @param request SaveSingleTaskForCreatingOrderRedeemRequest
      * @return SaveSingleTaskForCreatingOrderRedeemResponse
@@ -6249,10 +6252,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>To check the execution results of the task, call <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a>.</p>
+     * <p>You can query the task execution result by calling the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Use SaveSingleTaskForCreatingOrderRenew to submit a domain name renewal task.</p>
+     * <p>Submits a domain name renewal task.</p>
      * 
      * @param request SaveSingleTaskForCreatingOrderRenewRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6320,10 +6323,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>To check the execution results of the task, call <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a>.</p>
+     * <p>You can query the task execution result by calling the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Use SaveSingleTaskForCreatingOrderRenew to submit a domain name renewal task.</p>
+     * <p>Submits a domain name renewal task.</p>
      * 
      * @param request SaveSingleTaskForCreatingOrderRenewRequest
      * @return SaveSingleTaskForCreatingOrderRenewResponse
@@ -6338,7 +6341,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>You can query the task execution result by calling the QueryTaskDetailList API (<del>67710</del>).</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SaveSingleTaskForCreatingOrderTransfer API to submit a domain name transfer-in job.</p>
+     * <p>Submits a domain name transfer-in task.</p>
      * 
      * @param request SaveSingleTaskForCreatingOrderTransferRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6409,7 +6412,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>You can query the task execution result by calling the QueryTaskDetailList API (<del>67710</del>).</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SaveSingleTaskForCreatingOrderTransfer API to submit a domain name transfer-in job.</p>
+     * <p>Submits a domain name transfer-in task.</p>
      * 
      * @param request SaveSingleTaskForCreatingOrderTransferRequest
      * @return SaveSingleTaskForCreatingOrderTransferResponse
@@ -6424,7 +6427,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>You can query the task execution result by using the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> API.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SaveSingleTaskForDeletingDSRecord API to submit a job for deleting a DS record.</p>
+     * <p>Submits a task to delete a DS record.</p>
      * 
      * @param request SaveSingleTaskForDeletingDSRecordRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6471,7 +6474,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>You can query the task execution result by using the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> API.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SaveSingleTaskForDeletingDSRecord API to submit a job for deleting a DS record.</p>
+     * <p>Submits a task to delete a DS record.</p>
      * 
      * @param request SaveSingleTaskForDeletingDSRecordRequest
      * @return SaveSingleTaskForDeletingDSRecordResponse
@@ -6486,7 +6489,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>You can query the job execution result by using the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> API.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SaveSingleTaskForDeletingDnsHost API to submit a job for deleting a DNS host.</p>
+     * <p>Submits a task to delete a DNS host.</p>
      * 
      * @param request SaveSingleTaskForDeletingDnsHostRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6533,7 +6536,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>You can query the job execution result by using the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> API.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SaveSingleTaskForDeletingDnsHost API to submit a job for deleting a DNS host.</p>
+     * <p>Submits a task to delete a DNS host.</p>
      * 
      * @param request SaveSingleTaskForDeletingDnsHostRequest
      * @return SaveSingleTaskForDeletingDnsHostResponse
@@ -6548,7 +6551,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>You can query the job execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> API.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SaveSingleTaskForDisassociatingEns API to submit a job for detaching an ENS address.</p>
+     * <p>Submits a task to disassociate an ENS address.</p>
      * 
      * @param request SaveSingleTaskForDisassociatingEnsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6591,7 +6594,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>You can query the job execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> API.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SaveSingleTaskForDisassociatingEns API to submit a job for detaching an ENS address.</p>
+     * <p>Submits a task to disassociate an ENS address.</p>
      * 
      * @param request SaveSingleTaskForDisassociatingEnsRequest
      * @return SaveSingleTaskForDisassociatingEnsResponse
@@ -6603,10 +6606,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Invoke the SaveSingleTaskForDomainNameProxyService API to submit a domain name proxy service job.</p>
+     * <p>Submits a domain name privacy protection service task.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SaveSingleTaskForDomainNameProxyService API to submit a domain name proxy service job.</p>
+     * <p>Submits a domain name privacy protection service task.</p>
      * 
      * @param request SaveSingleTaskForDomainNameProxyServiceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6650,10 +6653,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Invoke the SaveSingleTaskForDomainNameProxyService API to submit a domain name proxy service job.</p>
+     * <p>Submits a domain name privacy protection service task.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SaveSingleTaskForDomainNameProxyService API to submit a domain name proxy service job.</p>
+     * <p>Submits a domain name privacy protection service task.</p>
      * 
      * @param request SaveSingleTaskForDomainNameProxyServiceRequest
      * @return SaveSingleTaskForDomainNameProxyServiceResponse
@@ -6720,7 +6723,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>You can query the task execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> API.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke SaveSingleTaskForModifyingDSRecord to submit a job for modifying a DS record.</p>
+     * <p>Submits a task to modify a DS record.</p>
      * 
      * @param request SaveSingleTaskForModifyingDSRecordRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6779,7 +6782,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>You can query the task execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> API.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke SaveSingleTaskForModifyingDSRecord to submit a job for modifying a DS record.</p>
+     * <p>Submits a task to modify a DS record.</p>
      * 
      * @param request SaveSingleTaskForModifyingDSRecordRequest
      * @return SaveSingleTaskForModifyingDSRecordResponse
@@ -6794,7 +6797,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>You can query the job execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> API.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SaveSingleTaskForModifyingDnsHost API to submit a job for modifying a DNS host.</p>
+     * <p>Submits a task to modify a DNS host.</p>
      * 
      * @param request SaveSingleTaskForModifyingDnsHostRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6845,7 +6848,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>You can query the job execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> API.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SaveSingleTaskForModifyingDnsHost API to submit a job for modifying a DNS host.</p>
+     * <p>Submits a task to modify a DNS host.</p>
      * 
      * @param request SaveSingleTaskForModifyingDnsHostRequest
      * @return SaveSingleTaskForModifyingDnsHostResponse
@@ -6860,7 +6863,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>You can query the job execution result by calling the QueryTaskDetailList API (<del>67710</del>). The transfer password is returned in the TaskResult field of the corresponding job.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SaveSingleTaskForQueryingTransferAuthorizationCode API to submit a job for retrieving the domain name transfer password.</p>
+     * <p>Submits a task to obtain the transfer password of a domain name.</p>
      * 
      * @param request SaveSingleTaskForQueryingTransferAuthorizationCodeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6903,7 +6906,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>You can query the job execution result by calling the QueryTaskDetailList API (<del>67710</del>). The transfer password is returned in the TaskResult field of the corresponding job.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SaveSingleTaskForQueryingTransferAuthorizationCode API to submit a job for retrieving the domain name transfer password.</p>
+     * <p>Submits a task to obtain the transfer password of a domain name.</p>
      * 
      * @param request SaveSingleTaskForQueryingTransferAuthorizationCodeRequest
      * @return SaveSingleTaskForQueryingTransferAuthorizationCodeResponse
@@ -6974,7 +6977,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>You can query the job execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> API.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SaveSingleTaskForSaveArtExtension API to submit a job for creating Art extension information.</p>
+     * <p>Submits a task to create Art extension information.</p>
      * 
      * @param request SaveSingleTaskForSaveArtExtensionRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7053,7 +7056,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>You can query the job execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> API.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SaveSingleTaskForSaveArtExtension API to submit a job for creating Art extension information.</p>
+     * <p>Submits a task to create Art extension information.</p>
      * 
      * @param request SaveSingleTaskForSaveArtExtensionRequest
      * @return SaveSingleTaskForSaveArtExtensionResponse
@@ -7068,7 +7071,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>You can query the job execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> API.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SaveSingleTaskForSynchronizingDSRecord API to submit a job for synchronizing a DS record.</p>
+     * <p>Submits a task to synchronize a DS record.</p>
      * 
      * @param request SaveSingleTaskForSynchronizingDSRecordRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7111,7 +7114,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>You can query the job execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> API.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SaveSingleTaskForSynchronizingDSRecord API to submit a job for synchronizing a DS record.</p>
+     * <p>Submits a task to synchronize a DS record.</p>
      * 
      * @param request SaveSingleTaskForSynchronizingDSRecordRequest
      * @return SaveSingleTaskForSynchronizingDSRecordResponse
@@ -7126,7 +7129,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>You can query the job execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">Query Task Detail List</a> API.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SaveSingleTaskForSynchronizingDnsHost API to submit a DNS host synchronization job. This is used to handle cases such as missing or inconsistent DNS hosts.</p>
+     * <p>Submits a task to synchronize a DNS host. This operation is used to handle cases such as missing or inconsistent DNS hosts.</p>
      * 
      * @param request SaveSingleTaskForSynchronizingDnsHostRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7169,7 +7172,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>You can query the job execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">Query Task Detail List</a> API.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SaveSingleTaskForSynchronizingDnsHost API to submit a DNS host synchronization job. This is used to handle cases such as missing or inconsistent DNS hosts.</p>
+     * <p>Submits a task to synchronize a DNS host. This operation is used to handle cases such as missing or inconsistent DNS hosts.</p>
      * 
      * @param request SaveSingleTaskForSynchronizingDnsHostRequest
      * @return SaveSingleTaskForSynchronizingDnsHostResponse
@@ -7181,10 +7184,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The task ID.</p>
+     * <p>To query the task execution result, call the QueryTaskDetailList operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Submits a single transfer-out task based on the transfer key of a domain name.</p>
+     * <p>Submits a single transfer-out task based on an authorization code.</p>
      * 
      * @param request SaveSingleTaskForTransferOutByAuthorizationCodeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7220,10 +7223,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The task ID.</p>
+     * <p>To query the task execution result, call the QueryTaskDetailList operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Submits a single transfer-out task based on the transfer key of a domain name.</p>
+     * <p>Submits a single transfer-out task based on an authorization code.</p>
      * 
      * @param request SaveSingleTaskForTransferOutByAuthorizationCodeRequest
      * @return SaveSingleTaskForTransferOutByAuthorizationCodeResponse
@@ -7238,7 +7241,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>You can query the task execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">List Task Details</a> API.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SaveSingleTaskForTransferProhibitionLock API to submit a transfer prohibition lock job.</p>
+     * <p>Submits a transfer prohibition lock task.</p>
      * 
      * @param request SaveSingleTaskForTransferProhibitionLockRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7285,7 +7288,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>You can query the task execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">List Task Details</a> API.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SaveSingleTaskForTransferProhibitionLock API to submit a transfer prohibition lock job.</p>
+     * <p>Submits a transfer prohibition lock task.</p>
      * 
      * @param request SaveSingleTaskForTransferProhibitionLockRequest
      * @return SaveSingleTaskForTransferProhibitionLockResponse
@@ -7300,7 +7303,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>You can query the job execution result by using the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> API.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SaveSingleTaskForUpdateProhibitionLock API to submit a task for the Update Prohibition Lock.</p>
+     * <p>Submits an update prohibition lock task.</p>
      * 
      * @param request SaveSingleTaskForUpdateProhibitionLockRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7347,7 +7350,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>You can query the job execution result by using the <a href="~~QueryTaskDetailList~~">QueryTaskDetailList</a> API.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SaveSingleTaskForUpdateProhibitionLock API to submit a task for the Update Prohibition Lock.</p>
+     * <p>Submits an update prohibition lock task.</p>
      * 
      * @param request SaveSingleTaskForUpdateProhibitionLockRequest
      * @return SaveSingleTaskForUpdateProhibitionLockResponse
@@ -7362,7 +7365,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>You can query the job execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> API.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SaveSingleTaskForUpdatingContactInfo API to submit a domain contact information update job.</p>
+     * <p>Submits a task to update domain name contact information.</p>
      * 
      * @param request SaveSingleTaskForUpdatingContactInfoRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7421,7 +7424,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>You can query the job execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> API.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SaveSingleTaskForUpdatingContactInfo API to submit a domain contact information update job.</p>
+     * <p>Submits a task to update domain name contact information.</p>
      * 
      * @param request SaveSingleTaskForUpdatingContactInfoRequest
      * @return SaveSingleTaskForUpdatingContactInfoResponse
@@ -7490,8 +7493,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>You can query the task execution result by calling the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation. When you submit a real-name verification task, you must upload a Base64-encoded image of the real-name verification material. The original image must be in JPG or BMP format, and the size of the original image must be 55 KB to 1 MB.</p>
+     * <blockquote>
+     * <p>You must call this operation by using the POST method. Otherwise, the call fails. If you use an SDK to call this operation, set the method parameter of the request object to POST.</p>
+     * </blockquote>
+     * 
      * <b>summary</b> : 
-     * <p>Submits real-name verification information for one or more domain names in bulk.</p>
+     * <p>Submits a domain name real-name verification task.</p>
      * 
      * @param request SaveTaskForSubmittingDomainRealNameVerificationByIdentityCredentialRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7544,8 +7553,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>You can query the task execution result by calling the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation. When you submit a real-name verification task, you must upload a Base64-encoded image of the real-name verification material. The original image must be in JPG or BMP format, and the size of the original image must be 55 KB to 1 MB.</p>
+     * <blockquote>
+     * <p>You must call this operation by using the POST method. Otherwise, the call fails. If you use an SDK to call this operation, set the method parameter of the request object to POST.</p>
+     * </blockquote>
+     * 
      * <b>summary</b> : 
-     * <p>Submits real-name verification information for one or more domain names in bulk.</p>
+     * <p>Submits a domain name real-name verification task.</p>
      * 
      * @param request SaveTaskForSubmittingDomainRealNameVerificationByIdentityCredentialRequest
      * @return SaveTaskForSubmittingDomainRealNameVerificationByIdentityCredentialResponse
@@ -7557,7 +7572,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a task to submit real-name verification information for a domain name by using a specified registrant profile.</p>
+     * <p>Saves the real-name verification information for a domain name based on a registrant profile.</p>
      * 
      * @param request SaveTaskForSubmittingDomainRealNameVerificationByRegistrantProfileIDRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7605,7 +7620,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a task to submit real-name verification information for a domain name by using a specified registrant profile.</p>
+     * <p>Saves the real-name verification information for a domain name based on a registrant profile.</p>
      * 
      * @param request SaveTaskForSubmittingDomainRealNameVerificationByRegistrantProfileIDRequest
      * @return SaveTaskForSubmittingDomainRealNameVerificationByRegistrantProfileIDResponse
@@ -7617,10 +7632,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Query the task execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> API.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation to query the task execution result.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SaveTaskForUpdatingRegistrantInfoByIdentityCredential API to submit a batch job for updating registrant contact information by providing contact details and required documentation. You must provide the corresponding documentation as required.</p>
+     * <p>Submits a batch task to update registrant contact information by using contact details and identity credentials, and requires the corresponding credentials to be provided.</p>
      * 
      * @param request SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7746,10 +7761,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Query the task execution result by using the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> API.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/67710.html">QueryTaskDetailList</a> operation to query the task execution result.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SaveTaskForUpdatingRegistrantInfoByIdentityCredential API to submit a batch job for updating registrant contact information by providing contact details and required documentation. You must provide the corresponding documentation as required.</p>
+     * <p>Submits a batch task to update registrant contact information by using contact details and identity credentials, and requires the corresponding credentials to be provided.</p>
      * 
      * @param request SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest
      * @return SaveTaskForUpdatingRegistrantInfoByIdentityCredentialResponse
@@ -7761,10 +7776,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Call the <a href="https://help.aliyun.com/document_detail/67710.htm?spm=a2c4g.11186623.0.0.33f47edeV0nkFx">QueryTaskDetailList</a> API to check the task result. After a successful update, the registrant information for the domain name is updated to match the registrant profile. If the domain name requires real-name verification, it becomes verified.</p>
+     * <p>To query the task execution result, call the <a href="https://help.aliyun.com/document_detail/67710.htm?spm=a2c4g.11186623.0.0.33f47edeV0nkFx">QueryTaskDetailList</a> operation. After the modification, the registrant contact information matches the profile information. If real-name verification is mandatory for the domain name, the domain name enters the real-name verification success state after the modification succeeds.</p>
      * 
      * <b>summary</b> : 
-     * <p>Submits a task to update registrant information using a registrant profile ID.</p>
+     * <p>Submits a task to modify registrant contact information by using a domain name registrant profile ID.</p>
      * 
      * @param request SaveTaskForUpdatingRegistrantInfoByRegistrantProfileIDRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7812,10 +7827,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Call the <a href="https://help.aliyun.com/document_detail/67710.htm?spm=a2c4g.11186623.0.0.33f47edeV0nkFx">QueryTaskDetailList</a> API to check the task result. After a successful update, the registrant information for the domain name is updated to match the registrant profile. If the domain name requires real-name verification, it becomes verified.</p>
+     * <p>To query the task execution result, call the <a href="https://help.aliyun.com/document_detail/67710.htm?spm=a2c4g.11186623.0.0.33f47edeV0nkFx">QueryTaskDetailList</a> operation. After the modification, the registrant contact information matches the profile information. If real-name verification is mandatory for the domain name, the domain name enters the real-name verification success state after the modification succeeds.</p>
      * 
      * <b>summary</b> : 
-     * <p>Submits a task to update registrant information using a registrant profile ID.</p>
+     * <p>Submits a task to modify registrant contact information by using a domain name registrant profile ID.</p>
      * 
      * @param request SaveTaskForUpdatingRegistrantInfoByRegistrantProfileIDRequest
      * @return SaveTaskForUpdatingRegistrantInfoByRegistrantProfileIDResponse
@@ -7827,10 +7842,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>If you have a large number of domain names, a slow response may occur when you call an API operation to query domain names. In this case, you can call this operation to query domain names more quickly. When you call this operation for the first time, specify the request parameters except ScrollId. A scroll ID is returned without other data. In the second request, use the scroll ID obtained from the previous response. In subsequent requests, the newly specified request parameters do not take effect, and the request parameters that are specified in the first request prevail.</p>
+     * <p>For users who hold a large number of domain names, querying the domain name list may result in slow API responses. To address this, Alibaba Cloud provides a scroll-based iteration feature for domain name lists. When you call this operation for the first time, you must specify the query conditions but omit the scrollId parameter. The operation returns a scrollId and no data. For subsequent queries, you must specify the scrollId obtained from the previous request. Query conditions specified in subsequent requests do not take effect, and the query conditions from the first request are used.</p>
      * 
      * <b>summary</b> : 
-     * <p>Traverses domain names.</p>
+     * <p>Scrolls through a list of domain names.</p>
      * 
      * @param request ScrollDomainListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -7950,10 +7965,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>If you have a large number of domain names, a slow response may occur when you call an API operation to query domain names. In this case, you can call this operation to query domain names more quickly. When you call this operation for the first time, specify the request parameters except ScrollId. A scroll ID is returned without other data. In the second request, use the scroll ID obtained from the previous response. In subsequent requests, the newly specified request parameters do not take effect, and the request parameters that are specified in the first request prevail.</p>
+     * <p>For users who hold a large number of domain names, querying the domain name list may result in slow API responses. To address this, Alibaba Cloud provides a scroll-based iteration feature for domain name lists. When you call this operation for the first time, you must specify the query conditions but omit the scrollId parameter. The operation returns a scrollId and no data. For subsequent queries, you must specify the scrollId obtained from the previous request. Query conditions specified in subsequent requests do not take effect, and the query conditions from the first request are used.</p>
      * 
      * <b>summary</b> : 
-     * <p>Traverses domain names.</p>
+     * <p>Scrolls through a list of domain names.</p>
      * 
      * @param request ScrollDomainListRequest
      * @return ScrollDomainListResponse
@@ -7965,7 +7980,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke the SetDefaultRegistrantProfile API to set the default contact template for a domain name.</p>
+     * <p>Sets the default domain name registrant profile.</p>
      * 
      * @param request SetDefaultRegistrantProfileRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8001,7 +8016,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke the SetDefaultRegistrantProfile API to set the default contact template for a domain name.</p>
+     * <p>Sets the default domain name registrant profile.</p>
      * 
      * @param request SetDefaultRegistrantProfileRequest
      * @return SetDefaultRegistrantProfileResponse
@@ -8069,7 +8084,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Submit documentation for special domain name services</p>
+     * <p>Submits materials for special domain name services.</p>
      * 
      * @param request SubmitDomainSpecialBizCredentialsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8115,7 +8130,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Submit documentation for special domain name services</p>
+     * <p>Submits materials for special domain name services.</p>
      * 
      * @param request SubmitDomainSpecialBizCredentialsRequest
      * @return SubmitDomainSpecialBizCredentialsResponse
@@ -8127,10 +8142,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>After receiving the verification email, you must log on to your mailbox and complete verification within 3 days. If the verification email has expired, you can invoke the <a href="https://help.aliyun.com/document_detail/67734.html">ResendEmailVerification</a> API to resend the verification email.</p>
+     * <p>After receiving the verification email, you must log on to your mailbox and complete the verification within 3 days. If the verification email has expired, you can call the <a href="https://help.aliyun.com/document_detail/67734.html">ResendEmailVerification</a> operation to resend the verification email.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SubmitEmailVerification API to send an email verification message.</p>
+     * <p>Sends an email to authenticate the mailbox.</p>
      * 
      * @param request SubmitEmailVerificationRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8174,10 +8189,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>After receiving the verification email, you must log on to your mailbox and complete verification within 3 days. If the verification email has expired, you can invoke the <a href="https://help.aliyun.com/document_detail/67734.html">ResendEmailVerification</a> API to resend the verification email.</p>
+     * <p>After receiving the verification email, you must log on to your mailbox and complete the verification within 3 days. If the verification email has expired, you can call the <a href="https://help.aliyun.com/document_detail/67734.html">ResendEmailVerification</a> operation to resend the verification email.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke the SubmitEmailVerification API to send an email verification message.</p>
+     * <p>Sends an email to authenticate the mailbox.</p>
      * 
      * @param request SubmitEmailVerificationRequest
      * @return SubmitEmailVerificationResponse
@@ -8189,7 +8204,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke the SubmitOperationAuditInfo API to submit self-service business review information.</p>
+     * <p>Submits self-service business audit information.</p>
      * 
      * @param request SubmitOperationAuditInfoRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8237,7 +8252,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke the SubmitOperationAuditInfo API to submit self-service business review information.</p>
+     * <p>Submits self-service business audit information.</p>
      * 
      * @param request SubmitOperationAuditInfoRequest
      * @return SubmitOperationAuditInfoResponse
@@ -8249,7 +8264,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke the SubmitOperationCredentials API to submit certificate materials for self-service operations pending review.</p>
+     * <p>Submits the certificate materials pending review for self-service operations.</p>
      * 
      * @param request SubmitOperationCredentialsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8297,7 +8312,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke the SubmitOperationCredentials API to submit certificate materials for self-service operations pending review.</p>
+     * <p>Submits the certificate materials pending review for self-service operations.</p>
      * 
      * @param request SubmitOperationCredentialsRequest
      * @return SubmitOperationCredentialsResponse
@@ -8309,7 +8324,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Calls the TransferInCheckMailToken operation to verify the email token of a domain name registrant.</p>
+     * <p>Calls TransferInCheckMailToken to validate the email token of the domain name registrant.</p>
      * 
      * @param request TransferInCheckMailTokenRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8349,7 +8364,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Calls the TransferInCheckMailToken operation to verify the email token of a domain name registrant.</p>
+     * <p>Calls TransferInCheckMailToken to validate the email token of the domain name registrant.</p>
      * 
      * @param request TransferInCheckMailTokenRequest
      * @return TransferInCheckMailTokenResponse
@@ -8361,7 +8376,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke the TransferInReenterTransferAuthorizationCode API to re-enter the transfer password for domain name transfer-in.</p>
+     * <p>Re-enters the transfer password for a domain name transfer-in.</p>
      * 
      * @param request TransferInReenterTransferAuthorizationCodeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8405,7 +8420,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke the TransferInReenterTransferAuthorizationCode API to re-enter the transfer password for domain name transfer-in.</p>
+     * <p>Re-enters the transfer password for a domain name transfer-in.</p>
      * 
      * @param request TransferInReenterTransferAuthorizationCodeRequest
      * @return TransferInReenterTransferAuthorizationCodeResponse
@@ -8420,7 +8435,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>The system automatically retrieves the registrant\&quot;s email address from WHOIS. If the email address is incorrect or cannot be retrieved, the system will re-scrape the WHOIS email address.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke TransferInRefetchWhoisEmail to perform email verification for domain transfer-in.</p>
+     * <p>Performs email verification for a domain name transfer-in.</p>
      * 
      * @param request TransferInRefetchWhoisEmailRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8463,7 +8478,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>The system automatically retrieves the registrant\&quot;s email address from WHOIS. If the email address is incorrect or cannot be retrieved, the system will re-scrape the WHOIS email address.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invoke TransferInRefetchWhoisEmail to perform email verification for domain transfer-in.</p>
+     * <p>Performs email verification for a domain name transfer-in.</p>
      * 
      * @param request TransferInRefetchWhoisEmailRequest
      * @return TransferInRefetchWhoisEmailResponse
@@ -8475,7 +8490,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke the TransferInResendMailToken API to resend the verification email for domain transfer-in.</p>
+     * <p>Resends the verification email for a domain name transfer-in.</p>
      * 
      * @param request TransferInResendMailTokenRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8515,7 +8530,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke the TransferInResendMailToken API to resend the verification email for domain transfer-in.</p>
+     * <p>Resends the verification email for a domain name transfer-in.</p>
      * 
      * @param request TransferInResendMailTokenRequest
      * @return TransferInResendMailTokenResponse
@@ -8527,7 +8542,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>If you use file upload to replace more than 1,000 domain names in a domain name group, the operation is asynchronous. The result is available only after the request is processed.</p>
+     * <p>Sets domain names in a group. If you use file upload to replace more than 1,000 domain names in a group, the operation is asynchronous and you must wait for the system to process the request before you can view the results.</p>
      * 
      * @param request UpdateDomainToDomainGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8585,7 +8600,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>If you use file upload to replace more than 1,000 domain names in a domain name group, the operation is asynchronous. The result is available only after the request is processed.</p>
+     * <p>Sets domain names in a group. If you use file upload to replace more than 1,000 domain names in a group, the operation is asynchronous and you must wait for the system to process the request before you can view the results.</p>
      * 
      * @param request UpdateDomainToDomainGroupRequest
      * @return UpdateDomainToDomainGroupResponse
@@ -8717,7 +8732,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke the VerifyEmail API to submit email verification.</p>
+     * <p>Submits an email verification.</p>
      * 
      * @param request VerifyEmailRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -8757,7 +8772,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invoke the VerifyEmail API to submit email verification.</p>
+     * <p>Submits an email verification.</p>
      * 
      * @param request VerifyEmailRequest
      * @return VerifyEmailResponse

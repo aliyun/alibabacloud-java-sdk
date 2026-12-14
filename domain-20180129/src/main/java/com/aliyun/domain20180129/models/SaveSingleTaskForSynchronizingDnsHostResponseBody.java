@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SaveSingleTaskForSynchronizingDnsHostResponseBody extends TeaModel {
     /**
-     * <p>Unique request access token.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>0F1B3547-BE50-4206-8F78-9540FFB85BC1</p>

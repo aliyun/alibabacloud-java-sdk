@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueryIntlFixedPriceOrderListResponseBody extends TeaModel {
     /**
-     * <p>The response object.</p>
+     * <p>The returned object.</p>
      */
     @NameInMap("Module")
     public QueryIntlFixedPriceOrderListResponseBodyModule module;
@@ -69,10 +69,7 @@ public class QueryIntlFixedPriceOrderListResponseBody extends TeaModel {
         public String domain;
 
         /**
-         * <p>The order type. Valid values:</p>
-         * <ul>
-         * <li>11: international fixed-price.</li>
-         * </ul>
+         * <p>The order type. Valid values: 11: international fixed-price.</p>
          * 
          * <strong>example:</strong>
          * <p>11</p>
@@ -92,10 +89,10 @@ public class QueryIntlFixedPriceOrderListResponseBody extends TeaModel {
         /**
          * <p>The order status. Valid values:</p>
          * <ul>
-         * <li>5: Transaction closed.</li>
-         * <li>6: Paid.</li>
-         * <li>7: Pending production.</li>
-         * <li>9: Transaction completed.</li>
+         * <li>5: transaction closed</li>
+         * <li>6: paid</li>
+         * <li>7: pending production</li>
+         * <li>9: transaction completed</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -210,7 +207,7 @@ public class QueryIntlFixedPriceOrderListResponseBody extends TeaModel {
         public java.util.List<QueryIntlFixedPriceOrderListResponseBodyModuleData> data;
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The page size.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

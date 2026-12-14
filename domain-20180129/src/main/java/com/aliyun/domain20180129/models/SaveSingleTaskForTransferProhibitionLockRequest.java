@@ -32,7 +32,7 @@ public class SaveSingleTaskForTransferProhibitionLockRequest extends TeaModel {
      * <p>Enabled or shutdown status. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: Enabled;</li>
-     * <li><strong>false</strong>: shutdown.</li>
+     * <li><strong>false</strong>: Shutdown.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

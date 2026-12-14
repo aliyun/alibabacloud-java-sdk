@@ -5,22 +5,20 @@ import com.aliyun.tea.*;
 
 public class SaveBatchTaskForUpdateProhibitionLockRequest extends TeaModel {
     /**
-     * <p>The domain names.</p>
+     * <p>The list of domain names.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>aliyundoc.com</p>
+     * <p>[&quot;example.com&quot;]</p>
      */
     @NameInMap("DomainName")
     public java.util.List<String> domainName;
 
     /**
-     * <p>The language of the error message to be returned. Valid values:</p>
+     * <p>Specifies the language of the error message returned by the API operation. Valid values:</p>
      * <ul>
-     * <li><p><strong>zh</strong>: Chinese</p>
-     * </li>
-     * <li><p><strong>en</strong>: English</p>
-     * </li>
+     * <li><strong>zh</strong>: Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
      * </ul>
      * <p>Default value: <strong>en</strong>.</p>
      * 
@@ -31,12 +29,10 @@ public class SaveBatchTaskForUpdateProhibitionLockRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>Specifies whether to enable or disable the update prohibition lock. Valid values:</p>
+     * <p>Specifies whether to enable the update prohibition lock. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: enables the lock.</p>
-     * </li>
-     * <li><p><strong>false</strong>: disables the lock.</p>
-     * </li>
+     * <li><strong>true</strong>: Enabled.</li>
+     * <li><strong>false</strong>: Disabled.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -47,7 +43,7 @@ public class SaveBatchTaskForUpdateProhibitionLockRequest extends TeaModel {
     public Boolean status;
 
     /**
-     * <p>The user IP address.</p>
+     * <p>The IP address of the user.</p>
      * 
      * <strong>example:</strong>
      * <p>127.0.0.1</p>

@@ -26,7 +26,7 @@ public class QueryChangeLogListResponseBody extends TeaModel {
     public Boolean nextPage;
 
     /**
-     * <p>The page size.</p>
+     * <p>The number of entries per page.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -44,7 +44,7 @@ public class QueryChangeLogListResponseBody extends TeaModel {
     public Boolean prePage;
 
     /**
-     * <p>The unique request ID.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>2DEDFF32-7827-46B1-BE90-3DB8ABD91A58</p>
@@ -53,7 +53,7 @@ public class QueryChangeLogListResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The API returns a maximum of 1,000 recent records per query, regardless of the specified page size. If your query matches more than 1,000 records, <strong>ResultLimit</strong> is <strong>true</strong>. To retrieve all results, narrow the time range and query again. Otherwise, <strong>ResultLimit</strong> is <strong>false</strong>.</p>
+     * <p>In addition to the pagination limit, the server processes a maximum of the latest 1,000 records for the current query. If the number of results exceeds 1,000, <strong>ResultLimit</strong> is <strong>true</strong>. In this case, narrow the time range and search again. Otherwise, <strong>ResultLimit</strong> is <strong>false</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -62,7 +62,7 @@ public class QueryChangeLogListResponseBody extends TeaModel {
     public Boolean resultLimit;
 
     /**
-     * <p>The total number of items.</p>
+     * <p>The total number of records.</p>
      * 
      * <strong>example:</strong>
      * <p>1000</p>

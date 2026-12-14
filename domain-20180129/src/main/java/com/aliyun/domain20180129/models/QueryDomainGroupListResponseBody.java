@@ -8,7 +8,7 @@ public class QueryDomainGroupListResponseBody extends TeaModel {
     public QueryDomainGroupListResponseBodyData data;
 
     /**
-     * <p>The unique request ID.</p>
+     * <p>The unique ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>80011ABC-F573-4795-B0E8-377BFBBA3422</p>

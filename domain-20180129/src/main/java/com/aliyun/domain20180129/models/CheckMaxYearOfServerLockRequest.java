@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class CheckMaxYearOfServerLockRequest extends TeaModel {
     /**
-     * <p>Type of purchase operation. Valid values:</p>
+     * <p>The service type to purchase. Valid values:</p>
      * <ul>
-     * <li>activate: new registration</li>
-     * <li>renew: renewal</li>
+     * <li>activate: New registration</li>
+     * <li>renew: Renewal</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -29,7 +29,7 @@ public class CheckMaxYearOfServerLockRequest extends TeaModel {
     public String domainName;
 
     /**
-     * <p>Language of error messages returned by the API. Valid values:</p>
+     * <p>The language of the error message returned by the API operation. Valid values:</p>
      * <ul>
      * <li>zh: Chinese</li>
      * <li>en: English</li>
@@ -43,7 +43,7 @@ public class CheckMaxYearOfServerLockRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>User IP address.</p>
+     * <p>The IP address of the user.</p>
      * 
      * <strong>example:</strong>
      * <p>127.0.0.1</p>

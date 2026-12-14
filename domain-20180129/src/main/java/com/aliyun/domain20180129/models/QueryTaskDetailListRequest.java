@@ -14,10 +14,7 @@ public class QueryTaskDetailListRequest extends TeaModel {
     public String domainName;
 
     /**
-     * <p>The domain name instance ID.</p>
-     * <blockquote>
-     * <p>You can call &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/442021.html">QueryDomainByDomainName</a>&lt;props=&quot;intl&quot;&gt;<a href="https://help.aliyun.com/document_detail/121704.html">QueryDomainByDomainName</a> to query the domain name instance ID.</p>
-     * </blockquote>
+     * <p>The domain name instance ID. You can obtain the domain name instance ID by calling the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/442021.html">QueryDomainByDomainName</a>&lt;props=&quot;intl&quot;&gt;<a href="https://help.aliyun.com/document_detail/121704.html">QueryDomainByDomainName</a> operation.</p>
      * 
      * <strong>example:</strong>
      * <p>S20179H1BBI9test</p>
@@ -26,7 +23,7 @@ public class QueryTaskDetailListRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The language of the error message returned by the operation. Valid values:</p>
+     * <p>The language of the error message returned by the API. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese.</li>
      * <li><strong>en</strong>: English.</li>
@@ -60,7 +57,7 @@ public class QueryTaskDetailListRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The task number. This is the TaskNo value returned by a successfully executed task.</p>
+     * <p>The task ID. This is the value of the TaskNo parameter returned for a successfully executed task.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -72,7 +69,7 @@ public class QueryTaskDetailListRequest extends TeaModel {
     /**
      * <p>The task status. Valid values:</p>
      * <ul>
-     * <li><strong>0</strong>: Waiting to be executed.</li>
+     * <li><strong>0</strong>: Pending.</li>
      * <li><strong>1</strong>: Executing.</li>
      * <li><strong>2</strong>: Successful.</li>
      * <li><strong>3</strong>: Failed.</li>
@@ -85,7 +82,7 @@ public class QueryTaskDetailListRequest extends TeaModel {
     public Integer taskStatus;
 
     /**
-     * <p>The user IP address. You can set this parameter to <strong>127.0.0.1</strong>.</p>
+     * <p>The IP address of the client. You can set this parameter to <strong>127.0.0.1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>127.0.0.0</p>

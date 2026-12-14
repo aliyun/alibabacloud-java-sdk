@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CancelOperationAuditRequest extends TeaModel {
     /**
-     * <p>The audit record ID. You can query the audit record ID by using the <a href="https://help.aliyun.com/document_detail/172568.html">QueryOperationAuditInfoList</a> API.</p>
+     * <p>The ID of the audit record. You can call the <a href="https://help.aliyun.com/document_detail/172568.html">QueryOperationAuditInfoList</a> operation to query the audit record ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class CancelOperationAuditRequest extends TeaModel {
     public Long auditRecordId;
 
     /**
-     * <p>The language of the error message returned by the API. Valid values:</p>
+     * <p>The language of the error message returned by the API operation. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese.</li>
      * <li><strong>en</strong>: English.</li>

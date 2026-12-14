@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class QueryFailReasonForRegistrantProfileRealNameVerificationResponseBody extends TeaModel {
     /**
-     * <p>The List of reasons why identity verification failed the Review.</p>
+     * <p>The list of reasons for the real-name verification failure.</p>
      */
     @NameInMap("Data")
     public java.util.List<QueryFailReasonForRegistrantProfileRealNameVerificationResponseBodyData> data;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>548C407F-AEA2-4B5D-90DF-EC11EBB1D76F</p>
@@ -42,7 +42,7 @@ public class QueryFailReasonForRegistrantProfileRealNameVerificationResponseBody
 
     public static class QueryFailReasonForRegistrantProfileRealNameVerificationResponseBodyData extends TeaModel {
         /**
-         * <p>The Review Date.</p>
+         * <p>The date of the verification. The format is YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2017-03-17 11:08:02</p>
@@ -51,11 +51,11 @@ public class QueryFailReasonForRegistrantProfileRealNameVerificationResponseBody
         public String date;
 
         /**
-         * <p>The reason why identity verification failed the Review.</p>
-         * <p>For Solutions after identity verification fails the Review, see <a href="https://help.aliyun.com/document_detail/35885.html">Reasons for identity verification failure and Solutions</a>.</p>
+         * <p>The reason for the real-name verification failure.</p>
+         * <p>For more information about how to handle a real-name verification failure, see <a href="https://help.aliyun.com/document_detail/35885.html">Reasons for real-name verification failures and solutions</a>.</p>
          * 
          * <strong>example:</strong>
-         * <p>证件电子信息核验不合格</p>
+         * <p>Unqualified electronic information verification of the identity document</p>
          */
         @NameInMap("FailReason")
         public String failReason;

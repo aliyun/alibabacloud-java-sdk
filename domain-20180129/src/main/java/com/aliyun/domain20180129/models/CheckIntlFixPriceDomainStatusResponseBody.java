@@ -44,9 +44,9 @@ public class CheckIntlFixPriceDomainStatusResponseBody extends TeaModel {
         /**
          * <p>The currency. Valid values:</p>
          * <ul>
-         * <li><p>RMB: Chinese Yuan.</p>
+         * <li><p>RMB: RMB.</p>
          * </li>
-         * <li><p>USD: US Dollar.</p>
+         * <li><p>USD: USD.</p>
          * </li>
          * </ul>
          * 
@@ -57,7 +57,7 @@ public class CheckIntlFixPriceDomainStatusResponseBody extends TeaModel {
         public String currency;
 
         /**
-         * <p>The expiration date of the domain name. After this date, the domain name requires renewal.</p>
+         * <p>The expiration date of the domain name. After this time, the domain name must be renewed. The value is a UNIX timestamp in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1567353497</p>
@@ -75,7 +75,7 @@ public class CheckIntlFixPriceDomainStatusResponseBody extends TeaModel {
         public String domain;
 
         /**
-         * <p>The sale deadline of the domain name. After this time, the domain name is no longer available for sale.</p>
+         * <p>The end time of the domain name sale. After this time, the domain name is no longer available for sale. The value is a UNIX timestamp in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1567353497</p>
@@ -108,7 +108,7 @@ public class CheckIntlFixPriceDomainStatusResponseBody extends TeaModel {
         public Long price;
 
         /**
-         * <p>The registration date of the domain name.</p>
+         * <p>The registration date of the domain name. The value is a UNIX timestamp in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1566353497</p>

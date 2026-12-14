@@ -23,7 +23,7 @@ public class QueryIntlFixedPriceOrderListRequest extends TeaModel {
     public Long currentPage;
 
     /**
-     * <p>The number of entries per page.</p>
+     * <p>The page size.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -32,7 +32,7 @@ public class QueryIntlFixedPriceOrderListRequest extends TeaModel {
     public Long pageSize;
 
     /**
-     * <p>The order status.</p>
+     * <p>The status.</p>
      * 
      * <strong>example:</strong>
      * <p>6</p>

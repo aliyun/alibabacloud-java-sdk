@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class DomainKnowledgeRetrieveResponseBody extends TeaModel {
     /**
-     * <p>La liste des résultats récupérés.</p>
+     * <p>The list of retrieve result.</p>
      */
     @NameInMap("Data")
     public java.util.List<DomainKnowledgeRetrieveResponseBodyData> data;
 
     /**
-     * <p>L\&quot;identifiant de la requête.</p>
+     * <p>Id of the request</p>
      * 
      * <strong>example:</strong>
      * <p>019FABCB-6C7D-18FE-AA42-922BFC9555D9</p>
@@ -42,7 +42,7 @@ public class DomainKnowledgeRetrieveResponseBody extends TeaModel {
 
     public static class DomainKnowledgeRetrieveResponseBodyData extends TeaModel {
         /**
-         * <p>Le score du texte récupéré ; plus le score est élevé, plus le résultat est pertinent.</p>
+         * <p>The score of the retrieved text. A higher score indicates a more relevant result.</p>
          * 
          * <strong>example:</strong>
          * <p>0.6</p>
@@ -51,19 +51,19 @@ public class DomainKnowledgeRetrieveResponseBody extends TeaModel {
         public Double score;
 
         /**
-         * <p>La source des résultats récupérés.</p>
+         * <p>Source of retrieve results.</p>
          * 
          * <strong>example:</strong>
-         * <p>Base de connaissances de l\&quot;activité nationale</p>
+         * <p>Domestic Business Knowledge Base</p>
          */
         @NameInMap("Source")
         public String source;
 
         /**
-         * <p>Le texte récupéré.</p>
+         * <p>Retrieved text.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sur le site national d\&quot;Alibaba Cloud, le renouvellement de nom de domaine peut être effectué via les méthodes suivantes</p>
+         * <p>On Alibaba Cloud&quot;s domestic website, domain name renewal can be done through the following methods.</p>
          */
         @NameInMap("Text")
         public String text;

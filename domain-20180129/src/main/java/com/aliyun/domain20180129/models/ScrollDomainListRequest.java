@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ScrollDomainListRequest extends TeaModel {
     /**
-     * <p>The ID of the domain name group. You can call the <a href="https://help.aliyun.com/document_detail/69362.html">QueryDomainGroupList</a> operation to obtain the ID of the domain name group.</p>
+     * <p>The ID of the domain name group. You can obtain the ID by calling the <a href="https://help.aliyun.com/document_detail/69362.html">QueryDomainGroupList</a> operation.</p>
      * 
      * <strong>example:</strong>
      * <p>123456</p>
@@ -14,17 +14,17 @@ public class ScrollDomainListRequest extends TeaModel {
     public Long domainGroupId;
 
     /**
-     * <p>The status of the domain name. Valid values:</p>
+     * <p>The domain name status. Valid values:</p>
      * <ul>
      * <li><strong>0</strong>: All.</li>
-     * <li><strong>1</strong>: The domain name needs to be renewed.</li>
-     * <li><strong>2</strong>: The domain name needs to be redeemed.</li>
-     * <li><strong>3</strong>: The domain name is normal.</li>
-     * <li><strong>4</strong>: The domain name is being transferred from Alibaba Cloud.</li>
-     * <li><strong>5</strong>: The information about the domain name registrant is being modified.</li>
-     * <li><strong>6</strong>: Real-name verification is not performed on the domain name.</li>
-     * <li><strong>7</strong>: Real-name verification for the domain name fails. Real-name reverification is required.</li>
-     * <li><strong>8</strong>: The domain name is being reviewed.</li>
+     * <li><strong>1</strong>: Urgent renewal required.</li>
+     * <li><strong>2</strong>: Urgent redemption required.</li>
+     * <li><strong>3</strong>: Normal.</li>
+     * <li><strong>4</strong>: Being transferred out of Alibaba Cloud. </li>
+     * <li><strong>5</strong>: Modifying registrant information.</li>
+     * <li><strong>6</strong>: Real-name verification not performed.</li>
+     * <li><strong>7</strong>: Real-name verification failed. Perform real-name verification again.</li>
+     * <li><strong>8</strong>: Under review.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -34,7 +34,7 @@ public class ScrollDomainListRequest extends TeaModel {
     public Integer domainStatus;
 
     /**
-     * <p>The end of the time range to query domain names based on expiration dates. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+     * <p>The end time of the expiration date range to query. The value is the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.</p>
      * 
      * <strong>example:</strong>
      * <p>1541520000000</p>
@@ -43,7 +43,7 @@ public class ScrollDomainListRequest extends TeaModel {
     public Long endExpirationDate;
 
     /**
-     * <p>The end of domain name length to query.</p>
+     * <p>The maximum length of the domain names to query.</p>
      * 
      * <strong>example:</strong>
      * <p>3</p>
@@ -52,7 +52,7 @@ public class ScrollDomainListRequest extends TeaModel {
     public Integer endLength;
 
     /**
-     * <p>The end of the time range to query domain names based on registration dates. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+     * <p>The end time of the registration date range to query. The value is the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.</p>
      * 
      * <strong>example:</strong>
      * <p>1541520000000</p>
@@ -61,7 +61,7 @@ public class ScrollDomainListRequest extends TeaModel {
     public Long endRegistrationDate;
 
     /**
-     * <p>The keyword that is used to exclude domain names.</p>
+     * <p>The excluded keyword.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -70,7 +70,7 @@ public class ScrollDomainListRequest extends TeaModel {
     public String excluded;
 
     /**
-     * <p>Specifies whether to exclude the prefix keyword.</p>
+     * <p>The excluded prefix keyword.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -79,7 +79,7 @@ public class ScrollDomainListRequest extends TeaModel {
     public Boolean excludedPrefix;
 
     /**
-     * <p>Specifies whether to exclude the suffix keyword.</p>
+     * <p>The excluded suffix keyword.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -88,7 +88,7 @@ public class ScrollDomainListRequest extends TeaModel {
     public Boolean excludedSuffix;
 
     /**
-     * <p>The composition of the domain name.</p>
+     * <p>The domain name composition.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -106,7 +106,7 @@ public class ScrollDomainListRequest extends TeaModel {
     public String keyWord;
 
     /**
-     * <p>Specifies whether the keyword is the prefix.</p>
+     * <p>The prefix keyword.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -115,7 +115,7 @@ public class ScrollDomainListRequest extends TeaModel {
     public Boolean keyWordPrefix;
 
     /**
-     * <p>Specifies whether the keyword is the suffix.</p>
+     * <p>The suffix keyword.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -124,7 +124,7 @@ public class ScrollDomainListRequest extends TeaModel {
     public Boolean keyWordSuffix;
 
     /**
-     * <p>The language of the error message to return if the request fails. Valid values:</p>
+     * <p>The language of the error message returned by the API. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese.</li>
      * <li><strong>en</strong>: English.</li>
@@ -147,7 +147,7 @@ public class ScrollDomainListRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The type of the domain name. Valid values:</p>
+     * <p>The domain name type. Valid values:</p>
      * <ul>
      * <li><strong>New gTLD</strong></li>
      * <li><strong>gTLD</strong></li>
@@ -171,7 +171,7 @@ public class ScrollDomainListRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The scroll ID. This parameter is a technical parameter.</p>
+     * <p>The scroll ID used for pagination.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -180,7 +180,7 @@ public class ScrollDomainListRequest extends TeaModel {
     public String scrollId;
 
     /**
-     * <p>The beginning of the time range to query domain names based on expiration dates. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+     * <p>The start time of the expiration date range to query. The value is the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.</p>
      * 
      * <strong>example:</strong>
      * <p>1541520000000</p>
@@ -189,7 +189,7 @@ public class ScrollDomainListRequest extends TeaModel {
     public Long startExpirationDate;
 
     /**
-     * <p>The start of the domain name length to query.</p>
+     * <p>The minimum length of the domain names to query.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -198,7 +198,7 @@ public class ScrollDomainListRequest extends TeaModel {
     public Integer startLength;
 
     /**
-     * <p>The beginning of the time range to query domain names based on registration dates. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+     * <p>The start time of the registration date range to query. The value is the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.</p>
      * 
      * <strong>example:</strong>
      * <p>1541520000000</p>
@@ -207,7 +207,7 @@ public class ScrollDomainListRequest extends TeaModel {
     public Long startRegistrationDate;
 
     /**
-     * <p>The suffixes of domain names to be queried. Separate multiple suffixes with commas (,).</p>
+     * <p>The list of suffixes to query. Separate multiple suffixes with commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>com</p>
@@ -216,13 +216,13 @@ public class ScrollDomainListRequest extends TeaModel {
     public String suffixs;
 
     /**
-     * <p>The publishing status of the domain name. Valid values:</p>
+     * <p>The publishing status. Valid values:</p>
      * <ul>
-     * <li><strong>2</strong>: The domain name is published at a fixed price.</li>
-     * <li><strong>3</strong>: The domain name is published with the price negotiable.</li>
-     * <li><strong>4</strong>: The domain name is published for bidding.</li>
-     * <li><strong>6</strong>: The domain name is published with price push.</li>
-     * <li><strong>-1</strong>: The domain name is not published.</li>
+     * <li><strong>2</strong>: Published with a Buy It Now price.</li>
+     * <li><strong>3</strong>: Published for online negotiation.</li>
+     * <li><strong>4</strong>: Published for auction.</li>
+     * <li><strong>6</strong>: Published for domain push with a price.</li>
+     * <li><strong>-1</strong>: Not published for domain name trading.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -232,7 +232,7 @@ public class ScrollDomainListRequest extends TeaModel {
     public Integer tradeType;
 
     /**
-     * <p>The IP address of the client. Set the value to <strong>127.0.0.1</strong>.</p>
+     * <p>The IP address of the user. You can set this parameter to <strong>127.0.0.1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>127.0.0.1</p>

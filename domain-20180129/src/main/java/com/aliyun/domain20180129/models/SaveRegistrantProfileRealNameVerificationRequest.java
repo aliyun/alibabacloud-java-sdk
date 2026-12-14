@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class SaveRegistrantProfileRealNameVerificationRequest extends TeaModel {
     /**
-     * <p>Detailed address (in English).  </p>
+     * <p>The detailed address in English.</p>
      * <blockquote>
-     * <p>This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not provided. Failure to provide it will cause domain registration to fail.</p>
+     * <p>This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If this parameter is not specified, domain name registration fails.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -17,9 +17,9 @@ public class SaveRegistrantProfileRealNameVerificationRequest extends TeaModel {
     public String address;
 
     /**
-     * <p>City (in English).  </p>
+     * <p>The city name in English.</p>
      * <blockquote>
-     * <p>This parameter is active and required only when the <strong>RegistrantProfileId</strong> parameter is not provided. If this parameter is not provided, domain name registration will fail.</p>
+     * <p>This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If this parameter is not specified, domain name registration fails.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -29,9 +29,9 @@ public class SaveRegistrantProfileRealNameVerificationRequest extends TeaModel {
     public String city;
 
     /**
-     * <p>Country code, such as <strong>CN</strong>.</p>
+     * <p>The country code, such as <strong>CN</strong>.</p>
      * <blockquote>
-     * <p>This parameter is active and required only when the <strong>RegistrantProfileId</strong> parameter is not provided. Failure to provide it will cause domain registration to fail.</p>
+     * <p>This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If this parameter is not specified, domain name registration fails.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -41,9 +41,9 @@ public class SaveRegistrantProfileRealNameVerificationRequest extends TeaModel {
     public String country;
 
     /**
-     * <p>Email address.  </p>
+     * <p>The email address.</p>
      * <blockquote>
-     * <p>This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not provided. Failure to provide it will cause domain registration to fail.</p>
+     * <p>This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If this parameter is not specified, domain name registration fails.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -53,10 +53,10 @@ public class SaveRegistrantProfileRealNameVerificationRequest extends TeaModel {
     public String email;
 
     /**
-     * <p>Base64-encoded image of the identity verification document. Image requirements:  </p>
+     * <p>The Base64-encoded image of the real-name verification material. The image must meet the following requirements:</p>
      * <ul>
-     * <li>Format must be <strong>jpg</strong> or <strong>bmp</strong>.  </li>
-     * <li>Original image size must be between <strong>55 KB and 1 MB</strong>.</li>
+     * <li>The image is in <strong>JPG</strong> or <strong>BMP</strong> format.</li>
+     * <li>The size of the original image is <strong>55 KB to 1 MB</strong>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -66,7 +66,7 @@ public class SaveRegistrantProfileRealNameVerificationRequest extends TeaModel {
     public String identityCredential;
 
     /**
-     * <p>Certificate number for identity verification.</p>
+     * <p>The certificate number for real-name verification.</p>
      * 
      * <strong>example:</strong>
      * <p>4111111111111110**</p>
@@ -75,17 +75,17 @@ public class SaveRegistrantProfileRealNameVerificationRequest extends TeaModel {
     public String identityCredentialNo;
 
     /**
-     * <p>Type of certificate used for identity verification. Valid values:  </p>
+     * <p>The type of the certificate for real-name verification. Valid values:</p>
      * <ul>
-     * <li><strong>SFZ</strong>: Identity card.  </li>
-     * <li><strong>HZ</strong>: Passport.  </li>
-     * <li><strong>YYZZ</strong>: Business license.  </li>
-     * <li><strong>ORG</strong>: Organization code certificate.  </li>
-     * <li><strong>XYDM</strong>: Unified Social Credit Code certificate.  </li>
-     * <li><strong>TXZ</strong>: Mainland Travel Permits for Hong Kong and Macao Residents.</li>
+     * <li><strong>SFZ</strong>: Resident identity card.</li>
+     * <li><strong>HZ</strong>: Passport.</li>
+     * <li><strong>YYZZ</strong>: Business license.</li>
+     * <li><strong>ORG</strong>: Organization code certificate.</li>
+     * <li><strong>XYDM</strong>: Unified Social Credit Code certificate.</li>
+     * <li><strong>TXZ</strong>: Mainland Travel Permit for Hong Kong and Macao Residents.</li>
      * </ul>
      * <blockquote>
-     * <p>For more certificate types, see <a href="https://help.aliyun.com/document_detail/72209.html">Supported Certificate Types for Identity Verification</a>.</p>
+     * <p>For more information about valid values for other certificate types, see <a href="https://help.aliyun.com/document_detail/72209.html">Certificate types that support real-name verification</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -95,10 +95,10 @@ public class SaveRegistrantProfileRealNameVerificationRequest extends TeaModel {
     public String identityCredentialType;
 
     /**
-     * <p>Language of the error message returned by the API. Valid values:  </p>
+     * <p>The language of the error message returned by the API operation. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese  </li>
-     * <li><strong>en</strong>: English</li>
+     * <li><strong>zh</strong>: Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
      * </ul>
      * <p>Default value: <strong>en</strong>.</p>
      * 
@@ -109,9 +109,9 @@ public class SaveRegistrantProfileRealNameVerificationRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>Postal code.  </p>
+     * <p>The postal code.</p>
      * <blockquote>
-     * <p>This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not provided. Failure to provide it will cause domain registration to fail.</p>
+     * <p>This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If this parameter is not specified, domain name registration fails.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -121,9 +121,9 @@ public class SaveRegistrantProfileRealNameVerificationRequest extends TeaModel {
     public String postalCode;
 
     /**
-     * <p>Province (in English).  </p>
+     * <p>The province name in English.</p>
      * <blockquote>
-     * <p>This parameter is active and required only when the <strong>RegistrantProfileId</strong> parameter is not provided. If this parameter is not provided, domain name registration will fail.</p>
+     * <p>This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If this parameter is not specified, domain name registration fails.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -133,9 +133,9 @@ public class SaveRegistrantProfileRealNameVerificationRequest extends TeaModel {
     public String province;
 
     /**
-     * <p>Domain name contact (in English).  </p>
+     * <p>The name of the domain name contact in English.</p>
      * <blockquote>
-     * <p>This parameter is active and required only when the <strong>RegistrantProfileId</strong> parameter is not provided. If this parameter is not provided, domain name registration will fail.</p>
+     * <p>This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If this parameter is not specified, domain name registration fails.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -145,9 +145,9 @@ public class SaveRegistrantProfileRealNameVerificationRequest extends TeaModel {
     public String registrantName;
 
     /**
-     * <p>Registrant name (in English).</p>
+     * <p>The name of the domain name registrant in English.</p>
      * <blockquote>
-     * <p>This parameter is active and required only when the <strong>RegistrantProfileId</strong> parameter is not provided. Failure to provide it will cause domain registration to fail.</p>
+     * <p>This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If this parameter is not specified, domain name registration fails.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -157,8 +157,8 @@ public class SaveRegistrantProfileRealNameVerificationRequest extends TeaModel {
     public String registrantOrganization;
 
     /**
-     * <p>ID of the registrant profile template to be saved.  </p>
-     * <p>The system automatically generates this ID after a registrant profile is successfully created. You can invoke the <a href="https://help.aliyun.com/document_detail/67701.html">QueryRegistrantProfiles</a> API to query the registrant profile ID.</p>
+     * <p>The ID of the domain name registrant profile to be saved.</p>
+     * <p>The ID is automatically generated by the system after the registrant profile is created. You can call the <a href="https://help.aliyun.com/document_detail/67701.html">QueryRegistrantProfiles</a> operation to query the ID of the registrant profile.</p>
      * 
      * <strong>example:</strong>
      * <p>1234567</p>
@@ -167,13 +167,13 @@ public class SaveRegistrantProfileRealNameVerificationRequest extends TeaModel {
     public Long registrantProfileId;
 
     /**
-     * <p>Templatetype. Valid values:  </p>
+     * <p>The templatetype of the registrant profile. Valid values:</p>
      * <ul>
-     * <li><strong>common</strong>: General template.  </li>
+     * <li><strong>common</strong>: General template.</li>
      * <li><strong>cnnic</strong>: CNNIC template.</li>
      * </ul>
      * <blockquote>
-     * <p>The CNNIC template is supported only on the Alibaba Cloud international site (alibabacloud.com). Domains under the CNNIC registry, such as &quot;.cn&quot; and &quot;.中国&quot;, registered on the Alibaba Cloud international site must use the CNNIC template. Other domains must use the general template.</p>
+     * <p>The CNNIC template is supported only on the Alibaba Cloud International site. Domain names registered under the CNNIC registry, such as &quot;.cn&quot;, on the Alibaba Cloud International site must use the CNNIC template. Other domain names use the general template.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -183,13 +183,13 @@ public class SaveRegistrantProfileRealNameVerificationRequest extends TeaModel {
     public String registrantProfileType;
 
     /**
-     * <p>Type of the registrant. Valid values:  </p>
+     * <p>The type of the domain name registrant. Valid values:</p>
      * <ul>
-     * <li><strong>1</strong>: Individual.  </li>
+     * <li><strong>1</strong>: Individual.</li>
      * <li><strong>2</strong>: Enterprise or organization.</li>
      * </ul>
      * <blockquote>
-     * <p>This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not provided. Failure to provide it will cause domain registration to fail.</p>
+     * <p>This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If this parameter is not specified, domain name registration fails.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -199,9 +199,9 @@ public class SaveRegistrantProfileRealNameVerificationRequest extends TeaModel {
     public String registrantType;
 
     /**
-     * <p>Telephone country code.</p>
+     * <p>The country code for the phone number.</p>
      * <blockquote>
-     * <p>For example, the telephone country code for China is <strong>86</strong>.</p>
+     * <p>For example, the country code for China is <strong>86</strong>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -211,9 +211,9 @@ public class SaveRegistrantProfileRealNameVerificationRequest extends TeaModel {
     public String telArea;
 
     /**
-     * <p>Extension number.</p>
+     * <p>The extension number.</p>
      * <blockquote>
-     * <p>This parameter is active and required only when the <strong>RegistrantProfileId</strong> parameter is not provided. Failure to provide it will cause domain registration to fail.</p>
+     * <p>This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If this parameter is not specified, domain name registration fails.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -223,9 +223,9 @@ public class SaveRegistrantProfileRealNameVerificationRequest extends TeaModel {
     public String telExt;
 
     /**
-     * <p>Telephone number.  </p>
+     * <p>The phone number.</p>
      * <blockquote>
-     * <p>This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not provided. Failure to provide it will cause domain registration to fail.</p>
+     * <p>This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If this parameter is not specified, domain name registration fails.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -235,7 +235,7 @@ public class SaveRegistrantProfileRealNameVerificationRequest extends TeaModel {
     public String telephone;
 
     /**
-     * <p>User IP address. You can set it to <strong>127.0.0.1</strong>.</p>
+     * <p>The IP address of the user. You can set this parameter to <strong>127.0.0.1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>127.0.0.1</p>
@@ -244,9 +244,9 @@ public class SaveRegistrantProfileRealNameVerificationRequest extends TeaModel {
     public String userClientIp;
 
     /**
-     * <p>Full address (in Chinese).</p>
+     * <p>The detailed address in Chinese.</p>
      * <blockquote>
-     * <p>This parameter applies only to the China site (aliyun.com). It is active and required only when the <strong>RegistrantProfileId</strong> parameter is not provided. Failure to provide it will cause domain registration to fail.</p>
+     * <p>This parameter is applicable only to the Alibaba Cloud China site. This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If this parameter is not specified, domain name registration fails.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -256,9 +256,9 @@ public class SaveRegistrantProfileRealNameVerificationRequest extends TeaModel {
     public String zhAddress;
 
     /**
-     * <p>City (in Chinese).  </p>
+     * <p>The city name in Chinese.</p>
      * <blockquote>
-     * <p>This parameter applies only to the China site (aliyun.com). It is active and required only when the <strong>RegistrantProfileId</strong> parameter is not provided. If this parameter is not provided, domain name registration will fail.</p>
+     * <p>This parameter is applicable only to the Alibaba Cloud China site. This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If this parameter is not specified, domain name registration fails.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -268,9 +268,9 @@ public class SaveRegistrantProfileRealNameVerificationRequest extends TeaModel {
     public String zhCity;
 
     /**
-     * <p>Province (in Chinese).  </p>
+     * <p>The province name in Chinese.</p>
      * <blockquote>
-     * <p>This parameter applies only to the China site (aliyun.com). It is available and required only when the <strong>RegistrantProfileId</strong> parameter is not provided. Failure to provide it will cause domain registration to fail.</p>
+     * <p>This parameter is applicable only to the Alibaba Cloud China site. This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If this parameter is not specified, domain name registration fails.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -280,9 +280,9 @@ public class SaveRegistrantProfileRealNameVerificationRequest extends TeaModel {
     public String zhProvince;
 
     /**
-     * <p>Domain name contact (in Chinese).  </p>
+     * <p>The name of the domain name contact in Chinese.</p>
      * <blockquote>
-     * <p>This parameter applies only to the China site (aliyun.com). It is active and required only when the <strong>RegistrantProfileId</strong> parameter is not provided. If this parameter is not provided, domain name registration will fail.</p>
+     * <p>This parameter is applicable only to the Alibaba Cloud China site. This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If this parameter is not specified, domain name registration fails.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -292,9 +292,9 @@ public class SaveRegistrantProfileRealNameVerificationRequest extends TeaModel {
     public String zhRegistrantName;
 
     /**
-     * <p>Registrant name (in Chinese).</p>
+     * <p>The name of the domain name registrant in Chinese.</p>
      * <blockquote>
-     * <p>This parameter applies only to the China site (aliyun.com). It is active and required only when the <strong>RegistrantProfileId</strong> parameter is not provided. Failure to provide it will cause domain registration to fail.</p>
+     * <p>This parameter is applicable only to the Alibaba Cloud China site. This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If this parameter is not specified, domain name registration fails.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

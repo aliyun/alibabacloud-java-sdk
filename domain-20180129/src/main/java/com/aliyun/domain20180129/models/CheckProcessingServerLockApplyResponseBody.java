@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class CheckProcessingServerLockApplyResponseBody extends TeaModel {
     /**
-     * <p>Indicates whether the domain name has a registry lock service request with the <strong>Processing</strong> status at the domain name registry. Valid values:</p>
+     * <p>Indicates whether a registry lock application for the domain name is in the <strong>processing</strong> state. Valid values:</p>
      * <ul>
-     * <li>true: exists</li>
-     * <li>false: does not exist</li>
+     * <li>true: Yes.</li>
+     * <li>false: No.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,7 +18,7 @@ public class CheckProcessingServerLockApplyResponseBody extends TeaModel {
     public Boolean exists;
 
     /**
-     * <p>Request ID.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>9DFCF6F8-243C-****-8035-4B12FEFD7D48</p>

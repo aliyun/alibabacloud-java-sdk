@@ -5,12 +5,10 @@ import com.aliyun.tea.*;
 
 public class SaveBatchTaskForModifyingDomainDnsRequest extends TeaModel {
     /**
-     * <p>Specifies whether to use Alibaba Cloud DNS servers. Valid values:</p>
+     * <p>Specifies whether to change the DNS servers to Alibaba Cloud DNS servers. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: Yes.</p>
-     * </li>
-     * <li><p><strong>false</strong>: No.</p>
-     * </li>
+     * <li><strong>true</strong>: Yes.</li>
+     * <li><strong>false</strong>: No.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -25,27 +23,25 @@ public class SaveBatchTaskForModifyingDomainDnsRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>example.com</p>
+     * <p>[&quot;example.cn&quot;]</p>
      */
     @NameInMap("DomainName")
     public java.util.List<String> domainName;
 
     /**
-     * <p>The new DNS servers. This parameter is required if <strong>AliyunDns</strong> is set to <strong>false</strong>.</p>
+     * <p>The list of DNS servers. This parameter is required when <strong>AliyunDns</strong> is set to <strong>false</strong>.</p>
      * 
      * <strong>example:</strong>
-     * <p>ns1.test.com</p>
+     * <p>[&quot;ns1.aliyun.com&quot;]</p>
      */
     @NameInMap("DomainNameServer")
     public java.util.List<String> domainNameServer;
 
     /**
-     * <p>The language of API error messages. Valid values:</p>
+     * <p>The language of the error message returned by the API operation. Valid values:</p>
      * <ul>
-     * <li><p><strong>zh</strong>: Chinese.</p>
-     * </li>
-     * <li><p><strong>en</strong>: English.</p>
-     * </li>
+     * <li><strong>zh</strong>: Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
      * </ul>
      * <p>Default value: <strong>en</strong>.</p>
      * 
@@ -56,7 +52,7 @@ public class SaveBatchTaskForModifyingDomainDnsRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The user IP address. You can set this parameter to <strong>127.0.0.1</strong>.</p>
+     * <p>The IP address of the client. You can set this parameter to <strong>127.0.0.1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>127.0.0.1</p>

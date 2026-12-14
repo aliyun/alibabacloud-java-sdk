@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SubmitOperationCredentialsRequest extends TeaModel {
     /**
-     * <p>Review record ID.</p>
+     * <p>The ID of the audit record.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,7 +14,8 @@ public class SubmitOperationCredentialsRequest extends TeaModel {
     public Long auditRecordId;
 
     /**
-     * <p>Review type. Valid value:<br><strong>1</strong>: Offline domain name transfer.</p>
+     * <p>The audit type. Valid values:</p>
+     * <p><strong>1</strong>: Offline domain name transfer.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -23,15 +24,15 @@ public class SubmitOperationCredentialsRequest extends TeaModel {
     public Integer auditType;
 
     /**
-     * <p>Certificate materials pending review.</p>
+     * <p>The information about the certificate materials pending review.</p>
      */
     @NameInMap("Credentials")
     public String credentials;
 
     /**
-     * <p>Language of the error message returned by the API. Valid values:  </p>
+     * <p>The language of the error message returned by the API operation. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese.  </li>
+     * <li><strong>zh</strong>: Chinese.</li>
      * <li><strong>en</strong>: English.</li>
      * </ul>
      * <p>Default value: <strong>en</strong>.</p>
@@ -43,9 +44,9 @@ public class SubmitOperationCredentialsRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>Registrant type. Valid values:  </p>
+     * <p>The type of the domain name registrant. Valid values:</p>
      * <ul>
-     * <li><strong>1</strong>: Individual.  </li>
+     * <li><strong>1</strong>: Individual.</li>
      * <li><strong>2</strong>: Enterprise.</li>
      * </ul>
      * 

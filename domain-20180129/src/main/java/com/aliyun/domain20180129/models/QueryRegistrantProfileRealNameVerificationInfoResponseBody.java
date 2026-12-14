@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueryRegistrantProfileRealNameVerificationInfoResponseBody extends TeaModel {
     /**
-     * <p>The Base64-encoded image of the identity verification documents.</p>
+     * <p>The Base64-encoded image of the real-name verification material.</p>
      * 
      * <strong>example:</strong>
      * <p>dGVzdA==</p>
@@ -14,7 +14,7 @@ public class QueryRegistrantProfileRealNameVerificationInfoResponseBody extends 
     public String identityCredential;
 
     /**
-     * <p>The certificate number used for identity verification.</p>
+     * <p>The certificate number for real-name verification.</p>
      * 
      * <strong>example:</strong>
      * <p>4111111111111110**</p>
@@ -23,17 +23,17 @@ public class QueryRegistrantProfileRealNameVerificationInfoResponseBody extends 
     public String identityCredentialNo;
 
     /**
-     * <p>The type of certificate used for identity verification. Valid values:  </p>
+     * <p>The type of the certificate used for real-name verification. Valid values:</p>
      * <ul>
-     * <li><strong>SFZ</strong>: Identity card.  </li>
-     * <li><strong>HZ</strong>: Passport.  </li>
-     * <li><strong>YYZZ</strong>: Business license.  </li>
-     * <li><strong>ORG</strong>: Organization code certificate.  </li>
-     * <li><strong>XYDM</strong>: Unified Social Credit Code certificate.  </li>
-     * <li><strong>TXZ</strong>: Mainland Travel Permits for Hong Kong and Macao Residents.</li>
+     * <li><strong>SFZ</strong>: Resident identity card.</li>
+     * <li><strong>HZ</strong>: Passport.</li>
+     * <li><strong>YYZZ</strong>: Business license.</li>
+     * <li><strong>ORG</strong>: Organization code certificate.</li>
+     * <li><strong>XYDM</strong>: Unified social credit code certificate.</li>
+     * <li><strong>TXZ</strong>: Mainland Travel Permit for Hong Kong and Macao Residents.</li>
      * </ul>
      * <blockquote>
-     * <p>For more certificate types, see <a href="https://help.aliyun.com/document_detail/72209.html">Certificate Types Supported for Identity Verification</a>.</p>
+     * <p>For more information about certificate types, see <a href="https://help.aliyun.com/document_detail/72209.html">Certificate types that support real-name verification</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -43,7 +43,7 @@ public class QueryRegistrantProfileRealNameVerificationInfoResponseBody extends 
     public String identityCredentialType;
 
     /**
-     * <p>The download URL of the identity verification image.</p>
+     * <p>The download URL of the real-name verification image.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="http://test.oss-cn-hangzhou.aliyuncs.com/20170522/1219541161213057_070445190.jpg">http://test.oss-cn-hangzhou.aliyuncs.com/20170522/1219541161213057_070445190.jpg</a></p>
@@ -52,7 +52,7 @@ public class QueryRegistrantProfileRealNameVerificationInfoResponseBody extends 
     public String identityCredentialUrl;
 
     /**
-     * <p>The update time of the identity verification documents.</p>
+     * <p>The time when the real-name verification material was updated.</p>
      * 
      * <strong>example:</strong>
      * <p>2017-05-22 19:04:49</p>
@@ -61,7 +61,7 @@ public class QueryRegistrantProfileRealNameVerificationInfoResponseBody extends 
     public String modificationDate;
 
     /**
-     * <p>The ID of the queried information template.</p>
+     * <p>The ID of the queried registrant profile.</p>
      * 
      * <strong>example:</strong>
      * <p>1234567</p>
@@ -79,7 +79,7 @@ public class QueryRegistrantProfileRealNameVerificationInfoResponseBody extends 
     public String requestId;
 
     /**
-     * <p>The submission time of the identity verification documents.</p>
+     * <p>The time when the real-name verification material was submitted.</p>
      * 
      * <strong>example:</strong>
      * <p>2017-05-22 19:04:49</p>

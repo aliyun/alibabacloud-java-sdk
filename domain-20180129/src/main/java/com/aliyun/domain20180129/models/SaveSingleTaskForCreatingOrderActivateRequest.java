@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class SaveSingleTaskForCreatingOrderActivateRequest extends TeaModel {
     /**
-     * <p>The detailed address in English.</p>
+     * <p>The detailed address (English).</p>
      * <blockquote>
-     * <p>This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If you do not specify this parameter, the domain name registration fails.</p>
+     * <p>This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If this parameter is not specified, the domain name registration fails.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -17,7 +17,7 @@ public class SaveSingleTaskForCreatingOrderActivateRequest extends TeaModel {
     public String address;
 
     /**
-     * <p>Specifies whether to use Alibaba Cloud DNS servers. Valid values: <strong>true</strong> and <strong>false</strong>. Default value: <strong>true</strong>.</p>
+     * <p>Specifies whether to use Alibaba Cloud DNS. Valid values: <strong>true</strong> and <strong>false</strong>. Default value: <strong>true</strong>.</p>
      * <blockquote>
      * <ul>
      * <li>If you set this parameter to <strong>true</strong>, you do not need to specify the <strong>Dns1</strong> and <strong>Dns2</strong> parameters. Otherwise, the specified <strong>Dns1</strong> and <strong>Dns2</strong> parameters do not take effect.</li>
@@ -34,9 +34,9 @@ public class SaveSingleTaskForCreatingOrderActivateRequest extends TeaModel {
     public Boolean aliyunDns;
 
     /**
-     * <p>The city name in English.</p>
+     * <p>The city (English).</p>
      * <blockquote>
-     * <p>This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If you do not specify this parameter, the domain name registration fails.</p>
+     * <p>This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If this parameter is not specified, the domain name registration fails.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -46,9 +46,9 @@ public class SaveSingleTaskForCreatingOrderActivateRequest extends TeaModel {
     public String city;
 
     /**
-     * <p>The country code, such as <strong>CN</strong>.</p>
+     * <p>The country code. Example: <strong>CN</strong>.</p>
      * <blockquote>
-     * <p>This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If you do not specify this parameter, the domain name registration fails.</p>
+     * <p>This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If this parameter is not specified, the domain name registration fails.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -58,7 +58,7 @@ public class SaveSingleTaskForCreatingOrderActivateRequest extends TeaModel {
     public String country;
 
     /**
-     * <p>The ID of the voucher. Default value: a string.</p>
+     * <p>The voucher ID.</p>
      * 
      * <strong>example:</strong>
      * <p>123456</p>
@@ -67,10 +67,10 @@ public class SaveSingleTaskForCreatingOrderActivateRequest extends TeaModel {
     public String couponNo;
 
     /**
-     * <p>The first custom DNS server.</p>
+     * <p>The custom DNS server 1.</p>
      * <blockquote>
      * <ul>
-     * <li>This parameter is available and required only when the <strong>AliyunDns</strong> parameter is set to <strong>false</strong>.</li>
+     * <li>This parameter is available and required only when <strong>AliyunDns</strong> is set to <strong>false</strong>.</li>
      * </ul>
      * </blockquote>
      * <ul>
@@ -84,10 +84,10 @@ public class SaveSingleTaskForCreatingOrderActivateRequest extends TeaModel {
     public String dns1;
 
     /**
-     * <p>The second custom DNS server.</p>
+     * <p>The custom DNS server 2.</p>
      * <blockquote>
      * <ul>
-     * <li>This parameter is available and required only when the <strong>AliyunDns</strong> parameter is set to <strong>false</strong>.</li>
+     * <li>This parameter is available and required only when <strong>AliyunDns</strong> is set to <strong>false</strong>.</li>
      * </ul>
      * </blockquote>
      * <ul>
@@ -101,9 +101,9 @@ public class SaveSingleTaskForCreatingOrderActivateRequest extends TeaModel {
     public String dns2;
 
     /**
-     * <p>The domain name that you want to register.</p>
+     * <p>The domain name to be registered.</p>
      * <blockquote>
-     * <p>When you register a domain name, you must specify the registrant information. If you do not specify the registrant information, the domain name registration fails. You can specify the RegistrantProfileId parameter to use a registrant profile that defines the registrant information.</p>
+     * <p>When you register a domain name, you must specify the registrant information. Otherwise, the domain name registration fails. You can specify the RegistrantProfileId parameter to define the registrant information by using a registrant profile.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -116,7 +116,7 @@ public class SaveSingleTaskForCreatingOrderActivateRequest extends TeaModel {
     /**
      * <p>The email address.</p>
      * <blockquote>
-     * <p>This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If you do not specify this parameter, the domain name registration fails.</p>
+     * <p>This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If this parameter is not specified, the domain name registration fails.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -126,7 +126,7 @@ public class SaveSingleTaskForCreatingOrderActivateRequest extends TeaModel {
     public String email;
 
     /**
-     * <p>Specifies whether to enable the domain name privacy protection service. Valid values:</p>
+     * <p>Specifies whether to enable domain name privacy protection. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: Enable.</li>
      * <li><strong>false</strong>: Do not enable.</li>
@@ -179,7 +179,7 @@ public class SaveSingleTaskForCreatingOrderActivateRequest extends TeaModel {
     /**
      * <p>The postal code.</p>
      * <blockquote>
-     * <p>This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If you do not specify this parameter, the domain name registration fails.</p>
+     * <p>This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If this parameter is not specified, the domain name registration fails.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -189,7 +189,7 @@ public class SaveSingleTaskForCreatingOrderActivateRequest extends TeaModel {
     public String postalCode;
 
     /**
-     * <p>The ID of the coupon.</p>
+     * <p>The coupon ID.</p>
      * 
      * <strong>example:</strong>
      * <p>123123</p>
@@ -198,9 +198,9 @@ public class SaveSingleTaskForCreatingOrderActivateRequest extends TeaModel {
     public String promotionNo;
 
     /**
-     * <p>The province name in English.</p>
+     * <p>The province (English).</p>
      * <blockquote>
-     * <p>This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If you do not specify this parameter, the domain name registration fails.</p>
+     * <p>This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If this parameter is not specified, the domain name registration fails.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -210,9 +210,9 @@ public class SaveSingleTaskForCreatingOrderActivateRequest extends TeaModel {
     public String province;
 
     /**
-     * <p>The name of the domain name contact in English.</p>
+     * <p>The domain name contact (English).</p>
      * <blockquote>
-     * <p>This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If you do not specify this parameter, the domain name registration fails.</p>
+     * <p>This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If this parameter is not specified, the domain name registration fails.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -222,9 +222,9 @@ public class SaveSingleTaskForCreatingOrderActivateRequest extends TeaModel {
     public String registrantName;
 
     /**
-     * <p>The name of the domain name registrant in English.</p>
+     * <p>The name of the domain name registrant (English).</p>
      * <blockquote>
-     * <p>This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If you do not specify this parameter, the domain name registration fails.</p>
+     * <p>This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If this parameter is not specified, the domain name registration fails.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -234,9 +234,9 @@ public class SaveSingleTaskForCreatingOrderActivateRequest extends TeaModel {
     public String registrantOrganization;
 
     /**
-     * <p>The ID of the domain name registrant profile. The profile contains information such as the registrant name, contact name, phone number, and email address. You can use only a real-name verified registrant profile to register a domain name. If you have created a registrant profile, you can call the <a href="~~QueryRegistrantProfiles~~">QueryRegistrantProfiles</a> operation to query the profile ID.</p>
+     * <p>The ID of the domain name registrant profile. A registrant profile contains the registrant name, domain name contact, phone number, and email address. You can use only a real-name verified registrant profile ID to register a domain name. If you have created a domain name registrant profile, you can call the <a href="~~QueryRegistrantProfiles~~">QueryRegistrantProfiles</a> operation to query the profile ID.</p>
      * <blockquote>
-     * <p>After you specify this parameter, you do not need to specify the <strong>RegistrantType</strong>, <strong>ZhRegistrantOrganization</strong>, <strong>ZhRegistrantName</strong>, <strong>ZhProvince</strong>, <strong>ZhCity</strong>, <strong>ZhAddress</strong>, <strong>RegistrantOrganization</strong>, <strong>RegistrantName</strong>, <strong>Province</strong>, <strong>City</strong>, <strong>Address</strong>, <strong>PostalCode</strong>, <strong>Country</strong>, <strong>TelArea</strong>, <strong>Telephone</strong>, <strong>TelExt</strong>, or <strong>Email</strong> parameter.</p>
+     * <p>If you specify this parameter, you do not need to specify the <strong>RegistrantType</strong>, <strong>ZhRegistrantOrganization</strong>, <strong>ZhRegistrantName</strong>, <strong>ZhProvince</strong>, <strong>ZhCity</strong>, <strong>ZhAddress</strong>, <strong>RegistrantOrganization</strong>, <strong>RegistrantName</strong>, <strong>Province</strong>, <strong>City</strong>, <strong>Address</strong>, <strong>PostalCode</strong>, <strong>Country</strong>, <strong>TelArea</strong>, <strong>Telephone</strong>, <strong>TelExt</strong>, or <strong>Email</strong> parameters.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -252,7 +252,7 @@ public class SaveSingleTaskForCreatingOrderActivateRequest extends TeaModel {
      * <li><strong>2</strong>: Enterprise or organization.</li>
      * </ul>
      * <blockquote>
-     * <p>This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If you do not specify this parameter, the domain name registration fails.</p>
+     * <p>This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If this parameter is not specified, the domain name registration fails.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -280,9 +280,9 @@ public class SaveSingleTaskForCreatingOrderActivateRequest extends TeaModel {
     public Integer subscriptionDuration;
 
     /**
-     * <p>The country code for the phone number, such as <strong>86</strong> for China.</p>
+     * <p>The country code for the phone number. Example: <strong>86</strong> for China.</p>
      * <blockquote>
-     * <p>This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If you do not specify this parameter, the domain name registration fails.</p>
+     * <p>This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If this parameter is not specified, the domain name registration fails.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -294,7 +294,7 @@ public class SaveSingleTaskForCreatingOrderActivateRequest extends TeaModel {
     /**
      * <p>The extension number.</p>
      * <blockquote>
-     * <p>This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If you do not specify this parameter, the domain name registration fails.</p>
+     * <p>This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If this parameter is not specified, the domain name registration fails.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -306,7 +306,7 @@ public class SaveSingleTaskForCreatingOrderActivateRequest extends TeaModel {
     /**
      * <p>The phone number.</p>
      * <blockquote>
-     * <p>This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If you do not specify this parameter, the domain name registration fails.</p>
+     * <p>This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If this parameter is not specified, the domain name registration fails.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -357,7 +357,7 @@ public class SaveSingleTaskForCreatingOrderActivateRequest extends TeaModel {
     public Boolean usePromotion;
 
     /**
-     * <p>The IP address of the client. You can set this parameter to <strong>127.0.0.1</strong>.</p>
+     * <p>The IP address of the client. Example: <strong>127.0.0.1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>127.0.0.1</p>
@@ -366,9 +366,9 @@ public class SaveSingleTaskForCreatingOrderActivateRequest extends TeaModel {
     public String userClientIp;
 
     /**
-     * <p>The detailed address in Chinese.</p>
+     * <p>The detailed address (Chinese).</p>
      * <blockquote>
-     * <p>This parameter is applicable only to the China site. This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If you do not specify this parameter, the domain name registration fails.</p>
+     * <p>This parameter is applicable only to the China site. This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If this parameter is not specified, the domain name registration fails.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -378,9 +378,9 @@ public class SaveSingleTaskForCreatingOrderActivateRequest extends TeaModel {
     public String zhAddress;
 
     /**
-     * <p>The city name in Chinese.</p>
+     * <p>The city (Chinese).</p>
      * <blockquote>
-     * <p>This parameter is applicable only to the China site. This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If you do not specify this parameter, the domain name registration fails.</p>
+     * <p>This parameter is applicable only to the China site. This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If this parameter is not specified, the domain name registration fails.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -390,9 +390,9 @@ public class SaveSingleTaskForCreatingOrderActivateRequest extends TeaModel {
     public String zhCity;
 
     /**
-     * <p>The province name in Chinese.</p>
+     * <p>The province (Chinese).</p>
      * <blockquote>
-     * <p>This parameter is applicable only to the China site. This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If you do not specify this parameter, the domain name registration fails.</p>
+     * <p>This parameter is applicable only to the China site. This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If this parameter is not specified, the domain name registration fails.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -402,9 +402,9 @@ public class SaveSingleTaskForCreatingOrderActivateRequest extends TeaModel {
     public String zhProvince;
 
     /**
-     * <p>The name of the domain name contact in Chinese.</p>
+     * <p>The domain name contact (Chinese).</p>
      * <blockquote>
-     * <p>This parameter is applicable only to the China site. This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If you do not specify this parameter, the domain name registration fails.</p>
+     * <p>This parameter is applicable only to the China site. This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If this parameter is not specified, the domain name registration fails.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -414,9 +414,9 @@ public class SaveSingleTaskForCreatingOrderActivateRequest extends TeaModel {
     public String zhRegistrantName;
 
     /**
-     * <p>The name of the domain name registrant in Chinese.</p>
+     * <p>The name of the domain name registrant (Chinese).</p>
      * <blockquote>
-     * <p>This parameter is applicable only to the China site. This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If you do not specify this parameter, the domain name registration fails.</p>
+     * <p>This parameter is applicable only to the China site. This parameter is available and required only when the <strong>RegistrantProfileId</strong> parameter is not specified. If this parameter is not specified, the domain name registration fails.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

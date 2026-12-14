@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SaveBatchTaskForDomainNameProxyServiceRequest extends TeaModel {
     /**
-     * <p>List of domain names, separated by commas (,).</p>
+     * <p>The list of domain names. Separate multiple domain names with commas (,).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class SaveBatchTaskForDomainNameProxyServiceRequest extends TeaModel {
     public java.util.List<String> domainName;
 
     /**
-     * <p>Language for error messages returned by the API. Valid values:</p>
+     * <p>The language of the error message returned by the API operation. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese.</li>
      * <li><strong>en</strong>: English.</li>
@@ -29,6 +29,8 @@ public class SaveBatchTaskForDomainNameProxyServiceRequest extends TeaModel {
     public String lang;
 
     /**
+     * <p>The type of the privacy service instance.</p>
+     * 
      * <strong>example:</strong>
      * <p>cnnicRegistryService</p>
      */
@@ -36,10 +38,10 @@ public class SaveBatchTaskForDomainNameProxyServiceRequest extends TeaModel {
     public String serviceType;
 
     /**
-     * <p>Enabled or shutdown status. Valid values:</p>
+     * <p>Specifies whether to enable the service. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: Enabled.</li>
-     * <li><strong>false</strong>: Shutdown.</li>
+     * <li><strong>false</strong>: Disabled.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -50,7 +52,7 @@ public class SaveBatchTaskForDomainNameProxyServiceRequest extends TeaModel {
     public Boolean status;
 
     /**
-     * <p>User IP address.</p>
+     * <p>The IP address of the user.</p>
      * 
      * <strong>example:</strong>
      * <p>127.0.0.1</p>

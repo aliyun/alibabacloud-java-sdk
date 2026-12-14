@@ -14,7 +14,7 @@ public class DomainSpecialBizCancelResponseBody extends TeaModel {
     public Boolean allowRetry;
 
     /**
-     * <p>The name of the application for which the error code is returned.</p>
+     * <p>The name of the application that generates the error code.</p>
      * 
      * <strong>example:</strong>
      * <p>test-com</p>
@@ -24,28 +24,18 @@ public class DomainSpecialBizCancelResponseBody extends TeaModel {
 
     /**
      * <p>The dynamic error code.</p>
-     * 
-     * <strong>example:</strong>
-     * <ul>
-     * <li></li>
-     * </ul>
      */
     @NameInMap("DynamicCode")
     public String dynamicCode;
 
     /**
      * <p>The dynamic error message.</p>
-     * 
-     * <strong>example:</strong>
-     * <ul>
-     * <li></li>
-     * </ul>
      */
     @NameInMap("DynamicMessage")
     public String dynamicMessage;
 
     /**
-     * <p>The array of error parameters that are returned.</p>
+     * <p>The array of returned error parameters.</p>
      */
     @NameInMap("ErrorArgs")
     public java.util.List<?> errorArgs;
@@ -54,7 +44,7 @@ public class DomainSpecialBizCancelResponseBody extends TeaModel {
      * <p>The error code.</p>
      * 
      * <strong>example:</strong>
-     * <p>参数错误</p>
+     * <p>Invalid parameter</p>
      */
     @NameInMap("ErrorCode")
     public String errorCode;
@@ -69,7 +59,7 @@ public class DomainSpecialBizCancelResponseBody extends TeaModel {
     public String errorMsg;
 
     /**
-     * <p>The HTTP status code that is directly returned.</p>
+     * <p>The HTTP status code returned.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -78,18 +68,13 @@ public class DomainSpecialBizCancelResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The returned data.</p>
-     * 
-     * <strong>example:</strong>
-     * <ul>
-     * <li></li>
-     * </ul>
+     * <p>The returned object.</p>
      */
     @NameInMap("Module")
     public Object module;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The unique request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>096DCF79-A89A-5CED-B7DE-1B04761023B9</p>
@@ -98,7 +83,7 @@ public class DomainSpecialBizCancelResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request is successful. Valid values: true and false.</p>
+     * <p>Indicates whether the call is successful. Valid values: - true: The call is successful. - false: The call fails.</p>
      * 
      * <strong>example:</strong>
      * <p>True</p>
@@ -107,7 +92,7 @@ public class DomainSpecialBizCancelResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>Indicates whether to perform synchronous processing.</p>
+     * <p>Indicates whether the request is processed synchronously.</p>
      * 
      * <strong>example:</strong>
      * <p>True</p>

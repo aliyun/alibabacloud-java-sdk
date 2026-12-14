@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueryContactInfoResponseBody extends TeaModel {
     /**
-     * <p>Mailing address (English).</p>
+     * <p>The mailing address in English.</p>
      * 
      * <strong>example:</strong>
      * <p>xi hu qu *** jiedao *** xiaoqu *** zhuang 101</p>
@@ -14,7 +14,7 @@ public class QueryContactInfoResponseBody extends TeaModel {
     public String address;
 
     /**
-     * <p>City (English).</p>
+     * <p>The city in English.</p>
      * 
      * <strong>example:</strong>
      * <p>hang zhou shi</p>
@@ -23,7 +23,7 @@ public class QueryContactInfoResponseBody extends TeaModel {
     public String city;
 
     /**
-     * <p>Country code. For example, <strong>CN</strong> represents China and <strong>US</strong> represents the United States.</p>
+     * <p>The country code. For example, <strong>CN</strong> represents China, and <strong>US</strong> represents the United States.</p>
      * 
      * <strong>example:</strong>
      * <p>CN</p>
@@ -32,7 +32,7 @@ public class QueryContactInfoResponseBody extends TeaModel {
     public String country;
 
     /**
-     * <p>Domain registration date.</p>
+     * <p>The domain name registration date. The time format varies based on the site and the Lang parameter. For the China site, the format is yyyy-MM-dd HH:mm:ss in the default time zone of the service runtime. For the International site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd, yyyy HH:mm:ss (UTC).</p>
      * 
      * <strong>example:</strong>
      * <p>2019-03-20 11:37:29</p>
@@ -41,7 +41,7 @@ public class QueryContactInfoResponseBody extends TeaModel {
     public String createDate;
 
     /**
-     * <p>Mailbox.</p>
+     * <p>The email address.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="mailto:username@example.com">username@example.com</a></p>
@@ -50,7 +50,7 @@ public class QueryContactInfoResponseBody extends TeaModel {
     public String email;
 
     /**
-     * <p>Postal code.</p>
+     * <p>The postal code.</p>
      * 
      * <strong>example:</strong>
      * <p>310024</p>
@@ -59,7 +59,7 @@ public class QueryContactInfoResponseBody extends TeaModel {
     public String postalCode;
 
     /**
-     * <p>Province (English).</p>
+     * <p>The province in English.</p>
      * 
      * <strong>example:</strong>
      * <p>zhe jiang</p>
@@ -68,7 +68,7 @@ public class QueryContactInfoResponseBody extends TeaModel {
     public String province;
 
     /**
-     * <p>Contact name (English).</p>
+     * <p>The name of the contact in English.</p>
      * 
      * <strong>example:</strong>
      * <p>zhang san</p>
@@ -77,7 +77,7 @@ public class QueryContactInfoResponseBody extends TeaModel {
     public String registrantName;
 
     /**
-     * <p>Registrant name (English).</p>
+     * <p>The name of the domain name registrant in English.</p>
      * 
      * <strong>example:</strong>
      * <p>zhang san</p>
@@ -86,7 +86,7 @@ public class QueryContactInfoResponseBody extends TeaModel {
     public String registrantOrganization;
 
     /**
-     * <p>Unique request access token.</p>
+     * <p>The unique request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>C39ECA8A-BB5E-4F92-B013-6A032FA06B04</p>
@@ -95,7 +95,7 @@ public class QueryContactInfoResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The country code for the telephone number. For example, the country code for China is <strong>86</strong>.</p>
+     * <p>The country calling code. For example, the country calling code for China is <strong>86</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>86</p>
@@ -104,7 +104,7 @@ public class QueryContactInfoResponseBody extends TeaModel {
     public String telArea;
 
     /**
-     * <p>Telephone extension number.</p>
+     * <p>The extension number.</p>
      * 
      * <strong>example:</strong>
      * <p>1234</p>
@@ -113,7 +113,7 @@ public class QueryContactInfoResponseBody extends TeaModel {
     public String telExt;
 
     /**
-     * <p>Telephone number.</p>
+     * <p>The phone number.</p>
      * 
      * <strong>example:</strong>
      * <p>1820000****</p>
@@ -122,7 +122,7 @@ public class QueryContactInfoResponseBody extends TeaModel {
     public String telephone;
 
     /**
-     * <p>Mailing address (in Chinese).</p>
+     * <p>The mailing address in Chinese.</p>
      * 
      * <strong>example:</strong>
      * <p>西湖区<em><strong>街道</strong></em>小区***幢101</p>
@@ -131,7 +131,7 @@ public class QueryContactInfoResponseBody extends TeaModel {
     public String zhAddress;
 
     /**
-     * <p>City (Chinese).</p>
+     * <p>The city in Chinese.</p>
      * 
      * <strong>example:</strong>
      * <p>杭州市</p>
@@ -140,7 +140,7 @@ public class QueryContactInfoResponseBody extends TeaModel {
     public String zhCity;
 
     /**
-     * <p>Province (Chinese).</p>
+     * <p>The province in Chinese.</p>
      * 
      * <strong>example:</strong>
      * <p>浙江</p>
@@ -149,7 +149,7 @@ public class QueryContactInfoResponseBody extends TeaModel {
     public String zhProvince;
 
     /**
-     * <p>Contact name (Chinese).</p>
+     * <p>The name of the contact in Chinese.</p>
      * 
      * <strong>example:</strong>
      * <p>张三</p>
@@ -158,7 +158,7 @@ public class QueryContactInfoResponseBody extends TeaModel {
     public String zhRegistrantName;
 
     /**
-     * <p>Registrant name (Chinese).</p>
+     * <p>The name of the domain name registrant in Chinese.</p>
      * 
      * <strong>example:</strong>
      * <p>张三</p>

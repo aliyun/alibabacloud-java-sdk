@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CancelTaskResponseBody extends TeaModel {
     /**
-     * <p>Unique request access token.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>010E55C9-C64C-4C85-9BB2-7C225ADA6C86</p>

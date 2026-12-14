@@ -14,7 +14,7 @@ public class SubmitDomainSpecialBizCredentialsResponseBody extends TeaModel {
     public Boolean allowRetry;
 
     /**
-     * <p>The name of the application for which the error code is returned.</p>
+     * <p>The name of the application that generated the error code.</p>
      * 
      * <strong>example:</strong>
      * <p>test-com</p>
@@ -26,9 +26,7 @@ public class SubmitDomainSpecialBizCredentialsResponseBody extends TeaModel {
      * <p>The dynamic error code.</p>
      * 
      * <strong>example:</strong>
-     * <ul>
-     * <li></li>
-     * </ul>
+     * <p>PARAMETER.ILLEGALL</p>
      */
     @NameInMap("DynamicCode")
     public String dynamicCode;
@@ -37,15 +35,13 @@ public class SubmitDomainSpecialBizCredentialsResponseBody extends TeaModel {
      * <p>The dynamic error message.</p>
      * 
      * <strong>example:</strong>
-     * <ul>
-     * <li></li>
-     * </ul>
+     * <p>Parameter[%s] is required.</p>
      */
     @NameInMap("DynamicMessage")
     public String dynamicMessage;
 
     /**
-     * <p>The array of error parameters that are returned.</p>
+     * <p>The array of returned error parameters.</p>
      */
     @NameInMap("ErrorArgs")
     public java.util.List<?> errorArgs;
@@ -54,7 +50,7 @@ public class SubmitDomainSpecialBizCredentialsResponseBody extends TeaModel {
      * <p>The error code.</p>
      * 
      * <strong>example:</strong>
-     * <p>参数错误</p>
+     * <p>Parameter error</p>
      */
     @NameInMap("ErrorCode")
     public String errorCode;
@@ -69,7 +65,7 @@ public class SubmitDomainSpecialBizCredentialsResponseBody extends TeaModel {
     public String errorMsg;
 
     /**
-     * <p>The HTTP status code that is directly returned.</p>
+     * <p>The HTTP status code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -78,18 +74,13 @@ public class SubmitDomainSpecialBizCredentialsResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The returned data.</p>
-     * 
-     * <strong>example:</strong>
-     * <ul>
-     * <li></li>
-     * </ul>
+     * <p>The returned object.</p>
      */
     @NameInMap("Module")
     public Object module;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The unique request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>A83E1D74-E46B-505C-947A-8C6B7E41C011</p>
@@ -98,10 +89,10 @@ public class SubmitDomainSpecialBizCredentialsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request is successful. Valid values:</p>
+     * <p>Indicates whether the call was successful. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong></li>
-     * <li><strong>false</strong></li>
+     * <li><strong>true</strong>: The call was successful.</li>
+     * <li><strong>false</strong>: The call failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -111,7 +102,7 @@ public class SubmitDomainSpecialBizCredentialsResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>Indicates whether to perform synchronous processing.</p>
+     * <p>Indicates whether the request is processed synchronously.</p>
      * 
      * <strong>example:</strong>
      * <p>True</p>

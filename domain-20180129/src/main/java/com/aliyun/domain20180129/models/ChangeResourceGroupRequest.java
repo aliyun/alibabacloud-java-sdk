@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ChangeResourceGroupRequest extends TeaModel {
     /**
-     * <p>The language in which error messages are returned by the API. Valid values:</p>
+     * <p>The language of the error message returned by the API operation. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese.</li>
      * <li><strong>en</strong>: English.</li>
@@ -19,8 +19,8 @@ public class ChangeResourceGroupRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The ID of the resource group to which you want to shift the domain name.</p>
-     * <p>You can view the resource group ID in the <a href="https://resourcemanager.console.aliyun.com/resource-groups">Resource Management Console</a>.</p>
+     * <p>The ID of the destination resource group.</p>
+     * <p>You can view the resource group ID in the <a href="https://resourcemanager.console.aliyun.com/resource-groups">Resource Management console</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -30,7 +30,7 @@ public class ChangeResourceGroupRequest extends TeaModel {
     public String newResourceGroupId;
 
     /**
-     * <p>The resource ID of the domain name.</p>
+     * <p>The ID of the domain name resource.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -40,7 +40,7 @@ public class ChangeResourceGroupRequest extends TeaModel {
     public String resourceId;
 
     /**
-     * <p>The resource type of the domain name. This parameter is fixed to “Domain” and does not need to be specified.</p>
+     * <p>The type of the domain name resource. Set the value to Domain. You do not need to specify this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>Domain</p>
@@ -49,7 +49,7 @@ public class ChangeResourceGroupRequest extends TeaModel {
     public String resourceType;
 
     /**
-     * <p>The IP address of the user client.</p>
+     * <p>The IP address of the client.</p>
      * 
      * <strong>example:</strong>
      * <p>127.0.0.1</p>

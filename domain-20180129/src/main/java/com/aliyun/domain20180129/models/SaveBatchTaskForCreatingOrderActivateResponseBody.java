@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SaveBatchTaskForCreatingOrderActivateResponseBody extends TeaModel {
     /**
-     * <p>The request ID.</p>
+     * <p>The unique request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>F51977F9-2B40-462B-BCCD-CF5BB1E9DB56</p>

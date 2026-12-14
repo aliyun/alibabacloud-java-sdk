@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueryTaskInfoHistoryRequest extends TeaModel {
     /**
-     * <p>Start time of the creation date range for the query, expressed as the number of milliseconds since 00:00 UTC on January 1, 1970. Currently supports queries by day only.</p>
+     * <p>The start time of the creation date range to query. The time is calculated as the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.</p>
      * 
      * <strong>example:</strong>
      * <p>1522080000000</p>
@@ -14,7 +14,7 @@ public class QueryTaskInfoHistoryRequest extends TeaModel {
     public Long beginCreateTime;
 
     /**
-     * <p>Cursor for creation date (technical parameter).</p>
+     * <p>The cursor for the creation date. This is a technical parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>1522080000000</p>
@@ -23,7 +23,7 @@ public class QueryTaskInfoHistoryRequest extends TeaModel {
     public Long createTimeCursor;
 
     /**
-     * <p>End time of the creation date range for the query, expressed as the number of milliseconds since 00:00 UTC on January 1, 1970. Currently supports queries by day only.</p>
+     * <p>The end time of the creation date range to query. The time is calculated as the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.</p>
      * 
      * <strong>example:</strong>
      * <p>1522080000000</p>
@@ -32,12 +32,12 @@ public class QueryTaskInfoHistoryRequest extends TeaModel {
     public Long endCreateTime;
 
     /**
-     * <p>Language for API error messages. Valid values:  </p>
+     * <p>The language of the error message returned by the API. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese  </li>
-     * <li><strong>en</strong>: English</li>
+     * <li><strong>zh</strong>: Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
      * </ul>
-     * <p>Default value is <strong>en</strong>.</p>
+     * <p>Default value: <strong>en</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>en</p>
@@ -46,7 +46,7 @@ public class QueryTaskInfoHistoryRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>Page size.</p>
+     * <p>The number of entries per page.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -56,7 +56,7 @@ public class QueryTaskInfoHistoryRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>Job cursor; pass in the job number from the corresponding page cursor during pagination (technical parameter).</p>
+     * <p>The task cursor. When you navigate to the next page, pass the task number from the cursor of the corresponding page. This is a technical parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>aa634d3f-927e-4d17-9d2c-test</p>
@@ -65,7 +65,7 @@ public class QueryTaskInfoHistoryRequest extends TeaModel {
     public String taskNoCursor;
 
     /**
-     * <p>User IP address, which can be set to <strong>127.0.0.1</strong>.</p>
+     * <p>The IP address of the user. You can set this parameter to <strong>127.0.0.1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>127.0.0.1</p>

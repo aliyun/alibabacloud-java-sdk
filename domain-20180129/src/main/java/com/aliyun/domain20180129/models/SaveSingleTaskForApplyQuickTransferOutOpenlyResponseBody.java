@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SaveSingleTaskForApplyQuickTransferOutOpenlyResponseBody extends TeaModel {
     /**
-     * <p>The unique request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>D200000-C0B9-4CD3-B92A-9B44A000000</p>

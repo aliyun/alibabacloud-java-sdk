@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueryServerLockResponseBody extends TeaModel {
     /**
-     * <p>Domain instance ID.</p>
+     * <p>The domain name instance ID.</p>
      * 
      * <strong>example:</strong>
      * <p>S20190N1DAI4****</p>
@@ -23,7 +23,7 @@ public class QueryServerLockResponseBody extends TeaModel {
     public String domainName;
 
     /**
-     * <p>Expiration Time.</p>
+     * <p>The expiration time. The time format varies based on the site and the Lang parameter. For the Chinese site, the format is yyyy-MM-dd HH:mm:ss and the default time zone of the JVM runtime is used. For the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).</p>
      * 
      * <strong>example:</strong>
      * <p>2030-07-10 17:37:36</p>
@@ -32,7 +32,7 @@ public class QueryServerLockResponseBody extends TeaModel {
     public String expireDate;
 
     /**
-     * <p>Creation Time.</p>
+     * <p>The creation time.</p>
      * 
      * <strong>example:</strong>
      * <p>2021-07-10 17:37:36</p>
@@ -41,7 +41,7 @@ public class QueryServerLockResponseBody extends TeaModel {
     public String gmtCreate;
 
     /**
-     * <p>Updated At.</p>
+     * <p>The last modification time.</p>
      * 
      * <strong>example:</strong>
      * <p>2021-07-10 17:37:36</p>
@@ -50,7 +50,7 @@ public class QueryServerLockResponseBody extends TeaModel {
     public String gmtModified;
 
     /**
-     * <p>Registry lock instance ID.</p>
+     * <p>The registry lock instance ID.</p>
      * 
      * <strong>example:</strong>
      * <p>S2021591IQ28****</p>
@@ -59,7 +59,7 @@ public class QueryServerLockResponseBody extends TeaModel {
     public String lockInstanceId;
 
     /**
-     * <p>Lock product ID.</p>
+     * <p>The ID of the lock product.</p>
      * 
      * <strong>example:</strong>
      * <p>1807**</p>
@@ -68,7 +68,7 @@ public class QueryServerLockResponseBody extends TeaModel {
     public String lockProductId;
 
     /**
-     * <p>Request ID.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>9DFCF6F8-243C-****-8035-4B12FEFD7D48</p>
@@ -77,11 +77,11 @@ public class QueryServerLockResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Registry lock status. Valid values:</p>
+     * <p>The status of the registry lock. Valid values:</p>
      * <ul>
-     * <li>1: Disabled</li>
+     * <li>1: Not enabled</li>
      * <li>2: Enabled</li>
-     * <li>3: Shutdown</li>
+     * <li>3: Disabled</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -91,7 +91,7 @@ public class QueryServerLockResponseBody extends TeaModel {
     public Integer serverLockStatus;
 
     /**
-     * <p>The time when the lock takes effect.</p>
+     * <p>The time when the lock takes effect. The time format varies based on the site and the Lang parameter. For the Chinese site, the format is yyyy-MM-dd HH:mm:ss and the default time zone of the JVM runtime is used. For the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).</p>
      * 
      * <strong>example:</strong>
      * <p>2021-07-10 17:37:36</p>
@@ -100,7 +100,7 @@ public class QueryServerLockResponseBody extends TeaModel {
     public String startDate;
 
     /**
-     * <p>User UID.</p>
+     * <p>The user ID.</p>
      * 
      * <strong>example:</strong>
      * <p>121000000****</p>

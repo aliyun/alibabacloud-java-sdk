@@ -20,7 +20,7 @@ public class SaveBatchTaskForApplyQuickTransferOutOpenlyRequest extends TeaModel
     public String lang;
 
     /**
-     * <p>The IP address of the user\&quot;s client.</p>
+     * <p>The IP address of the user&quot;s client.</p>
      * 
      * <strong>example:</strong>
      * <p>127.0.0.1</p>

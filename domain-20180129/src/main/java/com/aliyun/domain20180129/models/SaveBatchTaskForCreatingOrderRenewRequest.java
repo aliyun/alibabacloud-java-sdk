@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SaveBatchTaskForCreatingOrderRenewRequest extends TeaModel {
     /**
-     * <p>The coupon ID.</p>
+     * <p>The voucher ID.</p>
      * 
      * <strong>example:</strong>
      * <p>12312412</p>
@@ -14,12 +14,10 @@ public class SaveBatchTaskForCreatingOrderRenewRequest extends TeaModel {
     public String couponNo;
 
     /**
-     * <p>The language of the error messages. Valid values:</p>
+     * <p>The language of the error message returned by the API operation. Valid values:</p>
      * <ul>
-     * <li><p><strong>zh</strong>: Chinese.</p>
-     * </li>
-     * <li><p><strong>en</strong>: English.</p>
-     * </li>
+     * <li><strong>zh</strong>: Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
      * </ul>
      * <p>Default value: <strong>en</strong>.</p>
      * 
@@ -30,14 +28,14 @@ public class SaveBatchTaskForCreatingOrderRenewRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The parameters for each domain name to be renewed.</p>
+     * <p>The list of parameters for domain name renewal.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("OrderRenewParam")
     public java.util.List<SaveBatchTaskForCreatingOrderRenewRequestOrderRenewParam> orderRenewParam;
 
     /**
-     * <p>The promotion ID.</p>
+     * <p>The coupon ID.</p>
      * 
      * <strong>example:</strong>
      * <p>123123123</p>
@@ -46,12 +44,10 @@ public class SaveBatchTaskForCreatingOrderRenewRequest extends TeaModel {
     public String promotionNo;
 
     /**
-     * <p>Specifies whether to use a coupon. Valid values:</p>
+     * <p>Specifies whether to use a voucher. Valid values:</p>
      * <ul>
-     * <li><p><strong>false</strong>: Do not use a coupon.</p>
-     * </li>
-     * <li><p><strong>true</strong>: Use a coupon.</p>
-     * </li>
+     * <li><strong>false</strong>: No.</li>
+     * <li><strong>true</strong>: Yes.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -61,12 +57,10 @@ public class SaveBatchTaskForCreatingOrderRenewRequest extends TeaModel {
     public Boolean useCoupon;
 
     /**
-     * <p>Specifies whether to use a promotion. Valid values:</p>
+     * <p>Specifies whether to use a coupon. Valid values:</p>
      * <ul>
-     * <li><p><strong>false</strong>: Do not use a promotion.</p>
-     * </li>
-     * <li><p><strong>true</strong>: Use a promotion.</p>
-     * </li>
+     * <li><strong>false</strong>: No.</li>
+     * <li><strong>true</strong>: Yes.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -76,7 +70,7 @@ public class SaveBatchTaskForCreatingOrderRenewRequest extends TeaModel {
     public Boolean usePromotion;
 
     /**
-     * <p>The user\&quot;s IP address. You can set this parameter to <strong>127.0.0.1</strong>.</p>
+     * <p>The IP address of the user. You can set this parameter to <strong>127.0.0.1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>127.0.0.1</p>
@@ -147,7 +141,7 @@ public class SaveBatchTaskForCreatingOrderRenewRequest extends TeaModel {
 
     public static class SaveBatchTaskForCreatingOrderRenewRequestOrderRenewParam extends TeaModel {
         /**
-         * <p>The current expiration date of the domain name, expressed in milliseconds since 00:00:00 UTC on January 1, 1970.</p>
+         * <p>The current expiration date of the domain name. The value is the number of milliseconds between 00:00:00 on January 1, 1970 (UTC) and the current expiration date of the domain name.</p>
          * 
          * <strong>example:</strong>
          * <p>1522080000000</p>
@@ -156,7 +150,7 @@ public class SaveBatchTaskForCreatingOrderRenewRequest extends TeaModel {
         public Long currentExpirationDate;
 
         /**
-         * <p>The domain name that you want to renew. You can obtain a list of your domain names by calling the <a href="https://help.aliyun.com/document_detail/67712.html">QueryDomainList</a> operation.</p>
+         * <p>The domain name. If multiple domain names are involved, specify a list of domain names. You can call the <a href="https://help.aliyun.com/document_detail/67712.html">QueryDomainList</a> operation to obtain the domain name list.</p>
          * 
          * <strong>example:</strong>
          * <p>Aliyun.com</p>
@@ -165,13 +159,13 @@ public class SaveBatchTaskForCreatingOrderRenewRequest extends TeaModel {
         public String domainName;
 
         /**
-         * <p>Specifies whether to allow the renewal of premium domain names. Default value: false.</p>
+         * <p>Specifies whether to allow the renewal of premium domain names.</p>
          */
         @NameInMap("PermitPremiumRenew")
         public Boolean permitPremiumRenew;
 
         /**
-         * <p>The renewal duration, in years. Default value: <strong>1</strong>. Valid values: <strong>1</strong> to <strong>10</strong>.</p>
+         * <p>The renewal period in years. Default value: <strong>1</strong>. Valid values: <strong>1</strong> to <strong>10</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

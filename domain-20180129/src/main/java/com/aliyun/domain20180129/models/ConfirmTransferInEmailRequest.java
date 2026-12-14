@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ConfirmTransferInEmailRequest extends TeaModel {
     /**
-     * <p>Domain name list</p>
+     * <p>The list of domain names.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class ConfirmTransferInEmailRequest extends TeaModel {
     public java.util.List<String> domainName;
 
     /**
-     * <p>Mailbox</p>
+     * <p>The email address.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,12 @@ public class ConfirmTransferInEmailRequest extends TeaModel {
     public String email;
 
     /**
-     * <p>Language of the error message returned by the API. Valid enumeration values: zh (Chinese); en (English). Default value is en.</p>
+     * <p>The language of the error message returned by the API. Valid values:</p>
+     * <ul>
+     * <li>zh: Chinese.</li>
+     * <li>en: English.
+     * Default value: en.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>en</p>
@@ -34,7 +39,7 @@ public class ConfirmTransferInEmailRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>User IP</p>
+     * <p>The IP address of the user.</p>
      * 
      * <strong>example:</strong>
      * <p>127.0.0.1</p>

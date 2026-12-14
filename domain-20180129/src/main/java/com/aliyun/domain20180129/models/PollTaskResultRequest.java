@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class PollTaskResultRequest extends TeaModel {
     /**
-     * <p>Domain name.</p>
+     * <p>The domain name.</p>
      * 
      * <strong>example:</strong>
      * <p>example.com</p>
@@ -14,8 +14,8 @@ public class PollTaskResultRequest extends TeaModel {
     public String domainName;
 
     /**
-     * <p>Domain instance ID.</p>
-     * <p>The system automatically generates this after the information template is created successfully. You can invoke the <a href="https://help.aliyun.com/document_detail/67701.html">QueryRegistrantProfiles</a> API to query the information template ID.</p>
+     * <p>The ID of the domain name instance.</p>
+     * <p>After a registrant profile is created, the system automatically generates the ID. You can call the <a href="https://help.aliyun.com/document_detail/67701.html">QueryRegistrantProfiles</a> operation to query the registrant profile ID.</p>
      * 
      * <strong>example:</strong>
      * <p>S20181T0WLI85212</p>
@@ -24,12 +24,12 @@ public class PollTaskResultRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>Language of error messages returned by the API. Valid values:</p>
+     * <p>The language of the error message returned by the API operation. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese.</li>
      * <li><strong>en</strong>: English.</li>
      * </ul>
-     * <p>Default value is <strong>en</strong>.</p>
+     * <p>Default value: <strong>en</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>en</p>
@@ -38,7 +38,7 @@ public class PollTaskResultRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>Page number.</p>
+     * <p>The page number.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -48,7 +48,7 @@ public class PollTaskResultRequest extends TeaModel {
     public Integer pageNum;
 
     /**
-     * <p>Page size. Maximum value is <strong>1000</strong>.</p>
+     * <p>The number of entries per page. Maximum value: <strong>1000</strong>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -58,7 +58,7 @@ public class PollTaskResultRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>Job number.</p>
+     * <p>The task ID.</p>
      * 
      * <strong>example:</strong>
      * <p>75addb07-28a3-450e-b5ec-test</p>
@@ -67,10 +67,10 @@ public class PollTaskResultRequest extends TeaModel {
     public String taskNo;
 
     /**
-     * <p>Task result status. Valid values:</p>
+     * <p>The task result type. Valid values:</p>
      * <ul>
-     * <li><strong>2</strong>: Succeeded.</li>
-     * <li><strong>3</strong>: Failed.</li>
+     * <li><strong>2</strong>: Success.</li>
+     * <li><strong>3</strong>: Failure.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -80,7 +80,7 @@ public class PollTaskResultRequest extends TeaModel {
     public Integer taskResultStatus;
 
     /**
-     * <p>User IP address. It can be set to <strong>127.0.0.1</strong>.</p>
+     * <p>The IP address of the user. You can set this parameter to <strong>127.0.0.1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>127.0.0.1</p>

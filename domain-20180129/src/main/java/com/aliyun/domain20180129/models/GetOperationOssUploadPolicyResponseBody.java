@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetOperationOssUploadPolicyResponseBody extends TeaModel {
     /**
-     * <p>Access ID.</p>
+     * <p>The AccessKey ID.</p>
      * 
      * <strong>example:</strong>
      * <p>hObpgEXoca42****</p>
@@ -14,7 +14,7 @@ public class GetOperationOssUploadPolicyResponseBody extends TeaModel {
     public String accessid;
 
     /**
-     * <p>Encrypted policy.</p>
+     * <p>The encoded policy.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJleHBpcmF0aW9uIjoiMjAaMC0wNy0wMlQxKToyMDoxMS44ODRaIiwiY29uZGl0aW9ucyI6W1siY29udGVudC1sZW5ndGgtcmFuZ2UiLDAsNTI0Mjg4MDBdLFsic3RhcnRzLXdpdGgiLCIka2V5IiwiMTIxOTU0MTE2MTIxMzA1Ny9PRkZMSU5FX1RSQU5TRkVSLzE1OTM2ODg1MTE4ODMi****</p>
@@ -23,7 +23,7 @@ public class GetOperationOssUploadPolicyResponseBody extends TeaModel {
     public String encodedPolicy;
 
     /**
-     * <p>Expiration time.</p>
+     * <p>The expiration time. The value is a UNIX timestamp in milliseconds.</p>
      * 
      * <strong>example:</strong>
      * <p>1593688811881</p>
@@ -32,7 +32,7 @@ public class GetOperationOssUploadPolicyResponseBody extends TeaModel {
     public String expireTime;
 
     /**
-     * <p>File directory.</p>
+     * <p>The file path.</p>
      * 
      * <strong>example:</strong>
      * <p>1219541161213157/OFFLINE_TRANSFER/159368851****</p>
@@ -41,7 +41,7 @@ public class GetOperationOssUploadPolicyResponseBody extends TeaModel {
     public String fileDir;
 
     /**
-     * <p>OSS Endpoint。</p>
+     * <p>The OSS endpoint.</p>
      * 
      * <strong>example:</strong>
      * <p>//<em><strong>-basic-cert.oss-cn-</strong></em>.aliyuncs.com/</p>
@@ -50,7 +50,7 @@ public class GetOperationOssUploadPolicyResponseBody extends TeaModel {
     public String host;
 
     /**
-     * <p>Request ID.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>9DFCF6F8-243C-40EC-8035-4B12FEFD7D011</p>
@@ -59,7 +59,7 @@ public class GetOperationOssUploadPolicyResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Signature data.</p>
+     * <p>The signature.</p>
      * 
      * <strong>example:</strong>
      * <p>pNVECGkyL0tl4bKXekV5ErZ****</p>

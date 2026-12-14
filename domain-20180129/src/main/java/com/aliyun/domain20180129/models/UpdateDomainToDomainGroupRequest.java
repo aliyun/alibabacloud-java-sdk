@@ -5,12 +5,10 @@ import com.aliyun.tea.*;
 
 public class UpdateDomainToDomainGroupRequest extends TeaModel {
     /**
-     * <p>The data source for the domain names. Valid values:</p>
+     * <p>The source of the domain names. Valid values:</p>
      * <ul>
-     * <li><p><strong>1</strong>: custom input.</p>
-     * </li>
-     * <li><p><strong>2</strong>: file upload.</p>
-     * </li>
+     * <li><strong>1</strong>: Custom input.</li>
+     * <li><strong>2</strong>: File upload.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -21,7 +19,7 @@ public class UpdateDomainToDomainGroupRequest extends TeaModel {
     public Integer dataSource;
 
     /**
-     * <p>The ID of the domain name group. Call the <a href="https://help.aliyun.com/document_detail/69362.html">QueryDomainGroupList</a> API to get this ID.</p>
+     * <p>The ID of the domain name group. You can call the <a href="https://help.aliyun.com/document_detail/69362.html">QueryDomainGroupList</a> operation to query the ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -31,7 +29,7 @@ public class UpdateDomainToDomainGroupRequest extends TeaModel {
     public Long domainGroupId;
 
     /**
-     * <p>An array of domain names. This parameter is required when DataSource is set to 1 (custom input).</p>
+     * <p>The custom domain names. This parameter is required when the domain name source is custom input.</p>
      * 
      * <strong>example:</strong>
      * <p>example.com</p>
@@ -40,7 +38,7 @@ public class UpdateDomainToDomainGroupRequest extends TeaModel {
     public java.util.List<String> domainName;
 
     /**
-     * <p>The Base64-encoded content of a file. This parameter is required if you set DataSource to 2. The file must be in <strong>.xls</strong> or <strong>.xlsx</strong> format, contain one domain name per line, and not exceed 2 MB.</p>
+     * <p>The <strong>xls</strong> or <strong>xlsx</strong> file with Base64 encoding. This parameter is required when the domain name source is a file. The file must contain one domain name per line. The maximum size of a single uploaded file is <strong>2 MB</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>dGVzdA==</p>
@@ -49,12 +47,10 @@ public class UpdateDomainToDomainGroupRequest extends TeaModel {
     public String fileToUpload;
 
     /**
-     * <p>The language of API error messages. Valid values:</p>
+     * <p>The language of the error message returned by the API operation. Valid values:</p>
      * <ul>
-     * <li><p><strong>zh</strong>: Chinese</p>
-     * </li>
-     * <li><p><strong>en</strong>: English</p>
-     * </li>
+     * <li><strong>zh</strong>: Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
      * </ul>
      * <p>Default value: <strong>en</strong>.</p>
      * 
@@ -65,12 +61,10 @@ public class UpdateDomainToDomainGroupRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>Specifies whether to replace the existing domain names in the group. Valid values:</p>
+     * <p>Specifies whether to replace the domain names in the current group. Valid values:</p>
      * <ul>
-     * <li><p><strong>false</strong>: Adds the new domain names to the group.</p>
-     * </li>
-     * <li><p><strong>true</strong>: Replaces all existing domain names in the group with the new ones.</p>
-     * </li>
+     * <li><strong>false</strong>: Adds domain names to the group.</li>
+     * <li><strong>true</strong>: Replaces the existing domain names in the group.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -81,7 +75,7 @@ public class UpdateDomainToDomainGroupRequest extends TeaModel {
     public Boolean replace;
 
     /**
-     * <p>The user IP address. You can set this parameter to <strong>127.0.0.1</strong>.</p>
+     * <p>The IP address of the user. You can set this parameter to <strong>127.0.0.1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>127.0.0.1</p>

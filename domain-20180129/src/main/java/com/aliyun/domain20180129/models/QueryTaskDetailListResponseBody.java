@@ -44,7 +44,7 @@ public class QueryTaskDetailListResponseBody extends TeaModel {
     public Boolean prePage;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The unique request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>6A2320E4-D870-49C9-A6DC-test</p>

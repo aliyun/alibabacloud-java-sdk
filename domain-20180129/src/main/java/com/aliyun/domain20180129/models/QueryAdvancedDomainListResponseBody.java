@@ -44,7 +44,7 @@ public class QueryAdvancedDomainListResponseBody extends TeaModel {
     public Boolean prePage;
 
     /**
-     * <p>Unique request access token.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>D200000-C0B9-4CD3-B92A-9B44A000000</p>

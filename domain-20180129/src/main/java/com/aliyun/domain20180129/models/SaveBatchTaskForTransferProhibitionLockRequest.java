@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SaveBatchTaskForTransferProhibitionLockRequest extends TeaModel {
     /**
-     * <p>The domain names for which you want to enable or disable the transfer prohibition lock.</p>
+     * <p>The list of domain names.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,12 +15,10 @@ public class SaveBatchTaskForTransferProhibitionLockRequest extends TeaModel {
     public java.util.List<String> domainName;
 
     /**
-     * <p>The language of the error message that is returned if the request fails. Valid values:</p>
+     * <p>The language of the error message returned by the API operation. Valid values:</p>
      * <ul>
-     * <li><p><strong>zh</strong>: Chinese</p>
-     * </li>
-     * <li><p><strong>en</strong>: English</p>
-     * </li>
+     * <li><strong>zh</strong>: Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
      * </ul>
      * <p>Default value: <strong>en</strong>.</p>
      * 
@@ -31,12 +29,10 @@ public class SaveBatchTaskForTransferProhibitionLockRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>Specifies whether to enable or disable the transfer prohibition lock. Valid values:</p>
+     * <p>Specifies whether to enable the transfer prohibition lock. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: Enable the transfer prohibition lock.</p>
-     * </li>
-     * <li><p><strong>false</strong>: Disable the transfer prohibition lock.</p>
-     * </li>
+     * <li><strong>true</strong>: Enabled.</li>
+     * <li><strong>false</strong>: Disabled.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -47,7 +43,7 @@ public class SaveBatchTaskForTransferProhibitionLockRequest extends TeaModel {
     public Boolean status;
 
     /**
-     * <p>The client IP address.</p>
+     * <p>The IP address of the user.</p>
      * 
      * <strong>example:</strong>
      * <p>127.0.0.1</p>

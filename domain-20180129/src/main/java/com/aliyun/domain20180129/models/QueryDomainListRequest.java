@@ -4,24 +4,37 @@ package com.aliyun.domain20180129.models;
 import com.aliyun.tea.*;
 
 public class QueryDomainListRequest extends TeaModel {
+    /**
+     * <p>The auto-renewal status. Valid values:</p>
+     * <ul>
+     * <li>true: enabled</li>
+     * <li>false: disabled</li>
+     * </ul>
+     */
     @NameInMap("AutoRenewEnabled")
     public Boolean autoRenewEnabled;
 
     /**
-     * <p>The name of the domain owner.</p>
+     * <p>The name of the domain name registrant.</p>
      * 
      * <strong>example:</strong>
-     * <p>广州金烨再生资源回收有限公司</p>
+     * <p>Guangzhou Jinye Renewable Resources Recycling Co., Ltd</p>
      */
     @NameInMap("Ccompany")
     public String ccompany;
 
+    /**
+     * <p>Filters domain names by DNS server name.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>dns1.hichina.com</p>
+     */
     @NameInMap("Dns")
     public String dns;
 
     /**
-     * <p>&lt;props=&quot;china&quot;&gt;The ID of the domain group. You can obtain this ID by calling the <a href="https://help.aliyun.com/document_detail/69362.html">QueryDomainGroupList</a> operation.
-     * &lt;props=&quot;intl&quot;&gt;The ID of the domain group.</p>
+     * <p>&lt;props=&quot;china&quot;&gt;The ID of the domain name group. You can call the <a href="https://help.aliyun.com/document_detail/69362.html">QueryDomainGroupList</a> operation to query the ID.
+     * &lt;props=&quot;intl&quot;&gt;The ID of the domain name group.</p>
      * 
      * <strong>example:</strong>
      * <p>123456</p>
@@ -30,7 +43,7 @@ public class QueryDomainListRequest extends TeaModel {
     public String domainGroupId;
 
     /**
-     * <p>The domain name to query.</p>
+     * <p>The domain name. You can search for the domain name in the domain name list.</p>
      * 
      * <strong>example:</strong>
      * <p>test.com</p>
@@ -39,7 +52,7 @@ public class QueryDomainListRequest extends TeaModel {
     public String domainName;
 
     /**
-     * <p>The end of the expiration date range. The value is a Unix timestamp in milliseconds. Currently, only queries by day are supported.</p>
+     * <p>The end time for querying the expiration date of domain names. The time is calculated as the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.</p>
      * 
      * <strong>example:</strong>
      * <p>1522080000000</p>
@@ -48,7 +61,7 @@ public class QueryDomainListRequest extends TeaModel {
     public Long endExpirationDate;
 
     /**
-     * <p>The end of the registration date range. The value is a Unix timestamp in milliseconds. Currently, only queries by day are supported.</p>
+     * <p>The end time for querying the registration date of domain names. The time is calculated as the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.</p>
      * 
      * <strong>example:</strong>
      * <p>1522080000000</p>
@@ -57,14 +70,12 @@ public class QueryDomainListRequest extends TeaModel {
     public Long endRegistrationDate;
 
     /**
-     * <p>The language for API error messages. Valid values:</p>
+     * <p>The language of the error message returned by the API operation. Valid values:</p>
      * <ul>
-     * <li><p><strong>zh</strong>: Chinese.</p>
-     * </li>
-     * <li><p><strong>en</strong>: English.</p>
-     * </li>
+     * <li><strong>zh</strong>: Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
      * </ul>
-     * <p>The default value is <strong>en</strong>.</p>
+     * <p>Default value: <strong>en</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>en</p>
@@ -73,16 +84,14 @@ public class QueryDomainListRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>The sort order for the results. Valid values:</p>
+     * <p>The sort order of the business content, such as the registration time and expiration time. Valid values:</p>
      * <ul>
-     * <li><p><strong>ASC</strong>: Ascending.</p>
-     * </li>
-     * <li><p><strong>DESC</strong>: Descending.</p>
+     * <li><strong>ASC</strong>: ascending order</li>
+     * <li><strong>DESC</strong>: descending order<blockquote>
+     * <p>If you do not specify this parameter, the default value is <strong>DESC</strong>.</p>
+     * </blockquote>
      * </li>
      * </ul>
-     * <blockquote>
-     * <p>The default value is <strong>DESC</strong>.</p>
-     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>ASC</p>
@@ -91,15 +100,13 @@ public class QueryDomainListRequest extends TeaModel {
     public String orderByType;
 
     /**
-     * <p>The field to use for sorting. Valid values:</p>
+     * <p>The sort field. Valid values:</p>
      * <ul>
-     * <li><p><strong>RegistrationDate</strong>: Sorts by registration date.</p>
-     * </li>
-     * <li><p><strong>ExpirationDate</strong>: Sorts by expiration date.</p>
-     * </li>
+     * <li><strong>RegistrationDate</strong>: sorts by registration time</li>
+     * <li><strong>ExpirationDate</strong>: sorts by expiration time</li>
      * </ul>
      * <blockquote>
-     * <p>By default, the results are sorted by the time they were added to the system.</p>
+     * <p>If you do not specify this parameter, the default sort field is the creation time.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -109,7 +116,7 @@ public class QueryDomainListRequest extends TeaModel {
     public String orderKeyType;
 
     /**
-     * <p>The page number for the paginated results.</p>
+     * <p>The page number of the domain name list.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -119,7 +126,7 @@ public class QueryDomainListRequest extends TeaModel {
     public Integer pageNum;
 
     /**
-     * <p>The number of entries to return on each page.</p>
+     * <p>The number of entries per page in the domain name list.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -129,14 +136,11 @@ public class QueryDomainListRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The domain type. Valid values:</p>
+     * <p>The domain name type. Valid values:</p>
      * <ul>
-     * <li><p><strong>New gTLD</strong>: new generic top-level domain.</p>
-     * </li>
-     * <li><p><strong>gTLD</strong>: generic top-level domain.</p>
-     * </li>
-     * <li><p><strong>ccTLD</strong>: country-code top-level domain.</p>
-     * </li>
+     * <li><strong>New gTLD</strong>: new generic top-level domain</li>
+     * <li><strong>gTLD</strong>: generic top-level domain</li>
+     * <li><strong>ccTLD</strong>: country code top-level domain</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -146,12 +150,10 @@ public class QueryDomainListRequest extends TeaModel {
     public String productDomainType;
 
     /**
-     * <p>The type of list to return. Valid values:</p>
+     * <p>The type of the list query. Valid values:</p>
      * <ul>
-     * <li><p><strong>1</strong>: Domain names that require urgent renewal.</p>
-     * </li>
-     * <li><p><strong>2</strong>: Domain names that require urgent redemption.</p>
-     * </li>
+     * <li><strong>1</strong>: urgent renewal list</li>
+     * <li><strong>2</strong>: urgent redemption list</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -160,6 +162,12 @@ public class QueryDomainListRequest extends TeaModel {
     @NameInMap("QueryType")
     public String queryType;
 
+    /**
+     * <p>Filters domain names by domain name registrar.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>aliyun</p>
+     */
     @NameInMap("Registrar")
     public String registrar;
 
@@ -173,7 +181,7 @@ public class QueryDomainListRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The start of the expiration date range. The value is a Unix timestamp in milliseconds. Currently, only queries by day are supported.</p>
+     * <p>The start time for querying the expiration date of domain names. The time is calculated as the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.</p>
      * 
      * <strong>example:</strong>
      * <p>1522080000000</p>
@@ -182,7 +190,7 @@ public class QueryDomainListRequest extends TeaModel {
     public Long startExpirationDate;
 
     /**
-     * <p>The start of the registration date range. The value is a Unix timestamp in milliseconds. Currently, only queries by day are supported.</p>
+     * <p>The start time for querying the registration date of domain names. The time is calculated as the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.</p>
      * 
      * <strong>example:</strong>
      * <p>1522080000000</p>
@@ -191,13 +199,13 @@ public class QueryDomainListRequest extends TeaModel {
     public Long startRegistrationDate;
 
     /**
-     * <p>A list of tags.</p>
+     * <p>The list of tags.</p>
      */
     @NameInMap("Tag")
     public java.util.List<QueryDomainListRequestTag> tag;
 
     /**
-     * <p>The user\&quot;s client IP address. You can set this parameter to <strong>127.0.0.1</strong>.</p>
+     * <p>The IP address of the user. You can set this parameter to <strong>127.0.0.1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>127.0.0.1</p>
@@ -372,19 +380,19 @@ public class QueryDomainListRequest extends TeaModel {
 
     public static class QueryDomainListRequestTag extends TeaModel {
         /**
-         * <p>The key of the tag.</p>
+         * <p>The tag key.</p>
          * 
          * <strong>example:</strong>
-         * <p>备注</p>
+         * <p>Remark</p>
          */
         @NameInMap("Key")
         public String key;
 
         /**
-         * <p>The value of the tag.</p>
+         * <p>The tag value.</p>
          * 
          * <strong>example:</strong>
-         * <p>标签1</p>
+         * <p>Tag1</p>
          */
         @NameInMap("Value")
         public String value;

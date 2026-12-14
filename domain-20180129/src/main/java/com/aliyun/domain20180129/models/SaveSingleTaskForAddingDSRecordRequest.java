@@ -20,8 +20,8 @@ public class SaveSingleTaskForAddingDSRecordRequest extends TeaModel {
      * <li><strong>14</strong>: ECDSA Curve P-384 with SHA-384.</li>
      * <li><strong>15</strong>: Ed25519 and Ed448.</li>
      * <li><strong>252</strong>: Reserved for Indirect Keys.</li>
-     * <li><strong>253</strong>: private algorithm.</li>
-     * <li><strong>254</strong>: private algorithm OID.</li>
+     * <li><strong>253</strong>: Private algorithm.</li>
+     * <li><strong>254</strong>: Private algorithm OID.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

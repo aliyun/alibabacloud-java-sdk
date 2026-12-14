@@ -77,7 +77,7 @@ public class QueryArtExtensionResponseBody extends TeaModel {
     public String reference;
 
     /**
-     * <p>Unique request access token.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>814B2AF0-ED6F-4C13-B41C-8AC0B1023583</p>

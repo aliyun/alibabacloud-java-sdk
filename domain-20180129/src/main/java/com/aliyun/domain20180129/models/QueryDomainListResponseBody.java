@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueryDomainListResponseBody extends TeaModel {
     /**
-     * <p>The current page number.</p>
+     * <p>The current page number of the domain name list.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -17,7 +17,7 @@ public class QueryDomainListResponseBody extends TeaModel {
     public QueryDomainListResponseBodyData data;
 
     /**
-     * <p>Indicates whether a next page is available.</p>
+     * <p>Indicates whether a next page exists.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -26,7 +26,7 @@ public class QueryDomainListResponseBody extends TeaModel {
     public Boolean nextPage;
 
     /**
-     * <p>The number of domain names per page.</p>
+     * <p>The number of entries per page in the domain name list.</p>
      * 
      * <strong>example:</strong>
      * <p>5</p>
@@ -35,7 +35,7 @@ public class QueryDomainListResponseBody extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>Indicates whether a previous page is available.</p>
+     * <p>Indicates whether a previous page exists.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -62,7 +62,7 @@ public class QueryDomainListResponseBody extends TeaModel {
     public Integer totalItemNum;
 
     /**
-     * <p>The total number of pages.</p>
+     * <p>The total number of pages in the domain name list.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

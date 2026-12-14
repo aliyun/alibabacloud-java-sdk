@@ -15,7 +15,7 @@ public class SaveSingleTaskForApplyQuickTransferOutOpenlyRequest extends TeaMode
     public String domainName;
 
     /**
-     * <p>The language of the returned error message. Valid values: zh (Chinese) and en (English). The default is en.</p>
+     * <p>The language of the error message returned by the API operation. Valid values: zh: Chinese. en: English. Default value: en.</p>
      * 
      * <strong>example:</strong>
      * <p>en</p>
@@ -24,7 +24,7 @@ public class SaveSingleTaskForApplyQuickTransferOutOpenlyRequest extends TeaMode
     public String lang;
 
     /**
-     * <p>The user\&quot;s client IP.</p>
+     * <p>The IP address of the user request.</p>
      * 
      * <strong>example:</strong>
      * <p>127.0.0.1</p>

@@ -5,19 +5,19 @@ import com.aliyun.tea.*;
 
 public class SubmitEmailVerificationResponseBody extends TeaModel {
     /**
-     * <p>List of emails for which verification messages already exist.</p>
+     * <p>The list of email addresses for which verification emails already exist.</p>
      */
     @NameInMap("ExistList")
     public java.util.List<SubmitEmailVerificationResponseBodyExistList> existList;
 
     /**
-     * <p>List of emails for which verification messages failed to send.</p>
+     * <p>The list of email addresses for which verification emails failed to be sent.</p>
      */
     @NameInMap("FailList")
     public java.util.List<SubmitEmailVerificationResponseBodyFailList> failList;
 
     /**
-     * <p>Request ID.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>E2A8A5EF-DF8A-4C48-8FD4-9F6BD71AB26D</p>
@@ -26,7 +26,7 @@ public class SubmitEmailVerificationResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>List of emails for which verification messages were sent successfully.</p>
+     * <p>The list of email addresses for which verification emails were successfully sent.</p>
      */
     @NameInMap("SuccessList")
     public java.util.List<SubmitEmailVerificationResponseBodySuccessList> successList;
@@ -70,7 +70,7 @@ public class SubmitEmailVerificationResponseBody extends TeaModel {
 
     public static class SubmitEmailVerificationResponseBodyExistList extends TeaModel {
         /**
-         * <p>Returned code.</p>
+         * <p>The returned code.</p>
          * 
          * <strong>example:</strong>
          * <p>SendTokenQuotaExceeded</p>
@@ -79,7 +79,7 @@ public class SubmitEmailVerificationResponseBody extends TeaModel {
         public String code;
 
         /**
-         * <p>Email address for verification.</p>
+         * <p>The email address to be verified.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="mailto:username@example.com">username@example.com</a></p>
@@ -88,7 +88,7 @@ public class SubmitEmailVerificationResponseBody extends TeaModel {
         public String email;
 
         /**
-         * <p>Returned message.</p>
+         * <p>The returned message.</p>
          * 
          * <strong>example:</strong>
          * <p>The maximum number of attempts allowed to send the email verification link is exceeded.</p>
@@ -138,7 +138,7 @@ public class SubmitEmailVerificationResponseBody extends TeaModel {
         public String code;
 
         /**
-         * <p>Email address for verification.</p>
+         * <p>The email address to be verified.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="mailto:username@example.com">username@example.com</a></p>
@@ -188,7 +188,7 @@ public class SubmitEmailVerificationResponseBody extends TeaModel {
 
     public static class SubmitEmailVerificationResponseBodySuccessList extends TeaModel {
         /**
-         * <p>Returned code.</p>
+         * <p>The returned code.</p>
          * 
          * <strong>example:</strong>
          * <p>Success</p>
@@ -197,7 +197,7 @@ public class SubmitEmailVerificationResponseBody extends TeaModel {
         public String code;
 
         /**
-         * <p>Email address for verification.</p>
+         * <p>The email address to be verified.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="mailto:username@example.com">username@example.com</a></p>
@@ -206,7 +206,7 @@ public class SubmitEmailVerificationResponseBody extends TeaModel {
         public String email;
 
         /**
-         * <p>Returned message.</p>
+         * <p>The returned message.</p>
          * 
          * <strong>example:</strong>
          * <p>Success</p>

@@ -14,7 +14,7 @@ public class QueryRegistrantProfilesResponseBody extends TeaModel {
     public Integer currentPageNum;
 
     /**
-     * <p>Indicates whether there is a next page. Valid values:</p>
+     * <p>Specifies whether a next page exists. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: Yes.</li>
      * <li><strong>false</strong>: No.</li>
@@ -27,7 +27,7 @@ public class QueryRegistrantProfilesResponseBody extends TeaModel {
     public Boolean nextPage;
 
     /**
-     * <p>The number of records per page. Default value: <strong>0</strong>. Maximum value: <strong>5000</strong>.</p>
+     * <p>The number of entries per page. Default value: <strong>0</strong>. Maximum value: <strong>5000</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -36,7 +36,7 @@ public class QueryRegistrantProfilesResponseBody extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>Indicates whether there is a previous page. Valid values:</p>
+     * <p>Specifies whether a previous page exists. Valid values:</p>
      * <ul>
      * <li><strong>true</strong>: Yes.</li>
      * <li><strong>false</strong>: No.</li>
@@ -61,9 +61,9 @@ public class QueryRegistrantProfilesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of records.</p>
+     * <p>The total number of entries.</p>
      * <blockquote>
-     * <p>The total number of records refers to the number of registrant profiles returned by the query. When there are multiple registrant profiles, the next profile is displayed after the previous one.</p>
+     * <p>The total number of entries refers to the number of queried registrant profiles. If multiple registrant profiles exist, the profiles are displayed one by one.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

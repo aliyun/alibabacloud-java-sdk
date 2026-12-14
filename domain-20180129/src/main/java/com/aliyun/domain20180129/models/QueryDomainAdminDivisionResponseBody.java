@@ -8,7 +8,7 @@ public class QueryDomainAdminDivisionResponseBody extends TeaModel {
     public QueryDomainAdminDivisionResponseBodyAdminDivisions adminDivisions;
 
     /**
-     * <p>Unique request access token.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>4EA05A10-D4BC-47EA-AD9E-370A46BB4FB9</p>

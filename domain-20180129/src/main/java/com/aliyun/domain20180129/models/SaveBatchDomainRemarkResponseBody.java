@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SaveBatchDomainRemarkResponseBody extends TeaModel {
     /**
-     * <p>Unique request access token.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>4189E320-961E-4786-8E15-0000</p>

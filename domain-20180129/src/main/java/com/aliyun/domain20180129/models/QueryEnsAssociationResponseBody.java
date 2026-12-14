@@ -14,7 +14,7 @@ public class QueryEnsAssociationResponseBody extends TeaModel {
     public String address;
 
     /**
-     * <p>Unique request access token.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>3ECD5439-39A2-477D-9A19-64FCA1F77EEB</p>

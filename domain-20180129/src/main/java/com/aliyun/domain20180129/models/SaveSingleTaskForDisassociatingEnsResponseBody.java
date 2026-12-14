@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SaveSingleTaskForDisassociatingEnsResponseBody extends TeaModel {
     /**
-     * <p>Unique request access token.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>E2598CAF-DBFE-494E-95EF-B42A33C178AA</p>

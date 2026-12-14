@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SaveBatchTaskForReserveDropListDomainRequest extends TeaModel {
     /**
-     * <p>The contact template ID.</p>
+     * <p>The ID of the contact template.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class SaveBatchTaskForReserveDropListDomainRequest extends TeaModel {
     public String contactTemplateId;
 
     /**
-     * <p>The domain list.</p>
+     * <p>The list of domain names.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Domains")
@@ -44,15 +44,13 @@ public class SaveBatchTaskForReserveDropListDomainRequest extends TeaModel {
 
     public static class SaveBatchTaskForReserveDropListDomainRequestDomains extends TeaModel {
         /**
-         * <p>The first custom DNS server.</p>
+         * <p>The custom DNS1.</p>
          * <blockquote>
          * <ul>
-         * <li>This parameter is required only if you set <strong>AliyunDns</strong> to <strong>false</strong>.</li>
+         * <li>This parameter is available and required only when <strong>OrderActivateParam.N.AliyunDns</strong> is set to <strong>false</strong>.</li>
+         * <li>Make sure that the custom DNS servers are correct. Otherwise, the registration may fail.</li>
          * </ul>
          * </blockquote>
-         * <ul>
-         * <li>Make sure that your custom DNS servers are valid. Otherwise, the domain reservation may fail.</li>
-         * </ul>
          * 
          * <strong>example:</strong>
          * <p>ns11.big<a href="http://www.com">www.com</a></p>
@@ -61,15 +59,13 @@ public class SaveBatchTaskForReserveDropListDomainRequest extends TeaModel {
         public String dns1;
 
         /**
-         * <p>The second custom DNS server.</p>
+         * <p>The custom DNS2.</p>
          * <blockquote>
          * <ul>
-         * <li>This parameter is required only if you set <strong>AliyunDns</strong> to <strong>false</strong>.</li>
+         * <li>This parameter is available and required only when <strong>AliyunDns</strong> is set to <strong>false</strong>.</li>
+         * <li>Make sure that the custom DNS servers are correct. Otherwise, the registration may fail.</li>
          * </ul>
          * </blockquote>
-         * <ul>
-         * <li>Make sure that your custom DNS servers are valid. Otherwise, the domain reservation may fail.</li>
-         * </ul>
          * 
          * <strong>example:</strong>
          * <p>nsb.263idc.net</p>
@@ -78,7 +74,7 @@ public class SaveBatchTaskForReserveDropListDomainRequest extends TeaModel {
         public String dns2;
 
         /**
-         * <p>The domain name to reserve.</p>
+         * <p>The Wanwang domain name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

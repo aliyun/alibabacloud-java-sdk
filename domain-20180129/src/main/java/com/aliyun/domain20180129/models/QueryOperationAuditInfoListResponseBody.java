@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueryOperationAuditInfoListResponseBody extends TeaModel {
     /**
-     * <p>Current page number.</p>
+     * <p>The current page number.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -14,13 +14,13 @@ public class QueryOperationAuditInfoListResponseBody extends TeaModel {
     public Integer currentPageNum;
 
     /**
-     * <p>Review data.</p>
+     * <p>The audit data.</p>
      */
     @NameInMap("Data")
     public java.util.List<QueryOperationAuditInfoListResponseBodyData> data;
 
     /**
-     * <p>Indicates whether there is a next page.</p>
+     * <p>Indicates whether a next page exists.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -29,7 +29,7 @@ public class QueryOperationAuditInfoListResponseBody extends TeaModel {
     public Boolean nextPage;
 
     /**
-     * <p>Number of records per page.</p>
+     * <p>The number of entries per page.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -47,7 +47,7 @@ public class QueryOperationAuditInfoListResponseBody extends TeaModel {
     public Boolean prePage;
 
     /**
-     * <p>Request ID.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>9DFCF6F8-243C-40EC-8035-4B12FEFD7D48</p>
@@ -56,7 +56,7 @@ public class QueryOperationAuditInfoListResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Total number of records.</p>
+     * <p>The total number of records.</p>
      * 
      * <strong>example:</strong>
      * <p>199</p>
@@ -65,7 +65,7 @@ public class QueryOperationAuditInfoListResponseBody extends TeaModel {
     public Integer totalItemNum;
 
     /**
-     * <p>Total number of pages.</p>
+     * <p>The total number of pages.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -144,18 +144,18 @@ public class QueryOperationAuditInfoListResponseBody extends TeaModel {
 
     public static class QueryOperationAuditInfoListResponseBodyData extends TeaModel {
         /**
-         * <p>Information pending review.</p>
+         * <p>The information to be reviewed.</p>
          * 
          * <strong>example:</strong>
-         * <p>{&quot;regType&quot;:1,&quot;registrantName&quot;:&quot;张三&quot;,&quot;telephone&quot;:&quot;1390123****&quot;,&quot;account&quot;:&quot;<a href="mailto:username@example.com">username@example.com</a>&quot;,&quot;reason&quot;:1,&quot;remark&quot;:&quot;账号丢失&quot;}</p>
+         * <p>{&quot;regType&quot;:1,&quot;registrantName&quot;:&quot;Zhang San&quot;,&quot;telephone&quot;:&quot;1390123****&quot;,&quot;account&quot;:&quot;<a href="mailto:username@example.com">username@example.com</a>&quot;,&quot;reason&quot;:1,&quot;remark&quot;:&quot;Lost account&quot;}</p>
          */
         @NameInMap("AuditInfo")
         public String auditInfo;
 
         /**
-         * <p>Review status. Valid values:</p>
+         * <p>The audit status. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: Information to be completed.</li>
+         * <li><strong>0</strong>: Pending information completion.</li>
          * <li><strong>1</strong>, <strong>2</strong>, <strong>3</strong>, <strong>4</strong>: Under review.</li>
          * <li><strong>5</strong>: Review failed.</li>
          * <li><strong>6</strong>: Review succeeded.</li>
@@ -169,7 +169,7 @@ public class QueryOperationAuditInfoListResponseBody extends TeaModel {
         public Integer auditStatus;
 
         /**
-         * <p>Review type. Valid value:</p>
+         * <p>The audit type. Valid values:</p>
          * <p><strong>1</strong>: Offline domain name transfer.</p>
          * 
          * <strong>example:</strong>
@@ -179,16 +179,16 @@ public class QueryOperationAuditInfoListResponseBody extends TeaModel {
         public Integer auditType;
 
         /**
-         * <p>Name of the reviewed business.</p>
+         * <p>The name of the audited business.</p>
          * 
          * <strong>example:</strong>
-         * <p>example.com等域名线下转移</p>
+         * <p>Offline transfer of domain names such as example.com</p>
          */
         @NameInMap("BusinessName")
         public String businessName;
 
         /**
-         * <p>Record creation time.</p>
+         * <p>The time when the record was created. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1581919010101</p>
@@ -197,7 +197,7 @@ public class QueryOperationAuditInfoListResponseBody extends TeaModel {
         public Long createTime;
 
         /**
-         * <p>Domain name.</p>
+         * <p>The domain name.</p>
          * 
          * <strong>example:</strong>
          * <p>example.com,aliyundoc.com</p>
@@ -206,7 +206,7 @@ public class QueryOperationAuditInfoListResponseBody extends TeaModel {
         public String domainName;
 
         /**
-         * <p>Review record ID.</p>
+         * <p>The ID of the audit record.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -215,16 +215,16 @@ public class QueryOperationAuditInfoListResponseBody extends TeaModel {
         public Long id;
 
         /**
-         * <p>Review remark.</p>
+         * <p>The audit remark.</p>
          * 
          * <strong>example:</strong>
-         * <p>审核中</p>
+         * <p>Under review</p>
          */
         @NameInMap("Remark")
         public String remark;
 
         /**
-         * <p>Record update time.</p>
+         * <p>The time when the record was updated. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1581919010101</p>

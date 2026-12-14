@@ -7,9 +7,9 @@ public class CreateIntlFixedPriceDomainOrderRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable automatic payment. Valid values:</p>
      * <ul>
-     * <li><p>false (default): manual payment.</p>
+     * <li><p>false: Manual payment. This is the default value.</p>
      * </li>
-     * <li><p>true: automatic payment.</p>
+     * <li><p>true: Automatic payment.</p>
      * </li>
      * </ul>
      * 
@@ -20,7 +20,7 @@ public class CreateIntlFixedPriceDomainOrderRequest extends TeaModel {
     public Boolean autoPay;
 
     /**
-     * <p>The contact ID.</p>
+     * <p>The ID of the contact.</p>
      * 
      * <strong>example:</strong>
      * <p>13350500</p>
@@ -46,6 +46,12 @@ public class CreateIntlFixedPriceDomainOrderRequest extends TeaModel {
     @NameInMap("ExpectedPrice")
     public Long expectedPrice;
 
+    /**
+     * <p>The product type.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>5</p>
+     */
     @NameInMap("ProductType")
     public Integer productType;
 

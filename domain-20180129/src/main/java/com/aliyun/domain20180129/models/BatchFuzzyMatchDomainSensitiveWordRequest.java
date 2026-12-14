@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class BatchFuzzyMatchDomainSensitiveWordRequest extends TeaModel {
     /**
-     * <p>Domain name keywords, separated by commas (,).</p>
+     * <p>The domain name keywords. Separate multiple keywords with commas (,).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class BatchFuzzyMatchDomainSensitiveWordRequest extends TeaModel {
     public String keyword;
 
     /**
-     * <p>Language of the error message returned by the API. Valid values:</p>
+     * <p>The language of the error message returned by the API operation. Valid values:</p>
      * <ul>
      * <li><strong>zh</strong>: Chinese.</li>
      * <li><strong>en</strong>: English.</li>
@@ -29,7 +29,7 @@ public class BatchFuzzyMatchDomainSensitiveWordRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>User IP.</p>
+     * <p>The IP address of the user.</p>
      * 
      * <strong>example:</strong>
      * <p>127.0.0.1</p>

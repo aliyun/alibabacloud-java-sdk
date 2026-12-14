@@ -5,12 +5,12 @@ import com.aliyun.tea.*;
 
 public class QueryContactInfoRequest extends TeaModel {
     /**
-     * <p>The contact type. Valid values:  </p>
+     * <p>The type of the contact. Valid values:</p>
      * <ul>
-     * <li><strong>registrant</strong>: Domain name registrant.  </li>
-     * <li><strong>tech</strong>: Technical contact.  </li>
-     * <li><strong>admin</strong>: Administrative contact.  </li>
-     * <li><strong>billing</strong>: Billing contact.</li>
+     * <li><strong>registrant</strong>: The domain name registrant.</li>
+     * <li><strong>tech</strong>: The technical contact.</li>
+     * <li><strong>admin</strong>: The administrative contact.</li>
+     * <li><strong>billing</strong>: The billing contact.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -21,7 +21,7 @@ public class QueryContactInfoRequest extends TeaModel {
     public String contactType;
 
     /**
-     * <p>Domain name.</p>
+     * <p>The domain name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -31,9 +31,9 @@ public class QueryContactInfoRequest extends TeaModel {
     public String domainName;
 
     /**
-     * <p>Language of error messages returned by the API. Valid values:  </p>
+     * <p>The language of the error message returned by the API. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese.  </li>
+     * <li><strong>zh</strong>: Chinese.</li>
      * <li><strong>en</strong>: English.</li>
      * </ul>
      * <p>Default value: <strong>en</strong>.</p>
@@ -45,7 +45,7 @@ public class QueryContactInfoRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>User IP address.</p>
+     * <p>The IP address of the user.</p>
      * 
      * <strong>example:</strong>
      * <p>127.0.0.1</p>

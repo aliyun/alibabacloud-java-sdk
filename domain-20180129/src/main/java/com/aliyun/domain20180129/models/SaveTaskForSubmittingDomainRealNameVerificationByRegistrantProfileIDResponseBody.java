@@ -5,13 +5,19 @@ import com.aliyun.tea.*;
 
 public class SaveTaskForSubmittingDomainRealNameVerificationByRegistrantProfileIDResponseBody extends TeaModel {
     /**
-     * <p>The request ID.</p>
+     * <p>The unique identifier of the request.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>40F46D3D-F4F3-4CCB-AC30-2DD20E32E528</p>
      */
     @NameInMap("RequestId")
     public String requestId;
 
     /**
-     * <p>The task number.</p>
+     * <p>The ID of the real-name verification task.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>3cb1adc3-20e8-44ae-9e76-e812fa6fc9d8</p>
      */
     @NameInMap("TaskNo")
     public String taskNo;

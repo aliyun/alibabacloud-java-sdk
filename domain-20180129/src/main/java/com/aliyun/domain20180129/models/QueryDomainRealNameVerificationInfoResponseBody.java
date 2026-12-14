@@ -75,7 +75,7 @@ public class QueryDomainRealNameVerificationInfoResponseBody extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>Unique request access token.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>4DF9D693-0D5B-4EB7-8922-7ECA6BD59314</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SaveBatchTaskForCreatingOrderRedeemRequest extends TeaModel {
     /**
-     * <p>Coupon number.</p>
+     * <p>The voucher number.</p>
      * 
      * <strong>example:</strong>
      * <p>123123</p>
@@ -14,9 +14,9 @@ public class SaveBatchTaskForCreatingOrderRedeemRequest extends TeaModel {
     public String couponNo;
 
     /**
-     * <p>Language of error messages returned by the API. Valid values:  </p>
+     * <p>The language of the error message returned by the API operation. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese;  </li>
+     * <li><strong>zh</strong>: Chinese.</li>
      * <li><strong>en</strong>: English.</li>
      * </ul>
      * <p>Default value: <strong>en</strong>.</p>
@@ -28,14 +28,14 @@ public class SaveBatchTaskForCreatingOrderRedeemRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>List of job details.</p>
+     * <p>The list of task details.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("OrderRedeemParam")
     public java.util.List<SaveBatchTaskForCreatingOrderRedeemRequestOrderRedeemParam> orderRedeemParam;
 
     /**
-     * <p>Coupon number.</p>
+     * <p>The coupon number.</p>
      * 
      * <strong>example:</strong>
      * <p>123213123</p>
@@ -44,9 +44,9 @@ public class SaveBatchTaskForCreatingOrderRedeemRequest extends TeaModel {
     public String promotionNo;
 
     /**
-     * <p>Is coupon used? Valid values:  </p>
+     * <p>Specifies whether to use a voucher. Valid values:</p>
      * <ul>
-     * <li><strong>false</strong>: No.  </li>
+     * <li><strong>false</strong>: No.</li>
      * <li><strong>true</strong>: Yes.</li>
      * </ul>
      * 
@@ -57,9 +57,9 @@ public class SaveBatchTaskForCreatingOrderRedeemRequest extends TeaModel {
     public Boolean useCoupon;
 
     /**
-     * <p>Is coupon used? Valid values:  </p>
+     * <p>Specifies whether to use a coupon. Valid values:</p>
      * <ul>
-     * <li><strong>false</strong>: No.  </li>
+     * <li><strong>false</strong>: No.</li>
      * <li><strong>true</strong>: Yes.</li>
      * </ul>
      * 
@@ -70,7 +70,7 @@ public class SaveBatchTaskForCreatingOrderRedeemRequest extends TeaModel {
     public Boolean usePromotion;
 
     /**
-     * <p>User IP address. You can set it to <strong>127.0.0.1</strong>.</p>
+     * <p>The IP address of the user. You can set this parameter to <strong>127.0.0.1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>127.0.0.1</p>
@@ -141,7 +141,7 @@ public class SaveBatchTaskForCreatingOrderRedeemRequest extends TeaModel {
 
     public static class SaveBatchTaskForCreatingOrderRedeemRequestOrderRedeemParam extends TeaModel {
         /**
-         * <p>Current expiration date of the domain name, represented as the number of milliseconds from 00:00 UTC on January 1, 1970, to the domain’s current expiration date.</p>
+         * <p>The current expiration date of the domain name. The value is calculated as the number of milliseconds between 00:00:00 UTC on January 1, 1970 and the current expiration date of the domain name.</p>
          * 
          * <strong>example:</strong>
          * <p>000000</p>
@@ -150,7 +150,7 @@ public class SaveBatchTaskForCreatingOrderRedeemRequest extends TeaModel {
         public Long currentExpirationDate;
 
         /**
-         * <p>Domain name. If multiple domain names are involved, pass a domain name list. You can obtain the domain name list by using the <a href="https://help.aliyun.com/document_detail/67712.html">QueryDomainList</a> API.</p>
+         * <p>The domain name. If multiple domain names are involved, pass a list of domain names. You can obtain the domain name list by calling the <a href="https://help.aliyun.com/document_detail/67712.html">QueryDomainList</a> operation.</p>
          * 
          * <strong>example:</strong>
          * <p>Aliyun.com</p>

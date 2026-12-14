@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SaveBatchTaskForTransferOutByAuthorizationCodeRequest extends TeaModel {
     /**
-     * <p>A list of domain names to transfer out, each with its authorization code.</p>
+     * <p>The list of transfer-out parameters.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -29,7 +29,7 @@ public class SaveBatchTaskForTransferOutByAuthorizationCodeRequest extends TeaMo
 
     public static class SaveBatchTaskForTransferOutByAuthorizationCodeRequestTransferOutParamList extends TeaModel {
         /**
-         * <p>The authorization code for the domain name.</p>
+         * <p>The authorization code.</p>
          * 
          * <strong>example:</strong>
          * <p>Test2o#Lck</p>
@@ -38,7 +38,7 @@ public class SaveBatchTaskForTransferOutByAuthorizationCodeRequest extends TeaMo
         public String authorizationCode;
 
         /**
-         * <p>The domain name to transfer out.</p>
+         * <p>The domain name.</p>
          * 
          * <strong>example:</strong>
          * <p>example.com</p>

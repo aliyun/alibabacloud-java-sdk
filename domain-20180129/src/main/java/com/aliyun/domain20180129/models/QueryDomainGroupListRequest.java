@@ -5,23 +5,21 @@ import com.aliyun.tea.*;
 
 public class QueryDomainGroupListRequest extends TeaModel {
     /**
-     * <p>The user-defined domain group name.</p>
+     * <p>The custom name of the domain name group.</p>
      * 
      * <strong>example:</strong>
-     * <p>默认分组</p>
+     * <p>Default group</p>
      */
     @NameInMap("DomainGroupName")
     public String domainGroupName;
 
     /**
-     * <p>The language of error messages in the response. Valid values:</p>
+     * <p>The language of the error message returned by the API. Valid values:</p>
      * <ul>
-     * <li><p><strong>zh</strong>: Chinese</p>
-     * </li>
-     * <li><p><strong>en</strong>: English</p>
-     * </li>
+     * <li><strong>zh</strong>: Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
      * </ul>
-     * <p>The default value is <strong>en</strong>.</p>
+     * <p>Default value: <strong>en</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>en</p>
@@ -29,21 +27,31 @@ public class QueryDomainGroupListRequest extends TeaModel {
     @NameInMap("Lang")
     public String lang;
 
+    /**
+     * <p>The sort order of domain name groups. A value of ASC specifies ascending order, and other values specify descending order.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>ASC</p>
+     */
     @NameInMap("OrderByType")
     public String orderByType;
 
+    /**
+     * <p>The field by which to sort domain name groups. A value of groupName sorts by group name, updateTime sorts by update time, and other values sort by creation time.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>groupName</p>
+     */
     @NameInMap("OrderKeyType")
     public String orderKeyType;
 
     /**
-     * <p>Specifies whether to show domain groups that are being deleted. Valid values:</p>
+     * <p>Specifies whether to display domain name groups that are being deleted. Valid values:</p>
      * <ul>
-     * <li><p><strong>false</strong></p>
-     * </li>
-     * <li><p><strong>true</strong></p>
-     * </li>
+     * <li><strong>false</strong>: No.</li>
+     * <li><strong>true</strong>: Yes.</li>
      * </ul>
-     * <p>The default value is <strong>false</strong>.</p>
+     * <p>Default value: <strong>false</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -52,7 +60,7 @@ public class QueryDomainGroupListRequest extends TeaModel {
     public Boolean showDeletingGroup;
 
     /**
-     * <p>The client IP address. You can set this parameter to <strong>127.0.0.1</strong>.</p>
+     * <p>The IP address of the client. You can set this parameter to <strong>127.0.0.1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>127.0.0.1</p>

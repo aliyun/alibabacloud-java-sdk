@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueryFailingReasonListForQualificationRequest extends TeaModel {
     /**
-     * <p>Instance ID.</p>
+     * <p>The instance ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,9 +15,9 @@ public class QueryFailingReasonListForQualificationRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>Language of error messages returned by the API. Valid values:</p>
+     * <p>The language of the error message returned by the API. Valid values:</p>
      * <ul>
-     * <li>zh: Chinese  </li>
+     * <li>zh: Chinese</li>
      * <li>en: English</li>
      * </ul>
      * <p>Default value: en.</p>
@@ -29,7 +29,7 @@ public class QueryFailingReasonListForQualificationRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>Number of records to query.</p>
+     * <p>The number of records to query.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -39,7 +39,7 @@ public class QueryFailingReasonListForQualificationRequest extends TeaModel {
     public Integer limit;
 
     /**
-     * <p>Qualification verification API type. Fixed value: <strong>knet</strong>.</p>
+     * <p>The qualification verification API type. Set the value to <strong>knet</strong>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -49,7 +49,7 @@ public class QueryFailingReasonListForQualificationRequest extends TeaModel {
     public String qualificationType;
 
     /**
-     * <p>User IP address.</p>
+     * <p>The IP address of the user.</p>
      * 
      * <strong>example:</strong>
      * <p>127.0.0.1</p>

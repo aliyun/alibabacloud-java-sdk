@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueryOperationAuditInfoDetailRequest extends TeaModel {
     /**
-     * <p>Review record ID.</p>
+     * <p>The ID of the audit record.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,9 +15,9 @@ public class QueryOperationAuditInfoDetailRequest extends TeaModel {
     public Long auditRecordId;
 
     /**
-     * <p>Language for error messages in API responses. Valid values:  </p>
+     * <p>The language of the error message returned by the API operation. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese.  </li>
+     * <li><strong>zh</strong>: Chinese.</li>
      * <li><strong>en</strong>: English.</li>
      * </ul>
      * <p>Default value: <strong>en</strong>.</p>

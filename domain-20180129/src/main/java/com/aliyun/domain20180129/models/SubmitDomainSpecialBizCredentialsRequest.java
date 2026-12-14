@@ -23,7 +23,7 @@ public class SubmitDomainSpecialBizCredentialsRequest extends TeaModel {
      * <p>The extended information.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;addTransferLock\&quot;:true}</p>
+     * <p>{&quot;addTransferLock&quot;:true}</p>
      */
     @NameInMap("Extend")
     public String extend;

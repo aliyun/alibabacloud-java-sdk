@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SaveSingleTaskForDomainNameProxyServiceRequest extends TeaModel {
     /**
-     * <p>Domain name.</p>
+     * <p>The domain name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,9 +15,9 @@ public class SaveSingleTaskForDomainNameProxyServiceRequest extends TeaModel {
     public String domainName;
 
     /**
-     * <p>Language of the error message returned by the API. Valid values:</p>
+     * <p>The language of the error message returned by the API. Valid values:</p>
      * <ul>
-     * <li><strong>zh</strong>: Chinese;</li>
+     * <li><strong>zh</strong>: Chinese.</li>
      * <li><strong>en</strong>: English.</li>
      * </ul>
      * <p>Default value: <strong>en</strong>.</p>
@@ -29,10 +29,10 @@ public class SaveSingleTaskForDomainNameProxyServiceRequest extends TeaModel {
     public String lang;
 
     /**
-     * <p>Enabled or shutdown status. Valid values:</p>
+     * <p>Specifies whether to enable the service. Valid values:</p>
      * <ul>
-     * <li><strong>true</strong>: Enabled;</li>
-     * <li><strong>false</strong>: Shutdown.</li>
+     * <li><strong>true</strong>: Enabled.</li>
+     * <li><strong>false</strong>: Disabled.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -43,7 +43,7 @@ public class SaveSingleTaskForDomainNameProxyServiceRequest extends TeaModel {
     public Boolean status;
 
     /**
-     * <p>User IP address. You can set it to <strong>127.0.0.1</strong>.</p>
+     * <p>The IP address of the user. You can set this parameter to <strong>127.0.0.1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>127.0.0.1</p>

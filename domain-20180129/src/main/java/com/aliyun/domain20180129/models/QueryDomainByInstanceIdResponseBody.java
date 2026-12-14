@@ -5,6 +5,17 @@ import com.aliyun.tea.*;
 
 public class QueryDomainByInstanceIdResponseBody extends TeaModel {
     /**
+     * <p>Indicates whether auto-renewal is enabled.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
+    @NameInMap("AutoRenewEnabled")
+    public String autoRenewEnabled;
+
+    /**
+     * <p>The CNNIC registry privacy protection status.</p>
+     * 
      * <strong>example:</strong>
      * <p>UN_SUPPORT</p>
      */
@@ -15,7 +26,7 @@ public class QueryDomainByInstanceIdResponseBody extends TeaModel {
     public QueryDomainByInstanceIdResponseBodyDnsList dnsList;
 
     /**
-     * <p>The ID of the domain name group. You can call the <a href="https://help.aliyun.com/document_detail/69362.html">QueryDomainGroupList</a> operation to obtain the ID of the domain name group.</p>
+     * <p>The ID of the domain name group. You can obtain the ID by calling the <a href="https://help.aliyun.com/document_detail/69362.html">QueryDomainGroupList</a> operation.</p>
      * 
      * <strong>example:</strong>
      * <p>1234</p>
@@ -27,16 +38,22 @@ public class QueryDomainByInstanceIdResponseBody extends TeaModel {
      * <p>The name of the domain name group.</p>
      * 
      * <strong>example:</strong>
-     * <p>测试分组</p>
+     * <p>Test group</p>
      */
     @NameInMap("DomainGroupName")
     public String domainGroupName;
 
+    /**
+     * <p>The lifecycle status of the domain name. Possible values include REGISTRATION_GRACE_PERIOD (registration grace period), ACTIVE (normal), RENEWAL_GRACE_PERIOD (renewal grace period), REDEMPTION_PERIOD (redemption period), PENDING_DELETE (pending deletion), and EXPIRED (expired). The enumerated values may be extended. Do not rely solely on the current values to implement business logic.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>ACTIVE</p>
+     */
     @NameInMap("DomainLifecycleStatus")
     public String domainLifecycleStatus;
 
     /**
-     * <p>The domain name.</p>
+     * <p>The queried domain name.</p>
      * 
      * <strong>example:</strong>
      * <p>example.com</p>
@@ -54,16 +71,12 @@ public class QueryDomainByInstanceIdResponseBody extends TeaModel {
     public Boolean domainNameProxyService;
 
     /**
-     * <p>The status of the domain name review. Valid values:</p>
+     * <p>The naming review status of the domain name. Valid values:</p>
      * <ul>
-     * <li><p><strong>NONAUDIT</strong>: The domain name is not verified.</p>
-     * </li>
-     * <li><p><strong>SUCCEED</strong>: The domain name is verified.</p>
-     * </li>
-     * <li><p><strong>FAILED</strong>: The domain name fails to be verified.</p>
-     * </li>
-     * <li><p><strong>AUDITING</strong>: The domain name is being verified.</p>
-     * </li>
+     * <li><strong>NONAUDIT</strong>: not reviewed</li>
+     * <li><strong>SUCCEED</strong>: approved</li>
+     * <li><strong>FAILED</strong>: review failed</li>
+     * <li><strong>AUDITING</strong>: under review</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -75,12 +88,9 @@ public class QueryDomainByInstanceIdResponseBody extends TeaModel {
     /**
      * <p>The status of the domain name. Valid values:</p>
      * <ul>
-     * <li><p>1: The domain name needs to be renewed.</p>
-     * </li>
-     * <li><p>2: The domain name needs to be redeemed.</p>
-     * </li>
-     * <li><p>3: The domain name is normal.</p>
-     * </li>
+     * <li>1: renewal required                                 </li>
+     * <li>2: redemption required                                 </li>
+     * <li>3: normal</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -92,12 +102,9 @@ public class QueryDomainByInstanceIdResponseBody extends TeaModel {
     /**
      * <p>The type of the domain name. Valid values:</p>
      * <ul>
-     * <li><p>New gTLD.</p>
-     * </li>
-     * <li><p>gTLD.</p>
-     * </li>
-     * <li><p>ccTLD.</p>
-     * </li>
+     * <li>New gTLD                                 </li>
+     * <li>gTLD                                 </li>
+     * <li>ccTLD</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -116,12 +123,10 @@ public class QueryDomainByInstanceIdResponseBody extends TeaModel {
     public String email;
 
     /**
-     * <p>Indicates whether the DNS resolution for the domain name is suspended. Valid values:</p>
+     * <p>Indicates whether the domain name resolution is suspended. Valid values:</p>
      * <ul>
-     * <li><p><strong>false</strong>: The DNS resolution for the domain name is not suspended.</p>
-     * </li>
-     * <li><p><strong>true</strong>: The DNS resolution for the domain name is suspended.</p>
-     * </li>
+     * <li><strong>false</strong>: The domain name resolution is not suspended.</li>
+     * <li><strong>true</strong>: The domain name resolution is suspended.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -133,10 +138,8 @@ public class QueryDomainByInstanceIdResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the email address of the domain name registrant is verified. Valid values:</p>
      * <ul>
-     * <li><p><strong>0</strong>: The email address is not verified.</p>
-     * </li>
-     * <li><p><strong>1</strong>: The email address is verified.</p>
-     * </li>
+     * <li><strong>0</strong>: The email address is not verified.</li>
+     * <li><strong>1</strong>: The email address is verified.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -146,7 +149,7 @@ public class QueryDomainByInstanceIdResponseBody extends TeaModel {
     public Integer emailVerificationStatus;
 
     /**
-     * <p>The number of days from the expiration date to the current date.</p>
+     * <p>The difference in days between the expiration date of the domain name and the current time.</p>
      * 
      * <strong>example:</strong>
      * <p>356</p>
@@ -155,7 +158,7 @@ public class QueryDomainByInstanceIdResponseBody extends TeaModel {
     public Integer expirationCurrDateDiff;
 
     /**
-     * <p>The expiration date of the domain name.</p>
+     * <p>The expiration time of the queried domain name. The time format varies based on the site and the Lang parameter. For the China site, the format is yyyy-MM-dd HH:mm:ss in the default time zone of the service runtime. For the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).</p>
      * 
      * <strong>example:</strong>
      * <p>2019-12-07 17:02:13</p>
@@ -164,7 +167,7 @@ public class QueryDomainByInstanceIdResponseBody extends TeaModel {
     public String expirationDate;
 
     /**
-     * <p>The expiration timestamp of the domain name.</p>
+     * <p>The timestamp of the expiration time.</p>
      * 
      * <strong>example:</strong>
      * <p>1625111915000</p>
@@ -175,10 +178,8 @@ public class QueryDomainByInstanceIdResponseBody extends TeaModel {
     /**
      * <p>The expiration status of the domain name. Valid values:</p>
      * <ul>
-     * <li><p><strong>1</strong>: The domain name has not expired.</p>
-     * </li>
-     * <li><p><strong>2</strong>: The domain name has expired.</p>
-     * </li>
+     * <li><strong>1</strong>: The domain name is not expired.</li>
+     * <li><strong>2</strong>: The domain name is expired.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -197,12 +198,10 @@ public class QueryDomainByInstanceIdResponseBody extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>Indicates whether the domain name is a premium domain name. Valid values:</p>
+     * <p>Indicates whether the domain name is a premium word. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: a premium domain name.</p>
-     * </li>
-     * <li><p><strong>false</strong>: not a premium domain name.</p>
-     * </li>
+     * <li><strong>true</strong>: The domain name is a premium word.</li>
+     * <li><strong>false</strong>: The domain name is not a premium word.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -212,6 +211,8 @@ public class QueryDomainByInstanceIdResponseBody extends TeaModel {
     public Boolean premium;
 
     /**
+     * <p>The domain name privacy service status.</p>
+     * 
      * <strong>example:</strong>
      * <p>UN_SUPPORT</p>
      */
@@ -221,17 +222,13 @@ public class QueryDomainByInstanceIdResponseBody extends TeaModel {
     /**
      * <p>The real-name verification status of the domain name. Valid values:</p>
      * <ul>
-     * <li><p><strong>NONAUDIT</strong>: The real-name verification is not performed.</p>
-     * </li>
-     * <li><p><strong>SUCCEED</strong>: The real-name verification is successful.</p>
-     * </li>
-     * <li><p><strong>FAILED</strong>: The real-name verification fails.</p>
-     * </li>
-     * <li><p><strong>AUDITING</strong>: The real-name verification is in progress.</p>
-     * </li>
+     * <li><strong>NONAUDIT</strong>: not reviewed</li>
+     * <li><strong>SUCCEED</strong>: approved</li>
+     * <li><strong>FAILED</strong>: review failed</li>
+     * <li><strong>AUDITING</strong>: under review</li>
      * </ul>
      * <blockquote>
-     * <p>The real-name verification status of a domain name is a composite status of domain name review and real-name verification. The real-name verification of a domain name is successful only when both the domain name review and real-name verification are successful.</p>
+     * <p>The real-name verification status is a combination of the domain name naming review status and the real-name verification status. Real-name verification is considered successful only when both the domain name naming review and the real-name verification are approved.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -241,7 +238,7 @@ public class QueryDomainByInstanceIdResponseBody extends TeaModel {
     public String realNameStatus;
 
     /**
-     * <p>The name of the contact person.</p>
+     * <p>The name of the contact.</p>
      * 
      * <strong>example:</strong>
      * <p>Test litm</p>
@@ -250,7 +247,7 @@ public class QueryDomainByInstanceIdResponseBody extends TeaModel {
     public String registrantName;
 
     /**
-     * <p>The registrant of the domain name.</p>
+     * <p>The domain name registrant organization.</p>
      * 
      * <strong>example:</strong>
      * <p>Test litm</p>
@@ -261,10 +258,8 @@ public class QueryDomainByInstanceIdResponseBody extends TeaModel {
     /**
      * <p>The type of the domain name registrant. Valid values:</p>
      * <ul>
-     * <li><p><strong>1</strong>: an individual.</p>
-     * </li>
-     * <li><p><strong>2</strong>: an enterprise.</p>
-     * </li>
+     * <li><strong>1</strong>: individual</li>
+     * <li><strong>2</strong>: organization</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -274,12 +269,10 @@ public class QueryDomainByInstanceIdResponseBody extends TeaModel {
     public String registrantType;
 
     /**
-     * <p>The status of the domain name registrant. Valid values:</p>
+     * <p>The modification status of the domain name registrant. Valid values:</p>
      * <ul>
-     * <li><p><strong>PENDING</strong>: The information about the domain name registrant is being modified.</p>
-     * </li>
-     * <li><p><strong>NORMAL</strong>: The information about the domain name registrant is not being modified.</p>
-     * </li>
+     * <li><strong>PENDING</strong>: The information of the domain name registrant is being modified.</li>
+     * <li><strong>NORMAL</strong>: normal</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -289,7 +282,16 @@ public class QueryDomainByInstanceIdResponseBody extends TeaModel {
     public String registrantUpdatingStatus;
 
     /**
-     * <p>The registration date of the domain name.</p>
+     * <p>The registrar.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>aliyun</p>
+     */
+    @NameInMap("Registrar")
+    public String registrar;
+
+    /**
+     * <p>The registration time of the domain name. The time format varies based on the site and the Lang parameter. For the China site, the format is yyyy-MM-dd HH:mm:ss in the default time zone of the service runtime. For the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).</p>
      * 
      * <strong>example:</strong>
      * <p>2017-12-07 17:02:13</p>
@@ -298,7 +300,7 @@ public class QueryDomainByInstanceIdResponseBody extends TeaModel {
     public String registrationDate;
 
     /**
-     * <p>The registration timestamp of the domain name.</p>
+     * <p>The timestamp of the registration time.</p>
      * 
      * <strong>example:</strong>
      * <p>1625111915000</p>
@@ -307,10 +309,10 @@ public class QueryDomainByInstanceIdResponseBody extends TeaModel {
     public Long registrationDateLong;
 
     /**
-     * <p>The remarks of the domain name.</p>
+     * <p>The remark of the domain name.</p>
      * 
      * <strong>example:</strong>
-     * <p>测试备注</p>
+     * <p>Test remark</p>
      */
     @NameInMap("Remark")
     public String remark;
@@ -325,7 +327,7 @@ public class QueryDomainByInstanceIdResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The ID of the resource group.</p>
+     * <p>The resource group ID.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfmw6bpc6n7zai</p>
@@ -337,12 +339,10 @@ public class QueryDomainByInstanceIdResponseBody extends TeaModel {
     public QueryDomainByInstanceIdResponseBodyTag tag;
 
     /**
-     * <p>The status of the domain name transfer. Valid values:</p>
+     * <p>The transfer-out status of the domain name. Valid values:</p>
      * <ul>
-     * <li><p><strong>NORMAL</strong>: The domain name is not being transferred out of Alibaba Cloud.</p>
-     * </li>
-     * <li><p><strong>PENDING</strong>: The domain name is being transferred out of Alibaba Cloud.</p>
-     * </li>
+     * <li><strong>NORMAL</strong>: normal</li>
+     * <li><strong>PENDING</strong>: being transferred out of Alibaba Cloud</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -352,14 +352,11 @@ public class QueryDomainByInstanceIdResponseBody extends TeaModel {
     public String transferOutStatus;
 
     /**
-     * <p>The status of the domain name transfer lock. Valid values:</p>
+     * <p>The status of the lock to transfer a domain name to another Alibaba Cloud account. Valid values:</p>
      * <ul>
-     * <li><p><strong>NONE_SETTING</strong>: The domain name transfer lock is not enabled.</p>
-     * </li>
-     * <li><p><strong>OPEN</strong>: The domain name transfer lock is enabled.</p>
-     * </li>
-     * <li><p><strong>CLOSE</strong>: The domain name transfer lock is disabled.</p>
-     * </li>
+     * <li><strong>NONE_SETTING</strong>: Settings not configured</li>
+     * <li><strong>OPEN</strong>: enabled</li>
+     * <li><strong>CLOSE</strong>: shutdown</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -369,14 +366,11 @@ public class QueryDomainByInstanceIdResponseBody extends TeaModel {
     public String transferProhibitionLock;
 
     /**
-     * <p>The status of the security lock for the domain name. Valid values:</p>
+     * <p>The update prohibition lock status of the domain name. Valid values:</p>
      * <ul>
-     * <li><p><strong>NONE_SETTING</strong>: The security lock is not enabled.</p>
-     * </li>
-     * <li><p><strong>OPEN</strong>: The security lock is enabled.</p>
-     * </li>
-     * <li><p><strong>CLOSE</strong>: The security lock is disabled.</p>
-     * </li>
+     * <li><strong>NONE_SETTING</strong>: not set</li>
+     * <li><strong>OPEN</strong>: enabled</li>
+     * <li><strong>CLOSE</strong>: disabled</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -386,7 +380,7 @@ public class QueryDomainByInstanceIdResponseBody extends TeaModel {
     public String updateProhibitionLock;
 
     /**
-     * <p>The user ID (UID) of the Alibaba Cloud account.</p>
+     * <p>The ID of the Alibaba Cloud user (Alibaba Cloud account UID).</p>
      * 
      * <strong>example:</strong>
      * <p>121000000****</p>
@@ -395,7 +389,7 @@ public class QueryDomainByInstanceIdResponseBody extends TeaModel {
     public String userId;
 
     /**
-     * <p>The contact person in Chinese.</p>
+     * <p>The Chinese name of the contact.</p>
      * <blockquote>
      * <p>This parameter is applicable only to the China site.</p>
      * </blockquote>
@@ -407,7 +401,7 @@ public class QueryDomainByInstanceIdResponseBody extends TeaModel {
     public String zhRegistrantName;
 
     /**
-     * <p>The registrant of the domain name in Chinese.</p>
+     * <p>The Chinese name of the domain name registrant.</p>
      * <blockquote>
      * <p>This parameter is applicable only to the China site.</p>
      * </blockquote>
@@ -421,6 +415,14 @@ public class QueryDomainByInstanceIdResponseBody extends TeaModel {
     public static QueryDomainByInstanceIdResponseBody build(java.util.Map<String, ?> map) throws Exception {
         QueryDomainByInstanceIdResponseBody self = new QueryDomainByInstanceIdResponseBody();
         return TeaModel.build(map, self);
+    }
+
+    public QueryDomainByInstanceIdResponseBody setAutoRenewEnabled(String autoRenewEnabled) {
+        this.autoRenewEnabled = autoRenewEnabled;
+        return this;
+    }
+    public String getAutoRenewEnabled() {
+        return this.autoRenewEnabled;
     }
 
     public QueryDomainByInstanceIdResponseBody setCnnicPrivacyServiceStatus(String cnnicPrivacyServiceStatus) {
@@ -621,6 +623,14 @@ public class QueryDomainByInstanceIdResponseBody extends TeaModel {
     }
     public String getRegistrantUpdatingStatus() {
         return this.registrantUpdatingStatus;
+    }
+
+    public QueryDomainByInstanceIdResponseBody setRegistrar(String registrar) {
+        this.registrar = registrar;
+        return this;
+    }
+    public String getRegistrar() {
+        return this.registrar;
     }
 
     public QueryDomainByInstanceIdResponseBody setRegistrationDate(String registrationDate) {

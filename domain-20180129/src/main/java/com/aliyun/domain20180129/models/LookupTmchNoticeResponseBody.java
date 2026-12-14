@@ -8,7 +8,7 @@ public class LookupTmchNoticeResponseBody extends TeaModel {
     public LookupTmchNoticeResponseBodyClaims claims;
 
     /**
-     * <p>The TMCH notification ID.</p>
+     * <p>The TMCH notice ID.</p>
      * 
      * <strong>example:</strong>
      * <p>586608000000</p>
@@ -44,7 +44,7 @@ public class LookupTmchNoticeResponseBody extends TeaModel {
     public String notBefore;
 
     /**
-     * <p>A unique identifier for the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>01C10C8E-0468-468C-BCD9-E709BDD0AE8F</p>

@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class QueryFailingReasonListForQualificationResponseBody extends TeaModel {
     /**
-     * <p>List of domain name qualification verification failures.</p>
+     * <p>The list of domain name qualification verification failures.</p>
      */
     @NameInMap("Data")
     public java.util.List<QueryFailingReasonListForQualificationResponseBodyData> data;
 
     /**
-     * <p>Request ID.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>9DFCF6F8-243C-****-8035-4B12FEFD7D48</p>
@@ -42,7 +42,7 @@ public class QueryFailingReasonListForQualificationResponseBody extends TeaModel
 
     public static class QueryFailingReasonListForQualificationResponseBodyData extends TeaModel {
         /**
-         * <p>Review date.</p>
+         * <p>The verification date. The format is YYYY-MM-DD HH:mm:ss.</p>
          * 
          * <strong>example:</strong>
          * <p>2017-03-17 11:08:02</p>
@@ -51,10 +51,10 @@ public class QueryFailingReasonListForQualificationResponseBody extends TeaModel
         public String date;
 
         /**
-         * <p>Reason for domain name qualification verification failure.</p>
+         * <p>The reason for the domain name qualification verification failure.</p>
          * 
          * <strong>example:</strong>
-         * <p>证件审核不通过</p>
+         * <p>Certificate verification failed</p>
          */
         @NameInMap("FailReason")
         public String failReason;

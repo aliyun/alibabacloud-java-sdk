@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SaveBatchTaskForUpdateProhibitionLockResponseBody extends TeaModel {
     /**
-     * <p>The request ID.</p>
+     * <p>The unique request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>F51977F9-2B40-462B-BCCD-CF5BB1E9DB56</p>
@@ -14,7 +14,7 @@ public class SaveBatchTaskForUpdateProhibitionLockResponseBody extends TeaModel 
     public String requestId;
 
     /**
-     * <p>The task ID. You can use this ID to query the task details.</p>
+     * <p>The task ID.</p>
      * 
      * <strong>example:</strong>
      * <p>d3babb0a-c939-4c25-8c65-c47b65f5492a</p>

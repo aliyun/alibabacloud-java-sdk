@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetIntlFixPriceDomainListUrlResponseBody extends TeaModel {
     /**
-     * <p>The returned data.</p>
+     * <p>The response object.</p>
      */
     @NameInMap("Module")
     public GetIntlFixPriceDomainListUrlResponseBodyModule module;
@@ -42,7 +42,7 @@ public class GetIntlFixPriceDomainListUrlResponseBody extends TeaModel {
 
     public static class GetIntlFixPriceDomainListUrlResponseBodyModule extends TeaModel {
         /**
-         * <p>The URL for downloading the list that contains available fixed-price domain names at the international site (alibabacloud.com).</p>
+         * <p>The download URL for the list of international fixed-price domain names for sale.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="http://intl-fixed-price.oss-cn-zhangjiakou.aliyuncs.com/aliyun_intl_fixed_price_domain_20240827.gz?Expires=1724830838&OSSAccessKeyId=LTAI5tPMAybR4gfSEjdf****&Signature=tb0SPs6tKb9gLKyQ5ibpQnBUuT">http://intl-fixed-price.oss-cn-zhangjiakou.aliyuncs.com/aliyun_intl_fixed_price_domain_20240827.gz?Expires=1724830838&amp;OSSAccessKeyId=LTAI5tPMAybR4gfSEjdf****&amp;Signature=tb0SPs6tKb9gLKyQ5ibpQnBUuT</a>****</p>

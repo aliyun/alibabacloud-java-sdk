@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SaveSingleTaskForCreatingOrderRenewRequest extends TeaModel {
     /**
-     * <p>The coupon number.</p>
+     * <p>The voucher number.</p>
      * 
      * <strong>example:</strong>
      * <p>123123</p>
@@ -14,7 +14,7 @@ public class SaveSingleTaskForCreatingOrderRenewRequest extends TeaModel {
     public String couponNo;
 
     /**
-     * <p>The current expiration date of the domain name. This value is a Unix timestamp in milliseconds, representing the time elapsed since 00:00:00 UTC on January 1, 1970.</p>
+     * <p>The current expiration time of the domain name. The value is the number of milliseconds between 00:00:00 UTC on January 1, 1970 and the current expiration time of the domain name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class SaveSingleTaskForCreatingOrderRenewRequest extends TeaModel {
     public Long currentExpirationDate;
 
     /**
-     * <p>The domain name to renew.</p>
+     * <p>The domain name to be renewed.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -34,14 +34,12 @@ public class SaveSingleTaskForCreatingOrderRenewRequest extends TeaModel {
     public String domainName;
 
     /**
-     * <p>The language of error messages returned by the API. Valid values:</p>
+     * <p>The language of the error message returned by the API operation. Valid values:</p>
      * <ul>
-     * <li><p><strong>zh</strong>: Chinese.</p>
-     * </li>
-     * <li><p><strong>en</strong>: English.</p>
-     * </li>
+     * <li><strong>zh</strong>: Chinese.</li>
+     * <li><strong>en</strong>: English.</li>
      * </ul>
-     * <p>The default value is <strong>en</strong>.</p>
+     * <p>Default value: <strong>en</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>en</p>
@@ -49,11 +47,14 @@ public class SaveSingleTaskForCreatingOrderRenewRequest extends TeaModel {
     @NameInMap("Lang")
     public String lang;
 
+    /**
+     * <p>Specifies whether to allow the renewal of premium domain names.</p>
+     */
     @NameInMap("PermitPremiumRenew")
     public Boolean permitPremiumRenew;
 
     /**
-     * <p>The promotion number.</p>
+     * <p>The coupon number.</p>
      * 
      * <strong>example:</strong>
      * <p>123132</p>
@@ -62,7 +63,7 @@ public class SaveSingleTaskForCreatingOrderRenewRequest extends TeaModel {
     public String promotionNo;
 
     /**
-     * <p>The renewal period, in years. The value must be an integer from <strong>1</strong> to <strong>10</strong>.</p>
+     * <p>The renewal period in years. Valid values: <strong>1</strong> to <strong>10</strong>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -72,12 +73,10 @@ public class SaveSingleTaskForCreatingOrderRenewRequest extends TeaModel {
     public Integer subscriptionDuration;
 
     /**
-     * <p>Specifies whether to use a coupon. Valid values:</p>
+     * <p>Specifies whether to use a voucher. Valid values:</p>
      * <ul>
-     * <li><p><strong>false</strong>: Do not use a coupon.</p>
-     * </li>
-     * <li><p><strong>true</strong>: Use a coupon.</p>
-     * </li>
+     * <li><strong>false</strong>: No.</li>
+     * <li><strong>true</strong>: Yes.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -87,12 +86,10 @@ public class SaveSingleTaskForCreatingOrderRenewRequest extends TeaModel {
     public Boolean useCoupon;
 
     /**
-     * <p>Specifies whether to use a promotion. Valid values:</p>
+     * <p>Specifies whether to use a coupon. Valid values:</p>
      * <ul>
-     * <li><p><strong>false</strong>: Do not use a promotion.</p>
-     * </li>
-     * <li><p><strong>true</strong>: Use a promotion.</p>
-     * </li>
+     * <li><strong>false</strong>: No.</li>
+     * <li><strong>true</strong>: Yes.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -102,7 +99,7 @@ public class SaveSingleTaskForCreatingOrderRenewRequest extends TeaModel {
     public Boolean usePromotion;
 
     /**
-     * <p>The user\&quot;s IP address. You can set this parameter to <strong>127.0.0.1</strong>.</p>
+     * <p>The IP address of the user. You can set this parameter to <strong>127.0.0.1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>127.0.0.1</p>

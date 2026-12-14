@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SaveSingleTaskForTransferOutByAuthorizationCodeRequest extends TeaModel {
     /**
-     * <p>Schema of Response</p>
+     * <p>The authorization code.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class SaveSingleTaskForTransferOutByAuthorizationCodeRequest extends TeaM
     public String authorizationCode;
 
     /**
-     * <p>The transfer key.</p>
+     * <p>The domain name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
