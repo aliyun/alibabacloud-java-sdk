@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeZonesResponseBody extends TeaModel {
     /**
-     * <p>The request ID. This ID is returned regardless of whether the API operation is successful.</p>
+     * <p>The request ID. This ID is returned regardless of whether the API call is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>6AA27F1A-A62C-59C3-BCC7-D1DFA4E7EEA0</p>
@@ -42,13 +42,19 @@ public class DescribeZonesResponseBody extends TeaModel {
 
     public static class DescribeZonesResponseBodyZones extends TeaModel {
         /**
-         * <p>The localized name of the zone.</p>
+         * <p>The local name of the zone.</p>
          * 
          * <strong>example:</strong>
          * <p>Hangzhou Zone A</p>
          */
         @NameInMap("LocalName")
         public String localName;
+
+        /**
+         * <p>The list of resource types supported in the zone.</p>
+         */
+        @NameInMap("ResourceTypes")
+        public java.util.List<String> resourceTypes;
 
         /**
          * <p>The zone ID.</p>
@@ -70,6 +76,14 @@ public class DescribeZonesResponseBody extends TeaModel {
         }
         public String getLocalName() {
             return this.localName;
+        }
+
+        public DescribeZonesResponseBodyZones setResourceTypes(java.util.List<String> resourceTypes) {
+            this.resourceTypes = resourceTypes;
+            return this;
+        }
+        public java.util.List<String> getResourceTypes() {
+            return this.resourceTypes;
         }
 
         public DescribeZonesResponseBodyZones setZoneId(String zoneId) {

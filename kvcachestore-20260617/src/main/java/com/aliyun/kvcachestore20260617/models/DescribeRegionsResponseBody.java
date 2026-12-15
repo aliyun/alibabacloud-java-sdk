@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class DescribeRegionsResponseBody extends TeaModel {
     /**
-     * <p>The regions.</p>
+     * <p>The list of regions.</p>
      */
     @NameInMap("Regions")
     public java.util.List<DescribeRegionsResponseBodyRegions> regions;
 
     /**
-     * <p>The request ID. A request ID is returned regardless of whether the API call is successful.</p>
+     * <p>The request ID. A request ID is returned regardless of whether the API call succeeds.</p>
      * 
      * <strong>example:</strong>
      * <p>019F6DDC-3845-542D-8E2C-60C4CC733BBD</p>
@@ -42,7 +42,7 @@ public class DescribeRegionsResponseBody extends TeaModel {
 
     public static class DescribeRegionsResponseBodyRegions extends TeaModel {
         /**
-         * <p>The local name of the region.</p>
+         * <p>The localized name of the region.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -51,7 +51,7 @@ public class DescribeRegionsResponseBody extends TeaModel {
         public String localName;
 
         /**
-         * <p>The endpoint of the region.</p>
+         * <p>The region endpoint.</p>
          * 
          * <strong>example:</strong>
          * <p>kvcachestore.cn-hangzhou.aliyuncs.com</p>
@@ -67,6 +67,12 @@ public class DescribeRegionsResponseBody extends TeaModel {
          */
         @NameInMap("RegionId")
         public String regionId;
+
+        /**
+         * <p>The resource types supported in the region.</p>
+         */
+        @NameInMap("ResourceTypes")
+        public java.util.List<String> resourceTypes;
 
         public static DescribeRegionsResponseBodyRegions build(java.util.Map<String, ?> map) throws Exception {
             DescribeRegionsResponseBodyRegions self = new DescribeRegionsResponseBodyRegions();
@@ -95,6 +101,14 @@ public class DescribeRegionsResponseBody extends TeaModel {
         }
         public String getRegionId() {
             return this.regionId;
+        }
+
+        public DescribeRegionsResponseBodyRegions setResourceTypes(java.util.List<String> resourceTypes) {
+            this.resourceTypes = resourceTypes;
+            return this;
+        }
+        public java.util.List<String> getResourceTypes() {
+            return this.resourceTypes;
         }
 
     }

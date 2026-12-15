@@ -14,6 +14,15 @@ public class DescribeZonesRequest extends TeaModel {
     @NameInMap("RegionId")
     public String regionId;
 
+    /**
+     * <p>The resource type. Only g3pool is supported. If this parameter is not specified, all available zones are returned.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>g3pool</p>
+     */
+    @NameInMap("ResourceType")
+    public String resourceType;
+
     public static DescribeZonesRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeZonesRequest self = new DescribeZonesRequest();
         return TeaModel.build(map, self);
@@ -25,6 +34,14 @@ public class DescribeZonesRequest extends TeaModel {
     }
     public String getRegionId() {
         return this.regionId;
+    }
+
+    public DescribeZonesRequest setResourceType(String resourceType) {
+        this.resourceType = resourceType;
+        return this;
+    }
+    public String getResourceType() {
+        return this.resourceType;
     }
 
 }
