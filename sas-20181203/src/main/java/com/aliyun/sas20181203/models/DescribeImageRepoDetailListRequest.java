@@ -5,14 +5,14 @@ import com.aliyun.tea.*;
 
 public class DescribeImageRepoDetailListRequest extends TeaModel {
     /**
-     * <p>The search conditions for assets. This parameter is in JSON format and contains the following fields:</p>
+     * <p>Specifies the conditions for searching assets. This parameter is in JSON format and includes the following fields:</p>
      * <ul>
-     * <li><strong>name</strong>: the search item.</li>
-     * <li><strong>value</strong>: the value of the search item.</li>
-     * <li><strong>logicalExp</strong>: the logical relationship among multiple search item values. Valid values:<ul>
-     * <li><strong>OR</strong>: The search item values are evaluated by using a logical OR.</li>
-     * <li><strong>AND</strong>: The search item values are evaluated by using a logical AND.<blockquote>
-     * <p>Call the <a href="~~DescribeImageRepoCriteria~~">DescribeImageRepoCriteria</a> operation to query the supported search conditions.</p>
+     * <li><strong>name</strong>: The search field.</li>
+     * <li><strong>value</strong>: The value of the search field.</li>
+     * <li><strong>logicalExp</strong>: The logical relationship among multiple search field values. Valid values:<ul>
+     * <li><strong>OR</strong>: Indicates an OR relationship among multiple search field values.</li>
+     * <li><strong>AND</strong>: Indicates an AND relationship among multiple search field values.<blockquote>
+     * <p>You can call the <a href="~~DescribeImageRepoCriteria~~">DescribeImageRepoCriteria</a> operation to query the supported search conditions.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -26,7 +26,7 @@ public class DescribeImageRepoDetailListRequest extends TeaModel {
     public String criteria;
 
     /**
-     * <p>The page number of the first page to return. Default value: <strong>1</strong>.</p>
+     * <p>The page number of the page to return. Default value: <strong>1</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -35,10 +35,10 @@ public class DescribeImageRepoDetailListRequest extends TeaModel {
     public Integer currentPage;
 
     /**
-     * <p>The logical relationship among multiple search conditions. Valid values:</p>
+     * <p>Specifies the logical relationship among multiple search conditions. Valid values:</p>
      * <ul>
-     * <li><strong>OR</strong>: The conditions are evaluated by using a logical OR.</li>
-     * <li><strong>AND</strong>: The conditions are evaluated by using a logical AND.</li>
+     * <li><strong>OR</strong>: Indicates an OR relationship among multiple search conditions.</li>
+     * <li><strong>AND</strong>: Indicates an AND relationship among multiple search conditions.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -48,9 +48,9 @@ public class DescribeImageRepoDetailListRequest extends TeaModel {
     public String logicalExp;
 
     /**
-     * <p>The maximum number of entries per page when using paging. Default value: 20. If you leave this parameter empty, 20 entries are returned per page.</p>
+     * <p>The maximum number of entries to return on each page in paging. The default number of entries per page is 20. If this parameter is left empty, 20 entries are returned by default.</p>
      * <blockquote>
-     * <p>Do not leave PageSize empty.</p>
+     * <p>Specify a value for this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -58,6 +58,24 @@ public class DescribeImageRepoDetailListRequest extends TeaModel {
      */
     @NameInMap("PageSize")
     public Integer pageSize;
+
+    /**
+     * <p>The sort field. Valid values: HAS_RISK_IMAGE_COUNT, VUL_COUNT, and HC_COUNT. If this parameter is not specified, the repositories are sorted in descending order of repository name.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>HAS_RISK_IMAGE_COUNT</p>
+     */
+    @NameInMap("SortField")
+    public String sortField;
+
+    /**
+     * <p>The sort order. Valid values: ASC and DESC. Default value: DESC when SortField is specified.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>DESC</p>
+     */
+    @NameInMap("SortOrder")
+    public String sortOrder;
 
     public static DescribeImageRepoDetailListRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeImageRepoDetailListRequest self = new DescribeImageRepoDetailListRequest();
@@ -94,6 +112,22 @@ public class DescribeImageRepoDetailListRequest extends TeaModel {
     }
     public Integer getPageSize() {
         return this.pageSize;
+    }
+
+    public DescribeImageRepoDetailListRequest setSortField(String sortField) {
+        this.sortField = sortField;
+        return this;
+    }
+    public String getSortField() {
+        return this.sortField;
+    }
+
+    public DescribeImageRepoDetailListRequest setSortOrder(String sortOrder) {
+        this.sortOrder = sortOrder;
+        return this;
+    }
+    public String getSortOrder() {
+        return this.sortOrder;
     }
 
 }

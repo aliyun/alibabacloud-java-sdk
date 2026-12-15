@@ -5,7 +5,16 @@ import com.aliyun.tea.*;
 
 public class DescribeImageCriteriaRequest extends TeaModel {
     /**
-     * <p>The fuzzy match value used to query images.</p>
+     * <p>The filter scenario. When set to IMAGE_ASSET, returns the risk level and repository namespace filter options for the image asset list.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>IMAGE_ASSET</p>
+     */
+    @NameInMap("CriteriaScene")
+    public String criteriaScene;
+
+    /**
+     * <p>The fuzzy match value entered when querying images.</p>
      * <blockquote>
      * <p>This parameter supports fuzzy queries for image IDs, image tags, image instance IDs, image repository names, image repository IDs, image repository namespaces, image regions, image digests, and image repository types.</p>
      * </blockquote>
@@ -19,6 +28,14 @@ public class DescribeImageCriteriaRequest extends TeaModel {
     public static DescribeImageCriteriaRequest build(java.util.Map<String, ?> map) throws Exception {
         DescribeImageCriteriaRequest self = new DescribeImageCriteriaRequest();
         return TeaModel.build(map, self);
+    }
+
+    public DescribeImageCriteriaRequest setCriteriaScene(String criteriaScene) {
+        this.criteriaScene = criteriaScene;
+        return this;
+    }
+    public String getCriteriaScene() {
+        return this.criteriaScene;
     }
 
     public DescribeImageCriteriaRequest setValue(String value) {

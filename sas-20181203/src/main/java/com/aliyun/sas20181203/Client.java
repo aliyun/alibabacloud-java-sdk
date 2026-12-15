@@ -18066,7 +18066,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the image search criteria.</p>
+     * <p>Retrieves image search criteria.</p>
      * 
      * @param request DescribeImageCriteriaRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -18075,6 +18075,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public DescribeImageCriteriaResponse describeImageCriteriaWithOptions(DescribeImageCriteriaRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.criteriaScene)) {
+            query.put("CriteriaScene", request.criteriaScene);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.value)) {
             query.put("Value", request.value);
         }
@@ -18098,7 +18102,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the image search criteria.</p>
+     * <p>Retrieves image search criteria.</p>
      * 
      * @param request DescribeImageCriteriaRequest
      * @return DescribeImageCriteriaResponse
@@ -18518,7 +18522,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of images.</p>
+     * <p>Queries the list of images.</p>
      * 
      * @param request DescribeImageInstancesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -18547,6 +18551,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("Scanned", request.scanned);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.sortField)) {
+            query.put("SortField", request.sortField);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sortOrder)) {
+            query.put("SortOrder", request.sortOrder);
+        }
+
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
         ));
@@ -18566,7 +18578,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of images.</p>
+     * <p>Queries the list of images.</p>
      * 
      * @param request DescribeImageInstancesRequest
      * @return DescribeImageInstancesResponse
@@ -18959,6 +18971,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
             query.put("PageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sortField)) {
+            query.put("SortField", request.sortField);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sortOrder)) {
+            query.put("SortOrder", request.sortOrder);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
@@ -32226,7 +32246,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the grayscale status of console feature modules.</p>
+     * <p>Retrieves the canary release status of console feature modules.</p>
      * 
      * @param request GetConsoleFuncGrayStatusRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -32241,6 +32261,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.lang)) {
             query.put("Lang", request.lang);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.resourceDirectoryAccountId)) {
+            query.put("ResourceDirectoryAccountId", request.resourceDirectoryAccountId);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
@@ -32262,7 +32286,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the grayscale status of console feature modules.</p>
+     * <p>Retrieves the canary release status of console feature modules.</p>
      * 
      * @param request GetConsoleFuncGrayStatusRequest
      * @return GetConsoleFuncGrayStatusResponse
@@ -42759,7 +42783,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Query plugin information of an asset.</p>
+     * <p>Queries the plug-in information of an asset.</p>
      * 
      * @param tmpReq ListPluginForUuidRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -42801,7 +42825,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Query plugin information of an asset.</p>
+     * <p>Queries the plug-in information of an asset.</p>
      * 
      * @param request ListPluginForUuidRequest
      * @return ListPluginForUuidResponse

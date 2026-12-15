@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetConsoleFuncGrayStatusResponseBody extends TeaModel {
     /**
-     * <p>The returned result.</p>
+     * <p>The returned results.</p>
      */
     @NameInMap("Data")
     public GetConsoleFuncGrayStatusResponseBodyData data;
@@ -101,13 +101,13 @@ public class GetConsoleFuncGrayStatusResponseBody extends TeaModel {
 
     public static class GetConsoleFuncGrayStatusResponseBodyData extends TeaModel {
         /**
-         * <p>The list of unmatched APIs.</p>
+         * <p>The list of APIs that are not hit.</p>
          */
         @NameInMap("ExcludeApiList")
         public java.util.List<GetConsoleFuncGrayStatusResponseBodyDataExcludeApiList> excludeApiList;
 
         /**
-         * <p>Indicates whether the grayscale release is hit.</p>
+         * <p>Indicates whether the canary release is hit.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
