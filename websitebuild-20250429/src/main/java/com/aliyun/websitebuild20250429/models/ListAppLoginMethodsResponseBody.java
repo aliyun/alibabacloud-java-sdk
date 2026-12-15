@@ -62,7 +62,7 @@ public class ListAppLoginMethodsResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The list of currently valid logon methods and the allowed registration types for the instance.</p>
+     * <p>The list of currently valid logon methods and allowed registration types for the instance.</p>
      */
     @NameInMap("Module")
     public ListAppLoginMethodsResponseBodyModule module;
@@ -296,13 +296,13 @@ public class ListAppLoginMethodsResponseBody extends TeaModel {
 
     public static class ListAppLoginMethodsResponseBodyModule extends TeaModel {
         /**
-         * <p>The list of valid logon methods. An empty array is returned if no methods are available.</p>
+         * <p>The list of valid logon methods. An empty array is returned if no methods are currently available.</p>
          */
         @NameInMap("LoginMethods")
         public java.util.List<ListAppLoginMethodsResponseBodyModuleLoginMethods> loginMethods;
 
         /**
-         * <p>The allowed registration types for the instance. The standard logon mode supports PHONE_OTP.</p>
+         * <p>The registration types allowed for the instance. The formal logon mode supports PHONE_OTP.</p>
          */
         @NameInMap("SupportedTypes")
         public java.util.List<String> supportedTypes;

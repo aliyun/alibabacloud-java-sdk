@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AppAiStaff extends TeaModel {
     /**
-     * <p>The employee ID.</p>
+     * <p>The staff ID.</p>
      * 
      * <strong>example:</strong>
      * <p>370196</p>
@@ -14,13 +14,19 @@ public class AppAiStaff extends TeaModel {
     public String staffId;
 
     /**
-     * <p>The employee name.</p>
+     * <p>The staff name.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Website customer service assistant</p>
      */
     @NameInMap("StaffName")
     public String staffName;
 
     /**
-     * <p>The employee type.</p>
+     * <p>The staff type.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>SALE_ASSISTANT</p>
      */
     @NameInMap("StaffType")
     public String staffType;

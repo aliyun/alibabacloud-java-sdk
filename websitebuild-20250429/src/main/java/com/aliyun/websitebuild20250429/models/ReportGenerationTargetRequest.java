@@ -15,7 +15,7 @@ public class ReportGenerationTargetRequest extends TeaModel {
     public String bizId;
 
     /**
-     * <p>The event ID. It is used only for event association and can vary across different retries of the same task. Required. The value must be 1 to 96 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens.</p>
+     * <p>The event ID. Used only for event association and can change across retries of the same task. Required. The value must be 1 to 96 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -45,7 +45,7 @@ public class ReportGenerationTargetRequest extends TeaModel {
     public String providerAppId;
 
     /**
-     * <p>The ID of the generation task in the partner application. Keep this value consistent during retries. Required. The value must be 1 to 96 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens.</p>
+     * <p>The generation task ID in the partner application. Must remain consistent across retries. Required. The value must be 1 to 96 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

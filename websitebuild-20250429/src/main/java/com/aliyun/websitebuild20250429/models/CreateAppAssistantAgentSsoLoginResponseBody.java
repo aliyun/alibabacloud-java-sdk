@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateAppAssistantAgentSsoLoginResponseBody extends TeaModel {
     /**
-     * <p>The detailed reasons for the access denial.</p>
+     * <p>The details of the access denial.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -41,9 +41,9 @@ public class CreateAppAssistantAgentSsoLoginResponseBody extends TeaModel {
     public String dynamicCode;
 
     /**
-     * <p>The dynamic error message, which is used to replace the <code>%s</code> placeholder in the <strong>ErrMessage</strong> response parameter.</p>
+     * <p>The dynamic error message, which is used to replace <code>%s</code> in the <strong>ErrMessage</strong> response parameter.</p>
      * <blockquote>
-     * <p>If <strong>ErrMessage</strong> returns <strong>The Value of Input Parameter %s is not valid</strong> and <strong>DynamicMessage</strong> returns <strong>DtsJobId</strong>, it indicates that the <strong>DtsJobId</strong> request parameter is invalid.</p>
+     * <p>If <strong>ErrMessage</strong> returns <strong>The Value of Input Parameter %s is not valid</strong> and <strong>DynamicMessage</strong> returns <strong>DtsJobId</strong>, the specified <strong>DtsJobId</strong> request parameter is invalid.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -65,7 +65,7 @@ public class CreateAppAssistantAgentSsoLoginResponseBody extends TeaModel {
     public CreateAppAssistantAgentSsoLoginResponseBodyModule module;
 
     /**
-     * <p>Id of the request</p>
+     * <p>The unique identifier of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>6C6B99AC-39EC-5350-874C-204128C905E6</p>
@@ -86,7 +86,7 @@ public class CreateAppAssistantAgentSsoLoginResponseBody extends TeaModel {
      * <p>The exception message.</p>
      * 
      * <strong>example:</strong>
-     * <p>System exception</p>
+     * <p>System error</p>
      */
     @NameInMap("RootErrorMsg")
     public String rootErrorMsg;
@@ -195,16 +195,16 @@ public class CreateAppAssistantAgentSsoLoginResponseBody extends TeaModel {
 
     public static class CreateAppAssistantAgentSsoLoginResponseBodyModule extends TeaModel {
         /**
-         * <p>The expiration timestamp.</p>
+         * <p>The expiration time of the single sign-on URL. This field is not populated in the current service implementation. The example uses a Unix timestamp in milliseconds to demonstrate the integer format.</p>
          * 
          * <strong>example:</strong>
-         * <p>2025-07-30T16:00Z</p>
+         * <p>1753891200000</p>
          */
         @NameInMap("ExpireTime")
         public Long expireTime;
 
         /**
-         * <p>The platform-specific extension fields.</p>
+         * <p>The platform-specific extension field.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -222,7 +222,7 @@ public class CreateAppAssistantAgentSsoLoginResponseBody extends TeaModel {
         public String platformType;
 
         /**
-         * <p>The SSO logon-free URL.</p>
+         * <p>The single sign-on URL.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://sso.agent">https://sso.agent</a></p>

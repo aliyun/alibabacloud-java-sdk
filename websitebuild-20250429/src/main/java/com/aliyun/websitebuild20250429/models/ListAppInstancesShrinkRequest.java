@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAppInstancesShrinkRequest extends TeaModel {
     /**
-     * <p>The application type. Valid values: PC_WebSite (web application) and Mini_Program (mini program). If this parameter is not specified or is left empty, no filtering by type is performed. Historical missing, NULL, or empty types are compatible with PC_WebSite.</p>
+     * <p>The application type. Valid values: PC_WebSite for web applications and Mini_Program for mini programs. If this parameter is not specified or is left empty, no filtering by type is performed. Historical missing, NULL, or empty types are treated as PC_WebSite.</p>
      * 
      * <strong>example:</strong>
      * <p>PC_WebSite</p>
@@ -23,13 +23,13 @@ public class ListAppInstancesShrinkRequest extends TeaModel {
     public String bizId;
 
     /**
-     * <p>The list of business IDs for application instances.</p>
+     * <p>The list of business IDs for the application instances.</p>
      */
     @NameInMap("BizIds")
     public String bizIdsShrink;
 
     /**
-     * <p>Used only in the CONTENT_CREATION pattern. Performs an exact match on the full attached domain name and is mutually exclusive with Query. The protocol, port, and path are not included.</p>
+     * <p>The attached domain name. Used only in the CONTENT_CREATION pattern. This parameter requires an exact match for the fully attached domain name, and is mutually exclusive with Query. It does not include the protocol, port, or path.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="http://www.example.com">www.example.com</a></p>
@@ -65,8 +65,7 @@ public class ListAppInstancesShrinkRequest extends TeaModel {
     public String extend;
 
     /**
-     * <p>The maximum number of results per query.</p>
-     * <p>Valid values: 10 to 100. Default value: 20.</p>
+     * <p>The number of results per query. Valid values: 10 to 100. Default value: 20.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -75,7 +74,7 @@ public class ListAppInstancesShrinkRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token for the next query. This parameter is empty if no next query exists.</p>
+     * <p>The token used to start the next query. This parameter is empty if no subsequent query is required.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAARbaCuN6hiD08qrLdwJ9Fh3BFw8paIJ7ylB6A7Qn9JjM</p>
@@ -93,7 +92,7 @@ public class ListAppInstancesShrinkRequest extends TeaModel {
     public String orderColumn;
 
     /**
-     * <p>The sort order. Valid values: ASC, DESC.</p>
+     * <p>The sort order. Valid values: ASC and DESC.</p>
      * 
      * <strong>example:</strong>
      * <p>DOWNGRADE</p>
@@ -111,7 +110,7 @@ public class ListAppInstancesShrinkRequest extends TeaModel {
     public Integer pageNum;
 
     /**
-     * <p>The number of entries per page. Default value: 10.</p>
+     * <p>The page size. Default value: 10.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -120,7 +119,7 @@ public class ListAppInstancesShrinkRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The query parameter.</p>
+     * <p>The query parameter. In CONTENT_CREATION mode, this parameter matches the application name or keywords of valid bound domain names, and is mutually exclusive with Domain.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;RequestId&quot;:&quot;&quot;}</p>
@@ -129,7 +128,7 @@ public class ListAppInstancesShrinkRequest extends TeaModel {
     public String query;
 
     /**
-     * <p>The query mode. CONTENT_CREATION indicates a lightweight query for the content creation site selector, which queries only published sites and does not load aggregated information such as profiles, services, and AI staff.</p>
+     * <p>The query mode. CONTENT_CREATION is used for SEO and content creation site selection. BRAND_KNOWLEDGE is used for brand knowledge base site selection and returns the preferred public domain name and its type. Both modes are lightweight queries that only query published sites and do not load aggregated information such as profiles, services, and AI staff.</p>
      * 
      * <strong>example:</strong>
      * <p>CONTENT_CREATION</p>
@@ -138,7 +137,7 @@ public class ListAppInstancesShrinkRequest extends TeaModel {
     public String queryMode;
 
     /**
-     * <p>The status scope.</p>
+     * <p>The status range.</p>
      */
     @NameInMap("StatusList")
     public String statusListShrink;

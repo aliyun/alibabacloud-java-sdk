@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RemoveAppLoginMethodResponseBody extends TeaModel {
     /**
-     * <p>The access denial details returned by the gateway, typically a JSON string. Used only when authentication fails and the gateway provides details.</p>
+     * <p>The details of the access denial returned by the gateway, typically a JSON string. This parameter is used only when authentication fails and the gateway provides details.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -14,13 +14,13 @@ public class RemoveAppLoginMethodResponseBody extends TeaModel {
     public String accessDeniedDetail;
 
     /**
-     * <p>Specifies whether retries are allowed for error responses. If true is returned, you can determine whether to retry based on the error message.</p>
+     * <p>Indicates whether retries are allowed for error responses. If true is returned, you can determine whether to retry based on the error message.</p>
      */
     @NameInMap("AllowRetry")
     public Boolean allowRetry;
 
     /**
-     * <p>The application name returned in the response, used to locate the service that generated the response.</p>
+     * <p>The application name returned in the response, which is used to locate the service that generated the response.</p>
      * 
      * <strong>example:</strong>
      * <p>msea-app-builder</p>
@@ -29,7 +29,7 @@ public class RemoveAppLoginMethodResponseBody extends TeaModel {
     public String appName;
 
     /**
-     * <p>The dynamic error code returned in the response, used to supplement error diagnostics.</p>
+     * <p>The dynamic error code returned in the response, which is used to supplement error diagnostics.</p>
      * 
      * <strong>example:</strong>
      * <p>INVALID_ARGUMENT</p>
@@ -38,28 +38,28 @@ public class RemoveAppLoginMethodResponseBody extends TeaModel {
     public String dynamicCode;
 
     /**
-     * <p>The dynamic error message returned in the response, used to supplement the error context.</p>
+     * <p>The dynamic error message returned in the response, which is used to supplement the error context.</p>
      * 
      * <strong>example:</strong>
-     * <p>Invalid BizId parameter</p>
+     * <p>The BizId parameter is invalid</p>
      */
     @NameInMap("DynamicMessage")
     public String dynamicMessage;
 
     /**
-     * <p>The list of parameters for the error message. Returned only when the error response carries parameters.</p>
+     * <p>The list of parameters for the error message. This parameter is returned only when the error response contains parameters.</p>
      */
     @NameInMap("ErrorArgs")
     public java.util.List<?> errorArgs;
 
     /**
-     * <p>The logon method removal result, including the operated logon method ID and the removal status.</p>
+     * <p>The logon method removal result, which includes the ID of the operated logon method and the removal status.</p>
      */
     @NameInMap("Module")
     public RemoveAppLoginMethodResponseBodyModule module;
 
     /**
-     * <p>The unique identifier of the API request, used to correlate request logs and troubleshoot issues.</p>
+     * <p>The unique identifier of the API request, which is used to correlate request logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>6C6B99AC-39EC-5350-874C-204128C905E6</p>
@@ -68,7 +68,7 @@ public class RemoveAppLoginMethodResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The root cause error code returned in the response for issue troubleshooting.</p>
+     * <p>The root cause error code returned in the response for troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>SYSTEM.ERROR</p>
@@ -77,7 +77,7 @@ public class RemoveAppLoginMethodResponseBody extends TeaModel {
     public String rootErrorCode;
 
     /**
-     * <p>The root cause error description returned in the response for issue troubleshooting.</p>
+     * <p>The root cause error message returned in the response for troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>System exception</p>
@@ -186,7 +186,7 @@ public class RemoveAppLoginMethodResponseBody extends TeaModel {
 
     public static class RemoveAppLoginMethodResponseBodyModule extends TeaModel {
         /**
-         * <p>The logon method ID in lowercase UUID format. You can obtain the ID from the registration result or list.</p>
+         * <p>The ID of the logon method in lowercase UUID format. You can obtain the ID from the registration result or the list.</p>
          * 
          * <strong>example:</strong>
          * <p>45d2f3e5-e67c-4fa9-81b4-b475cb9e843e</p>
@@ -195,7 +195,7 @@ public class RemoveAppLoginMethodResponseBody extends TeaModel {
         public String loginMethodId;
 
         /**
-         * <p>true indicates that a valid record is removed, and false indicates that the instance does not have the valid record. Retrying the same request returns the original response.</p>
+         * <p>Indicates whether a valid record was removed. A value of true indicates that a valid record was removed. A value of false indicates that the instance does not have the valid record. If you retry the same request, the original receipt is returned.</p>
          */
         @NameInMap("Removed")
         public Boolean removed;

@@ -14,13 +14,13 @@ public class ReportGenerationTargetResponseBody extends TeaModel {
     public String accessDeniedDetail;
 
     /**
-     * <p>Indicates whether retries are allowed for error responses. If true is returned, you can determine whether to retry based on the error message.</p>
+     * <p>Specifies whether retries are allowed for error responses. If true is returned, you can determine whether to retry based on the error message.</p>
      */
     @NameInMap("AllowRetry")
     public Boolean allowRetry;
 
     /**
-     * <p>The application name returned in the response, used to locate the service that generated the response.</p>
+     * <p>The application name returned in the response. Used to identify the service that generated the response.</p>
      * 
      * <strong>example:</strong>
      * <p>msea-app-builder</p>
@@ -29,7 +29,7 @@ public class ReportGenerationTargetResponseBody extends TeaModel {
     public String appName;
 
     /**
-     * <p>The dynamic error code returned in the response, used to supplement error diagnostics.</p>
+     * <p>The dynamic error code returned in the response. Used to supplement error diagnostics.</p>
      * 
      * <strong>example:</strong>
      * <p>INVALID_ARGUMENT</p>
@@ -38,7 +38,7 @@ public class ReportGenerationTargetResponseBody extends TeaModel {
     public String dynamicCode;
 
     /**
-     * <p>The dynamic error message returned in the response, used to supplement the error context.</p>
+     * <p>The dynamic error message returned in the response. Used to supplement the error context.</p>
      * 
      * <strong>example:</strong>
      * <p>Invalid BizId parameter</p>
@@ -47,19 +47,19 @@ public class ReportGenerationTargetResponseBody extends TeaModel {
     public String dynamicMessage;
 
     /**
-     * <p>The list of parameters for the error message. Returned only when the error response carries parameters.</p>
+     * <p>The list of parameters for the error message. Returned only when the error response contains parameters.</p>
      */
     @NameInMap("ErrorArgs")
     public java.util.List<?> errorArgs;
 
     /**
-     * <p>The acceptance result of the report. Check Result to determine whether the request is registered, conflicting, or rejected.</p>
+     * <p>The acceptance result of the submission. Check Result to determine whether the request is registered, conflicted, or rejected.</p>
      */
     @NameInMap("Module")
     public ReportGenerationTargetResponseBodyModule module;
 
     /**
-     * <p>The unique identifier of the API request, used to associate request logs and troubleshoot issues.</p>
+     * <p>The unique identifier of the API request. Used to associate request logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>6C6B99AC-39EC-5350-874C-204128C905E6</p>
@@ -68,7 +68,7 @@ public class ReportGenerationTargetResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The root cause error code returned in the response for issue troubleshooting.</p>
+     * <p>The root cause error code returned in the response. Used for troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>SYSTEM.ERROR</p>
@@ -77,7 +77,7 @@ public class ReportGenerationTargetResponseBody extends TeaModel {
     public String rootErrorCode;
 
     /**
-     * <p>The root cause error description returned in the response for issue troubleshooting.</p>
+     * <p>The root cause error message returned in the response. Used for troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>System error</p>
@@ -86,7 +86,7 @@ public class ReportGenerationTargetResponseBody extends TeaModel {
     public String rootErrorMsg;
 
     /**
-     * <p>The synchronous execution flag in the general response. Check Module for business processing results.</p>
+     * <p>The synchronous execution flag in the common response. For the business processing result, see Module.</p>
      */
     @NameInMap("Synchro")
     public Boolean synchro;
@@ -186,7 +186,7 @@ public class ReportGenerationTargetResponseBody extends TeaModel {
 
     public static class ReportGenerationTargetResponseBodyModule extends TeaModel {
         /**
-         * <p>RECEIVED indicates registration or a retry with the same value. CONFLICT indicates a conflict with the registered content. REJECTED indicates that the request does not meet the parameter, access scope, or binding requirements.</p>
+         * <p>The result status. RECEIVED indicates registration or identical resubmission. CONFLICT indicates a conflict with registered content. REJECTED indicates that the request does not meet parameter, access scope, or binding requirements.</p>
          * 
          * <strong>example:</strong>
          * <p>RECEIVED</p>

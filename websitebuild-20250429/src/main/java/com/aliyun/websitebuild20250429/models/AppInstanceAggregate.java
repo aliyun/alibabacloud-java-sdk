@@ -68,7 +68,7 @@ public class AppInstanceAggregate extends TeaModel {
     public String buildType;
 
     /**
-     * <p>The associated session information. The value is null if no session is associated.</p>
+     * <p>The value is null when no conversation is associated.</p>
      */
     @NameInMap("ConversationInfo")
     public AppInstanceAggregateConversationInfo conversationInfo;
@@ -111,6 +111,9 @@ public class AppInstanceAggregate extends TeaModel {
 
     /**
      * <p>The design specification ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>DESIGN001</p>
      */
     @NameInMap("DesignSpecId")
     public String designSpecId;
@@ -152,7 +155,7 @@ public class AppInstanceAggregate extends TeaModel {
     public String gmtDelete;
 
     /**
-     * <p>The update time.</p>
+     * <p>The modification time.</p>
      * 
      * <strong>example:</strong>
      * <p>2025-08-28T02:25:41Z</p>
@@ -188,7 +191,7 @@ public class AppInstanceAggregate extends TeaModel {
     public String name;
 
     /**
-     * <p>The current offline status. A value of true indicates that the website is currently offline. A value of false indicates that the website is not offline. Historical offline reasons do not determine the current status. If the current status cannot be determined or the legacy response does not contain this field, the caller must not default an unknown status to online.</p>
+     * <p>The current offline status. A value of true indicates that the website is currently offline. A value of false indicates that the website is not offline, and historical offline reasons do not determine the current status. If the current status cannot be determined or a legacy response may not contain this field, the caller must not default an unknown status to online.</p>
      */
     @NameInMap("Offline")
     public Boolean offline;
@@ -610,7 +613,7 @@ public class AppInstanceAggregate extends TeaModel {
 
     public static class AppInstanceAggregateConversationInfo extends TeaModel {
         /**
-         * <p>0 indicates that an empty session exists.</p>
+         * <p>A value of 0 indicates an empty conversation.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -653,7 +656,7 @@ public class AppInstanceAggregate extends TeaModel {
         public String gmtCreate;
 
         /**
-         * <p>The update time.</p>
+         * <p>The modification time.</p>
          * 
          * <strong>example:</strong>
          * <p>Wed Nov 26 10:15:28 CST 2025</p>
@@ -663,6 +666,9 @@ public class AppInstanceAggregate extends TeaModel {
 
         /**
          * <p>The record ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>123456</p>
          */
         @NameInMap("Id")
         public String id;
@@ -671,7 +677,7 @@ public class AppInstanceAggregate extends TeaModel {
          * <p>The mobile phone number.</p>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p>138****5678</p>
          */
         @NameInMap("Mobile")
         public String mobile;
@@ -832,8 +838,8 @@ public class AppInstanceAggregate extends TeaModel {
 
     public static class AppInstanceAggregateTags extends TeaModel {
         /**
-         * <p>The tag key of the instance. Valid values of N: <strong>1</strong> to <strong>20</strong>. The value cannot be an empty string.</p>
-         * <p>The value can be up to 64 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>. The value cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>The tag key of the instance. Valid values of N: <strong>1</strong> to <strong>20</strong>. If you specify this parameter, it cannot be an empty string.</p>
+         * <p>The tag key can be up to 64 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>Group</p>
@@ -842,8 +848,8 @@ public class AppInstanceAggregate extends TeaModel {
         public String tagKey;
 
         /**
-         * <p>The tag value of the instance. Valid values of N: <strong>1</strong> to <strong>20</strong>. The value can be an empty string.</p>
-         * <p>The value can be up to 128 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>. The value cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>The tag value of the instance. Valid values of N: <strong>1</strong> to <strong>20</strong>. If you specify this parameter, it can be an empty string.</p>
+         * <p>The tag value can be up to 128 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>ufo</p>

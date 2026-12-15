@@ -35,10 +35,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Applies to cloud-native instances that support mobile phone number login. Only the instance owner or a valid channel partner associated with the instance can call this operation. Currently, only PHONE_OTP is supported. Calling this operation only registers the phone number. The verification code is sent during the actual login process. If the same phone number is already registered, the original record is returned. Use the same ClientToken when retrying the same request.</p>
+     * <p>Applies to cloud-native instances that support mobile phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. Currently, only PHONE_OTP is supported. Calling this operation only registers the phone number. The verification code is sent during the actual logon. If the same phone number is already registered, the original record is returned. Use the same ClientToken when you retry the same request.</p>
      * 
      * <b>summary</b> : 
-     * <p>Registers a mobile phone number login method for a specified application instance and returns the login method ID, masked phone number, and registration time.</p>
+     * <p>Registers a mobile phone number logon method for a specified application instance and returns the logon method ID, masked phone number, and registration time.</p>
      * 
      * @param tmpReq AddAppLoginMethodRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -88,10 +88,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Applies to cloud-native instances that support mobile phone number login. Only the instance owner or a valid channel partner associated with the instance can call this operation. Currently, only PHONE_OTP is supported. Calling this operation only registers the phone number. The verification code is sent during the actual login process. If the same phone number is already registered, the original record is returned. Use the same ClientToken when retrying the same request.</p>
+     * <p>Applies to cloud-native instances that support mobile phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. Currently, only PHONE_OTP is supported. Calling this operation only registers the phone number. The verification code is sent during the actual logon. If the same phone number is already registered, the original record is returned. Use the same ClientToken when you retry the same request.</p>
      * 
      * <b>summary</b> : 
-     * <p>Registers a mobile phone number login method for a specified application instance and returns the login method ID, masked phone number, and registration time.</p>
+     * <p>Registers a mobile phone number logon method for a specified application instance and returns the logon method ID, masked phone number, and registration time.</p>
      * 
      * @param request AddAppLoginMethodRequest
      * @return AddAppLoginMethodResponse
@@ -961,7 +961,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Retrieves the configuration information of the code generation plug-in.</p>
      * 
      * <b>summary</b> : 
-     * <p>Generates an SSO logon-free URL for the application assistant.</p>
+     * <p>Generates the single sign-on URL for the application assistant agent.</p>
      * 
      * @param request CreateAppAssistantAgentSsoLoginRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1004,7 +1004,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Retrieves the configuration information of the code generation plug-in.</p>
      * 
      * <b>summary</b> : 
-     * <p>Generates an SSO logon-free URL for the application assistant.</p>
+     * <p>Generates the single sign-on URL for the application assistant agent.</p>
      * 
      * @param request CreateAppAssistantAgentSsoLoginRequest
      * @return CreateAppAssistantAgentSsoLoginResponse
@@ -3372,10 +3372,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries application instance information.</p>
+     * <p>Queries the application instance information.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries application instance information.</p>
+     * <p>Queries the application instance information.</p>
      * 
      * @param request GetAppInstanceForAdminRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3411,10 +3411,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries application instance information.</p>
+     * <p>Queries the application instance information.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries application instance information.</p>
+     * <p>Queries the application instance information.</p>
      * 
      * @param request GetAppInstanceForAdminRequest
      * @return GetAppInstanceForAdminResponse
@@ -4549,6 +4549,56 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public GetIcpFilingInfoForPartnerResponse getIcpFilingInfoForPartner(GetIcpFilingInfoForPartnerRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.getIcpFilingInfoForPartnerWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>合作商生图任务查询接口，按任务标识返回当前主账号任务的执行状态、数量统计和成功图片；查询可唤醒后台同步未完成任务。</p>
+     * 
+     * <b>summary</b> : 
+     * <p>查询合作商生图任务</p>
+     * 
+     * @param request GetImageGenerationTaskForPartnerRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetImageGenerationTaskForPartnerResponse
+     */
+    public GetImageGenerationTaskForPartnerResponse getImageGenerationTaskForPartnerWithOptions(GetImageGenerationTaskForPartnerRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.taskId)) {
+            query.put("TaskId", request.taskId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetImageGenerationTaskForPartner"),
+            new TeaPair("version", "2025-04-29"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetImageGenerationTaskForPartnerResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>合作商生图任务查询接口，按任务标识返回当前主账号任务的执行状态、数量统计和成功图片；查询可唤醒后台同步未完成任务。</p>
+     * 
+     * <b>summary</b> : 
+     * <p>查询合作商生图任务</p>
+     * 
+     * @param request GetImageGenerationTaskForPartnerRequest
+     * @return GetImageGenerationTaskForPartnerResponse
+     */
+    public GetImageGenerationTaskForPartnerResponse getImageGenerationTaskForPartner(GetImageGenerationTaskForPartnerRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getImageGenerationTaskForPartnerWithOptions(request, runtime);
     }
 
     /**
@@ -5790,7 +5840,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of application instances.</p>
+     * <p>Queries application instances.</p>
      * 
      * @param tmpReq ListAppInstancesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5892,7 +5942,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of application instances.</p>
+     * <p>Queries application instances.</p>
      * 
      * @param request ListAppInstancesRequest
      * @return ListAppInstancesResponse
@@ -5904,10 +5954,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Applies to cloud-native instances that support phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. If the result is empty, LoginMethods returns an empty array. This operation returns all valid records for the instance at once. Omit the reserved pagination parameters when you call this operation.</p>
+     * <p>Applicable to cloud-native instances that support mobile phone logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. If the result is empty, LoginMethods returns an empty array. This operation returns all valid records for the instance at once. Omit the reserved pagination parameters when calling this operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the valid logon methods and supported registration types for a specified instance. Phone numbers are returned in a masked format.</p>
+     * <p>Queries the currently valid logon methods and supported registration types for a specified instance. Phone numbers are returned in a masked format.</p>
      * 
      * @param request ListAppLoginMethodsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5947,10 +5997,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Applies to cloud-native instances that support phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. If the result is empty, LoginMethods returns an empty array. This operation returns all valid records for the instance at once. Omit the reserved pagination parameters when you call this operation.</p>
+     * <p>Applicable to cloud-native instances that support mobile phone logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. If the result is empty, LoginMethods returns an empty array. This operation returns all valid records for the instance at once. Omit the reserved pagination parameters when calling this operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the valid logon methods and supported registration types for a specified instance. Phone numbers are returned in a masked format.</p>
+     * <p>Queries the currently valid logon methods and supported registration types for a specified instance. Phone numbers are returned in a masked format.</p>
      * 
      * @param request ListAppLoginMethodsRequest
      * @return ListAppLoginMethodsResponse
@@ -5962,10 +6012,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the configuration information of code generation plug-ins.</p>
+     * <p>Retrieves the configuration information of the code generation plugin.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the list of code generation plug-in configurations.</p>
+     * <p>Queries a list of coding plugin configurations.</p>
      * 
      * @param request ListAppPluginConfigsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6005,10 +6055,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the configuration information of code generation plug-ins.</p>
+     * <p>Retrieves the configuration information of the code generation plugin.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the list of code generation plug-in configurations.</p>
+     * <p>Queries a list of coding plugin configurations.</p>
      * 
      * @param request ListAppPluginConfigsRequest
      * @return ListAppPluginConfigsResponse
@@ -9333,10 +9383,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Applies to cloud-native enterprise instances that support mobile phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. You can obtain the LoginMethodId from AddAppLoginMethod or ListAppLoginMethods. If the record no longer exists, Removed is false. When you retry the same request, use the same ClientToken to return the original processing result.</p>
+     * <p>Applies to cloud-native instances that support mobile phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. You can obtain the LoginMethodId from AddAppLoginMethod or ListAppLoginMethods. If the record no longer exists, Removed is false. When you retry the same request, use the same ClientToken to return the original processing result.</p>
      * 
      * <b>summary</b> : 
-     * <p>Removes the logon method of a specified instance by logon method ID and returns whether the removal is successful.</p>
+     * <p>Removes a logon method from a specified instance by logon method ID and returns whether the removal was successful.</p>
      * 
      * @param request RemoveAppLoginMethodRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9376,10 +9426,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Applies to cloud-native enterprise instances that support mobile phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. You can obtain the LoginMethodId from AddAppLoginMethod or ListAppLoginMethods. If the record no longer exists, Removed is false. When you retry the same request, use the same ClientToken to return the original processing result.</p>
+     * <p>Applies to cloud-native instances that support mobile phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. You can obtain the LoginMethodId from AddAppLoginMethod or ListAppLoginMethods. If the record no longer exists, Removed is false. When you retry the same request, use the same ClientToken to return the original processing result.</p>
      * 
      * <b>summary</b> : 
-     * <p>Removes the logon method of a specified instance by logon method ID and returns whether the removal is successful.</p>
+     * <p>Removes a logon method from a specified instance by logon method ID and returns whether the removal was successful.</p>
      * 
      * @param request RemoveAppLoginMethodRequest
      * @return RemoveAppLoginMethodResponse
@@ -9633,10 +9683,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Only authorized partner services can call this operation. ProviderAppId must be bound to the BizId in the current environment. If the same instance and target are reported again for the same application and task, RECEIVED is returned. If the target or instance conflicts, CONFLICT is returned. EventId is used to track reporting events.</p>
+     * <p>Only authorized partner services can call this operation. ProviderAppId must be bound to the BizId in the current environment. If the same application and task report the same instance and target again, RECEIVED is returned. If the target or instance conflicts, CONFLICT is returned. EventId is used to track the submission event.</p>
      * 
      * <b>summary</b> : 
-     * <p>Reports generation targets based on application and task identifiers and returns registration, conflict, or rejection results.</p>
+     * <p>Submits the generation target based on the application and task identifiers. Returns a registration, conflict, or rejection result.</p>
      * 
      * @param request ReportGenerationTargetRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -9684,10 +9734,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Only authorized partner services can call this operation. ProviderAppId must be bound to the BizId in the current environment. If the same instance and target are reported again for the same application and task, RECEIVED is returned. If the target or instance conflicts, CONFLICT is returned. EventId is used to track reporting events.</p>
+     * <p>Only authorized partner services can call this operation. ProviderAppId must be bound to the BizId in the current environment. If the same application and task report the same instance and target again, RECEIVED is returned. If the target or instance conflicts, CONFLICT is returned. EventId is used to track the submission event.</p>
      * 
      * <b>summary</b> : 
-     * <p>Reports generation targets based on application and task identifiers and returns registration, conflict, or rejection results.</p>
+     * <p>Submits the generation target based on the application and task identifiers. Returns a registration, conflict, or rejection result.</p>
      * 
      * @param request ReportGenerationTargetRequest
      * @return ReportGenerationTargetResponse
@@ -10441,10 +10491,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. If ContractVersion=2 is passed, a flow is returned, and you can subsequently call VerifyAppInstanceLoginForPartner to send and verify codes step by step. If ContractVersion is omitted, the compatibility mode is used. In this mode, a phone number is submitted upon initiation, and a challenge is returned upon success. When retrying the same request, reuse the ClientToken.</p>
+     * <p>Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. If ContractVersion=2 is passed, a flow is returned, and you can subsequently call VerifyAppInstanceLoginForPartner to send and verify codes step by step. If ContractVersion is omitted, compatibility mode is used. In this mode, submit a phone number when initiating the request, and a challenge is returned upon success. Reuse the ClientToken for retries of the same request.</p>
      * 
      * <b>summary</b> : 
-     * <p>Initiates the logon process for a specified instance on behalf of a partner. The flow mode returns a flow, and the compatibility mode returns an SMS verification code challenge.</p>
+     * <p>Initiates the logon process of a specified instance for a partner. Returns a flow in flow mode, or an SMS verification code challenge in compatibility mode.</p>
      * 
      * @param tmpReq StartAppInstanceLoginForPartnerRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10510,10 +10560,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. If ContractVersion=2 is passed, a flow is returned, and you can subsequently call VerifyAppInstanceLoginForPartner to send and verify codes step by step. If ContractVersion is omitted, the compatibility mode is used. In this mode, a phone number is submitted upon initiation, and a challenge is returned upon success. When retrying the same request, reuse the ClientToken.</p>
+     * <p>Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. If ContractVersion=2 is passed, a flow is returned, and you can subsequently call VerifyAppInstanceLoginForPartner to send and verify codes step by step. If ContractVersion is omitted, compatibility mode is used. In this mode, submit a phone number when initiating the request, and a challenge is returned upon success. Reuse the ClientToken for retries of the same request.</p>
      * 
      * <b>summary</b> : 
-     * <p>Initiates the logon process for a specified instance on behalf of a partner. The flow mode returns a flow, and the compatibility mode returns an SMS verification code challenge.</p>
+     * <p>Initiates the logon process of a specified instance for a partner. Returns a flow in flow mode, or an SMS verification code challenge in compatibility mode.</p>
      * 
      * @param request StartAppInstanceLoginForPartnerRequest
      * @return StartAppInstanceLoginForPartnerResponse
@@ -10583,6 +10633,68 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public SubmitAppSeoIndexResponse submitAppSeoIndex(SubmitAppSeoIndexRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.submitAppSeoIndexWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>合作商异步批量生图接口，按提交项生成图片并在受理后返回任务标识；生成过程异步执行，通过查询接口获取任务状态和成功图片。</p>
+     * 
+     * <b>summary</b> : 
+     * <p>提交合作商异步批量生图任务</p>
+     * 
+     * @param request SubmitImageGenerationTaskForPartnerRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return SubmitImageGenerationTaskForPartnerResponse
+     */
+    public SubmitImageGenerationTaskForPartnerResponse submitImageGenerationTaskForPartnerWithOptions(SubmitImageGenerationTaskForPartnerRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.items)) {
+            query.put("Items", request.items);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.measure)) {
+            query.put("Measure", request.measure);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.siteId)) {
+            query.put("SiteId", request.siteId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "SubmitImageGenerationTaskForPartner"),
+            new TeaPair("version", "2025-04-29"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new SubmitImageGenerationTaskForPartnerResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>合作商异步批量生图接口，按提交项生成图片并在受理后返回任务标识；生成过程异步执行，通过查询接口获取任务状态和成功图片。</p>
+     * 
+     * <b>summary</b> : 
+     * <p>提交合作商异步批量生图任务</p>
+     * 
+     * @param request SubmitImageGenerationTaskForPartnerRequest
+     * @return SubmitImageGenerationTaskForPartnerResponse
+     */
+    public SubmitImageGenerationTaskForPartnerResponse submitImageGenerationTaskForPartner(SubmitImageGenerationTaskForPartnerRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.submitImageGenerationTaskForPartnerWithOptions(request, runtime);
     }
 
     /**
@@ -11921,10 +12033,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. In flow mode, submit the Step and ExpectedGeneration parameters based on Flow.Next, and reuse the BrowserBinding value from the initiation. In compatibility mode, use ChallengeId and Proof to complete the verification. Reuse the ClientToken for retries of the same operation. Keep the returned SessionRef secure.</p>
+     * <p>Only authorized partner services can call this operation. BizId and AppId must be bound in the current environment. In flow mode, submit Step and ExpectedGeneration according to Flow.Next, and retain the BrowserBinding used at initiation. In compatibility mode, use ChallengeId and Proof to complete verification. Retain the ClientToken for retries of the same operation. Keep the returned SessionRef secure.</p>
      * 
      * <b>summary</b> : 
-     * <p>Executes the login step to send, resend, or verify an SMS verification code. Issues a workbench session for the current site upon successful verification.</p>
+     * <p>Sends, resends, or verifies an SMS verification code based on the logon flow. Issues a workbench session for the current site upon successful verification.</p>
      * 
      * @param tmpReq VerifyAppInstanceLoginForPartnerRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -12018,10 +12130,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. In flow mode, submit the Step and ExpectedGeneration parameters based on Flow.Next, and reuse the BrowserBinding value from the initiation. In compatibility mode, use ChallengeId and Proof to complete the verification. Reuse the ClientToken for retries of the same operation. Keep the returned SessionRef secure.</p>
+     * <p>Only authorized partner services can call this operation. BizId and AppId must be bound in the current environment. In flow mode, submit Step and ExpectedGeneration according to Flow.Next, and retain the BrowserBinding used at initiation. In compatibility mode, use ChallengeId and Proof to complete verification. Retain the ClientToken for retries of the same operation. Keep the returned SessionRef secure.</p>
      * 
      * <b>summary</b> : 
-     * <p>Executes the login step to send, resend, or verify an SMS verification code. Issues a workbench session for the current site upon successful verification.</p>
+     * <p>Sends, resends, or verifies an SMS verification code based on the logon flow. Issues a workbench session for the current site upon successful verification.</p>
      * 
      * @param request VerifyAppInstanceLoginForPartnerRequest
      * @return VerifyAppInstanceLoginForPartnerResponse

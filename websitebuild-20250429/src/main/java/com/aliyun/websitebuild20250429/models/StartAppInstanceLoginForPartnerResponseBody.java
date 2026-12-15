@@ -14,13 +14,13 @@ public class StartAppInstanceLoginForPartnerResponseBody extends TeaModel {
     public String accessDeniedDetail;
 
     /**
-     * <p>Specifies whether the error response allows retries. If true is returned, you can determine whether to retry based on the error message.</p>
+     * <p>Indicates whether retries are allowed for error responses. If true is returned, you can decide whether to retry based on the error message.</p>
      */
     @NameInMap("AllowRetry")
     public Boolean allowRetry;
 
     /**
-     * <p>The application name carried in the response, used to locate the service that generated the response.</p>
+     * <p>The application name returned in the response, used to locate the service that generated the response.</p>
      * 
      * <strong>example:</strong>
      * <p>msea-app-builder</p>
@@ -29,7 +29,7 @@ public class StartAppInstanceLoginForPartnerResponseBody extends TeaModel {
     public String appName;
 
     /**
-     * <p>The dynamic error code carried in the response, used to supplement error diagnostics.</p>
+     * <p>The dynamic error code returned in the response, used to supplement error diagnostics.</p>
      * 
      * <strong>example:</strong>
      * <p>INVALID_ARGUMENT</p>
@@ -38,7 +38,7 @@ public class StartAppInstanceLoginForPartnerResponseBody extends TeaModel {
     public String dynamicCode;
 
     /**
-     * <p>The dynamic error message carried in the response, used to supplement the error context.</p>
+     * <p>The dynamic error message returned in the response, used to supplement error context.</p>
      * 
      * <strong>example:</strong>
      * <p>The BizId parameter is invalid</p>
@@ -47,13 +47,13 @@ public class StartAppInstanceLoginForPartnerResponseBody extends TeaModel {
     public String dynamicMessage;
 
     /**
-     * <p>The list of parameters for the error message. Returned only when the error response carries parameters.</p>
+     * <p>The parameter list of the error message. Returned only when the error response carries parameters.</p>
      */
     @NameInMap("ErrorArgs")
     public java.util.List<?> errorArgs;
 
     /**
-     * <p>The logon initiation result, which returns a flow or a challenge based on the selected mode.</p>
+     * <p>The logon initiation result. Returns a flow or a challenge based on the selected mode.</p>
      */
     @NameInMap("Module")
     public StartAppInstanceLoginForPartnerResponseBodyModule module;
@@ -68,7 +68,7 @@ public class StartAppInstanceLoginForPartnerResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The root cause error code carried in the response for issue troubleshooting.</p>
+     * <p>The root cause error code returned in the response for issue troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>SYSTEM.ERROR</p>
@@ -77,7 +77,7 @@ public class StartAppInstanceLoginForPartnerResponseBody extends TeaModel {
     public String rootErrorCode;
 
     /**
-     * <p>The root cause error description carried in the response for issue troubleshooting.</p>
+     * <p>The root cause error description returned in the response for issue troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>System exception</p>
@@ -86,7 +86,7 @@ public class StartAppInstanceLoginForPartnerResponseBody extends TeaModel {
     public String rootErrorMsg;
 
     /**
-     * <p>The synchronous execution flag in the common response. Refer to Module for the business processing result.</p>
+     * <p>The synchronous execution flag in the common response. Check Module for the business processing result.</p>
      */
     @NameInMap("Synchro")
     public Boolean synchro;
@@ -195,7 +195,7 @@ public class StartAppInstanceLoginForPartnerResponseBody extends TeaModel {
         public String challengeId;
 
         /**
-         * <p>The validity period of the challenge in seconds.</p>
+         * <p>The challenge validity period in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>300</p>
@@ -204,7 +204,7 @@ public class StartAppInstanceLoginForPartnerResponseBody extends TeaModel {
         public Integer expiresIn;
 
         /**
-         * <p>The number of seconds to wait before resending the verification code.</p>
+         * <p>The wait time in seconds before the verification code can be resent.</p>
          * 
          * <strong>example:</strong>
          * <p>60</p>
@@ -213,7 +213,7 @@ public class StartAppInstanceLoginForPartnerResponseBody extends TeaModel {
         public Integer resendAfterSeconds;
 
         /**
-         * <p>The logon method type. The initial version supports PHONE_OTP.</p>
+         * <p>The logon method type. The first version supports PHONE_OTP.</p>
          * 
          * <strong>example:</strong>
          * <p>PHONE_OTP</p>
@@ -274,7 +274,7 @@ public class StartAppInstanceLoginForPartnerResponseBody extends TeaModel {
         public AppLoginFlow flow;
 
         /**
-         * <p>Returns CONTINUE for v2, and CHALLENGE_REQUIRED upon success in legacy mode.</p>
+         * <p>The status. Returns CONTINUE for v2 and CHALLENGE_REQUIRED upon success in legacy mode.</p>
          * 
          * <strong>example:</strong>
          * <p>CONTINUE</p>

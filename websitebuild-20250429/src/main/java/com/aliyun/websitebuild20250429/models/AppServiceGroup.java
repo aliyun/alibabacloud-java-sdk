@@ -6,12 +6,18 @@ import com.aliyun.tea.*;
 public class AppServiceGroup extends TeaModel {
     /**
      * <p>The name.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Website delivery service group</p>
      */
     @NameInMap("Name")
     public String name;
 
     /**
      * <p>The QR code.</p>
+     * 
+     * <strong>example:</strong>
+     * <p><a href="https://example.com/qrcode/website-delivery.png">https://example.com/qrcode/website-delivery.png</a></p>
      */
     @NameInMap("QrCode")
     public String qrCode;

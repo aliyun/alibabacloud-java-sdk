@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAppPluginConfigsResponseBody extends TeaModel {
     /**
-     * <p>The details about the access denial.</p>
+     * <p>The detailed reason why access is denied.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -14,7 +14,7 @@ public class ListAppPluginConfigsResponseBody extends TeaModel {
     public String accessDeniedDetail;
 
     /**
-     * <p>Indicates whether retry is allowed.</p>
+     * <p>Specifies whether retries are allowed.</p>
      * 
      * <strong>example:</strong>
      * <p>False</p>
@@ -23,7 +23,7 @@ public class ListAppPluginConfigsResponseBody extends TeaModel {
     public Boolean allowRetry;
 
     /**
-     * <p>The application name. The application with this name is queried.</p>
+     * <p>The application name. This field is used to query the application with the specified name.</p>
      * 
      * <strong>example:</strong>
      * <p>spring-cloud-b</p>
@@ -41,9 +41,9 @@ public class ListAppPluginConfigsResponseBody extends TeaModel {
     public String dynamicCode;
 
     /**
-     * <p>The dynamic error message, which is used to replace the <code>%s</code> variable in the <strong>ErrMessage</strong> return parameter.</p>
+     * <p>The dynamic error message, which is used to replace the <code>%s</code> in the <strong>ErrMessage</strong> response parameter.</p>
      * <blockquote>
-     * <p>If <strong>ErrMessage</strong> returns <strong>The Value of Input Parameter %s is not valid</strong> and <strong>DynamicMessage</strong> returns <strong>DtsJobId</strong>, the value of the request parameter <strong>DtsJobId</strong> is invalid.</p>
+     * <p>If <strong>ErrMessage</strong> returns <strong>The Value of Input Parameter %s is not valid</strong> and <strong>DynamicMessage</strong> returns <strong>DtsJobId</strong>, the specified <strong>DtsJobId</strong> request parameter is invalid.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -59,7 +59,7 @@ public class ListAppPluginConfigsResponseBody extends TeaModel {
     public java.util.List<?> errorArgs;
 
     /**
-     * <p>The number of entries per query.</p>
+     * <p>The maximum number of entries to return for a single query.</p>
      * <p>Valid values: 10 to 100. Default value: 20.</p>
      * 
      * <strong>example:</strong>
@@ -75,7 +75,7 @@ public class ListAppPluginConfigsResponseBody extends TeaModel {
     public java.util.List<ListAppPluginConfigsResponseBodyModule> module;
 
     /**
-     * <p>The token for the next query. This parameter is empty if no more results exist.</p>
+     * <p>The token that is used to start the next query. If no next query is available, this parameter is empty.</p>
      * 
      * <strong>example:</strong>
      * <p>0l45bkwM022Dt+rOvPi/oQ==</p>
@@ -84,7 +84,7 @@ public class ListAppPluginConfigsResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>Id of the request</p>
+     * <p>The unique identifier of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>6C6B99AC-39EC-5350-874C-204128C905E6</p>
@@ -111,7 +111,7 @@ public class ListAppPluginConfigsResponseBody extends TeaModel {
     public String rootErrorMsg;
 
     /**
-     * <p>Indicates whether the request is synchronously processed.</p>
+     * <p>Specifies whether the request is processed synchronously.</p>
      * 
      * <strong>example:</strong>
      * <p>True</p>
@@ -239,36 +239,34 @@ public class ListAppPluginConfigsResponseBody extends TeaModel {
         public String bizId;
 
         /**
-         * <p>Indicates whether the item is displayed.</p>
+         * <p>Specifies whether the plugin is displayed. A value of 1 indicates that the plugin is displayed. This field is not populated in the current plugin configuration query implementation. The example is provided only to illustrate the meaning of the field.</p>
          * 
          * <strong>example:</strong>
-         * <p>always</p>
+         * <p>1</p>
          */
         @NameInMap("Display")
         public Integer display;
 
         /**
-         * <p>Specifies whether scheduled delivery of resource snapshots is enabled.</p>
-         * <p>Valid values:</p>
-         * <ul>
-         * <li>true: Enabled.</li>
-         * <li>false: Disabled.</li>
-         * </ul>
+         * <p>Specifies whether the plugin is enabled. A value of 1 indicates that the plugin is enabled. This field is not populated in the current plugin configuration query implementation. The example is provided only to illustrate the meaning of the field.</p>
          * 
          * <strong>example:</strong>
-         * <p>True</p>
+         * <p>1</p>
          */
         @NameInMap("Enabled")
         public Integer enabled;
 
         /**
-         * <p>The extension information.</p>
+         * <p>The extended information.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{}</p>
          */
         @NameInMap("Extend")
         public java.util.Map<String, String> extend;
 
         /**
-         * <p>The creation time. The time is in ISO 8601 format in UTC (Z).</p>
+         * <p>The creation time. The time is in ISO 8601 format and the time zone is UTC (Z).</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mm:ss.SSSZ</p>
          * 
          * <strong>example:</strong>
@@ -278,7 +276,7 @@ public class ListAppPluginConfigsResponseBody extends TeaModel {
         public String gmtCreateTime;
 
         /**
-         * <p>The modification time. The time is in ISO 8601 format in UTC (Z).</p>
+         * <p>The update time. The time is in ISO 8601 format and the time zone is UTC (Z).</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mm:ss.SSSZ</p>
          * 
          * <strong>example:</strong>
@@ -297,7 +295,7 @@ public class ListAppPluginConfigsResponseBody extends TeaModel {
         public Long id;
 
         /**
-         * <p>The plug-in configuration.</p>
+         * <p>The plugin configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -306,7 +304,7 @@ public class ListAppPluginConfigsResponseBody extends TeaModel {
         public String pluginConfig;
 
         /**
-         * <p>The plug-in description.</p>
+         * <p>The plugin description.</p>
          * 
          * <strong>example:</strong>
          * <p>a simple test plugin</p>
@@ -315,7 +313,7 @@ public class ListAppPluginConfigsResponseBody extends TeaModel {
         public String pluginDesc;
 
         /**
-         * <p>The plug-in ID.</p>
+         * <p>The plugin ID.</p>
          * 
          * <strong>example:</strong>
          * <p>1bae9ceaceea432d91c7069fab0dfc02</p>
@@ -324,7 +322,7 @@ public class ListAppPluginConfigsResponseBody extends TeaModel {
         public String pluginId;
 
         /**
-         * <p>The plug-in name.</p>
+         * <p>The plugin name.</p>
          * 
          * <strong>example:</strong>
          * <p>tf_testaccapigatewayplugin29311</p>

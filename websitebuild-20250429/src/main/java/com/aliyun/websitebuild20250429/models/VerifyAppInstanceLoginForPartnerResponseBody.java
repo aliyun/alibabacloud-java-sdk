@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class VerifyAppInstanceLoginForPartnerResponseBody extends TeaModel {
     /**
-     * <p>The access denial details returned by the gateway, typically a JSON string. This is used only when authentication fails and the gateway provides details.</p>
+     * <p>The access denial details returned by the gateway, typically a JSON string. This parameter is used only when authentication fails and the gateway provides details.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -20,7 +20,7 @@ public class VerifyAppInstanceLoginForPartnerResponseBody extends TeaModel {
     public Boolean allowRetry;
 
     /**
-     * <p>The application name returned in the response. It is used to locate the service that generated the response.</p>
+     * <p>The application name carried in the response, which is used to locate the service that generated the response.</p>
      * 
      * <strong>example:</strong>
      * <p>msea-app-builder</p>
@@ -29,7 +29,7 @@ public class VerifyAppInstanceLoginForPartnerResponseBody extends TeaModel {
     public String appName;
 
     /**
-     * <p>The dynamic error code returned in the response. It is used to supplement error diagnostics.</p>
+     * <p>The dynamic error code carried in the response, which is used to supplement error diagnostics.</p>
      * 
      * <strong>example:</strong>
      * <p>INVALID_ARGUMENT</p>
@@ -38,28 +38,28 @@ public class VerifyAppInstanceLoginForPartnerResponseBody extends TeaModel {
     public String dynamicCode;
 
     /**
-     * <p>The dynamic error message returned in the response. It is used to supplement the error context.</p>
+     * <p>The dynamic error message carried in the response, which is used to supplement the error context.</p>
      * 
      * <strong>example:</strong>
-     * <p>Invalid BizId parameter</p>
+     * <p>The BizId parameter is invalid</p>
      */
     @NameInMap("DynamicMessage")
     public String dynamicMessage;
 
     /**
-     * <p>The list of parameters for the error message. This is returned only when the error response contains parameters.</p>
+     * <p>The list of parameters for the error message. This parameter is returned only when the error response carries parameters.</p>
      */
     @NameInMap("ErrorArgs")
     public java.util.List<?> errorArgs;
 
     /**
-     * <p>The result of the login step. Returns Flow when sending or resending the code, and returns session information when the verification succeeds.</p>
+     * <p>The logon step result. Flow is returned when a code is sent or resent. Session information is returned when the code is verified.</p>
      */
     @NameInMap("Module")
     public VerifyAppInstanceLoginForPartnerResponseBodyModule module;
 
     /**
-     * <p>The unique identifier of the API request. It is used to correlate request logs and troubleshoot issues.</p>
+     * <p>The unique identifier of the API request, which is used to associate request logs and troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>6C6B99AC-39EC-5350-874C-204128C905E6</p>
@@ -68,7 +68,7 @@ public class VerifyAppInstanceLoginForPartnerResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The root cause error code returned in the response for issue troubleshooting.</p>
+     * <p>The root cause error code carried in the response for issue troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>SYSTEM.ERROR</p>
@@ -77,16 +77,16 @@ public class VerifyAppInstanceLoginForPartnerResponseBody extends TeaModel {
     public String rootErrorCode;
 
     /**
-     * <p>The root cause error description returned in the response for issue troubleshooting.</p>
+     * <p>The root cause error description carried in the response for issue troubleshooting.</p>
      * 
      * <strong>example:</strong>
-     * <p>System error</p>
+     * <p>System exception</p>
      */
     @NameInMap("RootErrorMsg")
     public String rootErrorMsg;
 
     /**
-     * <p>The synchronous execution flag in the common response. Refer to Module for the business processing result.</p>
+     * <p>The synchronous execution flag in the common response. For the business processing result, see Module.</p>
      */
     @NameInMap("Synchro")
     public Boolean synchro;
@@ -186,7 +186,7 @@ public class VerifyAppInstanceLoginForPartnerResponseBody extends TeaModel {
 
     public static class VerifyAppInstanceLoginForPartnerResponseBodyModule extends TeaModel {
         /**
-         * <p>The member authorization revision number at the time of issuance. This is returned only upon successful verification.</p>
+         * <p>The member authorization revision number at the time of issuance. This parameter is returned only upon successful verification.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -195,7 +195,7 @@ public class VerifyAppInstanceLoginForPartnerResponseBody extends TeaModel {
         public Long authRevision;
 
         /**
-         * <p>The expiration time in ISO 8601 UTC format. The latest possible time is when the instance expires. This is returned only upon successful verification.</p>
+         * <p>The expiration time in ISO 8601 UTC format. The latest expiration time is the time when the instance expires. This parameter is returned only upon successful verification.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-12-06T16:40:00Z</p>
@@ -204,13 +204,13 @@ public class VerifyAppInstanceLoginForPartnerResponseBody extends TeaModel {
         public String expiresAt;
 
         /**
-         * <p>The login flow returned when the v2 status is CONTINUE.</p>
+         * <p>The logon flow returned when the status is CONTINUE in v2.</p>
          */
         @NameInMap("Flow")
         public AppLoginFlow flow;
 
         /**
-         * <p>The scope. The current value is CHAT_WORKBENCH. This is returned only upon successful verification.</p>
+         * <p>The scope. The current value is CHAT_WORKBENCH. This parameter is returned only upon successful verification.</p>
          * 
          * <strong>example:</strong>
          * <p>CHAT_WORKBENCH</p>
@@ -228,7 +228,7 @@ public class VerifyAppInstanceLoginForPartnerResponseBody extends TeaModel {
         public String sessionRef;
 
         /**
-         * <p>Returns CONTINUE when sending or resending the code, and returns AUTHENTICATED when the verification succeeds.</p>
+         * <p>The status. CONTINUE is returned when a code is sent or resent. AUTHENTICATED is returned when the code is successfully verified.</p>
          * 
          * <strong>example:</strong>
          * <p>AUTHENTICATED</p>
