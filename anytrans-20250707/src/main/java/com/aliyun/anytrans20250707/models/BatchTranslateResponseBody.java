@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class BatchTranslateResponseBody extends TeaModel {
     /**
-     * <p>The status code for the overall API call.</p>
+     * <p>The response status code.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -14,7 +14,7 @@ public class BatchTranslateResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The response payload that contains the translation results.</p>
+     * <p>The returned data.</p>
      */
     @NameInMap("data")
     public BatchTranslateResponseBodyData data;
@@ -38,7 +38,7 @@ public class BatchTranslateResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The unique identifier for the request. Use this ID for tracing and troubleshooting.</p>
+     * <p>The request ID used to trace the API call.</p>
      * 
      * <strong>example:</strong>
      * <p>3BE338D3-16B1-513F-8DD2-57C8528DEAAA</p>
@@ -110,7 +110,7 @@ public class BatchTranslateResponseBody extends TeaModel {
 
     public static class BatchTranslateResponseBodyDataTranslationListUsage extends TeaModel {
         /**
-         * <p>The number of tokens in the source text.</p>
+         * <p>The number of input tokens.</p>
          * 
          * <strong>example:</strong>
          * <p>53</p>
@@ -119,7 +119,7 @@ public class BatchTranslateResponseBody extends TeaModel {
         public Long inputTokens;
 
         /**
-         * <p>The number of tokens in the generated translation.</p>
+         * <p>The number of output tokens.</p>
          * 
          * <strong>example:</strong>
          * <p>8</p>
@@ -128,7 +128,7 @@ public class BatchTranslateResponseBody extends TeaModel {
         public Long outputTokens;
 
         /**
-         * <p>The total number of tokens processed for the translation (the sum of <code>inputTokens</code> and <code>outputTokens</code>).</p>
+         * <p>The total number of tokens.</p>
          * 
          * <strong>example:</strong>
          * <p>61</p>
@@ -169,7 +169,7 @@ public class BatchTranslateResponseBody extends TeaModel {
 
     public static class BatchTranslateResponseBodyDataTranslationList extends TeaModel {
         /**
-         * <p>The status code for the individual translation within the batch.</p>
+         * <p>The response status code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -178,13 +178,16 @@ public class BatchTranslateResponseBody extends TeaModel {
         public Long code;
 
         /**
-         * <p>The language code of the detected source language.</p>
+         * <p>The automatically detected source language code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>zh</p>
          */
         @NameInMap("detectedLang")
         public String detectedLang;
 
         /**
-         * <p>The zero-based index of this result, which corresponds to the order of the source text in the original request.</p>
+         * <p>The index of the translation result.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -193,7 +196,7 @@ public class BatchTranslateResponseBody extends TeaModel {
         public String index;
 
         /**
-         * <p>The status message for the individual translation.</p>
+         * <p>The response message.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -202,7 +205,7 @@ public class BatchTranslateResponseBody extends TeaModel {
         public String message;
 
         /**
-         * <p>The translated text.</p>
+         * <p>The translation result corresponding to the index.</p>
          * 
          * <strong>example:</strong>
          * <p>What will the weather be like tomorrow?</p>
@@ -211,7 +214,7 @@ public class BatchTranslateResponseBody extends TeaModel {
         public String translation;
 
         /**
-         * <p>An object detailing the token usage for this translation.</p>
+         * <p>The token usage.</p>
          */
         @NameInMap("usage")
         public BatchTranslateResponseBodyDataTranslationListUsage usage;
@@ -273,7 +276,7 @@ public class BatchTranslateResponseBody extends TeaModel {
 
     public static class BatchTranslateResponseBodyData extends TeaModel {
         /**
-         * <p>An array of translation results, one for each text provided in the request.</p>
+         * <p>The batch translation results.</p>
          */
         @NameInMap("translationList")
         public java.util.List<BatchTranslateResponseBodyDataTranslationList> translationList;

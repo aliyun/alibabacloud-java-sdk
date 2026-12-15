@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class SubmitDocTranslateTaskRequest extends TeaModel {
     /**
-     * <p>Extension parameters that control translation features.</p>
+     * <p>The extended parameters that control the translation feature.</p>
      */
     @NameInMap("ext")
     public SubmitDocTranslateTaskRequestExt ext;
 
     /**
-     * <p>The format for the translation.</p>
+     * <p>The translation format.</p>
      * 
      * <strong>example:</strong>
      * <p>text</p>
@@ -24,13 +24,13 @@ public class SubmitDocTranslateTaskRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>mt-turbo</p>
+     * <p>mt-flash</p>
      */
     @NameInMap("scene")
     public String scene;
 
     /**
-     * <p>The source language code.</p>
+     * <p>The source language.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -40,7 +40,7 @@ public class SubmitDocTranslateTaskRequest extends TeaModel {
     public String sourceLanguage;
 
     /**
-     * <p>The target language code.</p>
+     * <p>The target language.</p>
      * 
      * <strong>example:</strong>
      * <p>en</p>
@@ -49,7 +49,7 @@ public class SubmitDocTranslateTaskRequest extends TeaModel {
     public String targetLanguage;
 
     /**
-     * <p>The URL of the document to translate.</p>
+     * <p>The URL of the file to be translated.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -59,7 +59,7 @@ public class SubmitDocTranslateTaskRequest extends TeaModel {
     public String text;
 
     /**
-     * <p>The ID of the Model Studio workspace for the current request.</p>
+     * <p>The ID of the Model Studio workspace used for the current request.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -131,7 +131,7 @@ public class SubmitDocTranslateTaskRequest extends TeaModel {
 
     public static class SubmitDocTranslateTaskRequestExtConfig extends TeaModel {
         /**
-         * <p>Specifies whether to generate a bilingual document containing both the source and target text.</p>
+         * <p>Specifies whether to display the document translation results bilingually.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -140,7 +140,7 @@ public class SubmitDocTranslateTaskRequest extends TeaModel {
         public Boolean isBilingual;
 
         /**
-         * <p>Specifies whether to translate images in PDF documents.</p>
+         * <p>Specifies whether to translate images in the PDF document.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -173,16 +173,16 @@ public class SubmitDocTranslateTaskRequest extends TeaModel {
 
     public static class SubmitDocTranslateTaskRequestExtTerminologies extends TeaModel {
         /**
-         * <p>The source text that the custom translation will replace.</p>
+         * <p>The source text.</p>
          * 
          * <strong>example:</strong>
-         * <p>机器学习</p>
+         * <p>Machine learning</p>
          */
         @NameInMap("src")
         public String src;
 
         /**
-         * <p>The custom translation for the corresponding source term.</p>
+         * <p>The translated text after intervention.</p>
          * 
          * <strong>example:</strong>
          * <p>ML</p>
@@ -215,13 +215,13 @@ public class SubmitDocTranslateTaskRequest extends TeaModel {
 
     public static class SubmitDocTranslateTaskRequestExt extends TeaModel {
         /**
-         * <p>Configuration settings for the translation job.</p>
+         * <p>The translation behavior configuration.</p>
          */
         @NameInMap("config")
         public SubmitDocTranslateTaskRequestExtConfig config;
 
         /**
-         * <p>A prompt that tailors the translation style to a specific domain.</p>
+         * <p>The domain style prompt, which makes the translation conform to the expression characteristics of a specific domain.</p>
          * 
          * <strong>example:</strong>
          * <p>This text comes from a rigorous academic paper. Please provide a translation that complies with academic standards.</p>
@@ -230,7 +230,7 @@ public class SubmitDocTranslateTaskRequest extends TeaModel {
         public String domainHint;
 
         /**
-         * <p>A map for advanced configuration. Use <code>bizUserId</code> to apply terminologies on a per-user basis and <code>bizType</code> to apply them on a per-scenario basis. This prevents terminology conflicts between different users or scenarios.</p>
+         * <p>The extension parameter settings (bizUserId: the user ID at the business level, used to distinguish different business users and implement user-isolated glossary intervention without mutual interference. bizType: the business scenario type or identity, used to distinguish different scenarios and implement scenario-isolated glossary intervention without mutual interference).</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;bizUserld&quot;:&quot;123456&quot;,&quot;bizType&quot;:session&quot;}</p>
@@ -239,13 +239,13 @@ public class SubmitDocTranslateTaskRequest extends TeaModel {
         public Object paramMap;
 
         /**
-         * <p>The glossary to apply to the translation.</p>
+         * <p>The translation terminology library.</p>
          */
         @NameInMap("terminologies")
         public java.util.List<SubmitDocTranslateTaskRequestExtTerminologies> terminologies;
 
         /**
-         * <p>User-defined pass-through data. The service does not process this data and returns it as-is in the response. This is useful for scenarios such as tracking.</p>
+         * <p>The custom pass-through data defined by the user. The translation service does not process the data and returns it as is. This is used for scenarios such as instrumentation.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;traceId&quot;:&quot;trace_123456&quot;}</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class TermEditShrinkRequest extends TeaModel {
     /**
-     * <p>The action type.</p>
+     * <p>The operation type.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -26,13 +26,13 @@ public class TermEditShrinkRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>mt-turbo</p>
+     * <p>mt-flash</p>
      */
     @NameInMap("scene")
     public String scene;
 
     /**
-     * <p>The source language. The value must be a valid BCP-47 language code.</p>
+     * <p>The source language.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -42,7 +42,7 @@ public class TermEditShrinkRequest extends TeaModel {
     public String sourceLanguage;
 
     /**
-     * <p>The target language. The value must be a valid BCP-47 language code.</p>
+     * <p>The target language.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -52,7 +52,7 @@ public class TermEditShrinkRequest extends TeaModel {
     public String targetLanguage;
 
     /**
-     * <p>The ID of the Model Studio workspace.</p>
+     * <p>The ID of the Model Studio workspace used for the current request.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

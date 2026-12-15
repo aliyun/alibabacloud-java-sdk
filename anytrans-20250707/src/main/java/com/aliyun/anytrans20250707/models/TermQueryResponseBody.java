@@ -47,7 +47,7 @@ public class TermQueryResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates if the API call succeeded.</p>
+     * <p>Indicates whether the call was successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -110,16 +110,16 @@ public class TermQueryResponseBody extends TeaModel {
 
     public static class TermQueryResponseBodyDataTerms extends TeaModel {
         /**
-         * <p>The term in the source language.</p>
+         * <p>The source text.</p>
          * 
          * <strong>example:</strong>
-         * <p>大模型</p>
+         * <p>Large model</p>
          */
         @NameInMap("src")
         public String src;
 
         /**
-         * <p>The ID of the intervention term.</p>
+         * <p>The ID of the intervened term.</p>
          * 
          * <strong>example:</strong>
          * <p>92669963</p>
@@ -128,7 +128,7 @@ public class TermQueryResponseBody extends TeaModel {
         public String termId;
 
         /**
-         * <p>The translated term in the target language.</p>
+         * <p>The translated text after intervention.</p>
          * 
          * <strong>example:</strong>
          * <p>LLM</p>
@@ -169,7 +169,7 @@ public class TermQueryResponseBody extends TeaModel {
 
     public static class TermQueryResponseBodyData extends TeaModel {
         /**
-         * <p>The number of items that failed processing.</p>
+         * <p>The number of failures.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -178,7 +178,7 @@ public class TermQueryResponseBody extends TeaModel {
         public Long failCount;
 
         /**
-         * <p>A list of identified intervention terms.</p>
+         * <p>The list of intervened terms.</p>
          */
         @NameInMap("terms")
         public java.util.List<TermQueryResponseBodyDataTerms> terms;

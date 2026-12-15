@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class TextTranslateShrinkRequest extends TeaModel {
     /**
-     * <p>Extended parameters to control translation behavior</p>
+     * <p>The extended parameters that control translation behavior.</p>
      */
     @NameInMap("ext")
     public String extShrink;
 
     /**
-     * <p>text format</p>
+     * <p>The text format.</p>
      * 
      * <strong>example:</strong>
      * <p>text</p>
@@ -20,16 +20,16 @@ public class TextTranslateShrinkRequest extends TeaModel {
     public String format;
 
     /**
-     * <p>Model type</p>
+     * <p>The model type.</p>
      * 
      * <strong>example:</strong>
-     * <p>mt-turbo</p>
+     * <p>mt-flash</p>
      */
     @NameInMap("scene")
     public String scene;
 
     /**
-     * <p>Source language code</p>
+     * <p>The source language code.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -39,7 +39,7 @@ public class TextTranslateShrinkRequest extends TeaModel {
     public String sourceLanguage;
 
     /**
-     * <p>Target Language Code</p>
+     * <p>The target language code.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -49,17 +49,17 @@ public class TextTranslateShrinkRequest extends TeaModel {
     public String targetLanguage;
 
     /**
-     * <p>Text to be translated</p>
+     * <p>The text to be translated.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>今天天气怎么样</p>
+     * <p>How is the weather today?</p>
      */
     @NameInMap("text")
     public String text;
 
     /**
-     * <p>Workspace ID</p>
+     * <p>The workspace ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

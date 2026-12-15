@@ -503,7 +503,7 @@ public class GetImageTranslateTaskResponseBody extends TeaModel {
 
     public static class GetImageTranslateTaskResponseBodyDataTranslationTableInfosCellInfos extends TeaModel {
         /**
-         * <p>An array of coordinates defining the cell\&quot;s bounding box.</p>
+         * <p>An array of coordinates defining the cell&quot;s bounding box.</p>
          */
         @NameInMap("pos")
         public java.util.List<GetImageTranslateTaskResponseBodyDataTranslationTableInfosCellInfosPos> pos;

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class TermEditRequest extends TeaModel {
     /**
-     * <p>The action type.</p>
+     * <p>The operation type.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -26,13 +26,13 @@ public class TermEditRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>mt-turbo</p>
+     * <p>mt-flash</p>
      */
     @NameInMap("scene")
     public String scene;
 
     /**
-     * <p>The source language. The value must be a valid BCP-47 language code.</p>
+     * <p>The source language.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -42,7 +42,7 @@ public class TermEditRequest extends TeaModel {
     public String sourceLanguage;
 
     /**
-     * <p>The target language. The value must be a valid BCP-47 language code.</p>
+     * <p>The target language.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -52,7 +52,7 @@ public class TermEditRequest extends TeaModel {
     public String targetLanguage;
 
     /**
-     * <p>The ID of the Model Studio workspace.</p>
+     * <p>The ID of the Model Studio workspace used for the current request.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -120,13 +120,13 @@ public class TermEditRequest extends TeaModel {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>大模型</p>
+         * <p>large model</p>
          */
         @NameInMap("src")
         public String src;
 
         /**
-         * <p>The intervention term ID.</p>
+         * <p>The ID of the intervention term.</p>
          * 
          * <strong>example:</strong>
          * <p>92669964</p>
@@ -135,7 +135,7 @@ public class TermEditRequest extends TeaModel {
         public String termId;
 
         /**
-         * <p>The post-intervention translation.</p>
+         * <p>The translated text after intervention.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -177,7 +177,7 @@ public class TermEditRequest extends TeaModel {
 
     public static class TermEditRequestExt extends TeaModel {
         /**
-         * <p>The extended parameter configuration.</p>
+         * <p>The extension parameter settings. bizUserId: the user ID at the business level, used to distinguish different business users and implement user-isolated glossary intervention without mutual interference. bizType: the business scenario type or identity, used to distinguish different scenarios and implement scenario-isolated glossary intervention without mutual interference.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;bizUserld&quot;:&quot;123456&quot;,&quot;bizType&quot;:session&quot;}</p>
@@ -186,7 +186,7 @@ public class TermEditRequest extends TeaModel {
         public Object paramMap;
 
         /**
-         * <p>The intervention term list.</p>
+         * <p>The list of intervention terms.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("terms")

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class TermEditResponseBody extends TeaModel {
     /**
-     * <p>The status code.</p>
+     * <p>The response status code.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -14,7 +14,7 @@ public class TermEditResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The response data.</p>
+     * <p>The returned data.</p>
      */
     @NameInMap("data")
     public TermEditResponseBodyData data;
@@ -29,7 +29,7 @@ public class TermEditResponseBody extends TeaModel {
     public String httpStatusCode;
 
     /**
-     * <p>The message.</p>
+     * <p>The response message.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -113,13 +113,13 @@ public class TermEditResponseBody extends TeaModel {
          * <p>The source text.</p>
          * 
          * <strong>example:</strong>
-         * <p>大模型</p>
+         * <p>large model</p>
          */
         @NameInMap("src")
         public String src;
 
         /**
-         * <p>The term ID.</p>
+         * <p>The ID of the term.</p>
          * 
          * <strong>example:</strong>
          * <p>92669964</p>
@@ -169,7 +169,7 @@ public class TermEditResponseBody extends TeaModel {
 
     public static class TermEditResponseBodyData extends TeaModel {
         /**
-         * <p>The number of items that failed to be processed.</p>
+         * <p>The number of failures.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -178,7 +178,7 @@ public class TermEditResponseBody extends TeaModel {
         public Long failCount;
 
         /**
-         * <p>An array of intervention term objects.</p>
+         * <p>The list of intervention terms.</p>
          */
         @NameInMap("terms")
         public java.util.List<TermEditResponseBodyDataTerms> terms;

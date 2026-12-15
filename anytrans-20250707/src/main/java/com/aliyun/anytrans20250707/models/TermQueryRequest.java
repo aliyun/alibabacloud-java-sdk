@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class TermQueryRequest extends TeaModel {
     /**
-     * <p>Extended parameters.</p>
+     * <p>The extended parameters.</p>
      */
     @NameInMap("ext")
     public TermQueryRequestExt ext;
@@ -15,7 +15,7 @@ public class TermQueryRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>mt-turbo</p>
+     * <p>mt-flash</p>
      */
     @NameInMap("scene")
     public String scene;
@@ -41,16 +41,16 @@ public class TermQueryRequest extends TeaModel {
     public String targetLanguage;
 
     /**
-     * <p>The source text to search for intervention terms.</p>
+     * <p>The input sentence that contains terms for intervention.</p>
      * 
      * <strong>example:</strong>
-     * <p>今天的天气非常不错，我准备去跟我的好朋友去学习一些大模型相关和应用接口的知识。</p>
+     * <p>The weather is really nice today. I plan to learn about large models and application interfaces with my good friend</p>
      */
     @NameInMap("text")
     public String text;
 
     /**
-     * <p>The ID of the Model Studio workspace used for the request.</p>
+     * <p>The ID of the Model Studio workspace used for the current request.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -114,7 +114,7 @@ public class TermQueryRequest extends TeaModel {
 
     public static class TermQueryRequestExt extends TeaModel {
         /**
-         * <p>Specifies extended parameters to isolate term interventions.</p>
+         * <p>The extension parameter settings. bizUserId: the user ID at the business level, which is used to distinguish different business users and implement user-isolated glossary intervention without mutual interference. bizType: the business scenario type or identity, which is used to distinguish different scenarios and implement scenario-isolated glossary intervention without mutual interference.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;bizUserld&quot;:&quot;123456&quot;,&quot;bizType&quot;:session&quot;}</p>

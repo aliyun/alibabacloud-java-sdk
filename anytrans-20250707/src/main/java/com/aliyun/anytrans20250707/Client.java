@@ -8,10 +8,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "AnyTrans";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "regional";
-        this._endpointMap = TeaConverter.buildMap(
-            new TeaPair("cn-beijing", "anytrans.cn-beijing.aliyuncs.com")
-        );
         this.checkConfig(config);
         this._endpoint = this.getEndpoint("anytrans", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
     }
@@ -31,7 +31,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Tongyi Multimodal Translation: Batch Translation</p>
+     * <p>Translates text in batches by using the Qwen multimodal translation model.</p>
      * 
      * @param tmpReq BatchTranslateRequest
      * @param headers map
@@ -103,7 +103,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Tongyi Multimodal Translation: Batch Translation</p>
+     * <p>Translates text in batches by using the Qwen multimodal translation model.</p>
      * 
      * @param request BatchTranslateRequest
      * @return BatchTranslateResponse
@@ -197,6 +197,73 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.batchTranslateForHtmlWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>翻译结果缓存</p>
+     * 
+     * @param request CacheTranslateRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CacheTranslateResponse
+     */
+    public CacheTranslateResponse cacheTranslateWithOptions(CacheTranslateRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.model)) {
+            body.put("model", request.model);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.operation)) {
+            body.put("operation", request.operation);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.srcText)) {
+            body.put("srcText", request.srcText);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tgtLang)) {
+            body.put("tgtLang", request.tgtLang);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tgtText)) {
+            body.put("tgtText", request.tgtText);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.workspaceId)) {
+            body.put("workspaceId", request.workspaceId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CacheTranslate"),
+            new TeaPair("version", "2025-07-07"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/pop/anytrans/translate/cache"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CacheTranslateResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>翻译结果缓存</p>
+     * 
+     * @param request CacheTranslateRequest
+     * @return CacheTranslateResponse
+     */
+    public CacheTranslateResponse cacheTranslate(CacheTranslateRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.cacheTranslateWithOptions(request, headers, runtime);
     }
 
     /**
@@ -411,7 +478,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Submit a document translation task to Tongyi Multimodal Translation.</p>
+     * <p>Submits a document translation task.</p>
      * 
      * @param tmpReq SubmitDocTranslateTaskRequest
      * @param headers map
@@ -475,7 +542,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Submit a document translation task to Tongyi Multimodal Translation.</p>
+     * <p>Submits a document translation task.</p>
      * 
      * @param request SubmitDocTranslateTaskRequest
      * @return SubmitDocTranslateTaskResponse
@@ -646,7 +713,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Submitting a long text translation task using Translate Multimodal.</p>
+     * <p>Submits a long text translation task.</p>
      * 
      * @param tmpReq SubmitLongTextTranslateTaskRequest
      * @param headers map
@@ -710,7 +777,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Submitting a long text translation task using Translate Multimodal.</p>
+     * <p>Submits a long text translation task.</p>
      * 
      * @param request SubmitLongTextTranslateTaskRequest
      * @return SubmitLongTextTranslateTaskResponse
@@ -723,7 +790,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Editing the Tongyi Multimodal Translation termbase</p>
+     * <p>Edits the glossary for Tongyi multimodal translation.</p>
      * 
      * @param tmpReq TermEditRequest
      * @param headers map
@@ -783,7 +850,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Editing the Tongyi Multimodal Translation termbase</p>
+     * <p>Edits the glossary for Tongyi multimodal translation.</p>
      * 
      * @param request TermEditRequest
      * @return TermEditResponse
@@ -796,7 +863,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the Tongyi Multimodal Translation termbase for intervention terms.</p>
+     * <p>Queries the glossary for Tongyi multimodal translation.</p>
      * 
      * @param tmpReq TermQueryRequest
      * @param headers map
@@ -856,7 +923,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the Tongyi Multimodal Translation termbase for intervention terms.</p>
+     * <p>Queries the glossary for Tongyi multimodal translation.</p>
      * 
      * @param request TermQueryRequest
      * @return TermQueryResponse
@@ -869,7 +936,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Tongyi Multimodal Translation: Text Translation</p>
+     * <p>Translates text by using the Tongyi multimodal translation model.</p>
      * 
      * @param tmpReq TextTranslateRequest
      * @param headers map
@@ -933,7 +1000,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Tongyi Multimodal Translation: Text Translation</p>
+     * <p>Translates text by using the Tongyi multimodal translation model.</p>
      * 
      * @param request TextTranslateRequest
      * @return TextTranslateResponse

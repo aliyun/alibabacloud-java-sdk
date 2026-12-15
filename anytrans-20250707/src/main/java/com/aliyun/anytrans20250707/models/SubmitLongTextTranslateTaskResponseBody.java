@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SubmitLongTextTranslateTaskResponseBody extends TeaModel {
     /**
-     * <p>The result code of the API call.</p>
+     * <p>The response status code.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -14,7 +14,7 @@ public class SubmitLongTextTranslateTaskResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The object that contains the returned data.</p>
+     * <p>The returned data.</p>
      */
     @NameInMap("data")
     public SubmitLongTextTranslateTaskResponseBodyData data;
@@ -29,7 +29,7 @@ public class SubmitLongTextTranslateTaskResponseBody extends TeaModel {
     public String httpStatusCode;
 
     /**
-     * <p>A message that corresponds to the code.</p>
+     * <p>The response message.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -38,7 +38,7 @@ public class SubmitLongTextTranslateTaskResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The unique ID for the API request, used for tracing.</p>
+     * <p>The request ID used to trace the API call chain.</p>
      * 
      * <strong>example:</strong>
      * <p>C2D45266-3135-1A06-AD7F-69E782ED596F</p>
@@ -110,7 +110,7 @@ public class SubmitLongTextTranslateTaskResponseBody extends TeaModel {
 
     public static class SubmitLongTextTranslateTaskResponseBodyData extends TeaModel {
         /**
-         * <p>The status of the translation task.</p>
+         * <p>The translation status.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -128,7 +128,7 @@ public class SubmitLongTextTranslateTaskResponseBody extends TeaModel {
         public String taskId;
 
         /**
-         * <p>A custom string passed from the request to the response unmodified. This is useful for tracking or correlating API calls.</p>
+         * <p>The user-defined pass-through data. The translation service does not process this data and returns it as is for scenarios such as instrumentation.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;traceId&quot;:&quot;trace_123456&quot;}</p>

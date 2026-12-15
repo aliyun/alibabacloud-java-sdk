@@ -142,6 +142,9 @@ public class SubmitHtmlTranslateTaskRequest extends TeaModel {
     public static class SubmitHtmlTranslateTaskRequestExtConfig extends TeaModel {
         /**
          * <p>The callback URL for receiving translation results.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://example.com/callback">https://example.com/callback</a></p>
          */
         @NameInMap("callbackUrl")
         public String callbackUrl;
@@ -329,7 +332,7 @@ public class SubmitHtmlTranslateTaskRequest extends TeaModel {
         public SubmitHtmlTranslateTaskRequestExtConfig config;
 
         /**
-         * <p>A natural language prompt in English to guide the model\&quot;s translation style.</p>
+         * <p>A natural language prompt in English to guide the model&quot;s translation style.</p>
          * 
          * <strong>example:</strong>
          * <p>his sentence from an e-commerce product image, please provide a translation that is both highly concise and no more than 1.2 times the length of the original.</p>

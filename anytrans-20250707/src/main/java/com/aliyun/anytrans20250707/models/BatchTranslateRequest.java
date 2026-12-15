@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class BatchTranslateRequest extends TeaModel {
     /**
-     * <p>The name of the calling application.</p>
+     * <p>The call source.</p>
      * 
      * <strong>example:</strong>
      * <p>baidufanyi</p>
@@ -14,7 +14,7 @@ public class BatchTranslateRequest extends TeaModel {
     public String appName;
 
     /**
-     * <p>The extended parameters that control translation features.</p>
+     * <p>The extended parameters used to control the translation feature.</p>
      */
     @NameInMap("ext")
     public BatchTranslateRequestExt ext;
@@ -32,7 +32,7 @@ public class BatchTranslateRequest extends TeaModel {
      * <p>The translation model.</p>
      * 
      * <strong>example:</strong>
-     * <p>mt-turbo</p>
+     * <p>mt-flash</p>
      */
     @NameInMap("scene")
     public String scene;
@@ -58,17 +58,17 @@ public class BatchTranslateRequest extends TeaModel {
     public String targetLanguage;
 
     /**
-     * <p>A map of texts to translate, in which the key is a custom identifier and the value is the source text.</p>
+     * <p>The text to be translated in batches.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>{&quot;0&quot;:&quot;明天天气怎么样？&quot;,&quot;1&quot;:&quot;你中午吃饭了吗&quot;}</p>
+     * <p>{&quot;0&quot;:&quot;How is the weather tomorrow?&quot;,&quot;1&quot;:&quot;Did you have lunch?&quot;}</p>
      */
     @NameInMap("text")
     public java.util.Map<String, ?> text;
 
     /**
-     * <p>The ID of the Model Studio workspace used for this request.</p>
+     * <p>The ID of the Model Studio workspace used for the current request.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -148,7 +148,7 @@ public class BatchTranslateRequest extends TeaModel {
 
     public static class BatchTranslateRequestExtConfig extends TeaModel {
         /**
-         * <p>Specifies whether to skip the Content Moderation check. To set this to true, you must first complete the required process to disable Content Moderation.</p>
+         * <p>Specifies whether to skip the Content Moderation check. To skip the check, you must complete the process of disabling Content Moderation before making the call.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -176,7 +176,7 @@ public class BatchTranslateRequest extends TeaModel {
          * <p>The source text.</p>
          * 
          * <strong>example:</strong>
-         * <p>你好</p>
+         * <p>Hello</p>
          */
         @NameInMap("src")
         public String src;
@@ -215,16 +215,16 @@ public class BatchTranslateRequest extends TeaModel {
 
     public static class BatchTranslateRequestExtTerminologies extends TeaModel {
         /**
-         * <p>The source text to be overridden.</p>
+         * <p>The source text.</p>
          * 
          * <strong>example:</strong>
-         * <p>应用接口</p>
+         * <p>Application interface</p>
          */
         @NameInMap("src")
         public String src;
 
         /**
-         * <p>The target text to use for the override.</p>
+         * <p>The target text after intervention.</p>
          * 
          * <strong>example:</strong>
          * <p>API</p>
@@ -257,7 +257,7 @@ public class BatchTranslateRequest extends TeaModel {
 
     public static class BatchTranslateRequestExtTextTransform extends TeaModel {
         /**
-         * <p>Specifies whether to convert the entire translated text to lowercase.</p>
+         * <p>Specifies whether to convert all translated text to lowercase.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -266,7 +266,7 @@ public class BatchTranslateRequest extends TeaModel {
         public Boolean toLower;
 
         /**
-         * <p>Specifies whether to convert the entire translated text to title case.</p>
+         * <p>Specifies whether to convert the translated text to title case.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -275,7 +275,7 @@ public class BatchTranslateRequest extends TeaModel {
         public Boolean toTitle;
 
         /**
-         * <p>Specifies whether to convert the entire translated text to uppercase.</p>
+         * <p>Specifies whether to convert all translated text to uppercase.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -316,13 +316,13 @@ public class BatchTranslateRequest extends TeaModel {
 
     public static class BatchTranslateRequestExt extends TeaModel {
         /**
-         * <p>Controls the translation behavior.</p>
+         * <p>The configurations used to control translation behavior.</p>
          */
         @NameInMap("config")
         public BatchTranslateRequestExtConfig config;
 
         /**
-         * <p>A natural language instruction in English that guides the model\&quot;s translation style.</p>
+         * <p>The domain hint, which is a natural language text in English used to specify the translation style of the large language model.</p>
          * 
          * <strong>example:</strong>
          * <p>this sentence from an e-commerce product image, please provide a translation that is both highly concise and no more than 1.2 times the length of the original.</p>
@@ -331,19 +331,22 @@ public class BatchTranslateRequest extends TeaModel {
         public String domainHint;
 
         /**
-         * <p>A list of translation examples.</p>
+         * <p>The list of translation examples.</p>
          */
         @NameInMap("examples")
         public java.util.List<BatchTranslateRequestExtExamples> examples;
 
         /**
-         * <p>Specifies whether to enable automatic detection of the source language. If set to true, the <code>sourceLanguage</code> parameter is ignored.</p>
+         * <p>Specifies whether to enable automatic detection of the source language. If this parameter is set to true, the sourceLanguage parameter does not take effect.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         @NameInMap("langDetect")
         public Boolean langDetect;
 
         /**
-         * <p>Extended parameters for applying custom terminology that is isolated by user or business scenario.</p>
+         * <p>The extension parameter settings. bizUserId: the user ID at the business level, used to distinguish different business users and achieve user-isolated glossary intervention without mutual interference. bizType: the business scenario type or identity, used to distinguish different scenarios and achieve scenario-isolated glossary intervention without mutual interference.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;bizUserld&quot;:&quot;123456&quot;,&quot;bizType&quot;:session&quot;}</p>
@@ -352,19 +355,19 @@ public class BatchTranslateRequest extends TeaModel {
         public Object paramMap;
 
         /**
-         * <p>A list of sensitive terms.</p>
+         * <p>The sensitive word library.</p>
          */
         @NameInMap("sensitives")
         public java.util.List<String> sensitives;
 
         /**
-         * <p>A list of custom terminology for overriding translations.</p>
+         * <p>The translation terminology library.</p>
          */
         @NameInMap("terminologies")
         public java.util.List<BatchTranslateRequestExtTerminologies> terminologies;
 
         /**
-         * <p>Specifies case transformations for the translated text.</p>
+         * <p>The text transformation applied to the translated text.</p>
          */
         @NameInMap("textTransform")
         public BatchTranslateRequestExtTextTransform textTransform;

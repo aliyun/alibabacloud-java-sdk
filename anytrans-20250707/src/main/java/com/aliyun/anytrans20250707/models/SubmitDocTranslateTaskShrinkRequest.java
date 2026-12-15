@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class SubmitDocTranslateTaskShrinkRequest extends TeaModel {
     /**
-     * <p>Extension parameters that control translation features.</p>
+     * <p>The extended parameters that control the translation feature.</p>
      */
     @NameInMap("ext")
     public String extShrink;
 
     /**
-     * <p>The format for the translation.</p>
+     * <p>The translation format.</p>
      * 
      * <strong>example:</strong>
      * <p>text</p>
@@ -24,13 +24,13 @@ public class SubmitDocTranslateTaskShrinkRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>mt-turbo</p>
+     * <p>mt-flash</p>
      */
     @NameInMap("scene")
     public String scene;
 
     /**
-     * <p>The source language code.</p>
+     * <p>The source language.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -40,7 +40,7 @@ public class SubmitDocTranslateTaskShrinkRequest extends TeaModel {
     public String sourceLanguage;
 
     /**
-     * <p>The target language code.</p>
+     * <p>The target language.</p>
      * 
      * <strong>example:</strong>
      * <p>en</p>
@@ -49,7 +49,7 @@ public class SubmitDocTranslateTaskShrinkRequest extends TeaModel {
     public String targetLanguage;
 
     /**
-     * <p>The URL of the document to translate.</p>
+     * <p>The URL of the file to be translated.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -59,7 +59,7 @@ public class SubmitDocTranslateTaskShrinkRequest extends TeaModel {
     public String text;
 
     /**
-     * <p>The ID of the Model Studio workspace for the current request.</p>
+     * <p>The ID of the Model Studio workspace used for the current request.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

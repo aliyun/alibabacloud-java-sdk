@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class BatchTranslateShrinkRequest extends TeaModel {
     /**
-     * <p>The name of the calling application.</p>
+     * <p>The call source.</p>
      * 
      * <strong>example:</strong>
      * <p>baidufanyi</p>
@@ -14,7 +14,7 @@ public class BatchTranslateShrinkRequest extends TeaModel {
     public String appName;
 
     /**
-     * <p>The extended parameters that control translation features.</p>
+     * <p>The extended parameters used to control the translation feature.</p>
      */
     @NameInMap("ext")
     public String extShrink;
@@ -32,7 +32,7 @@ public class BatchTranslateShrinkRequest extends TeaModel {
      * <p>The translation model.</p>
      * 
      * <strong>example:</strong>
-     * <p>mt-turbo</p>
+     * <p>mt-flash</p>
      */
     @NameInMap("scene")
     public String scene;
@@ -58,17 +58,17 @@ public class BatchTranslateShrinkRequest extends TeaModel {
     public String targetLanguage;
 
     /**
-     * <p>A map of texts to translate, in which the key is a custom identifier and the value is the source text.</p>
+     * <p>The text to be translated in batches.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>{&quot;0&quot;:&quot;明天天气怎么样？&quot;,&quot;1&quot;:&quot;你中午吃饭了吗&quot;}</p>
+     * <p>{&quot;0&quot;:&quot;How is the weather tomorrow?&quot;,&quot;1&quot;:&quot;Did you have lunch?&quot;}</p>
      */
     @NameInMap("text")
     public String textShrink;
 
     /**
-     * <p>The ID of the Model Studio workspace used for this request.</p>
+     * <p>The ID of the Model Studio workspace used for the current request.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

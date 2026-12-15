@@ -14,7 +14,7 @@ public class SubmitDocTranslateTaskResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The response data.</p>
+     * <p>The returned data.</p>
      */
     @NameInMap("data")
     public SubmitDocTranslateTaskResponseBodyData data;
@@ -38,7 +38,7 @@ public class SubmitDocTranslateTaskResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID, used to trace the API call.</p>
+     * <p>The request ID, which is used to trace the API call chain.</p>
      * 
      * <strong>example:</strong>
      * <p>377A48D7-7CFA-53F9-8CA2-14FE3F2774B6</p>
@@ -47,7 +47,7 @@ public class SubmitDocTranslateTaskResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the call was successful.</p>
+     * <p>Indicates whether the call is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -119,7 +119,7 @@ public class SubmitDocTranslateTaskResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The document translation task ID.</p>
+         * <p>The ID of the document translation task.</p>
          * 
          * <strong>example:</strong>
          * <p>d3a2397bc2c14ab4a2e40a4f5b46241b</p>
@@ -128,7 +128,7 @@ public class SubmitDocTranslateTaskResponseBody extends TeaModel {
         public String taskId;
 
         /**
-         * <p>User-defined passthrough data. The translation service returns this data without processing it. This is useful for analytics tracking.</p>
+         * <p>The custom pass-through data defined by the user. The translation service does not process the data and returns it as is. This is used for scenarios such as instrumentation.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;traceId&quot;:&quot;trace_123456&quot;}</p>

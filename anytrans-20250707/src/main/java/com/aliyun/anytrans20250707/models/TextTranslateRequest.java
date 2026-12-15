@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class TextTranslateRequest extends TeaModel {
     /**
-     * <p>Extended parameters to control translation behavior</p>
+     * <p>The extended parameters that control translation behavior.</p>
      */
     @NameInMap("ext")
     public TextTranslateRequestExt ext;
 
     /**
-     * <p>text format</p>
+     * <p>The text format.</p>
      * 
      * <strong>example:</strong>
      * <p>text</p>
@@ -20,16 +20,16 @@ public class TextTranslateRequest extends TeaModel {
     public String format;
 
     /**
-     * <p>Model type</p>
+     * <p>The model type.</p>
      * 
      * <strong>example:</strong>
-     * <p>mt-turbo</p>
+     * <p>mt-flash</p>
      */
     @NameInMap("scene")
     public String scene;
 
     /**
-     * <p>Source language code</p>
+     * <p>The source language code.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -39,7 +39,7 @@ public class TextTranslateRequest extends TeaModel {
     public String sourceLanguage;
 
     /**
-     * <p>Target Language Code</p>
+     * <p>The target language code.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -49,17 +49,17 @@ public class TextTranslateRequest extends TeaModel {
     public String targetLanguage;
 
     /**
-     * <p>Text to be translated</p>
+     * <p>The text to be translated.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>今天天气怎么样</p>
+     * <p>How is the weather today?</p>
      */
     @NameInMap("text")
     public String text;
 
     /**
-     * <p>Workspace ID</p>
+     * <p>The workspace ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -131,10 +131,10 @@ public class TextTranslateRequest extends TeaModel {
 
     public static class TextTranslateRequestExtConfig extends TeaModel {
         /**
-         * <p>Whether to skip the Green Web check. (To use this option, you must first complete the process to disable Green Web before making the API call.)</p>
+         * <p>Specifies whether to skip the content moderation check. To skip the check, you must complete the process of disabling content moderation before you call the operation.</p>
          * 
          * <strong>example:</strong>
-         * <p>fasle</p>
+         * <p>false</p>
          */
         @NameInMap("skipCsiCheck")
         public Boolean skipCsiCheck;
@@ -156,16 +156,16 @@ public class TextTranslateRequest extends TeaModel {
 
     public static class TextTranslateRequestExtExamples extends TeaModel {
         /**
-         * <p>Source text</p>
+         * <p>The source text.</p>
          * 
          * <strong>example:</strong>
-         * <p>你好</p>
+         * <p>Hello</p>
          */
         @NameInMap("src")
         public String src;
 
         /**
-         * <p>Target text</p>
+         * <p>The target text.</p>
          * 
          * <strong>example:</strong>
          * <p>hello</p>
@@ -198,16 +198,16 @@ public class TextTranslateRequest extends TeaModel {
 
     public static class TextTranslateRequestExtTerminologies extends TeaModel {
         /**
-         * <p>Source text</p>
+         * <p>The source text.</p>
          * 
          * <strong>example:</strong>
-         * <p>机器学习</p>
+         * <p>Machine learning</p>
          */
         @NameInMap("src")
         public String src;
 
         /**
-         * <p>Target text</p>
+         * <p>The target text.</p>
          * 
          * <strong>example:</strong>
          * <p>ML</p>
@@ -240,7 +240,7 @@ public class TextTranslateRequest extends TeaModel {
 
     public static class TextTranslateRequestExtTextTransform extends TeaModel {
         /**
-         * <p>Convert to lowercase</p>
+         * <p>Specifies whether to convert the text to lowercase.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -249,7 +249,7 @@ public class TextTranslateRequest extends TeaModel {
         public Boolean toLower;
 
         /**
-         * <p>First letter capitalized</p>
+         * <p>Specifies whether to capitalize the first letter of each word.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -258,7 +258,7 @@ public class TextTranslateRequest extends TeaModel {
         public Boolean toTitle;
 
         /**
-         * <p>Convert to uppercase</p>
+         * <p>Specifies whether to convert the text to uppercase.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -299,7 +299,7 @@ public class TextTranslateRequest extends TeaModel {
 
     public static class TextTranslateRequestExt extends TeaModel {
         /**
-         * <p>Expert agent</p>
+         * <p>The expert agent. Add the agent to the whitelist before use.</p>
          * 
          * <strong>example:</strong>
          * <p>game</p>
@@ -308,13 +308,13 @@ public class TextTranslateRequest extends TeaModel {
         public String agent;
 
         /**
-         * <p>Translation Behavior Control</p>
+         * <p>The configuration for translation behavior.</p>
          */
         @NameInMap("config")
         public TextTranslateRequestExtConfig config;
 
         /**
-         * <p>Domain hint</p>
+         * <p>The domain hint.</p>
          * 
          * <strong>example:</strong>
          * <p>technology</p>
@@ -323,16 +323,22 @@ public class TextTranslateRequest extends TeaModel {
         public String domainHint;
 
         /**
-         * <p>List of Translation Examples</p>
+         * <p>The list of translation examples.</p>
          */
         @NameInMap("examples")
         public java.util.List<TextTranslateRequestExtExamples> examples;
 
+        /**
+         * <p>Specifies whether to enable automatic detection of the source language. If this parameter is set to true, the sourceLanguage parameter does not take effect.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
         @NameInMap("langDetect")
         public Boolean langDetect;
 
         /**
-         * <p>Extended parameter configuration (bizUserld: A business-level user ID that distinguishes between different business users. It implements &quot;user-based isolation&quot; for terminology intervention so that interventions for one user do not affect others. bizType: A business scenario type or identifier that distinguishes between different scenarios. It implements &quot;scenario-based isolation&quot; for terminology intervention so that interventions for one scenario do not affect others.)</p>
+         * <p>The extension parameter settings. bizUserId: the user ID at the business level, which is used to distinguish different business users and implement user-isolated glossary intervention without mutual interference. bizType: the business scenario type or identity, which is used to distinguish different scenarios and implement scenario-isolated glossary intervention without mutual interference.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;bizUserld&quot;:&quot;123456&quot;,&quot;bizType&quot;:session&quot;}</p>
@@ -341,28 +347,28 @@ public class TextTranslateRequest extends TeaModel {
         public Object paramMap;
 
         /**
-         * <p>Prefix Configuration</p>
+         * <p>The prefix configuration.</p>
          * 
          * <strong>example:</strong>
-         * <p>Today\&quot;s weather</p>
+         * <p>Today&quot;s weather</p>
          */
         @NameInMap("prefix")
         public String prefix;
 
         /**
-         * <p>Sensitive word list</p>
+         * <p>The list of sensitive words.</p>
          */
         @NameInMap("sensitives")
         public java.util.List<String> sensitives;
 
         /**
-         * <p>Translation terminology</p>
+         * <p>The translation terminology library.</p>
          */
         @NameInMap("terminologies")
         public java.util.List<TextTranslateRequestExtTerminologies> terminologies;
 
         /**
-         * <p>Translated Text Conversion</p>
+         * <p>The text transformation for the translated text.</p>
          */
         @NameInMap("textTransform")
         public TextTranslateRequestExtTextTransform textTransform;
