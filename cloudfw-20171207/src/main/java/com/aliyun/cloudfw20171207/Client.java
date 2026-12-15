@@ -1816,6 +1816,118 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>For a TLS inspection policy to take effect, all the following conditions must be met:</p>
+     * <ol>
+     * <li>A TLS inspection scope is configured in the TLS inspection policy. You can call the CreateTlsInspectScope operation to create a TLS inspection scope.</li>
+     * <li>Firewall protection is enabled for the source IP addresses in the TLS inspection scope. You can call the PutEnableFwSwitch operation to enable firewall protection.</li>
+     * <li>The TLS policy is associated with a Cloud Firewall instance. You can call the CreateTlsInspectAssociation operation to create an association.</li>
+     * <li>The TLS inspection policy is enabled. You can call the UpdateTlsInspectRule operation to change the status of the TLS inspection policy.
+     * Requirements for the PCA certificate used for TLS inspection:</li>
+     * </ol>
+     * <ul>
+     * <li>Supports the RSA encryption algorithm with a key length of 2048 or 4096 bits.</li>
+     * <li>Supports the ECC encryption algorithm with a key length of 256 bits.</li>
+     * <li>Does not support the SM2 encryption algorithm.</li>
+     * <li>Does not support expired certificates.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates a TLS inspection policy.</p>
+     * 
+     * @param request CreateTlsInspectRuleRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateTlsInspectRuleResponse
+     */
+    public CreateTlsInspectRuleResponse createTlsInspectRuleWithOptions(CreateTlsInspectRuleRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.caCertId)) {
+            query.put("CaCertId", request.caCertId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.certVerifyMode)) {
+            query.put("CertVerifyMode", request.certVerifyMode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.domainMatchMode)) {
+            query.put("DomainMatchMode", request.domainMatchMode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.domains)) {
+            query.put("Domains", request.domains);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.excludeBuiltInDomains)) {
+            query.put("ExcludeBuiltInDomains", request.excludeBuiltInDomains);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.handshakeFailBypassTtl)) {
+            query.put("HandshakeFailBypassTtl", request.handshakeFailBypassTtl);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.handshakeFailPolicy)) {
+            query.put("HandshakeFailPolicy", request.handshakeFailPolicy);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sniVerifyMode)) {
+            query.put("SniVerifyMode", request.sniVerifyMode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tlsInspectRuleDescription)) {
+            query.put("TlsInspectRuleDescription", request.tlsInspectRuleDescription);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tlsInspectRuleName)) {
+            query.put("TlsInspectRuleName", request.tlsInspectRuleName);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateTlsInspectRule"),
+            new TeaPair("version", "2017-12-07"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateTlsInspectRuleResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>For a TLS inspection policy to take effect, all the following conditions must be met:</p>
+     * <ol>
+     * <li>A TLS inspection scope is configured in the TLS inspection policy. You can call the CreateTlsInspectScope operation to create a TLS inspection scope.</li>
+     * <li>Firewall protection is enabled for the source IP addresses in the TLS inspection scope. You can call the PutEnableFwSwitch operation to enable firewall protection.</li>
+     * <li>The TLS policy is associated with a Cloud Firewall instance. You can call the CreateTlsInspectAssociation operation to create an association.</li>
+     * <li>The TLS inspection policy is enabled. You can call the UpdateTlsInspectRule operation to change the status of the TLS inspection policy.
+     * Requirements for the PCA certificate used for TLS inspection:</li>
+     * </ol>
+     * <ul>
+     * <li>Supports the RSA encryption algorithm with a key length of 2048 or 4096 bits.</li>
+     * <li>Supports the ECC encryption algorithm with a key length of 256 bits.</li>
+     * <li>Does not support the SM2 encryption algorithm.</li>
+     * <li>Does not support expired certificates.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates a TLS inspection policy.</p>
+     * 
+     * @param request CreateTlsInspectRuleRequest
+     * @return CreateTlsInspectRuleResponse
+     */
+    public CreateTlsInspectRuleResponse createTlsInspectRule(CreateTlsInspectRuleRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.createTlsInspectRuleWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Creates a virtual private cloud (VPC) firewall for an Enterprise Edition transit router (TR). Before calling this operation, you must create a CEN instance and an Enterprise Edition transit router in the CEN console, and synchronize the transit router to Cloud Firewall. Then, call this operation by using the CenId, TransitRouterId, RegionNo, and RouteMode parameters.</p>
      * 
      * <b>summary</b> : 
@@ -3712,6 +3824,62 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public DeleteSecurityProxyResponse deleteSecurityProxy(DeleteSecurityProxyRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.deleteSecurityProxyWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>If the TLS inspection policy is associated with a firewall instance, you must dissociate it from the instance before you can delete the policy. You can call the DeleteTlsInspectAssociation operation to dissociate the policy.</li>
+     * <li>Deleting a TLS inspection policy also deletes the TLS inspection scopes under the policy.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes a TLS inspection policy.</p>
+     * 
+     * @param request DeleteTlsInspectRuleRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteTlsInspectRuleResponse
+     */
+    public DeleteTlsInspectRuleResponse deleteTlsInspectRuleWithOptions(DeleteTlsInspectRuleRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.tlsInspectRuleId)) {
+            query.put("TlsInspectRuleId", request.tlsInspectRuleId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteTlsInspectRule"),
+            new TeaPair("version", "2017-12-07"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteTlsInspectRuleResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>If the TLS inspection policy is associated with a firewall instance, you must dissociate it from the instance before you can delete the policy. You can call the DeleteTlsInspectAssociation operation to dissociate the policy.</li>
+     * <li>Deleting a TLS inspection policy also deletes the TLS inspection scopes under the policy.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes a TLS inspection policy.</p>
+     * 
+     * @param request DeleteTlsInspectRuleRequest
+     * @return DeleteTlsInspectRuleResponse
+     */
+    public DeleteTlsInspectRuleResponse deleteTlsInspectRule(DeleteTlsInspectRuleRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.deleteTlsInspectRuleWithOptions(request, runtime);
     }
 
     /**
@@ -16568,6 +16736,82 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Queries TLS inspection policies.</p>
+     * 
+     * @param request ListTlsInspectRulesRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListTlsInspectRulesResponse
+     */
+    public ListTlsInspectRulesResponse listTlsInspectRulesWithOptions(ListTlsInspectRulesRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.associationStatus)) {
+            query.put("AssociationStatus", request.associationStatus);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.currentPage)) {
+            query.put("CurrentPage", request.currentPage);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("PageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.source)) {
+            query.put("Source", request.source);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tlsInspectRuleDescription)) {
+            query.put("TlsInspectRuleDescription", request.tlsInspectRuleDescription);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tlsInspectRuleId)) {
+            query.put("TlsInspectRuleId", request.tlsInspectRuleId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tlsInspectRuleName)) {
+            query.put("TlsInspectRuleName", request.tlsInspectRuleName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tlsInspectRuleStatus)) {
+            query.put("TlsInspectRuleStatus", request.tlsInspectRuleStatus);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tlsInspectScopeId)) {
+            query.put("TlsInspectScopeId", request.tlsInspectScopeId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListTlsInspectRules"),
+            new TeaPair("version", "2017-12-07"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListTlsInspectRulesResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries TLS inspection policies.</p>
+     * 
+     * @param request ListTlsInspectRulesRequest
+     * @return ListTlsInspectRulesResponse
+     */
+    public ListTlsInspectRulesResponse listTlsInspectRules(ListTlsInspectRulesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.listTlsInspectRulesWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Performs a paged query on the web filtering rules. Supports paging and exact filtering by web filtering template ID, rule ID, and rule action.</p>
      * 
      * @param request ListWebFilterRulesRequest
@@ -18642,11 +18886,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>QPS limit</h2>
-     * <p>This API is limited to 10 queries per second (QPS) per user. Calls that exceed this limit are throttled. This may affect your business. Plan your API calls accordingly.</p>
+     * <h2>Rate limit</h2>
+     * <p>The rate limit for this API operation is 10 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API operation at a reasonable frequency.</p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the ACL engine mode for a VPC firewall.</p>
+     * <p>Modifies the access control engine mode of a virtual private cloud (VPC) firewall.</p>
      * 
      * @param request ModifyVpcFirewallAclEngineModeRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -18686,11 +18930,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>QPS limit</h2>
-     * <p>This API is limited to 10 queries per second (QPS) per user. Calls that exceed this limit are throttled. This may affect your business. Plan your API calls accordingly.</p>
+     * <h2>Rate limit</h2>
+     * <p>The rate limit for this API operation is 10 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API operation at a reasonable frequency.</p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the ACL engine mode for a VPC firewall.</p>
+     * <p>Modifies the access control engine mode of a virtual private cloud (VPC) firewall.</p>
      * 
      * @param request ModifyVpcFirewallAclEngineModeRequest
      * @return ModifyVpcFirewallAclEngineModeResponse
@@ -20574,6 +20818,98 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public UpdateSecurityProxyResponse updateSecurityProxy(UpdateSecurityProxyRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.updateSecurityProxyWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Modifies a TLS inspection policy.</p>
+     * 
+     * @param request UpdateTlsInspectRuleRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateTlsInspectRuleResponse
+     */
+    public UpdateTlsInspectRuleResponse updateTlsInspectRuleWithOptions(UpdateTlsInspectRuleRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.caCertId)) {
+            query.put("CaCertId", request.caCertId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.certVerifyMode)) {
+            query.put("CertVerifyMode", request.certVerifyMode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.clearDomains)) {
+            query.put("ClearDomains", request.clearDomains);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.domainMatchMode)) {
+            query.put("DomainMatchMode", request.domainMatchMode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.domains)) {
+            query.put("Domains", request.domains);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.excludeBuiltInDomains)) {
+            query.put("ExcludeBuiltInDomains", request.excludeBuiltInDomains);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.handshakeFailBypassTtl)) {
+            query.put("HandshakeFailBypassTtl", request.handshakeFailBypassTtl);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.handshakeFailPolicy)) {
+            query.put("HandshakeFailPolicy", request.handshakeFailPolicy);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sniVerifyMode)) {
+            query.put("SniVerifyMode", request.sniVerifyMode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tlsInspectRuleDescription)) {
+            query.put("TlsInspectRuleDescription", request.tlsInspectRuleDescription);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tlsInspectRuleId)) {
+            query.put("TlsInspectRuleId", request.tlsInspectRuleId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tlsInspectRuleName)) {
+            query.put("TlsInspectRuleName", request.tlsInspectRuleName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.tlsInspectRuleStatus)) {
+            query.put("TlsInspectRuleStatus", request.tlsInspectRuleStatus);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateTlsInspectRule"),
+            new TeaPair("version", "2017-12-07"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateTlsInspectRuleResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Modifies a TLS inspection policy.</p>
+     * 
+     * @param request UpdateTlsInspectRuleRequest
+     * @return UpdateTlsInspectRuleResponse
+     */
+    public UpdateTlsInspectRuleResponse updateTlsInspectRule(UpdateTlsInspectRuleRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.updateTlsInspectRuleWithOptions(request, runtime);
     }
 
     /**

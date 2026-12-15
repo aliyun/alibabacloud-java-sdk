@@ -14,12 +14,10 @@ public class ModifyVpcFirewallAclEngineModeRequest extends TeaModel {
     public String memberUid;
 
     /**
-     * <p>Specifies whether to enable strict mode.</p>
+     * <p>Specifies whether to enable strict mode. Valid values:</p>
      * <ul>
-     * <li><p>1: strict mode</p>
-     * </li>
-     * <li><p>0: loose mode</p>
-     * </li>
+     * <li>1: strict mode</li>
+     * <li>0: loose mode</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -30,7 +28,7 @@ public class ModifyVpcFirewallAclEngineModeRequest extends TeaModel {
     public String strictMode;
 
     /**
-     * <p>The instance ID of the VPC border firewall.</p>
+     * <p>The instance ID of the virtual private cloud (VPC) firewalls.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
