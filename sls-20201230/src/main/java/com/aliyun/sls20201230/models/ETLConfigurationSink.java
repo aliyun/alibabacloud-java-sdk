@@ -5,30 +5,42 @@ import com.aliyun.tea.*;
 
 public class ETLConfigurationSink extends TeaModel {
     /**
-     * <p>The AccessKey ID used to write to the destination Logstore.</p>
+     * <p>The AccessKey ID authorized to write to the destination logstore.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>NWzSovGxxxxxxxZoMDTmPndT</p>
      */
     @NameInMap("accessKeyId")
     @Deprecated
     public String accessKeyId;
 
     /**
-     * <p>The AccessKey Secret used to write to the destination Logstore.</p>
+     * <p>The AccessKey Secret authorized to write to the destination logstore.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>xxxxxxxxxxxxxx</p>
      */
     @NameInMap("accessKeySecret")
     @Deprecated
     public String accessKeySecret;
 
+    /**
+     * <p>The result sets to write.</p>
+     */
     @NameInMap("datasets")
     public java.util.List<String> datasets;
 
     /**
-     * <p>The endpoint of the destination Project\&quot;s region.</p>
+     * <p>The endpoint of the region where the destination project is located.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cn-hangzhou.log.aliyuncs.com</p>
      */
     @NameInMap("endpoint")
     public String endpoint;
 
     /**
-     * <p>The destination Logstore name.</p>
+     * <p>The destination logstore name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -38,7 +50,7 @@ public class ETLConfigurationSink extends TeaModel {
     public String logstore;
 
     /**
-     * <p>The sink name.</p>
+     * <p>The output destination name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -48,7 +60,7 @@ public class ETLConfigurationSink extends TeaModel {
     public String name;
 
     /**
-     * <p>The destination Project name.</p>
+     * <p>The destination project name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -58,7 +70,7 @@ public class ETLConfigurationSink extends TeaModel {
     public String project;
 
     /**
-     * <p>The role ARN used to write to the destination Logstore.</p>
+     * <p>The ARN of the role authorized to write to the destination logstore.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -5,25 +5,39 @@ import com.aliyun.tea.*;
 
 public class UpdateMaterializedViewRequest extends TeaModel {
     /**
-     * <p>The refresh interval of the materialized view, in minutes.</p>
+     * <p>The aggregation interval for the results of the materialized view, in minutes.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>10</p>
      */
     @NameInMap("aggIntervalMins")
     public Integer aggIntervalMins;
 
     /**
-     * <p>Specifies whether to automatically refresh the materialized view.</p>
+     * <p>Specifies whether to enable the materialized view.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
      */
     @NameInMap("enable")
     public Boolean enable;
 
     /**
-     * <p>The new SQL query for the materialized view. Updating the query rebuilds the view.</p>
+     * <p>The original SQL query statement executed by the materialized view.</p>
+     * 
+     * <strong>example:</strong>
+     * <ul>
+     * <li>| select count(*) from log</li>
+     * </ul>
      */
     @NameInMap("originalSql")
     public String originalSql;
 
     /**
-     * <p>The data retention period (TTL) of the materialized view, in days.</p>
+     * <p>The retention period, in days.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>30</p>
      */
     @NameInMap("ttl")
     public Integer ttl;

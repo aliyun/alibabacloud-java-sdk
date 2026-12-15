@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetMetricStoreResponseBody extends TeaModel {
     /**
-     * <p>Indicates whether the public IP address and log receive time are recorded.</p>
+     * <p>Specifies whether to record the public IP addresses and the time when logs are received.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -14,7 +14,7 @@ public class GetMetricStoreResponseBody extends TeaModel {
     public Boolean appendMeta;
 
     /**
-     * <p>Indicates whether automatic sharding is enabled.</p>
+     * <p>Specifies whether automatic sharding is enabled.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -23,7 +23,7 @@ public class GetMetricStoreResponseBody extends TeaModel {
     public Boolean autoSplit;
 
     /**
-     * <p>The creation time, as a UNIX timestamp.</p>
+     * <p>The time when the Metricstore was created. The value is a UNIX timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>1698933894</p>
@@ -32,7 +32,24 @@ public class GetMetricStoreResponseBody extends TeaModel {
     public Long createTime;
 
     /**
-     * <p>The storage duration of data in the hot tier, in days.</p>
+     * <p>The data encryption configuration.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{
+     *     &quot;enable&quot;: &quot;true&quot;,
+     *     &quot;encryptType&quot;: &quot;default&quot;,
+     *     &quot;userCmkInfo&quot;: {
+     *         &quot;cmkKeyId&quot;: &quot;f5136b95-2420-ab31-xxxxxxxxx&quot;,
+     *         &quot;arn&quot;: &quot;acs:ram::13234:role/logsource&quot;,
+     *         &quot;regionId&quot;: &quot;cn-hangzhou&quot;
+     *     }
+     * }</p>
+     */
+    @NameInMap("encryptConf")
+    public GetMetricStoreResponseBodyEncryptConf encryptConf;
+
+    /**
+     * <p>The retention period of data in the hot tier. Unit: days.</p>
      * 
      * <strong>example:</strong>
      * <p>60</p>
@@ -41,7 +58,7 @@ public class GetMetricStoreResponseBody extends TeaModel {
     public Integer hotTtl;
 
     /**
-     * <p>The storage duration in the infrequent access (IA) tier, in days.</p>
+     * <p>The retention period of data in the infrequent access (IA) tier. Unit: days.</p>
      * 
      * <strong>example:</strong>
      * <p>30</p>
@@ -50,7 +67,7 @@ public class GetMetricStoreResponseBody extends TeaModel {
     public Integer infrequentAccessTTL;
 
     /**
-     * <p>The last modification time, as a UNIX timestamp.</p>
+     * <p>The time when the Metricstore was last updated. The value is a UNIX timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>1712023974</p>
@@ -68,7 +85,7 @@ public class GetMetricStoreResponseBody extends TeaModel {
     public Integer maxSplitShard;
 
     /**
-     * <p>The category of the Metricstore, such as prometheus.</p>
+     * <p>The type of the Metricstore. Example: prometheus.</p>
      * 
      * <strong>example:</strong>
      * <p>prometheus</p>
@@ -77,7 +94,7 @@ public class GetMetricStoreResponseBody extends TeaModel {
     public String metricType;
 
     /**
-     * <p>The specification type of the Metricstore, such as standard.</p>
+     * <p>The specification type of the Metricstore. Example: standard.</p>
      * 
      * <strong>example:</strong>
      * <p>standard</p>
@@ -96,6 +113,9 @@ public class GetMetricStoreResponseBody extends TeaModel {
 
     /**
      * <p>The ID of the write processor associated with the Metricstore.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>ingest-processor-1756802123-953901</p>
      */
     @NameInMap("processorId")
     public String processorId;
@@ -110,13 +130,13 @@ public class GetMetricStoreResponseBody extends TeaModel {
     public Integer shardCount;
 
     /**
-     * <p>The hash write configuration.</p>
+     * <p>The hash-based write configuration.</p>
      */
     @NameInMap("shardingPolicy")
     public ShardingPolicy shardingPolicy;
 
     /**
-     * <p>The data retention period, in days.</p>
+     * <p>The data retention period. Unit: days.</p>
      * 
      * <strong>example:</strong>
      * <p>7</p>
@@ -151,6 +171,14 @@ public class GetMetricStoreResponseBody extends TeaModel {
     }
     public Long getCreateTime() {
         return this.createTime;
+    }
+
+    public GetMetricStoreResponseBody setEncryptConf(GetMetricStoreResponseBodyEncryptConf encryptConf) {
+        this.encryptConf = encryptConf;
+        return this;
+    }
+    public GetMetricStoreResponseBodyEncryptConf getEncryptConf() {
+        return this.encryptConf;
     }
 
     public GetMetricStoreResponseBody setHotTtl(Integer hotTtl) {
@@ -239,6 +267,132 @@ public class GetMetricStoreResponseBody extends TeaModel {
     }
     public Integer getTtl() {
         return this.ttl;
+    }
+
+    public static class GetMetricStoreResponseBodyEncryptConfUserCmkInfo extends TeaModel {
+        /**
+         * <p>The ARN of the RAM role.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>acs:ram::13234:role/logsource</p>
+         */
+        @NameInMap("arn")
+        public String arn;
+
+        /**
+         * <p>The key ID of the customer master key (CMK).</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>f5136b95-2420-ab31-xxxxxxxxx</p>
+         */
+        @NameInMap("cmkKeyId")
+        public String cmkKeyId;
+
+        /**
+         * <p>The region where the customer master key (CMK) resides. This master key is used for encryption.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
+         */
+        @NameInMap("regionId")
+        public String regionId;
+
+        public static GetMetricStoreResponseBodyEncryptConfUserCmkInfo build(java.util.Map<String, ?> map) throws Exception {
+            GetMetricStoreResponseBodyEncryptConfUserCmkInfo self = new GetMetricStoreResponseBodyEncryptConfUserCmkInfo();
+            return TeaModel.build(map, self);
+        }
+
+        public GetMetricStoreResponseBodyEncryptConfUserCmkInfo setArn(String arn) {
+            this.arn = arn;
+            return this;
+        }
+        public String getArn() {
+            return this.arn;
+        }
+
+        public GetMetricStoreResponseBodyEncryptConfUserCmkInfo setCmkKeyId(String cmkKeyId) {
+            this.cmkKeyId = cmkKeyId;
+            return this;
+        }
+        public String getCmkKeyId() {
+            return this.cmkKeyId;
+        }
+
+        public GetMetricStoreResponseBodyEncryptConfUserCmkInfo setRegionId(String regionId) {
+            this.regionId = regionId;
+            return this;
+        }
+        public String getRegionId() {
+            return this.regionId;
+        }
+
+    }
+
+    public static class GetMetricStoreResponseBodyEncryptConf extends TeaModel {
+        /**
+         * <p>Specifies whether data encryption is enabled.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("enable")
+        public Boolean enable;
+
+        /**
+         * <p>The encryption algorithm.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>default</p>
+         */
+        @NameInMap("encryptType")
+        public String encryptType;
+
+        /**
+         * <p>The Bring Your Own Key (BYOK) configuration. If this parameter is not configured, the service key of Simple Log Service is used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *         &quot;cmkKeyId&quot;: &quot;f5136b95-2420-ab31-xxxxxxxxx&quot;,
+         *         &quot;arn&quot;: &quot;acs:ram::13234:role/logsource&quot;,
+         *         &quot;regionId&quot;: &quot;cn-hangzhou&quot;
+         * }</p>
+         */
+        @NameInMap("userCmkInfo")
+        public GetMetricStoreResponseBodyEncryptConfUserCmkInfo userCmkInfo;
+
+        public static GetMetricStoreResponseBodyEncryptConf build(java.util.Map<String, ?> map) throws Exception {
+            GetMetricStoreResponseBodyEncryptConf self = new GetMetricStoreResponseBodyEncryptConf();
+            return TeaModel.build(map, self);
+        }
+
+        public GetMetricStoreResponseBodyEncryptConf setEnable(Boolean enable) {
+            this.enable = enable;
+            return this;
+        }
+        public Boolean getEnable() {
+            return this.enable;
+        }
+
+        public GetMetricStoreResponseBodyEncryptConf setEncryptType(String encryptType) {
+            this.encryptType = encryptType;
+            return this;
+        }
+        public String getEncryptType() {
+            return this.encryptType;
+        }
+
+        public GetMetricStoreResponseBodyEncryptConf setUserCmkInfo(GetMetricStoreResponseBodyEncryptConfUserCmkInfo userCmkInfo) {
+            this.userCmkInfo = userCmkInfo;
+            return this;
+        }
+        public GetMetricStoreResponseBodyEncryptConfUserCmkInfo getUserCmkInfo() {
+            return this.userCmkInfo;
+        }
+
     }
 
 }

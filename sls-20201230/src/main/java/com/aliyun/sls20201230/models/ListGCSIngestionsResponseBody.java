@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListGCSIngestionsResponseBody extends TeaModel {
     /**
-     * <p>The number of jobs returned on the current page.</p>
+     * <p>The number of tasks returned on the current page.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -14,13 +14,13 @@ public class ListGCSIngestionsResponseBody extends TeaModel {
     public Integer count;
 
     /**
-     * <p>The details of the job configurations.</p>
+     * <p>The task configuration details.</p>
      */
     @NameInMap("results")
     public java.util.List<GCSIngestion> results;
 
     /**
-     * <p>The total number of entries that match the query.</p>
+     * <p>The total number of tasks that match the query conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>

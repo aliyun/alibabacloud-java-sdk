@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class LogtailConfig extends TeaModel {
     /**
-     * <p>The name of the Logtail configuration. The name must be unique in the project to which the Logtail configuration belongs. After the Logtail configuration is created, you cannot change the name of the Logtail configuration. The name must meet the following requirements:</p>
+     * <p>The name of the Logtail configuration. The name must be unique within the project to which the configuration belongs. The name cannot be modified after the Logtail configuration is created. Naming rules:</p>
      * <ul>
      * <li>The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).</li>
-     * <li>The name must start and end with a lowercase letter or a digit.</li>
+     * <li>The name must start and end with a lowercase letter or digit.</li>
      * <li>The name must be 2 to 128 characters in length.</li>
      * </ul>
      * <p>This parameter is required.</p>
@@ -20,7 +20,7 @@ public class LogtailConfig extends TeaModel {
     public String configName;
 
     /**
-     * <p>The time at which the Logtail configuration was created. The value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+     * <p>The time when the Logtail configuration was created. This value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>1655176807</p>
@@ -29,7 +29,7 @@ public class LogtailConfig extends TeaModel {
     public Long createTime;
 
     /**
-     * <p>The detailed settings of the data source. For more information, see <a href="https://help.aliyun.com/document_detail/29058.html">inputDetail</a>.</p>
+     * <p>The configuration of the log input. For more information, see <a href="https://help.aliyun.com/document_detail/29058.html">inputDetail parameter description</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -39,10 +39,10 @@ public class LogtailConfig extends TeaModel {
     public java.util.Map<String, ?> inputDetail;
 
     /**
-     * <p>The type of the data source. Valid values:</p>
+     * <p>The method of log input. Valid values:</p>
      * <ul>
-     * <li><strong>plugin</strong>: Logs such as MySQL binary logs are collected by using Logtail plug-ins.</li>
-     * <li><strong>file</strong>: Logs from text files are collected by using existing modes, including the full regex mode and delimiter mode.</li>
+     * <li><strong>plugin</strong>: Collects logs such as MySQL Binlog by using Logtail plugins.</li>
+     * <li><strong>file</strong>: Collects logs from text files by using fixed modes such as regex mode and separator mode.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -53,7 +53,7 @@ public class LogtailConfig extends TeaModel {
     public String inputType;
 
     /**
-     * <p>The time at which the Logtail configuration was last modified. The value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+     * <p>The time when the Logtail configuration was last updated. This value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>1655176807</p>
@@ -62,7 +62,7 @@ public class LogtailConfig extends TeaModel {
     public Long lastModifyTime;
 
     /**
-     * <p>The sample log.</p>
+     * <p>The log sample.</p>
      * 
      * <strong>example:</strong>
      * <p>2022-06-14 11:13:29.796 | DEBUG    | <strong>main</strong>:<module>:1 - hello world</p>
@@ -71,14 +71,14 @@ public class LogtailConfig extends TeaModel {
     public String logSample;
 
     /**
-     * <p>The detailed settings of the data destination. For more information, see <a href="https://help.aliyun.com/document_detail/29058.html">outputDetail</a>.</p>
+     * <p>The configuration of the log output. For more information, see <a href="https://help.aliyun.com/document_detail/29058.html">outputDetail parameter description</a>.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("outputDetail")
     public LogtailConfigOutputDetail outputDetail;
 
     /**
-     * <p>The type of the data destination. Set the value to LogService. Collected logs can be uploaded to only Simple Log Service.</p>
+     * <p>The method of log output. Only LogService is supported, which means data can only be uploaded to Simple Log Service.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -168,7 +168,7 @@ public class LogtailConfig extends TeaModel {
         public String endpoint;
 
         /**
-         * <p>The name of the Logstore.</p>
+         * <p>The Logstore name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -178,7 +178,7 @@ public class LogtailConfig extends TeaModel {
         public String logstoreName;
 
         /**
-         * <p>The ID of the region.</p>
+         * <p>The region ID.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -187,6 +187,8 @@ public class LogtailConfig extends TeaModel {
         public String region;
 
         /**
+         * <p>The observable data type of the destination Logstore.</p>
+         * 
          * <strong>example:</strong>
          * <p>logs</p>
          */

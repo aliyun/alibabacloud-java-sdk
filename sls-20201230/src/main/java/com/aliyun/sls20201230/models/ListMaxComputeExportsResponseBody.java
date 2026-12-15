@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListMaxComputeExportsResponseBody extends TeaModel {
     /**
-     * <p>The number of MaxCompute delivery tasks that are returned.</p>
+     * <p>The number of MaxCompute data shipping jobs returned.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -14,13 +14,13 @@ public class ListMaxComputeExportsResponseBody extends TeaModel {
     public Integer count;
 
     /**
-     * <p>The list of MaxCompute delivery tasks.</p>
+     * <p>The list of MaxCompute data shipping jobs.</p>
      */
     @NameInMap("results")
     public java.util.List<MaxComputeExport> results;
 
     /**
-     * <p>The total number of MaxCompute delivery tasks in the project.</p>
+     * <p>The total number of MaxCompute data shipping jobs in the specified project.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

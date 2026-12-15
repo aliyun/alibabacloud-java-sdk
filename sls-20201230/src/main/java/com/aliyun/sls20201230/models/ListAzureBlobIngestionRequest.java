@@ -5,19 +5,28 @@ import com.aliyun.tea.*;
 
 public class ListAzureBlobIngestionRequest extends TeaModel {
     /**
-     * <p>The name of the logstore. If specified, the operation returns only tasks from this logstore.</p>
+     * <p>The name of the Logstore.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>ali-test-logstore</p>
      */
     @NameInMap("logstore")
     public String logstore;
 
     /**
-     * <p>The number of tasks to skip before returning results. Default: 0.</p>
+     * <p>The starting row for the query. Default value: 0.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>0</p>
      */
     @NameInMap("offset")
     public Integer offset;
 
     /**
-     * <p>The number of tasks to return per page. Range: 0 to 500. Default: 100.</p>
+     * <p>Specifies the number of items to query. Default value: 100.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>100</p>
      */
     @NameInMap("size")
     public Integer size;

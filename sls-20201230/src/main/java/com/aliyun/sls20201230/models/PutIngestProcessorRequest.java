@@ -5,23 +5,23 @@ import com.aliyun.tea.*;
 
 public class PutIngestProcessorRequest extends TeaModel {
     /**
-     * <p>The configuration of the ingest processor.</p>
+     * <p>The configuration details of the write processor.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("configuration")
     public IngestProcessorConfiguration configuration;
 
     /**
-     * <p>The description of the ingest processor.</p>
+     * <p>The description of the write processor.</p>
      * 
      * <strong>example:</strong>
-     * <p>Extract fields from Nginx logs using regex.</p>
+     * <p>Extract fields from Nginx logs by using regular expressions</p>
      */
     @NameInMap("description")
     public String description;
 
     /**
-     * <p>The display name of the ingest processor.</p>
+     * <p>The display name of the write processor.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

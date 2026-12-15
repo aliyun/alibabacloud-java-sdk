@@ -20,7 +20,7 @@ public class ListLogtailPipelineConfigResponseBody extends TeaModel {
     public Integer count;
 
     /**
-     * <p>The total number of Logtail pipeline configurations in the project.</p>
+     * <p>The total number of Logtail pipeline configurations in the current project.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>

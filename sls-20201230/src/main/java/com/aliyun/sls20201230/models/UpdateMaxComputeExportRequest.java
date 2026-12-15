@@ -5,14 +5,14 @@ import com.aliyun.tea.*;
 
 public class UpdateMaxComputeExportRequest extends TeaModel {
     /**
-     * <p>The setting of the MaxCompute data shipping job.</p>
+     * <p>The job configuration.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("configuration")
     public MaxComputeExportConfiguration configuration;
 
     /**
-     * <p>The description of the MaxCompute data shipping job.</p>
+     * <p>The job description.</p>
      * 
      * <strong>example:</strong>
      * <p>Update MaxCompute delivery task</p>
@@ -21,7 +21,7 @@ public class UpdateMaxComputeExportRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The display name of the MaxCompute data shipping job.</p>
+     * <p>The display name of the job.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -8,6 +8,8 @@ public class GetLogsHeaders extends TeaModel {
     public java.util.Map<String, String> commonHeaders;
 
     /**
+     * <p>The compression method.</p>
+     * 
      * <strong>example:</strong>
      * <p>lz4</p>
      */

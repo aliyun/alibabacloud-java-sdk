@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateTicketResponseBody extends TeaModel {
     /**
-     * <p>The ticket that is used for logon-free access.</p>
+     * <p>The passwordless ticket.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJ***************.eyJ******************.KUT****************</p>

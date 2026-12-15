@@ -5,14 +5,12 @@ import com.aliyun.tea.*;
 
 public class GetProjectLogsRequest extends TeaModel {
     /**
-     * <p>Specifies whether to enable the Dedicated SQL feature. For more information, see <a href="https://help.aliyun.com/document_detail/223777.html">Enable Dedicated SQL</a>. Valid values:</p>
+     * <p>Specifies whether to use Dedicated SQL. For more information, see <a href="https://help.aliyun.com/document_detail/223777.html">Enable Dedicated SQL</a>.</p>
      * <ul>
-     * <li><p>true</p>
-     * </li>
-     * <li><p>false (default): enables the Standard SQL feature.</p>
-     * </li>
+     * <li>true: Dedicated SQL is used.</li>
+     * <li>false (default): Standard SQL is used.</li>
      * </ul>
-     * <p>You can use the powerSql or <strong>query</strong> parameter to configure Dedicated SQL.</p>
+     * <p>In addition to configuring Dedicated SQL by using the powerSql parameter settings, you can also use the <strong>query</strong> parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -21,7 +19,7 @@ public class GetProjectLogsRequest extends TeaModel {
     public Boolean powerSql;
 
     /**
-     * <p>The standard SQL statement. In this example, the SQL statement queries the number of page views (PVs) from 2022-03-01 10:41:40 to 2022-03-01 10:56:40 in a Logstore whose name is nginx-moni.</p>
+     * <p>The standard SQL statement. For example, if the Logstore is named nginx-moni, you can query the number of visits between 2022-03-01 10:41:40 and 2022-03-01 10:56:40.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

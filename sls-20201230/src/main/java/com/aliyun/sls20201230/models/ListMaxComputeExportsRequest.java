@@ -14,7 +14,7 @@ public class ListMaxComputeExportsRequest extends TeaModel {
     public String logstore;
 
     /**
-     * <p>The position from which to start the query. The default value is 0.</p>
+     * <p>The starting line of the query. Default value: 0.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -23,7 +23,7 @@ public class ListMaxComputeExportsRequest extends TeaModel {
     public Integer offset;
 
     /**
-     * <p>The number of entries to return. The default value is 10.</p>
+     * <p>The number of entries to return. Default value: 10.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

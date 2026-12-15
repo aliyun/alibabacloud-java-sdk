@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListScheduledSQLsResponseBody extends TeaModel {
     /**
-     * <p>The number of scheduled query jobs returned in the current response.</p>
+     * <p>The number of scheduled SQL jobs returned in the current response.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -14,13 +14,13 @@ public class ListScheduledSQLsResponseBody extends TeaModel {
     public Integer count;
 
     /**
-     * <p>The list of scheduled query jobs.</p>
+     * <p>The list of scheduled SQL jobs.</p>
      */
     @NameInMap("results")
     public java.util.List<ScheduledSQL> results;
 
     /**
-     * <p>The total number of scheduled query jobs in the project.</p>
+     * <p>The total number of scheduled SQL jobs in the project.</p>
      * 
      * <strong>example:</strong>
      * <p>80</p>

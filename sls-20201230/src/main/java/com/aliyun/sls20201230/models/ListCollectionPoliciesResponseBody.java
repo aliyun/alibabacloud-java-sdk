@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListCollectionPoliciesResponseBody extends TeaModel {
     /**
-     * <p>The number of collection rules returned on the current page.</p>
+     * <p>The number of entries on the current page.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -14,16 +14,19 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
     public Integer currentCount;
 
     /**
-     * <p>The collection rules that are returned on the current page.</p>
+     * <p>The rule data returned based on the pagination settings for the current query conditions.</p>
      */
     @NameInMap("data")
     public java.util.List<ListCollectionPoliciesResponseBodyData> data;
 
+    /**
+     * <p>The statistics returned for the current query conditions.</p>
+     */
     @NameInMap("statistics")
     public java.util.List<ListCollectionPoliciesResponseBodyStatistics> statistics;
 
     /**
-     * <p>The total number of collection rules.</p>
+     * <p>The total number of entries.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -70,7 +73,7 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
 
     public static class ListCollectionPoliciesResponseBodyDataCentralizeConfig extends TeaModel {
         /**
-         * <p>The destination Logstore for centralized data shipping.</p>
+         * <p>The destination Logstore for centralized delivery.</p>
          * 
          * <strong>example:</strong>
          * <p>your-sls-logstore-in-beijing</p>
@@ -79,7 +82,7 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
         public String destLogstore;
 
         /**
-         * <p>The destination project for centralized data shipping.</p>
+         * <p>The destination project for centralized delivery.</p>
          * 
          * <strong>example:</strong>
          * <p>your-sls-project-in-beijing</p>
@@ -88,7 +91,7 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
         public String destProject;
 
         /**
-         * <p>The destination region for centralized data shipping.</p>
+         * <p>The destination region for centralized delivery.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-beijing</p>
@@ -97,7 +100,7 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
         public String destRegion;
 
         /**
-         * <p>The data retention period of the destination Logstore for centralized data shipping. Unit: days.</p>
+         * <p>The data retention period in days for the centralized delivery destination.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -145,9 +148,21 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
     }
 
     public static class ListCollectionPoliciesResponseBodyDataDataConfig extends TeaModel {
+        /**
+         * <p>The data project. This parameter takes effect only when the log type is a global log type, such as when productCode is set to sls. If this parameter is empty, logs are collected to the default dedicated project of the account in the specified dataRegion.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
+         */
         @NameInMap("dataProject")
         public String dataProject;
 
+        /**
+         * <p>The data region. This parameter is supported only when the log type is a global log type, such as when productCode is set to sls. This parameter specifies the region to which global logs are collected during initial configuration.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
+         */
         @NameInMap("dataRegion")
         public String dataRegion;
 
@@ -176,13 +191,13 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
 
     public static class ListCollectionPoliciesResponseBodyDataPolicyConfig extends TeaModel {
         /**
-         * <p>The IDs of the instances.</p>
+         * <p>The list of instance IDs.</p>
          */
         @NameInMap("instanceIds")
         public java.util.List<String> instanceIds;
 
         /**
-         * <p>The regions to which the instances belong.</p>
+         * <p>The list of regions to which the instances belong.</p>
          */
         @NameInMap("regions")
         public java.util.List<String> regions;
@@ -245,9 +260,18 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
     }
 
     public static class ListCollectionPoliciesResponseBodyDataResourceDirectory extends TeaModel {
+        /**
+         * <p>The account group type in the resource directory. Valid values: all and custom.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>all,custom</p>
+         */
         @NameInMap("accountGroupType")
         public String accountGroupType;
 
+        /**
+         * <p>The list of member accounts when the resource directory configuration is set to custom mode.</p>
+         */
         @NameInMap("members")
         public java.util.List<String> members;
 
@@ -276,13 +300,13 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
 
     public static class ListCollectionPoliciesResponseBodyData extends TeaModel {
         /**
-         * <p>The configuration for centralized data shipping.</p>
+         * <p>The centralized delivery configuration.</p>
          */
         @NameInMap("centralizeConfig")
         public ListCollectionPoliciesResponseBodyDataCentralizeConfig centralizeConfig;
 
         /**
-         * <p>Indicates whether centralized data shipping is enabled.</p>
+         * <p>Indicates whether centralized delivery is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -291,7 +315,7 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
         public Boolean centralizeEnabled;
 
         /**
-         * <p>The code of the log type.</p>
+         * <p>The log type code.</p>
          * 
          * <strong>example:</strong>
          * <p>access_log</p>
@@ -299,11 +323,14 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
         @NameInMap("dataCode")
         public String dataCode;
 
+        /**
+         * <p>The data configuration. This parameter is supported only when the log type is a global log type, such as when productCode is set to sls. Otherwise, this parameter is empty.</p>
+         */
         @NameInMap("dataConfig")
         public ListCollectionPoliciesResponseBodyDataDataConfig dataConfig;
 
         /**
-         * <p>Indicates whether the collection rule is enabled.</p>
+         * <p>Indicates whether the rule is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -311,17 +338,23 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
         @NameInMap("enabled")
         public Boolean enabled;
 
+        /**
+         * <p>Indicates whether the rule is a built-in policy. Built-in rules cannot be modified or deleted.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
         @NameInMap("internalPolicy")
         public Boolean internalPolicy;
 
         /**
-         * <p>The configuration of the collection rule.</p>
+         * <p>The collection rule configuration.</p>
          */
         @NameInMap("policyConfig")
         public ListCollectionPoliciesResponseBodyDataPolicyConfig policyConfig;
 
         /**
-         * <p>The name of the collection rule.</p>
+         * <p>The rule name.</p>
          * 
          * <strong>example:</strong>
          * <p>your_log_policy</p>
@@ -329,11 +362,17 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
         @NameInMap("policyName")
         public String policyName;
 
+        /**
+         * <p>The Alibaba Cloud account ID of the account to which the rule belongs. If the rule is created by a resource directory administrator or a delegated administrator of the resource directory, this parameter is set to the Alibaba Cloud account ID of that administrator.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>148***********50</p>
+         */
         @NameInMap("policyUid")
         public String policyUid;
 
         /**
-         * <p>The code of the Alibaba Cloud service.</p>
+         * <p>The product code.</p>
          * 
          * <strong>example:</strong>
          * <p>oss</p>
@@ -341,6 +380,9 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
         @NameInMap("productCode")
         public String productCode;
 
+        /**
+         * <p>The resource directory configuration. This parameter is empty if no configuration exists.</p>
+         */
         @NameInMap("resourceDirectory")
         public ListCollectionPoliciesResponseBodyDataResourceDirectory resourceDirectory;
 
@@ -440,9 +482,21 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
     }
 
     public static class ListCollectionPoliciesResponseBodyStatisticsPolicySourceList extends TeaModel {
+        /**
+         * <p>The rule name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>policy_name1_from148</p>
+         */
         @NameInMap("policyName")
         public String policyName;
 
+        /**
+         * <p>The Alibaba Cloud account ID of the account to which the rule belongs. If the rule is created by a resource directory administrator or a delegated administrator of the resource directory, this parameter is set to the Alibaba Cloud account ID of that administrator.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>148***********50</p>
+         */
         @NameInMap("policyUid")
         public String policyUid;
 
@@ -470,9 +524,18 @@ public class ListCollectionPoliciesResponseBody extends TeaModel {
     }
 
     public static class ListCollectionPoliciesResponseBodyStatistics extends TeaModel {
+        /**
+         * <p>The list of rule sources.</p>
+         */
         @NameInMap("policySourceList")
         public java.util.List<ListCollectionPoliciesResponseBodyStatisticsPolicySourceList> policySourceList;
 
+        /**
+         * <p>The product code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>oss</p>
+         */
         @NameInMap("productCode")
         public String productCode;
 

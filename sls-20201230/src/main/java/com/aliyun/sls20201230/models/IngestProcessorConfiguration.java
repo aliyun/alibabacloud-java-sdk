@@ -5,6 +5,12 @@ import com.aliyun.tea.*;
 
 public class IngestProcessorConfiguration extends TeaModel {
     /**
+     * <p>The behavior when SPL processing fails. Valid values:</p>
+     * <ul>
+     * <li>drop: Discards the raw data.</li>
+     * <li>keep: Retains the raw data.</li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>keep</p>
      */
@@ -12,6 +18,7 @@ public class IngestProcessorConfiguration extends TeaModel {
     public String parseFail;
 
     /**
+     * <p>The SPL statement.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

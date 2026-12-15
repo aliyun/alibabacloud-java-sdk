@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListMachinesRequest extends TeaModel {
     /**
-     * <p>The line from which the query starts. Default value: 0.</p>
+     * <p>The start row of the query. Default value: 0.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -14,7 +14,7 @@ public class ListMachinesRequest extends TeaModel {
     public Integer offset;
 
     /**
-     * <p>The number of entries per page. Default value: 100. Maximum value: 500.</p>
+     * <p>The number of entries per page in a paged query. Default value: 100. Maximum value: 500.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

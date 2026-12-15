@@ -5,11 +5,17 @@ import com.aliyun.tea.*;
 
 public class UpdateLogtailPipelineConfigRequest extends TeaModel {
     /**
-     * <p>The list of aggregator plug-ins.</p>
+     * <p>The list of aggregator plugins.</p>
      * <blockquote>
-     * <p>Notice: </p>
+     * <p>Notice: Valid only when extended processing plugins are used. A maximum of one aggregator plugin is allowed.</p>
      * </blockquote>
-     * <p>This parameter is valid only when you use an extension processing plug-in. You can use a maximum of one aggregator plug-in.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>[
+     *     {
+     *       &quot;type&quot;: &quot;aggregator_context&quot;
+     *     }
+     * ]</p>
      */
     @NameInMap("aggregators")
     public java.util.List<java.util.Map<String, ?>> aggregators;
@@ -17,9 +23,8 @@ public class UpdateLogtailPipelineConfigRequest extends TeaModel {
     /**
      * <p>The name of the configuration.</p>
      * <blockquote>
-     * <p>Notice: </p>
+     * <p>Notice: Must be consistent with the outer configName parameter.</p>
      * </blockquote>
-     * <p>The name must be the same as the value of the configName parameter in the request path.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -29,11 +34,10 @@ public class UpdateLogtailPipelineConfigRequest extends TeaModel {
     public String configName;
 
     /**
-     * <p>The list of output plug-ins.</p>
+     * <p>The list of output plugins.</p>
      * <blockquote>
-     * <p>Notice: </p>
+     * <p>Notice: Currently, only one Simple Log Service output plugin is allowed.</p>
      * </blockquote>
-     * <p>Currently, you can add only one SLS output plug-in.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("flushers")
@@ -41,23 +45,29 @@ public class UpdateLogtailPipelineConfigRequest extends TeaModel {
 
     /**
      * <p>The global configuration.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{
+     *     &quot;topicType&quot;: &quot;filepath&quot;,
+     *     &quot;topicFormat&quot;: &quot;/var/log/(.*).log&quot;,
+     *     &quot;enableTimestampNanosecond&quot;: false
+     *   }</p>
      */
     @NameInMap("global")
     public java.util.Map<String, ?> global;
 
     /**
-     * <p>The list of input plug-ins.</p>
+     * <p>The list of input plugins.</p>
      * <blockquote>
-     * <p>Notice: </p>
+     * <p>Notice: Currently, only one input plugin can be configured.</p>
      * </blockquote>
-     * <p>Currently, you can configure only one input plug-in.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("inputs")
     public java.util.List<java.util.Map<String, ?>> inputs;
 
     /**
-     * <p>A sample log. Multiple logs are supported.</p>
+     * <p>The log sample. Multiple logs are supported.</p>
      * 
      * <strong>example:</strong>
      * <p>2022-06-14 11:13:29.796 | DEBUG    | <strong>main</strong>:<module>:1 - hello world</p>
@@ -66,25 +76,20 @@ public class UpdateLogtailPipelineConfigRequest extends TeaModel {
     public String logSample;
 
     /**
-     * <p>The list of processing plug-ins.</p>
+     * <p>The list of processing plugins.</p>
      * <blockquote>
-     * <p>Processing plug-ins are classified into native processing plug-ins and extension processing plug-ins. For more information, see <a href="https://help.aliyun.com/document_detail/64957.html">Processing plug-ins</a>.</p>
+     * <p>Processing plugins are divided into native processing plugins and extended processing plugins. For more information, refer to <a href="https://help.aliyun.com/document_detail/64957.html">Processing plugins</a>.</p>
      * </blockquote>
      * <blockquote>
      * <p>Notice: </p>
      * </blockquote>
      * <blockquote>
      * <ul>
-     * <li><p>Native plug-ins can be used only to collect text logs.</p>
-     * </li>
-     * <li><p>You cannot add native plug-ins and extension plug-ins at the same time.</p>
-     * </li>
-     * <li><p>When you use native plug-ins, the following requirements must be met:</p>
-     * <ul>
-     * <li><p>The first processing plug-in must be a regular expression-based parsing plug-in, a separator-based parsing plug-in, a JSON-based parsing plug-in, an NGINX-based parsing plug-in, an Apache-based parsing plug-in, or an IIS-based parsing plug-in.</p>
-     * </li>
-     * <li><p>After the first processing plug-in, you can add only one time parsing plug-in, one filter plug-in, and multiple data masking plug-ins.</p>
-     * </li>
+     * <li>Native plugins can only be used to collect text logs.</li>
+     * <li>Adding native plugins and extended plugins at the same time is not supported.</li>
+     * <li>When using native plugins, the following requirements must be met:<ul>
+     * <li>The first processing plugin must be a regex parsing plugin, delimiter mode parsing plugin, JSON parsing plugin, NGINX mode parsing plugin, Apache mode parsing plugin, or IIS mode parsing plugin.</li>
+     * <li>Only one time parsing plugin, one filtering plugin, and multiple desensitization plugins are allowed after the first processing plugin.</li>
      * </ul>
      * </li>
      * </ul>
@@ -93,6 +98,12 @@ public class UpdateLogtailPipelineConfigRequest extends TeaModel {
     @NameInMap("processors")
     public java.util.List<java.util.Map<String, ?>> processors;
 
+    /**
+     * <p>The task configuration.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;taskId&quot;:&quot;xxxxxxxxx&quot;}</p>
+     */
     @NameInMap("task")
     public java.util.Map<String, ?> task;
 

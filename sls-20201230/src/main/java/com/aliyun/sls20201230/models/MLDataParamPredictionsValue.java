@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class MLDataParamPredictionsValue extends TeaModel {
     /**
-     * <p>The annotator.</p>
+     * <p>The annotation.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>3423423543524523412</p>
      */
     @NameInMap("annotatedBy")
     public String annotatedBy;
@@ -24,6 +24,9 @@ public class MLDataParamPredictionsValue extends TeaModel {
 
     /**
      * <p>The results.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>[{&quot;result&quot;: &quot;SPIKE_UP_TYPE&quot;}]</p>
      */
     @NameInMap("results")
     public java.util.List<java.util.Map<String, String>> results;

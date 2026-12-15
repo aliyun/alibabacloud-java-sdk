@@ -4,12 +4,27 @@ package com.aliyun.sls20201230.models;
 import com.aliyun.tea.*;
 
 public class ListMaterializedViewsResponseBody extends TeaModel {
+    /**
+     * <p>The number of items returned on the current page.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>10</p>
+     */
     @NameInMap("count")
     public Integer count;
 
+    /**
+     * <p>The list of materialized views.</p>
+     */
     @NameInMap("materializedViews")
     public java.util.List<String> materializedViews;
 
+    /**
+     * <p>The total number of items.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>20</p>
+     */
     @NameInMap("total")
     public Integer total;
 

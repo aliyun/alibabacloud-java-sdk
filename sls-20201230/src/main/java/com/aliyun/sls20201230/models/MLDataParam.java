@@ -14,13 +14,29 @@ public class MLDataParam extends TeaModel {
     public String annotationdataId;
 
     /**
-     * <p>The annotations of the data.</p>
+     * <p>The annotation information.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{
+     *     &quot;annotatedBy&quot;: &quot;xxxx&quot;,
+     *     &quot;updateTime&quot;: 1694761550,
+     *     &quot;results&quot;: [
+     *       {
+     *         &quot;result&quot;: &quot;SPIKE_UP_TYPE&quot;
+     *       }
+     *     ]
+     *   }</p>
      */
     @NameInMap("annotations")
     public java.util.Map<String, MLDataParamAnnotationsValue> annotations;
 
     /**
-     * <p>The configurations of the data.</p>
+     * <p>The configuration information of the data.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{
+     *     &quot;key&quot;: &quot;simulator-nginx-demo&quot;
+     * }</p>
      */
     @NameInMap("config")
     public java.util.Map<String, String> config;
@@ -35,7 +51,7 @@ public class MLDataParam extends TeaModel {
     public Long createTime;
 
     /**
-     * <p>The hash value of the data.</p>
+     * <p>The hash value of the data content.</p>
      * 
      * <strong>example:</strong>
      * <p>59db060bd89468245d76416a68a510ac</p>
@@ -62,7 +78,16 @@ public class MLDataParam extends TeaModel {
     public Long lastModifyTime;
 
     /**
-     * <p>The model preview results.</p>
+     * <p>The model preview result information.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{
+     *     &quot;annotatedBy&quot;: &quot;xxx&quot;,
+     *     &quot;updateTime&quot;: 1694761550,
+     *     &quot;results&quot;: [{
+     *         &quot;result&quot;: &quot;SPIKE_UP_TYPE&quot;
+     *     }]
+     * }</p>
      */
     @NameInMap("predictions")
     public java.util.Map<String, MLDataParamPredictionsValue> predictions;
@@ -77,7 +102,7 @@ public class MLDataParam extends TeaModel {
     public String value;
 
     /**
-     * <p>The type of the data source.</p>
+     * <p>The data source format.</p>
      * 
      * <strong>example:</strong>
      * <p>oss</p>

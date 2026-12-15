@@ -5,12 +5,10 @@ import com.aliyun.tea.*;
 
 public class CreateMetricStoreRequest extends TeaModel {
     /**
-     * <p>Specifies whether to record the public IP address of the client. The default value is false.</p>
+     * <p>Specifies whether to record public IP addresses. Default value: false.</p>
      * <ul>
-     * <li><p>true: Records the public IP address.</p>
-     * </li>
-     * <li><p>false: Does not record the public IP address.</p>
-     * </li>
+     * <li>true: Records public IP addresses.</li>
+     * <li>false: Does not record public IP addresses.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,7 +18,7 @@ public class CreateMetricStoreRequest extends TeaModel {
     public Boolean appendMeta;
 
     /**
-     * <p>Specifies whether to enable automatic shard splitting.</p>
+     * <p>Specifies whether to enable automatic sharding.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -29,8 +27,25 @@ public class CreateMetricStoreRequest extends TeaModel {
     public Boolean autoSplit;
 
     /**
-     * <p>The period for which data is stored in the hot tier. Unit: days. The value must be at least 7 and cannot be greater than the value of ttl. If you set this parameter to -1, all data is stored in the hot tier for the duration specified by ttl.</p>
-     * <p>When the hot storage period ends, the data is moved to the IA storage class. For more information, see <a href="https://help.aliyun.com/document_detail/308645.html">Tiered Storage of Hot and Cold Data</a>.</p>
+     * <p>The data encryption configuration.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{
+     *     &quot;enable&quot;: &quot;true&quot;,
+     *     &quot;encryptType&quot;: &quot;default&quot;,
+     *     &quot;userCmkInfo&quot;: {
+     *         &quot;cmkKeyId&quot;: &quot;f5136b95-2420-ab31-xxxxxxxxx&quot;,
+     *         &quot;arn&quot;: &quot;acs:ram::13234:role/logsource&quot;,
+     *         &quot;regionId&quot;: &quot;cn-hangzhou&quot;
+     *     }
+     * }</p>
+     */
+    @NameInMap("encryptConf")
+    public CreateMetricStoreRequestEncryptConf encryptConf;
+
+    /**
+     * <p>The retention period of data in the hot tier of the Logstore. Unit: days. Minimum value: 7. The value cannot exceed the value of ttl. A value of -1 indicates that all data is stored in the hot tier within the ttl retention period.</p>
+     * <p>When the storage duration of data exceeds the configured retention period of the hot tier, the data is transferred to the infrequent access (IA) tier. For more information, see <a href="https://help.aliyun.com/document_detail/308645.html">Intelligent tiering</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>60</p>
@@ -39,7 +54,7 @@ public class CreateMetricStoreRequest extends TeaModel {
     public Integer hotTtl;
 
     /**
-     * <p>The retention period of data in the IA storage class. Unit: days. The minimum value is 30. After this period, data is moved to Archive Storage.</p>
+     * <p>The retention period of data in the infrequent access (IA) tier. No minimum retention period is required, but data must be retained for at least 30 days before it is transferred to the archive tier.</p>
      * 
      * <strong>example:</strong>
      * <p>30</p>
@@ -48,7 +63,7 @@ public class CreateMetricStoreRequest extends TeaModel {
     public Integer infrequentAccessTTL;
 
     /**
-     * <p>The maximum number of shards into which a shard can be split. This parameter is valid only if autoSplit is set to true.</p>
+     * <p>The maximum number of shards for automatic sharding. This parameter takes effect only when autoSplit is set to true.</p>
      * 
      * <strong>example:</strong>
      * <p>64</p>
@@ -57,7 +72,7 @@ public class CreateMetricStoreRequest extends TeaModel {
     public Integer maxSplitShard;
 
     /**
-     * <p>The type of the Metricstore. Only prometheus is supported. The default value is prometheus.</p>
+     * <p>The metric type of the Metricstore. Only prometheus is supported. Default value: prometheus.</p>
      * 
      * <strong>example:</strong>
      * <p>prometheus</p>
@@ -66,7 +81,7 @@ public class CreateMetricStoreRequest extends TeaModel {
     public String metricType;
 
     /**
-     * <p>The type of the Metricstore. Only standard is supported. The default value is standard.</p>
+     * <p>The type of the Metricstore. Only standard is supported. Default value: standard.</p>
      * 
      * <strong>example:</strong>
      * <p>standard</p>
@@ -85,7 +100,7 @@ public class CreateMetricStoreRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The number of <a href="https://help.aliyun.com/document_detail/28976.html">shards</a> for the Metricstore.</p>
+     * <p>The number of <a href="https://help.aliyun.com/document_detail/28976.html">shards</a> in the Metricstore.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -95,7 +110,7 @@ public class CreateMetricStoreRequest extends TeaModel {
     public Integer shardCount;
 
     /**
-     * <p>The write hashing configuration.</p>
+     * <p>The hash-based write configuration.</p>
      */
     @NameInMap("shardingPolicy")
     public ShardingPolicy shardingPolicy;
@@ -129,6 +144,14 @@ public class CreateMetricStoreRequest extends TeaModel {
     }
     public Boolean getAutoSplit() {
         return this.autoSplit;
+    }
+
+    public CreateMetricStoreRequest setEncryptConf(CreateMetricStoreRequestEncryptConf encryptConf) {
+        this.encryptConf = encryptConf;
+        return this;
+    }
+    public CreateMetricStoreRequestEncryptConf getEncryptConf() {
+        return this.encryptConf;
     }
 
     public CreateMetricStoreRequest setHotTtl(Integer hotTtl) {
@@ -201,6 +224,128 @@ public class CreateMetricStoreRequest extends TeaModel {
     }
     public Integer getTtl() {
         return this.ttl;
+    }
+
+    public static class CreateMetricStoreRequestEncryptConfUserCmkInfo extends TeaModel {
+        /**
+         * <p>The ARN of the RAM role.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>acs:ram::13234:role/logsource</p>
+         */
+        @NameInMap("arn")
+        public String arn;
+
+        /**
+         * <p>The ID of the customer master key (CMK).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>f5136b95-2420-ab31-xxxxxxxxx</p>
+         */
+        @NameInMap("cmkKeyId")
+        public String cmkKeyId;
+
+        /**
+         * <p>The region where the customer master key (CMK) resides.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
+         */
+        @NameInMap("regionId")
+        public String regionId;
+
+        public static CreateMetricStoreRequestEncryptConfUserCmkInfo build(java.util.Map<String, ?> map) throws Exception {
+            CreateMetricStoreRequestEncryptConfUserCmkInfo self = new CreateMetricStoreRequestEncryptConfUserCmkInfo();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateMetricStoreRequestEncryptConfUserCmkInfo setArn(String arn) {
+            this.arn = arn;
+            return this;
+        }
+        public String getArn() {
+            return this.arn;
+        }
+
+        public CreateMetricStoreRequestEncryptConfUserCmkInfo setCmkKeyId(String cmkKeyId) {
+            this.cmkKeyId = cmkKeyId;
+            return this;
+        }
+        public String getCmkKeyId() {
+            return this.cmkKeyId;
+        }
+
+        public CreateMetricStoreRequestEncryptConfUserCmkInfo setRegionId(String regionId) {
+            this.regionId = regionId;
+            return this;
+        }
+        public String getRegionId() {
+            return this.regionId;
+        }
+
+    }
+
+    public static class CreateMetricStoreRequestEncryptConf extends TeaModel {
+        /**
+         * <p>Specifies whether to enable data encryption.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("enable")
+        public Boolean enable;
+
+        /**
+         * <p>The encryption algorithm.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>default</p>
+         */
+        @NameInMap("encryptType")
+        public String encryptType;
+
+        /**
+         * <p>The bring your own key (BYOK) configuration. If this parameter is not configured, the service key of Simple Log Service is used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *     &quot;cmkKeyId&quot;: &quot;f5136b95-2420-ab31-xxxxxxxxx&quot;,
+         *     &quot;arn&quot;: &quot;acs:ram::13234:role/logsource&quot;,
+         *     &quot;regionId&quot;: &quot;cn-hangzhou&quot;
+         * }</p>
+         */
+        @NameInMap("userCmkInfo")
+        public CreateMetricStoreRequestEncryptConfUserCmkInfo userCmkInfo;
+
+        public static CreateMetricStoreRequestEncryptConf build(java.util.Map<String, ?> map) throws Exception {
+            CreateMetricStoreRequestEncryptConf self = new CreateMetricStoreRequestEncryptConf();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateMetricStoreRequestEncryptConf setEnable(Boolean enable) {
+            this.enable = enable;
+            return this;
+        }
+        public Boolean getEnable() {
+            return this.enable;
+        }
+
+        public CreateMetricStoreRequestEncryptConf setEncryptType(String encryptType) {
+            this.encryptType = encryptType;
+            return this;
+        }
+        public String getEncryptType() {
+            return this.encryptType;
+        }
+
+        public CreateMetricStoreRequestEncryptConf setUserCmkInfo(CreateMetricStoreRequestEncryptConfUserCmkInfo userCmkInfo) {
+            this.userCmkInfo = userCmkInfo;
+            return this;
+        }
+        public CreateMetricStoreRequestEncryptConfUserCmkInfo getUserCmkInfo() {
+            return this.userCmkInfo;
+        }
+
     }
 
 }

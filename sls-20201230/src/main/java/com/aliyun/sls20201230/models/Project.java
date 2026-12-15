@@ -32,14 +32,26 @@ public class Project extends TeaModel {
     @NameInMap("description")
     public String description;
 
+    /**
+     * <p>The internal endpoint.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cn-hangzhou-intranet.log.aliyuncs.com</p>
+     */
     @NameInMap("internalEndpoint")
     public String internalEndpoint;
 
+    /**
+     * <p>The public network access endpoint.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>cn-hangzhou.log.aliyuncs.com</p>
+     */
     @NameInMap("internetEndpoint")
     public String internetEndpoint;
 
     /**
-     * <p>The time when the project was last modified.</p>
+     * <p>The time when the project was last updated.</p>
      * 
      * <strong>example:</strong>
      * <p>2022-04-18 13:30:19</p>
@@ -67,13 +79,18 @@ public class Project extends TeaModel {
     public String projectName;
 
     /**
-     * <p>The project quota.</p>
+     * <p>project quota</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{
+     *     &quot;key&quot;: &quot;project quota&quot;
+     *   }</p>
      */
     @NameInMap("quota")
     public java.util.Map<String, ?> quota;
 
     /**
-     * <p>Indicates whether the recycle bin is enabled.</p>
+     * <p>Specifies whether the recycle bin is enabled.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -100,10 +117,10 @@ public class Project extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The status of the project. Valid values:</p>
+     * <p>The status of the project.</p>
      * <ul>
-     * <li>Normal: Normal.</li>
-     * <li>Disable: Disabled.</li>
+     * <li>Normal: normal</li>
+     * <li>Disable: disabled</li>
      * </ul>
      * 
      * <strong>example:</strong>

@@ -5,14 +5,14 @@ import com.aliyun.tea.*;
 
 public class CreateGCSIngestionRequest extends TeaModel {
     /**
-     * <p>The ingestion configuration.</p>
+     * <p>The configuration.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("configuration")
     public GCSIngestionConfiguration configuration;
 
     /**
-     * <p>The task description.</p>
+     * <p>The job description.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -31,14 +31,12 @@ public class CreateGCSIngestionRequest extends TeaModel {
     public String displayName;
 
     /**
-     * <p>The job name. Must be unique within the same project. Naming rules:</p>
+     * <p>The job name. The naming rules are as follows:</p>
+     * <p>The job name must be unique within the same project.</p>
      * <ul>
-     * <li><p>Can contain only lowercase letters, digits, hyphens (-), and underscores (_).</p>
-     * </li>
-     * <li><p>Must start and end with a lowercase letter or digit.</p>
-     * </li>
-     * <li><p>Must be 2 to 64 characters in length.</p>
-     * </li>
+     * <li>It can contain only lowercase letters, digits, hyphens (-), and underscores (_).</li>
+     * <li>It must start and end with a lowercase letter or a digit.</li>
+     * <li>It must be 4 to 64 characters in length.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

@@ -5,13 +5,21 @@ import com.aliyun.tea.*;
 
 public class GetLogsV2ResponseBody extends TeaModel {
     /**
-     * <p>The returned results.</p>
+     * <p>The returned result.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>[{
+     *     &quot;remote_addr&quot;: &quot;198.51.XXX.XXX&quot;,
+     *     &quot;pv&quot;: &quot;1&quot;,
+     *     &quot;<strong>source</strong>&quot;: &quot;&quot;,
+     *     &quot;<strong>time</strong>&quot;: &quot;1649902984&quot;
+     * }]</p>
      */
     @NameInMap("data")
     public java.util.List<java.util.Map<String, String>> data;
 
     /**
-     * <p>The metadata of the response.</p>
+     * <p>The metadata of the response data.</p>
      */
     @NameInMap("meta")
     public GetLogsV2ResponseBodyMeta meta;
@@ -39,7 +47,7 @@ public class GetLogsV2ResponseBody extends TeaModel {
 
     public static class GetLogsV2ResponseBodyMetaPhraseQueryInfo extends TeaModel {
         /**
-         * <p>The start offset of the scan results after index filtering.</p>
+         * <p>The start offset after index filtering for the current scan result.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -48,7 +56,7 @@ public class GetLogsV2ResponseBody extends TeaModel {
         public Long beginOffset;
 
         /**
-         * <p>The end offset of the scan results after index filtering.</p>
+         * <p>The end offset after index filtering for the current scan result.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -57,10 +65,11 @@ public class GetLogsV2ResponseBody extends TeaModel {
         public Long endOffset;
 
         /**
-         * <p>The end time of the scan results after index filtering.</p>
+         * <p>The end time after index filtering for the current scan result.</p>
+         * <p>The time is a UNIX timestamp in milliseconds representing the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.</p>
          * 
          * <strong>example:</strong>
-         * <p>1</p>
+         * <p>1760530000000</p>
          */
         @NameInMap("endTime")
         public Long endTime;
@@ -115,7 +124,7 @@ public class GetLogsV2ResponseBody extends TeaModel {
 
     public static class GetLogsV2ResponseBodyMeta extends TeaModel {
         /**
-         * <p>The SQL part after the pipe (|) in the query statement.</p>
+         * <p>The SQL part after the vertical bar (|) in the query statement.</p>
          * 
          * <strong>example:</strong>
          * <p>select *</p>
@@ -130,7 +139,7 @@ public class GetLogsV2ResponseBody extends TeaModel {
         public java.util.List<String> columnTypes;
 
         /**
-         * <p>The number of log entries returned in this query request.</p>
+         * <p>The number of log lines returned by this query request.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -148,7 +157,7 @@ public class GetLogsV2ResponseBody extends TeaModel {
         public Integer cpuCores;
 
         /**
-         * <p>The core-hour consumed by Dedicated SQL.</p>
+         * <p>The core-hours consumed by Dedicated SQL.</p>
          * 
          * <strong>example:</strong>
          * <p>0.002</p>
@@ -176,12 +185,15 @@ public class GetLogsV2ResponseBody extends TeaModel {
 
         /**
          * <p>The highlighted content.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[{&quot;remote_addr&quot;:&quot;<em>198.51.XXX.XXX</em>&quot;,&quot;request_method&quot;:&quot;<em>GET</em>&quot;,&quot;status&quot;:&quot;<em>500</em>&quot;}]</p>
          */
         @NameInMap("highlights")
         public java.util.List<java.util.Map<String, ?>> highlights;
 
         /**
-         * <p>Specifies whether to enable nanosecond-precision ordering.</p>
+         * <p>Specifies whether to enable nanosecond-level ordering.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -190,13 +202,13 @@ public class GetLogsV2ResponseBody extends TeaModel {
         public Boolean isAccurate;
 
         /**
-         * <p>All keys in the query results.</p>
+         * <p>All keys in the query result.</p>
          */
         @NameInMap("keys")
         public java.util.List<String> keys;
 
         /**
-         * <p>The limit on the number of rows. Returned when the SQL statement does not contain a LIMIT clause.</p>
+         * <p>The limit on the number of entries. This parameter is returned if the SQL statement does not contain a LIMIT clause.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -207,10 +219,10 @@ public class GetLogsV2ResponseBody extends TeaModel {
         /**
          * <p>The query mode. Valid values:</p>
          * <ul>
-         * <li>0: standard query (including SQL)</li>
-         * <li>1: phrase query</li>
-         * <li>2: SCAN</li>
-         * <li>3: SCAN SQL</li>
+         * <li>0: Standard query, including SQL queries.</li>
+         * <li>1: Phrase query.</li>
+         * <li>2: Scan.</li>
+         * <li>3: Scan SQL.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -226,7 +238,7 @@ public class GetLogsV2ResponseBody extends TeaModel {
         public GetLogsV2ResponseBodyMetaPhraseQueryInfo phraseQueryInfo;
 
         /**
-         * <p>The volume of logs processed by the query, in bytes.</p>
+         * <p>The volume of logs processed by the query.</p>
          * 
          * <strong>example:</strong>
          * <p>10000</p>
@@ -244,10 +256,10 @@ public class GetLogsV2ResponseBody extends TeaModel {
         public Long processedRows;
 
         /**
-         * <p>Indicates whether the query results are complete. Valid values:</p>
+         * <p>Indicates whether the query result is complete. Valid values:</p>
          * <ul>
-         * <li>Complete: The query is complete and the results are complete.</li>
-         * <li>Incomplete: The query is complete but the results are incomplete. Repeat the request to obtain complete results.</li>
+         * <li>Complete: The query is complete and the returned result is complete.</li>
+         * <li>Incomplete: The query is complete but the returned result is incomplete. You must repeat the request to obtain the complete result.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -257,7 +269,7 @@ public class GetLogsV2ResponseBody extends TeaModel {
         public String progress;
 
         /**
-         * <p>The amount of data scanned during the scan, in bytes.</p>
+         * <p>The amount of scanned data returned during a scan, in bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>1024</p>
@@ -281,12 +293,10 @@ public class GetLogsV2ResponseBody extends TeaModel {
         public java.util.List<java.util.Map<String, ?>> terms;
 
         /**
-         * <p>The part before the pipe (|) in the query statement.</p>
+         * <p>The part before the vertical bar (|) in the query statement.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>status: 200 and request_method: GET</p>
          */
         @NameInMap("whereQuery")
         public String whereQuery;

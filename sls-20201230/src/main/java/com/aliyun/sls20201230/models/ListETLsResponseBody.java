@@ -14,7 +14,7 @@ public class ListETLsResponseBody extends TeaModel {
     public Integer count;
 
     /**
-     * <p>A list of data transformation results.</p>
+     * <p>The list of data transformation results.</p>
      */
     @NameInMap("results")
     public java.util.List<ETL> results;

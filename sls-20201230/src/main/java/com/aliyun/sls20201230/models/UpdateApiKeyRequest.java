@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateApiKeyRequest extends TeaModel {
     /**
-     * <p>The list of Logstores to which data can be written.</p>
+     * <p>The list of Logstores that allow write operations.</p>
      */
     @NameInMap("allowedStores")
     public java.util.List<String> allowedStores;

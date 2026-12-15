@@ -21,6 +21,15 @@ public class PutAnnotationDataRequest extends TeaModel {
 
     /**
      * <p>The raw log data.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>[
+     *         {
+     *             &quot;time&quot;: &quot;1694761550&quot;,
+     *             &quot;cnt&quot;: &quot;45416&quot;,
+     *             &quot;cnt2&quot;: &quot;12454&quot;
+     *         }
+     * ]</p>
      */
     @NameInMap("rawLog")
     public java.util.List<java.util.Map<String, String>> rawLog;

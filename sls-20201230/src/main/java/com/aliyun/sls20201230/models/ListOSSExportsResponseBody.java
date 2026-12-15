@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListOSSExportsResponseBody extends TeaModel {
     /**
-     * <p>The number of OSS shipping jobs returned.</p>
+     * <p>The number of OSS data shipping jobs listed.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -14,13 +14,13 @@ public class ListOSSExportsResponseBody extends TeaModel {
     public Integer count;
 
     /**
-     * <p>The list of OSS shipping jobs.</p>
+     * <p>The list of OSS data shipping jobs.</p>
      */
     @NameInMap("results")
     public java.util.List<OSSExport> results;
 
     /**
-     * <p>The total number of OSS shipping jobs in the project.</p>
+     * <p>The total number of OSS data shipping jobs under the specified project.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

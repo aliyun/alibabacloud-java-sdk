@@ -44,37 +44,49 @@ public class ListAiToolsResponse extends TeaModel {
 
     public static class ListAiToolsResponseBodyFields extends TeaModel {
         /**
-         * <p>The name of the field.</p>
+         * <p>The field name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>name</p>
          */
         @NameInMap("name")
         public String name;
 
         /**
-         * <p>The valid values for the field.</p>
+         * <p>The optional values for the field.</p>
          */
         @NameInMap("option")
         public java.util.List<String> option;
 
         /**
-         * <p>Indicates whether the field is required.</p>
+         * <p>Specifies whether the field is required.</p>
          */
         @NameInMap("required")
         public Boolean required;
 
         /**
-         * <p>The type of the field.</p>
+         * <p>The field type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>string</p>
          */
         @NameInMap("type")
         public String type;
 
         /**
-         * <p>An example of the field.</p>
+         * <p>Field sample</p>
+         * 
+         * <strong>example:</strong>
+         * <p>name</p>
          */
         @NameInMap("example")
         public String example;
 
         /**
-         * <p>The description of the field.</p>
+         * <p>The field description.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>description</p>
          */
         @NameInMap("description")
         public String description;
@@ -136,19 +148,25 @@ public class ListAiToolsResponse extends TeaModel {
 
     public static class ListAiToolsResponseBody extends TeaModel {
         /**
-         * <p>The fields of the tool.</p>
+         * <p>The tool fields.</p>
          */
         @NameInMap("fields")
         public java.util.List<ListAiToolsResponseBodyFields> fields;
 
         /**
-         * <p>The name of the tool.</p>
+         * <p>The tool name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>uploadLog</p>
          */
         @NameInMap("name")
         public String name;
 
         /**
-         * <p>The description of the tool.</p>
+         * <p>The tool description.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>123111</p>
          */
         @NameInMap("description")
         public String description;

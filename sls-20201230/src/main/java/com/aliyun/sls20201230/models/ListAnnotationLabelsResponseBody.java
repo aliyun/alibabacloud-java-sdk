@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAnnotationLabelsResponseBody extends TeaModel {
     /**
-     * <p>The list of annotation label table structs.</p>
+     * <p>The list of tag table structs returned.</p>
      */
     @NameInMap("data")
     public java.util.List<MLLabelParam> data;

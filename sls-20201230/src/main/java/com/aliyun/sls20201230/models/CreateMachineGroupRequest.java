@@ -5,22 +5,18 @@ import com.aliyun.tea.*;
 
 public class CreateMachineGroupRequest extends TeaModel {
     /**
-     * <p>The attributes of the machine group.</p>
+     * <p>The attributes of the machine group. For more information, see the groupAttribute parameter description in the following table.</p>
      */
     @NameInMap("groupAttribute")
     public CreateMachineGroupRequestGroupAttribute groupAttribute;
 
     /**
-     * <p>The name of the machine group. The name must meet the following requirements:</p>
+     * <p>The name of the machine group. The naming rules are as follows:</p>
      * <ul>
-     * <li><p>The name of each machine group in a project must be unique.</p>
-     * </li>
-     * <li><p>It can contain only lowercase letters, digits, hyphens (-), and underscores (_).</p>
-     * </li>
-     * <li><p>It must start and end with a lowercase letter or a digit.</p>
-     * </li>
-     * <li><p>It must be 3 to 128 characters in length.</p>
-     * </li>
+     * <li>The name must be unique within the same project.</li>
+     * <li>The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).</li>
+     * <li>The name must start and end with a lowercase letter or a digit.</li>
+     * <li>The name must be 3 to 128 characters in length.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -31,7 +27,7 @@ public class CreateMachineGroupRequest extends TeaModel {
     public String groupName;
 
     /**
-     * <p>The type of the machine group. The parameter can be left empty.</p>
+     * <p>The type of the machine group. This parameter is optional and empty by default.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -40,12 +36,10 @@ public class CreateMachineGroupRequest extends TeaModel {
     public String groupType;
 
     /**
-     * <p>The type of the machine group identifier. Valid values:</p>
+     * <p>The type of the machine identifier. Valid values:</p>
      * <ul>
-     * <li><p>ip: The machine group uses IP addresses as identifiers.</p>
-     * </li>
-     * <li><p>userdefined: The machine group uses custom identifiers.</p>
-     * </li>
+     * <li>ip: IP-based machine group.</li>
+     * <li>userdefined: custom identifier-based machine group.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -56,12 +50,10 @@ public class CreateMachineGroupRequest extends TeaModel {
     public String machineIdentifyType;
 
     /**
-     * <p>The identifiers of machine group.</p>
+     * <p>The identifier information of the machine group.</p>
      * <ul>
-     * <li><p>If you set machineIdentifyType to ip, enter the IP address of the machine.</p>
-     * </li>
-     * <li><p>If you set machineIdentifyType to userdefined, enter a custom identifier.</p>
-     * </li>
+     * <li>If machineIdentifyType is set to ip, enter the IP addresses of the servers.</li>
+     * <li>If machineIdentifyType is set to userdefined, enter the custom identifiers.</li>
      * </ul>
      * <p>This parameter is required.</p>
      */
@@ -124,7 +116,7 @@ public class CreateMachineGroupRequest extends TeaModel {
         public String externalName;
 
         /**
-         * <p>The log topic of the machine group.</p>
+         * <p>The topic of the machine group.</p>
          * 
          * <strong>example:</strong>
          * <p>testtopic</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListElasticsearchIngestionsResponseBody extends TeaModel {
     /**
-     * <p>The number of Elasticsearch/OpenSearch import jobs returned in the current request.</p>
+     * <p>The number of ES/OpenSearch import tasks listed.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -14,13 +14,13 @@ public class ListElasticsearchIngestionsResponseBody extends TeaModel {
     public Integer count;
 
     /**
-     * <p>The list of Elasticsearch/OpenSearch import jobs.</p>
+     * <p>The list of ES/OpenSearch import tasks.</p>
      */
     @NameInMap("results")
     public java.util.List<ESIngestion> results;
 
     /**
-     * <p>The total number of Elasticsearch/OpenSearch import jobs in the project.</p>
+     * <p>The total number of ES/OpenSearch import tasks in the specified project.</p>
      * 
      * <strong>example:</strong>
      * <p>80</p>

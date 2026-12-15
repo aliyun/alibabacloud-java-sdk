@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class MLDataParamAnnotationsValue extends TeaModel {
     /**
-     * <p>The Alibaba Cloud account ID of the annotator.</p>
+     * <p>The aliuid of the annotator.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxxx</p>
+     * <p>3423423543524523412</p>
      */
     @NameInMap("annotatedBy")
     public String annotatedBy;
 
     /**
-     * <p>The update time. The value is a UNIX timestamp.</p>
+     * <p>The update timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>1694761550</p>
@@ -24,6 +24,9 @@ public class MLDataParamAnnotationsValue extends TeaModel {
 
     /**
      * <p>The annotation results.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>[{&quot;result&quot;: &quot;SPIKE_UP_TYPE&quot;}]</p>
      */
     @NameInMap("results")
     public java.util.List<java.util.Map<String, String>> results;

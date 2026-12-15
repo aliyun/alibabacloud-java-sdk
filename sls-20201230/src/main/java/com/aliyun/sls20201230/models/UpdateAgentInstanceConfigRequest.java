@@ -5,7 +5,13 @@ import com.aliyun.tea.*;
 
 public class UpdateAgentInstanceConfigRequest extends TeaModel {
     /**
-     * <p>The attributes that specify the scope of the process-level configuration.</p>
+     * <p>The process-level configuration ownership.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{
+     *     &quot;workspace&quot;: &quot;test-workspace&quot;,
+     *     &quot;service&quot;: &quot;test-service&quot;
+     * }</p>
      */
     @NameInMap("attributes")
     public java.util.Map<String, String> attributes;
@@ -21,7 +27,7 @@ public class UpdateAgentInstanceConfigRequest extends TeaModel {
     public String config;
 
     /**
-     * <p>The configurations for the canary release environment.</p>
+     * <p>The grayscale configurations.</p>
      */
     @NameInMap("grayConfigs")
     public java.util.List<AgentInstanceConfigGrayConfigs> grayConfigs;

@@ -4,11 +4,17 @@ package com.aliyun.sls20201230.models;
 import com.aliyun.tea.*;
 
 public class ListOSSIngestionsRequest extends TeaModel {
+    /**
+     * <p>The name of the Logstore.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>ali-test-logstore</p>
+     */
     @NameInMap("logstore")
     public String logstore;
 
     /**
-     * <p>The number of entries to skip for pagination. The default value is 0.</p>
+     * <p>The starting row of the query. Default value: 0.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -17,7 +23,7 @@ public class ListOSSIngestionsRequest extends TeaModel {
     public Integer offset;
 
     /**
-     * <p>The maximum number of OSS import tasks to return in a single request.</p>
+     * <p>The number of entries to return. Default value: 10.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeRegionsResponseBody extends TeaModel {
     /**
-     * <p>A list of available regions and their details.</p>
+     * <p>The region ID.</p>
      */
     @NameInMap("regions")
     public java.util.List<DescribeRegionsResponseBodyRegions> regions;
@@ -25,37 +25,52 @@ public class DescribeRegionsResponseBody extends TeaModel {
 
     public static class DescribeRegionsResponseBodyRegions extends TeaModel {
         /**
-         * <p>The supported data redundancy types.</p>
+         * <p>The data redundancy type.</p>
          */
         @NameInMap("dataRedundancyType")
         public java.util.List<String> dataRedundancyType;
 
         /**
-         * <p>The accelerated endpoint of the region.</p>
+         * <p>The Simple Log Service VPC internal endpoint.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou-internal.log.aliyuncs.com</p>
          */
         @NameInMap("internalEndpoint")
         public String internalEndpoint;
 
         /**
-         * <p>The public endpoint of the region.</p>
+         * <p>The Simple Log Service public endpoint.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou.log.aliyuncs.com</p>
          */
         @NameInMap("internetEndpoint")
         public String internetEndpoint;
 
         /**
-         * <p>The intranet endpoint of the region.</p>
+         * <p>The Simple Log Service internal endpoint.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou-intranet.log.aliyuncs.com</p>
          */
         @NameInMap("intranetEndpoint")
         public String intranetEndpoint;
 
         /**
-         * <p>The display name of the region.</p>
+         * <p>The Simple Log Service region name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>China (Hangzhou)</p>
          */
         @NameInMap("localName")
         public String localName;
 
         /**
-         * <p>The ID of the region.</p>
+         * <p>SLS region</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         @NameInMap("region")
         public String region;

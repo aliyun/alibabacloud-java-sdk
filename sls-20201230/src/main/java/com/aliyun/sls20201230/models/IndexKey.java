@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class IndexKey extends TeaModel {
     /**
-     * <p>The alias of the field.</p>
+     * <p>The alias.</p>
      * 
      * <strong>example:</strong>
      * <p>myAlias</p>
@@ -32,7 +32,7 @@ public class IndexKey extends TeaModel {
     public Boolean chn;
 
     /**
-     * <p>Specifies whether to enable statistics for the field.</p>
+     * <p>Specifies whether statistics collection is enabled.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -40,11 +40,17 @@ public class IndexKey extends TeaModel {
     @NameInMap("doc_value")
     public Boolean docValue;
 
+    /**
+     * <p>The name of the embedding model used.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>sls-multilang-v3</p>
+     */
     @NameInMap("embedding")
     public String embedding;
 
     /**
-     * <p>Specifies whether to automatically create an index for all text fields in the JSON object.</p>
+     * <p>Specifies whether auto index is enabled for all text fields in the JSON object.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -53,25 +59,45 @@ public class IndexKey extends TeaModel {
     public Boolean indexAll;
 
     /**
-     * <p>The JSON key.</p>
+     * <p>json key</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{
+     *     &quot;sub_field1&quot;: {
+     *         &quot;alias&quot;: &quot;&quot;,
+     *         &quot;caseSensitive&quot;: false,
+     *         &quot;chn&quot;: false,
+     *         &quot;doc_value&quot;: true,
+     *         &quot;token&quot;: [&quot;,&quot;, &quot; &quot;, &quot;&quot;&quot;, &quot;&quot;&quot;],
+     *         &quot;type&quot;: &quot;text&quot;
+     *     },
+     *     &quot;sub_field2&quot;: {
+     *         &quot;alias&quot;: &quot;&quot;,
+     *         &quot;doc_value&quot;: true,
+     *         &quot;type&quot;: &quot;long&quot;
+     *     }
+     * }</p>
      */
     @NameInMap("json_keys")
     public java.util.Map<String, IndexJsonKey> jsonKeys;
 
     /**
      * <p>The maximum depth.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>10</p>
      */
     @NameInMap("max_depth")
     public Long maxDepth;
 
     /**
-     * <p>The delimiters used for tokenization.</p>
+     * <p>The delimiter.</p>
      */
     @NameInMap("token")
     public java.util.List<String> token;
 
     /**
-     * <p>The type of the field.</p>
+     * <p>The field type.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -80,6 +106,12 @@ public class IndexKey extends TeaModel {
     @NameInMap("type")
     public String type;
 
+    /**
+     * <p>The vector index configuration.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>high_recall</p>
+     */
     @NameInMap("vector_index")
     public String vectorIndex;
 

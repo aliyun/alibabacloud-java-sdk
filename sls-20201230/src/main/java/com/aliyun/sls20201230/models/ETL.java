@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ETL extends TeaModel {
     /**
-     * <p>The configurations of the data transformation job.</p>
+     * <p>The data transformation configuration.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("configuration")
@@ -24,7 +24,7 @@ public class ETL extends TeaModel {
      * <p>job description</p>
      * 
      * <strong>example:</strong>
-     * <p>ETL</p>
+     * <p>Data transformation job</p>
      */
     @NameInMap("description")
     public String description;
@@ -34,7 +34,7 @@ public class ETL extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>ETL</p>
+     * <p>etljob</p>
      */
     @NameInMap("displayName")
     public String displayName;
@@ -53,13 +53,13 @@ public class ETL extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>ETL</p>
+     * <p>etl-20240426</p>
      */
     @NameInMap("name")
     public String name;
 
     /**
-     * <p>The ID of the scheduler.</p>
+     * <p>The schedule ID.</p>
      * 
      * <strong>example:</strong>
      * <p>f0eb655e501a8780808d1970ef6d04c4</p>
@@ -70,13 +70,13 @@ public class ETL extends TeaModel {
     /**
      * <p>The status of the data transformation job. Valid values:</p>
      * <ol>
-     * <li>RUNNING</li>
-     * <li>STOPPING</li>
-     * <li>STOPPED</li>
-     * <li>SUCCEEDED</li>
-     * <li>FAILED</li>
-     * <li>STARTING</li>
-     * <li>RESTARTING</li>
+     * <li>RUNNING: Running.</li>
+     * <li>STOPPING: Stopping.</li>
+     * <li>STOPPED: Stopped.</li>
+     * <li>SUCCEEDED: Succeeded.</li>
+     * <li>FAILED: Failed.</li>
+     * <li>STARTING: Starting.</li>
+     * <li>RESTARTING: Restarting.</li>
      * </ol>
      * 
      * <strong>example:</strong>

@@ -5,7 +5,13 @@ import com.aliyun.tea.*;
 
 public class DeleteAgentInstanceConfigRequest extends TeaModel {
     /**
-     * <p>The process to which the configuration applies.</p>
+     * <p>The ownership of the process-level configuration.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{
+     *     &quot;workspace&quot;: &quot;test-workspace&quot;,
+     *     &quot;service&quot;: &quot;test-service&quot;
+     * }</p>
      */
     @NameInMap("attributes")
     public java.util.Map<String, String> attributes;

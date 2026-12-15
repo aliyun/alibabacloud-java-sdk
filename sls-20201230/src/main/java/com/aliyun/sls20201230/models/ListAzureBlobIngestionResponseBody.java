@@ -5,19 +5,25 @@ import com.aliyun.tea.*;
 
 public class ListAzureBlobIngestionResponseBody extends TeaModel {
     /**
-     * <p>The number of tasks returned on the current page.</p>
+     * <p>The number of Azure Blob import jobs currently listed.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>10</p>
      */
     @NameInMap("count")
     public Integer count;
 
     /**
-     * <p>A list of Azure Blob ingestion tasks.</p>
+     * <p>The list of Azure Blob import jobs.</p>
      */
     @NameInMap("results")
     public java.util.List<AzureBlobIngestion> results;
 
     /**
-     * <p>The total number of tasks that match the query.</p>
+     * <p>The total number of Azure Blob import jobs in the specified project.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>20</p>
      */
     @NameInMap("total")
     public Integer total;

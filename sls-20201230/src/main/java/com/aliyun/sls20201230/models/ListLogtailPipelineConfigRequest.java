@@ -13,6 +13,12 @@ public class ListLogtailPipelineConfigRequest extends TeaModel {
     @NameInMap("configName")
     public String configName;
 
+    /**
+     * <p>Specifies the type of configuration to query.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>audit</p>
+     */
     @NameInMap("configType")
     public String configType;
 
@@ -26,7 +32,7 @@ public class ListLogtailPipelineConfigRequest extends TeaModel {
     public String logstoreName;
 
     /**
-     * <p>The line from which to start the query.</p>
+     * <p>The offset.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -35,7 +41,7 @@ public class ListLogtailPipelineConfigRequest extends TeaModel {
     public Long offset;
 
     /**
-     * <p>The number of pipeline configurations to return on each page.</p>
+     * <p>The number of pipeline configurations per page.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class Ticket extends TeaModel {
     /**
-     * <p>The UID of the caller when the ticket was created.</p>
+     * <p>The UID at the time of ticket creation.</p>
      * 
      * <strong>example:</strong>
      * <p>1000000000</p>
@@ -14,7 +14,7 @@ public class Ticket extends TeaModel {
     public Long callerUid;
 
     /**
-     * <p>The time when the ticket was created.</p>
+     * <p>The ticket creation time.</p>
      * 
      * <strong>example:</strong>
      * <p>2023-09-06 14:57:07</p>
@@ -23,7 +23,7 @@ public class Ticket extends TeaModel {
     public String createDate;
 
     /**
-     * <p>The expiration time of the ticket, in seconds.</p>
+     * <p>The ticket expiration time in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -32,7 +32,7 @@ public class Ticket extends TeaModel {
     public Long expirationTime;
 
     /**
-     * <p>The expiration time of the ticket.</p>
+     * <p>The ticket expiration time.</p>
      * 
      * <strong>example:</strong>
      * <p>2023-09-06 14:58:07</p>
@@ -59,7 +59,7 @@ public class Ticket extends TeaModel {
     public String name;
 
     /**
-     * <p>The maximum number of times the ticket can be used.</p>
+     * <p>The maximum ticket usage count.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -68,7 +68,7 @@ public class Ticket extends TeaModel {
     public Integer number;
 
     /**
-     * <p>The target to which the ticket is shared.</p>
+     * <p>The sharing target.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;type&quot;:&quot;aliyun&quot;,&quot;ids&quot;:[1,2]}</p>
@@ -80,7 +80,7 @@ public class Ticket extends TeaModel {
      * <p>ticket</p>
      * 
      * <strong>example:</strong>
-     * <p>xxxxx</p>
+     * <p>test1111</p>
      */
     @NameInMap("ticket")
     public String ticket;
@@ -89,7 +89,7 @@ public class Ticket extends TeaModel {
      * <p>The unique ID of the ticket.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxxxx</p>
+     * <p>dasdqwf3213</p>
      */
     @NameInMap("ticketId")
     public String ticketId;
@@ -104,7 +104,7 @@ public class Ticket extends TeaModel {
     public Integer usedNumber;
 
     /**
-     * <p>Indicates whether the ticket is disabled.</p>
+     * <p>Indicates whether the ticket is prohibited.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>

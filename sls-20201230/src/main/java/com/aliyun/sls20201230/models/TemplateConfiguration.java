@@ -5,13 +5,18 @@ import com.aliyun.tea.*;
 
 public class TemplateConfiguration extends TeaModel {
     /**
-     * <p>The annotations of the template.</p>
+     * <p>The template annotations.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{
+     *     &quot;key&quot;: &quot;value&quot;
+     *   }</p>
      */
     @NameInMap("aonotations")
     public java.util.Map<String, ?> aonotations;
 
     /**
-     * <p>The ID of the template.</p>
+     * <p>The template ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -21,7 +26,7 @@ public class TemplateConfiguration extends TeaModel {
     public String id;
 
     /**
-     * <p>The language of the template.</p>
+     * <p>The template language.</p>
      * 
      * <strong>example:</strong>
      * <p>cn</p>
@@ -30,13 +35,18 @@ public class TemplateConfiguration extends TeaModel {
     public String lang;
 
     /**
-     * <p>The tokens that are carried by the template.</p>
+     * <p>The tokens included in the template.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{
+     *     &quot;key&quot;: &quot;value&quot;
+     *   }</p>
      */
     @NameInMap("tokens")
     public java.util.Map<String, ?> tokens;
 
     /**
-     * <p>The type of the template.</p>
+     * <p>The templatetype.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -46,7 +56,7 @@ public class TemplateConfiguration extends TeaModel {
     public String type;
 
     /**
-     * <p>The version of the template.</p>
+     * <p>The template version.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

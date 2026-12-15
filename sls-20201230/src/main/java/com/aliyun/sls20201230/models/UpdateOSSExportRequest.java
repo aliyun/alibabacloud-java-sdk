@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class UpdateOSSExportRequest extends TeaModel {
     /**
-     * <p>The configuration details of the job.</p>
+     * <p>The job configuration.</p>
      */
     @NameInMap("configuration")
     public OSSExportConfiguration configuration;
 
     /**
-     * <p>The description of the job.</p>
+     * <p>The job description.</p>
      * 
      * <strong>example:</strong>
-     * <p>Update OSS delivery task</p>
+     * <p>Update OSS data shipping job</p>
      */
     @NameInMap("description")
     public String description;

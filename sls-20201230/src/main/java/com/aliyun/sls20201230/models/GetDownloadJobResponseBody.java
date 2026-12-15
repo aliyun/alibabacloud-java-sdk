@@ -12,6 +12,7 @@ public class GetDownloadJobResponseBody extends TeaModel {
 
     /**
      * <p>The creation time.</p>
+     * <p>The value is a UNIX timestamp in seconds. It represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</p>
      * 
      * <strong>example:</strong>
      * <p>1722411060</p>
@@ -44,7 +45,7 @@ public class GetDownloadJobResponseBody extends TeaModel {
     public GetDownloadJobResponseBodyExecutionDetails executionDetails;
 
     /**
-     * <p>The name of the download task.</p>
+     * <p>The name of the download job.</p>
      * 
      * <strong>example:</strong>
      * <p>download-123</p>
@@ -53,7 +54,7 @@ public class GetDownloadJobResponseBody extends TeaModel {
     public String name;
 
     /**
-     * <p>The status of the download task.</p>
+     * <p>The status of the download job.</p>
      * 
      * <strong>example:</strong>
      * <p>STARTING、RUNNING、SUCCEEDED、ERROR</p>
@@ -151,7 +152,7 @@ public class GetDownloadJobResponseBody extends TeaModel {
         public String contentType;
 
         /**
-         * <p>The file prefix used when downloading logs to the user\&quot;s OSS bucket.</p>
+         * <p>The file prefix used when logs are downloaded to the user bucket.</p>
          * 
          * <strong>example:</strong>
          * <p>download/</p>
@@ -160,7 +161,7 @@ public class GetDownloadJobResponseBody extends TeaModel {
         public String prefix;
 
         /**
-         * <p>The ARN of the RAM role used for the download.</p>
+         * <p>The ARN of the role used for the download.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:ram::0123456789:role/aliyunlogdefaultrole</p>
@@ -169,7 +170,7 @@ public class GetDownloadJobResponseBody extends TeaModel {
         public String roleArn;
 
         /**
-         * <p>Fixed value: AliyunOSS.</p>
+         * <p>The value is fixed to AliyunOSS.</p>
          * 
          * <strong>example:</strong>
          * <p>AliyunOSS</p>
@@ -234,7 +235,7 @@ public class GetDownloadJobResponseBody extends TeaModel {
 
     public static class GetDownloadJobResponseBodyConfiguration extends TeaModel {
         /**
-         * <p>Specifies whether to allow downloading incomplete data.</p>
+         * <p>Indicates whether incomplete data can be downloaded.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -243,7 +244,8 @@ public class GetDownloadJobResponseBody extends TeaModel {
         public Boolean allowInComplete;
 
         /**
-         * <p>The start timestamp, in seconds.</p>
+         * <p>The start timestamp.</p>
+         * <p>The value is a UNIX timestamp in seconds. It represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</p>
          * 
          * <strong>example:</strong>
          * <p>1722409860</p>
@@ -287,7 +289,8 @@ public class GetDownloadJobResponseBody extends TeaModel {
         public GetDownloadJobResponseBodyConfigurationSink sink;
 
         /**
-         * <p>The end timestamp, in seconds.</p>
+         * <p>The end timestamp.</p>
+         * <p>The value is a UNIX timestamp in seconds. It represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</p>
          * 
          * <strong>example:</strong>
          * <p>1722411060</p>
@@ -378,7 +381,7 @@ public class GetDownloadJobResponseBody extends TeaModel {
         public String errorMessage;
 
         /**
-         * <p>The execution time of the download.</p>
+         * <p>The execution time of the download, in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>123</p>
@@ -387,7 +390,7 @@ public class GetDownloadJobResponseBody extends TeaModel {
         public Long executeTime;
 
         /**
-         * <p>The download result link.</p>
+         * <p>The URL of the download result.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://xxx.csv.zst?xxx">https://xxx.csv.zst?xxx</a></p>

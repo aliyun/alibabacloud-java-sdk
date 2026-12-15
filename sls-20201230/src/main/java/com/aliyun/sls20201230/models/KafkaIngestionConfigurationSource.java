@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class KafkaIngestionConfigurationSource extends TeaModel {
     /**
-     * <p>A list of bootstrap servers for the Kafka cluster, formatted as <code>host1:port1,host2:port2</code>.</p>
+     * <p>The bootstrap servers.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class KafkaIngestionConfigurationSource extends TeaModel {
     public String bootstrapServers;
 
     /**
-     * <p>The authentication and communication protocol settings in JSON format. For example, you can use this parameter to configure SASL authentication.</p>
+     * <p>The communication protocol.</p>
      * 
      * <strong>example:</strong>
      * <p>{     &quot;protocol&quot;:&quot;SASL_PLAINTEXT&quot;,      &quot;sasl&quot;:{         &quot;mechanism&quot;:&quot;PLAIN&quot;,         &quot;username&quot;:&quot;用户名&quot;,         &quot;password&quot;:&quot;密码&quot;     } }</p>
@@ -24,7 +24,7 @@ public class KafkaIngestionConfigurationSource extends TeaModel {
     public String communication;
 
     /**
-     * <p>The ID of the Kafka consumer group.</p>
+     * <p>The consumer group.</p>
      * 
      * <strong>example:</strong>
      * <p>consumer</p>
@@ -33,7 +33,7 @@ public class KafkaIngestionConfigurationSource extends TeaModel {
     public String consumerGroup;
 
     /**
-     * <p>The default time source to use if timestamp extraction from the log data fails. Valid values are <code>system</code> (the time of the ingestion server) and <code>kafka</code> (the timestamp from the Kafka message).</p>
+     * <p>The default time source.</p>
      * 
      * <strong>example:</strong>
      * <p>system,kafka</p>
@@ -42,7 +42,7 @@ public class KafkaIngestionConfigurationSource extends TeaModel {
     public String defaultTimeSource;
 
     /**
-     * <p>Specifies whether to add Simple Log Service (SLS) context fields, such as <code>__topic__</code> and <code>__partition__</code>, to each log entry.</p>
+     * <p>Specifies whether to enable the log context.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -51,13 +51,16 @@ public class KafkaIngestionConfigurationSource extends TeaModel {
     public Boolean enableSlsContext;
 
     /**
-     * <p>Specifies whether to enable NAT for VPC connections. Set this to <code>true</code> if your Kafka cluster is in a VPC and requires NAT for access.</p>
+     * <p>Specifies whether to use VPC NAT.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
      */
     @NameInMap("enableVpcNat")
     public Boolean enableVpcNat;
 
     /**
-     * <p>The character encoding of the message. This parameter applies only when <code>valueType</code> is <code>text</code>.</p>
+     * <p>The encoding format.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -67,13 +70,16 @@ public class KafkaIngestionConfigurationSource extends TeaModel {
     public String encoding;
 
     /**
-     * <p>The data format configuration.</p>
+     * <p>The format.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;type&quot;: &quot;line&quot;}</p>
      */
     @NameInMap("format")
     public java.util.Map<String, ?> format;
 
     /**
-     * <p>The starting position for data consumption. Valid values: <code>earliest</code> and <code>latest</code>.</p>
+     * <p>The start position.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -83,7 +89,7 @@ public class KafkaIngestionConfigurationSource extends TeaModel {
     public String fromPosition;
 
     /**
-     * <p>Custom DNS resolutions in JSON format. Use this parameter to map hostnames to IP addresses.</p>
+     * <p>The private domain resolution.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;hostname&quot;: &quot;192.168.1.28&quot;}</p>
@@ -92,7 +98,7 @@ public class KafkaIngestionConfigurationSource extends TeaModel {
     public String nameResolutions;
 
     /**
-     * <p>Specifies whether to parse a message as a JSON array. If <code>true</code>, each element in the array becomes a separate log entry. This parameter applies only when <code>valueType</code> is <code>json</code>.</p>
+     * <p>Specifies whether to parse array elements.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -102,7 +108,7 @@ public class KafkaIngestionConfigurationSource extends TeaModel {
     public Boolean parseArray;
 
     /**
-     * <p>The ID of the ingestion processor.</p>
+     * <p>The write processor ID.</p>
      * 
      * <strong>example:</strong>
      * <p>ingest-processor-1756802123-953901</p>
@@ -111,13 +117,16 @@ public class KafkaIngestionConfigurationSource extends TeaModel {
     public String processorId;
 
     /**
-     * <p>The ID of the security group to associate with the ingestion source. This parameter is required when connecting to a Kafka cluster in a VPC. Separate multiple IDs with a comma (<code>,</code>).</p>
+     * <p>The security groups.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>sg-bp1a2b3c4d5e6f7g8h9i</p>
      */
     @NameInMap("securityGroups")
     public String securityGroups;
 
     /**
-     * <p>The field that contains the log timestamp. This parameter applies only when <code>valueType</code> is <code>json</code>.</p>
+     * <p>The time field.</p>
      * 
      * <strong>example:</strong>
      * <p><strong>time</strong></p>
@@ -126,7 +135,7 @@ public class KafkaIngestionConfigurationSource extends TeaModel {
     public String timeField;
 
     /**
-     * <p>The format of the timestamp. For example, you can set this to <code>epoch</code> for a Unix timestamp.</p>
+     * <p>The time field format.</p>
      * 
      * <strong>example:</strong>
      * <p>epoch</p>
@@ -135,7 +144,7 @@ public class KafkaIngestionConfigurationSource extends TeaModel {
     public String timeFormat;
 
     /**
-     * <p>The regular expression for extracting the timestamp from the field specified by <code>timeField</code>.</p>
+     * <p>The regular expression for time extraction.</p>
      * 
      * <strong>example:</strong>
      * <p>\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}</p>
@@ -144,7 +153,7 @@ public class KafkaIngestionConfigurationSource extends TeaModel {
     public String timePattern;
 
     /**
-     * <p>The time zone of the timestamp, such as <code>+0800</code>.</p>
+     * <p>The time zone.</p>
      * 
      * <strong>example:</strong>
      * <p>+0800</p>
@@ -153,7 +162,7 @@ public class KafkaIngestionConfigurationSource extends TeaModel {
     public String timeZone;
 
     /**
-     * <p>The Kafka topics to subscribe to. Separate multiple topics with a comma (<code>,</code>).</p>
+     * <p>The topic list.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -163,7 +172,7 @@ public class KafkaIngestionConfigurationSource extends TeaModel {
     public String topics;
 
     /**
-     * <p>The format of the message value. Valid values: <code>text</code> and <code>json</code>.</p>
+     * <p>The data format.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -173,13 +182,19 @@ public class KafkaIngestionConfigurationSource extends TeaModel {
     public String valueType;
 
     /**
-     * <p>The ID of the VPC that contains the Kafka cluster.</p>
+     * <p>vpcId</p>
+     * 
+     * <strong>example:</strong>
+     * <p>vpc-bp178xadwc8rhkdby155r</p>
      */
     @NameInMap("vpcId")
     public String vpcId;
 
     /**
-     * <p>The ID of the VSwitch in the specified VPC. This parameter is required when connecting to a Kafka cluster in a VPC.</p>
+     * <p>Vswitch Id</p>
+     * 
+     * <strong>example:</strong>
+     * <p>vsw-bp1a2b3c4d5e6f7g8h9i</p>
      */
     @NameInMap("vswitchId")
     public String vswitchId;

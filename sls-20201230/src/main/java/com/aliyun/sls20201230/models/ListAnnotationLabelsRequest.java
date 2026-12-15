@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAnnotationLabelsRequest extends TeaModel {
     /**
-     * <p>The starting line of the query.</p>
+     * <p>The starting row for the query.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -14,7 +14,7 @@ public class ListAnnotationLabelsRequest extends TeaModel {
     public Integer offset;
 
     /**
-     * <p>The number of entries to return on each page.</p>
+     * <p>The paging Settings for the number of rows per page in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>

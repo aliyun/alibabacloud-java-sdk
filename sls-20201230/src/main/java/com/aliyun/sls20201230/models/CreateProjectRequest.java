@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class CreateProjectRequest extends TeaModel {
     /**
-     * <p>The disaster recovery type. Valid values:</p>
+     * <p>The data redundancy type.</p>
      * <ul>
-     * <li><p>LRS: locally redundant storage</p>
+     * <li><p>LRS: locally redundant storage.</p>
      * </li>
-     * <li><p>ZRS: zone-redundant storage</p>
+     * <li><p>ZRS: zone-redundant storage.</p>
      * </li>
      * </ul>
      * 
@@ -30,16 +30,12 @@ public class CreateProjectRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The project name must be unique in a region. You cannot change the name after you create the project. The name must meet the following requirements:</p>
+     * <p>The project name must be globally unique within an Alibaba Cloud region and cannot be modified after creation. The naming rules are as follows:</p>
      * <ul>
-     * <li><p>The name must be globally unique.</p>
-     * </li>
-     * <li><p>The name can contain only lowercase letters, digits, and hyphens (-).</p>
-     * </li>
-     * <li><p>The name must start and end with a lowercase letter or a digit.</p>
-     * </li>
-     * <li><p>The name must be 3 to 63 characters in length.</p>
-     * </li>
+     * <li>The project name must be globally unique.</li>
+     * <li>The name can contain only lowercase letters, digits, and hyphens (-).</li>
+     * <li>The name must start and end with a lowercase letter or a digit.</li>
+     * <li>The name must be 3 to 63 characters in length.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -49,6 +45,12 @@ public class CreateProjectRequest extends TeaModel {
     @NameInMap("projectName")
     public String projectName;
 
+    /**
+     * <p>Specifies whether to enable the recycle bin.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
     @NameInMap("recycleBinEnabled")
     public Boolean recycleBinEnabled;
 

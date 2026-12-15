@@ -5,16 +5,16 @@ import com.aliyun.tea.*;
 
 public class OSSExport extends TeaModel {
     /**
-     * <p>The OSS export configuration.</p>
+     * <p>Oss Export Configuration</p>
      */
     @NameInMap("configuration")
     public OSSExportConfiguration configuration;
 
     /**
-     * <p>The time when the OSS data shipping job was created.</p>
+     * <p>The time when the job was created.</p>
      * 
      * <strong>example:</strong>
-     * <p>123456789</p>
+     * <p>1718787534</p>
      */
     @NameInMap("createTime")
     public Long createTime;
@@ -23,7 +23,7 @@ public class OSSExport extends TeaModel {
      * <p>The description of the OSS data shipping job.</p>
      * 
      * <strong>example:</strong>
-     * <p>This is a oss export</p>
+     * <p>my-oss-job</p>
      */
     @NameInMap("description")
     public String description;
@@ -33,16 +33,16 @@ public class OSSExport extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>This is a oss export</p>
+     * <p>my-oss-job</p>
      */
     @NameInMap("displayName")
     public String displayName;
 
     /**
-     * <p>The time when the OSS data shipping job was last modified.</p>
+     * <p>The time when the job was last modified.</p>
      * 
      * <strong>example:</strong>
-     * <p>123456789</p>
+     * <p>1718787681</p>
      */
     @NameInMap("lastModifiedTime")
     public Long lastModifiedTime;
@@ -52,13 +52,13 @@ public class OSSExport extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>myossexportjob</p>
+     * <p>export-oss-1234567890-123456</p>
      */
     @NameInMap("name")
     public String name;
 
     /**
-     * <p>The ID of the OSS data shipping job.</p>
+     * <p>The job ID.</p>
      * 
      * <strong>example:</strong>
      * <p>c7f01719d9feb105fc9d8df92af62010</p>
@@ -67,7 +67,7 @@ public class OSSExport extends TeaModel {
     public String scheduleId;
 
     /**
-     * <p>The status of the OSS data shipping job.</p>
+     * <p>The status of the data shipping job.</p>
      * 
      * <strong>example:</strong>
      * <p>RUNNING</p>

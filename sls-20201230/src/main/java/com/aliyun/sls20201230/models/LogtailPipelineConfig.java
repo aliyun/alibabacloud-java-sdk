@@ -5,13 +5,20 @@ import com.aliyun.tea.*;
 
 public class LogtailPipelineConfig extends TeaModel {
     /**
-     * <p>The aggregation plug-ins.</p>
+     * <p>The aggregation plugins.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>[
+     *     {
+     *       &quot;type&quot;: &quot;aggregator_context&quot;
+     *     }
+     * ]</p>
      */
     @NameInMap("aggregators")
     public java.util.List<java.util.Map<String, ?>> aggregators;
 
     /**
-     * <p>The name of the configuration.</p>
+     * <p>The configuration name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -21,7 +28,7 @@ public class LogtailPipelineConfig extends TeaModel {
     public String configName;
 
     /**
-     * <p>The creation time. The value is a UNIX timestamp.</p>
+     * <p>The creation time, which is a UNIX timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>1655176807</p>
@@ -30,30 +37,34 @@ public class LogtailPipelineConfig extends TeaModel {
     public Long createTime;
 
     /**
-     * <p>The data output plug-ins.</p>
+     * <p>The output plugins.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("flushers")
     public java.util.List<java.util.Map<String, ?>> flushers;
 
     /**
-     * <p>The global configuration.</p>
+     * <p>The global information.</p>
      * 
      * <strong>example:</strong>
-     * <p>{     &quot;TopicType&quot;: &quot;custom&quot;,     &quot;TopicFormat&quot;: &quot;aaa&quot;,     &quot;EnableAlwaysOnline&quot;: true,     &quot;EnableTimestampNanosecond&quot;: true,     &quot;UsingOldContentTag&quot;: true }</p>
+     * <p>{
+     *     &quot;topicType&quot;: &quot;filepath&quot;,
+     *     &quot;topicFormat&quot;: &quot;/var/log/(.*).log&quot;,
+     *     &quot;enableTimestampNanosecond&quot;: false
+     *   }</p>
      */
     @NameInMap("global")
     public java.util.Map<String, ?> global;
 
     /**
-     * <p>The data source plug-ins.</p>
+     * <p>The input plugins.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("inputs")
     public java.util.List<java.util.Map<String, ?>> inputs;
 
     /**
-     * <p>The last modification time. The value is a UNIX timestamp.</p>
+     * <p>The last modification time, which is a UNIX timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>1655176807</p>
@@ -62,7 +73,7 @@ public class LogtailPipelineConfig extends TeaModel {
     public Long lastModifyTime;
 
     /**
-     * <p>The sample log.</p>
+     * <p>The log sample.</p>
      * 
      * <strong>example:</strong>
      * <p>127.0.0.1 - - [10/Jun/2022:12:36:49 +0800] &quot;GET /index.html HTTP/1.1&quot; 200</p>
@@ -71,12 +82,14 @@ public class LogtailPipelineConfig extends TeaModel {
     public String logSample;
 
     /**
-     * <p>The processing plug-ins.</p>
+     * <p>The processor plugins.</p>
      */
     @NameInMap("processors")
     public java.util.List<java.util.Map<String, ?>> processors;
 
     /**
+     * <p>The task configuration.</p>
+     * 
      * <strong>example:</strong>
      * <p>{&quot;Type&quot;: &quot;task_example&quot;}</p>
      */

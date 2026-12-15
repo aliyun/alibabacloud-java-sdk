@@ -5,6 +5,7 @@ import com.aliyun.tea.*;
 
 public class KafkaIngestionConfiguration extends TeaModel {
     /**
+     * <p>logstore</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -14,6 +15,7 @@ public class KafkaIngestionConfiguration extends TeaModel {
     public String logstore;
 
     /**
+     * <p>The datasource config for the Kafka import task.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("source")

@@ -5,17 +5,17 @@ import com.aliyun.tea.*;
 
 public class CreateScheduledSQLRequest extends TeaModel {
     /**
-     * <p>The configuration of the job.</p>
+     * <p>The job configuration.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("configuration")
     public ScheduledSQLConfiguration configuration;
 
     /**
-     * <p>The description of the job.</p>
+     * <p>The job description.</p>
      * 
      * <strong>example:</strong>
-     * <p>Create a scheduled SQL task</p>
+     * <p>Create a scheduled SQL job</p>
      */
     @NameInMap("description")
     public String description;
@@ -32,11 +32,11 @@ public class CreateScheduledSQLRequest extends TeaModel {
 
     /**
      * <p>The name of the job. The naming rules are as follows:</p>
-     * <p>Job names must be unique within the same project.</p>
+     * <p>The job name must be unique within the same project.</p>
      * <ul>
      * <li>The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).</li>
-     * <li>The name must start and end with a lowercase letter or digit.</li>
-     * <li>The name must be 2 to 64 characters in length.</li>
+     * <li>The name must start and end with a lowercase letter or a digit.</li>
+     * <li>The name must be 4 to 64 characters in length.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

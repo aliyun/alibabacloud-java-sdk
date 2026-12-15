@@ -17,7 +17,7 @@ public class MLLabelParam extends TeaModel {
      * <p>The description of the tag table.</p>
      * 
      * <strong>example:</strong>
-     * <p>默认表</p>
+     * <p>Default table</p>
      */
     @NameInMap("description")
     public String description;
@@ -44,22 +44,22 @@ public class MLLabelParam extends TeaModel {
      * <p>The name of the tag table.</p>
      * 
      * <strong>example:</strong>
-     * <p>标签表</p>
+     * <p>Tag table</p>
      */
     @NameInMap("name")
     public String name;
 
     /**
-     * <p>The configurations of the tag tables.</p>
+     * <p>The settings of the tag table.</p>
      */
     @NameInMap("settings")
     public java.util.List<MLLabelParamSettings> settings;
 
     /**
-     * <p>The type of the tag table.</p>
+     * <p>The type of the tag table. Valid values: Log, Metric, Trace, and LLM.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>Log</p>
      */
     @NameInMap("type")
     public String type;
@@ -127,7 +127,7 @@ public class MLLabelParam extends TeaModel {
 
     public static class MLLabelParamSettings extends TeaModel {
         /**
-         * <p>The details of the configuration.</p>
+         * <p>The configuration details.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;&quot;</p>
@@ -136,7 +136,7 @@ public class MLLabelParam extends TeaModel {
         public String config;
 
         /**
-         * <p>The mode of the configuration.</p>
+         * <p>The configuration mode.</p>
          * 
          * <strong>example:</strong>
          * <p>builtin</p>

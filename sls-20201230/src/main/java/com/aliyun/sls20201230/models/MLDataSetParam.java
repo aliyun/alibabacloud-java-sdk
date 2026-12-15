@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class MLDataSetParam extends TeaModel {
     /**
-     * <p>The creator.</p>
+     * <p>The creator of the dataset.</p>
      * 
      * <strong>example:</strong>
      * <p>sls-console</p>
@@ -23,7 +23,7 @@ public class MLDataSetParam extends TeaModel {
     public Long createTime;
 
     /**
-     * <p>The type of the data.</p>
+     * <p>The data type.</p>
      * 
      * <strong>example:</strong>
      * <p>Metric</p>
@@ -44,13 +44,13 @@ public class MLDataSetParam extends TeaModel {
      * <p>The description of the dataset.</p>
      * 
      * <strong>example:</strong>
-     * <p>数据集A</p>
+     * <p>Dataset A</p>
      */
     @NameInMap("description")
     public String description;
 
     /**
-     * <p>The ID of the tag system that corresponds to the dataset.</p>
+     * <p>The ID of the label system corresponding to the dataset.</p>
      * 
      * <strong>example:</strong>
      * <p>a191ae4ca615b0ccb93c211fc8a998af</p>
@@ -77,7 +77,7 @@ public class MLDataSetParam extends TeaModel {
     public String name;
 
     /**
-     * <p>The configuration type of the tag table.</p>
+     * <p>The configuration type of the label table.</p>
      * 
      * <strong>example:</strong>
      * <p>Metric.ShapeClassification.AnomalyDetection</p>

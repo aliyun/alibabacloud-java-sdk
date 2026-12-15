@@ -5,14 +5,14 @@ import com.aliyun.tea.*;
 
 public class MaxComputeExport extends TeaModel {
     /**
-     * <p>The setting of the MaxCompute data shipping job.</p>
+     * <p>The MaxCompute data shipping configuration.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("configuration")
     public MaxComputeExportConfiguration configuration;
 
     /**
-     * <p>The creation time.</p>
+     * <p>The time when the job was created.</p>
      * 
      * <strong>example:</strong>
      * <p>1718787534</p>
@@ -40,7 +40,7 @@ public class MaxComputeExport extends TeaModel {
     public String displayName;
 
     /**
-     * <p>The last modification time.</p>
+     * <p>The time when the job was last modified.</p>
      * 
      * <strong>example:</strong>
      * <p>1718787681</p>
@@ -59,6 +59,8 @@ public class MaxComputeExport extends TeaModel {
     public String name;
 
     /**
+     * <p>The job ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>c7f01719d9feb105fc9d8df92af62010</p>
      */
@@ -66,7 +68,7 @@ public class MaxComputeExport extends TeaModel {
     public String scheduleId;
 
     /**
-     * <p>The status of the MaxCompute data shipping job.</p>
+     * <p>The status of the data shipping job.</p>
      * 
      * <strong>example:</strong>
      * <p>RUNNING</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateAnnotationDataSetRequest extends TeaModel {
     /**
-     * <p>The request struct for the dataset.</p>
+     * <p>The request parameters of the dataset struct.</p>
      */
     @NameInMap("body")
     public MLDataSetParam body;

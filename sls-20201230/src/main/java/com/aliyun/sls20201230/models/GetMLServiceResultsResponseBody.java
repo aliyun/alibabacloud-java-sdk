@@ -12,6 +12,9 @@ public class GetMLServiceResultsResponseBody extends TeaModel {
 
     /**
      * <p>The status of the task.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;test&quot;:&quot;success&quot;}</p>
      */
     @NameInMap("status")
     public java.util.Map<String, String> status;

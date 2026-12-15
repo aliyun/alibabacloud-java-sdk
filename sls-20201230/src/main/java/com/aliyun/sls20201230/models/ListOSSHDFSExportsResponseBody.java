@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListOSSHDFSExportsResponseBody extends TeaModel {
     /**
-     * <p>The number of OSS-HDFS export tasks returned in the current response.</p>
+     * <p>The number of OSS-HDFS data shipping jobs listed.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -14,13 +14,13 @@ public class ListOSSHDFSExportsResponseBody extends TeaModel {
     public Integer count;
 
     /**
-     * <p>The list of OSS-HDFS export tasks.</p>
+     * <p>The list of OSS-HDFS data shipping jobs.</p>
      */
     @NameInMap("results")
     public java.util.List<OSSExport> results;
 
     /**
-     * <p>The total number of OSS-HDFS export tasks in the project.</p>
+     * <p>The total number of OSS-HDFS data shipping jobs in the specified project.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

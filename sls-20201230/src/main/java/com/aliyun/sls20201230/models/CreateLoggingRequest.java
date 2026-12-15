@@ -5,14 +5,14 @@ import com.aliyun.tea.*;
 
 public class CreateLoggingRequest extends TeaModel {
     /**
-     * <p>The configurations of service logs.</p>
+     * <p>The list of service log configurations.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("loggingDetails")
     public java.util.List<CreateLoggingRequestLoggingDetails> loggingDetails;
 
     /**
-     * <p>The name of the project to which service logs are stored.</p>
+     * <p>The name of the project to which service logs are saved.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -44,7 +44,7 @@ public class CreateLoggingRequest extends TeaModel {
 
     public static class CreateLoggingRequestLoggingDetails extends TeaModel {
         /**
-         * <p>The name of the Logstore to which service logs of the type are stored.</p>
+         * <p>The name of the Logstore to which this type of service log is saved.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -54,24 +54,16 @@ public class CreateLoggingRequest extends TeaModel {
         public String logstore;
 
         /**
-         * <p>The type of service logs. Valid values:</p>
+         * <p>The type of the service log. Valid values:</p>
          * <ul>
-         * <li><p>consumergroup_log: the consumption delay logs of consumer groups.</p>
-         * </li>
-         * <li><p>logtail_alarm: the alert logs of Logtail.</p>
-         * </li>
-         * <li><p>operation_log: the operation logs.</p>
-         * </li>
-         * <li><p>logtail_profile: the collection logs of Logtail.</p>
-         * </li>
-         * <li><p>metering: the metering logs.</p>
-         * </li>
-         * <li><p>logtail_status: the status logs of Logtail.</p>
-         * </li>
-         * <li><p>scheduledsqlalert: the run logs of Scheduled SQL jobs.</p>
-         * </li>
-         * <li><p>etl_alert: the run logs of data transformation jobs.</p>
-         * </li>
+         * <li>consumergroup_log: consumer group latency log</li>
+         * <li>logtail_alarm: consumer group latency log</li>
+         * <li>operation_log: Operation logs</li>
+         * <li>logtail_profile: Logtail collection log</li>
+         * <li>metering: metering log</li>
+         * <li>logtail_status: Logtail status log</li>
+         * <li>scheduled_sql_alert: Scheduled SQL job operational log</li>
+         * <li>etl_alert: data transformation job operational log</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class PullLogsRequest extends TeaModel {
     /**
-     * <p>The number of LogGroups to return. The value must be an integer from 1 to 1000.</p>
+     * <p>The maximum number of log groups to return. Minimum value: 1. Maximum value: 1000.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class PullLogsRequest extends TeaModel {
     public Integer count;
 
     /**
-     * <p>The cursor that specifies the start position from which to read data.</p>
+     * <p>The cursor that indicates the start position from which to read data.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class PullLogsRequest extends TeaModel {
     public String cursor;
 
     /**
-     * <p>The cursor that specifies the end position at which to stop reading data.</p>
+     * <p>The end cursor that indicates the position at which to stop reading data. The data at this position is not included.</p>
      * 
      * <strong>example:</strong>
      * <p>MTU1NzA1NzQwMTEwMjEzMDkwCg</p>
@@ -34,11 +34,11 @@ public class PullLogsRequest extends TeaModel {
     public String endCursor;
 
     /**
-     * <p>The filter statement in the Structured Process Language (SPL) syntax. For more information, see <a href="https://help.aliyun.com/document_detail/2536530.html">SPL instructions</a>.</p>
+     * <p>The filter statement in SPL syntax. For more information, see <a href="https://help.aliyun.com/document_detail/2536530.html">SPL instructions</a>.</p>
      * 
      * <strong>example:</strong>
      * <ul>
-     * <li>| where userId=\&quot;123\&quot;</li>
+     * <li>| where userId=&quot;123&quot;</li>
      * </ul>
      */
     @NameInMap("query")

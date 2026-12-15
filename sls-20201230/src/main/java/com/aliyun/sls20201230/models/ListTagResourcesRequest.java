@@ -70,7 +70,7 @@ public class ListTagResourcesRequest extends TeaModel {
 
     public static class ListTagResourcesRequestTags extends TeaModel {
         /**
-         * <p>The key of the tag that you want to use to filter resources. For example, if you set the key to <code>&quot;test-key&quot;</code>, only resources to which the key is added are returned.\<code>\\</code></p>
+         * <p>The key of the tag that you want to use to filter resources. For example, if you set the key to <code>&quot;test-key&quot;</code>, only resources to which the key is added are returned.``</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

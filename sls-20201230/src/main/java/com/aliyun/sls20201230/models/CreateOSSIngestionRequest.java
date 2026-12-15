@@ -12,10 +12,10 @@ public class CreateOSSIngestionRequest extends TeaModel {
     public OSSIngestionConfiguration configuration;
 
     /**
-     * <p>The job description.</p>
+     * <p>The description of the job.</p>
      * 
      * <strong>example:</strong>
-     * <p>Task description</p>
+     * <p>Job description</p>
      */
     @NameInMap("description")
     public String description;
@@ -25,21 +25,18 @@ public class CreateOSSIngestionRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>OSS import</p>
+     * <p>OSS Import</p>
      */
     @NameInMap("displayName")
     public String displayName;
 
     /**
-     * <p>The job name. The naming conventions are as follows:</p>
-     * <p>The job name must be unique within the project.</p>
+     * <p>The name of the job. The name must meet the following requirements:</p>
      * <ul>
-     * <li><p>The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).</p>
-     * </li>
-     * <li><p>The name must start and end with a lowercase letter or a digit.</p>
-     * </li>
-     * <li><p>The name must be 2 to 64 characters in length.</p>
-     * </li>
+     * <li>The name must be unique within the same project.</li>
+     * <li>The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).</li>
+     * <li>The name must start and end with a lowercase letter or a digit.</li>
+     * <li>The name must be 4 to 64 characters in length.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -50,7 +47,7 @@ public class CreateOSSIngestionRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The scheduling configuration. This parameter is optional. To meet specific timing requirements, such as importing data at 8:00 AM every Monday, use a cron expression.</p>
+     * <p>The scheduling type. You do not need to specify this parameter in most cases. If you have strict scheduling requirements, such as importing data at 08:00 every Monday, you can use a cron expression.</p>
      */
     @NameInMap("schedule")
     public Schedule schedule;

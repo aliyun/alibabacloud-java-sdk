@@ -5,12 +5,10 @@ import com.aliyun.tea.*;
 
 public class Logstore extends TeaModel {
     /**
-     * <p>Specifies whether to include the client\&quot;s public IP address in the log data. The default is false.</p>
+     * <p>Specifies whether to record public IP addresses. Default value: false.</p>
      * <ul>
-     * <li><p>true: Records the public IP address.</p>
-     * </li>
-     * <li><p>false: Does not record the public IP address.</p>
-     * </li>
+     * <li>true: records public IP addresses.</li>
+     * <li>false: does not record public IP addresses.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,12 +18,10 @@ public class Logstore extends TeaModel {
     public Boolean appendMeta;
 
     /**
-     * <p>Specifies whether to enable auto split.</p>
+     * <p>Specifies whether to enable automatic sharding.</p>
      * <ul>
-     * <li><p>true: Enables auto split.</p>
-     * </li>
-     * <li><p>false: Disables auto split.</p>
-     * </li>
+     * <li>true: Enables automatic sharding.</li>
+     * <li>false: Disables automatic sharding.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -35,7 +31,7 @@ public class Logstore extends TeaModel {
     public Boolean autoSplit;
 
     /**
-     * <p>The creation time of the Logstore, specified as a UNIX timestamp (the number of seconds since January 1, 1970, 00:00:00 UTC).</p>
+     * <p>The time when the Logstore was created. The value is a UNIX timestamp representing the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</p>
      * 
      * <strong>example:</strong>
      * <p>1453949705</p>
@@ -43,16 +39,20 @@ public class Logstore extends TeaModel {
     @NameInMap("createTime")
     public Integer createTime;
 
+    /**
+     * <p>Specifies whether to enable the log modification and deletion feature.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
     @NameInMap("enableModify")
     public Boolean enableModify;
 
     /**
-     * <p>Specifies whether to enable WebTracking. The default value is false.</p>
+     * <p>Specifies whether to enable the WebTracking feature. Default value: false.</p>
      * <ul>
-     * <li><p>true: Enables WebTracking.</p>
-     * </li>
-     * <li><p>false: Disables WebTracking.</p>
-     * </li>
+     * <li>true: enables WebTracking.</li>
+     * <li>false: disables WebTracking.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -68,7 +68,7 @@ public class Logstore extends TeaModel {
     public EncryptConf encryptConf;
 
     /**
-     * <p>The number of days to retain data in the hot storage tier. The minimum value is 30.</p>
+     * <p>The retention period of data in the hot tier of the Logstore. Minimum value: 30. Unit: days.</p>
      * 
      * <strong>example:</strong>
      * <p>60</p>
@@ -77,7 +77,7 @@ public class Logstore extends TeaModel {
     public Integer hotTtl;
 
     /**
-     * <p>The number of days to retain data in the infrequent access storage tier.</p>
+     * <p>The retention period of data in the infrequent access (IA) tier.</p>
      * 
      * <strong>example:</strong>
      * <p>30</p>
@@ -86,7 +86,7 @@ public class Logstore extends TeaModel {
     public Integer infrequentAccessTTL;
 
     /**
-     * <p>The time the Logstore was last modified, specified as a UNIX timestamp (the number of seconds since January 1, 1970, 00:00:00 UTC).</p>
+     * <p>The time when the Logstore was last updated. The value is a UNIX timestamp representing the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</p>
      * 
      * <strong>example:</strong>
      * <p>1524155379</p>
@@ -105,7 +105,7 @@ public class Logstore extends TeaModel {
     public String logstoreName;
 
     /**
-     * <p>The maximum number of shards that an auto split can create. Valid values: 1 to 64.</p>
+     * <p>The maximum number of shards for automatic sharding. Minimum value: 1. Maximum value: 64.</p>
      * 
      * <strong>example:</strong>
      * <p>6</p>
@@ -114,12 +114,10 @@ public class Logstore extends TeaModel {
     public Integer maxSplitShard;
 
     /**
-     * <p>Log Service provides two types of Logstores: Standard and Query.</p>
+     * <p>Simple Log Service provides two types of Logstores: Standard and Query.</p>
      * <ul>
-     * <li><p><strong>Standard</strong>: Supports the full suite of Log Service data analysis features. This mode is ideal for real-time monitoring, interactive analysis, and building complete observability solutions.</p>
-     * </li>
-     * <li><p><strong>Query</strong>: Optimized for high-performance queries with indexing traffic costs that are approximately half those of the Standard mode. This mode does not support SQL analysis and is best for use cases involving large data volumes and long retention periods, where complex log analysis is not a requirement.</p>
-     * </li>
+     * <li><strong>standard</strong>: supports the all-in-one data analytics feature of Simple Log Service and is suitable for scenarios such as real-time monitoring, interactive analysis, and building full-stack observability systems.</li>
+     * <li><strong>query</strong>: supports high-performance queries. The index traffic fee is about half of that of the Standard type, but SQL analysis is not supported. It is suitable for scenarios with large data volumes, long retention periods (weeks or months), and no log analysis requirements.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -129,13 +127,16 @@ public class Logstore extends TeaModel {
     public String mode;
 
     /**
-     * <p>The IngestProcessor ID.</p>
+     * <p>IngestProcessor ID</p>
+     * 
+     * <strong>example:</strong>
+     * <p>ingest-processor-1756802123-953901</p>
      */
     @NameInMap("processorId")
     public String processorId;
 
     /**
-     * <p>The product type of the logs.</p>
+     * <p>The product type to which the logs belong.</p>
      * 
      * <strong>example:</strong>
      * <p>aliyun</p>
@@ -143,11 +144,17 @@ public class Logstore extends TeaModel {
     @NameInMap("productType")
     public String productType;
 
+    /**
+     * <p>The resource group.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>rg-acf******sq</p>
+     */
     @NameInMap("resourceGroupId")
     public String resourceGroupId;
 
     /**
-     * <p>The number of shards in the Logstore.</p>
+     * <p>The number of shards.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -156,16 +163,17 @@ public class Logstore extends TeaModel {
     @NameInMap("shardCount")
     public Integer shardCount;
 
+    /**
+     * <p>The hash-based write configuration.</p>
+     */
     @NameInMap("shardingPolicy")
     public ShardingPolicy shardingPolicy;
 
     /**
-     * <p>The type of log data. Valid values:</p>
+     * <p>The log type to query. Valid values:</p>
      * <ul>
-     * <li><p>Metrics: The Logstore is optimized for time-series storage.</p>
-     * </li>
-     * <li><p>None: The Logstore uses standard storage for logs.</p>
-     * </li>
+     * <li>Metrics: time series storage.</li>
+     * <li>None: non-time series storage.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -175,7 +183,7 @@ public class Logstore extends TeaModel {
     public String telemetryType;
 
     /**
-     * <p>The data retention period in days. Valid values: 1 to 3,650. A value of 3,650 indicates permanent storage.</p>
+     * <p>The data retention period, in days. Valid values: 1 to 3650. A value of 3650 indicates permanent retention.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

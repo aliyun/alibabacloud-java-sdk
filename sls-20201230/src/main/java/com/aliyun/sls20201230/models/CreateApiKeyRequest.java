@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class CreateApiKeyRequest extends TeaModel {
     /**
-     * <p>The list of Logstores that the API key is allowed to write to.</p>
+     * <p>The list of Logstores to which data can be written.</p>
      */
     @NameInMap("allowedStores")
     public java.util.List<String> allowedStores;
 
     /**
-     * <p>The API key name.</p>
+     * <p>The name of the API key.</p>
      * 
      * <strong>example:</strong>
      * <p>demo-apikey-001</p>

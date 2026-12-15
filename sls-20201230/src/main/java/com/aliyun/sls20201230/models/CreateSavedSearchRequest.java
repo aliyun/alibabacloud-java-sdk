@@ -39,7 +39,7 @@ public class CreateSavedSearchRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p><em>|select date_format(<strong>time</strong>-<strong>time</strong>%60, \&quot;%H:%i:%s\&quot;) as time, COUNT(</em>) as pv group by time</p>
+     * <p><em>|select date_format(<strong>time</strong>-<strong>time</strong>%60, &quot;%H:%i:%s&quot;) as time, COUNT(</em>) as pv group by time</p>
      */
     @NameInMap("searchQuery")
     public String searchQuery;

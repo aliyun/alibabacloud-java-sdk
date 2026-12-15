@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateAlertRequest extends TeaModel {
     /**
-     * <p>The detailed configurations of the alert rule.</p>
+     * <p>The detailed configuration of the alert rule.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("configuration")
@@ -31,7 +31,7 @@ public class CreateAlertRequest extends TeaModel {
     public String displayName;
 
     /**
-     * <p>The name of the alert rule. Make sure that the name is unique in a project.</p>
+     * <p>The name of the alert rule. The name must be unique within the project.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -41,7 +41,7 @@ public class CreateAlertRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The scheduling configurations of the alert rule.</p>
+     * <p>The scheduling configuration of the alert rule.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("schedule")

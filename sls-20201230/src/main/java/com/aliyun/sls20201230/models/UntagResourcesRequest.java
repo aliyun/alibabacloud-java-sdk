@@ -5,12 +5,10 @@ import com.aliyun.tea.*;
 
 public class UntagResourcesRequest extends TeaModel {
     /**
-     * <p>Specifies whether to unbind all tags. Default value: false. Valid values:</p>
+     * <p>Specifies whether to remove all tags. Default value: false. Valid values:</p>
      * <ul>
-     * <li><p>false: unbinds only the tags that match the value of tags.</p>
-     * </li>
-     * <li><p>true: unbinds all tags that are bound to the resource.</p>
-     * </li>
+     * <li>false: removes only the tags specified in the tags list.</li>
+     * <li>true: removes all tags that are bound to the resource.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,11 +18,11 @@ public class UntagResourcesRequest extends TeaModel {
     public Boolean all;
 
     /**
-     * <p>The resource IDs. Each time you call this operation, you can unbind tags only from a single resource. Therefore, you can enter only one resource ID.</p>
+     * <p>The list of resource IDs. You can remove tags from only one resource at a time. Therefore, you can specify only one resource ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>ali-test-project</p>
+     * <p>[&quot;ali-test-project&quot;]</p>
      */
     @NameInMap("resourceId")
     public java.util.List<String> resourceId;
@@ -32,16 +30,11 @@ public class UntagResourcesRequest extends TeaModel {
     /**
      * <p>The type of the resource. Valid values:</p>
      * <ul>
-     * <li><p>project</p>
-     * </li>
-     * <li><p>logstore</p>
-     * </li>
-     * <li><p>dashboard</p>
-     * </li>
-     * <li><p>machinegroup</p>
-     * </li>
-     * <li><p>logtailconfig</p>
-     * </li>
+     * <li>project: project.</li>
+     * <li>logstore: Logstore.</li>
+     * <li>dashboard: dashboard.</li>
+     * <li>machinegroup: machine group.</li>
+     * <li>logtailconfig: Logtail configuration.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -51,7 +44,7 @@ public class UntagResourcesRequest extends TeaModel {
     public String resourceType;
 
     /**
-     * <p>The tag keys. If you set all to false, only the tags that match the value of this parameter are unbound.</p>
+     * <p>The list of tag keys. When all is set to false, only the tags in this list are removed.</p>
      */
     @NameInMap("tags")
     public java.util.List<String> tags;

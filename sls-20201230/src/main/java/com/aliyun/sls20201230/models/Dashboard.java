@@ -5,13 +5,19 @@ import com.aliyun.tea.*;
 
 public class Dashboard extends TeaModel {
     /**
-     * <p>The properties of the dashboard.</p>
+     * <p>The attribute values of the dashboard.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{
+     *     &quot;theme&quot;: &quot;dark&quot;,
+     *     &quot;autoRefresh&quot;: &quot;30s&quot;
+     * }</p>
      */
     @NameInMap("attribute")
     public java.util.Map<String, String> attribute;
 
     /**
-     * <p>The charts in the dashboard.</p>
+     * <p>The charts included in the dashboard.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("charts")

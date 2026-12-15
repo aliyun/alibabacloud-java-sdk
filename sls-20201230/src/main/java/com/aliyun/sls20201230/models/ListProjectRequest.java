@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListProjectRequest extends TeaModel {
     /**
-     * <p>The project description, used for filtering.</p>
+     * <p>The description of the project, used for filtering.</p>
      * 
      * <strong>example:</strong>
      * <p>abc</p>
@@ -14,7 +14,7 @@ public class ListProjectRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>Specifies whether to retrieve the project quota information.</p>
+     * <p>Specifies whether to obtain the quota information of the project.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -23,7 +23,7 @@ public class ListProjectRequest extends TeaModel {
     public Boolean fetchQuota;
 
     /**
-     * <p>The line from which the query starts. Default value: 0.</p>
+     * <p>The starting row for the query. Default value: 0.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -41,7 +41,7 @@ public class ListProjectRequest extends TeaModel {
     public String projectName;
 
     /**
-     * <p>The resource group ID.</p>
+     * <p>The ID of the resource group.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-aekzf******sxby</p>
@@ -50,7 +50,7 @@ public class ListProjectRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The number of entries per page in a paged query. Default value: 100. A maximum of 500 project entries can be returned.</p>
+     * <p>The number of entries to return on each page for a paged query. Default value: 100. A maximum of 500 projects can be returned.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

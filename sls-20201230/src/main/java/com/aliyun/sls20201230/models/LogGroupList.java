@@ -5,6 +5,7 @@ import com.aliyun.tea.*;
 
 public class LogGroupList extends TeaModel {
     /**
+     * <p>The LogGroup list.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("logGroupList")

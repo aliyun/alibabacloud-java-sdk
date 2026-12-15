@@ -5,13 +5,19 @@ import com.aliyun.tea.*;
 
 public class GetAgentInstanceConfigResponseBody extends TeaModel {
     /**
-     * <p>The owner of the configuration for the process.</p>
+     * <p>The process-level configuration ownership.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{
+     *     &quot;workspace&quot;: &quot;test-workspace&quot;,
+     *     &quot;service&quot;: &quot;test-service&quot;
+     * }</p>
      */
     @NameInMap("attributes")
     public java.util.Map<String, String> attributes;
 
     /**
-     * <p>The default configuration.</p>
+     * <p>The default configurations.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -20,7 +26,7 @@ public class GetAgentInstanceConfigResponseBody extends TeaModel {
     public String config;
 
     /**
-     * <p>The type of the process-level configuration.</p>
+     * <p>The process-level configuration type.</p>
      * 
      * <strong>example:</strong>
      * <p>apm_biz_trace</p>
@@ -29,7 +35,8 @@ public class GetAgentInstanceConfigResponseBody extends TeaModel {
     public String configType;
 
     /**
-     * <p>The time when the configuration was created.</p>
+     * <p>The creation time.</p>
+     * <p>The UNIX timestamp in seconds, representing the number of seconds elapsed since 00:00:00 UTC on January 1, 1970.</p>
      * 
      * <strong>example:</strong>
      * <p>1749543828</p>
@@ -38,13 +45,14 @@ public class GetAgentInstanceConfigResponseBody extends TeaModel {
     public Long createTime;
 
     /**
-     * <p>The canary release configurations.</p>
+     * <p>The grayscale configuration.</p>
      */
     @NameInMap("grayConfigs")
     public java.util.List<AgentInstanceConfigGrayConfigs> grayConfigs;
 
     /**
-     * <p>The time when the configuration was last modified.</p>
+     * <p>The modification time.</p>
+     * <p>The UNIX timestamp in seconds, representing the number of seconds elapsed since 00:00:00 UTC on January 1, 1970.</p>
      * 
      * <strong>example:</strong>
      * <p>1749543828</p>

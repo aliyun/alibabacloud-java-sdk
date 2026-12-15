@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class GetApiKeyResponseBody extends TeaModel {
     /**
-     * <p>The list of Logstores that allow writes.</p>
+     * <p>The list of logstores that allow write operations.</p>
      */
     @NameInMap("allowedStores")
     public java.util.List<String> allowedStores;
 
     /**
-     * <p>The API key in plaintext.</p>
+     * <p>The plaintext API key.</p>
      * 
      * <strong>example:</strong>
      * <apiKey-plaintext>
@@ -20,7 +20,7 @@ public class GetApiKeyResponseBody extends TeaModel {
     public String apiKey;
 
     /**
-     * <p>The API key name.</p>
+     * <p>The name of the API key.</p>
      * 
      * <strong>example:</strong>
      * <p>demo-apikey-001</p>
@@ -30,6 +30,7 @@ public class GetApiKeyResponseBody extends TeaModel {
 
     /**
      * <p>The creation time.</p>
+     * <p>The value is a UNIX timestamp in milliseconds, which indicates the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>1788420000</p>
@@ -38,7 +39,7 @@ public class GetApiKeyResponseBody extends TeaModel {
     public Integer createTime;
 
     /**
-     * <p>The description of the API key.</p>
+     * <p>The description.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -47,7 +48,7 @@ public class GetApiKeyResponseBody extends TeaModel {
     public String description;
 
     /**
-     * <p>The status of the API key.</p>
+     * <p>The status.</p>
      * 
      * <strong>example:</strong>
      * <p>Enabled / Disabled</p>
@@ -57,6 +58,7 @@ public class GetApiKeyResponseBody extends TeaModel {
 
     /**
      * <p>The update time.</p>
+     * <p>The value is a UNIX timestamp in milliseconds, which indicates the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>1788420000</p>

@@ -59,7 +59,7 @@ public class ListApiKeysResponseBody extends TeaModel {
 
     public static class ListApiKeysResponseBodyApiKeys extends TeaModel {
         /**
-         * <p>The list of Logstores that the API key is allowed to write to.</p>
+         * <p>The list of Logstores to which write access is allowed.</p>
          */
         @NameInMap("allowedStores")
         public java.util.List<String> allowedStores;
@@ -83,7 +83,8 @@ public class ListApiKeysResponseBody extends TeaModel {
         public String apiKeyName;
 
         /**
-         * <p>The time when the API key was created.</p>
+         * <p>The creation time.</p>
+         * <p>The time is a UNIX timestamp in seconds, which indicates the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</p>
          * 
          * <strong>example:</strong>
          * <p>1788420000</p>
@@ -92,7 +93,7 @@ public class ListApiKeysResponseBody extends TeaModel {
         public Integer createTime;
 
         /**
-         * <p>The description of the API key.</p>
+         * <p>The description.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -101,7 +102,7 @@ public class ListApiKeysResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The status of the API key.</p>
+         * <p>The status.</p>
          * 
          * <strong>example:</strong>
          * <p>Enabled</p>
@@ -110,7 +111,8 @@ public class ListApiKeysResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The time when the API key was last updated.</p>
+         * <p>The update time.</p>
+         * <p>The time is a UNIX timestamp in seconds, which indicates the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</p>
          * 
          * <strong>example:</strong>
          * <p>1788420000</p>

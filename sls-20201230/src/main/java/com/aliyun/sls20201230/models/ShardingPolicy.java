@@ -4,19 +4,33 @@ package com.aliyun.sls20201230.models;
 import com.aliyun.tea.*;
 
 public class ShardingPolicy extends TeaModel {
+    /**
+     * <p>The enablement status. Default value: true. If you set the value to false, the shardingPolicy feature is disabled.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
     @NameInMap("enabled")
     public Boolean enabled;
 
     /**
+     * <p>The effective period of the query. The value is a UNIX timestamp.</p>
+     * 
      * <strong>example:</strong>
      * <p>1764659409</p>
      */
     @NameInMap("queryActiveTime")
     public Long queryActiveTime;
 
+    /**
+     * <p>The ShardGroup configuration. The hash range of the entire Logstore is evenly split into multiple ShardGroups of the same size. The system calculates the first-level hash of the data to be written and writes the data to the corresponding ShardGroup.</p>
+     */
     @NameInMap("shardGroup")
     public ShardingPolicyShardGroup shardGroup;
 
+    /**
+     * <p>The ShardHash configuration. This configuration is the second-level hash and is used to select a shard within a ShardGroup for writing.</p>
+     */
     @NameInMap("shardHash")
     public ShardingPolicyShardHash shardHash;
 
@@ -59,6 +73,7 @@ public class ShardingPolicy extends TeaModel {
 
     public static class ShardingPolicyShardGroup extends TeaModel {
         /**
+         * <p>The number of ShardGroups. The value must be a power of 2 and must be less than the number of shards. The value is typically in the range of 4 to 32.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -68,6 +83,7 @@ public class ShardingPolicy extends TeaModel {
         public Integer groupCount;
 
         /**
+         * <p>The keys used to calculate hashes. The keys are case-sensitive and order-sensitive. The keys must be unique.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("keys")
@@ -98,12 +114,14 @@ public class ShardingPolicy extends TeaModel {
 
     public static class ShardingPolicyShardHash extends TeaModel {
         /**
+         * <p>The keys used to calculate hashes. The keys are case-sensitive and order-sensitive. The keys must be unique.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("keys")
         public java.util.List<String> keys;
 
         /**
+         * <p>The number of hash retries. If a write fails, the system switches to another hash value to retry the write. Valid values: 1, 2, and 4. The value 1 indicates no retry. The value 2 indicates a maximum of one retry. The value 4 indicates a maximum of three retries.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

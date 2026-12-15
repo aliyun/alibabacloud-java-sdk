@@ -15,7 +15,7 @@ public class CreateOSSExportRequest extends TeaModel {
      * <p>The description of the job.</p>
      * 
      * <strong>example:</strong>
-     * <p>Create a Unit OSS delivery task</p>
+     * <p>Create an OSS data shipping job</p>
      */
     @NameInMap("description")
     public String description;
@@ -31,15 +31,12 @@ public class CreateOSSExportRequest extends TeaModel {
     public String displayName;
 
     /**
-     * <p>The name of the job. The name must meet the following requirements:</p>
-     * <p>The job name must be unique within the project.</p>
+     * <p>The name of the job. The naming rules are as follows:</p>
+     * <p>The name must be unique within the same project.</p>
      * <ul>
-     * <li><p>The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).</p>
-     * </li>
-     * <li><p>The name must start and end with a lowercase letter or a digit.</p>
-     * </li>
-     * <li><p>The name must be 2 to 64 characters in length.</p>
-     * </li>
+     * <li>The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).</li>
+     * <li>The name must start and end with a lowercase letter or a digit.</li>
+     * <li>The name must be 4 to 64 characters in length.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

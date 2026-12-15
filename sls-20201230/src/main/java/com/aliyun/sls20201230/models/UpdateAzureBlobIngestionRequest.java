@@ -5,27 +5,33 @@ import com.aliyun.tea.*;
 
 public class UpdateAzureBlobIngestionRequest extends TeaModel {
     /**
-     * <p>The updated configuration for the Azure Blob ingestion task.</p>
+     * <p>The Azure Blob ingestion configuration.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("configuration")
     public AzureBlobIngestionConfiguration configuration;
 
     /**
-     * <p>The updated description for the Azure Blob ingestion task.</p>
+     * <p>The description of the task.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>test</p>
      */
     @NameInMap("description")
     public String description;
 
     /**
-     * <p>The updated display name for the Azure Blob ingestion task.</p>
+     * <p>The display name of the Azure Blob task.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>my-azure-blob-job</p>
      */
     @NameInMap("displayName")
     public String displayName;
 
     /**
-     * <p>The updated ingestion schedule.</p>
+     * <p>The scheduling type. This parameter is not required by default.</p>
      */
     @NameInMap("schedule")
     public Schedule schedule;

@@ -5,12 +5,17 @@ import com.aliyun.tea.*;
 
 public class AzureBlobIngestionConfiguration extends TeaModel {
     /**
+     * <p>logstore</p>
+     * 
      * <strong>example:</strong>
      * <p>myLogstore</p>
      */
     @NameInMap("logstore")
     public String logstore;
 
+    /**
+     * <p>The datasource config for the Azure Blob import node.</p>
+     */
     @NameInMap("source")
     public AzureBlobIngestionConfigurationSource source;
 

@@ -5,28 +5,40 @@ import com.aliyun.tea.*;
 
 public class ESIngestionConfigurationSource extends TeaModel {
     /**
-     * <p>The URL of the service instance.</p>
+     * <p>The service instance URL.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p><a href="http://es-cluster.example.com:9200">http://es-cluster.example.com:9200</a></p>
      */
     @NameInMap("BootstrapServers")
     public String bootstrapServers;
 
     /**
-     * <p>The import mode.</p>
+     * <p>The import mode. Valid values: historical and incremental.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>incremental</p>
      */
     @NameInMap("ConnectorMode")
     public String connectorMode;
 
     /**
      * <p>The end time.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1742032800000</p>
      */
     @NameInMap("EndTime")
     public Long endTime;
 
     /**
-     * <p>The list of ES indexes.</p>
+     * <p>The Elasticsearch index list.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>my_application_logs</p>
      */
     @NameInMap("Index")
     public String index;
@@ -34,62 +46,92 @@ public class ESIngestionConfigurationSource extends TeaModel {
     /**
      * <p>The maximum data delay in seconds.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>300</p>
      */
     @NameInMap("MaxDataDelaySec")
     public Long maxDataDelaySec;
 
     /**
-     * <p>The interval in seconds for checking new data.</p>
+     * <p>The interval for checking new data, in seconds.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>3600</p>
      */
     @NameInMap("MinFragRangeSec")
     public Long minFragRangeSec;
 
     /**
-     * <p>The password for the ES user.</p>
+     * <p>The Elasticsearch password.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Password</p>
      */
     @NameInMap("Password")
     public String password;
 
     /**
-     * <p>The ES query.</p>
+     * <p>The Elasticsearch query.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>&quot;{&quot;match_all&quot;: {}}&quot;</p>
      */
     @NameInMap("Query")
     public String query;
 
     /**
      * <p>The start time.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1736666800000</p>
      */
     @NameInMap("StartTime")
     public Long startTime;
 
     /**
      * <p>The time field.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>@timestamp</p>
      */
     @NameInMap("TimeFieldName")
     public String timeFieldName;
 
     /**
-     * <p>The format of the time field.</p>
+     * <p>The time field format.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>epochMillis</p>
      */
     @NameInMap("TimeFormat")
     public String timeFormat;
 
     /**
      * <p>The time zone of the time field.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>GMT+08:00</p>
      */
     @NameInMap("TimeZone")
     public String timeZone;
 
     /**
-     * <p>The username for ES.</p>
+     * <p>The Elasticsearch username.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>yourUsername</p>
      */
     @NameInMap("Username")
     public String username;
 
     /**
-     * <p>The ID of the VPC instance.</p>
+     * <p>The VPC-connected instance ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>vpc-nn5xxxxx</p>
      */
     @NameInMap("VpcId")
     public String vpcId;

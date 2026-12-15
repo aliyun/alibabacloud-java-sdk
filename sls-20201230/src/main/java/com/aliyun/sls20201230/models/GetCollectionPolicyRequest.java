@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetCollectionPolicyRequest extends TeaModel {
     /**
-     * <p>The code for the log type.</p>
+     * <p>The log type code.</p>
      * 
      * <strong>example:</strong>
      * <p>access_log</p>
@@ -14,7 +14,7 @@ public class GetCollectionPolicyRequest extends TeaModel {
     public String dataCode;
 
     /**
-     * <p>The code of the product.</p>
+     * <p>The product code.</p>
      * 
      * <strong>example:</strong>
      * <p>oss</p>

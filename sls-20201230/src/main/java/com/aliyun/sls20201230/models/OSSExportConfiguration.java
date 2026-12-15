@@ -5,46 +5,52 @@ import com.aliyun.tea.*;
 
 public class OSSExportConfiguration extends TeaModel {
     /**
-     * <p>The start time for the export, specified as a Unix timestamp. Set to 1 to export from the earliest available data in the Logstore.</p>
+     * <p>The start time of the time range. If the value is set to 1, the shipping starts from the first entry of data in the Logstore.</p>
      * 
      * <strong>example:</strong>
-     * <p>123456789</p>
+     * <p>1718380800</p>
      */
     @NameInMap("fromTime")
     public Long fromTime;
 
     /**
-     * <p>The name of the source Logstore.</p>
+     * <p>The name of the Logstore.</p>
      * 
      * <strong>example:</strong>
-     * <p>logstore-demo</p>
+     * <p>my-logstore</p>
      */
     @NameInMap("logstore")
     public String logstore;
 
     /**
-     * <p>The ARN of the Resource Access Management (RAM) role that Log Service assumes to read data from the Logstore. You must specify the ARN of your role.</p>
+     * <p>The ARN of the RAM role used to read Simple Log Service data. Specify the ARN of your RAM role.</p>
      * 
      * <strong>example:</strong>
-     * <p>acs:ram::123456789:role/aliyunlogdefaultrole</p>
+     * <p>acs:ram::1234567890:role/aliyunlogdefaultrole</p>
      */
     @NameInMap("roleArn")
     public String roleArn;
 
     /**
-     * <p>The configuration of the destination OSS sink.</p>
+     * <p>The configuration for shipping data to OSS.</p>
      */
     @NameInMap("sink")
     public OSSExportConfigurationSink sink;
 
+    /**
+     * <p>Specifies whether to use secure transport.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
     @NameInMap("sourceSecureTransport")
     public Boolean sourceSecureTransport;
 
     /**
-     * <p>The end time for the export, specified as a Unix timestamp. Set to 0 to run the task continuously until it is stopped.</p>
+     * <p>The end time of the time range. If the value is set to 0, the task runs continuously until it is manually stopped.</p>
      * 
      * <strong>example:</strong>
-     * <p>123456789</p>
+     * <p>1718380800</p>
      */
     @NameInMap("toTime")
     public Long toTime;
@@ -104,17 +110,17 @@ public class OSSExportConfiguration extends TeaModel {
 
     public static class OSSExportConfigurationSink extends TeaModel {
         /**
-         * <p>The name of the destination OSS bucket.</p>
+         * <p>OSS Bucket</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>test-bucket</p>
+         * <p>my-bucket</p>
          */
         @NameInMap("bucket")
         public String bucket;
 
         /**
-         * <p>The time in seconds to buffer data before exporting. The value must be an integer from 300 to 900.</p>
+         * <p>The shipping interval. Valid values: 300 to 900. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>300</p>
@@ -123,7 +129,7 @@ public class OSSExportConfiguration extends TeaModel {
         public Long bufferInterval;
 
         /**
-         * <p>The amount of data in MB to buffer before exporting. The value must be an integer from 5 to 256.</p>
+         * <p>The size of the shipped object. Valid values: 5 to 256. Unit: MB.</p>
          * 
          * <strong>example:</strong>
          * <p>256</p>
@@ -132,34 +138,37 @@ public class OSSExportConfiguration extends TeaModel {
         public Long bufferSize;
 
         /**
-         * <p>The compression type for the exported files. Valid values: <code>snappy</code>, <code>gzip</code>, <code>zstd</code>, and <code>none</code> (no compression).</p>
+         * <p>The compression type. Four compression types are supported: snappy, gzip, zstd, and none.</p>
          * 
          * <strong>example:</strong>
-         * <p>snappy/gizp/zstd/none</p>
+         * <p>snappy</p>
          */
         @NameInMap("compressionType")
         public String compressionType;
 
         /**
-         * <p>Format-specific settings. The structure of this JSON object depends on the <code>contentType</code> value.</p>
+         * <p>The content details of the OSS object. Note: The value of this parameter is in JSON format and must be updated based on the value of the contentType parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;null&quot;:&quot;-&quot;,&quot;header&quot;:false,&quot;lineFeed&quot;:&quot;\n&quot;,&quot;quote&quot;:&quot;&quot;,&quot;delimiter&quot;:&quot;,&quot;,&quot;columns&quot;:[&quot;a&quot;,&quot;b&quot;,&quot;c&quot;,&quot;d&quot;]}</p>
          */
         @NameInMap("contentDetail")
         public java.util.Map<String, ?> contentDetail;
 
         /**
-         * <p>The format of the files stored in OSS. Valid values: <code>json</code>, <code>parquet</code>, <code>csv</code>, and <code>orc</code>.</p>
+         * <p>The storage format of the OSS object. Four formats are supported: json, parquet, csv, and orc.</p>
          * 
          * <strong>example:</strong>
-         * <p>json/parquet/csv/orc</p>
+         * <p>csv</p>
          */
         @NameInMap("contentType")
         public String contentType;
 
         /**
-         * <p>The delivery delay.</p>
+         * <p>The delayed shipping time.</p>
          * <blockquote>
          * <ul>
-         * <li>This parameter is deprecated.</li>
+         * <li>This field is deprecated.</li>
          * </ul>
          * </blockquote>
          * 
@@ -171,7 +180,7 @@ public class OSSExportConfiguration extends TeaModel {
         public Long delaySec;
 
         /**
-         * <p>The delivery delay, in seconds. This value cannot exceed the data retention period of the source Logstore.</p>
+         * <p>The delayed shipping time. The specified time cannot exceed the data retention period of the destination Logstore.</p>
          * 
          * <strong>example:</strong>
          * <p>900</p>
@@ -180,61 +189,77 @@ public class OSSExportConfiguration extends TeaModel {
         public Long delaySeconds;
 
         /**
+         * <p>Specifies whether to enable dynamic partitioning. This parameter takes effect only for OSS data shipping.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>service=${service}/%Y/%m/%d/%H/%M</p>
+         */
+        @NameInMap("enableDynamicPartition")
+        public Boolean enableDynamicPartition;
+
+        /**
          * <ul>
-         * <li><p>For Object Storage Service (OSS): The OSS internal endpoint. You must use an endpoint in the same region as the Logstore. For more information, see <a href="https://help.aliyun.com/document_detail/31837.html">OSS access domains and data centers</a>. The endpoint must use the HTTPS protocol.</p>
-         * </li>
-         * <li><p>For OSS-HDFS: The OSS-HDFS internal endpoint. You must use an endpoint in the same region as the Logstore.</p>
-         * </li>
+         * <li>The OSS endpoint. Only internal OSS endpoints in the same region are supported. For more information, see <a href="https://help.aliyun.com/document_detail/31837.html">OSS regions and endpoints</a>. The value format is <code>http://+OSS endpoint</code>.</li>
+         * <li>The OSS-HDFS endpoint. Only internal OSS-HDFS endpoints in the same region are supported.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p><a href="http://xxxxxxxx">http://xxxxxxxx</a></p>
+         * <p><a href="https://oss-cn-hangzhou-internal.aliyuncs.com">https://oss-cn-hangzhou-internal.aliyuncs.com</a></p>
          */
         @NameInMap("endpoint")
         public String endpoint;
 
         /**
-         * <p>The path format for exported files. For more information, see <a href="https://help.aliyun.com/document_detail/371934.html">Path format</a>.</p>
+         * <p>The directory for failed data. This parameter takes effect only for OSS data shipping.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>error/{errorType}/</p>
+         */
+        @NameInMap("errorOutputPrefix")
+        public String errorOutputPrefix;
+
+        /**
+         * <p>The partition format. For more information, see <a href="https://help.aliyun.com/document_detail/371934.html">Partition format</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>%Y_%m_%d/good/bad</p>
+         * <p>%Y/%m/%d/%H/%M</p>
          */
         @NameInMap("pathFormat")
         public String pathFormat;
 
         /**
-         * <p>The type of the path format.</p>
+         * <p>The type of the partition format.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>only support time</p>
+         * <p>time</p>
          */
         @NameInMap("pathFormatType")
         public String pathFormatType;
 
         /**
-         * <p>The prefix for files exported to the OSS bucket.</p>
+         * <p>The prefix of the OSS object.</p>
          * 
          * <strong>example:</strong>
-         * <p>prefixxxx/</p>
+         * <p>prefix-demo/</p>
          */
         @NameInMap("prefix")
         public String prefix;
 
         /**
-         * <p>The ARN of the RAM role that Log Service assumes to write data to the OSS bucket. You must specify the ARN of your role.</p>
+         * <p>The ARN of the RAM role used to write data to OSS. Specify the ARN of your RAM role.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>acs:ram::xxxxxxx</p>
+         * <p>acs:ram::1234567890:role/aliyunlogdefaultrole</p>
          */
         @NameInMap("roleArn")
         public String roleArn;
 
         /**
-         * <p>The suffix for the exported files.</p>
+         * <p>The suffix of the OSS object.</p>
          * 
          * <strong>example:</strong>
          * <p>.json</p>
@@ -243,7 +268,7 @@ public class OSSExportConfiguration extends TeaModel {
         public String suffix;
 
         /**
-         * <p>The time zone used for the path format. For more information, see <a href="https://help.aliyun.com/document_detail/375323.html">Time zones</a>.</p>
+         * <p>The time zone. For more information, see <a href="https://help.aliyun.com/document_detail/375323.html">Time zone list</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>+0800</p>
@@ -321,12 +346,28 @@ public class OSSExportConfiguration extends TeaModel {
             return this.delaySeconds;
         }
 
+        public OSSExportConfigurationSink setEnableDynamicPartition(Boolean enableDynamicPartition) {
+            this.enableDynamicPartition = enableDynamicPartition;
+            return this;
+        }
+        public Boolean getEnableDynamicPartition() {
+            return this.enableDynamicPartition;
+        }
+
         public OSSExportConfigurationSink setEndpoint(String endpoint) {
             this.endpoint = endpoint;
             return this;
         }
         public String getEndpoint() {
             return this.endpoint;
+        }
+
+        public OSSExportConfigurationSink setErrorOutputPrefix(String errorOutputPrefix) {
+            this.errorOutputPrefix = errorOutputPrefix;
+            return this;
+        }
+        public String getErrorOutputPrefix() {
+            return this.errorOutputPrefix;
         }
 
         public OSSExportConfigurationSink setPathFormat(String pathFormat) {

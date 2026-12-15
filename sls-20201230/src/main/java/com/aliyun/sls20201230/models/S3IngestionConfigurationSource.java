@@ -4,11 +4,17 @@ package com.aliyun.sls20201230.models;
 import com.aliyun.tea.*;
 
 public class S3IngestionConfigurationSource extends TeaModel {
+    /**
+     * <p>The advanced parameter settings.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;key&quot;: &quot;value&quot;}</p>
+     */
     @NameInMap("advancedParameters")
     public java.util.Map<String, ?> advancedParameters;
 
     /**
-     * <p>Amazon Web Services (AWS) access key ID</p>
+     * <p>aws access key</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -18,7 +24,7 @@ public class S3IngestionConfigurationSource extends TeaModel {
     public String awsAccessKey;
 
     /**
-     * <p>Amazon Web Services (AWS) secret access key</p>
+     * <p>aws access key secret</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -28,7 +34,7 @@ public class S3IngestionConfigurationSource extends TeaModel {
     public String awsAccessKeySecret;
 
     /**
-     * <p>Amazon S3 region</p>
+     * <p>s3 region</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -38,7 +44,7 @@ public class S3IngestionConfigurationSource extends TeaModel {
     public String awsRegion;
 
     /**
-     * <p>Amazon SQS queue URL</p>
+     * <p>sqs queue url</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://sqs.ap-northeast-1.amazonaws.com/123456788/chifan">https://sqs.ap-northeast-1.amazonaws.com/123456788/chifan</a></p>
@@ -56,7 +62,7 @@ public class S3IngestionConfigurationSource extends TeaModel {
     public Boolean awsUseSQS;
 
     /**
-     * <p>Amazon S3 bucket name</p>
+     * <p>s3 bucket</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -66,7 +72,7 @@ public class S3IngestionConfigurationSource extends TeaModel {
     public String bucket;
 
     /**
-     * <p>The endpoint for the CloudFront distribution.</p>
+     * <p>cloudFront endpoint</p>
      * 
      * <strong>example:</strong>
      * <p>dtfsb7voqy76q.cloudfront.net</p>
@@ -75,7 +81,7 @@ public class S3IngestionConfigurationSource extends TeaModel {
     public String cloudFrontEndpoint;
 
     /**
-     * <p>The authentication token for accessing the CloudFront endpoint.</p>
+     * <p>token</p>
      * 
      * <strong>example:</strong>
      * <p>@test-s3-access/ABS</p>
@@ -84,7 +90,7 @@ public class S3IngestionConfigurationSource extends TeaModel {
     public String cloudFrontToken;
 
     /**
-     * <p>Compression codec. Valid values: none, snappy, gzip</p>
+     * <p>The compression type. Valid values: none, snappy, and gzip.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -94,7 +100,7 @@ public class S3IngestionConfigurationSource extends TeaModel {
     public String compressionCodec;
 
     /**
-     * <p>Character encoding</p>
+     * <p>The encoding type.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -104,7 +110,7 @@ public class S3IngestionConfigurationSource extends TeaModel {
     public String encoding;
 
     /**
-     * <p>Include only files modified before this Unix timestamp</p>
+     * <p>The files modified before a specific time.</p>
      * 
      * <strong>example:</strong>
      * <p>1714360481</p>
@@ -113,7 +119,7 @@ public class S3IngestionConfigurationSource extends TeaModel {
     public Long endTime;
 
     /**
-     * <p>Amazon S3 endpoint</p>
+     * <p>s3 endpoint</p>
      * 
      * <strong>example:</strong>
      * <p>s3.us-east-1.amazonaws.com</p>
@@ -122,14 +128,17 @@ public class S3IngestionConfigurationSource extends TeaModel {
     public String endpoint;
 
     /**
-     * <p>Format</p>
+     * <p>The format.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;type&quot;: &quot;line&quot;}</p>
      */
     @NameInMap("format")
     public java.util.Map<String, ?> format;
 
     /**
-     * <p>Polling interval for new files</p>
+     * <p>The interval for checking new files.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -139,7 +148,7 @@ public class S3IngestionConfigurationSource extends TeaModel {
     public String interval;
 
     /**
-     * <p>Regular expression to filter file paths</p>
+     * <p>The regex filter for file paths.</p>
      * 
      * <strong>example:</strong>
      * <p>.*</p>
@@ -148,7 +157,7 @@ public class S3IngestionConfigurationSource extends TeaModel {
     public String pattern;
 
     /**
-     * <p>Prefix to filter file paths</p>
+     * <p>The prefix filter for file paths.</p>
      * 
      * <strong>example:</strong>
      * <p>prefix</p>
@@ -157,7 +166,7 @@ public class S3IngestionConfigurationSource extends TeaModel {
     public String prefix;
 
     /**
-     * <p>Ingest processor ID</p>
+     * <p>The ID of the write processor.</p>
      * 
      * <strong>example:</strong>
      * <p>ingest-processor-1756802123-953901</p>
@@ -166,7 +175,7 @@ public class S3IngestionConfigurationSource extends TeaModel {
     public String processorId;
 
     /**
-     * <p>Include only files modified after this Unix timestamp</p>
+     * <p>The files modified after a specific time.</p>
      * 
      * <strong>example:</strong>
      * <p>1714274081</p>
@@ -175,7 +184,7 @@ public class S3IngestionConfigurationSource extends TeaModel {
     public Long startTime;
 
     /**
-     * <p>Enable context browsing</p>
+     * <p>Specifies whether contextual browsing is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -184,7 +193,7 @@ public class S3IngestionConfigurationSource extends TeaModel {
     public Boolean tagPackId;
 
     /**
-     * <p>Name of the field that contains event timestamps</p>
+     * <p>The time field to extract.</p>
      * 
      * <strong>example:</strong>
      * <p><strong>time</strong></p>
@@ -193,7 +202,7 @@ public class S3IngestionConfigurationSource extends TeaModel {
     public String timeField;
 
     /**
-     * <p>Timestamp format in the time field</p>
+     * <p>The format of the time field.</p>
      * 
      * <strong>example:</strong>
      * <p>yyyy-MM-dd HH:mm:ss</p>
@@ -202,16 +211,16 @@ public class S3IngestionConfigurationSource extends TeaModel {
     public String timeFormat;
 
     /**
-     * <p>Regular expression to extract timestamps from file names or content</p>
+     * <p>The regex used to extract the time.</p>
      * 
      * <strong>example:</strong>
-     * <p>[0-9]{0,2}\/[0-9a-zA-Z]+\/[0-9:,]+</p>
+     * <p>[0-9]{0,2}/[0-9a-zA-Z]+/[0-9:,]+</p>
      */
     @NameInMap("timePattern")
     public String timePattern;
 
     /**
-     * <p>Time zone for the time field</p>
+     * <p>The partition of the time field.</p>
      * 
      * <strong>example:</strong>
      * <p>GMT+08:00</p>
@@ -220,7 +229,7 @@ public class S3IngestionConfigurationSource extends TeaModel {
     public String timeZone;
 
     /**
-     * <p>Use only Amazon SQS to detect new files</p>
+     * <p>Specifies whether to use only SQS to fetch new files.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -229,7 +238,7 @@ public class S3IngestionConfigurationSource extends TeaModel {
     public Boolean useAwsSQSOnly;
 
     /**
-     * <p>Specifies whether to access S3 through a CloudFront distribution.</p>
+     * <p>Specifies whether to use CloudFront.</p>
      */
     @NameInMap("useCloudFront")
     public Boolean useCloudFront;

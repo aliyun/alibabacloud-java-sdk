@@ -14,7 +14,7 @@ public class ListOSSHDFSExportsRequest extends TeaModel {
     public String logstore;
 
     /**
-     * <p>The line from which to start the query. Default value: 0.</p>
+     * <p>The starting row of the query. Default value: 0.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetLogsV2Request extends TeaModel {
     /**
-     * <p>Specifies whether to page forward or backward for scan or phrase queries.</p>
+     * <p>Specifies whether to page forward or backward in a scan or phrase query.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -15,8 +15,8 @@ public class GetLogsV2Request extends TeaModel {
 
     /**
      * <p>The start time of the query. This time refers to the log time specified when log data is written.</p>
-     * <p>The time range defined by the from and to request parameters follows the left-closed, right-open principle. The time range includes the start time but excludes the end time. If the values of from and to are the same, the time range is invalid and the function returns an error.
-     * The value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+     * <p>The time range specified by the from and to request parameters follows the left-closed and right-open principle. This means the time range includes the start time but excludes the end time. If the values of from and to are the same, the time range is invalid and the function directly returns an error.
+     * The time is a UNIX timestamp representing the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -35,7 +35,7 @@ public class GetLogsV2Request extends TeaModel {
     public Boolean highlight;
 
     /**
-     * <p>Specifies whether to enable nanosecond-precision ordering.</p>
+     * <p>Specifies whether to enable nanosecond-level ordering.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -44,7 +44,7 @@ public class GetLogsV2Request extends TeaModel {
     public Boolean isAccurate;
 
     /**
-     * <p>The maximum number of logs to return. This parameter is valid only when the query parameter is a query statement (not an analytic statement). Minimum value: 0. Maximum value: 100. Default value: 100.</p>
+     * <p>The maximum number of logs to return. This parameter is valid only when the query parameter is set to a query statement rather than an analytic statement. Valid values: 0 to 100. Default value: 100.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -53,7 +53,7 @@ public class GetLogsV2Request extends TeaModel {
     public Long line;
 
     /**
-     * <p>The row from which the query starts. This parameter is valid only when the query parameter is a query statement (not an analytic statement). The value starts from 0. Default value: 0.</p>
+     * <p>The start line of the query. This parameter is valid only when the query parameter is set to a query statement rather than an analytic statement. The value starts from 0. Default value: 0.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -62,7 +62,7 @@ public class GetLogsV2Request extends TeaModel {
     public Long offset;
 
     /**
-     * <p>Specifies whether to enable Dedicated SQL. Disabled by default.</p>
+     * <p>Specifies whether to enable Dedicated SQL. By default, Dedicated SQL is disabled.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -71,9 +71,9 @@ public class GetLogsV2Request extends TeaModel {
     public Boolean powerSql;
 
     /**
-     * <p>The query statement or analytic statement. For more information, see <a href="https://help.aliyun.com/document_detail/43772.html">query overview</a> and <a href="https://help.aliyun.com/document_detail/53608.html">analysis overview</a>.</p>
-     * <p>Add set session parallel_sql=true; to the analytic statement in the query parameter to use Dedicated SQL. Example: * | set session parallel_sql=true; select count(*) as pv.</p>
-     * <p>Note: When the query parameter contains an analytic statement (SQL statement), the line and offset parameters of this API are invalid. Set them to 0. Use the LIMIT syntax in the SQL statement for pagination. For more information, see Display query and analysis results by page.</p>
+     * <p>The query statement or analytic statement. For more information, see <a href="https://help.aliyun.com/document_detail/43772.html">Query overview</a> and <a href="https://help.aliyun.com/document_detail/53608.html">Analysis overview</a>.</p>
+     * <p>To use Dedicated SQL, add set session parallel_sql=true; to the analytic statement in the query parameter. Example: * | set session parallel_sql=true; select count(*) as pv.</p>
+     * <p>Note: If the query parameter contains an analytic statement (SQL statement), the line and offset parameters of this API operation are invalid. We recommend that you set them to 0 and use the LIMIT syntax in the SQL statement to paginate results. For more information, see Paginate query and analysis results.</p>
      * 
      * <strong>example:</strong>
      * <p>status: 401 | SELECT remote_addr,COUNT(*) as pv GROUP by remote_addr ORDER by pv desc limit 5</p>
@@ -82,12 +82,12 @@ public class GetLogsV2Request extends TeaModel {
     public String query;
 
     /**
-     * <p>Specifies whether to return logs in reverse chronological order of log timestamps, accurate to the minute level. This parameter is valid only when the query parameter is a query statement (not an analytic statement).</p>
+     * <p>Specifies whether to return logs in descending order of log timestamps, accurate to the minute. This parameter is valid only when the query parameter is set to a query statement rather than an analytic statement.</p>
      * <ul>
      * <li>true: Returns logs in descending order of log timestamps.</li>
-     * <li>false (default): Returns logs in ascending order of log timestamps.</li>
+     * <li>false: Returns logs in ascending order of log timestamps. This is the default value.</li>
      * </ul>
-     * <p>To sort results in an analytic statement, use the ORDER BY syntax. If ORDER BY is set to asc (default), logs are returned in ascending order. If ORDER BY is set to desc, logs are returned in descending order.</p>
+     * <p>To sort logs in an analytic statement, use the ORDER BY syntax. If ORDER BY is set to ASC, logs are sorted in ascending order. This is the default value. If ORDER BY is set to DESC, logs are sorted in descending order.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -96,7 +96,7 @@ public class GetLogsV2Request extends TeaModel {
     public Boolean reverse;
 
     /**
-     * <p>The query parameter.</p>
+     * <p>The query parameters.</p>
      * 
      * <strong>example:</strong>
      * <p>mode=scan</p>
@@ -106,8 +106,8 @@ public class GetLogsV2Request extends TeaModel {
 
     /**
      * <p>The end time of the query. This time refers to the log time specified when log data is written.</p>
-     * <p>The time range defined by the from and to request parameters follows the left-closed, right-open principle. The time range includes the start time but excludes the end time. If the values of from and to are the same, the time range is invalid and the function returns an error.
-     * The value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+     * <p>The time range specified by the from and to request parameters follows the left-closed and right-open principle. This means the time range includes the start time but excludes the end time. If the values of from and to are the same, the time range is invalid and the function directly returns an error.
+     * The time is a UNIX timestamp representing the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -117,7 +117,7 @@ public class GetLogsV2Request extends TeaModel {
     public Integer to;
 
     /**
-     * <p>The topic. Default value: empty string.</p>
+     * <p>The log topic. Default value: empty.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>

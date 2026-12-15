@@ -5,7 +5,16 @@ import com.aliyun.tea.*;
 
 public class StoreViewStore extends TeaModel {
     /**
-     * <p>The name of the project.</p>
+     * <p>The Alibaba Cloud account ID.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1033492918376035</p>
+     */
+    @NameInMap("accountId")
+    public String accountId;
+
+    /**
+     * <p>The project name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +24,7 @@ public class StoreViewStore extends TeaModel {
     public String project;
 
     /**
-     * <p>The query filter statement.</p>
+     * <p>The query and filter statement.</p>
      * 
      * <strong>example:</strong>
      * <p>job: IT | select name, age, gender from log</p>
@@ -24,7 +33,7 @@ public class StoreViewStore extends TeaModel {
     public String query;
 
     /**
-     * <p>The name of the LogStore or MetricStore.</p>
+     * <p>The Logstore or Metricstore name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -36,6 +45,14 @@ public class StoreViewStore extends TeaModel {
     public static StoreViewStore build(java.util.Map<String, ?> map) throws Exception {
         StoreViewStore self = new StoreViewStore();
         return TeaModel.build(map, self);
+    }
+
+    public StoreViewStore setAccountId(String accountId) {
+        this.accountId = accountId;
+        return this;
+    }
+    public String getAccountId() {
+        return this.accountId;
     }
 
     public StoreViewStore setProject(String project) {

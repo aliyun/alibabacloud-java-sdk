@@ -5,12 +5,10 @@ import com.aliyun.tea.*;
 
 public class CreateLogStoreRequest extends TeaModel {
     /**
-     * <p>Specifies whether to record the source <strong>public IP address</strong> and the <strong>server reception time</strong>. Default value: false.</p>
+     * <p>Specifies whether to record the <strong>public IP address</strong> and <strong>log receiving time</strong>. Default value: false.</p>
      * <ul>
-     * <li><p>true: Log Service automatically appends the public IP address of the source device and the server reception time to the Tag field of logs.</p>
-     * </li>
-     * <li><p>false: Log Service does not append the source public IP address or the server reception time.</p>
-     * </li>
+     * <li>true: enables the feature to record the public IP address and log receiving time. After this feature is enabled, Simple Log Service automatically adds the public IP address of the device from which the logs originate and the time when the logs arrive at the server to the tag field of the logs.</li>
+     * <li>false: disables the feature to record the public IP address and log receiving time.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -20,7 +18,7 @@ public class CreateLogStoreRequest extends TeaModel {
     public Boolean appendMeta;
 
     /**
-     * <p>Specifies whether to enable automatic shard splitting. If you set this parameter to true, Log Service automatically splits a shard to increase write throughput when the write traffic to the shard continuously exceeds the service limit. If you enable automatic shard splitting, you must also specify <code>maxSplitShard</code>.</p>
+     * <p>Specifies whether to enable automatic sharding. After this feature is enabled, if the log write traffic continuously exceeds the limit, automatic sharding is triggered to improve the write capacity. When you enable automatic sharding, you must configure the maxSplitShard parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -28,11 +26,14 @@ public class CreateLogStoreRequest extends TeaModel {
     @NameInMap("autoSplit")
     public Boolean autoSplit;
 
+    /**
+     * <p>Specifies whether to enable log modification and deletion.</p>
+     */
     @NameInMap("enableModify")
     public Boolean enableModify;
 
     /**
-     * <p>Specifies whether to enable WebTracking. The default value is false. This feature lets you collect and analyze user behavior data from browsers or mini programs, such as page views, purchase history, and dwell time.</p>
+     * <p>Specifies whether to enable the WebTracking feature. Default value: false. You can use the WebTracking feature to collect and analyze user behavior data in browsers or mini programs, such as page views, purchase records, and time on site.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -41,8 +42,8 @@ public class CreateLogStoreRequest extends TeaModel {
     public Boolean enableTracking;
 
     /**
-     * <p>The encryption configuration. This data structure includes the <code>enable</code>, <code>encrypt_type</code>, and <code>user_cmk_info</code> parameters. For more information, see <a href="https://help.aliyun.com/document_detail/409461.html">EncryptConf</a>.</p>
-     * <p>Example 1 (Enable default encryption):</p>
+     * <p>The encryption configuration structure, which includes the enable, encrypt_type, and user_cmk_info parameters. For more information, see <a href="https://help.aliyun.com/document_detail/409461.html">EncryptConf</a>.</p>
+     * <p>Example 1 (Enable default encryption configuration):</p>
      * <pre><code>{
      *     &quot;enable&quot;: true,
      *     &quot;encrypt_conf&quot;: &quot;default&quot;
@@ -64,14 +65,12 @@ public class CreateLogStoreRequest extends TeaModel {
     public EncryptConf encryptConf;
 
     /**
-     * <p>The retention period of data in the hot storage tier of the Logstore, in days. The value must be an integer from 7 to the value of <code>ttl</code>. If you do not specify this parameter, data is stored in the hot storage tier for the entire data retention period specified by <code>ttl</code>.</p>
-     * <p>After the hot storage retention period expires, data is moved to the Infrequent Access (IA) storage tier. To enable IA storage, you must set the hot storage retention period to at least 7 days. For more information, see <a href="https://help.aliyun.com/document_detail/308645.html">Smart Tiered Storage</a>.</p>
+     * <p>The retention period of data in the hot tier of the Logstore. Unit: days. Minimum value: 7. The maximum value cannot exceed the value of the ttl parameter. By default, all data is stored in the hot tier within the ttl period.</p>
+     * <p>When the storage time of data exceeds the configured hot data retention period, the data is transitioned to the infrequent access (IA) tier. When you enable the IA tier, the hot data retention period must be at least 7 days. For more information, see <a href="https://help.aliyun.com/document_detail/308645.html">Intelligent tiering</a>.</p>
      * <p>Examples:</p>
      * <ul>
-     * <li><p>Scenario 1 (Store data in the hot storage tier for 30 days): <code>{&quot;ttl&quot;: 30}</code> or <code>{&quot;ttl&quot;: 30, &quot;hot_ttl&quot;: 30}</code></p>
-     * </li>
-     * <li><p>Scenario 2 (Store data in the hot storage tier for 7 days and in the IA storage tier for 23 days): <code>{&quot;ttl&quot;: 30, &quot;hot_ttl&quot;: 7}</code></p>
-     * </li>
+     * <li>Scenario 1 (Enable only the hot tier for 30 days): <code>{&quot;ttl&quot;: 30}</code> or <code>{&quot;ttl&quot;: 30, &quot;hot_ttl&quot;: 30}</code></li>
+     * <li>Scenario 2 (Enable the hot tier for 7 days and the IA tier for 23 days): <code>{&quot;ttl&quot;: 30, &quot;hot_ttl&quot;: 7}</code></li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -81,16 +80,13 @@ public class CreateLogStoreRequest extends TeaModel {
     public Integer hotTtl;
 
     /**
-     * <p>The retention period for Infrequent Access (IA) storage, in days. While this parameter has no minimum value, data must remain in the IA storage tier for at least 30 days before it can be moved to archive storage.</p>
-     * <p>If the total retention period (<code>ttl</code>) is longer than the sum of the hot storage period (<code>hot_ttl</code>) and the IA storage period (<code>infrequentAccessTTL</code>), the remaining time is the archive storage period.</p>
+     * <p>The IA tier. No minimum retention period is required, but data must be retained for at least 30 days before being transitioned to the archive tier.</p>
+     * <p>When the log retention period is greater than the sum of the hot tier retention period and the IA tier retention period, the remaining retention period is applied to the archive tier.</p>
      * <p>Examples:</p>
      * <ul>
-     * <li><p>Scenario 1 (Store data in the hot storage tier for 7 days and in the IA storage tier for 23 days): <code>{&quot;ttl&quot;: 30, &quot;hot_ttl&quot;: 7}</code></p>
-     * </li>
-     * <li><p>Scenario 2 (Store data in the hot storage tier for 7 days, in the IA storage tier for 30 days, and in the archive storage tier for 60 days): <code>{&quot;ttl&quot;: 97, &quot;hot_ttl&quot;: 7, &quot;infrequentAccessTTL&quot;: 30}</code></p>
-     * </li>
-     * <li><p>Scenario 3 (Store data in the hot storage tier for 60 days and in the archive storage tier for 60 days, with the IA storage period being 0 days): <code>{&quot;ttl&quot;: 120, &quot;hot_ttl&quot;: 60, &quot;infrequentAccessTTL&quot;: 0}</code></p>
-     * </li>
+     * <li>Scenario 1 (Enable the hot tier for 7 days and the IA tier for 23 days): <code>{&quot;ttl&quot;: 30, &quot;hot_ttl&quot;: 7}</code></li>
+     * <li>Scenario 2 (Enable the hot tier for 7 days, the IA tier for 30 days, and the archive tier for 60 days): <code>{&quot;ttl&quot;: 97, &quot;hot_ttl&quot;: 7, &quot;infrequentAccessTTL&quot;: 30}</code></li>
+     * <li>Scenario 3 (Enable the hot tier for 60 days, the IA tier for 0 days, and the archive tier for 60 days): <code>{&quot;ttl&quot;: 120, &quot;hot_ttl&quot;: 60, &quot;infrequentAccessTTL&quot;: 0}</code></li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -100,16 +96,12 @@ public class CreateLogStoreRequest extends TeaModel {
     public Integer infrequentAccessTTL;
 
     /**
-     * <p>The name of the Logstore. The name must meet the following requirements:</p>
+     * <p>The name of the Logstore. The name must meet the following rules:</p>
      * <ul>
-     * <li><p>The name must be unique within a project.</p>
-     * </li>
-     * <li><p>The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).</p>
-     * </li>
-     * <li><p>The name must start and end with a lowercase letter or a digit.</p>
-     * </li>
-     * <li><p>The name must be 2 to 63 characters long.</p>
-     * </li>
+     * <li>The Logstore name must be unique within the same project.</li>
+     * <li>The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).</li>
+     * <li>The name must start and end with a lowercase letter or a digit.</li>
+     * <li>The name must be 2 to 63 characters in length.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -120,9 +112,9 @@ public class CreateLogStoreRequest extends TeaModel {
     public String logstoreName;
 
     /**
-     * <p>The maximum number of shards after an automatic split. The value must be an integer from 1 to 256.</p>
+     * <p>The maximum number of shards for automatic sharding. Minimum value: 1. Maximum value: 256.</p>
      * <blockquote>
-     * <p>This parameter is required if you set <code>autoSplit</code> to true.</p>
+     * <p>This parameter is required when the autoSplit parameter is set to true.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -132,12 +124,10 @@ public class CreateLogStoreRequest extends TeaModel {
     public Integer maxSplitShard;
 
     /**
-     * <p>Log Service provides two types of Logstores: standard and query.</p>
+     * <p>Simple Log Service provides two types of Logstores: Standard and Query.</p>
      * <ul>
-     * <li><p><strong>standard</strong>: Supports end-to-end data analytics. This mode is suitable for scenarios such as real-time monitoring, interactive analysis, and building a complete observability system.</p>
-     * </li>
-     * <li><p><strong>query</strong>: Supports high-performance queries. The index traffic cost is approximately half that of the standard mode, but SQL analysis is not supported. This mode is suitable for scenarios that involve large volumes of data, long retention periods such as weeks or months, and do not require SQL-based analysis.</p>
-     * </li>
+     * <li><strong>standard</strong>: supports the all-in-one data analytics feature of Simple Log Service. It is suitable for scenarios such as real-time monitoring, interactive analysis, and building a complete observability system.</li>
+     * <li><strong>query</strong>: supports high-performance queries. The index traffic fee is about half of that of the Standard type, but SQL analysis is not supported. It is suitable for scenarios with large data volumes, long storage periods (weeks or months), and no log analysis requirements.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -147,7 +137,7 @@ public class CreateLogStoreRequest extends TeaModel {
     public String mode;
 
     /**
-     * <p>The ID of the IngestProcessor.</p>
+     * <p>The ID of the write processor.</p>
      * 
      * <strong>example:</strong>
      * <p>processor-nginx-parser-001</p>
@@ -156,7 +146,7 @@ public class CreateLogStoreRequest extends TeaModel {
     public String processorId;
 
     /**
-     * <p>The ID of the resource group to which the Logstore belongs.</p>
+     * <p>The ID of the resource group. After you specify this parameter, the Logstore is associated with the resource group.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-xxxxxxxx</p>
@@ -167,7 +157,7 @@ public class CreateLogStoreRequest extends TeaModel {
     /**
      * <p>The number of shards.</p>
      * <blockquote>
-     * <p>You cannot update the shard count with this operation. To do so, call the SplitShard or MergeShards operation.</p>
+     * <p>This operation does not support updating the number of shards. You can modify the number of shards only by calling the SplitShard or MergeShards operation.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -178,18 +168,16 @@ public class CreateLogStoreRequest extends TeaModel {
     public Integer shardCount;
 
     /**
-     * <p>The configuration for hash-based writes. When you write data, logs are stored in a shard that is selected based on the configured hash-based sharding policy. Before you configure this parameter, make sure that the hash ranges of the shards are evenly distributed. Improper configuration may affect write performance. Configure this parameter with caution.</p>
+     * <p>The hash write configuration. When data is written, logs are routed to shards based on the configured hash policy. Before configuration, ensure that the hash ranges of the shards are even. This may affect the write capacity, so configure it with caution.</p>
      */
     @NameInMap("shardingPolicy")
     public ShardingPolicy shardingPolicy;
 
     /**
-     * <p>The type of observable data. Default value: log data. Valid values:</p>
+     * <p>The observable data type. Default value: log data. Valid values:</p>
      * <ul>
-     * <li><p><strong>None</strong>: log data. This is the default value.</p>
-     * </li>
-     * <li><p><strong>Metrics</strong>: Metrics data.</p>
-     * </li>
+     * <li><strong>None</strong>: log data. This is the default value.</li>
+     * <li><strong>Metrics</strong>: time series data.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -199,7 +187,7 @@ public class CreateLogStoreRequest extends TeaModel {
     public String telemetryType;
 
     /**
-     * <p>The data retention period in days. Valid values: 1 to 3,650. If you set this parameter to 3,650, data is stored permanently.</p>
+     * <p>The data retention period. Unit: days. Valid values: 1 to 3650. A value of 3650 indicates permanent retention.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

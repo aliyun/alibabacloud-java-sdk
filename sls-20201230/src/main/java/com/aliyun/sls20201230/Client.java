@@ -13,7 +13,6 @@ public class Client extends com.aliyun.teaopenapi.Client {
         this._spi = gatewayClient;
         this._endpointRule = "central";
         this._endpointMap = TeaConverter.buildMap(
-            new TeaPair("ap-southeast-8", "ap-southeast-8.log.aliyuncs.com"),
             new TeaPair("cn-qingdao", "cn-qingdao.log.aliyuncs.com"),
             new TeaPair("cn-beijing", "cn-beijing.log.aliyuncs.com"),
             new TeaPair("cn-zhangjiakou", "cn-zhangjiakou.log.aliyuncs.com"),
@@ -21,8 +20,6 @@ public class Client extends com.aliyun.teaopenapi.Client {
             new TeaPair("cn-wulanchabu", "cn-wulanchabu.log.aliyuncs.com"),
             new TeaPair("cn-hangzhou", "cn-hangzhou.log.aliyuncs.com"),
             new TeaPair("cn-shanghai", "cn-shanghai.log.aliyuncs.com"),
-            new TeaPair("cn-nanjing", "cn-nanjing.log.aliyuncs.com"),
-            new TeaPair("cn-fuzhou", "cn-fuzhou.log.aliyuncs.com"),
             new TeaPair("cn-shenzhen", "cn-shenzhen.log.aliyuncs.com"),
             new TeaPair("cn-heyuan", "cn-heyuan.log.aliyuncs.com"),
             new TeaPair("cn-guangzhou", "cn-guangzhou.log.aliyuncs.com"),
@@ -35,12 +32,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
             new TeaPair("ap-southeast-5", "ap-southeast-5.log.aliyuncs.com"),
             new TeaPair("ap-southeast-6", "ap-southeast-6.log.aliyuncs.com"),
             new TeaPair("ap-southeast-7", "ap-southeast-7.log.aliyuncs.com"),
+            new TeaPair("ap-southeast-8", "ap-southeast-8.log.aliyuncs.com"),
+            new TeaPair("sa-east-1", "sa-east-1.log.aliyuncs.com"),
             new TeaPair("us-east-1", "us-east-1.log.aliyuncs.com"),
             new TeaPair("us-west-1", "us-west-1.log.aliyuncs.com"),
             new TeaPair("eu-west-1", "eu-west-1.log.aliyuncs.com"),
             new TeaPair("eu-central-1", "eu-central-1.log.aliyuncs.com"),
             new TeaPair("us-southeast-1", "us-southeast-1.log.aliyuncs.com"),
-            new TeaPair("sa-east-1", "sa-east-1.log.aliyuncs.com"),
             new TeaPair("me-east-1", "me-east-1.log.aliyuncs.com"),
             new TeaPair("me-central-1", "me-central-1.log.aliyuncs.com"),
             new TeaPair("cn-hangzhou-finance", "cn-hangzhou-finance.log.aliyuncs.com"),
@@ -114,10 +112,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is available only at the endpoints in the China (Shanghai) and Singapore regions.</p>
+     * <p>The endpoint for this API operation can only be China (Shanghai) or Singapore.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invokes an observability AI tool. Tool capabilities are continuously updated. You can call the tool list operation to retrieve the currently supported capabilities.</p>
+     * <p>Invokes an observability AI tool. Tool capabilities are continuously updated. You can retrieve the currently supported capabilities by calling the tool list API.</p>
      * 
      * @param request CallAiToolsRequest
      * @param headers map
@@ -159,10 +157,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is available only at the endpoints in the China (Shanghai) and Singapore regions.</p>
+     * <p>The endpoint for this API operation can only be China (Shanghai) or Singapore.</p>
      * 
      * <b>summary</b> : 
-     * <p>Invokes an observability AI tool. Tool capabilities are continuously updated. You can call the tool list operation to retrieve the currently supported capabilities.</p>
+     * <p>Invokes an observability AI tool. Tool capabilities are continuously updated. You can retrieve the currently supported capabilities by calling the tool list API.</p>
      * 
      * @param request CallAiToolsRequest
      * @return CallAiToolsResponse
@@ -175,7 +173,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Changes the resource group to which a resource belongs.</p>
+     * <p>Modifies the resource group to which a project belongs.</p>
      * 
      * @param request ChangeResourceGroupRequest
      * @param headers map
@@ -220,7 +218,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Changes the resource group to which a resource belongs.</p>
+     * <p>Modifies the resource group to which a project belongs.</p>
      * 
      * @param request ChangeResourceGroupRequest
      * @return ChangeResourceGroupResponse
@@ -233,22 +231,22 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>API description</h3>
+     * <h3>Operation description</h3>
      * <ul>
-     * <li>The Host consists of a project name and a Simple Log Service Endpoint. You must specify the project in the Host.</li>
-     * <li>A consumer sends heartbeats to the server at fixed intervals to maintain its connection. If the server does not receive a heartbeat from the consumer within a specified period, the consumer is deleted.</li>
-     * <li>Obtain an AccessKey pair. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * An AccessKey pair of an Alibaba Cloud account has permissions for all API operations. This poses a high security threat. We recommend that you create and use a RAM user to call API operations or perform routine O\&amp;M. The RAM user must have permissions to manage Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create and authorize a RAM user</a>.</li>
-     * <li>Obtain the project name, region, and Logstore name. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage a Logstore</a>.</li>
-     * <li>Obtain the consumer group name. For more information, see <a href="https://help.aliyun.com/document_detail/74964.html">ListConsumerGroup</a>.</li>
+     * <li>The Host consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</li>
+     * <li>Consumers and the server-side establish a connection by sending heartbeats at fixed intervals. If no heartbeat is received within a specified period, the consumer is deleted.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions on all API operations, which poses high security risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to invoke API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must have access permissions for Operation logs and EPS resources of Simple Log Service. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a Resource Access Management (RAM) user and grant authorization</a>.</li>
+     * <li>You have identified the project name, region, and Logstore name for the logs you want to query. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage Logstores</a>.</li>
+     * <li>You have obtained the consumer group name. For more information, see <a href="https://help.aliyun.com/document_detail/74964.html">ListConsumerGroup</a>.</li>
      * </ul>
-     * <h3>Authorization information</h3>
-     * <p>The following table describes the authorization information for this operation. Add this information to the Action element of a RAM policy to grant a RAM user or RAM role the permissions to call this API operation.</p>
+     * <h3>Authentication resources</h3>
+     * <p>The following table lists the authorization information for this API operation. You can add this information to the Action element of a Resource Access Management (RAM) access policy statement to grant a Resource Access Management (RAM) user or RAM role the permissions to invoke this API operation.</p>
      * <table>
      * <thead>
      * <tr>
      * <th align="left">Action</th>
-     * <th align="left">Resource in an authorization policy</th>
+     * <th align="left">Resource</th>
      * </tr>
      * </thead>
      * <tbody><tr>
@@ -258,7 +256,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tbody></table>
      * 
      * <b>summary</b> : 
-     * <p>A consumer sends a heartbeat to the server to maintain its active status.</p>
+     * <p>Sends a consumer heartbeat to the server.</p>
      * 
      * @param request ConsumerGroupHeartBeatRequest
      * @param headers map
@@ -296,22 +294,22 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>API description</h3>
+     * <h3>Operation description</h3>
      * <ul>
-     * <li>The Host consists of a project name and a Simple Log Service Endpoint. You must specify the project in the Host.</li>
-     * <li>A consumer sends heartbeats to the server at fixed intervals to maintain its connection. If the server does not receive a heartbeat from the consumer within a specified period, the consumer is deleted.</li>
-     * <li>Obtain an AccessKey pair. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * An AccessKey pair of an Alibaba Cloud account has permissions for all API operations. This poses a high security threat. We recommend that you create and use a RAM user to call API operations or perform routine O\&amp;M. The RAM user must have permissions to manage Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create and authorize a RAM user</a>.</li>
-     * <li>Obtain the project name, region, and Logstore name. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage a Logstore</a>.</li>
-     * <li>Obtain the consumer group name. For more information, see <a href="https://help.aliyun.com/document_detail/74964.html">ListConsumerGroup</a>.</li>
+     * <li>The Host consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</li>
+     * <li>Consumers and the server-side establish a connection by sending heartbeats at fixed intervals. If no heartbeat is received within a specified period, the consumer is deleted.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions on all API operations, which poses high security risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to invoke API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must have access permissions for Operation logs and EPS resources of Simple Log Service. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a Resource Access Management (RAM) user and grant authorization</a>.</li>
+     * <li>You have identified the project name, region, and Logstore name for the logs you want to query. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage Logstores</a>.</li>
+     * <li>You have obtained the consumer group name. For more information, see <a href="https://help.aliyun.com/document_detail/74964.html">ListConsumerGroup</a>.</li>
      * </ul>
-     * <h3>Authorization information</h3>
-     * <p>The following table describes the authorization information for this operation. Add this information to the Action element of a RAM policy to grant a RAM user or RAM role the permissions to call this API operation.</p>
+     * <h3>Authentication resources</h3>
+     * <p>The following table lists the authorization information for this API operation. You can add this information to the Action element of a Resource Access Management (RAM) access policy statement to grant a Resource Access Management (RAM) user or RAM role the permissions to invoke this API operation.</p>
      * <table>
      * <thead>
      * <tr>
      * <th align="left">Action</th>
-     * <th align="left">Resource in an authorization policy</th>
+     * <th align="left">Resource</th>
      * </tr>
      * </thead>
      * <tbody><tr>
@@ -321,7 +319,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tbody></table>
      * 
      * <b>summary</b> : 
-     * <p>A consumer sends a heartbeat to the server to maintain its active status.</p>
+     * <p>Sends a consumer heartbeat to the server.</p>
      * 
      * @param request ConsumerGroupHeartBeatRequest
      * @return ConsumerGroupHeartBeatResponse
@@ -475,7 +473,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an alert rule in a project.</p>
+     * <p>Creates an alert rule in a specified project.</p>
      * 
      * @param request CreateAlertRequest
      * @param headers map
@@ -528,7 +526,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an alert rule in a project.</p>
+     * <p>Creates an alert rule in a specified project.</p>
      * 
      * @param request CreateAlertRequest
      * @return CreateAlertResponse
@@ -541,7 +539,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is available only at the China (Shanghai) and Singapore endpoints.</p>
+     * <p>The endpoint for this API operation can only be China (Shanghai) or Singapore.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a dataset.</p>
@@ -579,7 +577,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is available only at the China (Shanghai) and Singapore endpoints.</p>
+     * <p>The endpoint for this API operation can only be China (Shanghai) or Singapore.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a dataset.</p>
@@ -595,10 +593,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is available only in the China (Shanghai) and Singapore regions.</p>
+     * <p>The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates an annotation label table.</p>
+     * <p>Creates a tag table.</p>
      * 
      * @param request CreateAnnotationLabelRequest
      * @param headers map
@@ -627,10 +625,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is available only in the China (Shanghai) and Singapore regions.</p>
+     * <p>The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates an annotation label table.</p>
+     * <p>Creates a tag table.</p>
      * 
      * @param request CreateAnnotationLabelRequest
      * @return CreateAnnotationLabelResponse
@@ -643,16 +641,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Description</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>Each Project can have a maximum of 10 ApiKeys.</li>
-     * <li>The <code>apiKeyName</code> must be unique within the Project and cannot be modified after creation.</li>
+     * <li>You can create up to 10 API keys in each project.</li>
+     * <li>The <code>apiKeyName</code> must be unique within the project and cannot be modified after creation.</li>
      * <li>The <code>allowedStores</code> field cannot be empty and supports wildcard matching.</li>
-     * <li>The system automatically generates the ApiKey plaintext during creation. You cannot customize it.</li>
+     * <li>The system automatically generates the plaintext of the API key upon creation. You cannot customize it.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates an ApiKey resource in a specified Project.</p>
+     * <p>Creates an API key resource in a specified project.</p>
      * 
      * @param request CreateApiKeyRequest
      * @param headers map
@@ -697,16 +695,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Description</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>Each Project can have a maximum of 10 ApiKeys.</li>
-     * <li>The <code>apiKeyName</code> must be unique within the Project and cannot be modified after creation.</li>
+     * <li>You can create up to 10 API keys in each project.</li>
+     * <li>The <code>apiKeyName</code> must be unique within the project and cannot be modified after creation.</li>
      * <li>The <code>allowedStores</code> field cannot be empty and supports wildcard matching.</li>
-     * <li>The system automatically generates the ApiKey plaintext during creation. You cannot customize it.</li>
+     * <li>The system automatically generates the plaintext of the API key upon creation. You cannot customize it.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates an ApiKey resource in a specified Project.</p>
+     * <p>Creates an API key resource in a specified project.</p>
      * 
      * @param request CreateApiKeyRequest
      * @return CreateApiKeyResponse
@@ -719,7 +717,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an Azure BLOB ingestion task.</p>
+     * <p>Creates an Azure Blob import task.</p>
      * 
      * @param request CreateAzureBlobIngestionRequest
      * @param headers map
@@ -772,7 +770,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an Azure BLOB ingestion task.</p>
+     * <p>Creates an Azure Blob import task.</p>
      * 
      * @param request CreateAzureBlobIngestionRequest
      * @return CreateAzureBlobIngestionResponse
@@ -781,6 +779,189 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.createAzureBlobIngestionWithOptions(project, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <h2>Prerequisites</h2>
+     * <ul>
+     * <li>You must first create a DataAgent and obtain the session thread ID by calling CreateThread.</li>
+     * </ul>
+     * <h2>Streaming response</h2>
+     * <ul>
+     * <li>This operation is a streaming operation. The Content-Type of the response is text/event-stream. After the HTTP status code 200 is returned, events are continuously pushed until an event with the type stream_done is received.</li>
+     * <li>The data field of each event is an independent JSON document rather than a replacement for the entire reply. Process the events in the order of arrival: text replies are provided as incremental fragments, and the execution processes of tools and sub-agents are provided as separate message events.</li>
+     * </ul>
+     * <h2>Two forms of faults</h2>
+     * <ul>
+     * <li>If a fault occurs before the first event arrives, a standard JSON fault response is returned with the corresponding HTTP status code.</li>
+     * <li>If a fault occurs during the streaming output procedure, an event named error is received. The data field of the event contains an error field, and the HTTP status code remains 200. The client must perform simultaneous processing for both cases.</li>
+     * </ul>
+     * <h2>Three usages of action</h2>
+     * <ul>
+     * <li>create (default): Initiates a new round of conversation with messages.</li>
+     * <li>reconnect: Reconnects to an unfinished conversation in the current thread without messages to continue receiving the output.</li>
+     * <li>stop: Terminates the ongoing reply generation.</li>
+     * </ul>
+     * <h2>Scenarios requiring additional input</h2>
+     * <ul>
+     * <li>When the agent requires you to confirm or supplement information, an event with the type interactive is pushed. After completing the interaction on the client side, continue the session by sending a request with the action set to create and including the interaction results.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Initiates a session with a specified DataAgent and receives the replies, execution processes, and artifacts of the agent in real time through an event stream. Multiple rounds of Q&amp;A within the same session thread share the context, which can be used to append questions in an existing conversation, reconnect to an unfinished streaming output, or terminate an ongoing reply generation.</p>
+     * 
+     * @param request CreateChatRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateChatResponse
+     */
+    public CreateChatResponse createChatWithOptions(CreateChatRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.action)) {
+            body.put("action", request.action);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.messages)) {
+            body.put("messages", request.messages);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.name)) {
+            body.put("name", request.name);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.threadId)) {
+            body.put("threadId", request.threadId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.variables)) {
+            body.put("variables", request.variables);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateChat"),
+            new TeaPair("version", "2020-12-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/chat"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new CreateChatResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <h2>Prerequisites</h2>
+     * <ul>
+     * <li>You must first create a DataAgent and obtain the session thread ID by calling CreateThread.</li>
+     * </ul>
+     * <h2>Streaming response</h2>
+     * <ul>
+     * <li>This operation is a streaming operation. The Content-Type of the response is text/event-stream. After the HTTP status code 200 is returned, events are continuously pushed until an event with the type stream_done is received.</li>
+     * <li>The data field of each event is an independent JSON document rather than a replacement for the entire reply. Process the events in the order of arrival: text replies are provided as incremental fragments, and the execution processes of tools and sub-agents are provided as separate message events.</li>
+     * </ul>
+     * <h2>Two forms of faults</h2>
+     * <ul>
+     * <li>If a fault occurs before the first event arrives, a standard JSON fault response is returned with the corresponding HTTP status code.</li>
+     * <li>If a fault occurs during the streaming output procedure, an event named error is received. The data field of the event contains an error field, and the HTTP status code remains 200. The client must perform simultaneous processing for both cases.</li>
+     * </ul>
+     * <h2>Three usages of action</h2>
+     * <ul>
+     * <li>create (default): Initiates a new round of conversation with messages.</li>
+     * <li>reconnect: Reconnects to an unfinished conversation in the current thread without messages to continue receiving the output.</li>
+     * <li>stop: Terminates the ongoing reply generation.</li>
+     * </ul>
+     * <h2>Scenarios requiring additional input</h2>
+     * <ul>
+     * <li>When the agent requires you to confirm or supplement information, an event with the type interactive is pushed. After completing the interaction on the client side, continue the session by sending a request with the action set to create and including the interaction results.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Initiates a session with a specified DataAgent and receives the replies, execution processes, and artifacts of the agent in real time through an event stream. Multiple rounds of Q&amp;A within the same session thread share the context, which can be used to append questions in an existing conversation, reconnect to an unfinished streaming output, or terminate an ongoing reply generation.</p>
+     * 
+     * @param request CreateChatRequest
+     * @return CreateChatResponse
+     */
+    public CreateChatResponse createChat(CreateChatRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.createChatWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>This operation is part of the upgraded custom domain name feature and is being gradually rolled out across regions. The actual availability is subject to the console display.</li>
+     * <li>When you bind a custom domain name to a project for the first time, you must call this operation to obtain a verification token, add a corresponding TXT record at the DNS provider of the domain name to prove domain ownership, and then call the PutCname operation to complete the binding.</li>
+     * <li>The token is valid for 72 hours and is stored per project and custom domain name. If you repeatedly call this operation for the same project and custom domain name within the 72-hour validity period, the system idempotently returns the same token and expiration time. If you call this operation again after the token expires, a new token is generated.</li>
+     * <li>If the target custom domain name is already bound to the current project, calling this operation returns a <code>CnameAlreadyBound</code> error.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates or retrieves an ownership verification token for a custom domain name of a project.</p>
+     * 
+     * @param request CreateCnameTokenRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateCnameTokenResponse
+     */
+    public CreateCnameTokenResponse createCnameTokenWithOptions(String project, CreateCnameTokenRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, String> hostMap = new java.util.HashMap<>();
+        hostMap.put("project", project);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.cname)) {
+            body.put("cname", request.cname);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("hostMap", hostMap),
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateCnameToken"),
+            new TeaPair("version", "2020-12-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/cname-tokens"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new CreateCnameTokenResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>This operation is part of the upgraded custom domain name feature and is being gradually rolled out across regions. The actual availability is subject to the console display.</li>
+     * <li>When you bind a custom domain name to a project for the first time, you must call this operation to obtain a verification token, add a corresponding TXT record at the DNS provider of the domain name to prove domain ownership, and then call the PutCname operation to complete the binding.</li>
+     * <li>The token is valid for 72 hours and is stored per project and custom domain name. If you repeatedly call this operation for the same project and custom domain name within the 72-hour validity period, the system idempotently returns the same token and expiration time. If you call this operation again after the token expires, a new token is generated.</li>
+     * <li>If the target custom domain name is already bound to the current project, calling this operation returns a <code>CnameAlreadyBound</code> error.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates or retrieves an ownership verification token for a custom domain name of a project.</p>
+     * 
+     * @param request CreateCnameTokenRequest
+     * @return CreateCnameTokenResponse
+     */
+    public CreateCnameTokenResponse createCnameToken(String project, CreateCnameTokenRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.createCnameTokenWithOptions(project, request, headers, runtime);
     }
 
     /**
@@ -959,6 +1140,65 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Creates a semantic model.</p>
+     * 
+     * @param request CreateContextModelRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateContextModelResponse
+     */
+    public CreateContextModelResponse createContextModelWithOptions(CreateContextModelRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.description)) {
+            body.put("description", request.description);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.displayName)) {
+            body.put("displayName", request.displayName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.name)) {
+            body.put("name", request.name);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sources)) {
+            body.put("sources", request.sources);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateContextModel"),
+            new TeaPair("version", "2020-12-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/context-models"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new CreateContextModelResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Creates a semantic model.</p>
+     * 
+     * @param request CreateContextModelRequest
+     * @return CreateContextModelResponse
+     */
+    public CreateContextModelResponse createContextModel(CreateContextModelRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.createContextModelWithOptions(request, headers, runtime);
+    }
+
+    /**
      * <b>description</b> :
      * <h3><a href="#"></a>Usage notes</h3>
      * <ul>
@@ -1019,6 +1259,91 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.createDashboardWithOptions(project, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>A DataAgent is an agent resource in Simple Log Service. It accesses data in your account by assuming the specified RAM role (roleArn) and uses the associated context models to understand your business metrics. It is used to answer natural language questions, perform analysis, and generate outputs.
+     * Before you call this operation, make sure that:</p>
+     * <ul>
+     * <li>The RAM role specified by roleArn is authorized to be assumed by Simple Log Service. If you call this operation as a RAM user or by assuming a role, the caller must also have the ram:PassRole permission for the role.</li>
+     * <li>The context models to be associated have been created in the same account.
+     * When you create a DataAgent in an account for the first time, Simple Log Service automatically creates the service-linked role AliyunServiceRoleForSLSSemantic for the account and activates the DataAgent service. No additional operations are required. If the caller lacks the permission to create the service-linked role, the operation returns a 401 error. In this case, the Alibaba Cloud account must grant the ram:CreateServiceLinkedRole permission before you retry.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates a DataAgent and binds a RAM role for accessing resources in your account and the context models to be associated.</p>
+     * 
+     * @param request CreateDataAgentRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateDataAgentResponse
+     */
+    public CreateDataAgentResponse createDataAgentWithOptions(CreateDataAgentRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.contextModels)) {
+            body.put("contextModels", request.contextModels);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.description)) {
+            body.put("description", request.description);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.displayName)) {
+            body.put("displayName", request.displayName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.name)) {
+            body.put("name", request.name);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.roleArn)) {
+            body.put("roleArn", request.roleArn);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.systemPrompt)) {
+            body.put("systemPrompt", request.systemPrompt);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateDataAgent"),
+            new TeaPair("version", "2020-12-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/dataagents"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new CreateDataAgentResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>A DataAgent is an agent resource in Simple Log Service. It accesses data in your account by assuming the specified RAM role (roleArn) and uses the associated context models to understand your business metrics. It is used to answer natural language questions, perform analysis, and generate outputs.
+     * Before you call this operation, make sure that:</p>
+     * <ul>
+     * <li>The RAM role specified by roleArn is authorized to be assumed by Simple Log Service. If you call this operation as a RAM user or by assuming a role, the caller must also have the ram:PassRole permission for the role.</li>
+     * <li>The context models to be associated have been created in the same account.
+     * When you create a DataAgent in an account for the first time, Simple Log Service automatically creates the service-linked role AliyunServiceRoleForSLSSemantic for the account and activates the DataAgent service. No additional operations are required. If the caller lacks the permission to create the service-linked role, the operation returns a 401 error. In this case, the Alibaba Cloud account must grant the ram:CreateServiceLinkedRole permission before you retry.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates a DataAgent and binds a RAM role for accessing resources in your account and the context models to be associated.</p>
+     * 
+     * @param request CreateDataAgentRequest
+     * @return CreateDataAgentResponse
+     */
+    public CreateDataAgentResponse createDataAgent(CreateDataAgentRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.createDataAgentWithOptions(request, headers, runtime);
     }
 
     /**
@@ -1269,7 +1594,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a GCS file import task.</p>
+     * <p>Creates a GCP Cloud Storage file import job.</p>
      * 
      * @param request CreateGCSIngestionRequest
      * @param headers map
@@ -1318,7 +1643,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a GCS file import task.</p>
+     * <p>Creates a GCP Cloud Storage file import job.</p>
      * 
      * @param request CreateGCSIngestionRequest
      * @return CreateGCSIngestionResponse
@@ -1331,10 +1656,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</p>
+     * <p>The Host consists of a Project name and a Simple Log Service endpoint. You must specify the Project in the Host.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates indexes for a Logstore.</p>
+     * <p>Creates an index for a specified Logstore.</p>
      * 
      * @param request CreateIndexRequest
      * @param headers map
@@ -1366,10 +1691,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</p>
+     * <p>The Host consists of a Project name and a Simple Log Service endpoint. You must specify the Project in the Host.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates indexes for a Logstore.</p>
+     * <p>Creates an index for a specified Logstore.</p>
      * 
      * @param request CreateIndexRequest
      * @return CreateIndexResponse
@@ -1381,18 +1706,84 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Creates a Kafka import task.</p>
+     * 
+     * @param request CreateKafkaIngestionRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateKafkaIngestionResponse
+     */
+    public CreateKafkaIngestionResponse createKafkaIngestionWithOptions(String project, CreateKafkaIngestionRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, String> hostMap = new java.util.HashMap<>();
+        hostMap.put("project", project);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.configuration)) {
+            body.put("configuration", request.configuration);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.description)) {
+            body.put("description", request.description);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.displayName)) {
+            body.put("displayName", request.displayName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.name)) {
+            body.put("name", request.name);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.schedule)) {
+            body.put("schedule", request.schedule);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("hostMap", hostMap),
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateKafkaIngestion"),
+            new TeaPair("version", "2020-12-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/kafkaingestions"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "any")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new CreateKafkaIngestionResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Creates a Kafka import task.</p>
+     * 
+     * @param request CreateKafkaIngestionRequest
+     * @return CreateKafkaIngestionResponse
+     */
+    public CreateKafkaIngestionResponse createKafkaIngestion(String project, CreateKafkaIngestionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.createKafkaIngestionWithOptions(project, request, headers, runtime);
+    }
+
+    /**
      * <b>description</b> :
-     * <h3>Usage notes</h3>
+     * <h3>Operation description</h3>
      * <ul>
-     * <li>The Host header of the request consists of a project name and a Log Service endpoint. You must specify the project in this header.</li>
-     * <li>You must create and obtain an AccessKey. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey</a>.
-     * An Alibaba Cloud account\&quot;s AccessKey pair has full permissions for all API operations, which poses a security risk. For enhanced security, we strongly recommend using a RAM user to call API operations or perform routine O\&amp;M. You must grant the RAM user permissions to manage Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create and authorize a RAM user</a>.</li>
-     * <li>Ensure you have the name and region of the project where you want to create the Logstore. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a>.</li>
-     * <li>You can create a maximum of 200 Logstores in a project.</li>
-     * <li>Log Service automatically deletes logs after the specified data retention period expires.</li>
+     * <li>The host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the host. For more information about the format, see <a href="https://help.aliyun.com/document_detail/3181037.html">API request host description</a>.</li>
+     * <li>Create and obtain an AccessKey pair. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations. Using this AccessKey pair is highly risky. We recommend that you create and use a Resource Access Management (RAM) user to invoke API operations or perform routine O&amp;M. The RAM user must have permissions to perform operations on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant permissions</a>.</li>
+     * <li>Identify the name and region of the project to which the logs you query belong. For more information about how to query, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a>.</li>
+     * <li>You can create up to 200 Logstores in a project.</li>
+     * <li>Logs are deleted when the log retention period reaches the data retention period that you specify.</li>
      * </ul>
-     * <h3>Authorization</h3>
-     * <p>The following table lists the permission required to call this API. To grant this permission to a RAM user or RAM role, add the corresponding Action to a RAM policy statement.</p>
+     * <h3>Authorization resources</h3>
+     * <p>The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM policy statement to grant Resource Access Management (RAM) users or RAM roles the permissions to invoke this API operation.</p>
      * <table>
      * <thead>
      * <tr>
@@ -1402,7 +1793,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </thead>
      * <tbody><tr>
      * <td align="left"><code>log:CreateLogStore</code></td>
-     * <td align="left"><code>acs:log:{#regionId}:{#accountId}:project/{#project}/logstore/{#logstoreName}</code></td>
+     * <td align="left"><code>acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}</code></td>
      * </tr>
      * </tbody></table>
      * 
@@ -1504,17 +1895,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Usage notes</h3>
+     * <h3>Operation description</h3>
      * <ul>
-     * <li>The Host header of the request consists of a project name and a Log Service endpoint. You must specify the project in this header.</li>
-     * <li>You must create and obtain an AccessKey. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey</a>.
-     * An Alibaba Cloud account\&quot;s AccessKey pair has full permissions for all API operations, which poses a security risk. For enhanced security, we strongly recommend using a RAM user to call API operations or perform routine O\&amp;M. You must grant the RAM user permissions to manage Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create and authorize a RAM user</a>.</li>
-     * <li>Ensure you have the name and region of the project where you want to create the Logstore. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a>.</li>
-     * <li>You can create a maximum of 200 Logstores in a project.</li>
-     * <li>Log Service automatically deletes logs after the specified data retention period expires.</li>
+     * <li>The host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the host. For more information about the format, see <a href="https://help.aliyun.com/document_detail/3181037.html">API request host description</a>.</li>
+     * <li>Create and obtain an AccessKey pair. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations. Using this AccessKey pair is highly risky. We recommend that you create and use a Resource Access Management (RAM) user to invoke API operations or perform routine O&amp;M. The RAM user must have permissions to perform operations on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant permissions</a>.</li>
+     * <li>Identify the name and region of the project to which the logs you query belong. For more information about how to query, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a>.</li>
+     * <li>You can create up to 200 Logstores in a project.</li>
+     * <li>Logs are deleted when the log retention period reaches the data retention period that you specify.</li>
      * </ul>
-     * <h3>Authorization</h3>
-     * <p>The following table lists the permission required to call this API. To grant this permission to a RAM user or RAM role, add the corresponding Action to a RAM policy statement.</p>
+     * <h3>Authorization resources</h3>
+     * <p>The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM policy statement to grant Resource Access Management (RAM) users or RAM roles the permissions to invoke this API operation.</p>
      * <table>
      * <thead>
      * <tr>
@@ -1524,7 +1915,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </thead>
      * <tbody><tr>
      * <td align="left"><code>log:CreateLogStore</code></td>
-     * <td align="left"><code>acs:log:{#regionId}:{#accountId}:project/{#project}/logstore/{#logstoreName}</code></td>
+     * <td align="left"><code>acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}</code></td>
      * </tr>
      * </tbody></table>
      * 
@@ -1542,10 +1933,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</p>
+     * <p>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</p>
      * 
      * <b>summary</b> : 
-     * <p>Enables the service log feature for a project.</p>
+     * <p>Creates service logs for a project.</p>
      * 
      * @param request CreateLoggingRequest
      * @param headers map
@@ -1586,10 +1977,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</p>
+     * <p>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</p>
      * 
      * <b>summary</b> : 
-     * <p>Enables the service log feature for a project.</p>
+     * <p>Creates service logs for a project.</p>
      * 
      * @param request CreateLoggingRequest
      * @return CreateLoggingResponse
@@ -1680,8 +2071,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Usage notes</h3>
-     * <p>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</p>
+     * <h3>Operation description</h3>
+     * <p>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a machine group.</p>
@@ -1737,8 +2128,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Usage notes</h3>
-     * <p>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</p>
+     * <h3>Operation description</h3>
+     * <p>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a machine group.</p>
@@ -1829,10 +2220,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">Obtain an AccessKey pair</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must have permissions to manage the Operation logs service EPS resource. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a Resource Access Management (RAM) user and authorization</a>.</li>
+     * <li>The name and region of the project to which the logs you want to query belong are identified. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -1886,10 +2277,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">Obtain an AccessKey pair</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must have permissions to manage the Operation logs service EPS resource. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a Resource Access Management (RAM) user and authorization</a>.</li>
+     * <li>The name and region of the project to which the logs you want to query belong are identified. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -1906,19 +2297,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>A <a href="https://help.aliyun.com/document_detail/171723.html">Metricstore</a> is used to store <a href="https://help.aliyun.com/document_detail/174965.html">metrics</a>.</p>
+     * <p>A <a href="https://help.aliyun.com/document_detail/171723.html">Metricstore</a> is used to store <a href="https://help.aliyun.com/document_detail/174965.html">time series data</a>.</p>
      * <ul>
-     * <li>The Host in the request syntax consists of a project name and a Simple Log Service Endpoint. The project name must be specified in the Host.</li>
-     * <li>An AccessKey pair is required. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * An AccessKey pair for an Alibaba Cloud account has full permissions on all API operations. This poses a high security risk. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform operations and maintenance (O\&amp;M). If you use a RAM user, you must grant the RAM user the permissions to manage Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create and authorize a RAM user</a>.</li>
-     * <li>The name and region of the project are required. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
-     * <li>A project can contain a maximum of 200 Logstores or Metricstores.</li>
-     * <li>Metrics are deleted after the specified data retention period ends.</li>
+     * <li>The Host parameter in the request syntax consists of the project name and the Simple Log Service endpoint. Specify the project in the Host parameter.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     *  The AccessKey pair of an Alibaba Cloud account has permissions to call all API operations, which poses high risks. We strongly recommend that you create and use a RAM user to call API operations or perform routine O&amp;M. The RAM user must have permissions to manage Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant permissions to the RAM user</a>.</li>
+     * <li>You have identified the name and region of the project to which the logs you query belong. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
+     * <li>You can create up to 200 Logstores or Metricstores in a project.</li>
+     * <li>Time series data is deleted when its storage duration reaches the configured data retention period.</li>
      * <li>A Logstore and a Metricstore in the same project cannot have the same name.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a Metricstore to store metrics.</p>
+     * <p>Creates a Metricstore to store time series data.</p>
      * 
      * @param request CreateMetricStoreRequest
      * @param headers map
@@ -1936,6 +2327,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.autoSplit)) {
             body.put("autoSplit", request.autoSplit);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.encryptConf)) {
+            body.put("encryptConf", request.encryptConf);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.hotTtl)) {
@@ -1995,19 +2390,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>A <a href="https://help.aliyun.com/document_detail/171723.html">Metricstore</a> is used to store <a href="https://help.aliyun.com/document_detail/174965.html">metrics</a>.</p>
+     * <p>A <a href="https://help.aliyun.com/document_detail/171723.html">Metricstore</a> is used to store <a href="https://help.aliyun.com/document_detail/174965.html">time series data</a>.</p>
      * <ul>
-     * <li>The Host in the request syntax consists of a project name and a Simple Log Service Endpoint. The project name must be specified in the Host.</li>
-     * <li>An AccessKey pair is required. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * An AccessKey pair for an Alibaba Cloud account has full permissions on all API operations. This poses a high security risk. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform operations and maintenance (O\&amp;M). If you use a RAM user, you must grant the RAM user the permissions to manage Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create and authorize a RAM user</a>.</li>
-     * <li>The name and region of the project are required. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
-     * <li>A project can contain a maximum of 200 Logstores or Metricstores.</li>
-     * <li>Metrics are deleted after the specified data retention period ends.</li>
+     * <li>The Host parameter in the request syntax consists of the project name and the Simple Log Service endpoint. Specify the project in the Host parameter.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     *  The AccessKey pair of an Alibaba Cloud account has permissions to call all API operations, which poses high risks. We strongly recommend that you create and use a RAM user to call API operations or perform routine O&amp;M. The RAM user must have permissions to manage Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant permissions to the RAM user</a>.</li>
+     * <li>You have identified the name and region of the project to which the logs you query belong. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
+     * <li>You can create up to 200 Logstores or Metricstores in a project.</li>
+     * <li>Time series data is deleted when its storage duration reaches the configured data retention period.</li>
      * <li>A Logstore and a Metricstore in the same project cannot have the same name.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Creates a Metricstore to store metrics.</p>
+     * <p>Creates a Metricstore to store time series data.</p>
      * 
      * @param request CreateMetricStoreRequest
      * @return CreateMetricStoreResponse
@@ -2020,7 +2415,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Exports logs from a Logstore to an OSS bucket.</p>
+     * <p>Uses LogShipper to ship logs from a Logstore to an OSS bucket.</p>
      * 
      * @param request CreateOSSExportRequest
      * @param headers map
@@ -2069,7 +2464,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Exports logs from a Logstore to an OSS bucket.</p>
+     * <p>Uses LogShipper to ship logs from a Logstore to an OSS bucket.</p>
      * 
      * @param request CreateOSSExportRequest
      * @return CreateOSSExportResponse
@@ -2082,7 +2477,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an export job from OSS to HDFS in a specified project.</p>
+     * <p>Creates an OSS-HDFS data shipping job in a specified project.</p>
      * 
      * @param request CreateOSSHDFSExportRequest
      * @param headers map
@@ -2131,7 +2526,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an export job from OSS to HDFS in a specified project.</p>
+     * <p>Creates an OSS-HDFS data shipping job in a specified project.</p>
      * 
      * @param request CreateOSSHDFSExportRequest
      * @return CreateOSSHDFSExportResponse
@@ -2144,7 +2539,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an OSS import task in a specified project.</p>
+     * <p>Creates an OSS import job in a specified project.</p>
      * 
      * @param request CreateOSSIngestionRequest
      * @param headers map
@@ -2197,7 +2592,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an OSS import task in a specified project.</p>
+     * <p>Creates an OSS import job in a specified project.</p>
      * 
      * @param request CreateOSSIngestionRequest
      * @return CreateOSSIngestionResponse
@@ -2210,27 +2605,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Usage notes</h3>
      * <ul>
-     * <li>An AccessKey pair is required. For more information, see<a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations, which is high risk. We recommend that you create and use a RAM user to call API operations or perform routine O\&amp;M. The RAM user must have permissions to manage Simple Log Service resources. For more information, see<a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user</a>.</li>
-     * <li>A project name must be globally unique in an Alibaba Cloud region and cannot be changed after the project is created.</li>
-     * <li>For limits on the number of projects per Alibaba Cloud account, see<a href="https://help.aliyun.com/document_detail/86660.html">Basic resources</a>.</li>
+     * <li>The project name must be globally unique within an Alibaba Cloud region and cannot be modified after creation.</li>
+     * <li>For the maximum number of projects that can be added to each Alibaba Cloud account, refer to <a href="https://help.aliyun.com/document_detail/86660.html">Basic resources</a>.</li>
      * </ul>
-     * <h3>Authorization information</h3>
-     * <p>The following table describes the authorization information for this API operation. You can add this information to the Action element of a RAM policy statement to grant RAM users or RAM roles permissions to call this operation.</p>
-     * <table>
-     * <thead>
-     * <tr>
-     * <th align="left">Action</th>
-     * <th align="left">Resource in policy</th>
-     * </tr>
-     * </thead>
-     * <tbody><tr>
-     * <td align="left"><code>log:CreateProject</code></td>
-     * <td align="left"><code>acs:log:{#regionId}:{#accountId}:project/{#ProjectName}</code></td>
-     * </tr>
-     * </tbody></table>
      * 
      * <b>summary</b> : 
      * <p>Creates a project.</p>
@@ -2283,27 +2661,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Usage notes</h3>
      * <ul>
-     * <li>An AccessKey pair is required. For more information, see<a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations, which is high risk. We recommend that you create and use a RAM user to call API operations or perform routine O\&amp;M. The RAM user must have permissions to manage Simple Log Service resources. For more information, see<a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user</a>.</li>
-     * <li>A project name must be globally unique in an Alibaba Cloud region and cannot be changed after the project is created.</li>
-     * <li>For limits on the number of projects per Alibaba Cloud account, see<a href="https://help.aliyun.com/document_detail/86660.html">Basic resources</a>.</li>
+     * <li>The project name must be globally unique within an Alibaba Cloud region and cannot be modified after creation.</li>
+     * <li>For the maximum number of projects that can be added to each Alibaba Cloud account, refer to <a href="https://help.aliyun.com/document_detail/86660.html">Basic resources</a>.</li>
      * </ul>
-     * <h3>Authorization information</h3>
-     * <p>The following table describes the authorization information for this API operation. You can add this information to the Action element of a RAM policy statement to grant RAM users or RAM roles permissions to call this operation.</p>
-     * <table>
-     * <thead>
-     * <tr>
-     * <th align="left">Action</th>
-     * <th align="left">Resource in policy</th>
-     * </tr>
-     * </thead>
-     * <tbody><tr>
-     * <td align="left"><code>log:CreateProject</code></td>
-     * <td align="left"><code>acs:log:{#regionId}:{#accountId}:project/{#ProjectName}</code></td>
-     * </tr>
-     * </tbody></table>
      * 
      * <b>summary</b> : 
      * <p>Creates a project.</p>
@@ -2361,7 +2722,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an S3 file import task.</p>
+     * <p>Creates an S3 file import job.</p>
      * 
      * @param request CreateS3IngestionRequest
      * @param headers map
@@ -2414,7 +2775,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an S3 file import task.</p>
+     * <p>Creates an S3 file import job.</p>
      * 
      * @param request CreateS3IngestionRequest
      * @return CreateS3IngestionResponse
@@ -2541,7 +2902,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a scheduled query job in the specified project.</p>
+     * <p>Creates a scheduled SQL job in a specified project.</p>
      * 
      * @param request CreateScheduledSQLRequest
      * @param headers map
@@ -2594,7 +2955,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a scheduled query job in the specified project.</p>
+     * <p>Creates a scheduled SQL job in a specified project.</p>
      * 
      * @param request CreateScheduledSQLRequest
      * @return CreateScheduledSQLResponse
@@ -2603,6 +2964,60 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.createScheduledSQLWithOptions(project, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Creates a source UModel.</p>
+     * 
+     * @param request CreateSourceModelRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateSourceModelResponse
+     */
+    public CreateSourceModelResponse createSourceModelWithOptions(String project, CreateSourceModelRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, String> hostMap = new java.util.HashMap<>();
+        hostMap.put("project", project);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.language)) {
+            body.put("language", request.language);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.logstores)) {
+            body.put("logstores", request.logstores);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("hostMap", hostMap),
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateSourceModel"),
+            new TeaPair("version", "2020-12-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/source-models"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new CreateSourceModelResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Creates a source UModel.</p>
+     * 
+     * @param request CreateSourceModelRequest
+     * @return CreateSourceModelResponse
+     */
+    public CreateSourceModelResponse createSourceModel(String project, CreateSourceModelRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.createSourceModelWithOptions(project, request, headers, runtime);
     }
 
     /**
@@ -2724,8 +3139,69 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>A thread is a continuous conversation context for a DataAgent. After creating a thread, you obtain a thread ID. You can include this ID in CreateChat to ask follow-up questions within the same context. You can create multiple threads under a single DataAgent, and the contexts of different threads are independent of each other. During creation, you can use variables to specify the Simple Log Service project and workspace that the thread focuses on, and use attributes to attach custom tags to the thread.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Obtains a ticket. Simple Log Service allows you to share the query and analysis pages and dashboard pages with other users and embed the console pages into third-party systems. This way, other users can view your logs in password-free mode. The URLs of the shared pages are referred to as password-free URLs. You can call the CreateTicket operation to obtain a ticket and generate a password-free URL based on the ticket and the URL of the console page that you want to share.</p>
+     * <p>Creates a new thread under the specified DataAgent and returns the ID of the new thread.</p>
+     * 
+     * @param request CreateThreadRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateThreadResponse
+     */
+    public CreateThreadResponse createThreadWithOptions(String name, CreateThreadRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.attributes)) {
+            body.put("attributes", request.attributes);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.title)) {
+            body.put("title", request.title);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.variables)) {
+            body.put("variables", request.variables);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateThread"),
+            new TeaPair("version", "2020-12-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/dataagents/" + name + "/threads"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new CreateThreadResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>A thread is a continuous conversation context for a DataAgent. After creating a thread, you obtain a thread ID. You can include this ID in CreateChat to ask follow-up questions within the same context. You can create multiple threads under a single DataAgent, and the contexts of different threads are independent of each other. During creation, you can use variables to specify the Simple Log Service project and workspace that the thread focuses on, and use attributes to attach custom tags to the thread.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates a new thread under the specified DataAgent and returns the ID of the new thread.</p>
+     * 
+     * @param request CreateThreadRequest
+     * @return CreateThreadResponse
+     */
+    public CreateThreadResponse createThread(String name, CreateThreadRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.createThreadWithOptions(name, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Creates a ticket to generate a passwordless link for sharing the query and analysis page or dashboard of Simple Log Service with other users or embedding it into a third-party system.</p>
      * 
      * @param request CreateTicketRequest
      * @param headers map
@@ -2763,7 +3239,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains a ticket. Simple Log Service allows you to share the query and analysis pages and dashboard pages with other users and embed the console pages into third-party systems. This way, other users can view your logs in password-free mode. The URLs of the shared pages are referred to as password-free URLs. You can call the CreateTicket operation to obtain a ticket and generate a password-free URL based on the ticket and the URL of the console page that you want to share.</p>
+     * <p>Creates a ticket to generate a passwordless link for sharing the query and analysis page or dashboard of Simple Log Service with other users or embedding it into a third-party system.</p>
      * 
      * @param request CreateTicketRequest
      * @return CreateTicketResponse
@@ -2776,7 +3252,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a process configuration.</p>
+     * <p>Deletes a process-level configuration.</p>
      * 
      * @param tmpReq DeleteAgentInstanceConfigRequest
      * @param headers map
@@ -2816,7 +3292,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a process configuration.</p>
+     * <p>Deletes a process-level configuration.</p>
      * 
      * @param request DeleteAgentInstanceConfigRequest
      * @return DeleteAgentInstanceConfigResponse
@@ -2869,10 +3345,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The endpoint for this operation is available only in the China (Shanghai) and Singapore regions.</p>
+     * <p>The endpoint for this API operation can only be China (Shanghai) or Singapore.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes data from a dataset.</p>
+     * <p>Deletes data in centralized data storage.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -2898,10 +3374,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The endpoint for this operation is available only in the China (Shanghai) and Singapore regions.</p>
+     * <p>The endpoint for this API operation can only be China (Shanghai) or Singapore.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes data from a dataset.</p>
+     * <p>Deletes data in centralized data storage.</p>
      * @return DeleteAnnotationDataResponse
      */
     public DeleteAnnotationDataResponse deleteAnnotationData(String datasetId, String annotationdataId) throws Exception {
@@ -2912,7 +3388,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The endpoint for this API is available only in the China (Shanghai) and Singapore regions.</p>
+     * <p>The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes a dataset. You can delete a dataset only if it contains no data structures.</p>
@@ -2941,7 +3417,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The endpoint for this API is available only in the China (Shanghai) and Singapore regions.</p>
+     * <p>The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.</p>
      * 
      * <b>summary</b> : 
      * <p>Deletes a dataset. You can delete a dataset only if it contains no data structures.</p>
@@ -2955,10 +3431,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The endpoint for this operation is available only in the China (Shanghai) and Singapore regions.</p>
+     * <p>The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a custom annotation label.</p>
+     * <p>Deletes a tag. Only non-built-in tags can be deleted.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -2984,10 +3460,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The endpoint for this operation is available only in the China (Shanghai) and Singapore regions.</p>
+     * <p>The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a custom annotation label.</p>
+     * <p>Deletes a tag. Only non-built-in tags can be deleted.</p>
      * @return DeleteAnnotationLabelResponse
      */
     public DeleteAnnotationLabelResponse deleteAnnotationLabel(String labelId) throws Exception {
@@ -3000,13 +3476,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This API operation deletes an ApiKey with the specified name from a project.</li>
-     * <li>After deletion, the ApiKey becomes invalid immediately and can no longer be used to write data.</li>
-     * <li>This operation is idempotent. A <code>204 No Content</code> response is returned even if the ApiKey does not exist.</li>
+     * <li>This operation deletes an API key with a specified name from a project.</li>
+     * <li>After deletion, the API key immediately becomes invalid and can no longer be used to write data.</li>
+     * <li>Make the operation idempotent: return <code>204 No Content</code> even if the API key does not exist.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a specified ApiKey resource.</p>
+     * <p>Deletes a specified API key resource.</p>
      * 
      * @param request DeleteApiKeyRequest
      * @param headers map
@@ -3039,13 +3515,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This API operation deletes an ApiKey with the specified name from a project.</li>
-     * <li>After deletion, the ApiKey becomes invalid immediately and can no longer be used to write data.</li>
-     * <li>This operation is idempotent. A <code>204 No Content</code> response is returned even if the ApiKey does not exist.</li>
+     * <li>This operation deletes an API key with a specified name from a project.</li>
+     * <li>After deletion, the API key immediately becomes invalid and can no longer be used to write data.</li>
+     * <li>Make the operation idempotent: return <code>204 No Content</code> even if the API key does not exist.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a specified ApiKey resource.</p>
+     * <p>Deletes a specified API key resource.</p>
      * 
      * @param request DeleteApiKeyRequest
      * @return DeleteApiKeyResponse
@@ -3058,7 +3534,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Create a file import task from Azure Blob</p>
+     * <p>Deletes an Azure Blob import task.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -3087,7 +3563,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Create a file import task from Azure Blob</p>
+     * <p>Deletes an Azure Blob import task.</p>
      * @return DeleteAzureBlobIngestionResponse
      */
     public DeleteAzureBlobIngestionResponse deleteAzureBlobIngestion(String project, String azureBlobIngestionName) throws Exception {
@@ -3098,10 +3574,72 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API can be called only from endpoints in the China (Shanghai), Singapore, and China (Heyuan) Automotive Compliance Cloud (cn-heyuan-acdr-1) regions.</p>
+     * <ul>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>This operation is part of the upgraded custom domain name feature and is being gradually brought online in grayscale across regions. Check the console for the actual availability.</li>
+     * <li>After the deletion succeeds, the system will purge the attach relationship between the custom domain name and the target project, along with the hosted HTTPS certificate. The global ownership undergoes automatic release, allowing other projects to re-authenticate and attach the domain name.</li>
+     * <li>The deletion operation will only purge the attach relationship and certificate configurations on the Simple Log Service side. It does not automatically delete the CNAME or TXT parse records that you added at your DNS parse provider. To clean up these records, manually delete them in the corresponding DNS console.</li>
+     * <li>To disable HTTPS certificate hosting for a custom domain name while retaining the domain name attach relationship, invoke the PutCname operation and change the Settings of <code>certificateConfiguration.deleteCertificate</code> to <code>true</code>. You do not need to invoke this operation.</li>
+     * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a log collection rule for an Alibaba Cloud product.</p>
+     * <p>Deletes the custom domain name associated with a project.</p>
+     * 
+     * @param request DeleteCnameRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteCnameResponse
+     */
+    public DeleteCnameResponse deleteCnameWithOptions(String project, String domain, DeleteCnameRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, String> hostMap = new java.util.HashMap<>();
+        hostMap.put("project", project);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("hostMap", hostMap),
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteCname"),
+            new TeaPair("version", "2020-12-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/cname/" + domain + ""),
+            new TeaPair("method", "DELETE"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "none")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new DeleteCnameResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>This operation is part of the upgraded custom domain name feature and is being gradually brought online in grayscale across regions. Check the console for the actual availability.</li>
+     * <li>After the deletion succeeds, the system will purge the attach relationship between the custom domain name and the target project, along with the hosted HTTPS certificate. The global ownership undergoes automatic release, allowing other projects to re-authenticate and attach the domain name.</li>
+     * <li>The deletion operation will only purge the attach relationship and certificate configurations on the Simple Log Service side. It does not automatically delete the CNAME or TXT parse records that you added at your DNS parse provider. To clean up these records, manually delete them in the corresponding DNS console.</li>
+     * <li>To disable HTTPS certificate hosting for a custom domain name while retaining the domain name attach relationship, invoke the PutCname operation and change the Settings of <code>certificateConfiguration.deleteCertificate</code> to <code>true</code>. You do not need to invoke this operation.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes the custom domain name associated with a project.</p>
+     * 
+     * @param request DeleteCnameRequest
+     * @return DeleteCnameResponse
+     */
+    public DeleteCnameResponse deleteCname(String project, String domain, DeleteCnameRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.deleteCnameWithOptions(project, domain, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>This operation is available only at the following endpoints: China (Shanghai), Singapore, and cn-heyuan-acdr-1 (Heyuan Chinese Automotive Compliance Cloud).</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes a collection rule for cloud service log collection.</p>
      * 
      * @param request DeleteCollectionPolicyRequest
      * @param headers map
@@ -3139,10 +3677,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API can be called only from endpoints in the China (Shanghai), Singapore, and China (Heyuan) Automotive Compliance Cloud (cn-heyuan-acdr-1) regions.</p>
+     * <p>This operation is available only at the following endpoints: China (Shanghai), Singapore, and cn-heyuan-acdr-1 (Heyuan Chinese Automotive Compliance Cloud).</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a log collection rule for an Alibaba Cloud product.</p>
+     * <p>Deletes a collection rule for cloud service log collection.</p>
      * 
      * @param request DeleteCollectionPolicyRequest
      * @return DeleteCollectionPolicyResponse
@@ -3344,6 +3882,88 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Deletes a semantic model.</p>
+     * 
+     * @param request DeleteContextModelRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteContextModelResponse
+     */
+    public DeleteContextModelResponse deleteContextModelWithOptions(String name, DeleteContextModelRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteContextModel"),
+            new TeaPair("version", "2020-12-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/context-models/" + name + ""),
+            new TeaPair("method", "DELETE"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new DeleteContextModelResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Deletes a semantic model.</p>
+     * 
+     * @param request DeleteContextModelRequest
+     * @return DeleteContextModelResponse
+     */
+    public DeleteContextModelResponse deleteContextModel(String name, DeleteContextModelRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.deleteContextModelWithOptions(name, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Deletes a single element.</p>
+     * 
+     * @param request DeleteContextModelElementRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteContextModelElementResponse
+     */
+    public DeleteContextModelElementResponse deleteContextModelElementWithOptions(String name, String domain, String kind, String elementName, DeleteContextModelElementRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteContextModelElement"),
+            new TeaPair("version", "2020-12-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/context-models/" + name + "/elements/" + domain + "/" + kind + "/" + elementName + ""),
+            new TeaPair("method", "DELETE"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new DeleteContextModelElementResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Deletes a single element.</p>
+     * 
+     * @param request DeleteContextModelElementRequest
+     * @return DeleteContextModelElementResponse
+     */
+    public DeleteContextModelElementResponse deleteContextModelElement(String name, String domain, String kind, String elementName, DeleteContextModelElementRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.deleteContextModelElementWithOptions(name, domain, kind, elementName, request, headers, runtime);
+    }
+
+    /**
      * <b>description</b> :
      * <h3><a href="#"></a>Usage notes</h3>
      * <ul>
@@ -3399,6 +4019,67 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.deleteDashboardWithOptions(project, dashboardName, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <h2>Deletion is irreversible</h2>
+     * <ul>
+     * <li>After deletion, the configurations of the DataAgent, such as the display name, description, system prompt, assumed RAM role, and associated context model, cannot be recovered. If you need the same configurations later, call GetDataAgent to record the current configurations before deletion.</li>
+     * </ul>
+     * <h2>When the DataAgent does not exist</h2>
+     * <ul>
+     * <li>If the name in the path does not exist under the current account, the request fails and returns a resource not found error.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes a specified DataAgent. After the DataAgent is deleted, its name is released and can be reused to create a new DataAgent.</p>
+     * 
+     * @param request DeleteDataAgentRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteDataAgentResponse
+     */
+    public DeleteDataAgentResponse deleteDataAgentWithOptions(String name, DeleteDataAgentRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteDataAgent"),
+            new TeaPair("version", "2020-12-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/dataagents/" + name + ""),
+            new TeaPair("method", "DELETE"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new DeleteDataAgentResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <h2>Deletion is irreversible</h2>
+     * <ul>
+     * <li>After deletion, the configurations of the DataAgent, such as the display name, description, system prompt, assumed RAM role, and associated context model, cannot be recovered. If you need the same configurations later, call GetDataAgent to record the current configurations before deletion.</li>
+     * </ul>
+     * <h2>When the DataAgent does not exist</h2>
+     * <ul>
+     * <li>If the name in the path does not exist under the current account, the request fails and returns a resource not found error.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes a specified DataAgent. After the DataAgent is deleted, its name is released and can be reused to create a new DataAgent.</p>
+     * 
+     * @param request DeleteDataAgentRequest
+     * @return DeleteDataAgentResponse
+     */
+    public DeleteDataAgentResponse deleteDataAgent(String name, DeleteDataAgentRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.deleteDataAgentWithOptions(name, request, headers, runtime);
     }
 
     /**
@@ -3529,7 +4210,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes an ES/OpenSearch ingestion task.</p>
+     * <p>Deletes an Elasticsearch or OpenSearch import task.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -3558,7 +4239,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes an ES/OpenSearch ingestion task.</p>
+     * <p>Deletes an Elasticsearch or OpenSearch import task.</p>
      * @return DeleteElasticsearchIngestionResponse
      */
     public DeleteElasticsearchIngestionResponse deleteElasticsearchIngestion(String project, String esIngestionName) throws Exception {
@@ -3656,12 +4337,55 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Deletes a Kafka import task.</p>
+     * 
+     * @param request DeleteKafkaIngestionRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteKafkaIngestionResponse
+     */
+    public DeleteKafkaIngestionResponse deleteKafkaIngestionWithOptions(String project, String kafkaIngestionName, DeleteKafkaIngestionRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, String> hostMap = new java.util.HashMap<>();
+        hostMap.put("project", project);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("hostMap", hostMap),
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteKafkaIngestion"),
+            new TeaPair("version", "2020-12-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/kafkaingestions/" + kafkaIngestionName + ""),
+            new TeaPair("method", "DELETE"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "any")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new DeleteKafkaIngestionResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Deletes a Kafka import task.</p>
+     * 
+     * @param request DeleteKafkaIngestionRequest
+     * @return DeleteKafkaIngestionResponse
+     */
+    public DeleteKafkaIngestionResponse deleteKafkaIngestion(String project, String kafkaIngestionName, DeleteKafkaIngestionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.deleteKafkaIngestionWithOptions(project, kafkaIngestionName, request, headers, runtime);
+    }
+
+    /**
      * <b>description</b> :
-     * <h3>Usage notes</h3>
-     * <p>Host consists of a project name and a Log Service endpoint. You must specify a project in Host.</p>
+     * <p>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a Logstore, including all shards and indexes in the Logstore.</p>
+     * <p>Deletes a specified Logstore, including all shard data and indexes.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -3690,11 +4414,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Usage notes</h3>
-     * <p>Host consists of a project name and a Log Service endpoint. You must specify a project in Host.</p>
+     * <p>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a Logstore, including all shards and indexes in the Logstore.</p>
+     * <p>Deletes a specified Logstore, including all shard data and indexes.</p>
      * @return DeleteLogStoreResponse
      */
     public DeleteLogStoreResponse deleteLogStore(String project, String logstore) throws Exception {
@@ -3865,11 +4588,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Usage notes</h3>
-     * <p>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</p>
+     * <p>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a machine group. If the Logtail configurations for log collection are applied to a machine group, the configurations are disassociated from the machine group after the machine group is deleted.</p>
+     * <p>Deletes a machine group. If a Logtail collection configuration is applied to the machine group, the corresponding Logtail configuration is disassociated after the machine group is deleted.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -3898,11 +4620,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Usage notes</h3>
-     * <p>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</p>
+     * <p>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</p>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a machine group. If the Logtail configurations for log collection are applied to a machine group, the configurations are disassociated from the machine group after the machine group is deleted.</p>
+     * <p>Deletes a machine group. If a Logtail collection configuration is applied to the machine group, the corresponding Logtail configuration is disassociated after the machine group is deleted.</p>
      * @return DeleteMachineGroupResponse
      */
     public DeleteMachineGroupResponse deleteMachineGroup(String project, String machineGroup) throws Exception {
@@ -3954,10 +4675,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a></li>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>You have created and obtained an AccessKey pair. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions on all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must have authorization to manage Operation logs and EPS resources of Simple Log Service. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a Resource Access Management (RAM) user and grant authorization</a>.</li>
+     * <li>You have identified the name and region of the project to which the logs you want to query belong. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -3991,10 +4712,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a></li>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>You have created and obtained an AccessKey pair. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions on all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must have authorization to manage Operation logs and EPS resources of Simple Log Service. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a Resource Access Management (RAM) user and grant authorization</a>.</li>
+     * <li>You have identified the name and region of the project to which the logs you want to query belong. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -4113,7 +4834,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes an OSS-HDFS data shipping job.</p>
+     * <p>Deletes a specified OSS-HDFS data shipping job.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -4142,7 +4863,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes an OSS-HDFS data shipping job.</p>
+     * <p>Deletes a specified OSS-HDFS data shipping job.</p>
      * @return DeleteOSSHDFSExportResponse
      */
     public DeleteOSSHDFSExportResponse deleteOSSHDFSExport(String project, String ossExportName) throws Exception {
@@ -4153,7 +4874,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes an OSS import task.</p>
+     * <p>Deletes an OSS import job.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -4182,7 +4903,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes an OSS import task.</p>
+     * <p>Deletes an OSS import job.</p>
      * @return DeleteOSSIngestionResponse
      */
     public DeleteOSSIngestionResponse deleteOSSIngestion(String project, String ossIngestionName) throws Exception {
@@ -4193,27 +4914,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Description</h3>
+     * <h3>Operation description</h3>
      * <ul>
-     * <li>The Host parameter consists of a project name and a Simple Log Service Endpoint. You must specify the project name in the Host parameter.</li>
-     * <li>You must create and obtain an AccessKey pair. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * An AccessKey pair for an Alibaba Cloud account has permissions on all API operations, which poses a high security threat. We recommend that you use a RAM user to call API operations or perform O\&amp;M. The RAM user must have the permissions to operate on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create and authorize a RAM user</a>.</li>
-     * <li>When you delete a project, all its log data and configurations are released and cannot be recovered. To prevent data loss, confirm the action before you delete the project.</li>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project name in the host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.</li>
+     * <li>After a project is deleted, all log data and configuration information managed by the project are released and cannot be recovered. Proceed with caution before deleting a project to avoid data loss.</li>
      * </ul>
-     * <h3>Authorization</h3>
-     * <p>The following table lists the authorization information for this API operation. To grant a RAM user or RAM role the permissions to call this API operation, add this information to the Action element of a RAM access policy statement.</p>
-     * <table>
-     * <thead>
-     * <tr>
-     * <th align="left">Action</th>
-     * <th align="left">Resource description in an authorization policy</th>
-     * </tr>
-     * </thead>
-     * <tbody><tr>
-     * <td align="left"><code>log:DeleteProject</code></td>
-     * <td align="left"><code>acs:log:{#regionId}:{#accountId}:project/{#ProjectName}</code></td>
-     * </tr>
-     * </tbody></table>
      * 
      * <b>summary</b> : 
      * <p>Deletes a specified project.</p>
@@ -4230,6 +4936,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.forceDelete)) {
             query.put("forceDelete", request.forceDelete);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.moveToRecycleBin)) {
+            query.put("moveToRecycleBin", request.moveToRecycleBin);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
@@ -4253,27 +4963,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Description</h3>
+     * <h3>Operation description</h3>
      * <ul>
-     * <li>The Host parameter consists of a project name and a Simple Log Service Endpoint. You must specify the project name in the Host parameter.</li>
-     * <li>You must create and obtain an AccessKey pair. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * An AccessKey pair for an Alibaba Cloud account has permissions on all API operations, which poses a high security threat. We recommend that you use a RAM user to call API operations or perform O\&amp;M. The RAM user must have the permissions to operate on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create and authorize a RAM user</a>.</li>
-     * <li>When you delete a project, all its log data and configurations are released and cannot be recovered. To prevent data loss, confirm the action before you delete the project.</li>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project name in the host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.</li>
+     * <li>After a project is deleted, all log data and configuration information managed by the project are released and cannot be recovered. Proceed with caution before deleting a project to avoid data loss.</li>
      * </ul>
-     * <h3>Authorization</h3>
-     * <p>The following table lists the authorization information for this API operation. To grant a RAM user or RAM role the permissions to call this API operation, add this information to the Action element of a RAM access policy statement.</p>
-     * <table>
-     * <thead>
-     * <tr>
-     * <th align="left">Action</th>
-     * <th align="left">Resource description in an authorization policy</th>
-     * </tr>
-     * </thead>
-     * <tbody><tr>
-     * <td align="left"><code>log:DeleteProject</code></td>
-     * <td align="left"><code>acs:log:{#regionId}:{#accountId}:project/{#ProjectName}</code></td>
-     * </tr>
-     * </tbody></table>
      * 
      * <b>summary</b> : 
      * <p>Deletes a specified project.</p>
@@ -4289,16 +4984,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a>Usage notes</h3>
+     * <h3>Operation description</h3>
      * <ul>
-     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a></li>
+     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host. For more information about the format, see <a href="https://help.aliyun.com/document_detail/3181037.html">API request Host description</a>.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must have access permissions for the Simple Log Service EPS resource and Operation logs. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a Resource Access Management (RAM) user and grant authorization</a>.</li>
+     * <li>The name and region of the project to which the logs you want to query belong are identified. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a project policy.</p>
+     * <p>Deletes the authorization policy of a project.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -4327,16 +5022,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a>Usage notes</h3>
+     * <h3>Operation description</h3>
      * <ul>
-     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a></li>
+     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host. For more information about the format, see <a href="https://help.aliyun.com/document_detail/3181037.html">API request Host description</a>.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must have access permissions for the Simple Log Service EPS resource and Operation logs. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a Resource Access Management (RAM) user and grant authorization</a>.</li>
+     * <li>The name and region of the project to which the logs you want to query belong are identified. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Deletes a project policy.</p>
+     * <p>Deletes the authorization policy of a project.</p>
      * @return DeleteProjectPolicyResponse
      */
     public DeleteProjectPolicyResponse deleteProjectPolicy(String project) throws Exception {
@@ -4394,7 +5089,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes an S3 ingestion task.</p>
+     * <p>Deletes an S3 import task.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -4423,7 +5118,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes an S3 ingestion task.</p>
+     * <p>Deletes an S3 import task.</p>
      * @return DeleteS3IngestionResponse
      */
     public DeleteS3IngestionResponse deleteS3Ingestion(String project, String s3IngestionName) throws Exception {
@@ -4522,7 +5217,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a Scheduled SQL job.</p>
+     * <p>Deletes a specified scheduled query.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -4551,13 +5246,101 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a Scheduled SQL job.</p>
+     * <p>Deletes a specified scheduled query.</p>
      * @return DeleteScheduledSQLResponse
      */
     public DeleteScheduledSQLResponse deleteScheduledSQL(String project, String scheduledSQLName) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.deleteScheduledSQLWithOptions(project, scheduledSQLName, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Deletes a Source UModel.</p>
+     * 
+     * @param request DeleteSourceModelRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteSourceModelResponse
+     */
+    public DeleteSourceModelResponse deleteSourceModelWithOptions(String project, DeleteSourceModelRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, String> hostMap = new java.util.HashMap<>();
+        hostMap.put("project", project);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("hostMap", hostMap),
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteSourceModel"),
+            new TeaPair("version", "2020-12-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/source-models"),
+            new TeaPair("method", "DELETE"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new DeleteSourceModelResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Deletes a Source UModel.</p>
+     * 
+     * @param request DeleteSourceModelRequest
+     * @return DeleteSourceModelResponse
+     */
+    public DeleteSourceModelResponse deleteSourceModel(String project, DeleteSourceModelRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.deleteSourceModelWithOptions(project, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Deletes a single Source UModel element.</p>
+     * 
+     * @param request DeleteSourceModelElementRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteSourceModelElementResponse
+     */
+    public DeleteSourceModelElementResponse deleteSourceModelElementWithOptions(String project, String domain, String kind, String name, DeleteSourceModelElementRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, String> hostMap = new java.util.HashMap<>();
+        hostMap.put("project", project);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("hostMap", hostMap),
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteSourceModelElement"),
+            new TeaPair("version", "2020-12-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/source-models/elements/" + domain + "/" + kind + "/" + name + ""),
+            new TeaPair("method", "DELETE"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new DeleteSourceModelElementResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Deletes a single Source UModel element.</p>
+     * 
+     * @param request DeleteSourceModelElementRequest
+     * @return DeleteSourceModelElementResponse
+     */
+    public DeleteSourceModelElementResponse deleteSourceModelElement(String project, String domain, String kind, String name, DeleteSourceModelElementRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.deleteSourceModelElementWithOptions(project, domain, kind, name, request, headers, runtime);
     }
 
     /**
@@ -4598,6 +5381,53 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.deleteStoreViewWithOptions(project, name, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>After a session is deleted, it can no longer be queried by using GetThread or GetThreadData, and it cannot be recovered. Proceed with caution. Repeatedly calling this operation on the same session does not result in an error.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes a session under the specified DataAgent.</p>
+     * 
+     * @param request DeleteThreadRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteThreadResponse
+     */
+    public DeleteThreadResponse deleteThreadWithOptions(String name, String threadId, DeleteThreadRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteThread"),
+            new TeaPair("version", "2020-12-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/dataagents/" + name + "/threads/" + threadId + ""),
+            new TeaPair("method", "DELETE"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new DeleteThreadResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>After a session is deleted, it can no longer be queried by using GetThread or GetThreadData, and it cannot be recovered. Proceed with caution. Repeatedly calling this operation on the same session does not result in an error.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Deletes a session under the specified DataAgent.</p>
+     * 
+     * @param request DeleteThreadRequest
+     * @return DeleteThreadResponse
+     */
+    public DeleteThreadResponse deleteThread(String name, String threadId, DeleteThreadRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.deleteThreadWithOptions(name, threadId, request, headers, runtime);
     }
 
     /**
@@ -4689,7 +5519,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Disables a specified API key so that it can no longer be used to write data.</p>
+     * <p>Disables a specified API key to prevent it from being used to write data.</p>
      * 
      * @param request DisableApiKeyRequest
      * @param headers map
@@ -4720,7 +5550,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Disables a specified API key so that it can no longer be used to write data.</p>
+     * <p>Disables a specified API key to prevent it from being used to write data.</p>
      * 
      * @param request DisableApiKeyRequest
      * @return DisableApiKeyResponse
@@ -4733,7 +5563,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Disables the Scheduled SQL feature.</p>
+     * <p>Disables a specified scheduled query.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -4762,7 +5592,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Disables the Scheduled SQL feature.</p>
+     * <p>Disables a specified scheduled query.</p>
      * @return DisableScheduledSQLResponse
      */
     public DisableScheduledSQLResponse disableScheduledSQL(String project, String scheduledSQLName) throws Exception {
@@ -4813,14 +5643,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>This operation starts a specified API key by changing its status from disabled to enabled.</li>
-     * <li>After the API key is started, it can continue to be used for writing data.</li>
+     * <li>This operation restores a specified API key from the disabled state to the enabled state.</li>
+     * <li>After the API key is enabled, it can continue to be used to write data.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Starts a specified API key so that it can continue to be used for writing data.</p>
+     * <p>Enables a specified API key so that it can continue to be used to write data.</p>
      * 
      * @param request EnableApiKeyRequest
      * @param headers map
@@ -4851,14 +5681,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>This operation starts a specified API key by changing its status from disabled to enabled.</li>
-     * <li>After the API key is started, it can continue to be used for writing data.</li>
+     * <li>This operation restores a specified API key from the disabled state to the enabled state.</li>
+     * <li>After the API key is enabled, it can continue to be used to write data.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Starts a specified API key so that it can continue to be used for writing data.</p>
+     * <p>Enables a specified API key so that it can continue to be used to write data.</p>
      * 
      * @param request EnableApiKeyRequest
      * @return EnableApiKeyResponse
@@ -4871,7 +5701,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Enables the Scheduled SQL feature.</p>
+     * <p>Starts the specified scheduled query.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -4900,7 +5730,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Enables the Scheduled SQL feature.</p>
+     * <p>Starts the specified scheduled query.</p>
      * @return EnableScheduledSQLResponse
      */
     public EnableScheduledSQLResponse enableScheduledSQL(String project, String scheduledSQLName) throws Exception {
@@ -4911,7 +5741,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a process-level configuration.</p>
+     * <p>Retrieves process-level configurations.</p>
      * 
      * @param tmpReq GetAgentInstanceConfigRequest
      * @param headers map
@@ -4951,7 +5781,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a process-level configuration.</p>
+     * <p>Retrieves process-level configurations.</p>
      * 
      * @param request GetAgentInstanceConfigRequest
      * @return GetAgentInstanceConfigResponse
@@ -4964,7 +5794,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about an alert rule.</p>
+     * <p>Retrieves a specified alert rule.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -4993,7 +5823,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the information about an alert rule.</p>
+     * <p>Retrieves a specified alert rule.</p>
      * @return GetAlertResponse
      */
     public GetAlertResponse getAlert(String project, String alertName) throws Exception {
@@ -5004,10 +5834,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is available only in the China (Shanghai) and Singapore regions.</p>
+     * <p>The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves a data struct from a dataset by its unique identity.</p>
+     * <p>Retrieves the data structure in the centralized data storage by using the unique identity of the data.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -5033,10 +5863,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is available only in the China (Shanghai) and Singapore regions.</p>
+     * <p>The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves a data struct from a dataset by its unique identity.</p>
+     * <p>Retrieves the data structure in the centralized data storage by using the unique identity of the data.</p>
      * @return GetAnnotationDataResponse
      */
     public GetAnnotationDataResponse getAnnotationData(String datasetId, String annotationdataId) throws Exception {
@@ -5047,10 +5877,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The endpoint for this API is available only in the China (Shanghai) and Singapore regions.</p>
+     * <p>The endpoint for this API operation can only be China (Shanghai) or Singapore.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves information about a dataset.</p>
+     * <p>Retrieves dataset information.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -5076,10 +5906,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The endpoint for this API is available only in the China (Shanghai) and Singapore regions.</p>
+     * <p>The endpoint for this API operation can only be China (Shanghai) or Singapore.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves information about a dataset.</p>
+     * <p>Retrieves dataset information.</p>
      * @return GetAnnotationDataSetResponse
      */
     public GetAnnotationDataSetResponse getAnnotationDataSet(String datasetId) throws Exception {
@@ -5090,10 +5920,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The endpoint for this operation is available only in the China (Shanghai) and Singapore regions.</p>
+     * <p>The endpoint for this API operation must be China East 2 (Shanghai) or Singapore.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves a label table by its ID.</p>
+     * <p>Retrieves a label table by label ID.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -5119,10 +5949,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The endpoint for this operation is available only in the China (Shanghai) and Singapore regions.</p>
+     * <p>The endpoint for this API operation must be China East 2 (Shanghai) or Singapore.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves a label table by its ID.</p>
+     * <p>Retrieves a label table by label ID.</p>
      * @return GetAnnotationLabelResponse
      */
     public GetAnnotationLabelResponse getAnnotationLabel(String labelId) throws Exception {
@@ -5135,13 +5965,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This operation retrieves the details of a specified API key by <code>apiKeyName</code>.</li>
-     * <li>The response includes the name, key, status, description, list of stores that allow writes, creation time, and update time of the API key.</li>
-     * <li><code>log:GetApiKey</code> is considered a sensitive permission. Exercise caution when calling this operation.</li>
+     * <li>This API retrieves the details of a specified API key by using <code>apiKeyName</code>.</li>
+     * <li>The returned information includes the name, key, status, description, list of allowed logstores, creation time, and update time of the API key.</li>
+     * <li><code>log:GetApiKey</code> is considered a sensitive permission. Exercise caution when calling this API.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the details of a specified API key by API key name.</p>
+     * <p>Retrieves the details of a specified API key by its name.</p>
      * 
      * @param request GetApiKeyRequest
      * @param headers map
@@ -5174,13 +6004,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This operation retrieves the details of a specified API key by <code>apiKeyName</code>.</li>
-     * <li>The response includes the name, key, status, description, list of stores that allow writes, creation time, and update time of the API key.</li>
-     * <li><code>log:GetApiKey</code> is considered a sensitive permission. Exercise caution when calling this operation.</li>
+     * <li>This API retrieves the details of a specified API key by using <code>apiKeyName</code>.</li>
+     * <li>The returned information includes the name, key, status, description, list of allowed logstores, creation time, and update time of the API key.</li>
+     * <li><code>log:GetApiKey</code> is considered a sensitive permission. Exercise caution when calling this API.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the details of a specified API key by API key name.</p>
+     * <p>Retrieves the details of a specified API key by its name.</p>
      * 
      * @param request GetApiKeyRequest
      * @return GetApiKeyResponse
@@ -5345,7 +6175,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Gets the details of an Azure Blob ingestion.</p>
+     * <p>Retrieves an Azure Blob import task.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -5374,7 +6204,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Gets the details of an Azure Blob ingestion.</p>
+     * <p>Retrieves an Azure Blob import task.</p>
      * @return GetAzureBlobIngestionResponse
      */
     public GetAzureBlobIngestionResponse getAzureBlobIngestion(String project, String azureBlobIngestionName) throws Exception {
@@ -5441,10 +6271,76 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The endpoint for this operation is available only in the China (Shanghai), Singapore, and China (Heyuan) Automotive Compliance Cloud (cn-heyuan-acdr-1) regions.</p>
+     * <ul>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>This operation is part of the upgraded custom domain name feature and is being gradually rolled out across regions. Refer to the console for actual availability.</li>
+     * <li>This operation only queries authentication tokens that were generated by calling CreateCnameToken and are still valid. It does not automatically create new tokens.</li>
+     * <li>If no token has been created for the domain name, the token has exceeded the 72-hour validity period, or the token was consumed after being successfully bound, calling this operation returns a <code>404 CnameTokenNotFound</code> error.</li>
+     * </ul>
      * 
      * <b>summary</b> : 
-     * <p>You can call the GetCollectionPolicy operation to retrieve the details of a specific rule.</p>
+     * <p>Queries the ownership verification token for a custom domain name in a project.</p>
+     * 
+     * @param request GetCnameTokenRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetCnameTokenResponse
+     */
+    public GetCnameTokenResponse getCnameTokenWithOptions(String project, GetCnameTokenRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, String> hostMap = new java.util.HashMap<>();
+        hostMap.put("project", project);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.cname)) {
+            query.put("cname", request.cname);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("hostMap", hostMap),
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetCnameToken"),
+            new TeaPair("version", "2020-12-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/cname-tokens"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new GetCnameTokenResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>This operation is part of the upgraded custom domain name feature and is being gradually rolled out across regions. Refer to the console for actual availability.</li>
+     * <li>This operation only queries authentication tokens that were generated by calling CreateCnameToken and are still valid. It does not automatically create new tokens.</li>
+     * <li>If no token has been created for the domain name, the token has exceeded the 72-hour validity period, or the token was consumed after being successfully bound, calling this operation returns a <code>404 CnameTokenNotFound</code> error.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the ownership verification token for a custom domain name in a project.</p>
+     * 
+     * @param request GetCnameTokenRequest
+     * @return GetCnameTokenResponse
+     */
+    public GetCnameTokenResponse getCnameToken(String project, GetCnameTokenRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getCnameTokenWithOptions(project, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>This operation is available only at the following endpoints: China (Shanghai), Singapore, and cn-heyuan-acdr-1 (Heyuan Chinese Automotive Compliance Cloud).</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves the specified collection policy.</p>
      * 
      * @param request GetCollectionPolicyRequest
      * @param headers map
@@ -5482,10 +6378,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The endpoint for this operation is available only in the China (Shanghai), Singapore, and China (Heyuan) Automotive Compliance Cloud (cn-heyuan-acdr-1) regions.</p>
+     * <p>This operation is available only at the following endpoints: China (Shanghai), Singapore, and cn-heyuan-acdr-1 (Heyuan Chinese Automotive Compliance Cloud).</p>
      * 
      * <b>summary</b> : 
-     * <p>You can call the GetCollectionPolicy operation to retrieve the details of a specific rule.</p>
+     * <p>Retrieves the specified collection policy.</p>
      * 
      * @param request GetCollectionPolicyRequest
      * @return GetCollectionPolicyResponse
@@ -5498,17 +6394,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a>Usage notes</h3>
+     * <h3>Operation description</h3>
      * <ul>
-     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a RAM user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
-     * <li>The name of the required Logtail configuration is obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29043.html">ListConfig</a>.</li>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>You have created and obtained an AccessKey pair. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high risks. Create and use a RAM user to invoke API operations or perform routine O&amp;M. The RAM user must have permissions to perform operations on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant permissions</a>.</li>
+     * <li>You have identified the name and region of the project to which the logs you want to query belong. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a>.</li>
+     * <li>You have obtained the name of the Logtail configuration. For more information, see <a href="https://help.aliyun.com/document_detail/29043.html">ListConfig</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Gets the details of a Logtail configuration.</p>
+     * <p>Retrieves the details of a Logtail configuration.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -5537,17 +6433,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a>Usage notes</h3>
+     * <h3>Operation description</h3>
      * <ul>
-     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a RAM user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
-     * <li>The name of the required Logtail configuration is obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29043.html">ListConfig</a>.</li>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>You have created and obtained an AccessKey pair. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high risks. Create and use a RAM user to invoke API operations or perform routine O&amp;M. The RAM user must have permissions to perform operations on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant permissions</a>.</li>
+     * <li>You have identified the name and region of the project to which the logs you want to query belong. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a>.</li>
+     * <li>You have obtained the name of the Logtail configuration. For more information, see <a href="https://help.aliyun.com/document_detail/29043.html">ListConfig</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Gets the details of a Logtail configuration.</p>
+     * <p>Retrieves the details of a Logtail configuration.</p>
      * @return GetConfigResponse
      */
     public GetConfigResponse getConfig(String project, String configName) throws Exception {
@@ -5711,20 +6607,61 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Retrieves the details of a semantic model.</p>
+     * 
+     * @param request GetContextModelRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetContextModelResponse
+     */
+    public GetContextModelResponse getContextModelWithOptions(String name, GetContextModelRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetContextModel"),
+            new TeaPair("version", "2020-12-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/context-models/" + name + ""),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new GetContextModelResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Retrieves the details of a semantic model.</p>
+     * 
+     * @param request GetContextModelRequest
+     * @return GetContextModelResponse
+     */
+    public GetContextModelResponse getContextModel(String name, GetContextModelRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getContextModelWithOptions(name, request, headers, runtime);
+    }
+
+    /**
      * <b>description</b> :
-     * <h3>Description</h3>
+     * <h3>Operation description</h3>
      * <ul>
-     * <li>The host consists of a project name and a Simple Log Service endpoint. You must specify the project name in the host.</li>
-     * <li>The relationship among a cursor, a project, a Logstore, and a shard is as follows:<ul>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>You can use a cursor to obtain the position of a specific log. The relationships among the cursor, project, Logstore, and shard are as follows:<ul>
      * <li>A project contains multiple Logstores.</li>
      * <li>Each Logstore contains multiple shards.</li>
-     * <li>A cursor indicates the position of a specific log.</li>
+     * <li>You can use a cursor to obtain the position of a specific log.</li>
      * </ul>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves a cursor based on a specified time.</p>
+     * <p>Retrieves the cursor corresponding to a specified time.</p>
      * 
      * @param request GetCursorRequest
      * @param headers map
@@ -5761,19 +6698,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Description</h3>
+     * <h3>Operation description</h3>
      * <ul>
-     * <li>The host consists of a project name and a Simple Log Service endpoint. You must specify the project name in the host.</li>
-     * <li>The relationship among a cursor, a project, a Logstore, and a shard is as follows:<ul>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>You can use a cursor to obtain the position of a specific log. The relationships among the cursor, project, Logstore, and shard are as follows:<ul>
      * <li>A project contains multiple Logstores.</li>
      * <li>Each Logstore contains multiple shards.</li>
-     * <li>A cursor indicates the position of a specific log.</li>
+     * <li>You can use a cursor to obtain the position of a specific log.</li>
      * </ul>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves a cursor based on a specified time.</p>
+     * <p>Retrieves the cursor corresponding to a specified time.</p>
      * 
      * @param request GetCursorRequest
      * @return GetCursorResponse
@@ -5939,8 +6876,55 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Returns the complete configuration of a single DataAgent by name, including the assumed RAM role, associated context models, and system prompt. Returns a 404 error if the DataAgent does not exist.</p>
+     * 
      * <b>summary</b> : 
-     * <p>Retrieves information about a log download task.</p>
+     * <p>Retrieves a DataAgent.</p>
+     * 
+     * @param request GetDataAgentRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetDataAgentResponse
+     */
+    public GetDataAgentResponse getDataAgentWithOptions(String name, GetDataAgentRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetDataAgent"),
+            new TeaPair("version", "2020-12-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/dataagents/" + name + ""),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new GetDataAgentResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Returns the complete configuration of a single DataAgent by name, including the assumed RAM role, associated context models, and system prompt. Returns a 404 error if the DataAgent does not exist.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves a DataAgent.</p>
+     * 
+     * @param request GetDataAgentRequest
+     * @return GetDataAgentResponse
+     */
+    public GetDataAgentResponse getDataAgent(String name, GetDataAgentRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getDataAgentWithOptions(name, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Retrieves the information about a download job.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -5969,7 +6953,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves information about a log download task.</p>
+     * <p>Retrieves the information about a download job.</p>
      * @return GetDownloadJobResponse
      */
     public GetDownloadJobResponse getDownloadJob(String project, String downloadJobName) throws Exception {
@@ -5980,7 +6964,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the configuration of a specified extract, transform, and load (ETL) job.</p>
+     * <p>Retrieves the configuration of a specified data transformation job.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -6009,7 +6993,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the configuration of a specified extract, transform, and load (ETL) job.</p>
+     * <p>Retrieves the configuration of a specified data transformation job.</p>
      * @return GetETLResponse
      */
     public GetETLResponse getETL(String project, String etlName) throws Exception {
@@ -6020,7 +7004,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves information about an ES/OpenSearch import job.</p>
+     * <p>Retrieves an ES/OpenSearch import task.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -6049,7 +7033,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves information about an ES/OpenSearch import job.</p>
+     * <p>Retrieves an ES/OpenSearch import task.</p>
      * @return GetElasticsearchIngestionResponse
      */
     public GetElasticsearchIngestionResponse getElasticsearchIngestion(String project, String esIngestionName) throws Exception {
@@ -6060,7 +7044,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a Google Cloud Storage (GCS) file import task.</p>
+     * <p>Retrieves a GCP Cloud Storage file import task.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -6089,7 +7073,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a Google Cloud Storage (GCS) file import task.</p>
+     * <p>Retrieves a GCP Cloud Storage file import task.</p>
      * @return GetGCSIngestionResponse
      */
     public GetGCSIngestionResponse getGCSIngestion(String project, String gcsIngestionName) throws Exception {
@@ -6102,23 +7086,28 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Operation description</h3>
      * <ul>
-     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. Specify the project in the Host.</li>
-     * <li>The subinterval division in the response is always stable. If the time range in your query request remains unchanged, the subinterval division in the response also remains unchanged.</li>
-     * <li>When the number of logs involved in a query changes significantly, the Simple Log Service API cannot predict how many times this operation needs to be invoked to obtain complete results. Check the progress status value in the response of each request to determine whether to invoke this operation again to obtain the final complete results. Each repeated invocation consumes the same number of query CUs.</li>
-     * <li>The latency between writing a log to a Logstore and querying the log by using LogSearch operations (GetHistograms and GetLogs) varies depending on the log type. Simple Log Service classifies logs into the following two types based on log UNIX timestamps:<ul>
-     * <li>Real-time data: The time point in the log is within the range of (-180 seconds, 900 seconds] relative to the current server time. For example, if the log time is UTC 2014-09-25 12:03:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as real-time data. The latency from writing real-time data to querying the data in the LogSearch interface is 3 seconds.</li>
-     * <li>Historical data: The time point in the log is within the range of [-7x86400 seconds, -180 seconds) relative to the current server time. For example, if the log time is UTC 2014-09-25 12:00:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as historical data. This typically occurs in data backfill scenarios.
-     *  The maximum latency from writing real-time data to querying the data is 3 seconds. In 99.9% of cases, the query is completed within 1 second.<blockquote>
-     * <p>Simple Log Service calculates the difference between the log time (field name: <strong>time</strong>) and the server receive time (field name: <strong>tag</strong>:<strong>receive_time</strong>). If the difference is within the range of \(-180 seconds, 900 seconds], the log is real-time data. If the difference is within the range of [-7x86400 seconds, -180 seconds), the log is historical data.</p>
+     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
+     *  The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to invoke API operations or perform routine O&amp;M. The RAM user must have permissions to manage Simple Log Service resources (EPS resource), such as Operation logs. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorization</a>.</li>
+     * <li>The name of the project, the region, and the name of the Logstore to which the logs belong are identified. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage a Logstore</a>.</li>
+     * <li>Indexes are configured before you query logs. For more information, see <a href="https://help.aliyun.com/document_detail/90732.html">Create indexes</a>.</li>
+     * <li>The query parameter supports only query statements and does not support analytic statements. For more information about the detailed syntax and limits of query statements, see <a href="https://help.aliyun.com/document_detail/113274.html">Query overview</a>.</li>
+     * <li>The subinterval division method in the response of this operation is always stable. If the time range of the query request remains unchanged, the subinterval division result in the response also remains unchanged.</li>
+     * <li>When the number of logs involved in the query is extremely large, the Simple Log Service API cannot predict how many times this operation must be invoked to obtain the complete results. Therefore, check the progress status value in the returned result of each request to determine whether to repeatedly invoke this operation to obtain the final complete results. Each repeated invocation of this operation consumes the same number of query CUs.</li>
+     * <li>The latency from when a log is written to a Logstore to when the log is queried by using the GetHistograms or GetLogs operation varies based on the written log type. Simple Log Service classifies logs into the following two types based on log UNIX timestamps:<ul>
+     * <li>Real-time data: The time point in the log is within the range of (-180 seconds, 900 seconds] relative to the current server time. For example, if the log time is UTC 2014-09-25 12:03:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as real-time data. The latency from when real-time data is written to when it can be queried in the LogSearch interface is 3 seconds.</li>
+     * <li>Historical data: The time point in the log is within the range of [-7 × 86400 seconds, -180 seconds) relative to the current server time. For example, if the log time is UTC 2014-09-25 12:00:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as historical data. This typically occurs in data backfill scenarios.
+     *  The maximum latency from when real-time data is written to when it can be queried is 3 seconds. In 99.9% of cases, the query is completed within 1 second.<blockquote>
+     * <p>Simple Log Service calculates the difference between the log time (field name: <strong>time</strong>) and the server receipt time (field name: <strong>tag</strong>:<strong>receive_time</strong>). If the difference is within the range of (-180 seconds, 900 seconds], the log is real-time data. If the difference is within the range of [-7 × 86400 seconds, -180 seconds), the log is historical data.</p>
      * </blockquote>
      * </li>
      * </ul>
      * </li>
-     * <li>Simple Log Service provides a usage example of GetHistograms queries in the Java SDK. For more information, see <a href="https://help.aliyun.com/document_detail/462234.html">Use GetHistograms to query log distribution</a>.</li>
+     * <li>Simple Log Service provides an example of using GetHistograms in the Java SDK. For more information, see <a href="https://help.aliyun.com/document_detail/462234.html">Use GetHistograms to query log distribution</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the distribution of logs that meet the specified query conditions in a Logstore by calling the GetHistograms operation.</p>
+     * <p>Queries the distribution of logs that meet the query syntax conditions in a specified Logstore.</p>
      * 
      * @param request GetHistogramsRequest
      * @param headers map
@@ -6169,23 +7158,28 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Operation description</h3>
      * <ul>
-     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. Specify the project in the Host.</li>
-     * <li>The subinterval division in the response is always stable. If the time range in your query request remains unchanged, the subinterval division in the response also remains unchanged.</li>
-     * <li>When the number of logs involved in a query changes significantly, the Simple Log Service API cannot predict how many times this operation needs to be invoked to obtain complete results. Check the progress status value in the response of each request to determine whether to invoke this operation again to obtain the final complete results. Each repeated invocation consumes the same number of query CUs.</li>
-     * <li>The latency between writing a log to a Logstore and querying the log by using LogSearch operations (GetHistograms and GetLogs) varies depending on the log type. Simple Log Service classifies logs into the following two types based on log UNIX timestamps:<ul>
-     * <li>Real-time data: The time point in the log is within the range of (-180 seconds, 900 seconds] relative to the current server time. For example, if the log time is UTC 2014-09-25 12:03:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as real-time data. The latency from writing real-time data to querying the data in the LogSearch interface is 3 seconds.</li>
-     * <li>Historical data: The time point in the log is within the range of [-7x86400 seconds, -180 seconds) relative to the current server time. For example, if the log time is UTC 2014-09-25 12:00:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as historical data. This typically occurs in data backfill scenarios.
-     *  The maximum latency from writing real-time data to querying the data is 3 seconds. In 99.9% of cases, the query is completed within 1 second.<blockquote>
-     * <p>Simple Log Service calculates the difference between the log time (field name: <strong>time</strong>) and the server receive time (field name: <strong>tag</strong>:<strong>receive_time</strong>). If the difference is within the range of \(-180 seconds, 900 seconds], the log is real-time data. If the difference is within the range of [-7x86400 seconds, -180 seconds), the log is historical data.</p>
+     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
+     *  The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to invoke API operations or perform routine O&amp;M. The RAM user must have permissions to manage Simple Log Service resources (EPS resource), such as Operation logs. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorization</a>.</li>
+     * <li>The name of the project, the region, and the name of the Logstore to which the logs belong are identified. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage a Logstore</a>.</li>
+     * <li>Indexes are configured before you query logs. For more information, see <a href="https://help.aliyun.com/document_detail/90732.html">Create indexes</a>.</li>
+     * <li>The query parameter supports only query statements and does not support analytic statements. For more information about the detailed syntax and limits of query statements, see <a href="https://help.aliyun.com/document_detail/113274.html">Query overview</a>.</li>
+     * <li>The subinterval division method in the response of this operation is always stable. If the time range of the query request remains unchanged, the subinterval division result in the response also remains unchanged.</li>
+     * <li>When the number of logs involved in the query is extremely large, the Simple Log Service API cannot predict how many times this operation must be invoked to obtain the complete results. Therefore, check the progress status value in the returned result of each request to determine whether to repeatedly invoke this operation to obtain the final complete results. Each repeated invocation of this operation consumes the same number of query CUs.</li>
+     * <li>The latency from when a log is written to a Logstore to when the log is queried by using the GetHistograms or GetLogs operation varies based on the written log type. Simple Log Service classifies logs into the following two types based on log UNIX timestamps:<ul>
+     * <li>Real-time data: The time point in the log is within the range of (-180 seconds, 900 seconds] relative to the current server time. For example, if the log time is UTC 2014-09-25 12:03:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as real-time data. The latency from when real-time data is written to when it can be queried in the LogSearch interface is 3 seconds.</li>
+     * <li>Historical data: The time point in the log is within the range of [-7 × 86400 seconds, -180 seconds) relative to the current server time. For example, if the log time is UTC 2014-09-25 12:00:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as historical data. This typically occurs in data backfill scenarios.
+     *  The maximum latency from when real-time data is written to when it can be queried is 3 seconds. In 99.9% of cases, the query is completed within 1 second.<blockquote>
+     * <p>Simple Log Service calculates the difference between the log time (field name: <strong>time</strong>) and the server receipt time (field name: <strong>tag</strong>:<strong>receive_time</strong>). If the difference is within the range of (-180 seconds, 900 seconds], the log is real-time data. If the difference is within the range of [-7 × 86400 seconds, -180 seconds), the log is historical data.</p>
      * </blockquote>
      * </li>
      * </ul>
      * </li>
-     * <li>Simple Log Service provides a usage example of GetHistograms queries in the Java SDK. For more information, see <a href="https://help.aliyun.com/document_detail/462234.html">Use GetHistograms to query log distribution</a>.</li>
+     * <li>Simple Log Service provides an example of using GetHistograms in the Java SDK. For more information, see <a href="https://help.aliyun.com/document_detail/462234.html">Use GetHistograms to query log distribution</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the distribution of logs that meet the specified query conditions in a Logstore by calling the GetHistograms operation.</p>
+     * <p>Queries the distribution of logs that meet the query syntax conditions in a specified Logstore.</p>
      * 
      * @param request GetHistogramsRequest
      * @return GetHistogramsResponse
@@ -6198,11 +7192,30 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Usage notes</h3>
-     * <p>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</p>
+     * <h3>Operation description</h3>
+     * <ul>
+     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to invoke API operations or perform routine O&amp;M. The RAM user must have the permissions to manage Operation logs and the EPS resource in Simple Log Service. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant authorization</a>.</li>
+     * <li>You have identified the project name, region, and Logstore name for the logs you want to query. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage Logstores</a>.</li>
+     * </ul>
+     * <h3>Authentication resources</h3>
+     * <p>The following table lists the authentication resources and authorization information of this API operation. You can add this information to the Action element of a Resource Access Management (RAM) access policy statement to grant a Resource Access Management (RAM) user or a RAM role the permissions to invoke this API operation.</p>
+     * <table>
+     * <thead>
+     * <tr>
+     * <th align="left">Action</th>
+     * <th align="left">Resource description in the authorization policy</th>
+     * </tr>
+     * </thead>
+     * <tbody><tr>
+     * <td align="left"><code>log:GetIndex</code></td>
+     * <td align="left"><code>acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}</code></td>
+     * </tr>
+     * </tbody></table>
      * 
      * <b>summary</b> : 
-     * <p>Queries the index of a Logstore.</p>
+     * <p>Queries the index configurations of a specified Logstore.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -6231,11 +7244,30 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Usage notes</h3>
-     * <p>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</p>
+     * <h3>Operation description</h3>
+     * <ul>
+     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to invoke API operations or perform routine O&amp;M. The RAM user must have the permissions to manage Operation logs and the EPS resource in Simple Log Service. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant authorization</a>.</li>
+     * <li>You have identified the project name, region, and Logstore name for the logs you want to query. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage Logstores</a>.</li>
+     * </ul>
+     * <h3>Authentication resources</h3>
+     * <p>The following table lists the authentication resources and authorization information of this API operation. You can add this information to the Action element of a Resource Access Management (RAM) access policy statement to grant a Resource Access Management (RAM) user or a RAM role the permissions to invoke this API operation.</p>
+     * <table>
+     * <thead>
+     * <tr>
+     * <th align="left">Action</th>
+     * <th align="left">Resource description in the authorization policy</th>
+     * </tr>
+     * </thead>
+     * <tbody><tr>
+     * <td align="left"><code>log:GetIndex</code></td>
+     * <td align="left"><code>acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}</code></td>
+     * </tr>
+     * </tbody></table>
      * 
      * <b>summary</b> : 
-     * <p>Queries the index of a Logstore.</p>
+     * <p>Queries the index configurations of a specified Logstore.</p>
      * @return GetIndexResponse
      */
     public GetIndexResponse getIndex(String project, String logstore) throws Exception {
@@ -6355,7 +7387,26 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h3>Operation description</h3>
-     * <p>The Host consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</p>
+     * <ul>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
+     *  The AccessKey pair of an Alibaba Cloud account has the access permissions for all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must have the access permissions for Operation logs and the EPS resource. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a Resource Access Management (RAM) user and authorization</a>.</li>
+     * <li>You have identified the project name, region, and Logstore name for the logs you want to query. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage Logstores</a>.</li>
+     * </ul>
+     * <h3>Authentication resources</h3>
+     * <p>The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM access policy statement to grant a Resource Access Management (RAM) user or RAM role the permissions to invoke this API operation.</p>
+     * <table>
+     * <thead>
+     * <tr>
+     * <th align="left">Action</th>
+     * <th align="left">Resource</th>
+     * </tr>
+     * </thead>
+     * <tbody><tr>
+     * <td align="left"><code>log:GetLogStore</code></td>
+     * <td align="left"><code>acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}</code></td>
+     * </tr>
+     * </tbody></table>
      * 
      * <b>summary</b> : 
      * <p>Queries the details of a Logstore.</p>
@@ -6388,7 +7439,26 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h3>Operation description</h3>
-     * <p>The Host consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</p>
+     * <ul>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
+     *  The AccessKey pair of an Alibaba Cloud account has the access permissions for all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must have the access permissions for Operation logs and the EPS resource. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a Resource Access Management (RAM) user and authorization</a>.</li>
+     * <li>You have identified the project name, region, and Logstore name for the logs you want to query. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage Logstores</a>.</li>
+     * </ul>
+     * <h3>Authentication resources</h3>
+     * <p>The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM access policy statement to grant a Resource Access Management (RAM) user or RAM role the permissions to invoke this API operation.</p>
+     * <table>
+     * <thead>
+     * <tr>
+     * <th align="left">Action</th>
+     * <th align="left">Resource</th>
+     * </tr>
+     * </thead>
+     * <tbody><tr>
+     * <td align="left"><code>log:GetLogStore</code></td>
+     * <td align="left"><code>acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}</code></td>
+     * </tr>
+     * </tbody></table>
      * 
      * <b>summary</b> : 
      * <p>Queries the details of a Logstore.</p>
@@ -6574,34 +7644,34 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Operation description</h3>
      * <blockquote>
-     * <p>Simple Log Service allows you to create scheduled SQL nodes. For more information, see <a href="https://help.aliyun.com/document_detail/286457.html">Create a scheduled SQL node</a>.</p>
+     * <p>Simple Log Service allows you to create scheduled SQL tasks. For more information, see <a href="https://help.aliyun.com/document_detail/286457.html">Create a scheduled SQL task</a>.</p>
      * </blockquote>
      * <ul>
-     * <li>The Host in the request syntax consists of the Project name and the Simple Log Service endpoint. You must specify the Project in the Host.</li>
-     * <li>Create and obtain an AccessKey pair. For more information, see <a href="https://help.aliyun.com/document_detail/2766629.html">AccessKey pair</a>.
-     *  An Alibaba Cloud account AccessKey pair has access permissions on all API operations, which poses high security risks. We strongly recommend that you create and use a Resource Access Management (RAM) user for API access or routine O&amp;M. The Resource Access Management (RAM) user must have access permissions to manage Simple Log Service EPS resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user</a>.</li>
-     * <li>Determine the Project name, region, and Logstore name for the logs you want to query. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a Project</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage a Logstore</a>.</li>
-     * <li>Simple Log Service has usage limits for querying logs. Design proper query and analytic statements and set proper query time ranges. For more information, see <a href="https://help.aliyun.com/document_detail/43772.html">Limits on log queries</a> and <a href="https://help.aliyun.com/document_detail/53608.html">Limits on log analysis</a>.</li>
-     * <li>Before you query logs, configure indexes. For more information, see <a href="https://help.aliyun.com/document_detail/90732.html">Create indexes</a>.</li>
-     * <li>When the number of logs involved in a query changes significantly, the Simple Log Service API cannot predict how many times this operation must be invoked to obtain complete results. Check the x-log-progress status value in the response of each request to determine whether you need to invoke this operation again to obtain complete results. Each repeated invocation consumes the same number of query compute units (CUs).</li>
-     * <li>After logs are written to a Logstore, the latency before the query operations (GetHistograms and GetLogs) can query the logs varies based on the log type. Simple Log Service classifies logs into the following two types based on log UNIX timestamps:<ul>
-     * <li>Real-time data: The time point in the log is within the range of (-180 seconds, 900 seconds] relative to the current time on the server. For example, if the log time is UTC 2014-09-25 12:03:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as real-time data. This generally occurs in normal scenarios.</li>
-     * <li>Historical data: The time point in the log is within the range of [-7×86400 seconds, -180 seconds) relative to the current time on the server. For example, if the log time is UTC 2014-09-25 12:00:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as historical data. This generally occurs in data backfill scenarios.
-     *  The latency from writing real-time data to querying the data is approximately 3 seconds.<blockquote>
-     * <p>Simple Log Service calculates the difference between the log time (field name: <strong>time</strong>) and the server receive time (field name: <strong>tag</strong>:<strong>receive_time</strong>). If the difference is within the range of \(-180 seconds, 900 seconds], the log is real-time data. If the difference is within the range of [-7×86400 seconds, -180 seconds), the log is historical data.</p>
+     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/2766629.html">AccessKey pair</a>.
+     *  The AccessKey pair of an Alibaba Cloud account has access permissions on all API operations, which poses high risks. Create and use a RAM user to invoke API operations or perform routine O&amp;M. The RAM user must have permissions to manage Simple Log Service resources, including Operation logs. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and configure authorization</a>.</li>
+     * <li>The name, region, and Logstore name of the project to which the logs you want to query belong are determined. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage a Logstore</a>.</li>
+     * <li>Simple Log Service has limits on log queries. Design appropriate query and analytic statements, and configure appropriate query time ranges. For more information, see <a href="https://help.aliyun.com/document_detail/43772.html">Limits on log queries</a> and <a href="https://help.aliyun.com/document_detail/53608.html">Limits on log analysis</a>.</li>
+     * <li>Indexes are configured before you query logs. For more information, see <a href="https://help.aliyun.com/document_detail/90732.html">Create indexes</a>.</li>
+     * <li>When the number of logs involved in a query changes significantly, the Simple Log Service API cannot predict how many times this operation must be invoked to obtain the complete results. Therefore, you must check the x-log-progress status value in the response of each request to determine whether you need to repeatedly invoke this operation to obtain the final complete results. Each repeated invocation of this operation consumes the same number of query CUs.</li>
+     * <li>After logs are written to a Logstore, the latency for the Simple Log Service query operations (GetHistograms and GetLogs) to retrieve the logs varies based on the log type. Simple Log Service classifies logs into the following two types based on the log UNIX timestamp:<ul>
+     * <li>Real-time data: The time point in the log is within the range of (current server time - 180 seconds, current server time + 900 seconds]. For example, if the log time is UTC 2014-09-25 12:03:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as real-time data. This usually occurs in normal scenarios.</li>
+     * <li>Historical data: The time point in the log is within the range of [current server time - 7 × 86400 seconds, current server time - 180 seconds). For example, if the log time is UTC 2014-09-25 12:00:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as historical data. This usually occurs in data backfill scenarios.
+     *  The latency from when real-time data is written to when it can be queried is about 3 seconds.<blockquote>
+     * <p>Simple Log Service calculates the difference between the log time (field name: <strong>time</strong>) and the server receipt time (field name: <strong>tag</strong>:<strong>receive_time</strong>). If the difference is within the range of (-180 seconds, 900 seconds], the data is real-time data. If the difference is within the range of [-7 × 86400 seconds, -180 seconds), the data is historical data.</p>
      * </blockquote>
      * </li>
      * </ul>
      * </li>
-     * <li>Simple Log Service provides examples of using the GetLogs operation with the Java SDK and Python SDK. For more information, see <a href="https://help.aliyun.com/document_detail/407683.html">Java SDK example for GetLogs</a> and <a href="https://help.aliyun.com/document_detail/407684.html">Python SDK example for GetLogs</a>.</li>
+     * <li>Simple Log Service provides GetLogs query examples for Java and Python SDKs. For more information, see <a href="https://help.aliyun.com/document_detail/407683.html">Java GetLogs example</a> and <a href="https://help.aliyun.com/document_detail/407684.html">Python GetLogs example</a>.</li>
      * </ul>
      * <h3>Authentication resources</h3>
-     * <p>The following table lists the authorization information corresponding to this API operation. You can add this information to the Action element of a RAM access policy statement to grant a Resource Access Management (RAM) user or RAM role the authorization to invoke this API operation.</p>
+     * <p>The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM policy statement to grant RAM users or RAM roles the permissions to invoke this API operation.</p>
      * <table>
      * <thead>
      * <tr>
      * <th align="left">Action</th>
-     * <th align="left">Resource</th>
+     * <th align="left">Resource in authorization policy</th>
      * </tr>
      * </thead>
      * <tbody><tr>
@@ -6611,7 +7681,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tbody></table>
      * 
      * <b>summary</b> : 
-     * <p>Queries log data in a specified Logstore of a specified Project. This operation is deprecated. Use the GetLogsV2 operation instead.</p>
+     * <p>Queries log data in a specified Logstore of a specified project. This operation is deprecated. Use the GetLogsV2 operation instead.</p>
      * 
      * @param request GetLogsRequest
      * @param headers GetLogsHeaders
@@ -6703,34 +7773,34 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h3>Operation description</h3>
      * <blockquote>
-     * <p>Simple Log Service allows you to create scheduled SQL nodes. For more information, see <a href="https://help.aliyun.com/document_detail/286457.html">Create a scheduled SQL node</a>.</p>
+     * <p>Simple Log Service allows you to create scheduled SQL tasks. For more information, see <a href="https://help.aliyun.com/document_detail/286457.html">Create a scheduled SQL task</a>.</p>
      * </blockquote>
      * <ul>
-     * <li>The Host in the request syntax consists of the Project name and the Simple Log Service endpoint. You must specify the Project in the Host.</li>
-     * <li>Create and obtain an AccessKey pair. For more information, see <a href="https://help.aliyun.com/document_detail/2766629.html">AccessKey pair</a>.
-     *  An Alibaba Cloud account AccessKey pair has access permissions on all API operations, which poses high security risks. We strongly recommend that you create and use a Resource Access Management (RAM) user for API access or routine O&amp;M. The Resource Access Management (RAM) user must have access permissions to manage Simple Log Service EPS resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user</a>.</li>
-     * <li>Determine the Project name, region, and Logstore name for the logs you want to query. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a Project</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage a Logstore</a>.</li>
-     * <li>Simple Log Service has usage limits for querying logs. Design proper query and analytic statements and set proper query time ranges. For more information, see <a href="https://help.aliyun.com/document_detail/43772.html">Limits on log queries</a> and <a href="https://help.aliyun.com/document_detail/53608.html">Limits on log analysis</a>.</li>
-     * <li>Before you query logs, configure indexes. For more information, see <a href="https://help.aliyun.com/document_detail/90732.html">Create indexes</a>.</li>
-     * <li>When the number of logs involved in a query changes significantly, the Simple Log Service API cannot predict how many times this operation must be invoked to obtain complete results. Check the x-log-progress status value in the response of each request to determine whether you need to invoke this operation again to obtain complete results. Each repeated invocation consumes the same number of query compute units (CUs).</li>
-     * <li>After logs are written to a Logstore, the latency before the query operations (GetHistograms and GetLogs) can query the logs varies based on the log type. Simple Log Service classifies logs into the following two types based on log UNIX timestamps:<ul>
-     * <li>Real-time data: The time point in the log is within the range of (-180 seconds, 900 seconds] relative to the current time on the server. For example, if the log time is UTC 2014-09-25 12:03:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as real-time data. This generally occurs in normal scenarios.</li>
-     * <li>Historical data: The time point in the log is within the range of [-7×86400 seconds, -180 seconds) relative to the current time on the server. For example, if the log time is UTC 2014-09-25 12:00:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as historical data. This generally occurs in data backfill scenarios.
-     *  The latency from writing real-time data to querying the data is approximately 3 seconds.<blockquote>
-     * <p>Simple Log Service calculates the difference between the log time (field name: <strong>time</strong>) and the server receive time (field name: <strong>tag</strong>:<strong>receive_time</strong>). If the difference is within the range of \(-180 seconds, 900 seconds], the log is real-time data. If the difference is within the range of [-7×86400 seconds, -180 seconds), the log is historical data.</p>
+     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/2766629.html">AccessKey pair</a>.
+     *  The AccessKey pair of an Alibaba Cloud account has access permissions on all API operations, which poses high risks. Create and use a RAM user to invoke API operations or perform routine O&amp;M. The RAM user must have permissions to manage Simple Log Service resources, including Operation logs. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and configure authorization</a>.</li>
+     * <li>The name, region, and Logstore name of the project to which the logs you want to query belong are determined. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage a Logstore</a>.</li>
+     * <li>Simple Log Service has limits on log queries. Design appropriate query and analytic statements, and configure appropriate query time ranges. For more information, see <a href="https://help.aliyun.com/document_detail/43772.html">Limits on log queries</a> and <a href="https://help.aliyun.com/document_detail/53608.html">Limits on log analysis</a>.</li>
+     * <li>Indexes are configured before you query logs. For more information, see <a href="https://help.aliyun.com/document_detail/90732.html">Create indexes</a>.</li>
+     * <li>When the number of logs involved in a query changes significantly, the Simple Log Service API cannot predict how many times this operation must be invoked to obtain the complete results. Therefore, you must check the x-log-progress status value in the response of each request to determine whether you need to repeatedly invoke this operation to obtain the final complete results. Each repeated invocation of this operation consumes the same number of query CUs.</li>
+     * <li>After logs are written to a Logstore, the latency for the Simple Log Service query operations (GetHistograms and GetLogs) to retrieve the logs varies based on the log type. Simple Log Service classifies logs into the following two types based on the log UNIX timestamp:<ul>
+     * <li>Real-time data: The time point in the log is within the range of (current server time - 180 seconds, current server time + 900 seconds]. For example, if the log time is UTC 2014-09-25 12:03:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as real-time data. This usually occurs in normal scenarios.</li>
+     * <li>Historical data: The time point in the log is within the range of [current server time - 7 × 86400 seconds, current server time - 180 seconds). For example, if the log time is UTC 2014-09-25 12:00:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as historical data. This usually occurs in data backfill scenarios.
+     *  The latency from when real-time data is written to when it can be queried is about 3 seconds.<blockquote>
+     * <p>Simple Log Service calculates the difference between the log time (field name: <strong>time</strong>) and the server receipt time (field name: <strong>tag</strong>:<strong>receive_time</strong>). If the difference is within the range of (-180 seconds, 900 seconds], the data is real-time data. If the difference is within the range of [-7 × 86400 seconds, -180 seconds), the data is historical data.</p>
      * </blockquote>
      * </li>
      * </ul>
      * </li>
-     * <li>Simple Log Service provides examples of using the GetLogs operation with the Java SDK and Python SDK. For more information, see <a href="https://help.aliyun.com/document_detail/407683.html">Java SDK example for GetLogs</a> and <a href="https://help.aliyun.com/document_detail/407684.html">Python SDK example for GetLogs</a>.</li>
+     * <li>Simple Log Service provides GetLogs query examples for Java and Python SDKs. For more information, see <a href="https://help.aliyun.com/document_detail/407683.html">Java GetLogs example</a> and <a href="https://help.aliyun.com/document_detail/407684.html">Python GetLogs example</a>.</li>
      * </ul>
      * <h3>Authentication resources</h3>
-     * <p>The following table lists the authorization information corresponding to this API operation. You can add this information to the Action element of a RAM access policy statement to grant a Resource Access Management (RAM) user or RAM role the authorization to invoke this API operation.</p>
+     * <p>The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM policy statement to grant RAM users or RAM roles the permissions to invoke this API operation.</p>
      * <table>
      * <thead>
      * <tr>
      * <th align="left">Action</th>
-     * <th align="left">Resource</th>
+     * <th align="left">Resource in authorization policy</th>
      * </tr>
      * </thead>
      * <tbody><tr>
@@ -6740,7 +7810,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tbody></table>
      * 
      * <b>summary</b> : 
-     * <p>Queries log data in a specified Logstore of a specified Project. This operation is deprecated. Use the GetLogsV2 operation instead.</p>
+     * <p>Queries log data in a specified Logstore of a specified project. This operation is deprecated. Use the GetLogsV2 operation instead.</p>
      * 
      * @param request GetLogsRequest
      * @return GetLogsResponse
@@ -6754,11 +7824,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Specify the compression method during use. Different programming languages implement different compression algorithms. For details, see the Accept-Encoding request parameter.</li>
+     * <li>During the procedure, specify the compression method. Compression algorithms vary across different programming languages. For details, see the Accept-Encoding request parameter.</li>
      * <li>For more information, see <a href="https://help.aliyun.com/document_detail/2771313.html">GetLogs</a>.</li>
      * </ul>
-     * <h3>Authentication</h3>
-     * <p>The following table describes the authorization information required by this API. You can add this information to the Action element in a RAM access policy statement to grant a Resource Access Management (RAM) user or RAM role the permission to invoke this API.</p>
+     * <h3>Authentication resources</h3>
+     * <p>The following table describes the authorization information for this API operation. You can add this information to the Action element of a RAM access policy statement to grant Resource Access Management (RAM) users or RAM roles the permissions to invoke this API operation.</p>
      * <table>
      * <thead>
      * <tr>
@@ -6770,14 +7840,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <td align="left"><code>log:GetLogStoreLogs</code></td>
      * <td align="left"><code>acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}</code></td>
      * </tr>
-     * <tr>
-     * <td align="left">The following procedure describes how to use this API:</td>
-     * <td align="left"></td>
-     * </tr>
      * </tbody></table>
      * 
      * <b>summary</b> : 
-     * <p>Queries raw log data from a specified Logstore in a project and returns raw logs within a specified time range. The results are compressed before transmission.</p>
+     * <p>Queries the raw log data in a specified Logstore of a project and returns the raw logs within a specified time range. The response is compressed during transmission.</p>
      * 
      * @param request GetLogsV2Request
      * @param headers GetLogsV2Headers
@@ -6868,11 +7934,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Specify the compression method during use. Different programming languages implement different compression algorithms. For details, see the Accept-Encoding request parameter.</li>
+     * <li>During the procedure, specify the compression method. Compression algorithms vary across different programming languages. For details, see the Accept-Encoding request parameter.</li>
      * <li>For more information, see <a href="https://help.aliyun.com/document_detail/2771313.html">GetLogs</a>.</li>
      * </ul>
-     * <h3>Authentication</h3>
-     * <p>The following table describes the authorization information required by this API. You can add this information to the Action element in a RAM access policy statement to grant a Resource Access Management (RAM) user or RAM role the permission to invoke this API.</p>
+     * <h3>Authentication resources</h3>
+     * <p>The following table describes the authorization information for this API operation. You can add this information to the Action element of a RAM access policy statement to grant Resource Access Management (RAM) users or RAM roles the permissions to invoke this API operation.</p>
      * <table>
      * <thead>
      * <tr>
@@ -6884,14 +7950,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <td align="left"><code>log:GetLogStoreLogs</code></td>
      * <td align="left"><code>acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}</code></td>
      * </tr>
-     * <tr>
-     * <td align="left">The following procedure describes how to use this API:</td>
-     * <td align="left"></td>
-     * </tr>
      * </tbody></table>
      * 
      * <b>summary</b> : 
-     * <p>Queries raw log data from a specified Logstore in a project and returns raw logs within a specified time range. The results are compressed before transmission.</p>
+     * <p>Queries the raw log data in a specified Logstore of a project and returns the raw logs within a specified time range. The response is compressed during transmission.</p>
      * 
      * @param request GetLogsV2Request
      * @return GetLogsV2Response
@@ -6903,11 +7965,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The UK (London) region is supported. Supported regions are constantly updated.</p>
-     * 
      * <b>summary</b> : 
-     * <p>Queries the information about a Logtail pipeline configuration.</p>
+     * <p>Retrieves a Logtail pipeline configuration.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -6935,11 +7994,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
-     * <b>description</b> :
-     * <p>The UK (London) region is supported. Supported regions are constantly updated.</p>
-     * 
      * <b>summary</b> : 
-     * <p>Queries the information about a Logtail pipeline configuration.</p>
+     * <p>Retrieves a Logtail pipeline configuration.</p>
      * @return GetLogtailPipelineConfigResponse
      */
     public GetLogtailPipelineConfigResponse getLogtailPipelineConfig(String project, String configName) throws Exception {
@@ -6950,7 +8006,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API endpoint is available only in the China (Shanghai) and Singapore regions. The following basic permissions are required:</p>
+     * <p>The endpoint for this API operation can only be China (Shanghai) or Singapore.
+     * The following basic permissions are required:</p>
      * <pre><code>{
      *     &quot;Version&quot;: &quot;1&quot;,
      *     &quot;Statement&quot;: [
@@ -6968,7 +8025,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </code></pre>
      * 
      * <b>summary</b> : 
-     * <p>Alibaba Cloud Simple Log Service (SLS) provides intelligent analysis for data such as logs, metrics, and traces. You can call models to obtain analysis results directly. Its main features include Named Entity Recognition (NER) for log data, anomaly detection for time series data, and root cause analysis for high-latency trace spans.</p>
+     * <p>Provides intelligent analysis capabilities for basic data such as logs, metrics, and traces on the Simple Log Service platform. You can invoke relevant models to directly obtain analysis results. Supported nodes include named entity recognition (NER) for log data, outlier detection for time series data, and root cause analysis of spans for high-latency trace data.</p>
      * 
      * @param request GetMLServiceResultsRequest
      * @param headers map
@@ -7007,7 +8064,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API endpoint is available only in the China (Shanghai) and Singapore regions. The following basic permissions are required:</p>
+     * <p>The endpoint for this API operation can only be China (Shanghai) or Singapore.
+     * The following basic permissions are required:</p>
      * <pre><code>{
      *     &quot;Version&quot;: &quot;1&quot;,
      *     &quot;Statement&quot;: [
@@ -7025,7 +8083,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </code></pre>
      * 
      * <b>summary</b> : 
-     * <p>Alibaba Cloud Simple Log Service (SLS) provides intelligent analysis for data such as logs, metrics, and traces. You can call models to obtain analysis results directly. Its main features include Named Entity Recognition (NER) for log data, anomaly detection for time series data, and root cause analysis for high-latency trace spans.</p>
+     * <p>Provides intelligent analysis capabilities for basic data such as logs, metrics, and traces on the Simple Log Service platform. You can invoke relevant models to directly obtain analysis results. Supported nodes include named entity recognition (NER) for log data, outlier detection for time series data, and root cause analysis of spans for high-latency trace data.</p>
      * 
      * @param request GetMLServiceResultsRequest
      * @return GetMLServiceResultsResponse
@@ -7144,14 +8202,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a></li>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must have the permissions to manage the EPS resource for Operation logs. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorization</a>.</li>
+     * <li>You have identified the name and region of the project to which the logs you want to query belong. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries a MaxCompute data shipping job.</p>
+     * <p>Retrieves the information about a MaxCompute data shipping job.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -7181,14 +8239,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a></li>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must have the permissions to manage the EPS resource for Operation logs. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorization</a>.</li>
+     * <li>You have identified the name and region of the project to which the logs you want to query belong. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries a MaxCompute data shipping job.</p>
+     * <p>Retrieves the information about a MaxCompute data shipping job.</p>
      * @return GetMaxComputeExportResponse
      */
     public GetMaxComputeExportResponse getMaxComputeExport(String project, String mcExportName) throws Exception {
@@ -7200,15 +8258,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <p>A <a href="https://help.aliyun.com/document_detail/171723.html">Metricstore</a> is used to store <a href="https://help.aliyun.com/document_detail/174965.html">time series data</a>.
-     * This operation is used only to query the configurations of a Metricstore. To query time series data in a Metricstore, refer to <a href="https://help.aliyun.com/document_detail/174968.html">Query and analysis</a> and <a href="https://help.aliyun.com/document_detail/2771318.html">GetLogsV2</a>.</p>
+     * This operation only queries the configurations of a Metricstore. To query time series data in a Metricstore, see <a href="https://help.aliyun.com/document_detail/174968.html">Query and analysis</a> and <a href="https://help.aliyun.com/document_detail/2771318.html">GetLogsV2</a>.</p>
      * <ul>
-     * <li>This operation requires an existing Metricstore.</li>
-     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. Specify the project in the Host.</li>
-     * <li>An AccessKey pair has been created and obtained. For more information, refer to <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     *  The AccessKey pair of an Alibaba Cloud account has access permissions on all API operations and poses high security risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The RAM user must have the permissions to manage Simple Log Service EPS resources. For more information, refer to <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorization</a>.</li>
-     * <li>You have obtained the name and region of the project to which the logs belong. For more information on how to query this information, refer to <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>. Operation logs are available for tracking changes.</li>
-     * <li>A maximum of 200 Logstores or Metricstores can be created in a project.</li>
-     * <li>After the data retention period that you specified expires, the data is deleted.</li>
+     * <li>You must specify an existing Metricstore for this operation.</li>
+     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     *  The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The RAM user must have permissions to manage Simple Log Service resources, such as Operation logs and EPS resource. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and configure authorization</a>.</li>
+     * <li>Identify the name and region of the project to which the logs you query belong. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a>.</li>
+     * <li>You can create up to 200 Logstores or Metricstores in a project.</li>
+     * <li>Time series data is deleted when the data retention period expires.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -7242,15 +8300,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <p>A <a href="https://help.aliyun.com/document_detail/171723.html">Metricstore</a> is used to store <a href="https://help.aliyun.com/document_detail/174965.html">time series data</a>.
-     * This operation is used only to query the configurations of a Metricstore. To query time series data in a Metricstore, refer to <a href="https://help.aliyun.com/document_detail/174968.html">Query and analysis</a> and <a href="https://help.aliyun.com/document_detail/2771318.html">GetLogsV2</a>.</p>
+     * This operation only queries the configurations of a Metricstore. To query time series data in a Metricstore, see <a href="https://help.aliyun.com/document_detail/174968.html">Query and analysis</a> and <a href="https://help.aliyun.com/document_detail/2771318.html">GetLogsV2</a>.</p>
      * <ul>
-     * <li>This operation requires an existing Metricstore.</li>
-     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. Specify the project in the Host.</li>
-     * <li>An AccessKey pair has been created and obtained. For more information, refer to <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     *  The AccessKey pair of an Alibaba Cloud account has access permissions on all API operations and poses high security risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The RAM user must have the permissions to manage Simple Log Service EPS resources. For more information, refer to <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorization</a>.</li>
-     * <li>You have obtained the name and region of the project to which the logs belong. For more information on how to query this information, refer to <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>. Operation logs are available for tracking changes.</li>
-     * <li>A maximum of 200 Logstores or Metricstores can be created in a project.</li>
-     * <li>After the data retention period that you specified expires, the data is deleted.</li>
+     * <li>You must specify an existing Metricstore for this operation.</li>
+     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     *  The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The RAM user must have permissions to manage Simple Log Service resources, such as Operation logs and EPS resource. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and configure authorization</a>.</li>
+     * <li>Identify the name and region of the project to which the logs you query belong. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a>.</li>
+     * <li>You can create up to 200 Logstores or Metricstores in a project.</li>
+     * <li>Time series data is deleted when the data retention period expires.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -7265,19 +8323,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>MetricStore supports two billing modes: <a href="https://help.aliyun.com/document_detail/48220.html">pay-by-feature</a> and <a href="https://help.aliyun.com/document_detail/2365756.html">pay-by-write-traffic</a>.</p>
+     * <p>A Metricstore supports two billing methods: <a href="https://help.aliyun.com/document_detail/48220.html">pay-by-feature</a> and <a href="https://help.aliyun.com/document_detail/2365756.html">pay-by-ingested-data</a>.</p>
      * <ul>
-     * <li>You must specify an existing MetricStore when you call this operation.</li>
-     * <li>In the request syntax, Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>An AccessKey pair is required. For more information, see<a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations, which is high risk. We recommend that you create and use a RAM user to call API operations or perform routine O\&amp;M. The RAM user must have permissions to manage Simple Log Service resources. For more information, see<a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user</a>.</li>
-     * <li>Before you call this operation, make sure that you have obtained the project name and region of the logs. For more information, see<a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
-     * <li>You can create up to 200 Logstores or MetricStores in a project.</li>
-     * <li>When metric data reaches the retention period that you configured, the data is deleted.</li>
+     * <li>This operation requires an existing Metricstore.</li>
+     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions on all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The RAM user must have permissions to manage Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant permissions to the RAM user</a>.</li>
+     * <li>You have identified the project name and region of the logs you query. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a>.</li>
+     * <li>Up to 200 Logstores or Metricstores can be created in a single project.</li>
+     * <li>Time series data is deleted after the configured data retention period expires.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the billing mode of a Metricstore.</p>
+     * <p>Queries the current billing method of a specified Metricstore.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -7306,19 +8364,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>MetricStore supports two billing modes: <a href="https://help.aliyun.com/document_detail/48220.html">pay-by-feature</a> and <a href="https://help.aliyun.com/document_detail/2365756.html">pay-by-write-traffic</a>.</p>
+     * <p>A Metricstore supports two billing methods: <a href="https://help.aliyun.com/document_detail/48220.html">pay-by-feature</a> and <a href="https://help.aliyun.com/document_detail/2365756.html">pay-by-ingested-data</a>.</p>
      * <ul>
-     * <li>You must specify an existing MetricStore when you call this operation.</li>
-     * <li>In the request syntax, Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>An AccessKey pair is required. For more information, see<a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations, which is high risk. We recommend that you create and use a RAM user to call API operations or perform routine O\&amp;M. The RAM user must have permissions to manage Simple Log Service resources. For more information, see<a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user</a>.</li>
-     * <li>Before you call this operation, make sure that you have obtained the project name and region of the logs. For more information, see<a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
-     * <li>You can create up to 200 Logstores or MetricStores in a project.</li>
-     * <li>When metric data reaches the retention period that you configured, the data is deleted.</li>
+     * <li>This operation requires an existing Metricstore.</li>
+     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions on all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The RAM user must have permissions to manage Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant permissions to the RAM user</a>.</li>
+     * <li>You have identified the project name and region of the logs you query. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a>.</li>
+     * <li>Up to 200 Logstores or Metricstores can be created in a single project.</li>
+     * <li>Time series data is deleted after the configured data retention period expires.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries the billing mode of a Metricstore.</p>
+     * <p>Queries the current billing method of a specified Metricstore.</p>
      * @return GetMetricStoreMeteringModeResponse
      */
     public GetMetricStoreMeteringModeResponse getMetricStoreMeteringMode(String project, String metricStore) throws Exception {
@@ -7329,7 +8387,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the specified OSS data shipping job.</p>
+     * <p>Retrieves a specified OSS data shipping job.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -7358,7 +8416,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the specified OSS data shipping job.</p>
+     * <p>Retrieves a specified OSS data shipping job.</p>
      * @return GetOSSExportResponse
      */
     public GetOSSExportResponse getOSSExport(String project, String ossExportName) throws Exception {
@@ -7369,7 +8427,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of a specified OSS-HDFS delivery job.</p>
+     * <p>Retrieves the specified OSS-HDFS data shipping job.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -7398,7 +8456,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of a specified OSS-HDFS delivery job.</p>
+     * <p>Retrieves the specified OSS-HDFS data shipping job.</p>
      * @return GetOSSHDFSExportResponse
      */
     public GetOSSHDFSExportResponse getOSSHDFSExport(String project, String ossExportName) throws Exception {
@@ -7450,10 +8508,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h3>Operation description</h3>
-     * <p>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</p>
+     * <p>The host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of a specified project.</p>
+     * <p>Queries the details of the specified project.</p>
      * 
      * @param request GetProjectRequest
      * @param headers map
@@ -7491,10 +8549,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h3>Operation description</h3>
-     * <p>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</p>
+     * <p>The host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of a specified project.</p>
+     * <p>Queries the details of the specified project.</p>
      * 
      * @param request GetProjectRequest
      * @return GetProjectResponse
@@ -7507,20 +8565,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Usage notes</h3>
+     * <h3>Operation description</h3>
      * <ul>
-     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
+     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * An Alibaba Cloud account AccessKey pair has access permissions on all API operations, which poses high risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must have the permissions to manage Simple Log Service Operation logs and the EPS resource. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a Resource Access Management (RAM) user and authorization</a>.</li>
+     * <li>The name and region of the project to which the logs belong are identified. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
      * <li>Indexes are configured before you query logs. For more information, see <a href="https://help.aliyun.com/document_detail/90732.html">Create indexes</a>.</li>
-     * <li>Limits are imposed when you use Simple Log Service to query logs. We recommend that you specify query statements and query time ranges based on the limits. For more information, see <a href="https://help.aliyun.com/document_detail/43772.html">Log search overview</a> and <a href="https://help.aliyun.com/document_detail/53608.html">Log analysis overview</a>.</li>
-     * <li>You must set query to a standard SQL statement.</li>
-     * <li>You must specify a Logstore in the FROM clause of an SQL statement. A Logstore can be used as an SQL table.</li>
-     * <li>You must specify a time range in an SQL statement by using the <strong>date</strong> or <strong>time</strong> parameter. The value of the <strong>date</strong> parameter is a timestamp. The value of the <strong>time</strong> parameter is an integer, and the unit of the value is seconds.</li>
+     * <li>Simple Log Service has limits on log queries. Design appropriate query and analytic statements and use appropriate query time range Settings. For more information, see <a href="https://help.aliyun.com/document_detail/43772.html">Limits on log queries</a> and <a href="https://help.aliyun.com/document_detail/53608.html">Limits on log analysis</a>.</li>
+     * <li>The query parameter is a standard SQL query statement.</li>
+     * <li>The Logstore to be queried is specified in the FROM clause of the query statement. You can consider a Logstore as a table in SQL.</li>
+     * <li>You must specify the time range to query in the SQL condition. The time range is specified by <strong>date</strong> (Timestamp type) or <strong>time</strong> (Integer type, in seconds).</li>
      * </ul>
      * <h3>Authentication resources</h3>
-     * <p>The following table describes the authorization information that is required for this operation. You can add the information to the Action element of a RAM policy statement to grant a RAM user or a RAM role the permissions to call this operation.</p>
+     * <p>The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM access policy statement to grant a Resource Access Management (RAM) user or RAM role the permissions to invoke this API operation.</p>
      * <table>
      * <thead>
      * <tr>
@@ -7535,7 +8593,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tbody></table>
      * 
      * <b>summary</b> : 
-     * <p>Queries logs in a project. You can use this operation to query logs at the project level.</p>
+     * <p>Queries logs in a specified project. This operation is a project-level SQL query operation.</p>
      * 
      * @param request GetProjectLogsRequest
      * @param headers map
@@ -7576,20 +8634,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Usage notes</h3>
+     * <h3>Operation description</h3>
      * <ul>
-     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
+     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * An Alibaba Cloud account AccessKey pair has access permissions on all API operations, which poses high risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must have the permissions to manage Simple Log Service Operation logs and the EPS resource. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a Resource Access Management (RAM) user and authorization</a>.</li>
+     * <li>The name and region of the project to which the logs belong are identified. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
      * <li>Indexes are configured before you query logs. For more information, see <a href="https://help.aliyun.com/document_detail/90732.html">Create indexes</a>.</li>
-     * <li>Limits are imposed when you use Simple Log Service to query logs. We recommend that you specify query statements and query time ranges based on the limits. For more information, see <a href="https://help.aliyun.com/document_detail/43772.html">Log search overview</a> and <a href="https://help.aliyun.com/document_detail/53608.html">Log analysis overview</a>.</li>
-     * <li>You must set query to a standard SQL statement.</li>
-     * <li>You must specify a Logstore in the FROM clause of an SQL statement. A Logstore can be used as an SQL table.</li>
-     * <li>You must specify a time range in an SQL statement by using the <strong>date</strong> or <strong>time</strong> parameter. The value of the <strong>date</strong> parameter is a timestamp. The value of the <strong>time</strong> parameter is an integer, and the unit of the value is seconds.</li>
+     * <li>Simple Log Service has limits on log queries. Design appropriate query and analytic statements and use appropriate query time range Settings. For more information, see <a href="https://help.aliyun.com/document_detail/43772.html">Limits on log queries</a> and <a href="https://help.aliyun.com/document_detail/53608.html">Limits on log analysis</a>.</li>
+     * <li>The query parameter is a standard SQL query statement.</li>
+     * <li>The Logstore to be queried is specified in the FROM clause of the query statement. You can consider a Logstore as a table in SQL.</li>
+     * <li>You must specify the time range to query in the SQL condition. The time range is specified by <strong>date</strong> (Timestamp type) or <strong>time</strong> (Integer type, in seconds).</li>
      * </ul>
      * <h3>Authentication resources</h3>
-     * <p>The following table describes the authorization information that is required for this operation. You can add the information to the Action element of a RAM policy statement to grant a RAM user or a RAM role the permissions to call this operation.</p>
+     * <p>The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM access policy statement to grant a Resource Access Management (RAM) user or RAM role the permissions to invoke this API operation.</p>
      * <table>
      * <thead>
      * <tr>
@@ -7604,7 +8662,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tbody></table>
      * 
      * <b>summary</b> : 
-     * <p>Queries logs in a project. You can use this operation to query logs at the project level.</p>
+     * <p>Queries logs in a specified project. This operation is a project-level SQL query operation.</p>
      * 
      * @param request GetProjectLogsRequest
      * @return GetProjectLogsResponse
@@ -7617,16 +8675,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a>Usage notes</h3>
+     * <h3>Operation description</h3>
      * <ul>
-     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a></li>
+     * <li>The host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the host. For more information about the format, see <a href="https://help.aliyun.com/document_detail/3181037.html">Host format in API requests</a>.</li>
+     * <li>You have created and obtained an AccessKey pair. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high security risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must have the required authorization to manage Simple Log Service resources, such as Operation logs and EPS resource settings. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a Resource Access Management (RAM) user and grant authorization</a>.</li>
+     * <li>You have identified the name and region of the project whose logs you want to query. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries a project policy.</p>
+     * <p>Performs a query for the access policy of a project.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -7655,16 +8713,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a>Usage notes</h3>
+     * <h3>Operation description</h3>
      * <ul>
-     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a></li>
+     * <li>The host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the host. For more information about the format, see <a href="https://help.aliyun.com/document_detail/3181037.html">Host format in API requests</a>.</li>
+     * <li>You have created and obtained an AccessKey pair. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high security risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must have the required authorization to manage Simple Log Service resources, such as Operation logs and EPS resource settings. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a Resource Access Management (RAM) user and grant authorization</a>.</li>
+     * <li>You have identified the name and region of the project whose logs you want to query. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries a project policy.</p>
+     * <p>Performs a query for the access policy of a project.</p>
      * @return GetProjectPolicyResponse
      */
     public GetProjectPolicyResponse getProjectPolicy(String project) throws Exception {
@@ -7722,7 +8780,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves information about an S3 import task.</p>
+     * <p>Retrieves the S3 import task information.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -7751,7 +8809,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves information about an S3 import task.</p>
+     * <p>Retrieves the S3 import task information.</p>
      * @return GetS3IngestionResponse
      */
     public GetS3IngestionResponse getS3Ingestion(String project, String s3IngestionName) throws Exception {
@@ -7850,7 +8908,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a specified scheduled query job.</p>
+     * <p>Retrieves the specified scheduled query.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -7879,7 +8937,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a specified scheduled query job.</p>
+     * <p>Retrieves the specified scheduled query.</p>
      * @return GetScheduledSQLResponse
      */
     public GetScheduledSQLResponse getScheduledSQL(String project, String scheduledSQLName) throws Exception {
@@ -7931,6 +8989,50 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.getSlsServiceWithOptions(headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the internal generation status.</p>
+     * 
+     * @param request GetSourceModelStatusRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetSourceModelStatusResponse
+     */
+    public GetSourceModelStatusResponse getSourceModelStatusWithOptions(String project, GetSourceModelStatusRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, String> hostMap = new java.util.HashMap<>();
+        hostMap.put("project", project);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("hostMap", hostMap),
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetSourceModelStatus"),
+            new TeaPair("version", "2020-12-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/source-models/status"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new GetSourceModelStatusResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the internal generation status.</p>
+     * 
+     * @param request GetSourceModelStatusRequest
+     * @return GetSourceModelStatusResponse
+     */
+    public GetSourceModelStatusResponse getSourceModelStatus(String project, GetSourceModelStatusRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getSourceModelStatusWithOptions(project, request, headers, runtime);
     }
 
     /**
@@ -8015,7 +9117,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the index configuration of a storeview by name. Only storeviews of the Logstore type are supported.</p>
+     * <p>Queries the indexes of a storeview by name. Only storeviews of the Logstore type are supported.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -8044,13 +9146,117 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the index configuration of a storeview by name. Only storeviews of the Logstore type are supported.</p>
+     * <p>Queries the indexes of a storeview by name. Only storeviews of the Logstore type are supported.</p>
      * @return GetStoreViewIndexResponse
      */
     public GetStoreViewIndexResponse getStoreViewIndex(String project, String name) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.getStoreViewIndexWithOptions(project, name, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>A thread is a continuous conversation context of a DataAgent. This operation returns only the basic information of the thread, including the title, status, custom attributes, associated Simple Log Service resources, and creation and update times. To obtain the conversation content of the thread, call GetThreadData. If the thread does not exist or has been deleted, a 404 error is returned.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the basic information of a specific thread under a specified DataAgent, including the title, status, associated Simple Log Service resource, version number, and time.</p>
+     * 
+     * @param request GetThreadRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetThreadResponse
+     */
+    public GetThreadResponse getThreadWithOptions(String name, String threadId, GetThreadRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetThread"),
+            new TeaPair("version", "2020-12-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/dataagents/" + name + "/threads/" + threadId + ""),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new GetThreadResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>A thread is a continuous conversation context of a DataAgent. This operation returns only the basic information of the thread, including the title, status, custom attributes, associated Simple Log Service resources, and creation and update times. To obtain the conversation content of the thread, call GetThreadData. If the thread does not exist or has been deleted, a 404 error is returned.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the basic information of a specific thread under a specified DataAgent, including the title, status, associated Simple Log Service resource, version number, and time.</p>
+     * 
+     * @param request GetThreadRequest
+     * @return GetThreadResponse
+     */
+    public GetThreadResponse getThread(String name, String threadId, GetThreadRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getThreadWithOptions(name, threadId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>The session data is organized in the data array by conversation turn. Each element corresponds to a turn and contains the messages generated in that turn, along with the request ID and Tracing Analysis ID of the request that initiated the turn. The message structure is consistent with the messages returned in the stream of CreateChat. You can use callId and parentCallId to revert the execute hierarchy of the agent, use contents to obtain text content, use events to track node status changes, and use tools and agents to understand the execute procedure. For long sessions, use nextToken to read the data page by page.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves the conversation data of a specified thread and returns the messages generated in each turn in chronological order with pagination.</p>
+     * 
+     * @param request GetThreadDataRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetThreadDataResponse
+     */
+    public GetThreadDataResponse getThreadDataWithOptions(String name, String threadId, GetThreadDataRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("maxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("nextToken", request.nextToken);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetThreadData"),
+            new TeaPair("version", "2020-12-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/dataagents/" + name + "/threads/" + threadId + "/data"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new GetThreadDataResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>The session data is organized in the data array by conversation turn. Each element corresponds to a turn and contains the messages generated in that turn, along with the request ID and Tracing Analysis ID of the request that initiated the turn. The message structure is consistent with the messages returned in the stream of CreateChat. You can use callId and parentCallId to revert the execute hierarchy of the agent, use contents to obtain text content, use events to track node status changes, and use tools and agents to understand the execute procedure. For long sessions, use nextToken to read the data page by page.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves the conversation data of a specified thread and returns the messages generated in each turn in chronological order with pagination.</p>
+     * 
+     * @param request GetThreadDataRequest
+     * @return GetThreadDataResponse
+     */
+    public GetThreadDataResponse getThreadData(String name, String threadId, GetThreadDataRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getThreadDataWithOptions(name, threadId, request, headers, runtime);
     }
 
     /**
@@ -8110,10 +9316,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The endpoint for this API is available only in the China (Shanghai) and Singapore regions.</p>
+     * <p>The endpoint for this API operation can only be China (Shanghai) or Singapore.</p>
      * 
      * <b>summary</b> : 
-     * <p>Lists the AI tools provided by the observability service, including Copilot capabilities for various services.</p>
+     * <p>Retrieves the list of intelligent tools provided by the cloud-native observability platform, including Copilot-related capabilities for various observability services.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -8139,10 +9345,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The endpoint for this API is available only in the China (Shanghai) and Singapore regions.</p>
+     * <p>The endpoint for this API operation can only be China (Shanghai) or Singapore.</p>
      * 
      * <b>summary</b> : 
-     * <p>Lists the AI tools provided by the observability service, including Copilot capabilities for various services.</p>
+     * <p>Retrieves the list of intelligent tools provided by the cloud-native observability platform, including Copilot-related capabilities for various observability services.</p>
      * @return ListAiToolsResponse
      */
     public ListAiToolsResponse listAiTools() throws Exception {
@@ -8211,10 +9417,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is available only in the China (Shanghai) and Singapore regions.</p>
+     * <p>The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.</p>
      * 
      * <b>summary</b> : 
-     * <p>Lists the data records in a specified dataset.</p>
+     * <p>Lists all data in centralized data storage.</p>
      * 
      * @param request ListAnnotationDataRequest
      * @param headers map
@@ -8252,10 +9458,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is available only in the China (Shanghai) and Singapore regions.</p>
+     * <p>The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.</p>
      * 
      * <b>summary</b> : 
-     * <p>Lists the data records in a specified dataset.</p>
+     * <p>Lists all data in centralized data storage.</p>
      * 
      * @param request ListAnnotationDataRequest
      * @return ListAnnotationDataResponse
@@ -8268,10 +9474,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The endpoint for this operation is available only in the China (Shanghai) and Singapore regions.</p>
+     * <p>The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.</p>
      * 
      * <b>summary</b> : 
-     * <p>Returns a list of dataset structs.</p>
+     * <p>Retrieves a list of dataset structs.</p>
      * 
      * @param request ListAnnotationDataSetsRequest
      * @param headers map
@@ -8309,10 +9515,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The endpoint for this operation is available only in the China (Shanghai) and Singapore regions.</p>
+     * <p>The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.</p>
      * 
      * <b>summary</b> : 
-     * <p>Returns a list of dataset structs.</p>
+     * <p>Retrieves a list of dataset structs.</p>
      * 
      * @param request ListAnnotationDataSetsRequest
      * @return ListAnnotationDataSetsResponse
@@ -8325,10 +9531,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API operation is available only in the China (Shanghai) and Singapore regions.</p>
+     * <p>The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.</p>
      * 
      * <b>summary</b> : 
-     * <p>Lists annotation label tables.</p>
+     * <p>Retrieves a list of tag tables.</p>
      * 
      * @param request ListAnnotationLabelsRequest
      * @param headers map
@@ -8366,10 +9572,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API operation is available only in the China (Shanghai) and Singapore regions.</p>
+     * <p>The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.</p>
      * 
      * <b>summary</b> : 
-     * <p>Lists annotation label tables.</p>
+     * <p>Retrieves a list of tag tables.</p>
      * 
      * @param request ListAnnotationLabelsRequest
      * @return ListAnnotationLabelsResponse
@@ -8384,9 +9590,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>Use the <code>allowedStore</code> parameter to filter the returned API keys. Only API keys that are allowed to write to the specified Logstore or Metricstore are returned.</li>
+     * <li>You can use the <code>allowedStore</code> parameter to filter the returned API keys and return only the API keys that are allowed to write to a specified Logstore or Metricstore.</li>
      * <li>If you do not specify the <code>allowedStore</code> parameter, all API keys in the project are returned.</li>
-     * <li>The <code>log:ListApiKeys</code> permission is considered a sensitive permission and should be granted with caution.</li>
+     * <li>The <code>log:ListApiKeys</code> permission is considered a sensitive permission and must be granted with caution.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -8437,9 +9643,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>Use the <code>allowedStore</code> parameter to filter the returned API keys. Only API keys that are allowed to write to the specified Logstore or Metricstore are returned.</li>
+     * <li>You can use the <code>allowedStore</code> parameter to filter the returned API keys and return only the API keys that are allowed to write to a specified Logstore or Metricstore.</li>
      * <li>If you do not specify the <code>allowedStore</code> parameter, all API keys in the project are returned.</li>
-     * <li>The <code>log:ListApiKeys</code> permission is considered a sensitive permission and should be granted with caution.</li>
+     * <li>The <code>log:ListApiKeys</code> permission is considered a sensitive permission and must be granted with caution.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -8456,7 +9662,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists Azure Blob ingestion tasks.</p>
+     * <p>Lists Azure Blob import jobs.</p>
      * 
      * @param request ListAzureBlobIngestionRequest
      * @param headers map
@@ -8501,7 +9707,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists Azure Blob ingestion tasks.</p>
+     * <p>Lists Azure Blob import jobs.</p>
      * 
      * @param request ListAzureBlobIngestionRequest
      * @return ListAzureBlobIngestionResponse
@@ -8514,10 +9720,70 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API operation is available only at the endpoints in the following regions: China (Shanghai), Singapore, and Heyuan Automotive Compliance Cloud (cn-heyuan-acdr-1).</p>
+     * <ul>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>This operation is part of the upgraded custom domain name feature and is being gradually rolled out across regions. Refer to the console for actual availability.</li>
+     * <li>This operation returns all custom domain names bound to the current project and the metadata of their hosted HTTPS certificates. The default upper limit is 10 per project. The response body is a JSON array. If no custom domain names are bound, an empty array <code>[]</code> is returned.</li>
+     * <li>If a custom domain name does not host an HTTPS certificate, the corresponding record does not contain the <code>certificate</code> field. This operation returns only certificate metadata and does not return the plaintext or ciphertext of the private key.</li>
+     * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Lists the collection rules for logs from Alibaba Cloud services.</p>
+     * <p>Queries the custom domain names bound to a project.</p>
+     * 
+     * @param request ListCnameRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListCnameResponse
+     */
+    public ListCnameResponse listCnameWithOptions(String project, ListCnameRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, String> hostMap = new java.util.HashMap<>();
+        hostMap.put("project", project);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("hostMap", hostMap),
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListCname"),
+            new TeaPair("version", "2020-12-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/cname"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "array")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new ListCnameResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>This operation is part of the upgraded custom domain name feature and is being gradually rolled out across regions. Refer to the console for actual availability.</li>
+     * <li>This operation returns all custom domain names bound to the current project and the metadata of their hosted HTTPS certificates. The default upper limit is 10 per project. The response body is a JSON array. If no custom domain names are bound, an empty array <code>[]</code> is returned.</li>
+     * <li>If a custom domain name does not host an HTTPS certificate, the corresponding record does not contain the <code>certificate</code> field. This operation returns only certificate metadata and does not return the plaintext or ciphertext of the private key.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the custom domain names bound to a project.</p>
+     * 
+     * @param request ListCnameRequest
+     * @return ListCnameResponse
+     */
+    public ListCnameResponse listCname(String project, ListCnameRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listCnameWithOptions(project, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>This operation is available only at the following service endpoints: China (Shanghai), Singapore, and cn-heyuan-acdr-1 (Heyuan Chinese Automotive Compliance Cloud).</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Lists the collection rules for cloud service log collection.</p>
      * 
      * @param request ListCollectionPoliciesRequest
      * @param headers map
@@ -8575,10 +9841,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API operation is available only at the endpoints in the following regions: China (Shanghai), Singapore, and Heyuan Automotive Compliance Cloud (cn-heyuan-acdr-1).</p>
+     * <p>This operation is available only at the following service endpoints: China (Shanghai), Singapore, and cn-heyuan-acdr-1 (Heyuan Chinese Automotive Compliance Cloud).</p>
      * 
      * <b>summary</b> : 
-     * <p>Lists the collection rules for logs from Alibaba Cloud services.</p>
+     * <p>Lists the collection rules for cloud service log collection.</p>
      * 
      * @param request ListCollectionPoliciesRequest
      * @return ListCollectionPoliciesResponse
@@ -8733,15 +9999,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Usage notes</h3>
+     * <h3>Operation description</h3>
      * <ul>
-     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong, the region of the project, and the name of the Logstore to which the logs belong. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage a Logstore</a>.</li>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to invoke API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must have permissions to manage the Simple Log Service EPS resource and Operation logs. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a Resource Access Management (RAM) user and authorization</a>.</li>
+     * <li>The name of the project to which the logs you want to query belong, the region, and the name of the Logstore are determined. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage a Logstore</a>.</li>
      * </ul>
      * <h3>Authentication resources</h3>
-     * <p>The following table describes the authorization information that is required for this operation. You can add the information to the Action element of a RAM policy statement to grant a RAM user or a RAM role the permissions to call this operation.</p>
+     * <p>The following table lists the authorization information of the API operation. You can add the information to the Action element of a RAM access policy statement to grant a Resource Access Management (RAM) user or a RAM role the permissions to invoke this API operation.</p>
      * <table>
      * <thead>
      * <tr>
@@ -8756,7 +10022,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tbody></table>
      * 
      * <b>summary</b> : 
-     * <p>Queries all consumer groups of a Logstore.</p>
+     * <p>Queries all consumer groups of a specified Logstore.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -8785,15 +10051,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Usage notes</h3>
+     * <h3>Operation description</h3>
      * <ul>
-     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong, the region of the project, and the name of the Logstore to which the logs belong. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage a Logstore</a>.</li>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to invoke API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must have permissions to manage the Simple Log Service EPS resource and Operation logs. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a Resource Access Management (RAM) user and authorization</a>.</li>
+     * <li>The name of the project to which the logs you want to query belong, the region, and the name of the Logstore are determined. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage a Logstore</a>.</li>
      * </ul>
      * <h3>Authentication resources</h3>
-     * <p>The following table describes the authorization information that is required for this operation. You can add the information to the Action element of a RAM policy statement to grant a RAM user or a RAM role the permissions to call this operation.</p>
+     * <p>The following table lists the authorization information of the API operation. You can add the information to the Action element of a RAM access policy statement to grant a Resource Access Management (RAM) user or a RAM role the permissions to invoke this API operation.</p>
      * <table>
      * <thead>
      * <tr>
@@ -8808,7 +10074,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tbody></table>
      * 
      * <b>summary</b> : 
-     * <p>Queries all consumer groups of a Logstore.</p>
+     * <p>Queries all consumer groups of a specified Logstore.</p>
      * @return ListConsumerGroupResponse
      */
     public ListConsumerGroupResponse listConsumerGroup(String project, String logstore) throws Exception {
@@ -8819,12 +10085,91 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Description</h3>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project name in the Host.</li>
-     * <li>Create an AccessKey pair. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * An AccessKey pair for an Alibaba Cloud account has the permissions to call all API operations. This is a high-risk practice. We recommend that you create and use a RAM user to call API operations or perform routine O\&amp;M. The RAM user must have the permissions to manage Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create and authorize a RAM user</a>.</li>
-     * <li>Identify the name and region of the project that contains the logs you want to query. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a>.</li>
+     * <li>This operation queries ContextModel resources under the current account and returns them in descending order of update time.</li>
+     * <li>Three types of filters are supported and can be combined (AND relationship): fuzzy filter by name (<code>name</code>), fuzzy filter by name, display name, or description (<code>keyword</code>), and exact reverse lookup by referenced project (<code>projectName</code>).</li>
+     * <li>The pagination parameter <code>page</code> starts from 1. If <code>page</code> or <code>size</code> exceeds the valid range, the server truncates it to the boundary value without returning an error.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Lists semantic models.</p>
+     * 
+     * @param request ListContextModelsRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListContextModelsResponse
+     */
+    public ListContextModelsResponse listContextModelsWithOptions(ListContextModelsRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.keyword)) {
+            query.put("keyword", request.keyword);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.name)) {
+            query.put("name", request.name);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.page)) {
+            query.put("page", request.page);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.projectName)) {
+            query.put("projectName", request.projectName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.size)) {
+            query.put("size", request.size);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListContextModels"),
+            new TeaPair("version", "2020-12-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/context-models"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new ListContextModelsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <h2>Request description</h2>
+     * <ul>
+     * <li>This operation queries ContextModel resources under the current account and returns them in descending order of update time.</li>
+     * <li>Three types of filters are supported and can be combined (AND relationship): fuzzy filter by name (<code>name</code>), fuzzy filter by name, display name, or description (<code>keyword</code>), and exact reverse lookup by referenced project (<code>projectName</code>).</li>
+     * <li>The pagination parameter <code>page</code> starts from 1. If <code>page</code> or <code>size</code> exceeds the valid range, the server truncates it to the boundary value without returning an error.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Lists semantic models.</p>
+     * 
+     * @param request ListContextModelsRequest
+     * @return ListContextModelsResponse
+     */
+    public ListContextModelsResponse listContextModels(ListContextModelsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listContextModelsWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <h3>Operation description</h3>
+     * <ul>
+     * <li>The Host in the request syntax consists of the Project name and the Simple Log Service endpoint. You must specify the Project in the Host.</li>
+     * <li>An AccessKey pair has been created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
+     *  An Alibaba Cloud account AccessKey pair has access permissions on all API operations, which poses high security risks. We strongly recommend that you create and use a Resource Access Management (RAM) user for API access or routine O&amp;M. The RAM user must have permissions to operate Simple Log Service EPS resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorization</a>.</li>
+     * <li>You have determined the name and region of the Project to which the logs you want to query belong. For information about how to query this information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a Project</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -8887,12 +10232,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Description</h3>
+     * <h3>Operation description</h3>
      * <ul>
-     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project name in the Host.</li>
-     * <li>Create an AccessKey pair. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * An AccessKey pair for an Alibaba Cloud account has the permissions to call all API operations. This is a high-risk practice. We recommend that you create and use a RAM user to call API operations or perform routine O\&amp;M. The RAM user must have the permissions to manage Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create and authorize a RAM user</a>.</li>
-     * <li>Identify the name and region of the project that contains the logs you want to query. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a>.</li>
+     * <li>The Host in the request syntax consists of the Project name and the Simple Log Service endpoint. You must specify the Project in the Host.</li>
+     * <li>An AccessKey pair has been created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
+     *  An Alibaba Cloud account AccessKey pair has access permissions on all API operations, which poses high security risks. We strongly recommend that you create and use a Resource Access Management (RAM) user for API access or routine O&amp;M. The RAM user must have permissions to operate Simple Log Service EPS resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorization</a>.</li>
+     * <li>You have determined the name and region of the Project to which the logs you want to query belong. For information about how to query this information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a Project</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -8905,6 +10250,85 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.listDashboardWithOptions(project, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <h2>Filtering</h2>
+     * <ul>
+     * <li>The keyword parameter performs case-insensitive substring matching against the name, display name, or description. The % and _ characters in the search term are treated as literals, not wildcards.</li>
+     * </ul>
+     * <h2>Sorting and pagination</h2>
+     * <ul>
+     * <li>Results are sorted by creation time in descending order.</li>
+     * <li>Pagination uses the nextToken cursor. Pass the nextToken returned in the previous response to retrieve the next page. If the response does not contain a nextToken, there are no more pages. This value is an opaque string. Do not parse or construct it.</li>
+     * <li>If maxResults exceeds the valid range, the server silently truncates it to the boundary value without returning an error.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the DataAgents under the current account, supports fuzzy filtering by keyword, and returns paginated results sorted by creation time in descending order.</p>
+     * 
+     * @param request ListDataAgentsRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListDataAgentsResponse
+     */
+    public ListDataAgentsResponse listDataAgentsWithOptions(ListDataAgentsRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.keyword)) {
+            query.put("keyword", request.keyword);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("maxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("nextToken", request.nextToken);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListDataAgents"),
+            new TeaPair("version", "2020-12-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/dataagents"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new ListDataAgentsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <h2>Filtering</h2>
+     * <ul>
+     * <li>The keyword parameter performs case-insensitive substring matching against the name, display name, or description. The % and _ characters in the search term are treated as literals, not wildcards.</li>
+     * </ul>
+     * <h2>Sorting and pagination</h2>
+     * <ul>
+     * <li>Results are sorted by creation time in descending order.</li>
+     * <li>Pagination uses the nextToken cursor. Pass the nextToken returned in the previous response to retrieve the next page. If the response does not contain a nextToken, there are no more pages. This value is an opaque string. Do not parse or construct it.</li>
+     * <li>If maxResults exceeds the valid range, the server silently truncates it to the boundary value without returning an error.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the DataAgents under the current account, supports fuzzy filtering by keyword, and returns paginated results sorted by creation time in descending order.</p>
+     * 
+     * @param request ListDataAgentsRequest
+     * @return ListDataAgentsResponse
+     */
+    public ListDataAgentsResponse listDataAgents(ListDataAgentsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listDataAgentsWithOptions(request, headers, runtime);
     }
 
     /**
@@ -8979,7 +10403,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists log download tasks in a specified project.</p>
+     * <p>Lists the log download tasks in a specified project.</p>
      * 
      * @param request ListDownloadJobsRequest
      * @param headers map
@@ -9024,7 +10448,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists log download tasks in a specified project.</p>
+     * <p>Lists the log download tasks in a specified project.</p>
      * 
      * @param request ListDownloadJobsRequest
      * @return ListDownloadJobsResponse
@@ -9095,7 +10519,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the Elasticsearch and OpenSearch ingestion jobs.</p>
+     * <p>Lists ES/OpenSearch import tasks.</p>
      * 
      * @param request ListElasticsearchIngestionsRequest
      * @param headers map
@@ -9140,7 +10564,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the Elasticsearch and OpenSearch ingestion jobs.</p>
+     * <p>Lists ES/OpenSearch import tasks.</p>
      * 
      * @param request ListElasticsearchIngestionsRequest
      * @return ListElasticsearchIngestionsResponse
@@ -9153,7 +10577,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists Google Cloud Storage (GCS) file import jobs.</p>
+     * <p>Lists GCP Cloud Storage file import tasks.</p>
      * 
      * @param request ListGCSIngestionsRequest
      * @param headers map
@@ -9198,7 +10622,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists Google Cloud Storage (GCS) file import jobs.</p>
+     * <p>Lists GCP Cloud Storage file import tasks.</p>
      * 
      * @param request ListGCSIngestionsRequest
      * @return ListGCSIngestionsResponse
@@ -9475,7 +10899,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the names of Logtail pipeline configurations that meet specified criteria.</p>
+     * <p>Lists the names of Logtail pipeline configurations that meet specified conditions.</p>
      * 
      * @param request ListLogtailPipelineConfigRequest
      * @param headers map
@@ -9528,7 +10952,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the names of Logtail pipeline configurations that meet specified criteria.</p>
+     * <p>Lists the names of Logtail pipeline configurations that meet specified conditions.</p>
      * 
      * @param request ListLogtailPipelineConfigRequest
      * @return ListLogtailPipelineConfigResponse
@@ -9605,10 +11029,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</p>
+     * <p>The Host consists of a project name and a Simple Log Service endpoint. You must specify the project in the Host.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of machines that are connected to Simple Log Service in a specified machine group.</p>
+     * <p>Lists the machines that are connected to Simple Log Service in a specified machine group.</p>
      * 
      * @param request ListMachinesRequest
      * @param headers map
@@ -9649,10 +11073,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</p>
+     * <p>The Host consists of a project name and a Simple Log Service endpoint. You must specify the project in the Host.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries a list of machines that are connected to Simple Log Service in a specified machine group.</p>
+     * <p>Lists the machines that are connected to Simple Log Service in a specified machine group.</p>
      * 
      * @param request ListMachinesRequest
      * @return ListMachinesResponse
@@ -9724,14 +11148,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>The Host consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</li>
-     * <li>Create and obtain an AccessKey pair. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * An AccessKey pair for an Alibaba Cloud account has permissions to access all APIs. This poses a high security risk. We recommend that you create and use a Resource Access Management (RAM) user for API access or daily O\&amp;M. The RAM user must have the permissions to manage Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create and authorize a RAM user</a>.</li>
-     * <li>Identify the name and region of the project that contains the logs to query. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a>.</li>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must have access permissions to manage the Simple Log Service EPS resource and Operation logs. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a Resource Access Management (RAM) user and grant authorization</a>.</li>
+     * <li>You have identified the name and region of the project to which the logs you want to query belong. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Lists MaxCompute delivery tasks.</p>
+     * <p>Lists MaxCompute data shipping jobs.</p>
      * 
      * @param request ListMaxComputeExportsRequest
      * @param headers map
@@ -9777,14 +11201,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>The Host consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</li>
-     * <li>Create and obtain an AccessKey pair. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * An AccessKey pair for an Alibaba Cloud account has permissions to access all APIs. This poses a high security risk. We recommend that you create and use a Resource Access Management (RAM) user for API access or daily O\&amp;M. The RAM user must have the permissions to manage Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create and authorize a RAM user</a>.</li>
-     * <li>Identify the name and region of the project that contains the logs to query. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a>.</li>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must have access permissions to manage the Simple Log Service EPS resource and Operation logs. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a Resource Access Management (RAM) user and grant authorization</a>.</li>
+     * <li>You have identified the name and region of the project to which the logs you want to query belong. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Lists MaxCompute delivery tasks.</p>
+     * <p>Lists MaxCompute data shipping jobs.</p>
      * 
      * @param request ListMaxComputeExportsRequest
      * @return ListMaxComputeExportsResponse
@@ -9962,7 +11386,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the OSS shipping jobs in a specified project.</p>
+     * <p>Lists the OSS data shipping jobs under a specified project.</p>
      * 
      * @param request ListOSSExportsRequest
      * @param headers map
@@ -10007,7 +11431,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the OSS shipping jobs in a specified project.</p>
+     * <p>Lists the OSS data shipping jobs under a specified project.</p>
      * 
      * @param request ListOSSExportsRequest
      * @return ListOSSExportsResponse
@@ -10020,7 +11444,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the OSS-HDFS export tasks in a specified project.</p>
+     * <p>Lists the OSS-HDFS data shipping jobs in a specified project.</p>
      * 
      * @param request ListOSSHDFSExportsRequest
      * @param headers map
@@ -10065,7 +11489,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the OSS-HDFS export tasks in a specified project.</p>
+     * <p>Lists the OSS-HDFS data shipping jobs in a specified project.</p>
      * 
      * @param request ListOSSHDFSExportsRequest
      * @return ListOSSHDFSExportsResponse
@@ -10078,7 +11502,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists OSS import tasks in a specified Project.</p>
+     * <p>Lists the OSS import jobs in a specified project.</p>
      * 
      * @param request ListOSSIngestionsRequest
      * @param headers map
@@ -10123,7 +11547,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists OSS import tasks in a specified Project.</p>
+     * <p>Lists the OSS import jobs in a specified project.</p>
      * 
      * @param request ListOSSIngestionsRequest
      * @return ListOSSIngestionsResponse
@@ -10137,10 +11561,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h3>Operation description</h3>
-     * <p>The Host consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</p>
+     * <p>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</p>
      * 
      * <b>summary</b> : 
-     * <p>Lists project information that meets the specified conditions.</p>
+     * <p>Lists the projects that meet the specified conditions.</p>
      * 
      * @param request ListProjectRequest
      * @param headers map
@@ -10195,10 +11619,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h3>Operation description</h3>
-     * <p>The Host consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</p>
+     * <p>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</p>
      * 
      * <b>summary</b> : 
-     * <p>Lists project information that meets the specified conditions.</p>
+     * <p>Lists the projects that meet the specified conditions.</p>
      * 
      * @param request ListProjectRequest
      * @return ListProjectResponse
@@ -10414,7 +11838,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the scheduled query jobs in a specified project.</p>
+     * <p>Lists the scheduled SQL jobs in a specified project.</p>
      * 
      * @param request ListScheduledSQLsRequest
      * @param headers map
@@ -10459,7 +11883,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the scheduled query jobs in a specified project.</p>
+     * <p>Lists the scheduled SQL jobs in a specified project.</p>
      * 
      * @param request ListScheduledSQLsRequest
      * @return ListScheduledSQLsResponse
@@ -10508,6 +11932,79 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.listShardsWithOptions(project, logstore, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <h2>Request description</h2>
+     * <ul>
+     * <li>This operation queries cross-region SourceModel resources in the current account.</li>
+     * <li>It supports exact filtering by region and project name, and supports paging.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the SourceModels in the current account.</p>
+     * 
+     * @param request ListSourceModelsRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListSourceModelsResponse
+     */
+    public ListSourceModelsResponse listSourceModelsWithOptions(ListSourceModelsRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.offset)) {
+            query.put("offset", request.offset);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.projectName)) {
+            query.put("projectName", request.projectName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("regionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.size)) {
+            query.put("size", request.size);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListSourceModels"),
+            new TeaPair("version", "2020-12-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/source-models"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new ListSourceModelsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <h2>Request description</h2>
+     * <ul>
+     * <li>This operation queries cross-region SourceModel resources in the current account.</li>
+     * <li>It supports exact filtering by region and project name, and supports paging.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the SourceModels in the current account.</p>
+     * 
+     * @param request ListSourceModelsRequest
+     * @return ListSourceModelsResponse
+     */
+    public ListSourceModelsResponse listSourceModels(ListSourceModelsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listSourceModelsWithOptions(request, headers, runtime);
     }
 
     /**
@@ -10687,28 +12184,115 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>API description</h3>
+     * <p>A thread is a continuous conversation context for a DataAgent. A DataAgent can have multiple threads. This operation queries the list of threads under a specified DataAgent. You can use this operation to resume historical threads, continue unfinished conversations, or clean up unnecessary threads. Each returned thread includes information such as the creation time, update time, status, and version number. To retrieve the thread content, call GetThreadData.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Lists the threads under a specified DataAgent. Supports filtering by status and thread ID, and supports pagination.</p>
+     * 
+     * @param tmpReq ListThreadsRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListThreadsResponse
+     */
+    public ListThreadsResponse listThreadsWithOptions(String name, ListThreadsRequest tmpReq, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        ListThreadsShrinkRequest request = new ListThreadsShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.filter)) {
+            request.filterShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.filter, "filter", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.filterShrink)) {
+            query.put("filter", request.filterShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.includeMission)) {
+            query.put("includeMission", request.includeMission);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("maxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("nextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.status)) {
+            query.put("status", request.status);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.threadId)) {
+            query.put("threadId", request.threadId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListThreads"),
+            new TeaPair("version", "2020-12-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/dataagents/" + name + "/threads"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new ListThreadsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>A thread is a continuous conversation context for a DataAgent. A DataAgent can have multiple threads. This operation queries the list of threads under a specified DataAgent. You can use this operation to resume historical threads, continue unfinished conversations, or clean up unnecessary threads. Each returned thread includes information such as the creation time, update time, status, and version number. To retrieve the thread content, call GetThreadData.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Lists the threads under a specified DataAgent. Supports filtering by status and thread ID, and supports pagination.</p>
+     * 
+     * @param request ListThreadsRequest
+     * @return ListThreadsResponse
+     */
+    public ListThreadsResponse listThreads(String name, ListThreadsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listThreadsWithOptions(name, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <h3>Operation description</h3>
      * <ul>
-     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
-     * <li>Each shard has a range, which is a left-closed, right-open MD5 interval of <code>[BeginKey,EndKey)</code>. The status of a shard can be readwrite or readonly. You can split and merge shards. For more information, see <a href="https://help.aliyun.com/document_detail/28976.html">Shards</a>.</li>
-     * <li>You must have an AccessKey pair. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * An AccessKey pair for an Alibaba Cloud account has access permissions for all APIs. This poses a high security threat. We recommend that you create and use a RAM user for API calls or routine O\&amp;M. The RAM user must have the required permissions to manage Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant permissions</a>.</li>
-     * <li>You must have the project name, region, and Logstore name for the logs that you want to query. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage Logstores</a>.</li>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host. For more information about the format, see <a href="https://help.aliyun.com/document_detail/3181037.html">API request host description</a>.</li>
+     * <li>Each shard has a range, which is an MD5 left-closed and right-open interval <code>[BeginKey,EndKey)</code>. Shard statuses include readwrite (read/write) and readonly (read-only). You can split and merge shards. For more information, see <a href="https://help.aliyun.com/document_detail/28976.html">Partition (shard)</a>.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has the access permissions to all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must have the access permissions for Operation logs and the Simple Log Service EPS resource. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant authorization</a>.</li>
+     * <li>You have identified the project name, region, and Logstore name for the logs you want to query. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage Logstores</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
      * <p>Merges adjacent read/write shards.</p>
      * 
+     * @param request MergeShardRequest
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
      * @return MergeShardResponse
      */
-    public MergeShardResponse mergeShardWithOptions(String project, String logstore, String shard, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public MergeShardResponse mergeShardWithOptions(String project, String logstore, String shard, MergeShardRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, String> hostMap = new java.util.HashMap<>();
         hostMap.put("project", project);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.shardCount)) {
+            query.put("shardCount", request.shardCount);
+        }
+
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("hostMap", hostMap),
-            new TeaPair("headers", headers)
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
         ));
         com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
             new TeaPair("action", "MergeShard"),
@@ -10726,23 +12310,25 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>API description</h3>
+     * <h3>Operation description</h3>
      * <ul>
-     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
-     * <li>Each shard has a range, which is a left-closed, right-open MD5 interval of <code>[BeginKey,EndKey)</code>. The status of a shard can be readwrite or readonly. You can split and merge shards. For more information, see <a href="https://help.aliyun.com/document_detail/28976.html">Shards</a>.</li>
-     * <li>You must have an AccessKey pair. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * An AccessKey pair for an Alibaba Cloud account has access permissions for all APIs. This poses a high security threat. We recommend that you create and use a RAM user for API calls or routine O\&amp;M. The RAM user must have the required permissions to manage Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant permissions</a>.</li>
-     * <li>You must have the project name, region, and Logstore name for the logs that you want to query. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage Logstores</a>.</li>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host. For more information about the format, see <a href="https://help.aliyun.com/document_detail/3181037.html">API request host description</a>.</li>
+     * <li>Each shard has a range, which is an MD5 left-closed and right-open interval <code>[BeginKey,EndKey)</code>. Shard statuses include readwrite (read/write) and readonly (read-only). You can split and merge shards. For more information, see <a href="https://help.aliyun.com/document_detail/28976.html">Partition (shard)</a>.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has the access permissions to all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must have the access permissions for Operation logs and the Simple Log Service EPS resource. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant authorization</a>.</li>
+     * <li>You have identified the project name, region, and Logstore name for the logs you want to query. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage Logstores</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
      * <p>Merges adjacent read/write shards.</p>
+     * 
+     * @param request MergeShardRequest
      * @return MergeShardResponse
      */
-    public MergeShardResponse mergeShard(String project, String logstore, String shard) throws Exception {
+    public MergeShardResponse mergeShard(String project, String logstore, String shard, MergeShardRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
-        return this.mergeShardWithOptions(project, logstore, shard, headers, runtime);
+        return this.mergeShardWithOptions(project, logstore, shard, request, headers, runtime);
     }
 
     /**
@@ -10793,17 +12379,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Warning: 
-     * This operation is not supported by the OpenAPI SDK. Use the <a href="https://help.aliyun.com/document_detail/29063.html">Simple Log Service SDK</a>.</p>
+     * <p>Warning: The OpenAPI SDK does not support this operation. Use the <a href="https://help.aliyun.com/document_detail/29063.html">Simple Log Service SDK</a> instead.</p>
      * </blockquote>
      * <ul>
-     * <li>Specify a shard to retrieve logs.</li>
-     * <li>This operation supports reading data in only the <a href="https://help.aliyun.com/document_detail/29055.html">Protocol Buffer</a> format.</li>
+     * <li>You must specify a shard when retrieving logs.</li>
+     * <li>Only data in <a href="https://help.aliyun.com/document_detail/29055.html">Protocol Buffer</a> format is supported.</li>
      * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. Specify the project in the Host.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Call the PullLogs operation to retrieve log data from a specified cursor position. This operation retrieves raw logs. To query or analyze logs, call the GetLogsV2 operation.</p>
+     * <p>Retrieves log data at a specified cursor position by calling the PullLogs operation. This operation retrieves raw logs. To query or analyze logs, use the GetLogsV2 operation.</p>
      * 
      * @param request PullLogsRequest
      * @param headers PullLogsHeaders
@@ -10862,17 +12447,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Warning: 
-     * This operation is not supported by the OpenAPI SDK. Use the <a href="https://help.aliyun.com/document_detail/29063.html">Simple Log Service SDK</a>.</p>
+     * <p>Warning: The OpenAPI SDK does not support this operation. Use the <a href="https://help.aliyun.com/document_detail/29063.html">Simple Log Service SDK</a> instead.</p>
      * </blockquote>
      * <ul>
-     * <li>Specify a shard to retrieve logs.</li>
-     * <li>This operation supports reading data in only the <a href="https://help.aliyun.com/document_detail/29055.html">Protocol Buffer</a> format.</li>
+     * <li>You must specify a shard when retrieving logs.</li>
+     * <li>Only data in <a href="https://help.aliyun.com/document_detail/29055.html">Protocol Buffer</a> format is supported.</li>
      * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. Specify the project in the Host.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Call the PullLogs operation to retrieve log data from a specified cursor position. This operation retrieves raw logs. To query or analyze logs, call the GetLogsV2 operation.</p>
+     * <p>Retrieves log data at a specified cursor position by calling the PullLogs operation. This operation retrieves raw logs. To query or analyze logs, use the GetLogsV2 operation.</p>
      * 
      * @param request PullLogsRequest
      * @return PullLogsResponse
@@ -10885,10 +12469,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is available only in the China (Shanghai) and Singapore regions.</p>
+     * <p>The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.</p>
      * 
      * <b>summary</b> : 
-     * <p>Stores annotation data in a dataset.</p>
+     * <p>Stores data in centralized data storage.</p>
      * 
      * @param request PutAnnotationDataRequest
      * @param headers map
@@ -10932,10 +12516,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is available only in the China (Shanghai) and Singapore regions.</p>
+     * <p>The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.</p>
      * 
      * <b>summary</b> : 
-     * <p>Stores annotation data in a dataset.</p>
+     * <p>Stores data in centralized data storage.</p>
      * 
      * @param request PutAnnotationDataRequest
      * @return PutAnnotationDataResponse
@@ -10944,6 +12528,92 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.putAnnotationDataWithOptions(datasetId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>This operation is part of the upgraded custom domain name feature and is being gradually brought online in grayscale across regions. For specific availability, refer to the console.</li>
+     * <li><strong>Attach a domain name for the first time</strong>: A single project supports up to 10 custom domain names by default. A custom domain name can be attached to only one project globally. Cross-project or cross-region duplicate attachments are not supported. To migrate a domain name, invoke DeleteCname to remove the attachment from the original project first. Before the first attachment, you must invoke CreateCnameToken to obtain an authenticate token and add a TXT record for <code>_dnsauth.&lt;domain&gt;</code> at your DNS parse service provider. The authenticate token is automatically consumed and invalidated after the attachment succeeds.</li>
+     * <li><strong>Update the certificate for an existing domain name</strong>: When you invoke this operation again for a custom domain name already attached to the current project, you do not need to re-authenticate DNS ownership. You can directly update or purge the HTTPS certificate configuration.</li>
+     * <li><strong><code>certificateConfiguration</code> supports four mutually exclusive operation patterns</strong>:<ul>
+     * <li>Retain existing configurations: Do not pass <code>certificateConfiguration</code>, or pass it without any operation fields and with <code>deleteCertificate</code> not set to <code>true</code>. For first-time attachments, no certificate is managed (HTTP only). For existing domain names, the existing managed certificate is retained.</li>
+     * <li>Associate an Alibaba Cloud Certificate Management Service certificate: Pass only <code>certIdentifier</code>. The certificate must belong to the Alibaba Cloud account where the target project resides.</li>
+     * <li>Manually upload a local certificate and private key: Pass both the <code>publicKey</code> and <code>privateKey</code> in PEM encoding. Manual upload is supported only through OpenAPI.</li>
+     * <li>Purge the managed certificate (shutdown HTTPS): Pass only <code>&quot;deleteCertificate&quot;: true</code> to purge the managed certificate and shutdown HTTPS, while retaining the attachment between the domain name and the project.</li>
+     * </ul>
+     * </li>
+     * <li><strong>Certificate authenticate rules</strong>: Only PEM encoding, password-free private keys and RSA or ECDSA (P-256, P-384, P-521 curves) algorithms are supported. The size of the certificate and private key must not exceed 20 KB each. The certificate must be within its validity period, and the domain name attached to the certificate (DNS SAN is authenticated first. If unavailable, Common Name is authenticated) must be an exact match for <code>domain</code> or satisfy single-level wildcard matching.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Binds a custom domain name to a project, or updates the HTTPS certificate configuration for a bound custom domain name.</p>
+     * 
+     * @param request PutCnameRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return PutCnameResponse
+     */
+    public PutCnameResponse putCnameWithOptions(String project, PutCnameRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, String> hostMap = new java.util.HashMap<>();
+        hostMap.put("project", project);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.certificateConfiguration)) {
+            body.put("certificateConfiguration", request.certificateConfiguration);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.domain)) {
+            body.put("domain", request.domain);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("hostMap", hostMap),
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "PutCname"),
+            new TeaPair("version", "2020-12-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/cname"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new PutCnameResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>This operation is part of the upgraded custom domain name feature and is being gradually brought online in grayscale across regions. For specific availability, refer to the console.</li>
+     * <li><strong>Attach a domain name for the first time</strong>: A single project supports up to 10 custom domain names by default. A custom domain name can be attached to only one project globally. Cross-project or cross-region duplicate attachments are not supported. To migrate a domain name, invoke DeleteCname to remove the attachment from the original project first. Before the first attachment, you must invoke CreateCnameToken to obtain an authenticate token and add a TXT record for <code>_dnsauth.&lt;domain&gt;</code> at your DNS parse service provider. The authenticate token is automatically consumed and invalidated after the attachment succeeds.</li>
+     * <li><strong>Update the certificate for an existing domain name</strong>: When you invoke this operation again for a custom domain name already attached to the current project, you do not need to re-authenticate DNS ownership. You can directly update or purge the HTTPS certificate configuration.</li>
+     * <li><strong><code>certificateConfiguration</code> supports four mutually exclusive operation patterns</strong>:<ul>
+     * <li>Retain existing configurations: Do not pass <code>certificateConfiguration</code>, or pass it without any operation fields and with <code>deleteCertificate</code> not set to <code>true</code>. For first-time attachments, no certificate is managed (HTTP only). For existing domain names, the existing managed certificate is retained.</li>
+     * <li>Associate an Alibaba Cloud Certificate Management Service certificate: Pass only <code>certIdentifier</code>. The certificate must belong to the Alibaba Cloud account where the target project resides.</li>
+     * <li>Manually upload a local certificate and private key: Pass both the <code>publicKey</code> and <code>privateKey</code> in PEM encoding. Manual upload is supported only through OpenAPI.</li>
+     * <li>Purge the managed certificate (shutdown HTTPS): Pass only <code>&quot;deleteCertificate&quot;: true</code> to purge the managed certificate and shutdown HTTPS, while retaining the attachment between the domain name and the project.</li>
+     * </ul>
+     * </li>
+     * <li><strong>Certificate authenticate rules</strong>: Only PEM encoding, password-free private keys and RSA or ECDSA (P-256, P-384, P-521 curves) algorithms are supported. The size of the certificate and private key must not exceed 20 KB each. The certificate must be within its validity period, and the domain name attached to the certificate (DNS SAN is authenticated first. If unavailable, Common Name is authenticated) must be an exact match for <code>domain</code> or satisfy single-level wildcard matching.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Binds a custom domain name to a project, or updates the HTTPS certificate configuration for a bound custom domain name.</p>
+     * 
+     * @param request PutCnameRequest
+     * @return PutCnameResponse
+     */
+    public PutCnameResponse putCname(String project, PutCnameRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.putCnameWithOptions(project, request, headers, runtime);
     }
 
     /**
@@ -11006,7 +12676,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates or modifies an ingest processor.</p>
+     * <p>Creates or modifies a write processor.</p>
      * 
      * @param request PutIngestProcessorRequest
      * @param headers map
@@ -11051,7 +12721,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates or modifies an ingest processor.</p>
+     * <p>Creates or modifies a write processor.</p>
      * 
      * @param request PutIngestProcessorRequest
      * @return PutIngestProcessorResponse
@@ -11064,18 +12734,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <h3>Operation description</h3>
      * <ul>
-     * <li>The <code>Host</code> in the request header must contain both the <code>Project</code> name and the Simple Log Service (SLS) endpoint.</li>
-     * <li>This operation requires an AccessKey. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">Access Key</a>.
-     * An AccessKey for an Alibaba Cloud account grants full access to all APIs and poses a high security risk. We strongly recommend that you create and use a RAM user for API access and daily operations. The RAM user must have the necessary permissions to operate SLS resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant permissions</a>.</li>
-     * <li>Identify the names of the target <code>Project</code>, <code>Region</code>, and <code>Logstore</code>. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage Project</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage Logstore</a>.</li>
+     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     *  The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The RAM user must have the permissions to manage Simple Log Service resources, including Operation logs and EPS resource. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant permissions</a>.</li>
+     * <li>You have identified the name of the project to which the logs you query belong, the region, and the name of the Logstore. For information about how to query, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage a Logstore</a>.</li>
      * </ul>
-     * <h3>Permissions</h3>
-     * <p>To grant a RAM user or RAM role permission to call this operation, add the Action and Resource in the following table to a permission policy in Resource Access Management (RAM).</p>
+     * <h3>Authentication resources</h3>
+     * <p>The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM policy statement to grant a RAM user or a RAM role the permissions to call this API operation.</p>
      * <table>
      * <thead>
      * <tr>
-     * <th align="left">Actions</th>
+     * <th align="left">Action</th>
      * <th align="left">Resource</th>
      * </tr>
      * </thead>
@@ -11086,7 +12757,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tbody></table>
      * 
      * <b>summary</b> : 
-     * <p>Updates the configuration of a Logstore.</p>
+     * <p>Modifies the configurations of a Logstore.</p>
      * 
      * @param request PutLogStoreConfigRequest
      * @param headers map
@@ -11123,18 +12794,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <h3>Operation description</h3>
      * <ul>
-     * <li>The <code>Host</code> in the request header must contain both the <code>Project</code> name and the Simple Log Service (SLS) endpoint.</li>
-     * <li>This operation requires an AccessKey. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">Access Key</a>.
-     * An AccessKey for an Alibaba Cloud account grants full access to all APIs and poses a high security risk. We strongly recommend that you create and use a RAM user for API access and daily operations. The RAM user must have the necessary permissions to operate SLS resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant permissions</a>.</li>
-     * <li>Identify the names of the target <code>Project</code>, <code>Region</code>, and <code>Logstore</code>. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage Project</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage Logstore</a>.</li>
+     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     *  The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The RAM user must have the permissions to manage Simple Log Service resources, including Operation logs and EPS resource. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant permissions</a>.</li>
+     * <li>You have identified the name of the project to which the logs you query belong, the region, and the name of the Logstore. For information about how to query, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage a Logstore</a>.</li>
      * </ul>
-     * <h3>Permissions</h3>
-     * <p>To grant a RAM user or RAM role permission to call this operation, add the Action and Resource in the following table to a permission policy in Resource Access Management (RAM).</p>
+     * <h3>Authentication resources</h3>
+     * <p>The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM policy statement to grant a RAM user or a RAM role the permissions to call this API operation.</p>
      * <table>
      * <thead>
      * <tr>
-     * <th align="left">Actions</th>
+     * <th align="left">Action</th>
      * <th align="left">Resource</th>
      * </tr>
      * </thead>
@@ -11145,7 +12817,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tbody></table>
      * 
      * <b>summary</b> : 
-     * <p>Updates the configuration of a Logstore.</p>
+     * <p>Modifies the configurations of a Logstore.</p>
      * 
      * @param request PutLogStoreConfigRequest
      * @return PutLogStoreConfigResponse
@@ -11160,14 +12832,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <blockquote>
      * <ul>
-     * <li>The OpenAPI SDK does not support this operation. Use the <a href="https://help.aliyun.com/document_detail/29063.html">Simple Log Service (SLS) SDK</a> instead.</li>
+     * <li>OpenAPI SDKs do not support this operation. Use the <a href="https://help.aliyun.com/document_detail/29063.html">Simple Log Service SDK</a> instead.</li>
      * </ul>
      * </blockquote>
      * <ul>
-     * <li>The service checks the format of log data for each PutLogs request. If any log entry is invalid, the entire request fails and no logs are written.</li>
-     * <li>This operation supports only log data in <a href="https://help.aliyun.com/document_detail/29055.html">protobuf format</a>. The log data is structured as a LogGroup.</li>
-     * <li>Logs can be written in two modes:<ul>
-     * <li>LoadBalance mode: Data is automatically written to all writable shards in a logstore. This method provides high availability and is suitable for data consumption scenarios that do not require a specific order. Request syntax:<pre><code class="language-plaintext">POST /logstores/logstoreName/shards/lb HTTP/1.1
+     * <li>The server checks the format of the log data written by each PutLogs request. If any log entry in the log data is not in compliance, the entire request fails and no log data is written.</li>
+     * <li>Only log data in <a href="https://help.aliyun.com/document_detail/29055.html">Protocol Buffers (PB) format</a> is supported. The log data is presented in the form of a log group.</li>
+     * <li>Two modes are available for writing log data:<ul>
+     * <li><strong>Load balancing mode (LoadBalance)</strong>: Automatically distributes the write load across all writable shards in the Logstore. This mode provides high write availability and is suitable for data consumption scenarios where strict ordering is not required. Request syntax:<pre><code class="language-plaintext">POST /logstores/logstoreName/shards/lb HTTP/1.1
      * Authorization: LOG yourAccessKeyId:yourSignature
      * Content-Type: application/x-protobuf
      * Content-Length: Content Length
@@ -11178,10 +12850,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * x-log-bodyrawsize: BodyRawSize
      * x-log-compresstype: lz4
      * x-log-signaturemethod: hmac-sha1
-     * &lt;Compressed log data in protobuf format&gt;
+     * &lt;Compressed log data in PB format&gt;
      * </code></pre>
      * </li>
-     * <li>KeyHash mode: Add a key parameter to the URL to determine which shard receives the data. This parameter is optional. If you do not set this parameter, the system automatically switches to the load balancing mode. For example, pin a producer, such as an instance, to a specific shard based on its name hash. This ensures that data written to and consumed from the shard is strictly ordered. During merge and split operations, a key is associated with only one shard at any given time. Request syntax:<pre><code class="language-plaintext">POST /logstores/logstoreName/shards/route?key=14d2f850ad6ea48e46e4547edbbb27e0
+     * <li><strong>Key-based shard routing mode (KeyHash)</strong>: Adds a key field to the URL parameters to determine which shard the data is written to. This parameter is optional. If no Settings are specified, the system automatically switches to the load balancing write mode. For example, you can hash the name of a producer (such as an instance) to a specific shard to ensure that the data written to and consumed from the shard is strictly ordered. During the shard merging and splitting process, a key is strictly guaranteed to exist in only one shard at any given time. Request syntax:<pre><code class="language-plaintext">POST /logstores/logstoreName/shards/route?key=14d2f850ad6ea48e46e4547edbbb27e0
      * Authorization: LOG yourAccessKeyId:yourSignature
      * Content-Type: application/x-protobuf
      * Content-Length: Content Length
@@ -11192,22 +12864,23 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * x-log-bodyrawsize: BodyRawSize
      * x-log-compresstype: lz4
      * x-log-signaturemethod: hmac-sha1
-     * &lt;Compressed log data in protobuf format&gt;
+     * &lt;Compressed log data in PB format&gt;
      * </code></pre>
      * </li>
      * </ul>
      * </li>
-     * <li>The maximum size of raw logs for each PutLogs request is 10 MB. The Value of each log in a log group must not exceed 1 MB. Older SDK versions may have different limits. Upgrade to the latest SDK version.</li>
-     * <li>SLS provides examples of how to use PutLogs with the Java and Python SDKs.</li>
+     * <li>The maximum size of raw log data that can be written in a single PutLogs request is 10 MB. We recommend that the value part of each log entry in a log group does not exceed 1 MB. Earlier SDK versions may have different limits. Upgrade to the latest version to resolve such issues.</li>
+     * <li>The SDK reference provides examples of using PutLogs with SDKs such as the Java and Python SDKs.
+     * PB data</li>
      * </ul>
-     * <h2>Protobuf data</h2>
-     * <p>This section describes the fields for compressed log data in protobuf format. For more information, see <a href="https://help.aliyun.com/document_detail/29054.html">Data model</a> and <a href="https://help.aliyun.com/document_detail/29055.html">Data encoding</a>.</p>
+     * <hr>
+     * <p>The data fields of compressed log data in PB format are described as follows. For details, see <a href="https://help.aliyun.com/document_detail/29054.html">Data model</a> and <a href="https://help.aliyun.com/document_detail/29055.html">Data encoding methods</a>.</p>
      * <ul>
-     * <li>Log<table>
+     * <li>Log.<table>
      * <thead>
      * <tr>
      * <th><strong>Parameter</strong></th>
-     * <th><strong>Data type</strong></th>
+     * <th><strong>Type</strong></th>
      * <th><strong>Required</strong></th>
      * <th><strong>Description</strong></th>
      * </tr>
@@ -11216,21 +12889,21 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <td>Time</td>
      * <td>Integer</td>
      * <td>Yes</td>
-     * <td>The time of the log. The value is a UNIX timestamp that represents the number of seconds that have elapsed since 1970-1-1 00:00:00 UTC.</td>
+     * <td>The log time. The value is a UNIX timestamp that represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</td>
      * </tr>
      * <tr>
      * <td>Contents</td>
      * <td>List</td>
      * <td>Yes</td>
-     * <td>A list of log fields. The list must contain at least one element. For the element type, see the Content table below.</td>
+     * <td>The list of log fields. The list must contain at least one element. For more information about the element type, see the Content table below.</td>
      * </tr>
      * </tbody></table>
      * </li>
-     * <li>Content<table>
+     * <li>Content.<table>
      * <thead>
      * <tr>
      * <th><strong>Parameter</strong></th>
-     * <th><strong>Data type</strong></th>
+     * <th><strong>Type</strong></th>
      * <th><strong>Required</strong></th>
      * <th><strong>Description</strong></th>
      * </tr>
@@ -11245,15 +12918,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <td>Value</td>
      * <td>String</td>
      * <td>Yes</td>
-     * <td>The value that corresponds to the custom key.</td>
+     * <td>The value corresponding to the custom key.</td>
      * </tr>
      * </tbody></table>
      * </li>
-     * <li>LogTag<table>
+     * <li>LogTag.<table>
      * <thead>
      * <tr>
      * <th><strong>Parameter</strong></th>
-     * <th><strong>Data type</strong></th>
+     * <th><strong>Type</strong></th>
      * <th><strong>Required</strong></th>
      * <th><strong>Description</strong></th>
      * </tr>
@@ -11268,15 +12941,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <td>Value</td>
      * <td>String</td>
      * <td>Yes</td>
-     * <td>The value that corresponds to the custom key.</td>
+     * <td>The value corresponding to the custom key.</td>
      * </tr>
      * </tbody></table>
      * </li>
-     * <li>LogGroup<table>
+     * <li>LogGroup.<table>
      * <thead>
      * <tr>
      * <th><strong>Parameter</strong></th>
-     * <th><strong>Data type</strong></th>
+     * <th><strong>Type</strong></th>
      * <th><strong>Required</strong></th>
      * <th><strong>Description</strong></th>
      * </tr>
@@ -11285,32 +12958,32 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <td>Logs</td>
      * <td>List</td>
      * <td>Yes</td>
-     * <td>A list of logs. For each element, see the Log table.</td>
+     * <td>The list of logs. For more information about each element, see the Log table.</td>
      * </tr>
      * <tr>
      * <td>Topic</td>
      * <td>String</td>
      * <td>No</td>
-     * <td>The topic of the logs. Use this custom field to distinguish log data with different features.</td>
+     * <td>The log topic. This is a custom field used to distinguish log data with different characteristics.</td>
      * </tr>
      * <tr>
      * <td>Source</td>
      * <td>String</td>
      * <td>No</td>
-     * <td>The source of the logs, such as the IP address of the machine that generated the logs.</td>
+     * <td>The source of the log. For example, the IP address of the machine that generated the log.</td>
      * </tr>
      * <tr>
      * <td>LogTags</td>
      * <td>List</td>
      * <td>Yes</td>
-     * <td>A list of log tags. For each element, see the LogTag table.</td>
+     * <td>The list of log tags. For more information about each element, see LogTag.</td>
      * </tr>
      * </tbody></table>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Writes log data to a specified logstore.</p>
+     * <p>Writes log data to a specified Logstore.</p>
      * 
      * @param request PutLogsRequest
      * @param headers PutLogsHeaders
@@ -11353,14 +13026,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <blockquote>
      * <ul>
-     * <li>The OpenAPI SDK does not support this operation. Use the <a href="https://help.aliyun.com/document_detail/29063.html">Simple Log Service (SLS) SDK</a> instead.</li>
+     * <li>OpenAPI SDKs do not support this operation. Use the <a href="https://help.aliyun.com/document_detail/29063.html">Simple Log Service SDK</a> instead.</li>
      * </ul>
      * </blockquote>
      * <ul>
-     * <li>The service checks the format of log data for each PutLogs request. If any log entry is invalid, the entire request fails and no logs are written.</li>
-     * <li>This operation supports only log data in <a href="https://help.aliyun.com/document_detail/29055.html">protobuf format</a>. The log data is structured as a LogGroup.</li>
-     * <li>Logs can be written in two modes:<ul>
-     * <li>LoadBalance mode: Data is automatically written to all writable shards in a logstore. This method provides high availability and is suitable for data consumption scenarios that do not require a specific order. Request syntax:<pre><code class="language-plaintext">POST /logstores/logstoreName/shards/lb HTTP/1.1
+     * <li>The server checks the format of the log data written by each PutLogs request. If any log entry in the log data is not in compliance, the entire request fails and no log data is written.</li>
+     * <li>Only log data in <a href="https://help.aliyun.com/document_detail/29055.html">Protocol Buffers (PB) format</a> is supported. The log data is presented in the form of a log group.</li>
+     * <li>Two modes are available for writing log data:<ul>
+     * <li><strong>Load balancing mode (LoadBalance)</strong>: Automatically distributes the write load across all writable shards in the Logstore. This mode provides high write availability and is suitable for data consumption scenarios where strict ordering is not required. Request syntax:<pre><code class="language-plaintext">POST /logstores/logstoreName/shards/lb HTTP/1.1
      * Authorization: LOG yourAccessKeyId:yourSignature
      * Content-Type: application/x-protobuf
      * Content-Length: Content Length
@@ -11371,10 +13044,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * x-log-bodyrawsize: BodyRawSize
      * x-log-compresstype: lz4
      * x-log-signaturemethod: hmac-sha1
-     * &lt;Compressed log data in protobuf format&gt;
+     * &lt;Compressed log data in PB format&gt;
      * </code></pre>
      * </li>
-     * <li>KeyHash mode: Add a key parameter to the URL to determine which shard receives the data. This parameter is optional. If you do not set this parameter, the system automatically switches to the load balancing mode. For example, pin a producer, such as an instance, to a specific shard based on its name hash. This ensures that data written to and consumed from the shard is strictly ordered. During merge and split operations, a key is associated with only one shard at any given time. Request syntax:<pre><code class="language-plaintext">POST /logstores/logstoreName/shards/route?key=14d2f850ad6ea48e46e4547edbbb27e0
+     * <li><strong>Key-based shard routing mode (KeyHash)</strong>: Adds a key field to the URL parameters to determine which shard the data is written to. This parameter is optional. If no Settings are specified, the system automatically switches to the load balancing write mode. For example, you can hash the name of a producer (such as an instance) to a specific shard to ensure that the data written to and consumed from the shard is strictly ordered. During the shard merging and splitting process, a key is strictly guaranteed to exist in only one shard at any given time. Request syntax:<pre><code class="language-plaintext">POST /logstores/logstoreName/shards/route?key=14d2f850ad6ea48e46e4547edbbb27e0
      * Authorization: LOG yourAccessKeyId:yourSignature
      * Content-Type: application/x-protobuf
      * Content-Length: Content Length
@@ -11385,22 +13058,23 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * x-log-bodyrawsize: BodyRawSize
      * x-log-compresstype: lz4
      * x-log-signaturemethod: hmac-sha1
-     * &lt;Compressed log data in protobuf format&gt;
+     * &lt;Compressed log data in PB format&gt;
      * </code></pre>
      * </li>
      * </ul>
      * </li>
-     * <li>The maximum size of raw logs for each PutLogs request is 10 MB. The Value of each log in a log group must not exceed 1 MB. Older SDK versions may have different limits. Upgrade to the latest SDK version.</li>
-     * <li>SLS provides examples of how to use PutLogs with the Java and Python SDKs.</li>
+     * <li>The maximum size of raw log data that can be written in a single PutLogs request is 10 MB. We recommend that the value part of each log entry in a log group does not exceed 1 MB. Earlier SDK versions may have different limits. Upgrade to the latest version to resolve such issues.</li>
+     * <li>The SDK reference provides examples of using PutLogs with SDKs such as the Java and Python SDKs.
+     * PB data</li>
      * </ul>
-     * <h2>Protobuf data</h2>
-     * <p>This section describes the fields for compressed log data in protobuf format. For more information, see <a href="https://help.aliyun.com/document_detail/29054.html">Data model</a> and <a href="https://help.aliyun.com/document_detail/29055.html">Data encoding</a>.</p>
+     * <hr>
+     * <p>The data fields of compressed log data in PB format are described as follows. For details, see <a href="https://help.aliyun.com/document_detail/29054.html">Data model</a> and <a href="https://help.aliyun.com/document_detail/29055.html">Data encoding methods</a>.</p>
      * <ul>
-     * <li>Log<table>
+     * <li>Log.<table>
      * <thead>
      * <tr>
      * <th><strong>Parameter</strong></th>
-     * <th><strong>Data type</strong></th>
+     * <th><strong>Type</strong></th>
      * <th><strong>Required</strong></th>
      * <th><strong>Description</strong></th>
      * </tr>
@@ -11409,21 +13083,21 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <td>Time</td>
      * <td>Integer</td>
      * <td>Yes</td>
-     * <td>The time of the log. The value is a UNIX timestamp that represents the number of seconds that have elapsed since 1970-1-1 00:00:00 UTC.</td>
+     * <td>The log time. The value is a UNIX timestamp that represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</td>
      * </tr>
      * <tr>
      * <td>Contents</td>
      * <td>List</td>
      * <td>Yes</td>
-     * <td>A list of log fields. The list must contain at least one element. For the element type, see the Content table below.</td>
+     * <td>The list of log fields. The list must contain at least one element. For more information about the element type, see the Content table below.</td>
      * </tr>
      * </tbody></table>
      * </li>
-     * <li>Content<table>
+     * <li>Content.<table>
      * <thead>
      * <tr>
      * <th><strong>Parameter</strong></th>
-     * <th><strong>Data type</strong></th>
+     * <th><strong>Type</strong></th>
      * <th><strong>Required</strong></th>
      * <th><strong>Description</strong></th>
      * </tr>
@@ -11438,15 +13112,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <td>Value</td>
      * <td>String</td>
      * <td>Yes</td>
-     * <td>The value that corresponds to the custom key.</td>
+     * <td>The value corresponding to the custom key.</td>
      * </tr>
      * </tbody></table>
      * </li>
-     * <li>LogTag<table>
+     * <li>LogTag.<table>
      * <thead>
      * <tr>
      * <th><strong>Parameter</strong></th>
-     * <th><strong>Data type</strong></th>
+     * <th><strong>Type</strong></th>
      * <th><strong>Required</strong></th>
      * <th><strong>Description</strong></th>
      * </tr>
@@ -11461,15 +13135,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <td>Value</td>
      * <td>String</td>
      * <td>Yes</td>
-     * <td>The value that corresponds to the custom key.</td>
+     * <td>The value corresponding to the custom key.</td>
      * </tr>
      * </tbody></table>
      * </li>
-     * <li>LogGroup<table>
+     * <li>LogGroup.<table>
      * <thead>
      * <tr>
      * <th><strong>Parameter</strong></th>
-     * <th><strong>Data type</strong></th>
+     * <th><strong>Type</strong></th>
      * <th><strong>Required</strong></th>
      * <th><strong>Description</strong></th>
      * </tr>
@@ -11478,32 +13152,32 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <td>Logs</td>
      * <td>List</td>
      * <td>Yes</td>
-     * <td>A list of logs. For each element, see the Log table.</td>
+     * <td>The list of logs. For more information about each element, see the Log table.</td>
      * </tr>
      * <tr>
      * <td>Topic</td>
      * <td>String</td>
      * <td>No</td>
-     * <td>The topic of the logs. Use this custom field to distinguish log data with different features.</td>
+     * <td>The log topic. This is a custom field used to distinguish log data with different characteristics.</td>
      * </tr>
      * <tr>
      * <td>Source</td>
      * <td>String</td>
      * <td>No</td>
-     * <td>The source of the logs, such as the IP address of the machine that generated the logs.</td>
+     * <td>The source of the log. For example, the IP address of the machine that generated the log.</td>
      * </tr>
      * <tr>
      * <td>LogTags</td>
      * <td>List</td>
      * <td>Yes</td>
-     * <td>A list of log tags. For each element, see the LogTag table.</td>
+     * <td>The list of log tags. For more information about each element, see LogTag.</td>
      * </tr>
      * </tbody></table>
      * </li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Writes log data to a specified logstore.</p>
+     * <p>Writes log data to a specified Logstore.</p>
      * 
      * @param request PutLogsRequest
      * @return PutLogsResponse
@@ -11516,16 +13190,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3></h3>
+     * <h3>Operation description</h3>
      * <ul>
-     * <li>The Host in the request syntax consists of the project name and the Simple Log Service (SLS) endpoint. You must specify the project in the Host.</li>
-     * <li>You have created an AccessKey pair. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * An AccessKey pair for an Alibaba Cloud account provides full access to all API operations. This is a high security risk. We recommend that you create and use a Resource Access Management (RAM) user for API access or daily O\&amp;M. The RAM user must have permissions to manage SLS resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create and authorize a RAM user</a>.</li>
-     * <li>Obtain the project name, region, and Logstore name. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage Logstores</a>.</li>
-     * <li>A project policy is an authorization policy for projects in SLS. You can use a project policy to grant other users access to your specified SLS resources.<ul>
-     * <li>Before you configure a project policy using policy syntax, you must understand the classification of SLS actions, resources, and conditions. For more information, see <a href="https://help.aliyun.com/document_detail/128139.html">Resource Access Management</a>.</li>
-     * <li>When you configure a project policy, if you grant permissions to an anonymous account (\<em>) and do not specify a condition, the policy applies to all users except the project owner. If you grant permissions to an anonymous account (\</em>) and specify a condition, the policy applies to all users, including the project owner.</li>
-     * <li>You can add multiple project policies, but their total size cannot exceed 16 KB.</li>
+     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host. For more information about the format, see <a href="https://help.aliyun.com/document_detail/3181037.html">API request Host description</a>.</li>
+     * <li>Create and obtain an AccessKey pair. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     *  The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must have permissions to manage Simple Log Service EPS resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant permissions to the RAM user</a>.</li>
+     * <li>Identify the project name, region, and Logstore name for the logs you want to query. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage Logstores</a>.</li>
+     * <li>A project policy is an authorization policy provided by Simple Log Service. You can use a project policy to authorize other users to access specified Simple Log Service resources.<ul>
+     * <li>Before configuring a project policy by using policy syntax, understand the categorization of Simple Log Service actions, resources, and conditions. For more information, see <a href="https://help.aliyun.com/document_detail/128139.html">Resource Access Management</a>.</li>
+     * <li>When configuring a project policy, if you select an anonymous account (<em>) for the authorized user and do not specify a condition, the project policy takes effect for all users except the project owner. If you select an anonymous account (</em>) for the authorized user and specify a condition, the project policy takes effect for all users, including the project owner.</li>
+     * <li>You can add multiple project policies, but the total size of all project policies cannot exceed 16 KB.</li>
      * </ul>
      * </li>
      * </ul>
@@ -11563,16 +13237,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3></h3>
+     * <h3>Operation description</h3>
      * <ul>
-     * <li>The Host in the request syntax consists of the project name and the Simple Log Service (SLS) endpoint. You must specify the project in the Host.</li>
-     * <li>You have created an AccessKey pair. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * An AccessKey pair for an Alibaba Cloud account provides full access to all API operations. This is a high security risk. We recommend that you create and use a Resource Access Management (RAM) user for API access or daily O\&amp;M. The RAM user must have permissions to manage SLS resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create and authorize a RAM user</a>.</li>
-     * <li>Obtain the project name, region, and Logstore name. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage Logstores</a>.</li>
-     * <li>A project policy is an authorization policy for projects in SLS. You can use a project policy to grant other users access to your specified SLS resources.<ul>
-     * <li>Before you configure a project policy using policy syntax, you must understand the classification of SLS actions, resources, and conditions. For more information, see <a href="https://help.aliyun.com/document_detail/128139.html">Resource Access Management</a>.</li>
-     * <li>When you configure a project policy, if you grant permissions to an anonymous account (\<em>) and do not specify a condition, the policy applies to all users except the project owner. If you grant permissions to an anonymous account (\</em>) and specify a condition, the policy applies to all users, including the project owner.</li>
-     * <li>You can add multiple project policies, but their total size cannot exceed 16 KB.</li>
+     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host. For more information about the format, see <a href="https://help.aliyun.com/document_detail/3181037.html">API request Host description</a>.</li>
+     * <li>Create and obtain an AccessKey pair. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     *  The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must have permissions to manage Simple Log Service EPS resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant permissions to the RAM user</a>.</li>
+     * <li>Identify the project name, region, and Logstore name for the logs you want to query. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage Logstores</a>.</li>
+     * <li>A project policy is an authorization policy provided by Simple Log Service. You can use a project policy to authorize other users to access specified Simple Log Service resources.<ul>
+     * <li>Before configuring a project policy by using policy syntax, understand the categorization of Simple Log Service actions, resources, and conditions. For more information, see <a href="https://help.aliyun.com/document_detail/128139.html">Resource Access Management</a>.</li>
+     * <li>When configuring a project policy, if you select an anonymous account (<em>) for the authorized user and do not specify a condition, the project policy takes effect for all users except the project owner. If you select an anonymous account (</em>) for the authorized user and specify a condition, the project policy takes effect for all users, including the project owner.</li>
+     * <li>You can add multiple project policies, but the total size of all project policies cannot exceed 16 KB.</li>
      * </ul>
      * </li>
      * </ul>
@@ -11641,19 +13315,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a>Usage notes</h3>
+     * <h3>Operation description</h3>
      * <ul>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong, the region of the project, and the name of the Logstore to which the logs belong. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage a Logstore</a>.</li>
-     * <li>Use this operation to collect logs from web pages or clients.</li>
-     * <li>If you use web tracking to collect logs and you do not call this operation, you can send only one log to Simple Log Service in a request. For more information, see <a href="https://help.aliyun.com/document_detail/31752.html">Use web tracking to collect logs</a>.</li>
-     * <li>If you want to collect a large amount of log data, you can call this operation to send multiple logs to Simple Log Service in one request.</li>
-     * <li>Before you can call this operation to send logs to a Logstore, you must enable web tracking for the Logstore. For more information, see <a href="https://help.aliyun.com/document_detail/31752.html">Use web tracking to collect logs</a>.</li>
-     * <li>You cannot call this operation to send the logs of multiple topics to Simple Log Service at a time.</li>
-     * <li>If you call this operation, anonymous users from the Internet are granted the write permissions on the Logstore. This may generate dirty data because AccessKey pair-based authentication is not performed.</li>
+     * <li>Make sure that you have obtained the project name, region, and Logstore name for the logs. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage a Logstore</a>.</li>
+     * <li>This operation is applicable to scenarios where logs are collected from web pages or clients.</li>
+     * <li>When you use Web Tracking to collect logs, a single request can write only one log entry. For more information, see <a href="https://help.aliyun.com/document_detail/31752.html">Use Web Tracking to collect logs</a>.</li>
+     * <li>For scenarios with a large volume of logs, you can call the PutWebTracking operation to combine multiple log entries into a single request.</li>
+     * <li>Before using the PutWebTracking operation to write logs, you must enable Web Tracking for the Logstore. For more information, see <a href="https://help.aliyun.com/document_detail/31752.html">Use Web Tracking to collect logs</a>.</li>
+     * <li>This operation does not support writing log data for multiple topics at the same time.</li>
+     * <li>Calling this operation enables anonymous write access to the Logstore over the Internet. Requests are not authenticated and do not require an AccessKey pair, which may result in dirty data.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Sends multiple logs to Simple Log Service in one request.</p>
+     * <p>Writes multiple log entries in a single request by using Web Tracking.</p>
      * 
      * @param request PutWebtrackingRequest
      * @param headers map
@@ -11702,19 +13376,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a>Usage notes</h3>
+     * <h3>Operation description</h3>
      * <ul>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong, the region of the project, and the name of the Logstore to which the logs belong. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage a Logstore</a>.</li>
-     * <li>Use this operation to collect logs from web pages or clients.</li>
-     * <li>If you use web tracking to collect logs and you do not call this operation, you can send only one log to Simple Log Service in a request. For more information, see <a href="https://help.aliyun.com/document_detail/31752.html">Use web tracking to collect logs</a>.</li>
-     * <li>If you want to collect a large amount of log data, you can call this operation to send multiple logs to Simple Log Service in one request.</li>
-     * <li>Before you can call this operation to send logs to a Logstore, you must enable web tracking for the Logstore. For more information, see <a href="https://help.aliyun.com/document_detail/31752.html">Use web tracking to collect logs</a>.</li>
-     * <li>You cannot call this operation to send the logs of multiple topics to Simple Log Service at a time.</li>
-     * <li>If you call this operation, anonymous users from the Internet are granted the write permissions on the Logstore. This may generate dirty data because AccessKey pair-based authentication is not performed.</li>
+     * <li>Make sure that you have obtained the project name, region, and Logstore name for the logs. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a> and <a href="https://help.aliyun.com/document_detail/48990.html">Manage a Logstore</a>.</li>
+     * <li>This operation is applicable to scenarios where logs are collected from web pages or clients.</li>
+     * <li>When you use Web Tracking to collect logs, a single request can write only one log entry. For more information, see <a href="https://help.aliyun.com/document_detail/31752.html">Use Web Tracking to collect logs</a>.</li>
+     * <li>For scenarios with a large volume of logs, you can call the PutWebTracking operation to combine multiple log entries into a single request.</li>
+     * <li>Before using the PutWebTracking operation to write logs, you must enable Web Tracking for the Logstore. For more information, see <a href="https://help.aliyun.com/document_detail/31752.html">Use Web Tracking to collect logs</a>.</li>
+     * <li>This operation does not support writing log data for multiple topics at the same time.</li>
+     * <li>Calling this operation enables anonymous write access to the Logstore over the Internet. Requests are not authenticated and do not require an AccessKey pair, which may result in dirty data.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Sends multiple logs to Simple Log Service in one request.</p>
+     * <p>Writes multiple log entries in a single request by using Web Tracking.</p>
      * 
      * @param request PutWebtrackingRequest
      * @return PutWebtrackingResponse
@@ -11723,6 +13397,103 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.putWebtrackingWithOptions(project, logstoreName, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the content of a semantic model by using SPL.</p>
+     * 
+     * @param request QueryContextModelRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return QueryContextModelResponse
+     */
+    public QueryContextModelResponse queryContextModelWithOptions(String name, QueryContextModelRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.query)) {
+            body.put("query", request.query);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "QueryContextModel"),
+            new TeaPair("version", "2020-12-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/context-models/" + name + "/query"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new QueryContextModelResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the content of a semantic model by using SPL.</p>
+     * 
+     * @param request QueryContextModelRequest
+     * @return QueryContextModelResponse
+     */
+    public QueryContextModelResponse queryContextModel(String name, QueryContextModelRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.queryContextModelWithOptions(name, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the content of a UModel by using SPL.</p>
+     * 
+     * @param request QuerySourceModelRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return QuerySourceModelResponse
+     */
+    public QuerySourceModelResponse querySourceModelWithOptions(String project, QuerySourceModelRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, String> hostMap = new java.util.HashMap<>();
+        hostMap.put("project", project);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.query)) {
+            body.put("query", request.query);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("hostMap", hostMap),
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "QuerySourceModel"),
+            new TeaPair("version", "2020-12-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/source-models/query"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new QuerySourceModelResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the content of a UModel by using SPL.</p>
+     * 
+     * @param request QuerySourceModelRequest
+     * @return QuerySourceModelResponse
+     */
+    public QuerySourceModelResponse querySourceModel(String project, QuerySourceModelRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.querySourceModelWithOptions(project, request, headers, runtime);
     }
 
     /**
@@ -11774,6 +13545,60 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.refreshTokenWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Regenerates an objective model on an ad hoc basis.</p>
+     * 
+     * @param request RegenerateSourceModelRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return RegenerateSourceModelResponse
+     */
+    public RegenerateSourceModelResponse regenerateSourceModelWithOptions(String project, RegenerateSourceModelRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, String> hostMap = new java.util.HashMap<>();
+        hostMap.put("project", project);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.language)) {
+            body.put("language", request.language);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.logstores)) {
+            body.put("logstores", request.logstores);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("hostMap", hostMap),
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "RegenerateSourceModel"),
+            new TeaPair("version", "2020-12-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/source-models/regenerate"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new RegenerateSourceModelResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Regenerates an objective model on an ad hoc basis.</p>
+     * 
+     * @param request RegenerateSourceModelRequest
+     * @return RegenerateSourceModelResponse
+     */
+    public RegenerateSourceModelResponse regenerateSourceModel(String project, RegenerateSourceModelRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.regenerateSourceModelWithOptions(project, request, headers, runtime);
     }
 
     /**
@@ -11932,7 +13757,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Starts a specified data transformation job.</p>
+     * <p>Starts the specified data transformation job.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -11961,7 +13786,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Starts a specified data transformation job.</p>
+     * <p>Starts the specified data transformation job.</p>
      * @return StartETLResponse
      */
     public StartETLResponse startETL(String project, String etlName) throws Exception {
@@ -12012,7 +13837,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Starts a GCS file import task.</p>
+     * <p>Starts a GCP Cloud Storage file import job.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -12041,7 +13866,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Starts a GCS file import task.</p>
+     * <p>Starts a GCP Cloud Storage file import job.</p>
      * @return StartGCSIngestionResponse
      */
     public StartGCSIngestionResponse startGCSIngestion(String project, String gcsIngestionName) throws Exception {
@@ -12053,10 +13878,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>You have created and obtained an AccessKey pair. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must have the permissions to manage Operation logs and the EPS resource of Simple Log Service. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a Resource Access Management (RAM) user and authorization</a>.</li>
+     * <li>You have identified the name and region of the project that contains the logs you want to query. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -12090,10 +13915,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>You have created and obtained an AccessKey pair. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must have the permissions to manage Operation logs and the EPS resource of Simple Log Service. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a Resource Access Management (RAM) user and authorization</a>.</li>
+     * <li>You have identified the name and region of the project that contains the logs you want to query. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage projects</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -12108,7 +13933,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Starts an Object Storage Service (OSS) data shipping job.</p>
+     * <p>Starts the specified OSS data shipping job.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -12137,7 +13962,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Starts an Object Storage Service (OSS) data shipping job.</p>
+     * <p>Starts the specified OSS data shipping job.</p>
      * @return StartOSSExportResponse
      */
     public StartOSSExportResponse startOSSExport(String project, String ossExportName) throws Exception {
@@ -12148,7 +13973,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Starts an OSS-HDFS data shipping job.</p>
+     * <p>Starts the specified OSS-HDFS data shipping job.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -12177,7 +14002,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Starts an OSS-HDFS data shipping job.</p>
+     * <p>Starts the specified OSS-HDFS data shipping job.</p>
      * @return StartOSSHDFSExportResponse
      */
     public StartOSSHDFSExportResponse startOSSHDFSExport(String project, String ossExportName) throws Exception {
@@ -12188,7 +14013,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Starts a specified OSS import job.</p>
+     * <p>Starts the specified OSS import task.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -12217,7 +14042,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Starts a specified OSS import job.</p>
+     * <p>Starts the specified OSS import task.</p>
      * @return StartOSSIngestionResponse
      */
     public StartOSSIngestionResponse startOSSIngestion(String project, String ossIngestionName) throws Exception {
@@ -12228,7 +14053,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Stops an Azure Blob ingestion task.</p>
+     * <p>Stops an AzureBlob import task.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -12257,7 +14082,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Stops an Azure Blob ingestion task.</p>
+     * <p>Stops an AzureBlob import task.</p>
      * @return StopAzureBlobIngestionResponse
      */
     public StopAzureBlobIngestionResponse stopAzureBlobIngestion(String project, String azureBlobIngestionName) throws Exception {
@@ -12268,7 +14093,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Stops a specified data transformation task.</p>
+     * <p>Stops a specified data transformation job.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -12297,7 +14122,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Stops a specified data transformation task.</p>
+     * <p>Stops a specified data transformation job.</p>
      * @return StopETLResponse
      */
     public StopETLResponse stopETL(String project, String etlName) throws Exception {
@@ -12389,10 +14214,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a></li>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has the access permissions to all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must be granted authorization to operate Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a Resource Access Management (RAM) user and grant authorization</a>.</li>
+     * <li>The name and region of the project to which the logs belong are identified. For more information about how to query, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage Project</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -12426,10 +14251,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a></li>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has the access permissions to all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must be granted authorization to operate Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a Resource Access Management (RAM) user and grant authorization</a>.</li>
+     * <li>The name and region of the project to which the logs belong are identified. For more information about how to query, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage Project</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -12444,7 +14269,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Stops an Object Storage Service (OSS) data shipping job.</p>
+     * <p>Stops the specified OSS data shipping job.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -12473,7 +14298,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Stops an Object Storage Service (OSS) data shipping job.</p>
+     * <p>Stops the specified OSS data shipping job.</p>
      * @return StopOSSExportResponse
      */
     public StopOSSExportResponse stopOSSExport(String project, String ossExportName) throws Exception {
@@ -12484,7 +14309,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Stops an OSS-HDFS data shipping job.</p>
+     * <p>Stops the specified OSS-HDFS data shipping job.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -12513,7 +14338,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Stops an OSS-HDFS data shipping job.</p>
+     * <p>Stops the specified OSS-HDFS data shipping job.</p>
      * @return StopOSSHDFSExportResponse
      */
     public StopOSSHDFSExportResponse stopOSSHDFSExport(String project, String ossExportName) throws Exception {
@@ -12524,7 +14349,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Stops a specified OSS import job.</p>
+     * <p>Stops a specified OSS import task.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -12553,7 +14378,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Stops a specified OSS import job.</p>
+     * <p>Stops a specified OSS import task.</p>
      * @return StopOSSIngestionResponse
      */
     public StopOSSIngestionResponse stopOSSIngestion(String project, String ossIngestionName) throws Exception {
@@ -12725,30 +14550,55 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Usage notes</h3>
+     * <h3>Operation description</h3>
      * <ul>
-     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a> For more information, see <a href="https://help.aliyun.com/document_detail/29049.html">Authorization rules</a>. The following types of resources are supported: project, Logstore, dashboard, machine group, and Logtail configuration.</li>
+     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The RAM user must have permissions to perform operations on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant permissions</a>.</li>
+     * <li>The name and region of the project to which the logs you want to query belong are determined. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
+     * <li>For authentication rules, see <a href="https://help.aliyun.com/document_detail/29049.html">Authentication overview</a>. Supported resources include project, logstore, dashboard, machineGroup, and logtailConfig.</li>
      * </ul>
      * <h3>Authentication resources</h3>
-     * <p>The following table describes the authorization information that is required for this operation. You can add the information to the Action element of a RAM policy statement to grant a RAM user or a RAM role the permissions to call this operation.</p>
+     * <p>The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM access policy statement to grant a RAM user or RAM role the permissions to invoke this API operation.</p>
      * <table>
      * <thead>
      * <tr>
      * <th align="left">Action</th>
-     * <th align="left">Resource</th>
+     * <th align="left">Resource format in authorization policies</th>
      * </tr>
      * </thead>
      * <tbody><tr>
      * <td align="left"><code>log:UntagResources</code></td>
-     * <td align="left">The resource format varies based on the resource type.-<code>acs:log:{#regionId}:{#accountId}:project/{#ProjectName}</code>-<code>acs:log:${regionName}:${accountId}:project/${projectName}/logstore/${logstoreName}</code>-<code>acs:log:${regionName}:${accountId}:project/${projectName}/dashboard/${dashboardName}</code>-<code>acs:log:${regionName}:${accountId}:project/${projectName}/machinegroup/${machineGroupName}</code>-<code>acs:log:${regionName}:${accountId}:project/${projectName}/logtailconfig/${logtailConfigName}</code></td>
+     * <td align="left"></td>
+     * </tr>
+     * <tr>
+     * <td align="left">Different resource types correspond to different formats.</td>
+     * <td align="left"></td>
+     * </tr>
+     * <tr>
+     * <td align="left">-<code>acs:log:{#regionId}:{#accountId}:project/{#ProjectName}</code></td>
+     * <td align="left"></td>
+     * </tr>
+     * <tr>
+     * <td align="left">-<code>acs:log:${regionName}:${accountId}:project/${projectName}/logstore/${logstoreName} </code></td>
+     * <td align="left"></td>
+     * </tr>
+     * <tr>
+     * <td align="left">-<code>acs:log:${regionName}:${accountId}:project/${projectName}/dashboard/${dashboardName}</code></td>
+     * <td align="left"></td>
+     * </tr>
+     * <tr>
+     * <td align="left">-<code>acs:log:${regionName}:${accountId}:project/${projectName}/machinegroup/${machineGroupName}</code></td>
+     * <td align="left"></td>
+     * </tr>
+     * <tr>
+     * <td align="left">-<code>acs:log:${regionName}:${accountId}:project/${projectName}/logtailconfig/${logtailConfigName}</code></td>
+     * <td align="left"></td>
      * </tr>
      * </tbody></table>
      * 
      * <b>summary</b> : 
-     * <p>Detaches one or more tags from a resource. You can detach tags only from Simple Log Service projects. You can detach multiple or all tags from a Simple Log Service project at a time.</p>
+     * <p>Removes tags from the specified resources. Currently, only tags for Simple Log Service projects are supported. You can remove multiple or all tags from a single project at a time.</p>
      * 
      * @param request UntagResourcesRequest
      * @param headers map
@@ -12794,30 +14644,55 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Usage notes</h3>
+     * <h3>Operation description</h3>
      * <ul>
-     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a> For more information, see <a href="https://help.aliyun.com/document_detail/29049.html">Authorization rules</a>. The following types of resources are supported: project, Logstore, dashboard, machine group, and Logtail configuration.</li>
+     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The RAM user must have permissions to perform operations on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant permissions</a>.</li>
+     * <li>The name and region of the project to which the logs you want to query belong are determined. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
+     * <li>For authentication rules, see <a href="https://help.aliyun.com/document_detail/29049.html">Authentication overview</a>. Supported resources include project, logstore, dashboard, machineGroup, and logtailConfig.</li>
      * </ul>
      * <h3>Authentication resources</h3>
-     * <p>The following table describes the authorization information that is required for this operation. You can add the information to the Action element of a RAM policy statement to grant a RAM user or a RAM role the permissions to call this operation.</p>
+     * <p>The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM access policy statement to grant a RAM user or RAM role the permissions to invoke this API operation.</p>
      * <table>
      * <thead>
      * <tr>
      * <th align="left">Action</th>
-     * <th align="left">Resource</th>
+     * <th align="left">Resource format in authorization policies</th>
      * </tr>
      * </thead>
      * <tbody><tr>
      * <td align="left"><code>log:UntagResources</code></td>
-     * <td align="left">The resource format varies based on the resource type.-<code>acs:log:{#regionId}:{#accountId}:project/{#ProjectName}</code>-<code>acs:log:${regionName}:${accountId}:project/${projectName}/logstore/${logstoreName}</code>-<code>acs:log:${regionName}:${accountId}:project/${projectName}/dashboard/${dashboardName}</code>-<code>acs:log:${regionName}:${accountId}:project/${projectName}/machinegroup/${machineGroupName}</code>-<code>acs:log:${regionName}:${accountId}:project/${projectName}/logtailconfig/${logtailConfigName}</code></td>
+     * <td align="left"></td>
+     * </tr>
+     * <tr>
+     * <td align="left">Different resource types correspond to different formats.</td>
+     * <td align="left"></td>
+     * </tr>
+     * <tr>
+     * <td align="left">-<code>acs:log:{#regionId}:{#accountId}:project/{#ProjectName}</code></td>
+     * <td align="left"></td>
+     * </tr>
+     * <tr>
+     * <td align="left">-<code>acs:log:${regionName}:${accountId}:project/${projectName}/logstore/${logstoreName} </code></td>
+     * <td align="left"></td>
+     * </tr>
+     * <tr>
+     * <td align="left">-<code>acs:log:${regionName}:${accountId}:project/${projectName}/dashboard/${dashboardName}</code></td>
+     * <td align="left"></td>
+     * </tr>
+     * <tr>
+     * <td align="left">-<code>acs:log:${regionName}:${accountId}:project/${projectName}/machinegroup/${machineGroupName}</code></td>
+     * <td align="left"></td>
+     * </tr>
+     * <tr>
+     * <td align="left">-<code>acs:log:${regionName}:${accountId}:project/${projectName}/logtailconfig/${logtailConfigName}</code></td>
+     * <td align="left"></td>
      * </tr>
      * </tbody></table>
      * 
      * <b>summary</b> : 
-     * <p>Detaches one or more tags from a resource. You can detach tags only from Simple Log Service projects. You can detach multiple or all tags from a Simple Log Service project at a time.</p>
+     * <p>Removes tags from the specified resources. Currently, only tags for Simple Log Service projects are supported. You can remove multiple or all tags from a single project at a time.</p>
      * 
      * @param request UntagResourcesRequest
      * @return UntagResourcesResponse
@@ -12955,7 +14830,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The endpoint for this operation is available only in the China (Shanghai) and Singapore regions.</p>
+     * <p>The endpoint for this API operation can only be China (Shanghai) or Singapore.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates a dataset.</p>
@@ -12987,7 +14862,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The endpoint for this operation is available only in the China (Shanghai) and Singapore regions.</p>
+     * <p>The endpoint for this API operation can only be China (Shanghai) or Singapore.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates a dataset.</p>
@@ -13003,10 +14878,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is available only in the China (Shanghai) and Singapore regions.</p>
+     * <p>The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates a label table. You can update only the names of labels in a label set.</p>
+     * <p>Updates a tag table. When updating a tag set, only the names of the tags in the set can be updated. Other attributes cannot be updated.</p>
      * 
      * @param request UpdateAnnotationLabelRequest
      * @param headers map
@@ -13035,10 +14910,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation is available only in the China (Shanghai) and Singapore regions.</p>
+     * <p>The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates a label table. You can update only the names of labels in a label set.</p>
+     * <p>Updates a tag table. When updating a tag set, only the names of the tags in the set can be updated. Other attributes cannot be updated.</p>
      * 
      * @param request UpdateAnnotationLabelRequest
      * @return UpdateAnnotationLabelResponse
@@ -13051,13 +14926,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
+     * <h2>Request notes</h2>
      * <ul>
-     * <li>The apiKeyName parameter cannot be modified.</li>
-     * <li>The allowedStores parameter cannot be empty.</li>
+     * <li><code>apiKeyName</code> cannot be modified.</li>
+     * <li><code>allowedStores</code> cannot be empty.</li>
      * <li>The update takes effect immediately.</li>
-     * <li>You can update the resources of an API key even if the API key is in the Disabled state.</li>
-     * <li>This operation is not used to rotate the API key plaintext.</li>
+     * <li>You can update the resources even if the API key is in the Disabled state.</li>
+     * <li>This API operation is not used to rotate the plaintext of an API key.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -13102,13 +14977,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2>Operation description</h2>
+     * <h2>Request notes</h2>
      * <ul>
-     * <li>The apiKeyName parameter cannot be modified.</li>
-     * <li>The allowedStores parameter cannot be empty.</li>
+     * <li><code>apiKeyName</code> cannot be modified.</li>
+     * <li><code>allowedStores</code> cannot be empty.</li>
      * <li>The update takes effect immediately.</li>
-     * <li>You can update the resources of an API key even if the API key is in the Disabled state.</li>
-     * <li>This operation is not used to rotate the API key plaintext.</li>
+     * <li>You can update the resources even if the API key is in the Disabled state.</li>
+     * <li>This API operation is not used to rotate the plaintext of an API key.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -13125,7 +15000,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates an Azure Blob ingestion.</p>
+     * <p>Updates an Azure Blob ingestion task.</p>
      * 
      * @param request UpdateAzureBlobIngestionRequest
      * @param headers map
@@ -13174,7 +15049,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates an Azure Blob ingestion.</p>
+     * <p>Updates an Azure Blob ingestion task.</p>
      * 
      * @param request UpdateAzureBlobIngestionRequest
      * @return UpdateAzureBlobIngestionResponse
@@ -13353,9 +15228,64 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Updates the display name, description, and referenced sources of a context model.</p>
+     * 
+     * @param request UpdateContextModelRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateContextModelResponse
+     */
+    public UpdateContextModelResponse updateContextModelWithOptions(String name, UpdateContextModelRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.description)) {
+            body.put("description", request.description);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.displayName)) {
+            body.put("displayName", request.displayName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sources)) {
+            body.put("sources", request.sources);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateContextModel"),
+            new TeaPair("version", "2020-12-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/context-models/" + name + ""),
+            new TeaPair("method", "PUT"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new UpdateContextModelResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Updates the display name, description, and referenced sources of a context model.</p>
+     * 
+     * @param request UpdateContextModelRequest
+     * @return UpdateContextModelResponse
+     */
+    public UpdateContextModelResponse updateContextModel(String name, UpdateContextModelRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.updateContextModelWithOptions(name, request, headers, runtime);
+    }
+
+    /**
      * <b>description</b> :
-     * <h3><a href="#"></a>Usage notes</h3>
-     * <p>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</p>
+     * <h3>Operation description</h3>
+     * <p>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates a dashboard.</p>
@@ -13411,8 +15341,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a>Usage notes</h3>
-     * <p>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</p>
+     * <h3>Operation description</h3>
+     * <p>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates a dashboard.</p>
@@ -13424,6 +15354,107 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.updateDashboardWithOptions(project, dashboardName, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <h2>Full replacement, not partial update</h2>
+     * <ul>
+     * <li>Optional fields omitted in the request body are reset to empty values instead of retaining their original values. For example, if you only want to modify the description, you must still submit the original values of displayName and systemPrompt. Otherwise, they will be cleared.</li>
+     * <li>Call GetDataAgent to retrieve the current configuration, modify it, and then submit the full replacement.</li>
+     * </ul>
+     * <h2>Required fields</h2>
+     * <ul>
+     * <li>contextModels and roleArn are required. If they are missing, a 400 error is returned. contextModels must be associated with at least one context model.</li>
+     * </ul>
+     * <h2>Unmodifiable name</h2>
+     * <ul>
+     * <li>The name in the path is only used to locate the resource and cannot be modified. To change the name, delete the DataAgent and create a new one.</li>
+     * </ul>
+     * <h2>PassRole permission</h2>
+     * <ul>
+     * <li>When you call this operation as a RAM user or by assuming a role, the caller must have the ram:PassRole permission on the role specified by roleArn. Otherwise, a 401 error is returned.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Updates the configuration of a specified DataAgent, including the display name, description, system prompt, assumed RAM role, and associated context models.</p>
+     * 
+     * @param request UpdateDataAgentRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateDataAgentResponse
+     */
+    public UpdateDataAgentResponse updateDataAgentWithOptions(String name, UpdateDataAgentRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.contextModels)) {
+            body.put("contextModels", request.contextModels);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.description)) {
+            body.put("description", request.description);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.displayName)) {
+            body.put("displayName", request.displayName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.roleArn)) {
+            body.put("roleArn", request.roleArn);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.systemPrompt)) {
+            body.put("systemPrompt", request.systemPrompt);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateDataAgent"),
+            new TeaPair("version", "2020-12-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/dataagents/" + name + ""),
+            new TeaPair("method", "PUT"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new UpdateDataAgentResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <h2>Full replacement, not partial update</h2>
+     * <ul>
+     * <li>Optional fields omitted in the request body are reset to empty values instead of retaining their original values. For example, if you only want to modify the description, you must still submit the original values of displayName and systemPrompt. Otherwise, they will be cleared.</li>
+     * <li>Call GetDataAgent to retrieve the current configuration, modify it, and then submit the full replacement.</li>
+     * </ul>
+     * <h2>Required fields</h2>
+     * <ul>
+     * <li>contextModels and roleArn are required. If they are missing, a 400 error is returned. contextModels must be associated with at least one context model.</li>
+     * </ul>
+     * <h2>Unmodifiable name</h2>
+     * <ul>
+     * <li>The name in the path is only used to locate the resource and cannot be modified. To change the name, delete the DataAgent and create a new one.</li>
+     * </ul>
+     * <h2>PassRole permission</h2>
+     * <ul>
+     * <li>When you call this operation as a RAM user or by assuming a role, the caller must have the ram:PassRole permission on the role specified by roleArn. Otherwise, a 401 error is returned.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Updates the configuration of a specified DataAgent, including the display name, description, system prompt, assumed RAM role, and associated context models.</p>
+     * 
+     * @param request UpdateDataAgentRequest
+     * @return UpdateDataAgentResponse
+     */
+    public UpdateDataAgentResponse updateDataAgent(String name, UpdateDataAgentRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.updateDataAgentWithOptions(name, request, headers, runtime);
     }
 
     /**
@@ -13548,7 +15579,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates a GCP Cloud Storage file ingestion task.</p>
+     * <p>Updates a GCP Cloud Storage file ingestion job.</p>
      * 
      * @param request UpdateGCSIngestionRequest
      * @param headers map
@@ -13593,7 +15624,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates a GCP Cloud Storage file ingestion task.</p>
+     * <p>Updates a GCP Cloud Storage file ingestion job.</p>
      * 
      * @param request UpdateGCSIngestionRequest
      * @return UpdateGCSIngestionResponse
@@ -13606,11 +15637,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Usage notes</h3>
-     * <p>Host consists of a project name and a Log Service endpoint. You must specify a project in Host.</p>
+     * <h3>Operation description</h3>
+     * <p>The Host consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates the indexes of a Logstore.</p>
+     * <p>Updates the index information of a Logstore.</p>
      * 
      * @param request UpdateIndexRequest
      * @param headers map
@@ -13642,11 +15673,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h3>Usage notes</h3>
-     * <p>Host consists of a project name and a Log Service endpoint. You must specify a project in Host.</p>
+     * <h3>Operation description</h3>
+     * <p>The Host consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates the indexes of a Logstore.</p>
+     * <p>Updates the index information of a Logstore.</p>
      * 
      * @param request UpdateIndexRequest
      * @return UpdateIndexResponse
@@ -13807,18 +15838,21 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2><a href="#"></a>Limits</h2>
-     * <p>If you specify a data encryption method when you configure data encryption settings, you cannot switch to the other method after the configuration. In addition, you cannot change the encryption algorithm or the encryption type. You can only enable or disable the encryption feature by using the enable parameter. If you specify the encryption method by using the service key of Simple Log Service when you configure data encryption settings, you cannot switch to the encryption method by using Bring Your Own Key (BYOK) keys after the configuration.</p>
-     * <h2><a href="#"></a>Create encryption configurations</h2>
-     * <h3><a href="#"></a>Encryption by using service keys</h3>
-     * <p>Simple Log Service is fully responsible for data encryption and key management. No additional operations are required. When you create encryption configurations for the Logstore, you must specify the enable and encryptType parameters.</p>
-     * <h3><a href="#byok"></a>Encryption by using BYOK keys</h3>
-     * <p>You must create a customer master key (CMK) in Key Management Service (KMS). Then, Simple Log Service encrypts logs by using the CMK. When you create encryption configurations for the Logstore, you must specify the enable, encryptType, and userCmkInfo parameters.</p>
-     * <h2><a href="#"></a>Enable or disable the encryption feature</h2>
-     * <p>After you create encryption configurations for the Logstore, you cannot modify the encryptType or userCmkInfo parameters. However, you can enable and disable the encryption feature by using the enable parameter.</p>
+     * <h2>Limits</h2>
+     * <p>After you select an encryption mechanism for data encryption for the first time, you cannot secret key encryption mechanism. You also cannot secret key encryption algorithm or encryption type. You can only enable or disable the encryption feature by using the enable parameter.
+     * For example, if you select the service key provided by Simple Log Service as the encryption mechanism for the first time, you cannot change it to Bring Your Own Key (BYOK) later.</p>
+     * <h2>Create an encryption configuration.</h2>
+     * <h3>Encrypt data by using the service key provided by Simple Log Service</h3>
+     * <p>No additional operations are required. Simple Log Service manages encryption and keys.
+     * When you create an encryption configuration, you must specify the enable and encryptType parameters.</p>
+     * <h3>Encrypt data by using Bring Your Own Key (BYOK)</h3>
+     * <p>You must create a KMS master key first. Simple Log Service uses the key provided by the user to encrypt logs.
+     * When you create an encryption configuration, you must specify the enable, encryptType, and userCmkInfo parameters.</p>
+     * <h2>Enable or disable log encryption</h2>
+     * <p>After you create an encryption configuration for the first time, you cannot change the encryption mechanism. However, you can enable or disable log encryption by using the enable parameter.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates the encryption configuration of a Logstore. You can create encryption configurations for the Logstore and enable or disable the encryption feature.</p>
+     * <p>Updates the encryption configuration of a Logstore. You can create an encryption configuration for a Logstore, or enable or disable log encryption.</p>
      * 
      * @param request UpdateLogStoreEncryptionRequest
      * @param headers map
@@ -13863,18 +15897,21 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2><a href="#"></a>Limits</h2>
-     * <p>If you specify a data encryption method when you configure data encryption settings, you cannot switch to the other method after the configuration. In addition, you cannot change the encryption algorithm or the encryption type. You can only enable or disable the encryption feature by using the enable parameter. If you specify the encryption method by using the service key of Simple Log Service when you configure data encryption settings, you cannot switch to the encryption method by using Bring Your Own Key (BYOK) keys after the configuration.</p>
-     * <h2><a href="#"></a>Create encryption configurations</h2>
-     * <h3><a href="#"></a>Encryption by using service keys</h3>
-     * <p>Simple Log Service is fully responsible for data encryption and key management. No additional operations are required. When you create encryption configurations for the Logstore, you must specify the enable and encryptType parameters.</p>
-     * <h3><a href="#byok"></a>Encryption by using BYOK keys</h3>
-     * <p>You must create a customer master key (CMK) in Key Management Service (KMS). Then, Simple Log Service encrypts logs by using the CMK. When you create encryption configurations for the Logstore, you must specify the enable, encryptType, and userCmkInfo parameters.</p>
-     * <h2><a href="#"></a>Enable or disable the encryption feature</h2>
-     * <p>After you create encryption configurations for the Logstore, you cannot modify the encryptType or userCmkInfo parameters. However, you can enable and disable the encryption feature by using the enable parameter.</p>
+     * <h2>Limits</h2>
+     * <p>After you select an encryption mechanism for data encryption for the first time, you cannot secret key encryption mechanism. You also cannot secret key encryption algorithm or encryption type. You can only enable or disable the encryption feature by using the enable parameter.
+     * For example, if you select the service key provided by Simple Log Service as the encryption mechanism for the first time, you cannot change it to Bring Your Own Key (BYOK) later.</p>
+     * <h2>Create an encryption configuration.</h2>
+     * <h3>Encrypt data by using the service key provided by Simple Log Service</h3>
+     * <p>No additional operations are required. Simple Log Service manages encryption and keys.
+     * When you create an encryption configuration, you must specify the enable and encryptType parameters.</p>
+     * <h3>Encrypt data by using Bring Your Own Key (BYOK)</h3>
+     * <p>You must create a KMS master key first. Simple Log Service uses the key provided by the user to encrypt logs.
+     * When you create an encryption configuration, you must specify the enable, encryptType, and userCmkInfo parameters.</p>
+     * <h2>Enable or disable log encryption</h2>
+     * <p>After you create an encryption configuration for the first time, you cannot change the encryption mechanism. However, you can enable or disable log encryption by using the enable parameter.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates the encryption configuration of a Logstore. You can create encryption configurations for the Logstore and enable or disable the encryption feature.</p>
+     * <p>Updates the encryption configuration of a Logstore. You can create an encryption configuration for a Logstore, or enable or disable log encryption.</p>
      * 
      * @param request UpdateLogStoreEncryptionRequest
      * @return UpdateLogStoreEncryptionResponse
@@ -13887,7 +15924,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Changes the billing mode of a Logstore.</p>
+     * <p>Updates the metering mode of a Logstore.</p>
      * 
      * @param request UpdateLogStoreMeteringModeRequest
      * @param headers map
@@ -13924,7 +15961,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Changes the billing mode of a Logstore.</p>
+     * <p>Updates the metering mode of a Logstore.</p>
      * 
      * @param request UpdateLogStoreMeteringModeRequest
      * @return UpdateLogStoreMeteringModeResponse
@@ -13937,7 +15974,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the ingest processor for a Logstore.</p>
+     * <p>Updates the write processor associated with a Logstore.</p>
      * 
      * @param request UpdateLogStoreProcessorRequest
      * @param headers map
@@ -13974,7 +16011,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the ingest processor for a Logstore.</p>
+     * <p>Updates the write processor associated with a Logstore.</p>
      * 
      * @param request UpdateLogStoreProcessorRequest
      * @return UpdateLogStoreProcessorResponse
@@ -13987,7 +16024,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</p>
+     * <p>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates the service log configurations of a project.</p>
@@ -14031,7 +16068,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</p>
+     * <p>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates the service log configurations of a project.</p>
@@ -14123,7 +16160,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates a Logtail pipeline configuration.</p>
+     * <p>Updates the Logtail pipeline configuration.</p>
      * 
      * @param request UpdateLogtailPipelineConfigRequest
      * @param headers map
@@ -14188,7 +16225,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates a Logtail pipeline configuration.</p>
+     * <p>Updates the Logtail pipeline configuration.</p>
      * 
      * @param request UpdateLogtailPipelineConfigRequest
      * @return UpdateLogtailPipelineConfigResponse
@@ -14201,10 +16238,30 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Host consists of a project name and a Log Service endpoint. You must specify a project in Host.</p>
+     * <h3>Operation description</h3>
+     * <ul>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project name in the host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high security risks. Create and use a RAM user for API access or routine O&amp;M. The RAM user must have permissions to manage Simple Log Service EPS resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant permissions</a>.</li>
+     * <li>Identify the name and region of the project to which the logs you want to query belong. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
+     * </ul>
+     * <h3>Authentication resources</h3>
+     * <p>The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM access policy statement to grant RAM users or RAM roles the permissions to call this API operation.</p>
+     * <table>
+     * <thead>
+     * <tr>
+     * <th align="left">Action</th>
+     * <th align="left">Resource</th>
+     * </tr>
+     * </thead>
+     * <tbody><tr>
+     * <td align="left"><code>log:UpdateMachineGroup</code></td>
+     * <td align="left"><code>acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/machinegroup/{#MachineGroupName}</code></td>
+     * </tr>
+     * </tbody></table>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the configuration of a machine group.</p>
+     * <p>Modifies the configurations of a machine group.</p>
      * 
      * @param request UpdateMachineGroupRequest
      * @param headers map
@@ -14257,10 +16314,30 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Host consists of a project name and a Log Service endpoint. You must specify a project in Host.</p>
+     * <h3>Operation description</h3>
+     * <ul>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project name in the host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high security risks. Create and use a RAM user for API access or routine O&amp;M. The RAM user must have permissions to manage Simple Log Service EPS resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant permissions</a>.</li>
+     * <li>Identify the name and region of the project to which the logs you want to query belong. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
+     * </ul>
+     * <h3>Authentication resources</h3>
+     * <p>The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM access policy statement to grant RAM users or RAM roles the permissions to call this API operation.</p>
+     * <table>
+     * <thead>
+     * <tr>
+     * <th align="left">Action</th>
+     * <th align="left">Resource</th>
+     * </tr>
+     * </thead>
+     * <tbody><tr>
+     * <td align="left"><code>log:UpdateMachineGroup</code></td>
+     * <td align="left"><code>acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/machinegroup/{#MachineGroupName}</code></td>
+     * </tr>
+     * </tbody></table>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the configuration of a machine group.</p>
+     * <p>Modifies the configurations of a machine group.</p>
      * 
      * @param request UpdateMachineGroupRequest
      * @return UpdateMachineGroupResponse
@@ -14273,10 +16350,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</p>
+     * <p>In the request syntax, the Host consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the machines in a machine group. You can add machine to or remove machines from the machine group.</p>
+     * <p>Modifies the machine list in a machine group by adding or removing machines.</p>
      * 
      * @param request UpdateMachineGroupMachineRequest
      * @param headers map
@@ -14314,10 +16391,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</p>
+     * <p>In the request syntax, the Host consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</p>
      * 
      * <b>summary</b> : 
-     * <p>Modifies the machines in a machine group. You can add machine to or remove machines from the machine group.</p>
+     * <p>Modifies the machine list in a machine group by adding or removing machines.</p>
      * 
      * @param request UpdateMachineGroupMachineRequest
      * @return UpdateMachineGroupMachineResponse
@@ -14393,10 +16470,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a></li>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations. Using the AccessKey pair to perform operations is highly risky. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The RAM user must have permissions for Operation logs and EPS resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant authorization</a>.</li>
+     * <li>The name and region of the project to which the logs you want to query belong are determined. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -14446,10 +16523,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.</li>
-     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\&amp;M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and authorize the RAM user to access Simple Log Service</a>.</li>
-     * <li>The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a></li>
+     * <li>The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations. Using the AccessKey pair to perform operations is highly risky. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The RAM user must have permissions for Operation logs and EPS resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant authorization</a>.</li>
+     * <li>The name and region of the project to which the logs you want to query belong are determined. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -14466,19 +16543,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>A <a href="https://help.aliyun.com/document_detail/171723.html">Metricstore</a> is used to store <a href="https://help.aliyun.com/document_detail/174965.html">metrics</a>.</p>
+     * <p>A <a href="https://help.aliyun.com/document_detail/171723.html">Metricstore</a> is used to store <a href="https://help.aliyun.com/document_detail/174965.html">time series data</a>.</p>
      * <ul>
-     * <li>The Metricstore that you want to update must already exist.</li>
-     * <li>The Host in the request syntax consists of a project name and a Simple Log Service endpoint. You must specify a project in the Host.</li>
-     * <li>You must have an AccessKey pair. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * An AccessKey pair for an Alibaba Cloud account has full permissions for all API operations, which poses a security risk. We recommend that you use a RAM user to call API operations or perform routine operations and maintenance (O\&amp;M). The RAM user must be granted only the permissions required to access Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create and authorize a RAM user</a>.</li>
-     * <li>You must know the name and region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
-     * <li>You can create a maximum of 200 Logstores or Metricstores in a project.</li>
-     * <li>Metrics are deleted after their retention period expires.</li>
+     * <li>You must specify an existing Metricstore for this operation.</li>
+     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must be granted authorization and access permissions for Operation logs and the Simple Log Service EPS resource. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a Resource Access Management (RAM) user and grant authorization</a>.</li>
+     * <li>The name and region of the project to which the logs belong are identified. For more information about how to query the information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
+     * <li>You can create up to 200 Logstores or Metricstores in a project.</li>
+     * <li>Time series data is deleted after the specified data retention period expires.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Updates the configuration of an existing Metricstore. A Metricstore is used to store metrics.</p>
+     * <p>Updates the configurations of an existing Metricstore. A Metricstore is used to store time series data.</p>
      * 
      * @param request UpdateMetricStoreRequest
      * @param headers map
@@ -14496,6 +16573,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.autoSplit)) {
             body.put("autoSplit", request.autoSplit);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.encryptConf)) {
+            body.put("encryptConf", request.encryptConf);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.hotTtl)) {
@@ -14543,19 +16624,19 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>A <a href="https://help.aliyun.com/document_detail/171723.html">Metricstore</a> is used to store <a href="https://help.aliyun.com/document_detail/174965.html">metrics</a>.</p>
+     * <p>A <a href="https://help.aliyun.com/document_detail/171723.html">Metricstore</a> is used to store <a href="https://help.aliyun.com/document_detail/174965.html">time series data</a>.</p>
      * <ul>
-     * <li>The Metricstore that you want to update must already exist.</li>
-     * <li>The Host in the request syntax consists of a project name and a Simple Log Service endpoint. You must specify a project in the Host.</li>
-     * <li>You must have an AccessKey pair. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     * An AccessKey pair for an Alibaba Cloud account has full permissions for all API operations, which poses a security risk. We recommend that you use a RAM user to call API operations or perform routine operations and maintenance (O\&amp;M). The RAM user must be granted only the permissions required to access Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create and authorize a RAM user</a>.</li>
-     * <li>You must know the name and region of the project. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
-     * <li>You can create a maximum of 200 Logstores or Metricstores in a project.</li>
-     * <li>Metrics are deleted after their retention period expires.</li>
+     * <li>You must specify an existing Metricstore for this operation.</li>
+     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</li>
+     * <li>An AccessKey pair is created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&amp;M. The Resource Access Management (RAM) user must be granted authorization and access permissions for Operation logs and the Simple Log Service EPS resource. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a Resource Access Management (RAM) user and grant authorization</a>.</li>
+     * <li>The name and region of the project to which the logs belong are identified. For more information about how to query the information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
+     * <li>You can create up to 200 Logstores or Metricstores in a project.</li>
+     * <li>Time series data is deleted after the specified data retention period expires.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Updates the configuration of an existing Metricstore. A Metricstore is used to store metrics.</p>
+     * <p>Updates the configurations of an existing Metricstore. A Metricstore is used to store time series data.</p>
      * 
      * @param request UpdateMetricStoreRequest
      * @return UpdateMetricStoreResponse
@@ -14568,17 +16649,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Metricstore supports two billing modes: <a href="https://help.aliyun.com/document_detail/48220.html">pay-by-feature</a> and <a href="https://help.aliyun.com/document_detail/2365756.html">pay-by-ingested-data</a>.</p>
+     * <p>A Metricstore supports two billing methods: <a href="https://help.aliyun.com/document_detail/48220.html">pay-by-feature</a> and <a href="https://help.aliyun.com/document_detail/2365756.html">pay-by-ingested-data</a> (billing based on data volume).</p>
      * <ul>
-     * <li>This operation requires a Metricstore that already exists.</li>
-     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. Specify the project in the Host.</li>
-     * <li>An AccessKey pair has been created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     *  An Alibaba Cloud account AccessKey pair has access permissions on all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user for API access or routine O&amp;M. The RAM user must have permissions to perform operations on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant authorization</a>.</li>
-     * <li>You have determined the name and region of the project to which the logs belong. To query this information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
+     * <li>This operation requires you to specify an existing Metricstore.</li>
+     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</li>
+     * <li>You have created and obtained an AccessKey pair. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access to all API operations, which poses high security risks. We strongly recommend that you create and use a RAM user to call API operations or perform routine O&amp;M. The RAM user must be granted the permissions to manage Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant permissions</a>.</li>
+     * <li>You have identified the name and region of the project to which the logs you want to query belong. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Updates the billing mode of a specified Metricstore.</p>
+     * <p>Updates the billing method of a specified Metricstore.</p>
      * 
      * @param request UpdateMetricStoreMeteringModeRequest
      * @param headers map
@@ -14615,17 +16696,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Metricstore supports two billing modes: <a href="https://help.aliyun.com/document_detail/48220.html">pay-by-feature</a> and <a href="https://help.aliyun.com/document_detail/2365756.html">pay-by-ingested-data</a>.</p>
+     * <p>A Metricstore supports two billing methods: <a href="https://help.aliyun.com/document_detail/48220.html">pay-by-feature</a> and <a href="https://help.aliyun.com/document_detail/2365756.html">pay-by-ingested-data</a> (billing based on data volume).</p>
      * <ul>
-     * <li>This operation requires a Metricstore that already exists.</li>
-     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. Specify the project in the Host.</li>
-     * <li>An AccessKey pair has been created and obtained. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pair</a>.
-     *  An Alibaba Cloud account AccessKey pair has access permissions on all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user for API access or routine O&amp;M. The RAM user must have permissions to perform operations on Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant authorization</a>.</li>
-     * <li>You have determined the name and region of the project to which the logs belong. To query this information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
+     * <li>This operation requires you to specify an existing Metricstore.</li>
+     * <li>The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.</li>
+     * <li>You have created and obtained an AccessKey pair. For more information, see <a href="https://help.aliyun.com/document_detail/29009.html">AccessKey pairs</a>.
+     * The AccessKey pair of an Alibaba Cloud account has access to all API operations, which poses high security risks. We strongly recommend that you create and use a RAM user to call API operations or perform routine O&amp;M. The RAM user must be granted the permissions to manage Simple Log Service resources. For more information, see <a href="https://help.aliyun.com/document_detail/47664.html">Create a RAM user and grant permissions</a>.</li>
+     * <li>You have identified the name and region of the project to which the logs you want to query belong. For more information, see <a href="https://help.aliyun.com/document_detail/48984.html">Manage a project</a>.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Updates the billing mode of a specified Metricstore.</p>
+     * <p>Updates the billing method of a specified Metricstore.</p>
      * 
      * @param request UpdateMetricStoreMeteringModeRequest
      * @return UpdateMetricStoreMeteringModeResponse
@@ -14638,7 +16719,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the ingest processor that is associated with a Metricstore.</p>
+     * <p>Updates the write processor associated with a MetricStore.</p>
      * 
      * @param request UpdateMetricStoreProcessorRequest
      * @param headers map
@@ -14675,7 +16756,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the ingest processor that is associated with a Metricstore.</p>
+     * <p>Updates the write processor associated with a MetricStore.</p>
      * 
      * @param request UpdateMetricStoreProcessorRequest
      * @return UpdateMetricStoreProcessorResponse
@@ -14688,7 +16769,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates an Object Storage Service (OSS) data shipping job.</p>
+     * <p>Updates a specified OSS data shipping job.</p>
      * 
      * @param request UpdateOSSExportRequest
      * @param headers map
@@ -14733,7 +16814,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates an Object Storage Service (OSS) data shipping job.</p>
+     * <p>Updates a specified OSS data shipping job.</p>
      * 
      * @param request UpdateOSSExportRequest
      * @return UpdateOSSExportResponse
@@ -14746,7 +16827,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates an OSS-HDFS data shipping job.</p>
+     * <p>Updates a specified OSS-HDFS data shipping job.</p>
      * 
      * @param request UpdateOSSHDFSExportRequest
      * @param headers map
@@ -14791,7 +16872,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates an OSS-HDFS data shipping job.</p>
+     * <p>Updates a specified OSS-HDFS data shipping job.</p>
      * 
      * @param request UpdateOSSHDFSExportRequest
      * @return UpdateOSSHDFSExportResponse
@@ -14804,7 +16885,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the specified OSS import task.</p>
+     * <p>Updates a specified OSS import job.</p>
      * 
      * @param request UpdateOSSIngestionRequest
      * @param headers map
@@ -14853,7 +16934,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the specified OSS import task.</p>
+     * <p>Updates a specified OSS import job.</p>
      * 
      * @param request UpdateOSSIngestionRequest
      * @return UpdateOSSIngestionResponse
@@ -15120,7 +17201,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates a specified scheduled query.</p>
+     * <p>Updates a specified scheduled query job.</p>
      * 
      * @param request UpdateScheduledSQLRequest
      * @param headers map
@@ -15169,7 +17250,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates a specified scheduled query.</p>
+     * <p>Updates a specified scheduled query job.</p>
      * 
      * @param request UpdateScheduledSQLRequest
      * @return UpdateScheduledSQLResponse
@@ -15296,10 +17377,71 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You must use the Simple Log Service endpoint for the China (Shanghai) or Singapore region to call the operation.</p>
+     * <p>You can use this operation to modify the title, status, and custom attributes of a thread. The Simple Log Service project and workspace (variables) associated with the thread during creation cannot be modified by using this operation. The message content in the thread cannot be modified here. To query historical messages, call GetThreadData. To delete a thread, call DeleteThread.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a log collection policy for a cloud service. This way, logs can be automatically collected from the service.</p>
+     * <p>Modifies the title, status, and custom attributes of a specified thread under a DataAgent.</p>
+     * 
+     * @param request UpdateThreadRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateThreadResponse
+     */
+    public UpdateThreadResponse updateThreadWithOptions(String name, String threadId, UpdateThreadRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.attributes)) {
+            body.put("attributes", request.attributes);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.status)) {
+            body.put("status", request.status);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.title)) {
+            body.put("title", request.title);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateThread"),
+            new TeaPair("version", "2020-12-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/dataagents/" + name + "/threads/" + threadId + ""),
+            new TeaPair("method", "PUT"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new UpdateThreadResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>You can use this operation to modify the title, status, and custom attributes of a thread. The Simple Log Service project and workspace (variables) associated with the thread during creation cannot be modified by using this operation. The message content in the thread cannot be modified here. To query historical messages, call GetThreadData. To delete a thread, call DeleteThread.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Modifies the title, status, and custom attributes of a specified thread under a DataAgent.</p>
+     * 
+     * @param request UpdateThreadRequest
+     * @return UpdateThreadResponse
+     */
+    public UpdateThreadResponse updateThread(String name, String threadId, UpdateThreadRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.updateThreadWithOptions(name, threadId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>The endpoint for this API operation can only be China East 2 (Shanghai), Singapore, or Heyuan Dedicated Cloud for Automotive Compliance (cn-heyuan-acdr-1).</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates a collection rule for cloud service log collection to enable automated collection of cloud service logs.</p>
      * 
      * @param request UpsertCollectionPolicyRequest
      * @param headers map
@@ -15365,10 +17507,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>You must use the Simple Log Service endpoint for the China (Shanghai) or Singapore region to call the operation.</p>
+     * <p>The endpoint for this API operation can only be China East 2 (Shanghai), Singapore, or Heyuan Dedicated Cloud for Automotive Compliance (cn-heyuan-acdr-1).</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a log collection policy for a cloud service. This way, logs can be automatically collected from the service.</p>
+     * <p>Creates a collection rule for cloud service log collection to enable automated collection of cloud service logs.</p>
      * 
      * @param request UpsertCollectionPolicyRequest
      * @return UpsertCollectionPolicyResponse
@@ -15377,6 +17519,53 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.upsertCollectionPolicyWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Writes or updates the semantic elements of a context model in batches.</p>
+     * 
+     * @param request UpsertContextModelRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpsertContextModelResponse
+     */
+    public UpsertContextModelResponse upsertContextModelWithOptions(String name, UpsertContextModelRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.elements)) {
+            body.put("elements", request.elements);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpsertContextModel"),
+            new TeaPair("version", "2020-12-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/context-models/" + name + "/upsert"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new UpsertContextModelResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Writes or updates the semantic elements of a context model in batches.</p>
+     * 
+     * @param request UpsertContextModelRequest
+     * @return UpsertContextModelResponse
+     */
+    public UpsertContextModelResponse upsertContextModel(String name, UpsertContextModelRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.upsertContextModelWithOptions(name, request, headers, runtime);
     }
 
     /**
@@ -15424,5 +17613,55 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.upsertResourceRecordWithOptions(resourceName, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Writes or updates UModel content in batches.</p>
+     * 
+     * @param request UpsertSourceModelRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpsertSourceModelResponse
+     */
+    public UpsertSourceModelResponse upsertSourceModelWithOptions(String project, UpsertSourceModelRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, String> hostMap = new java.util.HashMap<>();
+        hostMap.put("project", project);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.elements)) {
+            body.put("elements", request.elements);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("hostMap", hostMap),
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpsertSourceModel"),
+            new TeaPair("version", "2020-12-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/source-models/upsert"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.execute(params, req, runtime), new UpsertSourceModelResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Writes or updates UModel content in batches.</p>
+     * 
+     * @param request UpsertSourceModelRequest
+     * @return UpsertSourceModelResponse
+     */
+    public UpsertSourceModelResponse upsertSourceModel(String project, UpsertSourceModelRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.upsertSourceModelWithOptions(project, request, headers, runtime);
     }
 }

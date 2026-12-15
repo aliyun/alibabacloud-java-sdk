@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListDownloadJobsResponseBody extends TeaModel {
     /**
-     * <p>The number of log download tasks returned in the current request.</p>
+     * <p>The number of log download tasks listed in the current response.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -14,7 +14,7 @@ public class ListDownloadJobsResponseBody extends TeaModel {
     public Integer count;
 
     /**
-     * <p>The list of log download tasks.</p>
+     * <p>The array of returned log download tasks.</p>
      */
     @NameInMap("results")
     public java.util.List<ListDownloadJobsResponseBodyResults> results;
@@ -77,7 +77,7 @@ public class ListDownloadJobsResponseBody extends TeaModel {
         public String compressionType;
 
         /**
-         * <p>The download file format.</p>
+         * <p>The format of the downloaded file.</p>
          * 
          * <strong>example:</strong>
          * <p>csv</p>
@@ -86,7 +86,7 @@ public class ListDownloadJobsResponseBody extends TeaModel {
         public String contentType;
 
         /**
-         * <p>The file prefix used when downloading to the user\&quot;s OSS bucket.</p>
+         * <p>The file prefix used when downloading files to the user&quot;s OSS bucket.</p>
          * 
          * <strong>example:</strong>
          * <p>download/</p>
@@ -95,7 +95,7 @@ public class ListDownloadJobsResponseBody extends TeaModel {
         public String prefix;
 
         /**
-         * <p>The ARN of the RAM role used for the download.</p>
+         * <p>The ARN of the role used for downloading.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:ram::123456:role/aliyunlogimportossrole</p>
@@ -104,7 +104,7 @@ public class ListDownloadJobsResponseBody extends TeaModel {
         public String roleArn;
 
         /**
-         * <p>Fixed value: AliyunOSS.</p>
+         * <p>The destination type. Fixed value: AliyunOSS.</p>
          * 
          * <strong>example:</strong>
          * <p>AliyunOSS</p>
@@ -178,7 +178,7 @@ public class ListDownloadJobsResponseBody extends TeaModel {
         public String allowInComplete;
 
         /**
-         * <p>The start timestamp, in seconds.</p>
+         * <p>The start timestamp. The timestamp is in seconds and follows the UNIX timestamp format, which represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</p>
          * 
          * <strong>example:</strong>
          * <p>1722409260</p>
@@ -196,7 +196,7 @@ public class ListDownloadJobsResponseBody extends TeaModel {
         public String logstore;
 
         /**
-         * <p>Indicates whether PowerSQL is enabled.</p>
+         * <p>Specifies whether PowerSQL is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -216,13 +216,13 @@ public class ListDownloadJobsResponseBody extends TeaModel {
         public String query;
 
         /**
-         * <p>The log download task configuration.</p>
+         * <p>The export configuration for the log download task.</p>
          */
         @NameInMap("sink")
         public ListDownloadJobsResponseBodyResultsConfigurationSink sink;
 
         /**
-         * <p>The end timestamp, in seconds.</p>
+         * <p>The end timestamp. The timestamp is in seconds and follows the UNIX timestamp format, which represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</p>
          * 
          * <strong>example:</strong>
          * <p>1722411060</p>
@@ -295,7 +295,7 @@ public class ListDownloadJobsResponseBody extends TeaModel {
 
     public static class ListDownloadJobsResponseBodyResultsExecutionDetails extends TeaModel {
         /**
-         * <p>The file ETag.</p>
+         * <p>The ETag of the file.</p>
          * 
          * <strong>example:</strong>
          * <p>ETASFGASDASQWDasd</p>
@@ -304,7 +304,7 @@ public class ListDownloadJobsResponseBody extends TeaModel {
         public String checkSum;
 
         /**
-         * <p>The download error message.</p>
+         * <p>The error message of the download.</p>
          * 
          * <strong>example:</strong>
          * <p>timeout</p>
@@ -313,7 +313,7 @@ public class ListDownloadJobsResponseBody extends TeaModel {
         public String errorMessage;
 
         /**
-         * <p>The download execution time.</p>
+         * <p>The execution time of the download. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>123</p>
@@ -322,7 +322,7 @@ public class ListDownloadJobsResponseBody extends TeaModel {
         public Long executeTime;
 
         /**
-         * <p>The download result link.</p>
+         * <p>The URL of the download result.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://sls-downloaded-xxxx.csv.gzip?Expiresxxx">https://sls-downloaded-xxxx.csv.gzip?Expiresxxx</a></p>
@@ -331,7 +331,7 @@ public class ListDownloadJobsResponseBody extends TeaModel {
         public String filePath;
 
         /**
-         * <p>The download file size.</p>
+         * <p>The size of the downloaded file.</p>
          * 
          * <strong>example:</strong>
          * <p>123456</p>
@@ -349,7 +349,7 @@ public class ListDownloadJobsResponseBody extends TeaModel {
         public Long logCount;
 
         /**
-         * <p>The notification information.</p>
+         * <p>The notification message.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -445,7 +445,7 @@ public class ListDownloadJobsResponseBody extends TeaModel {
         public ListDownloadJobsResponseBodyResultsConfiguration configuration;
 
         /**
-         * <p>The creation time of the log download task.</p>
+         * <p>The creation time of the log download task. The timestamp is in seconds and follows the UNIX timestamp format, which represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</p>
          * 
          * <strong>example:</strong>
          * <p>1722411060</p>
@@ -487,7 +487,7 @@ public class ListDownloadJobsResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The task status.</p>
+         * <p>The status of the task.</p>
          * 
          * <strong>example:</strong>
          * <p>STARTING、RUNNING、SUCCEEDED、ERROR</p>

@@ -5,7 +5,13 @@ import com.aliyun.tea.*;
 
 public class GetAgentInstanceConfigShrinkRequest extends TeaModel {
     /**
-     * <p>The owner of the process-level configuration.</p>
+     * <p>The process-level configuration ownership.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{
+     *     &quot;workspace&quot;: &quot;test-workspace&quot;,
+     *     &quot;service&quot;: &quot;test-service&quot;
+     * }</p>
      */
     @NameInMap("attributes")
     public String attributesShrink;

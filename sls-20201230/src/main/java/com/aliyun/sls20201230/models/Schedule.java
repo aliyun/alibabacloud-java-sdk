@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class Schedule extends TeaModel {
     /**
-     * <p>The cron expression.</p>
+     * <p>The cron expression when the scheduling type is Cron.</p>
      * 
      * <strong>example:</strong>
      * <p>0/5 * * * *</p>
@@ -14,7 +14,7 @@ public class Schedule extends TeaModel {
     public String cronExpression;
 
     /**
-     * <p>The delay before a scheduled task is executed, in seconds (s).</p>
+     * <p>The delayed execution time for scheduled tasks, in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>4</p>
@@ -23,16 +23,16 @@ public class Schedule extends TeaModel {
     public Integer delay;
 
     /**
-     * <p>The fixed interval.</p>
+     * <p>The fixed interval when the scheduling type is FixedRate.</p>
      * 
      * <strong>example:</strong>
-     * <p>1m/1h</p>
+     * <p>60s</p>
      */
     @NameInMap("interval")
     public String interval;
 
     /**
-     * <p>Specifies whether to execute the scheduled task immediately.</p>
+     * <p>Specifies whether the scheduled task is executed immediately.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -41,20 +41,20 @@ public class Schedule extends TeaModel {
     public Boolean runImmediately;
 
     /**
-     * <p>The time zone of the cron expression. If this parameter is left empty, the default time zone UTC+8 is used.</p>
+     * <p>The time zone of the cron expression. Default value: empty, which indicates UTC+8.</p>
      * 
      * <strong>example:</strong>
-     * <p>&quot;+0800&quot;</p>
+     * <p>+0800</p>
      */
     @NameInMap("timeZone")
     public String timeZone;
 
     /**
-     * <p>schedule type</p>
+     * <p>The scheduling type. Valid values: FixedRate and Cron.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>Cron</p>
+     * <p>FixedRate</p>
      */
     @NameInMap("type")
     public String type;

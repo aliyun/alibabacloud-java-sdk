@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListDownloadJobsRequest extends TeaModel {
     /**
-     * <p>The Logstore name.</p>
+     * <p>The name of the Logstore.</p>
      * 
      * <strong>example:</strong>
      * <p>ali-test-logstore</p>
@@ -14,7 +14,7 @@ public class ListDownloadJobsRequest extends TeaModel {
     public String logstore;
 
     /**
-     * <p>The start row of the query. Default value: 0.</p>
+     * <p>The starting line number for the query. Default value: 0.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>

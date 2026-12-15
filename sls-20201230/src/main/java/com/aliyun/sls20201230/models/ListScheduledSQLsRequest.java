@@ -14,7 +14,7 @@ public class ListScheduledSQLsRequest extends TeaModel {
     public String logstore;
 
     /**
-     * <p>The start row of the query. Default value: 0.</p>
+     * <p>The starting row for the query. Default value: 0.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>

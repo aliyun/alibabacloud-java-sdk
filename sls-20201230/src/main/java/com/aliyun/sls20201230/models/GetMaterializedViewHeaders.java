@@ -8,7 +8,7 @@ public class GetMaterializedViewHeaders extends TeaModel {
     public java.util.Map<String, String> commonHeaders;
 
     /**
-     * <p>The content type of the response. Simple Log Service supports application/json and application/x-protobuf response types.</p>
+     * <p>The response content type. Currently, the Simple Log Service server supports two response types: application/json and application/x-protobuf.</p>
      * 
      * <strong>example:</strong>
      * <p>application/json</p>

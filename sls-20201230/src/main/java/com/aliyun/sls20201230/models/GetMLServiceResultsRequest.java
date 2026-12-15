@@ -5,11 +5,10 @@ import com.aliyun.tea.*;
 
 public class GetMLServiceResultsRequest extends TeaModel {
     /**
+     * <p>Specifies whether the request is allowed to use system built-in services. Valid values:</p>
      * <ul>
-     * <li><p>true: The request can use a built-in system service.</p>
-     * </li>
-     * <li><p>false: The request cannot use a built-in system service.</p>
-     * </li>
+     * <li>true: The request is allowed to use system built-in services.</li>
+     * <li>false: The request is not allowed to use system built-in services.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -24,6 +23,12 @@ public class GetMLServiceResultsRequest extends TeaModel {
     @NameInMap("body")
     public MLServiceAnalysisParam body;
 
+    /**
+     * <p>The version number of the algorithm. Different versions correspond to different algorithms.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>v1</p>
+     */
     @NameInMap("version")
     public String version;
 

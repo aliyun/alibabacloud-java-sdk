@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeRegionsRequest extends TeaModel {
     /**
-     * <p>The language of the returned <code>localName</code> value.</p>
+     * <p>The language for the localName parameter in the response.</p>
      * 
      * <strong>example:</strong>
      * <p>zh</p>

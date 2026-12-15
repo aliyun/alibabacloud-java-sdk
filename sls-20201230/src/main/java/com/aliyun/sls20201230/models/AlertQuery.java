@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AlertQuery extends TeaModel {
     /**
-     * <p>Chart name</p>
+     * <p>The chart title.</p>
      * 
      * <strong>example:</strong>
      * <p>chartExmaple</p>
@@ -14,7 +14,7 @@ public class AlertQuery extends TeaModel {
     public String chartTitle;
 
     /**
-     * <p>Dashboard ID</p>
+     * <p>The dashboard ID.</p>
      * 
      * <strong>example:</strong>
      * <p>dashboardExample</p>
@@ -23,7 +23,7 @@ public class AlertQuery extends TeaModel {
     public String dashboardId;
 
     /**
-     * <p>End time</p>
+     * <p>The end time.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -33,7 +33,7 @@ public class AlertQuery extends TeaModel {
     public String end;
 
     /**
-     * <p>Whether to enable Dedicated SQL</p>
+     * <p>Specifies whether Dedicated SQL is enabled.</p>
      * 
      * <strong>example:</strong>
      * <p>auto</p>
@@ -42,7 +42,7 @@ public class AlertQuery extends TeaModel {
     public String powerSqlMode;
 
     /**
-     * <p>Project name</p>
+     * <p>The project name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -52,7 +52,7 @@ public class AlertQuery extends TeaModel {
     public String project;
 
     /**
-     * <p>Query and analysis statement</p>
+     * <p>The query and analysis statement.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -64,7 +64,7 @@ public class AlertQuery extends TeaModel {
     public String query;
 
     /**
-     * <p>Region</p>
+     * <p>The region.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -74,13 +74,16 @@ public class AlertQuery extends TeaModel {
     public String region;
 
     /**
-     * <p>Role ARN</p>
+     * <p>The role ARN.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>acs:ram::1000000033065:role/aliyunfcserverlessdevsrole</p>
      */
     @NameInMap("roleArn")
     public String roleArn;
 
     /**
-     * <p>Start time</p>
+     * <p>The start time.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -90,7 +93,7 @@ public class AlertQuery extends TeaModel {
     public String start;
 
     /**
-     * <p>Store name</p>
+     * <p>The store name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -100,7 +103,7 @@ public class AlertQuery extends TeaModel {
     public String store;
 
     /**
-     * <p>Store type</p>
+     * <p>The store type.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -110,7 +113,7 @@ public class AlertQuery extends TeaModel {
     public String storeType;
 
     /**
-     * <p>Time span type</p>
+     * <p>The time slice type.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -120,7 +123,10 @@ public class AlertQuery extends TeaModel {
     public String timeSpanType;
 
     /**
-     * <p>Used by the frontend for specific-scenario alerts</p>
+     * <p>The frontend configuration for scenario-specific alerts.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>&quot;{&quot;title&quot;:&quot;Business monitoring and alerting&quot;}&quot;</p>
      */
     @NameInMap("ui")
     public String ui;

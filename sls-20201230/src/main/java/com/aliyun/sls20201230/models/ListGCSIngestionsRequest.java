@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListGCSIngestionsRequest extends TeaModel {
     /**
-     * <p>The name of the Logstore.</p>
+     * <p>The Logstore name.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -14,7 +14,7 @@ public class ListGCSIngestionsRequest extends TeaModel {
     public String logstore;
 
     /**
-     * <p>The position from which to start returning results. The default value is 0.</p>
+     * <p>The offset of the returned results in the entire centralized data storage. Default value: 0.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -23,7 +23,7 @@ public class ListGCSIngestionsRequest extends TeaModel {
     public Integer offset;
 
     /**
-     * <p>The number of results to return on each page.</p>
+     * <p>The number of rows per page in the Settings for paging during a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>

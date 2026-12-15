@@ -4,15 +4,41 @@ package com.aliyun.sls20201230.models;
 import com.aliyun.tea.*;
 
 public class CreateMaterializedViewRequest extends TeaModel {
+    /**
+     * <p>The aggregation interval for the results of the materialized view.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>10</p>
+     */
     @NameInMap("aggIntervalMins")
     public Integer aggIntervalMins;
 
+    /**
+     * <p>The name of the Logstore.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>test-logstore</p>
+     */
     @NameInMap("logstore")
     public String logstore;
 
+    /**
+     * <p>The name of the materialized view.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>test</p>
+     */
     @NameInMap("name")
     public String name;
 
+    /**
+     * <p>The original SQL query statement executed by the materialized view.</p>
+     * 
+     * <strong>example:</strong>
+     * <ul>
+     * <li>| select count(*) from log</li>
+     * </ul>
+     */
     @NameInMap("originalSql")
     public String originalSql;
 
@@ -25,9 +51,22 @@ public class CreateMaterializedViewRequest extends TeaModel {
     @NameInMap("shardCount")
     public Integer shardCount;
 
+    /**
+     * <p>The start time.</p>
+     * <p>The value is a UNIX timestamp in seconds, which represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>1760530000</p>
+     */
     @NameInMap("startTime")
     public Integer startTime;
 
+    /**
+     * <p>The retention period, in days.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>30</p>
+     */
     @NameInMap("ttl")
     public Integer ttl;
 

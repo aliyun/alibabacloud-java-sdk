@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListOSSIngestionsResponseBody extends TeaModel {
     /**
-     * <p>The number of OSS import tasks returned in this response.</p>
+     * <p>The number of OSS import jobs returned.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -14,13 +14,13 @@ public class ListOSSIngestionsResponseBody extends TeaModel {
     public Integer count;
 
     /**
-     * <p>A list of OSS import tasks.</p>
+     * <p>The list of OSS import jobs.</p>
      */
     @NameInMap("results")
     public java.util.List<OSSIngestion> results;
 
     /**
-     * <p>The total number of OSS import tasks in the Project.</p>
+     * <p>The total number of OSS import jobs in the specified project.</p>
      * 
      * <strong>example:</strong>
      * <p>80</p>

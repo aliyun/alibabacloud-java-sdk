@@ -5,11 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateMetricStoreMeteringModeRequest extends TeaModel {
     /**
-     * <p>The billing mode to switch to. Valid values:</p>
-     * <ul>
-     * <li>ChargeByFunction: <a href="https://help.aliyun.com/document_detail/48220.html">pay-by-feature</a>.</li>
-     * <li>ChargeByDataIngest: <a href="https://help.aliyun.com/document_detail/2365756.html">pay-by-ingested-data</a>.</li>
-     * </ul>
+     * <p>The billing method to switch to. ChargeByFunction indicates <a href="https://help.aliyun.com/document_detail/48220.html">pay-by-feature</a>, and ChargeByDataIngest indicates <a href="https://help.aliyun.com/document_detail/2365756.html">pay-by-ingested-data</a>.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

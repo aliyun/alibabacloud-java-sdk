@@ -5,7 +5,13 @@ import com.aliyun.tea.*;
 
 public class CreateAgentInstanceConfigRequest extends TeaModel {
     /**
-     * <p>The process that the configuration applies to.</p>
+     * <p>The ownership of the process-level configuration.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{
+     *     &quot;workspace&quot;: &quot;test-workspace&quot;,
+     *     &quot;service&quot;: &quot;test-service&quot;
+     * }</p>
      */
     @NameInMap("attributes")
     public java.util.Map<String, String> attributes;
@@ -21,7 +27,7 @@ public class CreateAgentInstanceConfigRequest extends TeaModel {
     public String config;
 
     /**
-     * <p>The type of the process-level configuration.</p>
+     * <p>The process-level configuration type.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

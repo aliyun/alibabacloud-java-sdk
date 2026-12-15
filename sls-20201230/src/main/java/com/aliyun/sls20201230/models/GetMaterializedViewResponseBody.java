@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetMaterializedViewResponseBody extends TeaModel {
     /**
-     * <p>The aggregation interval of the materialized view results, in minutes.</p>
+     * <p>The result aggregation interval of the materialized view.</p>
      * 
      * <strong>example:</strong>
      * <p>5</p>
@@ -15,6 +15,7 @@ public class GetMaterializedViewResponseBody extends TeaModel {
 
     /**
      * <p>The time when the materialized view was created.</p>
+     * <p>The value is a UNIX timestamp in seconds, which indicates the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</p>
      * 
      * <strong>example:</strong>
      * <p>1722411060</p>
@@ -23,7 +24,7 @@ public class GetMaterializedViewResponseBody extends TeaModel {
     public Integer createTime;
 
     /**
-     * <p>Indicates whether the materialized view is enabled.</p>
+     * <p>Indicates whether the materialized view is activated.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -32,7 +33,7 @@ public class GetMaterializedViewResponseBody extends TeaModel {
     public Boolean enabled;
 
     /**
-     * <p>The Logstore from which the materialized view sources its data.</p>
+     * <p>The Logstore that serves as the data source for the materialized view.</p>
      * 
      * <strong>example:</strong>
      * <p>ali-test-logstore</p>
@@ -61,7 +62,7 @@ public class GetMaterializedViewResponseBody extends TeaModel {
     public String originalSql;
 
     /**
-     * <p>The number of shards used by the Logstore that stores the materialized view data.</p>
+     * <p>The number of shards used by the Logstore that stores the materialized view.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -70,7 +71,8 @@ public class GetMaterializedViewResponseBody extends TeaModel {
     public Integer shardCount;
 
     /**
-     * <p>The time from which the materialized view starts processing data.</p>
+     * <p>The time point from which the materialized view starts processing data.</p>
+     * <p>The value is a UNIX timestamp in seconds, which indicates the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</p>
      * 
      * <strong>example:</strong>
      * <p>1448748198</p>
@@ -88,7 +90,7 @@ public class GetMaterializedViewResponseBody extends TeaModel {
     public GetMaterializedViewResponseBodyStatus status;
 
     /**
-     * <p>The number of days that the materialized view results are retained.</p>
+     * <p>The retention period of the materialized view results, in days.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -192,7 +194,7 @@ public class GetMaterializedViewResponseBody extends TeaModel {
         public Long hits;
 
         /**
-         * <p>The top 3 most frequently accelerated SQL statements by the materialized view.</p>
+         * <p>The top three SQL statements that are most frequently accelerated by the materialized view.</p>
          * 
          * <strong>example:</strong>
          * <p>[]</p>
@@ -225,16 +227,17 @@ public class GetMaterializedViewResponseBody extends TeaModel {
 
     public static class GetMaterializedViewResponseBodyStatus extends TeaModel {
         /**
-         * <p>The error message from the last execution of the materialized view.</p>
+         * <p>The last error that occurred during the execution of the materialized view.</p>
          * 
          * <strong>example:</strong>
-         * <p>column \&quot;value\&quot; not defined</p>
+         * <p>column &quot;value&quot; not defined</p>
          */
         @NameInMap("lastRunError")
         public String lastRunError;
 
         /**
-         * <p>The time when the materialized view was last executed.</p>
+         * <p>The last time the materialized view was executed.</p>
+         * <p>The value is a UNIX timestamp in seconds, which indicates the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</p>
          * 
          * <strong>example:</strong>
          * <p>1787647228</p>
@@ -243,7 +246,7 @@ public class GetMaterializedViewResponseBody extends TeaModel {
         public Long lastRunTime;
 
         /**
-         * <p>The latest position up to which the materialized view has processed data.</p>
+         * <p>The latest position of the data processed by the materialized view.</p>
          * 
          * <strong>example:</strong>
          * <p>1787647228</p>

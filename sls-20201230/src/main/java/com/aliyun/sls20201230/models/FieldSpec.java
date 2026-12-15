@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class FieldSpec extends TeaModel {
     /**
-     * <p>Specifies whether the field can be analyzed, that is, whether it can be used as a dimension column in a GROUP BY clause.</p>
+     * <p>Specifies whether the field is analyzable, indicating whether it can be used as a dimension column in a GROUP BY clause.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -14,7 +14,7 @@ public class FieldSpec extends TeaModel {
     public Boolean analysable;
 
     /**
-     * <p>The formatting method for numeric or display values, such as KMB (thousand/million/billion), percent, ms, or dthms (hours:minutes:seconds).</p>
+     * <p>The formatting method for numerical or display values, such as KMB (thousands, millions, and billions), percent (percentage), ms, and dthms (hours:minutes:seconds).</p>
      * 
      * <strong>example:</strong>
      * <p>KMB</p>
@@ -23,25 +23,25 @@ public class FieldSpec extends TeaModel {
     public String dataFormat;
 
     /**
-     * <p>The business description of the field.</p>
+     * <p>The description of the business meaning of the field.</p>
      * 
      * <strong>example:</strong>
-     * <p>The unique ID of the transaction order</p>
+     * <p>Unique identifier of a transaction order</p>
      */
     @NameInMap("description")
     public String description;
 
     /**
-     * <p>The display name used in the console. The value can contain Chinese characters.</p>
+     * <p>The display name used for UI display. The value can contain Chinese characters.</p>
      * 
      * <strong>example:</strong>
-     * <p>OrderNumber</p>
+     * <p>Order number</p>
      */
     @NameInMap("display_name")
     public String displayName;
 
     /**
-     * <p>Specifies whether the field can be filtered, that is, whether index-based filter queries are supported.</p>
+     * <p>Specifies whether the field is filterable, indicating whether it supports index-based filtering queries.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -59,7 +59,7 @@ public class FieldSpec extends TeaModel {
     public String launchStage;
 
     /**
-     * <p>The field name. The value must consist of lowercase letters, digits, hyphens (-), underscores (_), and periods (.).</p>
+     * <p>The name of the field. The value must be formatted as lowercase alphanumeric characters and can include hyphens, underscores, and periods.</p>
      * 
      * <strong>example:</strong>
      * <p>order_id</p>
@@ -68,7 +68,7 @@ public class FieldSpec extends TeaModel {
     public String name;
 
     /**
-     * <p>Specifies whether the field can be sorted.</p>
+     * <p>Specifies whether the field is sortable.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -77,16 +77,16 @@ public class FieldSpec extends TeaModel {
     public Boolean orderable;
 
     /**
-     * <p>The short description (one sentence) used in compact display scenarios such as lists.</p>
+     * <p>The short description in a single sentence, used for compact display scenarios such as lists.</p>
      * 
      * <strong>example:</strong>
-     * <p>Order ID</p>
+     * <p>Order number</p>
      */
     @NameInMap("short_description")
     public String shortDescription;
 
     /**
-     * <p>The field type. Valid values: string, integer, float, boolean, time, json_object, and json_array.</p>
+     * <p>The type of the field. Valid values: string, integer, float, boolean, time, json_object, and json_array.</p>
      * 
      * <strong>example:</strong>
      * <p>string</p>
@@ -95,7 +95,7 @@ public class FieldSpec extends TeaModel {
     public String type;
 
     /**
-     * <p>The unit of the field. The unit is used only for display purposes and is not automatically converted. For example, ms is not automatically converted to s.</p>
+     * <p>The unit of the field. This unit is used only for display purposes and is not automatically converted. For example, ms is not automatically converted to s.</p>
      * 
      * <strong>example:</strong>
      * <p>ms</p>
@@ -104,7 +104,13 @@ public class FieldSpec extends TeaModel {
     public String unit;
 
     /**
-     * <p>The value mapping for enumerated values. The key is the raw value and the value is the mapped semantic name. This is used to display the business meaning of enumerated values. For example, the value 1 of the status field is mapped to running.</p>
+     * <p>The enumeration value mapping. The key is the original value, and the value is the mapped semantic name. This is used to display the business meaning of enumeration values. For example, the value 1 of the status field is mapped to running.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{
+     *     &quot;key&quot;: &quot;status &quot;,
+     *     &quot;value&quot;: &quot;running&quot;
+     * }</p>
      */
     @NameInMap("value_mapping")
     public java.util.Map<String, String> valueMapping;

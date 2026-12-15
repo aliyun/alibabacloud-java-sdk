@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetMaterializedViewRequest extends TeaModel {
     /**
-     * <p>Specifies whether to return the materialized view status information.</p>
+     * <p>Specifies whether to return the status information of the materialized view.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>

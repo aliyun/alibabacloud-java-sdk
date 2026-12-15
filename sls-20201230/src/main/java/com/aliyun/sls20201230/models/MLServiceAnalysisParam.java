@@ -5,13 +5,21 @@ import com.aliyun.tea.*;
 
 public class MLServiceAnalysisParam extends TeaModel {
     /**
-     * <p>The input data.</p>
+     * <p>input</p>
+     * 
+     * <strong>example:</strong>
+     * <p>[{
+     *     &quot;key&quot;: &quot;value&quot;
+     * }]</p>
      */
     @NameInMap("input")
     public java.util.List<java.util.Map<String, String>> input;
 
     /**
-     * <p>The parameter.</p>
+     * <p>parameter</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;is_struct&quot;:&quot;true&quot;,&quot;use_gpu&quot;:&quot;false&quot;,&quot;max_fields&quot;:&quot;1&quot;}</p>
      */
     @NameInMap("parameter")
     public java.util.Map<String, String> parameter;

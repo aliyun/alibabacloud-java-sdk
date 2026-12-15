@@ -5,14 +5,14 @@ import com.aliyun.tea.*;
 
 public class LogItem extends TeaModel {
     /**
-     * <p>A list of log fields.</p>
+     * <p>The list of log fields.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("Contents")
     public java.util.List<LogContent> contents;
 
     /**
-     * <p>The time of the log, formatted as a Unix timestamp. It represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</p>
+     * <p>The log time in UNIX timestamp format, representing the number of seconds elapsed since 00:00:00 UTC on January 1, 1970.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -22,6 +22,8 @@ public class LogItem extends TeaModel {
     public Integer time;
 
     /**
+     * <p>The nanosecond part of the log time. Valid values: 0 to 999999999.</p>
+     * 
      * <strong>example:</strong>
      * <p>123456789</p>
      */

@@ -6,12 +6,17 @@ import com.aliyun.tea.*;
 public class UpdateDashboardRequest extends TeaModel {
     /**
      * <p>The attribute values of the dashboard.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{
+     *     &quot;key&quot;: &quot;yyy&quot;
+     * }</p>
      */
     @NameInMap("attribute")
     public java.util.Map<String, String> attribute;
 
     /**
-     * <p>The charts on the dashboard.</p>
+     * <p>The charts included in the dashboard.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("charts")

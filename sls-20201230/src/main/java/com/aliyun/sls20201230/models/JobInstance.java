@@ -26,7 +26,7 @@ public class JobInstance extends TeaModel {
      * <p>The description.</p>
      * 
      * <strong>example:</strong>
-     * <p>加工作业</p>
+     * <p>Data transformation job</p>
      */
     @NameInMap("description")
     public String description;
@@ -68,7 +68,7 @@ public class JobInstance extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The task name.</p>
+     * <p>The job name.</p>
      * 
      * <strong>example:</strong>
      * <p>alimm_onebp_dtc_scs_prod_m_i_1561_p_x_1</p>
@@ -77,7 +77,7 @@ public class JobInstance extends TeaModel {
     public String jobName;
 
     /**
-     * <p>The scheduled task ID.</p>
+     * <p>The scheduled job ID.</p>
      * 
      * <strong>example:</strong>
      * <p>5a4093d6cb4ed7e8bca3745b221af4c8</p>
@@ -104,7 +104,7 @@ public class JobInstance extends TeaModel {
     public Long scheduleTimeInMillis;
 
     /**
-     * <p>The current execution status.</p>
+     * <p>The current execution state.</p>
      * 
      * <strong>example:</strong>
      * <p>FAILED</p>
@@ -116,7 +116,7 @@ public class JobInstance extends TeaModel {
      * <p>The schedule title.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;pubNet\&quot;:0,\&quot;queryId\&quot;:\&quot;6A565F1DD71457AD541DEC77_76\&quot;,\&quot;shipBytes\&quot;:0,\&quot;shipLines\&quot;:0,\&quot;sqlCPUMillis\&quot;:0,\&quot;sqlCostMillis\&quot;:0,\&quot;sqlFromTime\&quot;:1784041200,\&quot;sqlProcessedBytes\&quot;:0,\&quot;sqlProcessedLines\&quot;:0,\&quot;sqlProgress\&quot;:\&quot;\&quot;,\&quot;sqlResultLines\&quot;:0,\&quot;sqlState\&quot;:\&quot;FAILED\&quot;,\&quot;sqlToTime\&quot;:1784044800,\&quot;userInfo\&quot;:\&quot;\&quot;}</p>
+     * <p>{&quot;pubNet&quot;:0,&quot;queryId&quot;:&quot;6A565F1DD71457AD541DEC77_76&quot;,&quot;shipBytes&quot;:0,&quot;shipLines&quot;:0,&quot;sqlCPUMillis&quot;:0,&quot;sqlCostMillis&quot;:0,&quot;sqlFromTime&quot;:1784041200,&quot;sqlProcessedBytes&quot;:0,&quot;sqlProcessedLines&quot;:0,&quot;sqlProgress&quot;:&quot;&quot;,&quot;sqlResultLines&quot;:0,&quot;sqlState&quot;:&quot;FAILED&quot;,&quot;sqlToTime&quot;:1784044800,&quot;userInfo&quot;:&quot;&quot;}</p>
      */
     @NameInMap("summary")
     public String summary;

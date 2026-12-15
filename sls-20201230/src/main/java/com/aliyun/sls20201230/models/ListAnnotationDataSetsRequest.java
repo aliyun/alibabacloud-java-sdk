@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAnnotationDataSetsRequest extends TeaModel {
     /**
-     * <p>The line from which to start the query.</p>
+     * <p>The starting row of the query.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -14,7 +14,7 @@ public class ListAnnotationDataSetsRequest extends TeaModel {
     public Integer offset;
 
     /**
-     * <p>The number of entries to return on each page for a paged query.</p>
+     * <p>The paging Settings for the number of entries per page in a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>

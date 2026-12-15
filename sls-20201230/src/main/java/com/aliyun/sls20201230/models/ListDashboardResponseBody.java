@@ -11,7 +11,7 @@ public class ListDashboardResponseBody extends TeaModel {
     public java.util.List<ListDashboardResponseBodyDashboardItems> dashboardItems;
 
     /**
-     * <p>A list of dashboard names. This corresponds to dashboardName.</p>
+     * <p>The list of dashboard names, corresponding to dashboardName.</p>
      */
     @NameInMap("dashboards")
     public java.util.List<String> dashboards;
@@ -39,7 +39,7 @@ public class ListDashboardResponseBody extends TeaModel {
 
     public static class ListDashboardResponseBodyDashboardItems extends TeaModel {
         /**
-         * <p>The dashboard ID. The ID must be unique within a project. Fuzzy queries are supported. For example, if you enter da, all dashboards whose names start with da are returned.</p>
+         * <p>The dashboard ID. The dashboard ID is unique within a Project and cannot be duplicated. Fuzzy match is supported. For example, if you enter da, all dashboards whose names start with da are returned.</p>
          * 
          * <strong>example:</strong>
          * <p>dashboard-1609294922657-434834</p>
@@ -47,6 +47,12 @@ public class ListDashboardResponseBody extends TeaModel {
         @NameInMap("dashboardName")
         public String dashboardName;
 
+        /**
+         * <p>The description.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>tablet_ai</p>
+         */
         @NameInMap("description")
         public String description;
 

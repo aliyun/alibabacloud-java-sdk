@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateStoreViewRequest extends TeaModel {
     /**
-     * <p>The type of the storeview.</p>
+     * <p>The storeview type.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

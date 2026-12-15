@@ -14,7 +14,7 @@ public class ListS3IngestionsRequest extends TeaModel {
     public String logstore;
 
     /**
-     * <p>The starting position of the results to return. The default value is 0.</p>
+     * <p>The offset of the returned results in the entire centralized data storage. Default value: 0.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -23,7 +23,7 @@ public class ListS3IngestionsRequest extends TeaModel {
     public Integer offset;
 
     /**
-     * <p>The number of rows per page for a paged query.</p>
+     * <p>The number of rows per page set in the Settings for paging during a paged query.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>

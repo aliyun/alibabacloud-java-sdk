@@ -20,11 +20,7 @@ public class CreateStoreViewRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The type of the storeview. Valid values:</p>
-     * <ul>
-     * <li>metricstore: storeview for Metricstore.</li>
-     * <li>logstore: storeview for Logstore.</li>
-     * </ul>
+     * <p>The type of the storeview. Two types are supported. Set storeType to metricstore when you create a storeview for a Metricstore, and to logstore when you create a storeview for a Logstore.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

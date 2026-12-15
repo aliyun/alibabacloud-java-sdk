@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetIndexResponseBody extends TeaModel {
     /**
-     * <p>The type of the index.</p>
+     * <p>The index type.</p>
      * 
      * <strong>example:</strong>
      * <p>v2</p>
@@ -14,13 +14,16 @@ public class GetIndexResponseBody extends TeaModel {
     public String indexMode;
 
     /**
-     * <p>The configurations of field indexes. A field index is in the key-value format in which the key specifies the name of the field and the value specifies the index configuration of the field.</p>
+     * <p>The field index configurations. The key is the field name, and the value is the index configuration.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;key1&quot;:{&quot;alias&quot;:&quot;test&quot;}}</p>
      */
     @NameInMap("keys")
     public java.util.Map<String, IndexKey> keys;
 
     /**
-     * <p>The time when the index configurations were last updated. The value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+     * <p>The last time when the index was updated. The value is a UNIX timestamp representing the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.</p>
      * 
      * <strong>example:</strong>
      * <p>1524155379</p>
@@ -29,13 +32,13 @@ public class GetIndexResponseBody extends TeaModel {
     public Long lastModifyTime;
 
     /**
-     * <p>The configurations of full-text indexes.</p>
+     * <p>The full-text index configurations.</p>
      */
     @NameInMap("line")
     public GetIndexResponseBodyLine line;
 
     /**
-     * <p>Indicates whether the log clustering feature is enabled.</p>
+     * <p>Specifies whether LogReduce is enabled.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -44,19 +47,19 @@ public class GetIndexResponseBody extends TeaModel {
     public Boolean logReduce;
 
     /**
-     * <p>The fields in the blacklist that are used to cluster logs. This parameter is valid only if the log clustering feature is enabled.</p>
+     * <p>The blacklist of fields filtered out by LogReduce. This parameter takes effect only when LogReduce is enabled.</p>
      */
     @NameInMap("log_reduce_black_list")
     public java.util.List<String> logReduceBlackList;
 
     /**
-     * <p>The fields in the whitelist that are used to cluster logs. This parameter is valid only if the log clustering feature is enabled.</p>
+     * <p>The whitelist of fields filtered by LogReduce. This parameter takes effect only when LogReduce is enabled.</p>
      */
     @NameInMap("log_reduce_white_list")
     public java.util.List<String> logReduceWhiteList;
 
     /**
-     * <p>The maximum length of a field value that can be retained. Default value: 2048. Unit: bytes. The default value is equal to 2 KB. You can change the value of the max_text_len parameter. Valid values: 64 to 16384. Unit: bytes.</p>
+     * <p>The default maximum length of a field value in Simple Log Service is 2,048 bytes, which is 2 KB. To modify the maximum length of a field value, you can set the maximum length of a statistical field (text). Valid values: 64 to 16384. Unit: bytes.</p>
      * 
      * <strong>example:</strong>
      * <p>2048</p>
@@ -74,7 +77,7 @@ public class GetIndexResponseBody extends TeaModel {
     public String storage;
 
     /**
-     * <p>The lifecycle of the index file. Valid values: 7, 30, and 90. Unit: day.</p>
+     * <p>The lifecycle of the index file. Valid values: 7, 30, and 90. Unit: days.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -170,12 +173,10 @@ public class GetIndexResponseBody extends TeaModel {
 
     public static class GetIndexResponseBodyLine extends TeaModel {
         /**
-         * <p>Indicates whether case sensitivity is enabled. Valid values:</p>
+         * <p>Specifies whether the index is case-sensitive. Valid values:</p>
          * <ul>
-         * <li><p>true</p>
-         * </li>
-         * <li><p>false</p>
-         * </li>
+         * <li>true: The index is case-sensitive.</li>
+         * <li>false: The index is not case-sensitive.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -185,12 +186,10 @@ public class GetIndexResponseBody extends TeaModel {
         public Boolean caseSensitive;
 
         /**
-         * <p>Indicates whether Chinese characters are included. Valid values:</p>
+         * <p>Specifies whether the index contains Chinese characters. Valid values:</p>
          * <ul>
-         * <li><p>true</p>
-         * </li>
-         * <li><p>false</p>
-         * </li>
+         * <li>true: The index contains Chinese characters.</li>
+         * <li>false: The index does not contain Chinese characters.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -200,19 +199,19 @@ public class GetIndexResponseBody extends TeaModel {
         public Boolean chn;
 
         /**
-         * <p>The excluded fields.</p>
+         * <p>The list of excluded fields. This parameter cannot be specified at the same time as include_keys.</p>
          */
         @NameInMap("exclude_keys")
         public java.util.List<String> excludeKeys;
 
         /**
-         * <p>The included fields.</p>
+         * <p>The list of included fields. This parameter cannot be specified at the same time as exclude_keys.</p>
          */
         @NameInMap("include_keys")
         public java.util.List<String> includeKeys;
 
         /**
-         * <p>The delimiters.</p>
+         * <p>The list of delimiters.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("token")

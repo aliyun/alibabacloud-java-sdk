@@ -5,8 +5,11 @@ import com.aliyun.tea.*;
 
 public class ConsumerGroupHeartBeatRequest extends TeaModel {
     /**
-     * <p>The list of shard IDs that are being consumed.</p>
+     * <p>The list of shard IDs being consumed.</p>
      * <p>This parameter is required.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>[0]</p>
      */
     @NameInMap("body")
     public java.util.List<Integer> body;

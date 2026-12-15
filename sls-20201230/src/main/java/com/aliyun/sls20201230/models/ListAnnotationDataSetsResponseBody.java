@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAnnotationDataSetsResponseBody extends TeaModel {
     /**
-     * <p>The list of data that is returned.</p>
+     * <p>The returned data list.</p>
      */
     @NameInMap("data")
     public java.util.List<MLDataSetParam> data;

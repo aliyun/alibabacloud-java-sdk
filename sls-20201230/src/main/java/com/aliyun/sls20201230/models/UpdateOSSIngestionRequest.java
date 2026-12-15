@@ -5,14 +5,14 @@ import com.aliyun.tea.*;
 
 public class UpdateOSSIngestionRequest extends TeaModel {
     /**
-     * <p>The configuration of the OSS import task.</p>
+     * <p>The OSS import configuration.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("configuration")
     public OSSIngestionConfiguration configuration;
 
     /**
-     * <p>The description of the OSS import task.</p>
+     * <p>The description of the OSS import job.</p>
      * 
      * <strong>example:</strong>
      * <p>OSS import</p>
@@ -21,7 +21,7 @@ public class UpdateOSSIngestionRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The display name of the OSS import task.</p>
+     * <p>The display name of the OSS import job.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -31,7 +31,7 @@ public class UpdateOSSIngestionRequest extends TeaModel {
     public String displayName;
 
     /**
-     * <p>The schedule of the task. This parameter is optional. To run the task at a fixed time, such as 08:00 every Monday, use a cron expression.</p>
+     * <p>The scheduling type. You do not need to specify this parameter in most cases. If you have strict scheduling requirements, such as importing data at 08:00 every Monday, you can use a cron expression.</p>
      */
     @NameInMap("schedule")
     public Schedule schedule;

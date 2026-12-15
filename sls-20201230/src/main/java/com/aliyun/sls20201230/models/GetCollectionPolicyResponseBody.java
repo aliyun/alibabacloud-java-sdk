@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetCollectionPolicyResponseBody extends TeaModel {
     /**
-     * <p>The details of the rule.</p>
+     * <p>The collection policy.</p>
      */
     @NameInMap("collectionPolicy")
     public GetCollectionPolicyResponseBodyCollectionPolicy collectionPolicy;
@@ -25,7 +25,7 @@ public class GetCollectionPolicyResponseBody extends TeaModel {
 
     public static class GetCollectionPolicyResponseBodyCollectionPolicyCentralizeConfig extends TeaModel {
         /**
-         * <p>The destination Logstore for centralized shipping.</p>
+         * <p>The destination Logstore for centralized delivery.</p>
          * 
          * <strong>example:</strong>
          * <p>your-sls-logstore-in-beijing</p>
@@ -34,7 +34,7 @@ public class GetCollectionPolicyResponseBody extends TeaModel {
         public String destLogstore;
 
         /**
-         * <p>The destination project for centralized shipping.</p>
+         * <p>The destination project for centralized delivery.</p>
          * 
          * <strong>example:</strong>
          * <p>your-sls-project-in-beijing</p>
@@ -43,7 +43,7 @@ public class GetCollectionPolicyResponseBody extends TeaModel {
         public String destProject;
 
         /**
-         * <p>The destination region for centralized shipping.</p>
+         * <p>The destination region for centralized delivery.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-beijing</p>
@@ -52,7 +52,7 @@ public class GetCollectionPolicyResponseBody extends TeaModel {
         public String destRegion;
 
         /**
-         * <p>The retention period of the destination Logstore. Unit: days.</p>
+         * <p>The data retention period in days for centralized delivery.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -100,9 +100,21 @@ public class GetCollectionPolicyResponseBody extends TeaModel {
     }
 
     public static class GetCollectionPolicyResponseBodyCollectionPolicyDataConfig extends TeaModel {
+        /**
+         * <p>This parameter is valid only when the log type is a global log type, such as when productCode is set to sls. If this parameter is empty, logs are collected to the default dedicated project of the account in the specified dataRegion.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;&quot;</p>
+         */
         @NameInMap("dataProject")
         public String dataProject;
 
+        /**
+         * <p>The configuration that is supported only when the log type is a global log type, such as when productCode is set to sls. This parameter specifies the region to which global logs are collected during initial configuration.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-beijing</p>
+         */
         @NameInMap("dataRegion")
         public String dataRegion;
 
@@ -131,19 +143,19 @@ public class GetCollectionPolicyResponseBody extends TeaModel {
 
     public static class GetCollectionPolicyResponseBodyCollectionPolicyPolicyConfig extends TeaModel {
         /**
-         * <p>The instance IDs.</p>
+         * <p>The list of instance IDs.</p>
          */
         @NameInMap("instanceIds")
         public java.util.List<String> instanceIds;
 
         /**
-         * <p>The regions where the instances reside. Wildcard characters are supported.</p>
+         * <p>The list of regions to which the instances belong. Wildcards are supported.</p>
          */
         @NameInMap("regions")
         public java.util.List<String> regions;
 
         /**
-         * <p>The collection pattern for resources.</p>
+         * <p>The resource collection mode.</p>
          * 
          * <strong>example:</strong>
          * <p>all</p>
@@ -200,9 +212,22 @@ public class GetCollectionPolicyResponseBody extends TeaModel {
     }
 
     public static class GetCollectionPolicyResponseBodyCollectionPolicyResourceDirectory extends TeaModel {
+        /**
+         * <p>The account group type in the resource directory. Valid values:</p>
+         * <ul>
+         * <li>all: all accounts.</li>
+         * <li>custom: custom accounts.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>all,custom</p>
+         */
         @NameInMap("accountGroupType")
         public String accountGroupType;
 
+        /**
+         * <p>The list of member accounts when the resource directory configuration is set to custom mode.</p>
+         */
         @NameInMap("members")
         public java.util.List<String> members;
 
@@ -231,7 +256,7 @@ public class GetCollectionPolicyResponseBody extends TeaModel {
 
     public static class GetCollectionPolicyResponseBodyCollectionPolicy extends TeaModel {
         /**
-         * <p>The configuration for centralized shipping.</p>
+         * <p>The centralized delivery configuration.</p>
          */
         @NameInMap("centralizeConfig")
         public GetCollectionPolicyResponseBodyCollectionPolicyCentralizeConfig centralizeConfig;
@@ -246,7 +271,7 @@ public class GetCollectionPolicyResponseBody extends TeaModel {
         public Boolean centralizeEnabled;
 
         /**
-         * <p>The code for the log type.</p>
+         * <p>The log type code.</p>
          * 
          * <strong>example:</strong>
          * <p>access_log</p>
@@ -254,11 +279,14 @@ public class GetCollectionPolicyResponseBody extends TeaModel {
         @NameInMap("dataCode")
         public String dataCode;
 
+        /**
+         * <p>The configuration that is supported only when the log type is a global log type, such as when productCode is set to sls. Otherwise, this parameter is empty.</p>
+         */
         @NameInMap("dataConfig")
         public GetCollectionPolicyResponseBodyCollectionPolicyDataConfig dataConfig;
 
         /**
-         * <p>Indicates whether the rule is enabled.</p>
+         * <p>Indicates whether the policy is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -266,17 +294,23 @@ public class GetCollectionPolicyResponseBody extends TeaModel {
         @NameInMap("enabled")
         public Boolean enabled;
 
+        /**
+         * <p>Indicates whether the policy is a built-in policy. Built-in policies cannot be modified or deleted.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
         @NameInMap("internalPolicy")
         public Boolean internalPolicy;
 
         /**
-         * <p>The configuration of the collection rule.</p>
+         * <p>The collection policy configuration.</p>
          */
         @NameInMap("policyConfig")
         public GetCollectionPolicyResponseBodyCollectionPolicyPolicyConfig policyConfig;
 
         /**
-         * <p>The name of the rule.</p>
+         * <p>The name of the policy.</p>
          * 
          * <strong>example:</strong>
          * <p>your_log_policy</p>
@@ -284,11 +318,17 @@ public class GetCollectionPolicyResponseBody extends TeaModel {
         @NameInMap("policyName")
         public String policyName;
 
+        /**
+         * <p>The Alibaba Cloud account ID of the account to which the policy belongs. If the policy is created by a resource directory administrator or a resource directory delegated administrator, this parameter is set to the Alibaba Cloud account ID of that administrator.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>148***********50</p>
+         */
         @NameInMap("policyUid")
         public String policyUid;
 
         /**
-         * <p>The code of the product.</p>
+         * <p>The product code.</p>
          * 
          * <strong>example:</strong>
          * <p>oss</p>
@@ -296,6 +336,9 @@ public class GetCollectionPolicyResponseBody extends TeaModel {
         @NameInMap("productCode")
         public String productCode;
 
+        /**
+         * <p>The resource directory configuration. This parameter is empty if no resource directory is configured.</p>
+         */
         @NameInMap("resourceDirectory")
         public GetCollectionPolicyResponseBodyCollectionPolicyResourceDirectory resourceDirectory;
 

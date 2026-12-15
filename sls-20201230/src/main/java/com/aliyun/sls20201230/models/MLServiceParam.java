@@ -8,13 +8,13 @@ public class MLServiceParam extends TeaModel {
      * <p>The microservice description.</p>
      * 
      * <strong>example:</strong>
-     * <p>SampleService</p>
+     * <p>Sample service</p>
      */
     @NameInMap("description")
     public String description;
 
     /**
-     * <p>The model configuration that the microservice depends on.</p>
+     * <p>The model configuration required by the microservice.</p>
      */
     @NameInMap("model")
     public MLServiceParamModel model;
@@ -29,7 +29,7 @@ public class MLServiceParam extends TeaModel {
     public String name;
 
     /**
-     * <p>The microservice EPS resource configuration.</p>
+     * <p>The EPS resource configuration for the microservice.</p>
      */
     @NameInMap("resource")
     public MLServiceParamResource resource;
@@ -53,7 +53,7 @@ public class MLServiceParam extends TeaModel {
     public String status;
 
     /**
-     * <p>The microservice update time.</p>
+     * <p>The update time of the microservice.</p>
      * 
      * <strong>example:</strong>
      * <p>1695090077</p>
@@ -127,7 +127,7 @@ public class MLServiceParam extends TeaModel {
          * <p>The model resource ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxxx</p>
+         * <p>dwef32423dfa</p>
          */
         @NameInMap("modelResourceId")
         public String modelResourceId;
@@ -166,7 +166,7 @@ public class MLServiceParam extends TeaModel {
 
     public static class MLServiceParamResource extends TeaModel {
         /**
-         * <p>The maximum CPU resource limit.</p>
+         * <p>The CPU resource limit.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -184,7 +184,7 @@ public class MLServiceParam extends TeaModel {
         public Integer gpu;
 
         /**
-         * <p>The maximum memory resources limit.</p>
+         * <p>The memory resources limit.</p>
          * 
          * <strong>example:</strong>
          * <p>64</p>
@@ -193,7 +193,7 @@ public class MLServiceParam extends TeaModel {
         public Integer memoryLimit;
 
         /**
-         * <p>The number of microservice replicas.</p>
+         * <p>The number of replicas for the microservice.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>

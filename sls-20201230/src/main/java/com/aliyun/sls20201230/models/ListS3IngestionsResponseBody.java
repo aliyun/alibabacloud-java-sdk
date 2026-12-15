@@ -14,13 +14,13 @@ public class ListS3IngestionsResponseBody extends TeaModel {
     public Integer count;
 
     /**
-     * <p>The details of the task configurations.</p>
+     * <p>The detailed task configurations.</p>
      */
     @NameInMap("results")
     public java.util.List<S3Ingestion> results;
 
     /**
-     * <p>The total number of entries that match the query.</p>
+     * <p>The total number of tasks that meet the query conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>3</p>

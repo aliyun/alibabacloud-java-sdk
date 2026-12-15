@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SubmitAsyncSqlRequest extends TeaModel {
     /**
-     * <p>The format of the response parameters. The value is \<code>protobuf\\</code>.</p>
+     * <p>The format of the response parameters. The value is `protobuf`.</p>
      */
     @NameInMap("body")
     public SubmitAsyncSqlParams body;

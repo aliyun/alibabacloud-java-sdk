@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateMetricStoreProcessorRequest extends TeaModel {
     /**
-     * <p>The identifier of the ingest processor.</p>
+     * <p>The ID of the write processor.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
