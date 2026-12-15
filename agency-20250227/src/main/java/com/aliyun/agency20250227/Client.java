@@ -875,6 +875,104 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>外呼-分页查询外呼记录列表</p>
+     * 
+     * @param request OutboundQueryRecordListRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return OutboundQueryRecordListResponse
+     */
+    public OutboundQueryRecordListResponse outboundQueryRecordListWithOptions(OutboundQueryRecordListRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.callStatus)) {
+            query.put("CallStatus", request.callStatus);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.callTimeEnd)) {
+            query.put("CallTimeEnd", request.callTimeEnd);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.callTimeStart)) {
+            query.put("CallTimeStart", request.callTimeStart);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.callerName)) {
+            query.put("CallerName", request.callerName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.customerName)) {
+            query.put("CustomerName", request.customerName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.language)) {
+            query.put("Language", request.language);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.leadName)) {
+            query.put("LeadName", request.leadName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageNum)) {
+            query.put("PageNum", request.pageNum);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("PageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.phoneLast4)) {
+            query.put("PhoneLast4", request.phoneLast4);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sortField)) {
+            query.put("SortField", request.sortField);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sortOrder)) {
+            query.put("SortOrder", request.sortOrder);
+        }
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.viewPartnerUid)) {
+            body.put("ViewPartnerUid", request.viewPartnerUid);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.viewRamUid)) {
+            body.put("ViewRamUid", request.viewRamUid);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query)),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "OutboundQueryRecordList"),
+            new TeaPair("version", "2025-02-27"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new OutboundQueryRecordListResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>外呼-分页查询外呼记录列表</p>
+     * 
+     * @param request OutboundQueryRecordListRequest
+     * @return OutboundQueryRecordListResponse
+     */
+    public OutboundQueryRecordListResponse outboundQueryRecordList(OutboundQueryRecordListRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.outboundQueryRecordListWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Queries the details of a visit.</p>
      * 
      * @param request VisitDetailRequest
