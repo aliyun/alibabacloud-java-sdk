@@ -76,13 +76,13 @@ public class GetHotspotInstanceListResponseBody extends TeaModel {
 
     public static class GetHotspotInstanceListResponseBodyData extends TeaModel {
         /**
-         * <p>The field names.</p>
+         * <p>The column names.</p>
          */
         @NameInMap("columns")
         public java.util.List<String> columns;
 
         /**
-         * <p>The instance list.</p>
+         * <p>The list of instances.</p>
          */
         @NameInMap("values")
         public java.util.List<String> values;

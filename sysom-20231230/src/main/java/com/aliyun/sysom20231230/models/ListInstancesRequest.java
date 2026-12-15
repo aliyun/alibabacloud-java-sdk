@@ -8,13 +8,13 @@ public class ListInstancesRequest extends TeaModel {
      * <p>The cluster ID.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxxxx</p>
+     * <p>12345678-abcd-4abc-8def-1234567890ab</p>
      */
     @NameInMap("cluster_id")
     public String clusterId;
 
     /**
-     * <p>The current page number. This field is present when pagination is used.</p>
+     * <p>The current page number for pagination.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -23,7 +23,7 @@ public class ListInstancesRequest extends TeaModel {
     public Long current;
 
     /**
-     * <p>The ECS instance ID used to filter results.</p>
+     * <p>The ECS instance ID used to filter instances.</p>
      * 
      * <strong>example:</strong>
      * <p>i-8vbfd3g9vs32sfuvv38h</p>
@@ -41,7 +41,7 @@ public class ListInstancesRequest extends TeaModel {
     public Long pageSize;
 
     /**
-     * <p>Filters instances by region.</p>
+     * <p>The region used to filter instances.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-shenzhen</p>
@@ -50,7 +50,7 @@ public class ListInstancesRequest extends TeaModel {
     public String region;
 
     /**
-     * <p>Filters instances by status.</p>
+     * <p>The instance status used to filter instances.</p>
      * 
      * <strong>example:</strong>
      * <p>Running</p>

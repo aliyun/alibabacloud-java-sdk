@@ -14,7 +14,7 @@ public class GetHotspotTrackingResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The returned data.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("data")
     public GetHotspotTrackingResponseBodyData data;
@@ -76,7 +76,7 @@ public class GetHotspotTrackingResponseBody extends TeaModel {
 
     public static class GetHotspotTrackingResponseBodyDataFlame extends TeaModel {
         /**
-         * <p>The list of field names.</p>
+         * <p>The list of column names.</p>
          */
         @NameInMap("columns")
         public java.util.List<String> columns;
@@ -112,7 +112,7 @@ public class GetHotspotTrackingResponseBody extends TeaModel {
 
     public static class GetHotspotTrackingResponseBodyDataSeries extends TeaModel {
         /**
-         * <p>The list of field names.</p>
+         * <p>The list of column names.</p>
          */
         @NameInMap("columns")
         public java.util.List<String> columns;
@@ -148,20 +148,55 @@ public class GetHotspotTrackingResponseBody extends TeaModel {
 
     public static class GetHotspotTrackingResponseBodyData extends TeaModel {
         /**
+         * <p>The name of the pod to query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sm-20--ee233716-be50-4fe5-83fb-b75ab0476105</p>
+         */
+        @NameInMap("cgroup")
+        public String cgroup;
+
+        /**
          * <p>The flame graph data.</p>
          */
         @NameInMap("flame")
         public GetHotspotTrackingResponseBodyDataFlame flame;
 
         /**
-         * <p>The data list.</p>
+         * <p>The pod scope for the query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>all</p>
+         */
+        @NameInMap("podScope")
+        public String podScope;
+
+        /**
+         * <p>The list of data.</p>
          */
         @NameInMap("series")
         public GetHotspotTrackingResponseBodyDataSeries series;
 
+        /**
+         * <p>The name of the table to query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>prof_atp_java</p>
+         */
+        @NameInMap("table")
+        public String table;
+
         public static GetHotspotTrackingResponseBodyData build(java.util.Map<String, ?> map) throws Exception {
             GetHotspotTrackingResponseBodyData self = new GetHotspotTrackingResponseBodyData();
             return TeaModel.build(map, self);
+        }
+
+        public GetHotspotTrackingResponseBodyData setCgroup(String cgroup) {
+            this.cgroup = cgroup;
+            return this;
+        }
+        public String getCgroup() {
+            return this.cgroup;
         }
 
         public GetHotspotTrackingResponseBodyData setFlame(GetHotspotTrackingResponseBodyDataFlame flame) {
@@ -172,12 +207,28 @@ public class GetHotspotTrackingResponseBody extends TeaModel {
             return this.flame;
         }
 
+        public GetHotspotTrackingResponseBodyData setPodScope(String podScope) {
+            this.podScope = podScope;
+            return this;
+        }
+        public String getPodScope() {
+            return this.podScope;
+        }
+
         public GetHotspotTrackingResponseBodyData setSeries(GetHotspotTrackingResponseBodyDataSeries series) {
             this.series = series;
             return this;
         }
         public GetHotspotTrackingResponseBodyDataSeries getSeries() {
             return this.series;
+        }
+
+        public GetHotspotTrackingResponseBodyData setTable(String table) {
+            this.table = table;
+            return this;
+        }
+        public String getTable() {
+            return this.table;
         }
 
     }

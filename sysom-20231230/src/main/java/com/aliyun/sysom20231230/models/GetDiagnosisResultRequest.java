@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetDiagnosisResultRequest extends TeaModel {
     /**
-     * <p>The diagnostic task ID.</p>
+     * <p>The ID of the diagnostic task.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

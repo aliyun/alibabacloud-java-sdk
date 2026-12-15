@@ -7,8 +7,8 @@ public class StartAIDiffAnalysisResponseBody extends TeaModel {
     /**
      * <p>The status code.</p>
      * <ul>
-     * <li>If code is Success, the authorization is successful.</li>
-     * <li>Other status codes indicate that the authorization has failed. Check the message field for the detailed fault information.</li>
+     * <li>If <code>code == Success</code>, the authorization succeeds.</li>
+     * <li>Other status codes indicate that the authorization failed. If the authorization fails, check the <code>message</code> field for the detailed fault message.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,7 +18,7 @@ public class StartAIDiffAnalysisResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The AI differential analysis result data.</p>
+     * <p>The result data of the AI differential analysis.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;[
@@ -30,9 +30,9 @@ public class StartAIDiffAnalysisResponseBody extends TeaModel {
      *       before_time_perc: &quot;80%&quot;, # Total time percentage of the former
      *       after_time_perc: &quot;23%&quot;, # Total time percentage of the latter
      *       time_perc_diff: &quot;-54%&quot;,  # Time percentage difference
-     *       before_count: 1, # Total call count of the former
-     *       after_count: 2,  # Total call count of the latter
-     *       count_diff: 1,   # Call count difference
+     *       before_count: 1, # Total calls of the former
+     *       after_count: 2,  # Total calls of the latter
+     *       count_diff: 1,   # Call difference
      *       before_count_perc: &quot;56%&quot;, # Total call percentage of the former
      *       after_count_perc: &quot;32%&quot;,  # Total call percentage of the latter
      *       count_perc_diff: &quot;44%&quot;,   # Call percentage difference
@@ -44,7 +44,7 @@ public class StartAIDiffAnalysisResponseBody extends TeaModel {
     public String data;
 
     /**
-     * <p>The error code description. This field is empty if no error occurs.</p>
+     * <p>The error code description. This field is empty if no errors occur.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>

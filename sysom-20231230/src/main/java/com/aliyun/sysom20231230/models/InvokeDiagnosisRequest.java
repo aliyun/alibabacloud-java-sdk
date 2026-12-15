@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class InvokeDiagnosisRequest extends TeaModel {
     /**
-     * <p>The diagnostic channel. Currently fixed to the ECS channel.</p>
+     * <p>The diagnosis channel. Currently, this parameter is fixed to the ECS channel.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,9 +15,9 @@ public class InvokeDiagnosisRequest extends TeaModel {
     public String channel;
 
     /**
-     * <p>The diagnostic parameters. Different diagnostic types require different parameters. For the parameters required by each diagnostic type, see the supplementary description of request parameters below.</p>
+     * <p>The diagnosis parameters. Different types of diagnoses require different parameters. For the parameters required by each diagnosis type, refer to the supplementary description of request parameters below.</p>
      * <blockquote>
-     * <p>Notice: Pass a JSON-formatted string.</p>
+     * <p>Notice: Pass a JSON-formatted string.</notice></p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -32,7 +32,7 @@ public class InvokeDiagnosisRequest extends TeaModel {
     public String params;
 
     /**
-     * <p>The diagnostic type. Specifies the type of diagnostic to perform.</p>
+     * <p>The diagnosis type, which is used to distinguish between different types of diagnoses.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

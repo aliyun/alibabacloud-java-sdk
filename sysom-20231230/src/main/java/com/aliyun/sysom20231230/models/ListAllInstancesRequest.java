@@ -41,7 +41,7 @@ public class ListAllInstancesRequest extends TeaModel {
     public String managedType;
 
     /**
-     * <p>The maximum number of records to return in a single request.</p>
+     * <p>The maximum number of entries to return per request.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -50,9 +50,9 @@ public class ListAllInstancesRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination cursor.</p>
+     * <p>The pagination token.</p>
      * <blockquote>
-     * <p>If this parameter is not empty, it indicates that more data is available.</p>
+     * <p>If this parameter is not empty, more data is available.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -62,7 +62,7 @@ public class ListAllInstancesRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The number of entries to return on each page. Default value: 10.</p>
+     * <p>The number of entries to return per page. Default value: 10.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

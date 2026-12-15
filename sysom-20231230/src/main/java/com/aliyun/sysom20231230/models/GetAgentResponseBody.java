@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetAgentResponseBody extends TeaModel {
     /**
-     * <p>The request ID, which can be used for end-to-end diagnostics.</p>
+     * <p>The request ID. You can use this ID for end-to-end diagnostics.</p>
      * 
      * <strong>example:</strong>
      * <p>2024-09-14T20:46:08</p>
@@ -16,8 +16,8 @@ public class GetAgentResponseBody extends TeaModel {
     /**
      * <p>The status code.</p>
      * <ul>
-     * <li><code>code == Success</code> indicates that the authorization is successful.</li>
-     * <li>Other status codes indicate that the authorization failed. Check the <code>message</code> field for the detailed fault information.</li>
+     * <li>If <code>code == Success</code>, the authorization is successful.</li>
+     * <li>Other status codes indicate that the authorization failed. If the authorization fails, check the <code>message</code> field for the detailed fault message.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -36,7 +36,7 @@ public class GetAgentResponseBody extends TeaModel {
      * <p>The error message.</p>
      * <ul>
      * <li>If <code>code == Success</code>, this field is empty.</li>
-     * <li>Otherwise, this field contains the error information of the request.</li>
+     * <li>Otherwise, this field contains the request error message.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -93,7 +93,7 @@ public class GetAgentResponseBody extends TeaModel {
         public String createdAt;
 
         /**
-         * <p>The installation script for this agent version.</p>
+         * <p>The installation script for the agent version.</p>
          * 
          * <strong>example:</strong>
          * <p>sysom.sh install</p>
@@ -102,7 +102,7 @@ public class GetAgentResponseBody extends TeaModel {
         public String installScript;
 
         /**
-         * <p>The uninstallation script for this agent version.</p>
+         * <p>The uninstallation script for the agent version.</p>
          * 
          * <strong>example:</strong>
          * <p>sysom.sh uninstall</p>
@@ -111,7 +111,7 @@ public class GetAgentResponseBody extends TeaModel {
         public String uninstallScript;
 
         /**
-         * <p>The time when the agent version was last updated.</p>
+         * <p>The time when the agent version was updated.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-09-14T20:46:08</p>
@@ -120,7 +120,7 @@ public class GetAgentResponseBody extends TeaModel {
         public String updatedAt;
 
         /**
-         * <p>The upgrade script for this agent version.</p>
+         * <p>The update script for the agent version.</p>
          * 
          * <strong>example:</strong>
          * <p>sysom.sh upgrade</p>
@@ -129,7 +129,7 @@ public class GetAgentResponseBody extends TeaModel {
         public String upgradeScript;
 
         /**
-         * <p>The version number of the agent.</p>
+         * <p>The agent version number.</p>
          * 
          * <strong>example:</strong>
          * <p>3.4.0-1</p>
@@ -203,7 +203,7 @@ public class GetAgentResponseBody extends TeaModel {
         public String createdAt;
 
         /**
-         * <p>The description of the component.</p>
+         * <p>The component description.</p>
          * 
          * <strong>example:</strong>
          * <p>SysOM Agent</p>
@@ -221,7 +221,7 @@ public class GetAgentResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>The name of the component.</p>
+         * <p>The component name.</p>
          * 
          * <strong>example:</strong>
          * <p>SysOM</p>
@@ -230,7 +230,7 @@ public class GetAgentResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The supported architecture.</p>
+         * <p>The supported architectures.</p>
          * 
          * <strong>example:</strong>
          * <p>x86</p>
@@ -248,7 +248,7 @@ public class GetAgentResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>The time when the component was last updated.</p>
+         * <p>The update time.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-09-14T20:46:08</p>
@@ -257,7 +257,7 @@ public class GetAgentResponseBody extends TeaModel {
         public String updatedAt;
 
         /**
-         * <p>The version information of the component.</p>
+         * <p>The component version information.</p>
          */
         @NameInMap("versions")
         public java.util.List<GetAgentResponseBodyDataVersions> versions;

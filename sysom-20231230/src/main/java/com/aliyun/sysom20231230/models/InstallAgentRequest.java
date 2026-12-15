@@ -27,10 +27,10 @@ public class InstallAgentRequest extends TeaModel {
     /**
      * <p>The installation type. Valid values:</p>
      * <ul>
-     * <li>InstallAndUpgrade: installs the component if it does not exist, or updates it if it exists.</li>
-     * <li>OnlyInstallNotHasAgent: installs the component if it does not exist, or takes no action if it exists.</li>
-     * <li>OnlyUpgradeHasAgent: takes no action if the component does not exist, or updates it if it exists.</li>
-     * <li>OnlyInstallWithoutStart: only installs the component without starting the service.</li>
+     * <li>InstallAndUpgrade: Installs the component if it does not exist, or updates it if it exists.</li>
+     * <li>OnlyInstallNotHasAgent: Installs the component if it does not exist, and performs no operation if it exists.</li>
+     * <li>OnlyUpgradeHasAgent: Performs no operation if the component does not exist, or updates it if it exists.</li>
+     * <li>OnlyInstallWithoutStart: Only installs the component without starting the service.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

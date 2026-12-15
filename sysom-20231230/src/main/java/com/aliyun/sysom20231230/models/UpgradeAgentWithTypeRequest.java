@@ -15,7 +15,7 @@ public class UpgradeAgentWithTypeRequest extends TeaModel {
     public String agentId;
 
     /**
-     * <p>The version to which the component is updated.</p>
+     * <p>The version of the component to update.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -34,7 +34,7 @@ public class UpgradeAgentWithTypeRequest extends TeaModel {
     public String instanceType;
 
     /**
-     * <p>The list of instances on which to update the component.</p>
+     * <p>The list of instances for which you want to update the component.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("instances")

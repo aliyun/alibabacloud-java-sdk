@@ -25,7 +25,7 @@ public class UpdateAlertStrategyRequest extends TeaModel {
     public Long id;
 
     /**
-     * <p>The Kubernetes label.</p>
+     * <p>The k8s labels.</p>
      */
     @NameInMap("k8sLabel")
     public Boolean k8sLabel;
@@ -106,10 +106,16 @@ public class UpdateAlertStrategyRequest extends TeaModel {
         public java.util.List<Integer> destinations;
 
         /**
-         * <p>The collection of exception items that trigger alerts.</p>
+         * <p>The collection of anomaly items that trigger alerts.</p>
          */
         @NameInMap("items")
         public java.util.List<String> items;
+
+        /**
+         * <p>The collection of alert levels.</p>
+         */
+        @NameInMap("levels")
+        public java.util.List<String> levels;
 
         public static UpdateAlertStrategyRequestStrategy build(java.util.Map<String, ?> map) throws Exception {
             UpdateAlertStrategyRequestStrategy self = new UpdateAlertStrategyRequestStrategy();
@@ -138,6 +144,14 @@ public class UpdateAlertStrategyRequest extends TeaModel {
         }
         public java.util.List<String> getItems() {
             return this.items;
+        }
+
+        public UpdateAlertStrategyRequestStrategy setLevels(java.util.List<String> levels) {
+            this.levels = levels;
+            return this;
+        }
+        public java.util.List<String> getLevels() {
+            return this.levels;
         }
 
     }

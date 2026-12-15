@@ -246,7 +246,7 @@ public class ListInstancesWithEcsInfoResponseBody extends TeaModel {
          * <li><strong>Offline</strong>: The instance is offline.</li>
          * </ul>
          * <blockquote>
-         * <p>An instance in the Offline state indicates that the heartbeat between the node and the SysOM server is lost. It does not mean that the corresponding ECS instance is not running.</p>
+         * <p>An instance in the Offline state indicates that the heartbeat from the node to the SysOM server is lost. This does not mean that the corresponding ECS instance is not running.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

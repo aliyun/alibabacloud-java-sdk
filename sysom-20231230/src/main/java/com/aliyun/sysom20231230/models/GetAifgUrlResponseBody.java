@@ -14,13 +14,13 @@ public class GetAifgUrlResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The response data.</p>
+     * <p>The returned data.</p>
      */
     @NameInMap("data")
     public GetAifgUrlResponseBodyData data;
 
     /**
-     * <p>The status code description.</p>
+     * <p>The description of the status code.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -59,7 +59,7 @@ public class GetAifgUrlResponseBody extends TeaModel {
 
     public static class GetAifgUrlResponseBodyData extends TeaModel {
         /**
-         * <p>The URL for diagnostic details.</p>
+         * <p>The URL of the diagnostic details.</p>
          * 
          * <strong>example:</strong>
          * <p>/diagnose/detail/qe3Z34sa</p>

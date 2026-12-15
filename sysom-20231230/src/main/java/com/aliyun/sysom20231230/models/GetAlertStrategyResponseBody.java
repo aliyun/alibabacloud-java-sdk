@@ -84,7 +84,7 @@ public class GetAlertStrategyResponseBody extends TeaModel {
 
     public static class GetAlertStrategyResponseBodyDataStrategy extends TeaModel {
         /**
-         * <p>The clusters that receive alerts.</p>
+         * <p>The collection of clusters that receive alerts.</p>
          */
         @NameInMap("clusters")
         public java.util.List<String> clusters;
@@ -106,6 +106,12 @@ public class GetAlertStrategyResponseBody extends TeaModel {
          */
         @NameInMap("items")
         public Object items;
+
+        /**
+         * <p>The collection of alert levels.</p>
+         */
+        @NameInMap("levels")
+        public java.util.List<String> levels;
 
         public static GetAlertStrategyResponseBodyDataStrategy build(java.util.Map<String, ?> map) throws Exception {
             GetAlertStrategyResponseBodyDataStrategy self = new GetAlertStrategyResponseBodyDataStrategy();
@@ -134,6 +140,14 @@ public class GetAlertStrategyResponseBody extends TeaModel {
         }
         public Object getItems() {
             return this.items;
+        }
+
+        public GetAlertStrategyResponseBodyDataStrategy setLevels(java.util.List<String> levels) {
+            this.levels = levels;
+            return this;
+        }
+        public java.util.List<String> getLevels() {
+            return this.levels;
         }
 
     }
@@ -167,7 +181,7 @@ public class GetAlertStrategyResponseBody extends TeaModel {
         public Long id;
 
         /**
-         * <p>The Kubernetes label.</p>
+         * <p>The k8s labels.</p>
          */
         @NameInMap("k8sLabel")
         public Boolean k8sLabel;

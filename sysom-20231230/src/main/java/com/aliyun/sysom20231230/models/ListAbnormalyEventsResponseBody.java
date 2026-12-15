@@ -7,8 +7,8 @@ public class ListAbnormalyEventsResponseBody extends TeaModel {
     /**
      * <p>The status code.</p>
      * <ul>
-     * <li><code>code == Success</code> indicates that the authorization is successful.</li>
-     * <li>Other status codes indicate that the authorization failed. Check the <code>message</code> field for the detailed fault information.</li>
+     * <li>If <code>code == Success</code>, the authorization is successful.</li>
+     * <li>Other status codes indicate that the authorization failed. If the authorization fails, check the <code>message</code> field for detailed fault information.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,13 +18,13 @@ public class ListAbnormalyEventsResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The returned result.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("data")
     public java.util.List<ListAbnormalyEventsResponseBodyData> data;
 
     /**
-     * <p>The error code description. This field is empty if no error occurs.</p>
+     * <p>The error message. If no error occurs, this field is empty.</p>
      * 
      * <strong>example:</strong>
      * <p>Success</p>
@@ -89,7 +89,7 @@ public class ListAbnormalyEventsResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The URL of the diagnostic details.</p>
+         * <p>The URL for diagnostic details.</p>
          * 
          * <strong>example:</strong>
          * <p>/diagnose/result/PhfFg456</p>
@@ -243,16 +243,23 @@ public class ListAbnormalyEventsResponseBody extends TeaModel {
         public Long createdAt;
 
         /**
-         * <p>The description of the anomaly item.</p>
+         * <p>The detailed description of the anomaly item.</p>
          * 
          * <strong>example:</strong>
-         * <p>An OOM event occurred on the node. Check the cause of the OOM event</p>
+         * <p>An out-of-memory (OOM) error occurred on the node. Check the cause of the OOM error</p>
          */
         @NameInMap("description")
         public String description;
 
         /**
-         * <p>The diagnostic status. Valid values: 1: the diagnosis is ready. 2: the diagnosis is running. 3: the diagnosis is complete. 4: the item is not diagnosable. 5: the diagnosis failed.</p>
+         * <p>The diagnostic status. Valid values:</p>
+         * <ul>
+         * <li>1: Diagnostics ready.</li>
+         * <li>2: Diagnostics running.</li>
+         * <li>3: Diagnostics completed.</li>
+         * <li>4: Diagnostics unavailable.</li>
+         * <li>5: Diagnostics failed.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -297,7 +304,7 @@ public class ListAbnormalyEventsResponseBody extends TeaModel {
         public String level;
 
         /**
-         * <p>The namespace of the pod.</p>
+         * <p>The namespace of the Pod.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>
@@ -312,7 +319,7 @@ public class ListAbnormalyEventsResponseBody extends TeaModel {
         public java.util.List<ListAbnormalyEventsResponseBodyDataOpts> opts;
 
         /**
-         * <p>The pod name.</p>
+         * <p>The Pod name.</p>
          * 
          * <strong>example:</strong>
          * <p>test-pod</p>

@@ -32,7 +32,7 @@ public class GetAbnormalEventsCountRequest extends TeaModel {
     public String instance;
 
     /**
-     * <p>The severity level of the abnormal event.</p>
+     * <p>The level of the anomaly events.</p>
      * 
      * <strong>example:</strong>
      * <p>potential</p>
@@ -41,7 +41,7 @@ public class GetAbnormalEventsCountRequest extends TeaModel {
     public String level;
 
     /**
-     * <p>The namespace of the pod.</p>
+     * <p>The namespace where the pod resides.</p>
      * 
      * <strong>example:</strong>
      * <p>default</p>
@@ -59,7 +59,7 @@ public class GetAbnormalEventsCountRequest extends TeaModel {
     public String pod;
 
     /**
-     * <p>Specifies whether to display abnormal events of the pod.</p>
+     * <p>Specifies whether to display anomaly events for pods.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

@@ -38,7 +38,7 @@ public class UpdateAlertDestinationRequest extends TeaModel {
     public String id;
 
     /**
-     * <p>Specifies whether the contact is an IM chatbot.</p>
+     * <p>Specifies whether the chatbot is an IM chatbot.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -176,7 +176,7 @@ public class UpdateAlertDestinationRequest extends TeaModel {
         public String phone;
 
         /**
-         * <p>The secret of the chatbot.</p>
+         * <p>The chatbot secret.</p>
          * 
          * <strong>example:</strong>
          * <p>SECxxx</p>

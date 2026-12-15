@@ -33,7 +33,7 @@ public class GetAgentConfigRequest extends TeaModel {
     public String configName;
 
     /**
-     * <p>The current page number. This parameter is available only when pagination by page number is used.</p>
+     * <p>The current page number when page-based pagination is used.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -42,7 +42,7 @@ public class GetAgentConfigRequest extends TeaModel {
     public String current;
 
     /**
-     * <p>The number of entries to return on each page. Default value: 10.</p>
+     * <p>The number of entries to return per page. Default value: 10.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetAlertDestinationRequest extends TeaModel {
     /**
-     * <p>The alert contact ID.</p>
+     * <p>The ID of the alert contact.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

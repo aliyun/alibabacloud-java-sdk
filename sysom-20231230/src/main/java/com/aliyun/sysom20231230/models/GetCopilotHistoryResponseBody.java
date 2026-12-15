@@ -14,17 +14,13 @@ public class GetCopilotHistoryResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The list of chat records. The length equals the requested number. If the actual chat records are fewer than the requested number, the actual number is returned. Format: [{&quot;user&quot;:&quot;&quot;,&quot;content&quot;:&quot;&quot;.question,&quot;time&quot;:&quot;&quot;},{...}]</p>
+     * <p>The list of chat records. The length of the list is equal to the requested number. If the actual number of chat records is less than the requested number, the list contains only the actual chat records. Format: [{&quot;user&quot;:&quot;&quot;,&quot;content&quot;:&quot;&quot;,&quot;question&quot;:&quot;&quot;,&quot;time&quot;:&quot;&quot;},{...}].</p>
      */
     @NameInMap("data")
     public java.util.List<GetCopilotHistoryResponseBodyData> data;
 
     /**
-     * <p>The error message.</p>
-     * <ul>
-     * <li>If <code>code == Success</code>, this field is empty.</li>
-     * <li>Otherwise, this field contains the request error message.</li>
-     * </ul>
+     * <p>The error message. If code is Success, this field is empty. Otherwise, this field contains the error message of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>SysomOpenAPIAssumeRoleException: EntityNotExist.Role The role not exists: acs:ram::xxxxx:role/aliyunserviceroleforsysom</p>
@@ -80,16 +76,16 @@ public class GetCopilotHistoryResponseBody extends TeaModel {
 
     public static class GetCopilotHistoryResponseBodyData extends TeaModel {
         /**
-         * <p>The chat content text.</p>
+         * <p>The text content of the chat.</p>
          * 
          * <strong>example:</strong>
-         * <p>The specific content replied by Copilot</p>
+         * <p>Specific reply content from Copilot</p>
          */
         @NameInMap("content")
         public String content;
 
         /**
-         * <p>The chat record time, of the string type.</p>
+         * <p>The time of the chat record. The value is a string.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-09-02 10:02:39</p>
@@ -98,11 +94,7 @@ public class GetCopilotHistoryResponseBody extends TeaModel {
         public String time;
 
         /**
-         * <p>The role identifier. Valid values:</p>
-         * <ul>
-         * <li>user: the user.</li>
-         * <li>copilot: the bot.</li>
-         * </ul>
+         * <p>The sender of the message. Valid values: user (the user) and copilot (the chatbot).</p>
          * 
          * <strong>example:</strong>
          * <p>user

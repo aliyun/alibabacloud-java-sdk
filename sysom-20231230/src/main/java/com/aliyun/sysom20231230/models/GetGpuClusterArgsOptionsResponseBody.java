@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetGpuClusterArgsOptionsResponseBody extends TeaModel {
     /**
-     * <p>The response code, which is Success or Sysom.ServerError.</p>
+     * <p>The response code. Valid values: Success and Sysom.ServerError.</p>
      * 
      * <strong>example:</strong>
      * <p>Success  Fail</p>
@@ -14,7 +14,7 @@ public class GetGpuClusterArgsOptionsResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The result of the parameter retrieval.</p>
+     * <p>The returned data for the parameter query.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;instance1&quot;, &quot;instance2&quot;]</p>
@@ -23,7 +23,7 @@ public class GetGpuClusterArgsOptionsResponseBody extends TeaModel {
     public Object data;
 
     /**
-     * <p>The error message returned when the code is not Success.</p>
+     * <p>The error message returned when the response code is not Success.</p>
      * 
      * <strong>example:</strong>
      * <p>some error msg while fail，“” if success</p>

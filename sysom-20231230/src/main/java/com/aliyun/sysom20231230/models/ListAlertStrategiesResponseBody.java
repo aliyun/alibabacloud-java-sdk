@@ -8,7 +8,7 @@ public class ListAlertStrategiesResponseBody extends TeaModel {
      * <p>The status code.</p>
      * <ul>
      * <li>If <code>code == Success</code>, the authorization is successful.</li>
-     * <li>Other status codes indicate that the authorization failed. If the authorization failed, check the <code>message</code> field for the detailed error message.</li>
+     * <li>Other status codes indicate that the authorization failed. If the authorization fails, check the <code>message</code> field for the detailed fault information.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class ListAlertStrategiesResponseBody extends TeaModel {
     public java.util.List<ListAlertStrategiesResponseBodyData> data;
 
     /**
-     * <p>The maximum number of returned results.</p>
+     * <p>The maximum number of results returned.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -147,10 +147,16 @@ public class ListAlertStrategiesResponseBody extends TeaModel {
         public java.util.List<Integer> destinations;
 
         /**
-         * <p>The list of exception items that receive alerts.</p>
+         * <p>The list of anomaly items that receive alerts.</p>
          */
         @NameInMap("items")
         public java.util.List<String> items;
+
+        /**
+         * <p>The collection of alert levels.</p>
+         */
+        @NameInMap("levels")
+        public java.util.List<String> levels;
 
         public static ListAlertStrategiesResponseBodyDataStrategy build(java.util.Map<String, ?> map) throws Exception {
             ListAlertStrategiesResponseBodyDataStrategy self = new ListAlertStrategiesResponseBodyDataStrategy();
@@ -179,6 +185,14 @@ public class ListAlertStrategiesResponseBody extends TeaModel {
         }
         public java.util.List<String> getItems() {
             return this.items;
+        }
+
+        public ListAlertStrategiesResponseBodyDataStrategy setLevels(java.util.List<String> levels) {
+            this.levels = levels;
+            return this;
+        }
+        public java.util.List<String> getLevels() {
+            return this.levels;
         }
 
     }
@@ -212,7 +226,7 @@ public class ListAlertStrategiesResponseBody extends TeaModel {
         public Long id;
 
         /**
-         * <p>Indicates whether K8s labels are required.</p>
+         * <p>Indicates whether Kubernetes labels are required.</p>
          */
         @NameInMap("k8sLabel")
         public Boolean k8sLabel;

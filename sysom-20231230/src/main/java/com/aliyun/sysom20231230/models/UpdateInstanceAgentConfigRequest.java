@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateInstanceAgentConfigRequest extends TeaModel {
     /**
-     * <p>The ID of the component whose configuration is to be updated.</p>
+     * <p>The ID of the agent corresponding to the configuration to update.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class UpdateInstanceAgentConfigRequest extends TeaModel {
     public String agentId;
 
     /**
-     * <p>The ID of the component configuration to be applied to the instance.</p>
+     * <p>The ID of the component configuration to apply to the instance.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

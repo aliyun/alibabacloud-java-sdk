@@ -4,6 +4,9 @@ package com.aliyun.sysom20231230.models;
 import com.aliyun.tea.*;
 
 public class InstallAgentWithTypeRequest extends TeaModel {
+    /**
+     * <p>The list of tags.</p>
+     */
     @NameInMap("Tag")
     public java.util.List<InstallAgentWithTypeRequestTag> tag;
 
@@ -28,7 +31,7 @@ public class InstallAgentWithTypeRequest extends TeaModel {
     public String agentVersion;
 
     /**
-     * <p>The configuration ID of the component to install.</p>
+     * <p>The ID of the component configuration to install.</p>
      * 
      * <strong>example:</strong>
      * <p>f0078fbb-4213-11f0-a19b-00163e4ae208</p>
@@ -107,9 +110,21 @@ public class InstallAgentWithTypeRequest extends TeaModel {
     }
 
     public static class InstallAgentWithTypeRequestTag extends TeaModel {
+        /**
+         * <p>The tag key.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test_tag_key</p>
+         */
         @NameInMap("Key")
         public String key;
 
+        /**
+         * <p>The tag value.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test_tag_value</p>
+         */
         @NameInMap("Value")
         public String value;
 

@@ -62,7 +62,7 @@ public class UpdateFuncSwitchRecordRequest extends TeaModel {
 
     public static class UpdateFuncSwitchRecordRequestParamsArgs extends TeaModel {
         /**
-         * <p>The configuration process.</p>
+         * <p>The process to configure.</p>
          * 
          * <strong>example:</strong>
          * <p>java</p>
@@ -71,7 +71,7 @@ public class UpdateFuncSwitchRecordRequest extends TeaModel {
         public String addCmd;
 
         /**
-         * <p>The ONCPU tracing switch.</p>
+         * <p>The on-CPU tracing switch.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -80,7 +80,7 @@ public class UpdateFuncSwitchRecordRequest extends TeaModel {
         public String cpu;
 
         /**
-         * <p>The start duration, in seconds (s).</p>
+         * <p>The duration, in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>3600</p>
@@ -107,7 +107,7 @@ public class UpdateFuncSwitchRecordRequest extends TeaModel {
         public String locks;
 
         /**
-         * <p>The tracing cycle.</p>
+         * <p>The tracing period.</p>
          * 
          * <strong>example:</strong>
          * <p>-1</p>
@@ -125,7 +125,7 @@ public class UpdateFuncSwitchRecordRequest extends TeaModel {
         public String mem;
 
         /**
-         * <p>The process PID.</p>
+         * <p>The process ID.</p>
          * 
          * <strong>example:</strong>
          * <p>1243</p>

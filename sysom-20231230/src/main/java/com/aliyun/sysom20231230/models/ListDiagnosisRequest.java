@@ -14,7 +14,7 @@ public class ListDiagnosisRequest extends TeaModel {
     public Long current;
 
     /**
-     * <p>The number of entries per page.</p>
+     * <p>The number of items per page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -23,10 +23,10 @@ public class ListDiagnosisRequest extends TeaModel {
     public Long pageSize;
 
     /**
-     * <p>The diagnostic parameters. Different diagnostic types require different diagnostic parameters. You can use this field to filter records whose parameters match the specified values.</p>
+     * <p>The diagnostic parameters. Different diagnostic types require different parameters. You can use this field to filter records that match specific parameter values.</p>
      * 
      * <strong>example:</strong>
-     * <p>[{\&quot;key\&quot;:\&quot;region\&quot;,\&quot;value\&quot;:\&quot;cn-beijing\&quot;}]</p>
+     * <p>[{&quot;key&quot;:&quot;region&quot;,&quot;value&quot;:&quot;cn-beijing&quot;}]</p>
      */
     @NameInMap("params")
     public String params;
@@ -41,8 +41,7 @@ public class ListDiagnosisRequest extends TeaModel {
     public String serviceName;
 
     /**
-     * <p>The execution status of the diagnostic task.</p>
-     * <p>Valid values:</p>
+     * <p>The execution status of the diagnostic task. Valid values:</p>
      * <ul>
      * <li><strong>Ready</strong>: Ready.</li>
      * <li><strong>Running</strong>: Running.</li>

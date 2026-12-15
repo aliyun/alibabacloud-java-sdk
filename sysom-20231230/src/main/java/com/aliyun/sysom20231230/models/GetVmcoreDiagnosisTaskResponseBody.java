@@ -7,8 +7,8 @@ public class GetVmcoreDiagnosisTaskResponseBody extends TeaModel {
     /**
      * <p>The status code.</p>
      * <ul>
-     * <li><code>code == Success</code> indicates that the authorization is successful.</li>
-     * <li>Other status codes indicate that the authorization failed. Check the <code>message</code> field for the detailed fault information.</li>
+     * <li>If <code>code == Success</code>, the authorization is successful.</li>
+     * <li>Other status codes indicate that the authorization failed. If the authorization fails, check the <code>message</code> field for the detailed fault information.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,7 +18,7 @@ public class GetVmcoreDiagnosisTaskResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The returned result.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("data")
     public GetVmcoreDiagnosisTaskResponseBodyData data;
@@ -187,7 +187,7 @@ public class GetVmcoreDiagnosisTaskResponseBody extends TeaModel {
         public String errorMsg;
 
         /**
-         * <p>The task ID.</p>
+         * <p>The ID of the task.</p>
          * 
          * <strong>example:</strong>
          * <p>bbe94a98-4192-4172-b856-95777e0a55d7</p>
@@ -196,7 +196,7 @@ public class GetVmcoreDiagnosisTaskResponseBody extends TeaModel {
         public String taskId;
 
         /**
-         * <p>The task status.</p>
+         * <p>The status of the task.</p>
          * 
          * <strong>example:</strong>
          * <p>running</p>
@@ -205,7 +205,7 @@ public class GetVmcoreDiagnosisTaskResponseBody extends TeaModel {
         public String taskStatus;
 
         /**
-         * <p>The task type.</p>
+         * <p>The type of the task.</p>
          * 
          * <strong>example:</strong>
          * <p>vmcore</p>
@@ -214,7 +214,7 @@ public class GetVmcoreDiagnosisTaskResponseBody extends TeaModel {
         public String taskType;
 
         /**
-         * <p>The download links for files related to the task.</p>
+         * <p>The download links for the related files attached to the task.</p>
          */
         @NameInMap("urls")
         public GetVmcoreDiagnosisTaskResponseBodyDataUrls urls;

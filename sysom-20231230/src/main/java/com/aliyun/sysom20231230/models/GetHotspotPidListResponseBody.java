@@ -76,10 +76,37 @@ public class GetHotspotPidListResponseBody extends TeaModel {
 
     public static class GetHotspotPidListResponseBodyData extends TeaModel {
         /**
-         * <p>The list of field names.</p>
+         * <p>The name of the pod to query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sm-20--ee233716-be50-4fe5-83fb-b75ab0476105</p>
+         */
+        @NameInMap("cgroup")
+        public String cgroup;
+
+        /**
+         * <p>The list of column names.</p>
          */
         @NameInMap("columns")
         public java.util.List<String> columns;
+
+        /**
+         * <p>The scope of the pod query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>all</p>
+         */
+        @NameInMap("podScope")
+        public String podScope;
+
+        /**
+         * <p>The name of the table to query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>prof_atp_java</p>
+         */
+        @NameInMap("table")
+        public String table;
 
         /**
          * <p>The list of process information.</p>
@@ -92,12 +119,36 @@ public class GetHotspotPidListResponseBody extends TeaModel {
             return TeaModel.build(map, self);
         }
 
+        public GetHotspotPidListResponseBodyData setCgroup(String cgroup) {
+            this.cgroup = cgroup;
+            return this;
+        }
+        public String getCgroup() {
+            return this.cgroup;
+        }
+
         public GetHotspotPidListResponseBodyData setColumns(java.util.List<String> columns) {
             this.columns = columns;
             return this;
         }
         public java.util.List<String> getColumns() {
             return this.columns;
+        }
+
+        public GetHotspotPidListResponseBodyData setPodScope(String podScope) {
+            this.podScope = podScope;
+            return this;
+        }
+        public String getPodScope() {
+            return this.podScope;
+        }
+
+        public GetHotspotPidListResponseBodyData setTable(String table) {
+            this.table = table;
+            return this;
+        }
+        public String getTable() {
+            return this.table;
         }
 
         public GetHotspotPidListResponseBodyData setValues(java.util.List<java.util.List<String>> values) {

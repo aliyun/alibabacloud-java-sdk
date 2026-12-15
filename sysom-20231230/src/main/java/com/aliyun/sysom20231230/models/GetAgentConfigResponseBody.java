@@ -23,7 +23,7 @@ public class GetAgentConfigResponseBody extends TeaModel {
      * <p>The error message.</p>
      * <ul>
      * <li>If <code>code == Success</code>, this field is empty.</li>
-     * <li>Otherwise, this field contains the error message of the request.</li>
+     * <li>Otherwise, this field contains the request error message.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -157,7 +157,7 @@ public class GetAgentConfigResponseBody extends TeaModel {
         public String configName;
 
         /**
-         * <p>The type of the configuration.</p>
+         * <p>The configuration type.</p>
          * 
          * <strong>example:</strong>
          * <p>Custom</p>
@@ -169,7 +169,7 @@ public class GetAgentConfigResponseBody extends TeaModel {
          * <p>The text of the chat content.</p>
          * 
          * <strong>example:</strong>
-         * <p>The specific content of the copilot reply</p>
+         * <p>The specific content of the Copilot reply</p>
          */
         @NameInMap("content")
         public String content;

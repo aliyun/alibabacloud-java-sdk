@@ -25,7 +25,7 @@ public class UpgradeAgentForClusterRequest extends TeaModel {
     /**
      * <p>The cluster ID.</p>
      * <blockquote>
-     * <p>Pass the ID of the ACK cluster for this parameter.</p>
+     * <p>Specify the ID of an ACK cluster.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

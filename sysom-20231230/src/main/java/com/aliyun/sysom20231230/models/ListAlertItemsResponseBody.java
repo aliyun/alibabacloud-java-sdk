@@ -8,7 +8,7 @@ public class ListAlertItemsResponseBody extends TeaModel {
      * <p>The status code.</p>
      * <ul>
      * <li>If <code>code == Success</code>, the authorization is successful.</li>
-     * <li>Other status codes indicate authorization failure. If authorization fails, check the <code>message</code> field for detailed error messages.</li>
+     * <li>Other status codes indicate that the authorization failed. If the authorization failed, check the <code>message</code> field to obtain the detailed fault message.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -24,15 +24,15 @@ public class ListAlertItemsResponseBody extends TeaModel {
      * <p>{
      *     &quot;NODE&quot;: {
      *       &quot;Saturation&quot;: [
-     *         &quot;Node CPU utilization detection&quot;,
-     *         &quot;Node kernel-mode CPU utilization detection&quot;,
-     *         &quot;Node softirq CPU utilization detection&quot;,
+     *         &quot;Node CPU usage detection&quot;,
+     *         &quot;Node kernel-mode CPU usage detection&quot;,
+     *         &quot;Node softirq CPU usage detection&quot;,
      *         &quot;Node memory usage detection&quot;,
      *         &quot;Node kernel memory usage detection&quot;,
      *         &quot;Node file descriptor usage detection&quot;,
      *         &quot;Node root file system usage detection&quot;,
      *         &quot;Node cgroup leak detection&quot;,
-     *         &quot;Node socket usage detection&quot;,
+     *         &quot;Node sockets usage detection&quot;,
      *         &quot;Node TCP memory usage detection&quot;
      *       ],
      *       &quot;Latency&quot;: [
@@ -53,7 +53,7 @@ public class ListAlertItemsResponseBody extends TeaModel {
      *     &quot;POD&quot;: {
      *       &quot;Saturation&quot;: [
      *         &quot;Pod memory usage detection&quot;,
-     *         &quot;Pod CPU utilization detection&quot;
+     *         &quot;Pod CPU usage detection&quot;
      *       ],
      *       &quot;Errors&quot;: [
      *         &quot;Pod CPU throttling detection&quot;,
@@ -68,7 +68,7 @@ public class ListAlertItemsResponseBody extends TeaModel {
     /**
      * <p>The error message.</p>
      * <ul>
-     * <li>If <code>code == Success</code>, this field is empty.</li>
+     * <li>If <code>code</code> is <code>Success</code>, this field is empty.</li>
      * <li>Otherwise, this field contains the request error message.</li>
      * </ul>
      * 

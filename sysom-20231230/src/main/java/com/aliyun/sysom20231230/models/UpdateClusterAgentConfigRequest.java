@@ -25,7 +25,7 @@ public class UpdateClusterAgentConfigRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The ID of the component configuration to be installed on the cluster.</p>
+     * <p>The ID of the component configuration to install on the cluster.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

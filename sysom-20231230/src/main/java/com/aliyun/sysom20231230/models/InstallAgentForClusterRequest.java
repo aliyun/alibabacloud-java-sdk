@@ -25,7 +25,7 @@ public class InstallAgentForClusterRequest extends TeaModel {
     /**
      * <p>The cluster ID.</p>
      * <blockquote>
-     * <p>Pass the ID of the ACK cluster for this parameter.</p>
+     * <p>You must specify the ID of an ACK cluster.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -44,7 +44,7 @@ public class InstallAgentForClusterRequest extends TeaModel {
     public String configId;
 
     /**
-     * <p>The canary release environment.</p>
+     * <p>The grayscale configuration.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;type&quot;:&quot;numeric&quot;,&quot;config&quot;:{&quot;value&quot;:2}}</p>

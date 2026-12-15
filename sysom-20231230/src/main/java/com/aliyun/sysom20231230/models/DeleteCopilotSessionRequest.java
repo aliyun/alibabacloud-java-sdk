@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class DeleteCopilotSessionRequest extends TeaModel {
     /**
+     * <p>The agent identifier.</p>
+     * 
      * <strong>example:</strong>
      * <p>sre_agent</p>
      */
@@ -12,6 +14,7 @@ public class DeleteCopilotSessionRequest extends TeaModel {
     public String agentId;
 
     /**
+     * <p>The session ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

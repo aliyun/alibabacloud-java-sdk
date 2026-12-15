@@ -25,7 +25,7 @@ public class GetConfigByNameRequest extends TeaModel {
     public String configType;
 
     /**
-     * <p>The entity ID. Default value: &quot;default&quot;.</p>
+     * <p>The entity ID. Default value: default.</p>
      * 
      * <strong>example:</strong>
      * <p>i-bptest</p>
@@ -34,7 +34,7 @@ public class GetConfigByNameRequest extends TeaModel {
     public String entityId;
 
     /**
-     * <p>Specifies whether to use a global UID.</p>
+     * <p>Specifies whether to use the global UID.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>

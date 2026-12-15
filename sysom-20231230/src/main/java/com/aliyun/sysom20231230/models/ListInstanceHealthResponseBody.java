@@ -8,7 +8,7 @@ public class ListInstanceHealthResponseBody extends TeaModel {
      * <p>The status code.</p>
      * <ul>
      * <li>If <code>code == Success</code>, the authorization is successful.</li>
-     * <li>Other status codes indicate authorization failed. Check the <code>message</code> field for the detailed fault information.</li>
+     * <li>Other status codes indicate that the authorization failed. If the authorization fails, check the <code>message</code> field for the detailed fault information.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -27,7 +27,7 @@ public class ListInstanceHealthResponseBody extends TeaModel {
      * <p>The error message.</p>
      * <ul>
      * <li>If <code>code == Success</code>, this field is empty.</li>
-     * <li>Otherwise, this field contains the request error information.</li>
+     * <li>Otherwise, this field contains the request error message.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -101,7 +101,7 @@ public class ListInstanceHealthResponseBody extends TeaModel {
 
     public static class ListInstanceHealthResponseBodyData extends TeaModel {
         /**
-         * <p>The list of container image names in the pod.</p>
+         * <p>The list of image names for containers in the pod.</p>
          */
         @NameInMap("images")
         public java.util.List<String> images;
@@ -116,7 +116,7 @@ public class ListInstanceHealthResponseBody extends TeaModel {
         public String instance;
 
         /**
-         * <p>The namespace of the pod.</p>
+         * <p>The namespace where the pod resides.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>
@@ -154,11 +154,11 @@ public class ListInstanceHealthResponseBody extends TeaModel {
         /**
          * <p>The running status of the instance. Valid values:</p>
          * <ul>
-         * <li><strong>Running</strong>: Running.</li>
-         * <li><strong>Offline</strong>: Offline.</li>
+         * <li><strong>Running</strong>: The instance is running.</li>
+         * <li><strong>Offline</strong>: The instance is offline.</li>
          * </ul>
          * <blockquote>
-         * <p>An instance in the Offline status indicates that the heartbeat between the node and the SysOM server is lost. It does not mean that the corresponding ECS instance is not running.</p>
+         * <p>An instance in the Offline state indicates that the heartbeat from the node to the SysOM server is lost. It does not mean that the corresponding ECS instance is not running.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

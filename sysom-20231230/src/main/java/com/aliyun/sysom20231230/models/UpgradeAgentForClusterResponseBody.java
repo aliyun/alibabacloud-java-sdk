@@ -16,8 +16,8 @@ public class UpgradeAgentForClusterResponseBody extends TeaModel {
     /**
      * <p>The status code.</p>
      * <ul>
-     * <li><code>code == Success</code> indicates that the authorization is successful.</li>
-     * <li>Other status codes indicate that the authorization failed. Check the <code>message</code> field for the detailed fault information.</li>
+     * <li>If <code>code == Success</code>, the authorization is successful.</li>
+     * <li>Other status codes indicate that the authorization failed. If the authorization failed, check the <code>message</code> field for the detailed fault information.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -27,7 +27,7 @@ public class UpgradeAgentForClusterResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The response data.</p>
+     * <p>The returned data.</p>
      */
     @NameInMap("data")
     public UpgradeAgentForClusterResponseBodyData data;
@@ -85,7 +85,7 @@ public class UpgradeAgentForClusterResponseBody extends TeaModel {
     public static class UpgradeAgentForClusterResponseBodyData extends TeaModel {
         /**
          * <p>The task ID.</p>
-         * <p>You can use this task ID to call the GetAgentTask operation to check the execution status of the task.</p>
+         * <p>You can use this task ID to call the GetAgentTask operation to check the task execution status.</p>
          * 
          * <strong>example:</strong>
          * <p>7523e9e0ddc74d99a5236f4f4d5056e6</p>

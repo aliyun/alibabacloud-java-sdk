@@ -76,7 +76,7 @@ public class GetAifgResultResponseBody extends TeaModel {
 
     public static class GetAifgResultResponseBodyData extends TeaModel {
         /**
-         * <p>The diagnostic results.</p>
+         * <p>The diagnostic result.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -97,7 +97,7 @@ public class GetAifgResultResponseBody extends TeaModel {
          * <p>The root data status.</p>
          * 
          * <strong>example:</strong>
-         * <p>success</p>
+         * <p>Success</p>
          */
         @NameInMap("status")
         public String status;

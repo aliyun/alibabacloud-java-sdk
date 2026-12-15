@@ -28,7 +28,7 @@ public class UpdateInstanceAgentConfigResponseBody extends TeaModel {
      * 
      * <strong>example:</strong>
      * <p>Analysis ID: 56dae746-ef55-4f77-8373-cb3594c41457
-     * Analysis failed for instance i-bp164ns76pzirbwv0snt. Cause: Not get GPU trace data for \&quot;56dae746-ef55-4f77-8373-cb3594c41457\&quot; \&quot;[\&quot;93811\&quot;]\&quot;!</p>
+     * Analysis failed for instance i-bp164ns76pzirbwv0snt. Cause: Not get GPU trace data for &quot;56dae746-ef55-4f77-8373-cb3594c41457&quot; &quot;[&quot;93811&quot;]&quot;!</p>
      */
     @NameInMap("message")
     public String message;
@@ -81,8 +81,7 @@ public class UpdateInstanceAgentConfigResponseBody extends TeaModel {
 
     public static class UpdateInstanceAgentConfigResponseBodyData extends TeaModel {
         /**
-         * <p>The task ID.</p>
-         * <p>You can use this task ID to call the GetAgentTask operation to check the task execution status.</p>
+         * <p>The task ID. You can call the GetAgentTask operation with this task ID to check the execution status of the task.</p>
          * 
          * <strong>example:</strong>
          * <p>bbe94a98-4192-4172-b856-95777e0a55d7</p>

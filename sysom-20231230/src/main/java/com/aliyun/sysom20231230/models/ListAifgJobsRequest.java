@@ -24,7 +24,10 @@ public class ListAifgJobsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination cursor. A non-empty value indicates that more data is available.</p>
+     * <p>The pagination cursor.</p>
+     * <blockquote>
+     * <p>A non-empty value indicates that more data is available.</p>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>c2f78a783f49457caba6bace6f6f79e4</p>

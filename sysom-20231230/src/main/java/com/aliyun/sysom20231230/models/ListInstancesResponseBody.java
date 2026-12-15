@@ -8,7 +8,7 @@ public class ListInstancesResponseBody extends TeaModel {
      * <p>The status code.</p>
      * <ul>
      * <li>If <code>code == Success</code>, the authorization is successful.</li>
-     * <li>Other status codes indicate authorization failed. Check the <code>message</code> field for the detailed fault information.</li>
+     * <li>Other status codes indicate that the authorization failed. If the authorization failed, check the <code>message</code> field for the detailed fault information.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,7 +18,7 @@ public class ListInstancesResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The returned result.</p>
+     * <p>The returned results.</p>
      */
     @NameInMap("data")
     public java.util.List<ListInstancesResponseBodyData> data;
@@ -27,7 +27,7 @@ public class ListInstancesResponseBody extends TeaModel {
      * <p>The error message.</p>
      * <ul>
      * <li>If <code>code == Success</code>, this field is empty.</li>
-     * <li>Otherwise, this field contains the request error information.</li>
+     * <li>Otherwise, this field contains the request error message.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -128,7 +128,7 @@ public class ListInstancesResponseBody extends TeaModel {
         public String kernelVersion;
 
         /**
-         * <p>The instance metadata.</p>
+         * <p>The metadata of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>{

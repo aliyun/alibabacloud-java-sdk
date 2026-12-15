@@ -23,7 +23,7 @@ public class DescribeMetricListRequest extends TeaModel {
     public String instance;
 
     /**
-     * <p>The metric name.</p>
+     * <p>The name of the metric.</p>
      * 
      * <strong>example:</strong>
      * <p>sysom_cpu_graph</p>

@@ -45,7 +45,7 @@ public class GetHotspotAnalysisRequest extends TeaModel {
     public String instance;
 
     /**
-     * <p>The process PID.</p>
+     * <p>The process ID.</p>
      * 
      * <strong>example:</strong>
      * <p>1657494</p>

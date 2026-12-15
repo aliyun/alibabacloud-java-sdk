@@ -98,7 +98,7 @@ public class CreateAlertDestinationResponseBody extends TeaModel {
         public String phone;
 
         /**
-         * <p>The secret key of the bot.</p>
+         * <p>The secret key of the chatbot.</p>
          * 
          * <strong>example:</strong>
          * <p>SECxxx</p>
@@ -107,7 +107,7 @@ public class CreateAlertDestinationResponseBody extends TeaModel {
         public String sec;
 
         /**
-         * <p>The webhook URL of the bot.</p>
+         * <p>The webhook URL of the chatbot.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://oapi.dingtalk.com/robot/send?access_token=xxx">https://oapi.dingtalk.com/robot/send?access_token=xxx</a></p>
@@ -198,7 +198,7 @@ public class CreateAlertDestinationResponseBody extends TeaModel {
         public String source;
 
         /**
-         * <p>The push target. Currently, only DingTalk bots are supported.</p>
+         * <p>The push target. Currently, only DingTalk chatbots are supported.</p>
          * 
          * <strong>example:</strong>
          * <p>dingtalk</p>

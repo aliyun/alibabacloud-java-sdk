@@ -32,7 +32,7 @@ public class ListAllInstancesResponseBody extends TeaModel {
      * <p>The error message.</p>
      * <ul>
      * <li>If <code>code == Success</code>, this field is empty.</li>
-     * <li>Otherwise, this field contains the request error message.</li>
+     * <li>Otherwise, this field contains the error message of the request.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -42,9 +42,9 @@ public class ListAllInstancesResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The pagination cursor.</p>
+     * <p>The pagination token.</p>
      * <blockquote>
-     * <p>A non-empty value indicates that more data is available.</p>
+     * <p>If this parameter is not empty, more data is available.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -373,7 +373,7 @@ public class ListAllInstancesResponseBody extends TeaModel {
          * <p>The resource group name.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxxx</p>
+         * <p>Sample resource group</p>
          */
         @NameInMap("resourceGroupName")
         public String resourceGroupName;

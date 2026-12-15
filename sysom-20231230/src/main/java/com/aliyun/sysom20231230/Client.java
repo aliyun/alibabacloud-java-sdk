@@ -8,6 +8,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "SysOM";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "regional";
         this.checkConfig(config);
         this._endpoint = this.getEndpoint("sysom", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -29,17 +32,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Notice: The diagnostics feature requires a service-linked role to be created under the Resource Access Management (RAM) user. Invoking this operation automatically checks whether the service-linked role exists and creates it if it does not. The RAM user that invokes this operation must have the ram:CreateServiceLinkedRole permission.</notice>
-     * Note the following when you invoke this operation to authorize SysOM to diagnose ECS instances:</p>
+     * <p>Notice: The diagnosis feature requires a service-linked role to be created for the Resource Access Management (RAM) user. When you call this operation, the system automatically checks whether the service-linked role is created. If the service-linked role does not exist, the system automatically creates it. This requires the RAM user that calls this operation to have the ram:CreateServiceLinkedRole permission.</notice>
+     * Take note of the following items when you call this operation to authorize SysOM to diagnose ECS instances:</p>
      * </blockquote>
      * <ul>
-     * <li>Each authorization is valid for 7 days. After 7 days, the authorization expires and you must invoke this operation again to re-authorize.</li>
-     * <li>If the SysOM service-linked role (AliyunServiceRoleForSysom) does not exist when you invoke this operation, automatic creation is performed. The Resource Access Management (RAM) user that invokes this operation must have the <code>ram:CreateServiceLinkedRole</code> permission.</li>
-     * <li>When you invoke this operation to authorize diagnostics on a specific instance, the label <code>sysom:diagnosis</code> is automatically associated with the target ECS instance. SysOM only allows diagnostics on instances that have this label.</li>
+     * <li>Each authorization is valid for 7 days. After 7 days, the authorization expires, and you must call this operation again to grant the authorization.</li>
+     * <li>If the SysOM service-linked role (AliyunServiceRoleForSysom) does not exist when you call this operation to grant the authorization, the system automatically creates it. This requires the RAM user that calls this operation to have the <code>ram:CreateServiceLinkedRole</code> permission.</li>
+     * <li>When you call this operation to authorize the diagnosis for a specific instance, the system automatically adds the <code>sysom:diagnosis</code> tag to the destination ECS instance. SysOM can diagnose only instances that have this tag.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Authorizes SysOM to diagnose ECS instances under the current account. You must call this operation to authorize diagnostics on a specific ECS instance before you can call the InvokeDiagnosis operation to initiate diagnostics on it.</p>
+     * <p>Authorizes SysOM to diagnose ECS instances within the current account. You can call the InvokeDiagnosis operation to initiate a diagnosis for a specific ECS instance only after you call this operation to grant the authorization.</p>
      * 
      * @param request AuthDiagnosisRequest
      * @param headers map
@@ -82,17 +85,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Notice: The diagnostics feature requires a service-linked role to be created under the Resource Access Management (RAM) user. Invoking this operation automatically checks whether the service-linked role exists and creates it if it does not. The RAM user that invokes this operation must have the ram:CreateServiceLinkedRole permission.</notice>
-     * Note the following when you invoke this operation to authorize SysOM to diagnose ECS instances:</p>
+     * <p>Notice: The diagnosis feature requires a service-linked role to be created for the Resource Access Management (RAM) user. When you call this operation, the system automatically checks whether the service-linked role is created. If the service-linked role does not exist, the system automatically creates it. This requires the RAM user that calls this operation to have the ram:CreateServiceLinkedRole permission.</notice>
+     * Take note of the following items when you call this operation to authorize SysOM to diagnose ECS instances:</p>
      * </blockquote>
      * <ul>
-     * <li>Each authorization is valid for 7 days. After 7 days, the authorization expires and you must invoke this operation again to re-authorize.</li>
-     * <li>If the SysOM service-linked role (AliyunServiceRoleForSysom) does not exist when you invoke this operation, automatic creation is performed. The Resource Access Management (RAM) user that invokes this operation must have the <code>ram:CreateServiceLinkedRole</code> permission.</li>
-     * <li>When you invoke this operation to authorize diagnostics on a specific instance, the label <code>sysom:diagnosis</code> is automatically associated with the target ECS instance. SysOM only allows diagnostics on instances that have this label.</li>
+     * <li>Each authorization is valid for 7 days. After 7 days, the authorization expires, and you must call this operation again to grant the authorization.</li>
+     * <li>If the SysOM service-linked role (AliyunServiceRoleForSysom) does not exist when you call this operation to grant the authorization, the system automatically creates it. This requires the RAM user that calls this operation to have the <code>ram:CreateServiceLinkedRole</code> permission.</li>
+     * <li>When you call this operation to authorize the diagnosis for a specific instance, the system automatically adds the <code>sysom:diagnosis</code> tag to the destination ECS instance. SysOM can diagnose only instances that have this tag.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Authorizes SysOM to diagnose ECS instances under the current account. You must call this operation to authorize diagnostics on a specific ECS instance before you can call the InvokeDiagnosis operation to initiate diagnostics on it.</p>
+     * <p>Authorizes SysOM to diagnose ECS instances within the current account. You can call the InvokeDiagnosis operation to initiate a diagnosis for a specific ECS instance only after you call this operation to grant the authorization.</p>
      * 
      * @param request AuthDiagnosisRequest
      * @return AuthDiagnosisResponse
@@ -108,7 +111,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>The instance list retrieved by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</p>
      * 
      * <b>summary</b> : 
-     * <p>Checks whether resources such as clusters and nodes support the current configuration.</p>
+     * <p>Checks whether resources (clusters and nodes) support the current configuration.</p>
      * 
      * @param request CheckAgentConfigSupportedRequest
      * @param headers map
@@ -165,7 +168,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>The instance list retrieved by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</p>
      * 
      * <b>summary</b> : 
-     * <p>Checks whether resources such as clusters and nodes support the current configuration.</p>
+     * <p>Checks whether resources (clusters and nodes) support the current configuration.</p>
      * 
      * @param request CheckAgentConfigSupportedRequest
      * @return CheckAgentConfigSupportedResponse
@@ -178,10 +181,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The instance list returned by this operation contains only instances that are already managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</p>
+     * <p>The instance list obtained by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</p>
      * 
      * <b>summary</b> : 
-     * <p>Checks whether target instances are supported by SysOM.</p>
+     * <p>Checks whether the target instance is supported by SysOM.</p>
      * 
      * @param request CheckInstanceSupportRequest
      * @param headers map
@@ -219,10 +222,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The instance list returned by this operation contains only instances that are already managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</p>
+     * <p>The instance list obtained by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</p>
      * 
      * <b>summary</b> : 
-     * <p>Checks whether target instances are supported by SysOM.</p>
+     * <p>Checks whether the target instance is supported by SysOM.</p>
      * 
      * @param request CheckInstanceSupportRequest
      * @return CheckInstanceSupportResponse
@@ -235,7 +238,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invokes the CPU high agent streaming SSE interface.</p>
+     * <p>Streams responses from the high CPU agent.</p>
      * 
      * @param request CpuHighAgentStreamResponseRequest
      * @param headers map
@@ -269,7 +272,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Invokes the CPU high agent streaming SSE interface.</p>
+     * <p>Streams responses from the high CPU agent.</p>
      * 
      * @param request CpuHighAgentStreamResponseRequest
      * @return CpuHighAgentStreamResponseResponse
@@ -472,8 +475,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Use this operation together with the call_sseapi operation in the aliyun-tea-openapi-inner package.</li>
-     * <li>Populate the parameters based on the input parameters of the general LLM service, convert them to a string, and assign the string to llmParamString.</li>
+     * <li>Must be used with the call_sseapi operation in the aliyun-tea-openapi-inner package.</li>
+     * <li>Populate the parameters according to the input parameters of the general LLM service, convert the parameters to a string, and assign the string to llmParamString.</li>
      * <li>Convert the returned string to a dictionary before use. Refer to the response format of the general LLM service.</li>
      * </ul>
      * 
@@ -521,8 +524,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Use this operation together with the call_sseapi operation in the aliyun-tea-openapi-inner package.</li>
-     * <li>Populate the parameters based on the input parameters of the general LLM service, convert them to a string, and assign the string to llmParamString.</li>
+     * <li>Must be used with the call_sseapi operation in the aliyun-tea-openapi-inner package.</li>
+     * <li>Populate the parameters according to the input parameters of the general LLM service, convert the parameters to a string, and assign the string to llmParamString.</li>
      * <li>Convert the returned string to a dictionary before use. Refer to the response format of the general LLM service.</li>
      * </ul>
      * 
@@ -541,14 +544,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>本接口仅创建会话，不发送消息，也不触发 Agent 执行。</li>
-     * <li>创建成功后，使用返回的 sessionId 调用 GenerateCopilotStreamResponse 发送消息。</li>
-     * <li>会话 ID 由服务端生成，不支持调用方指定。</li>
-     * <li>每次成功调用均创建一个独立会话。本接口不提供客户端幂等参数，重复调用可能创建多个会话。</li>
+     * <li>This operation only creates a session. It does not send messages or trigger agent execution.</li>
+     * <li>After the session is created, use the returned sessionId to call GenerateCopilotStreamResponse to send messages.</li>
+     * <li>The session ID is generated by the server and cannot be specified by the caller.</li>
+     * <li>Each successful call creates an independent session. This operation does not provide client-side idempotency parameters. Repeated calls may create multiple sessions.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>创建 Copilot 会话</p>
+     * <p>Creates a Copilot session.</p>
      * 
      * @param request CreateCopilotSessionRequest
      * @param headers map
@@ -583,14 +586,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>本接口仅创建会话，不发送消息，也不触发 Agent 执行。</li>
-     * <li>创建成功后，使用返回的 sessionId 调用 GenerateCopilotStreamResponse 发送消息。</li>
-     * <li>会话 ID 由服务端生成，不支持调用方指定。</li>
-     * <li>每次成功调用均创建一个独立会话。本接口不提供客户端幂等参数，重复调用可能创建多个会话。</li>
+     * <li>This operation only creates a session. It does not send messages or trigger agent execution.</li>
+     * <li>After the session is created, use the returned sessionId to call GenerateCopilotStreamResponse to send messages.</li>
+     * <li>The session ID is generated by the server and cannot be specified by the caller.</li>
+     * <li>Each successful call creates an independent session. This operation does not provide client-side idempotency parameters. Repeated calls may create multiple sessions.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>创建 Copilot 会话</p>
+     * <p>Creates a Copilot session.</p>
      * 
      * @param request CreateCopilotSessionRequest
      * @return CreateCopilotSessionResponse
@@ -666,7 +669,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an intelligent breakdown diagnostic node to diagnose the vmcore or dmesg log file specified in the input parameters.</p>
+     * <p>Creates an intelligent breakdown diagnostic task to diagnose the vmcore or dmesg log files specified in the parameters.</p>
      * 
      * @param request CreateVmcoreDiagnosisTaskRequest
      * @param headers map
@@ -716,7 +719,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an intelligent breakdown diagnostic node to diagnose the vmcore or dmesg log file specified in the input parameters.</p>
+     * <p>Creates an intelligent breakdown diagnostic task to diagnose the vmcore or dmesg log files specified in the parameters.</p>
      * 
      * @param request CreateVmcoreDiagnosisTaskRequest
      * @return CreateVmcoreDiagnosisTaskResponse
@@ -827,7 +830,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes an alert policy for push alerting.</p>
+     * <p>Deletes an alert push policy.</p>
      * 
      * @param request DeleteAlertStrategyRequest
      * @param headers map
@@ -861,7 +864,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes an alert policy for push alerting.</p>
+     * <p>Deletes an alert push policy.</p>
      * 
      * @param request DeleteAlertStrategyRequest
      * @return DeleteAlertStrategyResponse
@@ -875,15 +878,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>仅支持删除当前用户的会话。</li>
-     * <li>会话存在尚未结束的执行时，不允许删除。请先通过 GenerateCopilotStreamResponse 接口发送 action=stop，确认执行结束后再删除。</li>
-     * <li>删除后，无法再通过会话查询接口获取该会话及其历史记录。</li>
-     * <li>会话不存在或不属于当前用户时返回错误。重复删除同一个会话不保证成功。</li>
-     * <li>删除会话不会撤销已经执行的操作，也不会删除产生该会话的定时任务。</li>
+     * <li>You can only delete sessions that belong to the current user.</li>
+     * <li>You cannot delete a session if it has an ongoing execution. Send <code>action=stop</code> by calling the GenerateCopilotStreamResponse operation first, and delete the session after you confirm that the execution has ended.</li>
+     * <li>After a session is deleted, you can no longer retrieve the session or its history by calling session query operations.</li>
+     * <li>An error is returned if the session does not exist or does not belong to the current user. Success is not guaranteed for repeated deletions of the same session.</li>
+     * <li>Deleting a session does not revoke executed operations or delete the scheduled task that created the session.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>删除指定的 Copilot 会话</p>
+     * <p>Deletes a specified Copilot session.</p>
      * 
      * @param request DeleteCopilotSessionRequest
      * @param headers map
@@ -922,15 +925,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>仅支持删除当前用户的会话。</li>
-     * <li>会话存在尚未结束的执行时，不允许删除。请先通过 GenerateCopilotStreamResponse 接口发送 action=stop，确认执行结束后再删除。</li>
-     * <li>删除后，无法再通过会话查询接口获取该会话及其历史记录。</li>
-     * <li>会话不存在或不属于当前用户时返回错误。重复删除同一个会话不保证成功。</li>
-     * <li>删除会话不会撤销已经执行的操作，也不会删除产生该会话的定时任务。</li>
+     * <li>You can only delete sessions that belong to the current user.</li>
+     * <li>You cannot delete a session if it has an ongoing execution. Send <code>action=stop</code> by calling the GenerateCopilotStreamResponse operation first, and delete the session after you confirm that the execution has ended.</li>
+     * <li>After a session is deleted, you can no longer retrieve the session or its history by calling session query operations.</li>
+     * <li>An error is returned if the session does not exist or does not belong to the current user. Success is not guaranteed for repeated deletions of the same session.</li>
+     * <li>Deleting a session does not revoke executed operations or delete the scheduled task that created the session.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>删除指定的 Copilot 会话</p>
+     * <p>Deletes a specified Copilot session.</p>
      * 
      * @param request DeleteCopilotSessionRequest
      * @return DeleteCopilotSessionResponse
@@ -943,10 +946,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The instance list returned by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</p>
+     * <p>The instance list obtained by this API operation contains only the machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries metric data.</p>
+     * <p>Queries metrics.</p>
      * 
      * @param request DescribeMetricListRequest
      * @param headers map
@@ -992,10 +995,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The instance list returned by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</p>
+     * <p>The instance list obtained by this API operation contains only the machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries metric data.</p>
+     * <p>Queries metrics.</p>
      * 
      * @param request DescribeMetricListRequest
      * @return DescribeMetricListResponse
@@ -1009,12 +1012,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Populate parameters according to the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.</li>
-     * <li>Convert the returned data from a string to a dict before use. Refer to the standard LLM service response format.</li>
+     * <li>Populate the parameters according to the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.</li>
+     * <li>Convert the returned string data to a dictionary before use. Refer to the standard LLM service response format.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the response result from the Copilot service.</p>
+     * <p>Retrieves the response from the Copilot service.</p>
      * 
      * @param request GenerateCopilotResponseRequest
      * @param headers map
@@ -1049,12 +1052,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Populate parameters according to the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.</li>
-     * <li>Convert the returned data from a string to a dict before use. Refer to the standard LLM service response format.</li>
+     * <li>Populate the parameters according to the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.</li>
+     * <li>Convert the returned string data to a dictionary before use. Refer to the standard LLM service response format.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the response result from the Copilot service.</p>
+     * <p>Retrieves the response from the Copilot service.</p>
      * 
      * @param request GenerateCopilotResponseRequest
      * @return GenerateCopilotResponseResponse
@@ -1068,13 +1071,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Use this operation together with the call_sseapi interface in the aliyun-tea-openapi-inner package.</li>
+     * <li>Must be used in conjunction with the call_sseapi method of the aliyun-tea-openapi-inner package.</li>
      * <li>Populate the parameters based on the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.</li>
-     * <li>Convert the returned string data to a dict before use. Refer to the standard LLM service response format.</li>
+     * <li>Convert the returned string data to a dictionary before use. Refer to the standard LLM service response format.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Provides a streaming SSE interface for the OS Copilot service.</p>
+     * <p>Calls the streaming Copilot service API.</p>
      * 
      * @param request GenerateCopilotStreamResponseRequest
      * @param headers map
@@ -1109,13 +1112,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Use this operation together with the call_sseapi interface in the aliyun-tea-openapi-inner package.</li>
+     * <li>Must be used in conjunction with the call_sseapi method of the aliyun-tea-openapi-inner package.</li>
      * <li>Populate the parameters based on the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.</li>
-     * <li>Convert the returned string data to a dict before use. Refer to the standard LLM service response format.</li>
+     * <li>Convert the returned string data to a dictionary before use. Refer to the standard LLM service response format.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Provides a streaming SSE interface for the OS Copilot service.</p>
+     * <p>Calls the streaming Copilot service API.</p>
      * 
      * @param request GenerateCopilotStreamResponseRequest
      * @return GenerateCopilotStreamResponseResponse
@@ -1128,7 +1131,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries AI Infra analysis results.</p>
+     * <p>Retrieves the AI Infra analysis results.</p>
      * 
      * @param request GetAIQueryResultRequest
      * @param headers map
@@ -1162,7 +1165,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries AI Infra analysis results.</p>
+     * <p>Retrieves the AI Infra analysis results.</p>
      * 
      * @param request GetAIQueryResultRequest
      * @return GetAIQueryResultResponse
@@ -1175,7 +1178,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the number of unprocessed (undiagnosed) abnormal events at different severity levels for a node or pod.</p>
+     * <p>Retrieves the number of unhandled (undiagnosed) anomaly events at different levels for nodes or pods.</p>
      * 
      * @param request GetAbnormalEventsCountRequest
      * @param headers map
@@ -1237,7 +1240,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the number of unprocessed (undiagnosed) abnormal events at different severity levels for a node or pod.</p>
+     * <p>Retrieves the number of unhandled (undiagnosed) anomaly events at different levels for nodes or pods.</p>
      * 
      * @param request GetAbnormalEventsCountRequest
      * @return GetAbnormalEventsCountResponse
@@ -1464,10 +1467,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The diagnostic process is asynchronous. Therefore, when you call this operation, the diagnosis may still be in progress. You can check the <code>data.status</code> field in the response to determine the status. If <code>data.status</code> is <code>Success</code>, the diagnosis is successful, and you can read the diagnostic results from <code>data.result</code>.</p>
+     * <p>The diagnostic process is asynchronous. Therefore, when you call this operation, the diagnosis may still be in progress. You can check the <code>data.status</code> field in the response to determine the status. If <code>data.status == Success</code>, the diagnosis is successful, and you can read the diagnostic result from <code>data.result</code>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the URL for diagnostic results.</p>
+     * <p>Retrieves the URL of the diagnostic result.</p>
      * 
      * @param request GetAifgUrlRequest
      * @param headers map
@@ -1501,10 +1504,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The diagnostic process is asynchronous. Therefore, when you call this operation, the diagnosis may still be in progress. You can check the <code>data.status</code> field in the response to determine the status. If <code>data.status</code> is <code>Success</code>, the diagnosis is successful, and you can read the diagnostic results from <code>data.result</code>.</p>
+     * <p>The diagnostic process is asynchronous. Therefore, when you call this operation, the diagnosis may still be in progress. You can check the <code>data.status</code> field in the response to determine the status. If <code>data.status == Success</code>, the diagnosis is successful, and you can read the diagnostic result from <code>data.result</code>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the URL for diagnostic results.</p>
+     * <p>Retrieves the URL of the diagnostic result.</p>
      * 
      * @param request GetAifgUrlRequest
      * @return GetAifgUrlResponse
@@ -1517,7 +1520,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the information of a specified alert contact.</p>
+     * <p>Retrieves the information about a specified alert contact.</p>
      * 
      * @param request GetAlertDestinationRequest
      * @param headers map
@@ -1551,7 +1554,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the information of a specified alert contact.</p>
+     * <p>Retrieves the information about a specified alert contact.</p>
      * 
      * @param request GetAlertDestinationRequest
      * @return GetAlertDestinationResponse
@@ -1611,7 +1614,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves configuration information by configuration name.</p>
+     * <p>Retrieves the configuration information based on the configuration name.</p>
      * 
      * @param request GetConfigByNameRequest
      * @param headers map
@@ -1661,7 +1664,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves configuration information by configuration name.</p>
+     * <p>Retrieves the configuration information based on the configuration name.</p>
      * 
      * @param request GetConfigByNameRequest
      * @return GetConfigByNameResponse
@@ -1722,15 +1725,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>仅支持查询当前用户的会话，一次查询一个会话。</li>
-     * <li>返回会话详情及执行摘要，不返回聊天内容。查询历史消息和事件，请调用 ListCopilotSessionMessages。</li>
-     * <li>会话的 status 表示是否归档。判断是否正在执行，应读取 activeTurn。</li>
-     * <li>lastTurn 表示最近一次执行，不一定已经结束；执行过程中，activeTurn 和 lastTurn 可以指向同一轮执行。</li>
-     * <li>会话不存在、已删除或不属于当前用户时返回错误。</li>
+     * <li>You can only query sessions of the current user, one session at a time.</li>
+     * <li>Returns session details and execution summaries, but does not return chat content. To query historical messages and events, call ListCopilotSessionMessages.</li>
+     * <li>The status of the session indicates whether it is archived. To determine whether it is being executed, read activeTurn.</li>
+     * <li>lastTurn indicates the most recent execution, which may not have finished. During execution, activeTurn and lastTurn can point to the same execution turn.</li>
+     * <li>An error is returned if the session does not exist, has been deleted, or does not belong to the current user.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>获取 Copilot 会话与执行状态</p>
+     * <p>Retrieves the Copilot session and execution status.</p>
      * 
      * @param request GetCopilotSessionRequest
      * @param headers map
@@ -1759,15 +1762,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>仅支持查询当前用户的会话，一次查询一个会话。</li>
-     * <li>返回会话详情及执行摘要，不返回聊天内容。查询历史消息和事件，请调用 ListCopilotSessionMessages。</li>
-     * <li>会话的 status 表示是否归档。判断是否正在执行，应读取 activeTurn。</li>
-     * <li>lastTurn 表示最近一次执行，不一定已经结束；执行过程中，activeTurn 和 lastTurn 可以指向同一轮执行。</li>
-     * <li>会话不存在、已删除或不属于当前用户时返回错误。</li>
+     * <li>You can only query sessions of the current user, one session at a time.</li>
+     * <li>Returns session details and execution summaries, but does not return chat content. To query historical messages and events, call ListCopilotSessionMessages.</li>
+     * <li>The status of the session indicates whether it is archived. To determine whether it is being executed, read activeTurn.</li>
+     * <li>lastTurn indicates the most recent execution, which may not have finished. During execution, activeTurn and lastTurn can point to the same execution turn.</li>
+     * <li>An error is returned if the session does not exist, has been deleted, or does not belong to the current user.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>获取 Copilot 会话与执行状态</p>
+     * <p>Retrieves the Copilot session and execution status.</p>
      * 
      * @param request GetCopilotSessionRequest
      * @return GetCopilotSessionResponse
@@ -1783,7 +1786,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Queries published hotfixes in batches by CVE ID. You can filter the results by full kernel version.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the hotfixes and compatible packages for a CVE.</p>
+     * <p>Queries the hotfixes and compatible packages for CVEs.</p>
      * 
      * @param request GetCveHotfixRequest
      * @param headers map
@@ -1824,7 +1827,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>Queries published hotfixes in batches by CVE ID. You can filter the results by full kernel version.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the hotfixes and compatible packages for a CVE.</p>
+     * <p>Queries the hotfixes and compatible packages for CVEs.</p>
      * 
      * @param request GetCveHotfixRequest
      * @return GetCveHotfixResponse
@@ -1837,10 +1840,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The diagnostic process is asynchronous. When you call this operation, the diagnosis may still be running. You can check the <code>data.status</code> field in the response to determine the status. When <code>data.status == Success</code>, the diagnosis is complete and you can read the diagnostic results from <code>data.result</code>.</p>
+     * <p>The diagnostic process is asynchronous. Therefore, when you call this operation, the diagnosis may still be running. You can check the data.status field in the response to determine the status. If data.status is Success, the diagnosis is successful, and you can read the diagnostic results from data.result.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves diagnostic results.</p>
+     * <p>Retrieves the diagnostic results.</p>
      * 
      * @param request GetDiagnosisResultRequest
      * @param headers map
@@ -1874,10 +1877,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The diagnostic process is asynchronous. When you call this operation, the diagnosis may still be running. You can check the <code>data.status</code> field in the response to determine the status. When <code>data.status == Success</code>, the diagnosis is complete and you can read the diagnostic results from <code>data.result</code>.</p>
+     * <p>The diagnostic process is asynchronous. Therefore, when you call this operation, the diagnosis may still be running. You can check the data.status field in the response to determine the status. If data.status is Success, the diagnosis is successful, and you can read the diagnostic results from data.result.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves diagnostic results.</p>
+     * <p>Retrieves the diagnostic results.</p>
      * 
      * @param request GetDiagnosisResultRequest
      * @return GetDiagnosisResultResponse
@@ -1890,10 +1893,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>After you install the component for the target ACK cluster:</p>
+     * <p>After the component is installed for the target ACK cluster:</p>
      * <ol>
-     * <li>When the cluster is managed for the first time, the component is installed on all ECS instances currently in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.</li>
-     * <li>The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.</li>
+     * <li>Upon initial management of the cluster, the component is installed on all ECS instances currently in the cluster. If the cluster contains more than 50 nodes, only 50 nodes are processed in the first batch.</li>
+     * <li>The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the console automatically installs the component on the instance without user intervention.</li>
      * </ol>
      * 
      * <b>summary</b> : 
@@ -1935,10 +1938,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>After you install the component for the target ACK cluster:</p>
+     * <p>After the component is installed for the target ACK cluster:</p>
      * <ol>
-     * <li>When the cluster is managed for the first time, the component is installed on all ECS instances currently in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.</li>
-     * <li>The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.</li>
+     * <li>Upon initial management of the cluster, the component is installed on all ECS instances currently in the cluster. If the cluster contains more than 50 nodes, only 50 nodes are processed in the first batch.</li>
+     * <li>The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the console automatically installs the component on the instance without user intervention.</li>
      * </ol>
      * 
      * <b>summary</b> : 
@@ -1955,14 +1958,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>After you install the component for the target ACK cluster:</p>
+     * <p>After the component is installed for the target ACK cluster:</p>
      * <ol>
-     * <li>When the cluster is managed for the first time, the component is installed on all ECS instances currently in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.</li>
-     * <li>The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on it without user intervention.</li>
+     * <li>When the cluster is initially managed, the component is installed on all existing ECS instances in the cluster. If the cluster contains more than 50 nodes, the component is installed on only 50 nodes in the first batch.</li>
+     * <li>The operating system console periodically checks the scaling status of the managed cluster. When new ECS instances are added to the cluster, the console automatically installs the component on them without user intervention.</li>
      * </ol>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the list of GPU cluster alerts.</p>
+     * <p>Retrieves a list of GPU cluster alerts.</p>
      * 
      * @param request GetGpuClusterListAlarmRecordRequest
      * @param headers map
@@ -2024,14 +2027,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>After you install the component for the target ACK cluster:</p>
+     * <p>After the component is installed for the target ACK cluster:</p>
      * <ol>
-     * <li>When the cluster is managed for the first time, the component is installed on all ECS instances currently in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.</li>
-     * <li>The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on it without user intervention.</li>
+     * <li>When the cluster is initially managed, the component is installed on all existing ECS instances in the cluster. If the cluster contains more than 50 nodes, the component is installed on only 50 nodes in the first batch.</li>
+     * <li>The operating system console periodically checks the scaling status of the managed cluster. When new ECS instances are added to the cluster, the console automatically installs the component on them without user intervention.</li>
      * </ol>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the list of GPU cluster alerts.</p>
+     * <p>Retrieves a list of GPU cluster alerts.</p>
      * 
      * @param request GetGpuClusterListAlarmRecordRequest
      * @return GetGpuClusterListAlarmRecordResponse
@@ -2046,7 +2049,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>After you install the component for the target ACK cluster:</p>
      * <ol>
-     * <li>When the cluster is initially managed, the component is installed on all ECS instances currently in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.</li>
+     * <li>When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.</li>
      * <li>The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.</li>
      * </ol>
      * 
@@ -2115,7 +2118,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>After you install the component for the target ACK cluster:</p>
      * <ol>
-     * <li>When the cluster is initially managed, the component is installed on all ECS instances currently in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.</li>
+     * <li>When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.</li>
      * <li>The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.</li>
      * </ol>
      * 
@@ -2133,7 +2136,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the health status distribution of nodes or pods over a specified time period.</p>
+     * <p>Retrieves the proportion of node and Pod health statuses over a specified period.</p>
      * 
      * @param request GetHealthPercentageRequest
      * @param headers map
@@ -2179,7 +2182,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the health status distribution of nodes or pods over a specified time period.</p>
+     * <p>Retrieves the proportion of node and Pod health statuses over a specified period.</p>
      * 
      * @param request GetHealthPercentageRequest
      * @return GetHealthPercentageResponse
@@ -2192,7 +2195,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the number of nodes or node Pods in a cluster.</p>
+     * <p>Retrieves the number of nodes or pods in a cluster.</p>
      * 
      * @param request GetHostCountRequest
      * @param headers map
@@ -2238,7 +2241,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the number of nodes or node Pods in a cluster.</p>
+     * <p>Retrieves the number of nodes or pods in a cluster.</p>
      * 
      * @param request GetHostCountRequest
      * @return GetHostCountResponse
@@ -2251,7 +2254,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the list of a specific field under an instance.</p>
+     * <p>Retrieves a list of fields for an instance.</p>
      * 
      * @param request GetHotSpotUniqListRequest
      * @param headers map
@@ -2305,7 +2308,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the list of a specific field under an instance.</p>
+     * <p>Retrieves a list of fields for an instance.</p>
      * 
      * @param request GetHotSpotUniqListRequest
      * @return GetHotSpotUniqListResponse
@@ -2371,7 +2374,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves hot spot analysis results.</p>
+     * <p>Retrieves hotspot analysis results.</p>
      * 
      * @param request GetHotspotAnalysisRequest
      * @param headers map
@@ -2425,7 +2428,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves hot spot analysis results.</p>
+     * <p>Retrieves hotspot analysis results.</p>
      * 
      * @param request GetHotspotAnalysisRequest
      * @return GetHotspotAnalysisResponse
@@ -2438,7 +2441,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the results of a hot spot comparison trace.</p>
+     * <p>Retrieves the hot spot comparison tracking results.</p>
      * 
      * @param request GetHotspotCompareRequest
      * @param headers map
@@ -2508,7 +2511,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the results of a hot spot comparison trace.</p>
+     * <p>Retrieves the hot spot comparison tracking results.</p>
      * 
      * @param request GetHotspotCompareRequest
      * @return GetHotspotCompareResponse
@@ -2521,7 +2524,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the list of hot spot instances.</p>
+     * <p>Retrieves a list of hot spot instances.</p>
      * 
      * @param request GetHotspotInstanceListRequest
      * @param headers map
@@ -2563,7 +2566,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the list of hot spot instances.</p>
+     * <p>Retrieves a list of hot spot instances.</p>
      * 
      * @param request GetHotspotInstanceListRequest
      * @return GetHotspotInstanceListResponse
@@ -2576,7 +2579,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the PID list of a specified instance.</p>
+     * <p>Retrieves the list of PIDs for an instance.</p>
      * 
      * @param request GetHotspotPidListRequest
      * @param headers map
@@ -2622,7 +2625,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the PID list of a specified instance.</p>
+     * <p>Retrieves the list of PIDs for an instance.</p>
      * 
      * @param request GetHotspotPidListRequest
      * @return GetHotspotPidListResponse
@@ -2702,7 +2705,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a SysOM inspection report.</p>
+     * <p>Retrieves the SysOM inspection report.</p>
      * 
      * @param request GetInspectionReportRequest
      * @param headers map
@@ -2736,7 +2739,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a SysOM inspection report.</p>
+     * <p>Retrieves the SysOM inspection report.</p>
      * 
      * @param request GetInspectionReportRequest
      * @return GetInspectionReportResponse
@@ -2800,14 +2803,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>After you install components for the target ACK cluster:</p>
+     * <p>After you install the component for the target ACK cluster:</p>
      * <ol>
-     * <li>When the cluster is managed for the first time, the system installs components on all Elastic Compute Service (ECS) instances in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.</li>
-     * <li>The Operating System console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the Operating System console automatically installs components without user intervention.</li>
+     * <li>When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, the component is installed on only 50 nodes in the first batch.</li>
+     * <li>The operating system console periodically checks the scaling status of the managed cluster. If a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.</li>
      * </ol>
      * 
      * <b>summary</b> : 
-     * <p>Queries the list of GPU clusters.</p>
+     * <p>Retrieves a list of GPU clusters.</p>
      * 
      * @param request GetListGpuClusterRequest
      * @param headers map
@@ -2845,14 +2848,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>After you install components for the target ACK cluster:</p>
+     * <p>After you install the component for the target ACK cluster:</p>
      * <ol>
-     * <li>When the cluster is managed for the first time, the system installs components on all Elastic Compute Service (ECS) instances in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.</li>
-     * <li>The Operating System console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the Operating System console automatically installs components without user intervention.</li>
+     * <li>When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, the component is installed on only 50 nodes in the first batch.</li>
+     * <li>The operating system console periodically checks the scaling status of the managed cluster. If a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.</li>
      * </ol>
      * 
      * <b>summary</b> : 
-     * <p>Queries the list of GPU clusters.</p>
+     * <p>Retrieves a list of GPU clusters.</p>
      * 
      * @param request GetListGpuClusterRequest
      * @return GetListGpuClusterResponse
@@ -2864,6 +2867,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>After you install the component for the target ACK cluster:</p>
+     * <ol>
+     * <li>When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, the component is installed on only 50 nodes in the first batch.</li>
+     * <li>The operating system console periodically checks the scaling status of the managed cluster. If a new ECS instance is added to the cluster, the console automatically installs the component on the instance without user intervention.</li>
+     * </ol>
+     * 
      * <b>summary</b> : 
      * <p>Retrieves a list of AI Infra analysis records.</p>
      * 
@@ -2914,6 +2924,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>After you install the component for the target ACK cluster:</p>
+     * <ol>
+     * <li>When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, the component is installed on only 50 nodes in the first batch.</li>
+     * <li>The operating system console periodically checks the scaling status of the managed cluster. If a new ECS instance is added to the cluster, the console automatically installs the component on the instance without user intervention.</li>
+     * </ol>
+     * 
      * <b>summary</b> : 
      * <p>Retrieves a list of AI Infra analysis records.</p>
      * 
@@ -2928,7 +2945,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the proportion of anomaly issues for nodes in a cluster or pods in a node within a specified time range.</p>
+     * <p>Queries the proportion of node or pod anomalies in a cluster within a specified time range.</p>
      * 
      * @param request GetProblemPercentageRequest
      * @param headers map
@@ -2974,7 +2991,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the proportion of anomaly issues for nodes in a cluster or pods in a node within a specified time range.</p>
+     * <p>Queries the proportion of node or pod anomalies in a cluster within a specified time range.</p>
      * 
      * @param request GetProblemPercentageRequest
      * @return GetProblemPercentageResponse
@@ -3101,10 +3118,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the service configuration status.</p>
+     * <p>This operation retrieves the service configuration status.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the configuration of a feature module.</p>
+     * <p>Retrieves the configuration of feature modules.</p>
      * 
      * @param tmpReq GetServiceFuncStatusRequest
      * @param headers map
@@ -3152,10 +3169,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the service configuration status.</p>
+     * <p>This operation retrieves the service configuration status.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the configuration of a feature module.</p>
+     * <p>Retrieves the configuration of feature modules.</p>
      * 
      * @param request GetServiceFuncStatusRequest
      * @return GetServiceFuncStatusResponse
@@ -3168,7 +3185,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the execution status and diagnostic result of a diagnostic task by task ID.</p>
+     * <p>Queries the execution status and diagnostic results of a task based on the task ID.</p>
      * 
      * @param request GetVmcoreDiagnosisTaskRequest
      * @param headers map
@@ -3202,7 +3219,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the execution status and diagnostic result of a diagnostic task by task ID.</p>
+     * <p>Queries the execution status and diagnostic results of a task based on the task ID.</p>
      * 
      * @param request GetVmcoreDiagnosisTaskRequest
      * @return GetVmcoreDiagnosisTaskResponse
@@ -3215,10 +3232,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Some SysOM API operations require role assumption based on the <code>AliyunServiceRoleForSysom</code> service-linked role. Before using SysOM features, invoke this operation to perform initialization and ensure that the service-linked role has been created.</p>
+     * <p>Some SysOM API operations require role assumption based on the <code>AliyunServiceRoleForSysom</code> service-linked role. Therefore, you must call this operation to perform initialization and ensure that the service-linked role is created before you use SysOM features.</p>
      * <ul>
-     * <li><code>check_only</code>: If this parameter is set to True, only a check is performed to determine whether the service-linked role exists. The service-linked role is not created. If this parameter is set to False or left empty, automatic creation of the service-linked role is performed if it does not exist.<blockquote>
-     * <p>Note: When you call this operation to initialize the role, you agree to the user agreement of the operating system console by default. For more information, see <a href="https://www.alibabacloud.com/help/en/alinux/product-overview/os-console-overview">Operating system console overview</a> and <a href="https://terms.aliyun.com/legal-agreement/terms/suit_bu1_ali_cloud/suit_bu1_ali_cloud202001091714_51956.html">Alibaba Cloud Service Trial Terms</a>.</p>
+     * <li><code>check_only</code>: If this parameter is set to true, the operation only checks whether the service-linked role exists and does not create it. If this parameter is set to false or left empty, the operation performs automatic creation of the service-linked role if it does not exist.<blockquote>
+     * <p>Note: When you initialize the role by calling the API operation, you are deemed to have agreed to the user agreement of the operating system console by default. For more information, refer to <a href="https://www.alibabacloud.com/help/en/alinux/product-overview/os-console-overview">Operating system console overview</a> and <a href="https://terms.aliyun.com/legal-agreement/terms/suit_bu1_ali_cloud/suit_bu1_ali_cloud202001091714_51956.html">Alibaba Cloud service trial terms</a>.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -3262,10 +3279,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Some SysOM API operations require role assumption based on the <code>AliyunServiceRoleForSysom</code> service-linked role. Before using SysOM features, invoke this operation to perform initialization and ensure that the service-linked role has been created.</p>
+     * <p>Some SysOM API operations require role assumption based on the <code>AliyunServiceRoleForSysom</code> service-linked role. Therefore, you must call this operation to perform initialization and ensure that the service-linked role is created before you use SysOM features.</p>
      * <ul>
-     * <li><code>check_only</code>: If this parameter is set to True, only a check is performed to determine whether the service-linked role exists. The service-linked role is not created. If this parameter is set to False or left empty, automatic creation of the service-linked role is performed if it does not exist.<blockquote>
-     * <p>Note: When you call this operation to initialize the role, you agree to the user agreement of the operating system console by default. For more information, see <a href="https://www.alibabacloud.com/help/en/alinux/product-overview/os-console-overview">Operating system console overview</a> and <a href="https://terms.aliyun.com/legal-agreement/terms/suit_bu1_ali_cloud/suit_bu1_ali_cloud202001091714_51956.html">Alibaba Cloud Service Trial Terms</a>.</p>
+     * <li><code>check_only</code>: If this parameter is set to true, the operation only checks whether the service-linked role exists and does not create it. If this parameter is set to false or left empty, the operation performs automatic creation of the service-linked role if it does not exist.<blockquote>
+     * <p>Note: When you initialize the role by calling the API operation, you are deemed to have agreed to the user agreement of the operating system console by default. For more information, refer to <a href="https://www.alibabacloud.com/help/en/alinux/product-overview/os-console-overview">Operating system console overview</a> and <a href="https://terms.aliyun.com/legal-agreement/terms/suit_bu1_ali_cloud/suit_bu1_ali_cloud202001091714_51956.html">Alibaba Cloud service trial terms</a>.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -3284,10 +3301,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Calling this operation to install an agent is asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the task execution status.</p>
+     * <p>Calling this API operation to install an agent is asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.</p>
      * 
      * <b>summary</b> : 
-     * <p>Installs an agent on a specified instance.</p>
+     * <p>Installs an agent on specified instances.</p>
      * 
      * @param request InstallAgentRequest
      * @param headers map
@@ -3333,10 +3350,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Calling this operation to install an agent is asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the task execution status.</p>
+     * <p>Calling this API operation to install an agent is asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.</p>
      * 
      * <b>summary</b> : 
-     * <p>Installs an agent on a specified instance.</p>
+     * <p>Installs an agent on specified instances.</p>
      * 
      * @param request InstallAgentRequest
      * @return InstallAgentResponse
@@ -3349,14 +3366,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>After you install a component on the target ACK cluster:</p>
+     * <p>After you install a component for a target ACK cluster:</p>
      * <ol>
-     * <li>First, when the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster contains more than 50 nodes, only 50 instances are included in the first batch.</li>
-     * <li>Then, the operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.</li>
+     * <li>When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, the component is installed on only 50 nodes in the first batch.</li>
+     * <li>The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.</li>
      * </ol>
      * 
      * <b>summary</b> : 
-     * <p>Installs a component on an ACK cluster.</p>
+     * <p>Installs a component for a cluster.</p>
      * 
      * @param request InstallAgentForClusterRequest
      * @param headers map
@@ -3406,14 +3423,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>After you install a component on the target ACK cluster:</p>
+     * <p>After you install a component for a target ACK cluster:</p>
      * <ol>
-     * <li>First, when the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster contains more than 50 nodes, only 50 instances are included in the first batch.</li>
-     * <li>Then, the operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.</li>
+     * <li>When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, the component is installed on only 50 nodes in the first batch.</li>
+     * <li>The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.</li>
      * </ol>
      * 
      * <b>summary</b> : 
-     * <p>Installs a component on an ACK cluster.</p>
+     * <p>Installs a component for a cluster.</p>
      * 
      * @param request InstallAgentForClusterRequest
      * @return InstallAgentForClusterResponse
@@ -3426,10 +3443,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Calling this operation to install an Agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetAgentTask operation to check the task execution status.</p>
+     * <p>Installs an agent asynchronously. After the operation is called, a task ID is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.</p>
      * 
      * <b>summary</b> : 
-     * <p>Installs an Agent on a specified instance.</p>
+     * <p>Installs an agent on a specified instance.</p>
      * 
      * @param request InstallAgentWithTypeRequest
      * @param headers map
@@ -3483,10 +3500,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Calling this operation to install an Agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetAgentTask operation to check the task execution status.</p>
+     * <p>Installs an agent asynchronously. After the operation is called, a task ID is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.</p>
      * 
      * <b>summary</b> : 
-     * <p>Installs an Agent on a specified instance.</p>
+     * <p>Installs an agent on a specified instance.</p>
      * 
      * @param request InstallAgentWithTypeRequest
      * @return InstallAgentWithTypeResponse
@@ -3499,10 +3516,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Calling this operation to install hotfixes is asynchronous. After the operation is called, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.</p>
+     * <p>The call to this API operation to install the agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.</p>
      * 
      * <b>summary</b> : 
-     * <p>Installs CVE hotfixes asynchronously on the specified instances.</p>
+     * <p>Installs CVE hotfixes asynchronously on specified instances.</p>
      * 
      * @param request InstallHotfixRequest
      * @param headers map
@@ -3540,10 +3557,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Calling this operation to install hotfixes is asynchronous. After the operation is called, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.</p>
+     * <p>The call to this API operation to install the agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.</p>
      * 
      * <b>summary</b> : 
-     * <p>Installs CVE hotfixes asynchronously on the specified instances.</p>
+     * <p>Installs CVE hotfixes asynchronously on specified instances.</p>
      * 
      * @param request InstallHotfixRequest
      * @return InstallHotfixResponse
@@ -3556,7 +3573,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Initiates an anomaly diagnosis.</p>
+     * <p>Initiates diagnostics for exception items.</p>
      * 
      * @param request InvokeAnomalyDiagnosisRequest
      * @param headers map
@@ -3590,7 +3607,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Initiates an anomaly diagnosis.</p>
+     * <p>Initiates diagnostics for exception items.</p>
      * 
      * @param request InvokeAnomalyDiagnosisRequest
      * @return InvokeAnomalyDiagnosisResponse
@@ -3603,16 +3620,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The following requirements must be met to diagnose a target ECS instance:</p>
+     * <p>The following requirements apply to diagnosing a target ECS instance:</p>
      * <ul>
-     * <li>The target ECS instance status must be Running.</li>
-     * <li>Cloud Assistant must be installed on the target ECS instance. If it is not installed, refer to <a href="https://www.alibabacloud.com/help/en/ecs/user-guide/install-the-cloud-assistant-agent">Install the Cloud Assistant Agent</a> for installation.</li>
-     * <li>You must invoke the AuthDiagnosis operation to authorize SysOM to diagnose the target ECS instance. If authorization is not granted, this operation directly fails.</li>
-     * <li>This operation depends on the SysOM service-linked role (AliyunServiceRoleForSysom) being created. This operation does not automatically create the service-linked role. If the service-linked role does not exist, first invoke AuthDiagnosis to associate the authorization. That operation creates the aforementioned service-linked role.</li>
+     * <li>The target ECS instance must be in the Running state.</li>
+     * <li>Cloud Assistant must be installed on the target ECS instance. If it is not installed, refer to <a href="https://www.alibabacloud.com/help/en/ecs/user-guide/install-the-cloud-assistant-agent">Install the Cloud Assistant Agent</a> to install it.</li>
+     * <li>You must call the AuthDiagnosis operation to authorize SysOM to diagnose the target ECS instance. If authorization is not granted, this operation directly fails.</li>
+     * <li>This operation depends on the SysOM service-linked role (AliyunServiceRoleForSysom) being created. This operation does not automatically create the service-linked role. If the role does not exist, you must first call AuthDiagnosis to grant authorization, which creates the service-linked role.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Initiates a diagnostic task.</p>
+     * <p>Initiates a diagnosis.</p>
      * 
      * @param request InvokeDiagnosisRequest
      * @param headers map
@@ -3654,16 +3671,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The following requirements must be met to diagnose a target ECS instance:</p>
+     * <p>The following requirements apply to diagnosing a target ECS instance:</p>
      * <ul>
-     * <li>The target ECS instance status must be Running.</li>
-     * <li>Cloud Assistant must be installed on the target ECS instance. If it is not installed, refer to <a href="https://www.alibabacloud.com/help/en/ecs/user-guide/install-the-cloud-assistant-agent">Install the Cloud Assistant Agent</a> for installation.</li>
-     * <li>You must invoke the AuthDiagnosis operation to authorize SysOM to diagnose the target ECS instance. If authorization is not granted, this operation directly fails.</li>
-     * <li>This operation depends on the SysOM service-linked role (AliyunServiceRoleForSysom) being created. This operation does not automatically create the service-linked role. If the service-linked role does not exist, first invoke AuthDiagnosis to associate the authorization. That operation creates the aforementioned service-linked role.</li>
+     * <li>The target ECS instance must be in the Running state.</li>
+     * <li>Cloud Assistant must be installed on the target ECS instance. If it is not installed, refer to <a href="https://www.alibabacloud.com/help/en/ecs/user-guide/install-the-cloud-assistant-agent">Install the Cloud Assistant Agent</a> to install it.</li>
+     * <li>You must call the AuthDiagnosis operation to authorize SysOM to diagnose the target ECS instance. If authorization is not granted, this operation directly fails.</li>
+     * <li>This operation depends on the SysOM service-linked role (AliyunServiceRoleForSysom) being created. This operation does not automatically create the service-linked role. If the role does not exist, you must first call AuthDiagnosis to grant authorization, which creates the service-linked role.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Initiates a diagnostic task.</p>
+     * <p>Initiates a diagnosis.</p>
      * 
      * @param request InvokeDiagnosisRequest
      * @return InvokeDiagnosisResponse
@@ -3676,7 +3693,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves anomaly event information for a cluster, node, or pod within a specified time range.</p>
+     * <p>Retrieves the anomaly event information of a cluster, node, or Pod within a specified time period.</p>
      * 
      * @param request ListAbnormalyEventsRequest
      * @param headers map
@@ -3750,7 +3767,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves anomaly event information for a cluster, node, or pod within a specified time range.</p>
+     * <p>Retrieves the anomaly event information of a cluster, node, or Pod within a specified time period.</p>
      * 
      * @param request ListAbnormalyEventsRequest
      * @return ListAbnormalyEventsResponse
@@ -3763,7 +3780,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the installation records of an Agent.</p>
+     * <p>Lists the installation records of agents.</p>
      * 
      * @param request ListAgentInstallRecordsRequest
      * @param headers map
@@ -3821,7 +3838,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the installation records of an Agent.</p>
+     * <p>Lists the installation records of agents.</p>
      * 
      * @param request ListAgentInstallRecordsRequest
      * @return ListAgentInstallRecordsResponse
@@ -3834,7 +3851,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of Agents.</p>
+     * <p>Retrieves a list of agents.</p>
      * 
      * @param request ListAgentsRequest
      * @param headers map
@@ -3880,7 +3897,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of Agents.</p>
+     * <p>Retrieves a list of agents.</p>
      * 
      * @param request ListAgentsRequest
      * @return ListAgentsResponse
@@ -3893,10 +3910,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation retrieves the list of regions where the current user has machines managed by SysOM. If a user has ECS instances in a region but they are not managed by SysOM, the region will not appear in the API response.</p>
+     * <p>This operation retrieves a list of regions where the current user has machines managed by SysOM. If a user has ECS instances in a region but they are not managed by SysOM, the region will not appear in the API response.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the list of diagnostic tasks.</p>
+     * <p>Queries a list of diagnostic tasks.</p>
      * 
      * @param request ListAifgJobsRequest
      * @param headers map
@@ -3950,10 +3967,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation retrieves the list of regions where the current user has machines managed by SysOM. If a user has ECS instances in a region but they are not managed by SysOM, the region will not appear in the API response.</p>
+     * <p>This operation retrieves a list of regions where the current user has machines managed by SysOM. If a user has ECS instances in a region but they are not managed by SysOM, the region will not appear in the API response.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the list of diagnostic tasks.</p>
+     * <p>Queries a list of diagnostic tasks.</p>
      * 
      * @param request ListAifgJobsRequest
      * @return ListAifgJobsResponse
@@ -3966,7 +3983,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of alert contacts.</p>
+     * <p>Retrieves the list of alert contacts.</p>
      * 
      * @param request ListAlertDestinationsRequest
      * @param headers map
@@ -4016,7 +4033,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of alert contacts.</p>
+     * <p>Retrieves the list of alert contacts.</p>
      * 
      * @param request ListAlertDestinationsRequest
      * @return ListAlertDestinationsResponse
@@ -4129,7 +4146,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of managed and unmanaged instances along with their details.</p>
+     * <p>Retrieves a list of managed and unmanaged instances along with their details.</p>
      * 
      * @param request ListAllInstancesRequest
      * @param headers map
@@ -4195,7 +4212,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of managed and unmanaged instances along with their details.</p>
+     * <p>Retrieves a list of managed and unmanaged instances along with their details.</p>
      * 
      * @param request ListAllInstancesRequest
      * @return ListAllInstancesResponse
@@ -4275,7 +4292,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves all managed clusters for the current user.</p>
+     * <p>Queries all managed clusters of the current user.</p>
      * 
      * @param request ListClustersRequest
      * @param headers map
@@ -4333,7 +4350,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves all managed clusters for the current user.</p>
+     * <p>Queries all managed clusters of the current user.</p>
      * 
      * @param request ListClustersRequest
      * @return ListClustersResponse
@@ -4342,6 +4359,166 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.listClustersWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Only sessions of the current user are supported.</li>
+     * <li>The history is returned in chronological order of events. A record may be a user message, text chunk, thought, or an event to invoke a tool, and does not necessarily correspond to a complete chat message.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Performs a paging query for the persisted historical messages and events in a specified session.</p>
+     * 
+     * @param request ListCopilotSessionMessagesRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListCopilotSessionMessagesResponse
+     */
+    public ListCopilotSessionMessagesResponse listCopilotSessionMessagesWithOptions(ListCopilotSessionMessagesRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.agentId)) {
+            query.put("agentId", request.agentId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.limit)) {
+            query.put("limit", request.limit);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("maxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("nextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.offset)) {
+            query.put("offset", request.offset);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sessionId)) {
+            query.put("sessionId", request.sessionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListCopilotSessionMessages"),
+            new TeaPair("version", "2023-12-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/copilot/session-messages"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListCopilotSessionMessagesResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Only sessions of the current user are supported.</li>
+     * <li>The history is returned in chronological order of events. A record may be a user message, text chunk, thought, or an event to invoke a tool, and does not necessarily correspond to a complete chat message.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Performs a paging query for the persisted historical messages and events in a specified session.</p>
+     * 
+     * @param request ListCopilotSessionMessagesRequest
+     * @return ListCopilotSessionMessagesResponse
+     */
+    public ListCopilotSessionMessagesResponse listCopilotSessionMessages(ListCopilotSessionMessagesRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listCopilotSessionMessagesWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Sessions are returned in descending order of update time. If the update time is the same, sessions are returned in descending order of session ID.</li>
+     * <li>If agentId is not specified, the system queries the aggregated sessions of the current user.</li>
+     * <li>Filters are applied before pagination. When you change the filters, clear nextToken and query the first page again.</li>
+     * <li>The status of a session indicates whether it is archived. To determine whether a session has an active execution, read activeTurn.</li>
+     * <li>Each trigger of a scheduled task creates an independent session. You can use scheduledTask.taskId to associate the session with the task, and use scheduledTask.runId to distinguish each trigger.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the sessions of the current user, and supports filtering by session source or scheduled task.</p>
+     * 
+     * @param request ListCopilotSessionsRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ListCopilotSessionsResponse
+     */
+    public ListCopilotSessionsResponse listCopilotSessionsWithOptions(ListCopilotSessionsRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.agentId)) {
+            query.put("agentId", request.agentId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.maxResults)) {
+            query.put("maxResults", request.maxResults);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.nextToken)) {
+            query.put("nextToken", request.nextToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.scheduledTaskId)) {
+            query.put("scheduledTaskId", request.scheduledTaskId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sessionType)) {
+            query.put("sessionType", request.sessionType);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ListCopilotSessions"),
+            new TeaPair("version", "2023-12-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/copilot/sessions"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ListCopilotSessionsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Sessions are returned in descending order of update time. If the update time is the same, sessions are returned in descending order of session ID.</li>
+     * <li>If agentId is not specified, the system queries the aggregated sessions of the current user.</li>
+     * <li>Filters are applied before pagination. When you change the filters, clear nextToken and query the first page again.</li>
+     * <li>The status of a session indicates whether it is archived. To determine whether a session has an active execution, read activeTurn.</li>
+     * <li>Each trigger of a scheduled task creates an independent session. You can use scheduledTask.taskId to associate the session with the task, and use scheduledTask.runId to distinguish each trigger.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries the sessions of the current user, and supports filtering by session source or scheduled task.</p>
+     * 
+     * @param request ListCopilotSessionsRequest
+     * @return ListCopilotSessionsResponse
+     */
+    public ListCopilotSessionsResponse listCopilotSessions(ListCopilotSessionsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.listCopilotSessionsWithOptions(request, headers, runtime);
     }
 
     /**
@@ -4409,7 +4586,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the health status list of cluster nodes or pods within a specified time range.</p>
+     * <p>Retrieves the health status list of cluster nodes and pods within a specified time period.</p>
      * 
      * @param request ListInstanceHealthRequest
      * @param headers map
@@ -4463,7 +4640,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the health status list of cluster nodes or pods within a specified time range.</p>
+     * <p>Retrieves the health status list of cluster nodes and pods within a specified time period.</p>
      * 
      * @param request ListInstanceHealthRequest
      * @return ListInstanceHealthResponse
@@ -4476,7 +4653,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves all values of a specific type of instance information.</p>
+     * <p>Retrieves all values of a specified instance information type.</p>
      * 
      * @param request ListInstanceInfoRequest
      * @param headers map
@@ -4534,7 +4711,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves all values of a specific type of instance information.</p>
+     * <p>Retrieves all values of a specified instance information type.</p>
      * 
      * @param request ListInstanceInfoRequest
      * @return ListInstanceInfoResponse
@@ -4547,7 +4724,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the list of machines managed by SysOM.</p>
+     * <p>This operation retrieves the list of machines managed by SysOM.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves the instance status.</p>
@@ -4600,7 +4777,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the list of machines managed by SysOM.</p>
+     * <p>This operation retrieves the list of machines managed by SysOM.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves the instance status.</p>
@@ -4616,10 +4793,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation retrieves the list of instances that are already managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</p>
+     * <p>The instance list retrieved by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the list of managed instances.</p>
+     * <p>Retrieves a list of instances.</p>
      * 
      * @param request ListInstancesRequest
      * @param headers map
@@ -4673,10 +4850,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation retrieves the list of instances that are already managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</p>
+     * <p>The instance list retrieved by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the list of managed instances.</p>
+     * <p>Retrieves a list of instances.</p>
      * 
      * @param request ListInstancesRequest
      * @return ListInstancesResponse
@@ -4689,10 +4866,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The instance list retrieved by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</p>
+     * <p>The instance list retrieved by this API operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves ECS information lists for instances, such as tag lists and public IP address lists.</p>
+     * <p>Retrieves a list of ECS information, such as tags and public IP addresses.</p>
      * 
      * @param request ListInstancesEcsInfoListRequest
      * @param headers map
@@ -4742,10 +4919,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The instance list retrieved by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</p>
+     * <p>The instance list retrieved by this API operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves ECS information lists for instances, such as tag lists and public IP address lists.</p>
+     * <p>Retrieves a list of ECS information, such as tags and public IP addresses.</p>
      * 
      * @param request ListInstancesEcsInfoListRequest
      * @return ListInstancesEcsInfoListResponse
@@ -4758,16 +4935,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The instance list returned by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</p>
+     * <p>The instance list retrieved by this API contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves information about managed and unmanaged instances, including ECS information.</p>
+     * <p>Retrieves information about managed and unmanaged instances, including ECS instance details.</p>
+     * 
+     * @deprecated OpenAPI ListInstancesWithEcsInfo is deprecated
      * 
      * @param tmpReq ListInstancesWithEcsInfoRequest
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
      * @return ListInstancesWithEcsInfoResponse
      */
+    @Deprecated
+    // Deprecated
     public ListInstancesWithEcsInfoResponse listInstancesWithEcsInfoWithOptions(ListInstancesWithEcsInfoRequest tmpReq, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(tmpReq);
         ListInstancesWithEcsInfoShrinkRequest request = new ListInstancesWithEcsInfoShrinkRequest();
@@ -4857,14 +5038,18 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The instance list returned by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</p>
+     * <p>The instance list retrieved by this API contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves information about managed and unmanaged instances, including ECS information.</p>
+     * <p>Retrieves information about managed and unmanaged instances, including ECS instance details.</p>
+     * 
+     * @deprecated OpenAPI ListInstancesWithEcsInfo is deprecated
      * 
      * @param request ListInstancesWithEcsInfoRequest
      * @return ListInstancesWithEcsInfoResponse
      */
+    @Deprecated
+    // Deprecated
     public ListInstancesWithEcsInfoResponse listInstancesWithEcsInfo(ListInstancesWithEcsInfoRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
@@ -4873,10 +5058,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The instance list retrieved by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</p>
+     * <p>The instance list retrieved by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the list of instances for plug-in installation, update, or uninstallation.</p>
+     * <p>Queries the list of instances for plugin installation, update, or uninstallation.</p>
      * 
      * @param request ListPluginsInstancesRequest
      * @param headers map
@@ -4934,10 +5119,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The instance list retrieved by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</p>
+     * <p>The instance list retrieved by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the list of instances for plug-in installation, update, or uninstallation.</p>
+     * <p>Queries the list of instances for plugin installation, update, or uninstallation.</p>
      * 
      * @param request ListPluginsInstancesRequest
      * @return ListPluginsInstancesResponse
@@ -4950,7 +5135,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the list of pods in a cluster or instance.</p>
+     * <p>Queries the pods in a cluster or an instance.</p>
      * 
      * @param request ListPodsOfInstanceRequest
      * @param headers map
@@ -4996,7 +5181,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the list of pods in a cluster or instance.</p>
+     * <p>Queries the pods in a cluster or an instance.</p>
      * 
      * @param request ListPodsOfInstanceRequest
      * @return ListPodsOfInstanceResponse
@@ -5009,7 +5194,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation retrieves the list of regions where the current user has instances managed by SysOM. If you have ECS instances in a region but they are not managed by SysOM, the region is not included in the response.</p>
+     * <p>This operation retrieves a list of regions where the current user has instances managed by SysOM. If the user has ECS instances in a region but they are not managed by SysOM, the region is not included in the response.</p>
      * 
      * <b>summary</b> : 
      * <p>Lists all regions with managed instances.</p>
@@ -5038,7 +5223,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation retrieves the list of regions where the current user has instances managed by SysOM. If you have ECS instances in a region but they are not managed by SysOM, the region is not included in the response.</p>
+     * <p>This operation retrieves a list of regions where the current user has instances managed by SysOM. If the user has ECS instances in a region but they are not managed by SysOM, the region is not included in the response.</p>
      * 
      * <b>summary</b> : 
      * <p>Lists all regions with managed instances.</p>
@@ -5052,7 +5237,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of historical down diagnosis tasks.</p>
+     * <p>Queries the list of historical downtime diagnostics.</p>
      * 
      * @param request ListVmcoreDiagnosisTaskRequest
      * @param headers map
@@ -5086,7 +5271,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of historical down diagnosis tasks.</p>
+     * <p>Queries the list of historical downtime diagnostics.</p>
      * 
      * @param request ListVmcoreDiagnosisTaskRequest
      * @return ListVmcoreDiagnosisTaskResponse
@@ -5099,7 +5284,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Calling this API operation to install the agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.</p>
+     * <p>Calling this API operation to install the agent is asynchronous. After the operation is called, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.</p>
      * 
      * <b>summary</b> : 
      * <p>Asynchronously queries the CVE hotfix status on the specified instances.</p>
@@ -5140,7 +5325,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Calling this API operation to install the agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.</p>
+     * <p>Calling this API operation to install the agent is asynchronous. After the operation is called, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.</p>
      * 
      * <b>summary</b> : 
      * <p>Asynchronously queries the CVE hotfix status on the specified instances.</p>
@@ -5255,10 +5440,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Currently, only comparative analysis of the same PID across different steps within the same AI Infra analysis record is supported.</p>
+     * <p>Currently supports comparative analysis of the same process ID across different steps within a single AI Infra analysis record.</p>
      * 
      * <b>summary</b> : 
-     * <p>Starts an AI Infra differential analysis.</p>
+     * <p>Initiates AI Infra differential analysis.</p>
      * 
      * @param request StartAIDiffAnalysisRequest
      * @param headers map
@@ -5296,10 +5481,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Currently, only comparative analysis of the same PID across different steps within the same AI Infra analysis record is supported.</p>
+     * <p>Currently supports comparative analysis of the same process ID across different steps within a single AI Infra analysis record.</p>
      * 
      * <b>summary</b> : 
-     * <p>Starts an AI Infra differential analysis.</p>
+     * <p>Initiates AI Infra differential analysis.</p>
      * 
      * @param request StartAIDiffAnalysisRequest
      * @return StartAIDiffAnalysisResponse
@@ -5377,10 +5562,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Calling this operation to uninstall an Agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetAgentTask operation to retrieve the execution status of the task.</p>
+     * <p>Calling this API operation to uninstall an agent is an asynchronous process. After the call, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.</p>
      * 
      * <b>summary</b> : 
-     * <p>Uninstalls a specified version of a component.</p>
+     * <p>Uninstalls a component of a specified version.</p>
      * 
      * @param request UninstallAgentRequest
      * @param headers map
@@ -5422,10 +5607,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Calling this operation to uninstall an Agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetAgentTask operation to retrieve the execution status of the task.</p>
+     * <p>Calling this API operation to uninstall an agent is an asynchronous process. After the call, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.</p>
      * 
      * <b>summary</b> : 
-     * <p>Uninstalls a specified version of a component.</p>
+     * <p>Uninstalls a component of a specified version.</p>
      * 
      * @param request UninstallAgentRequest
      * @return UninstallAgentResponse
@@ -5493,10 +5678,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Calling this operation to uninstall an Agent is asynchronous. After the call, a task_id is returned. Use this ID to call the GetAgentTask operation to retrieve the execution status of the task.</p>
+     * <p>Uninstalling an agent by calling this operation is asynchronous. A task ID is returned after the call. You can use this ID to call the GetAgentTask operation to query the execution status of the task.</p>
      * 
      * <b>summary</b> : 
-     * <p>Uninstalls a specified version of a component.</p>
+     * <p>Uninstalls the specified version of a component.</p>
      * 
      * @param request UninstallAgentWithTypeRequest
      * @param headers map
@@ -5542,10 +5727,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Calling this operation to uninstall an Agent is asynchronous. After the call, a task_id is returned. Use this ID to call the GetAgentTask operation to retrieve the execution status of the task.</p>
+     * <p>Uninstalling an agent by calling this operation is asynchronous. A task ID is returned after the call. You can use this ID to call the GetAgentTask operation to query the execution status of the task.</p>
      * 
      * <b>summary</b> : 
-     * <p>Uninstalls a specified version of a component.</p>
+     * <p>Uninstalls the specified version of a component.</p>
      * 
      * @param request UninstallAgentWithTypeRequest
      * @return UninstallAgentWithTypeResponse
@@ -5558,10 +5743,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Calling this API to install the agent is asynchronous. After you call this API, a task_id is returned. You can use this ID to call the GetHotfixTask API to obtain the execution status of the task.</p>
+     * <p>Calls to this API operation to install the agent are asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the task execution status.</p>
      * 
      * <b>summary</b> : 
-     * <p>Asynchronously uninstalls a CVE hotfix from a specified instance.</p>
+     * <p>Asynchronously uninstalls CVE hotfixes from specified instances.</p>
      * 
      * @param request UninstallHotfixRequest
      * @param headers map
@@ -5599,10 +5784,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Calling this API to install the agent is asynchronous. After you call this API, a task_id is returned. You can use this ID to call the GetHotfixTask API to obtain the execution status of the task.</p>
+     * <p>Calls to this API operation to install the agent are asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the task execution status.</p>
      * 
      * <b>summary</b> : 
-     * <p>Asynchronously uninstalls a CVE hotfix from a specified instance.</p>
+     * <p>Asynchronously uninstalls CVE hotfixes from specified instances.</p>
      * 
      * @param request UninstallHotfixRequest
      * @return UninstallHotfixResponse
@@ -5615,10 +5800,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>After the configuration is updated, the new configuration is delivered to all resources to which the configuration is applied.</p>
+     * <p>After the configuration is updated, the new configuration is delivered to all resources that use this configuration.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates the configuration of a component.</p>
+     * <p>Updates the component configuration.</p>
      * 
      * @param request UpdateAgentConfigRequest
      * @param headers map
@@ -5660,10 +5845,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>After the configuration is updated, the new configuration is delivered to all resources to which the configuration is applied.</p>
+     * <p>After the configuration is updated, the new configuration is delivered to all resources that use this configuration.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates the configuration of a component.</p>
+     * <p>Updates the component configuration.</p>
      * 
      * @param request UpdateAgentConfigRequest
      * @return UpdateAgentConfigResponse
@@ -5761,7 +5946,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the status of a push alert policy.</p>
+     * <p>Updates the status of an alert push policy.</p>
      * 
      * @param request UpdateAlertEnabledRequest
      * @param headers map
@@ -5799,7 +5984,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the status of a push alert policy.</p>
+     * <p>Updates the status of an alert push policy.</p>
      * 
      * @param request UpdateAlertEnabledRequest
      * @return UpdateAlertEnabledResponse
@@ -5812,7 +5997,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the alert push policy.</p>
+     * <p>Updates a push alert policy.</p>
      * 
      * @param request UpdateAlertStrategyRequest
      * @param headers map
@@ -5862,7 +6047,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the alert push policy.</p>
+     * <p>Updates a push alert policy.</p>
      * 
      * @param request UpdateAlertStrategyRequest
      * @return UpdateAlertStrategyResponse
@@ -5929,8 +6114,75 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Only sessions of the current user can be modified.</li>
+     * <li>You must provide a non-null value for at least one of the name and status parameters. Fields that are not provided remain unchanged.</li>
+     * <li>You can modify the title when an active execution is in progress, but you cannot modify the session status.</li>
+     * <li>Archiving retains the history. After a session is restored, you can continue to send messages.</li>
+     * </ul>
+     * 
      * <b>summary</b> : 
-     * <p>Updates the attention level of an anomaly item. Adjusting the attention level affects the sensitivity of the anomaly detection algorithm.</p>
+     * <p>Updates the title or archive status of a specified session.</p>
+     * 
+     * @param request UpdateCopilotSessionRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateCopilotSessionResponse
+     */
+    public UpdateCopilotSessionResponse updateCopilotSessionWithOptions(String sessionId, UpdateCopilotSessionRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.name)) {
+            body.put("name", request.name);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.status)) {
+            body.put("status", request.status);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateCopilotSession"),
+            new TeaPair("version", "2023-12-30"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/api/v1/copilot/sessions/" + com.aliyun.openapiutil.Client.getEncodeParam(sessionId) + ""),
+            new TeaPair("method", "PATCH"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateCopilotSessionResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Only sessions of the current user can be modified.</li>
+     * <li>You must provide a non-null value for at least one of the name and status parameters. Fields that are not provided remain unchanged.</li>
+     * <li>You can modify the title when an active execution is in progress, but you cannot modify the session status.</li>
+     * <li>Archiving retains the history. After a session is restored, you can continue to send messages.</li>
+     * </ul>
+     * 
+     * <b>summary</b> : 
+     * <p>Updates the title or archive status of a specified session.</p>
+     * 
+     * @param request UpdateCopilotSessionRequest
+     * @return UpdateCopilotSessionResponse
+     */
+    public UpdateCopilotSessionResponse updateCopilotSession(String sessionId, UpdateCopilotSessionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.updateCopilotSessionWithOptions(sessionId, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Updates the attention level of an anomaly item to adjust the sensitivity of the anomaly detection algorithm.</p>
      * 
      * @param request UpdateEventsAttentionRequest
      * @param headers map
@@ -5972,7 +6224,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the attention level of an anomaly item. Adjusting the attention level affects the sensitivity of the anomaly detection algorithm.</p>
+     * <p>Updates the attention level of an anomaly item to adjust the sensitivity of the anomaly detection algorithm.</p>
      * 
      * @param request UpdateEventsAttentionRequest
      * @return UpdateEventsAttentionResponse
@@ -5986,8 +6238,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Populate parameters according to the general LLM service input parameters, convert them to a string, and assign the string to llmParamString.</li>
-     * <li>Convert the returned data from a string to a dict before use. Refer to the general LLM service response format.</li>
+     * <li>Populate the parameters according to the input parameters of the general LLM service, convert them to a string, and assign the string to llmParamString.</li>
+     * <li>Convert the returned string data to a dictionary before use. Refer to the return format of the general LLM service.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -6040,8 +6292,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Populate parameters according to the general LLM service input parameters, convert them to a string, and assign the string to llmParamString.</li>
-     * <li>Convert the returned data from a string to a dict before use. Refer to the general LLM service response format.</li>
+     * <li>Populate the parameters according to the input parameters of the general LLM service, convert them to a string, and assign the string to llmParamString.</li>
+     * <li>Convert the returned string data to a dictionary before use. Refer to the return format of the general LLM service.</li>
      * </ul>
      * 
      * <b>summary</b> : 
@@ -6058,7 +6310,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the component configurations of an instance.</p>
+     * <p>Updates the component configuration of an instance.</p>
      * 
      * @param request UpdateInstanceAgentConfigRequest
      * @param headers map
@@ -6100,7 +6352,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the component configurations of an instance.</p>
+     * <p>Updates the component configuration of an instance.</p>
      * 
      * @param request UpdateInstanceAgentConfigRequest
      * @return UpdateInstanceAgentConfigResponse
@@ -6113,10 +6365,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Calling this operation to update an Agent is asynchronous. After the call, a task_id is returned. Use this ID to call the GetAgentTask operation to retrieve the execution status of the task.</p>
+     * <p>Calls to this API operation to update an agent are asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the task execution status.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates an installed component to a specified version.</p>
+     * <p>Updates the version of an installed component to a specified version.</p>
      * 
      * @param request UpgradeAgentRequest
      * @param headers map
@@ -6158,10 +6410,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Calling this operation to update an Agent is asynchronous. After the call, a task_id is returned. Use this ID to call the GetAgentTask operation to retrieve the execution status of the task.</p>
+     * <p>Calls to this API operation to update an agent are asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the task execution status.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates an installed component to a specified version.</p>
+     * <p>Updates the version of an installed component to a specified version.</p>
      * 
      * @param request UpgradeAgentRequest
      * @return UpgradeAgentResponse
@@ -6229,10 +6481,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Calling this operation to update an Agent is asynchronous. After the call, a task_id is returned. Use this ID to call the GetAgentTask operation to retrieve the execution status of the task.</p>
+     * <p>This API operation updates an agent asynchronously. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates the version of an installed component to a specified version.</p>
+     * <p>Updates the version of an installed component to the specified version.</p>
      * 
      * @param request UpgradeAgentWithTypeRequest
      * @param headers map
@@ -6278,10 +6530,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Calling this operation to update an Agent is asynchronous. After the call, a task_id is returned. Use this ID to call the GetAgentTask operation to retrieve the execution status of the task.</p>
+     * <p>This API operation updates an agent asynchronously. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates the version of an installed component to a specified version.</p>
+     * <p>Updates the version of an installed component to the specified version.</p>
      * 
      * @param request UpgradeAgentWithTypeRequest
      * @return UpgradeAgentWithTypeResponse

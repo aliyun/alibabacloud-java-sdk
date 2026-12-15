@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetGpuClusterTopologyResponseBody extends TeaModel {
     /**
-     * <p>The response code. Valid values: Success, Sysom.ServerError, and Sysom.InvalidParameter.</p>
+     * <p>The status code. Valid values: Success, Sysom.ServerError, and Sysom.InvalidParameter.</p>
      * 
      * <strong>example:</strong>
      * <p>Fail/Success</p>
@@ -107,7 +107,7 @@ public class GetGpuClusterTopologyResponseBody extends TeaModel {
          *           &quot;style&quot;: {
          *             &quot;lineWidth&quot;: &quot;0.01&quot;,
          *             &quot;opacity&quot;: &quot;1&quot;,
-         *             &quot;selectedStyle&quot;: &quot;\&quot;{\\\&quot;opacity\\\&quot;: 1, \\\&quot;lineWidth\\\&quot;: 1}\&quot;&quot;,
+         *             &quot;selectedStyle&quot;: &quot;&quot;{\&quot;opacity\&quot;: 1, \&quot;lineWidth\&quot;: 1}&quot;&quot;,
          *             &quot;stroke&quot;: &quot;#e94242\n&quot;
          *           }
          *         }
@@ -117,7 +117,7 @@ public class GetGpuClusterTopologyResponseBody extends TeaModel {
         public Object edges;
 
         /**
-         * <p>The node data in the topology structure.</p>
+         * <p>The node data in the topology data.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;nodes&quot;: [

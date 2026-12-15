@@ -32,7 +32,7 @@ public class ListInstanceInfoRequest extends TeaModel {
     public String managedType;
 
     /**
-     * <p>The number of entries per page.</p>
+     * <p>The maximum number of results per page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

@@ -20,7 +20,7 @@ public class GetListRecordResponseBody extends TeaModel {
     public java.util.List<GetListRecordResponseBodyData> data;
 
     /**
-     * <p>The status code description.</p>
+     * <p>The description of the status code.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -111,7 +111,7 @@ public class GetListRecordResponseBody extends TeaModel {
         public String analysisTime;
 
         /**
-         * <p>The parameters for the AI job analysis.</p>
+         * <p>The analysis parameters for the AI job.</p>
          * 
          * <strong>example:</strong>
          * <p>timeout=2000 ms</p>
@@ -123,7 +123,7 @@ public class GetListRecordResponseBody extends TeaModel {
          * <p>The analysis failure log.</p>
          * 
          * <strong>example:</strong>
-         * <p>Analysis failed for instance i-wz9dej066kii4goqpnze. Cause: Not get GPU trace data for \&quot;e59ce870-dbd4-4c44-a814-174ac6ab5bcf\&quot; \&quot;[\&quot;118534\&quot;]\&quot;!</p>
+         * <p>Analysis failed for instance i-wz9dej066kii4goqpnze. Cause: Not get GPU trace data for &quot;e59ce870-dbd4-4c44-a814-174ac6ab5bcf&quot; &quot;[&quot;118534&quot;]&quot;!</p>
          */
         @NameInMap("failedLog")
         public String failedLog;

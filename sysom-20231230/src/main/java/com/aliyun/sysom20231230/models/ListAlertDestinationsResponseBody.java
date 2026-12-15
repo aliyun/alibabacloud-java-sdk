@@ -7,8 +7,8 @@ public class ListAlertDestinationsResponseBody extends TeaModel {
     /**
      * <p>The status code.</p>
      * <ul>
-     * <li><code>code == Success</code> indicates that the authorization was successful.</li>
-     * <li>Other status codes indicate that the authorization failed. Check the <code>message</code> field for the detailed fault information.</li>
+     * <li>If code is Success, the authorization succeeds.</li>
+     * <li>Other status codes indicate that the authorization failed. If the authorization failed, check the message field for the detailed fault message.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -27,7 +27,7 @@ public class ListAlertDestinationsResponseBody extends TeaModel {
     public Object data;
 
     /**
-     * <p>The maximum number of records to retrieve in a single request.</p>
+     * <p>The maximum number of records to return in a single request.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -38,8 +38,8 @@ public class ListAlertDestinationsResponseBody extends TeaModel {
     /**
      * <p>The error message.</p>
      * <ul>
-     * <li>If <code>code == Success</code>, this field is empty.</li>
-     * <li>Otherwise, this field contains the request error information.</li>
+     * <li>If code is Success, this field is empty.</li>
+     * <li>Otherwise, this field contains the error information of the request.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -67,7 +67,7 @@ public class ListAlertDestinationsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The maximum number of records returned by MaxResults for this request.</p>
+     * <p>The maximum number of records returned in the current request.</p>
      * 
      * <strong>example:</strong>
      * <p>623</p>

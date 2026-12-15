@@ -7,8 +7,8 @@ public class GetRangeScoreResponseBody extends TeaModel {
     /**
      * <p>The status code.</p>
      * <ul>
-     * <li><code>code == Success</code> indicates that the authorization is successful.</li>
-     * <li>Other status codes indicate that the authorization failed. Check the <code>message</code> field for the detailed fault information.</li>
+     * <li>If <code>code == Success</code>, the authorization is successful.</li>
+     * <li>Other status codes indicate that the authorization failed. If the authorization failed, check the <code>message</code> field for the detailed fault message.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -27,7 +27,7 @@ public class GetRangeScoreResponseBody extends TeaModel {
      * <p>The error message.</p>
      * <ul>
      * <li>If <code>code == Success</code>, this field is empty.</li>
-     * <li>Otherwise, this field contains the error message of the request.</li>
+     * <li>Otherwise, this field contains the request error message.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -46,7 +46,7 @@ public class GetRangeScoreResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total data volume.</p>
+     * <p>The total number of data entries.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -101,7 +101,7 @@ public class GetRangeScoreResponseBody extends TeaModel {
 
     public static class GetRangeScoreResponseBodyData extends TeaModel {
         /**
-         * <p>The point in time.</p>
+         * <p>The timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1725797727754</p>

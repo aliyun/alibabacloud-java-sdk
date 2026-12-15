@@ -14,13 +14,13 @@ public class ListInstanceInfoResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The returned data.</p>
+     * <p>The returned results.</p>
      */
     @NameInMap("data")
     public java.util.List<ListInstanceInfoResponseBodyData> data;
 
     /**
-     * <p>The maximum number of records returned in a single request.</p>
+     * <p>The maximum number of records returned per request.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -32,7 +32,7 @@ public class ListInstanceInfoResponseBody extends TeaModel {
      * <p>The error message.</p>
      * <ul>
      * <li>If <code>code == Success</code>, this field is empty.</li>
-     * <li>Otherwise, this field contains the error message of the request.</li>
+     * <li>Otherwise, this field contains the request error message.</li>
      * </ul>
      * 
      * <strong>example:</strong>

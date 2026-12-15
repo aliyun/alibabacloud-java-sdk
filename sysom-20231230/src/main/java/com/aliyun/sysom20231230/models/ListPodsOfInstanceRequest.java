@@ -14,7 +14,7 @@ public class ListPodsOfInstanceRequest extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The current page number (starting from 1).</p>
+     * <p>The current page number, starting from 1.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

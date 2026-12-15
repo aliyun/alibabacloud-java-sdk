@@ -5,16 +5,27 @@ import com.aliyun.tea.*;
 
 public class CreateCopilotSessionResponseBody extends TeaModel {
     /**
+     * <p>The error code.</p>
+     * 
      * <strong>example:</strong>
      * <p>Success</p>
      */
     @NameInMap("code")
     public String code;
 
+    /**
+     * <p>The returned data.</p>
+     */
     @NameInMap("data")
     public CreateCopilotSessionResponseBodyData data;
 
     /**
+     * <p>The error message.</p>
+     * <ul>
+     * <li>If <code>code == Success</code>, this field is empty.</li>
+     * <li>Otherwise, this field contains the request error message.</li>
+     * </ul>
+     * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
      */
@@ -22,6 +33,8 @@ public class CreateCopilotSessionResponseBody extends TeaModel {
     public String message;
 
     /**
+     * <p>The request ID, which can be used for end-to-end diagnostics.</p>
+     * 
      * <strong>example:</strong>
      * <p>5BC79EF5-798B-5499-9683-4E14EBBBF712</p>
      */
@@ -67,6 +80,8 @@ public class CreateCopilotSessionResponseBody extends TeaModel {
 
     public static class CreateCopilotSessionResponseBodyDataActiveTurn extends TeaModel {
         /**
+         * <p>The time when the execution was created. The time is in ISO 8601 format and includes the time zone offset.</p>
+         * 
          * <strong>example:</strong>
          * <p>2026-10-29T10:01:00+08:00</p>
          */
@@ -74,6 +89,8 @@ public class CreateCopilotSessionResponseBody extends TeaModel {
         public String createdAt;
 
         /**
+         * <p>The time when the execution finished. The time is in ISO 8601 format and includes the time zone offset. If the execution has not finished, the value is null.</p>
+         * 
          * <strong>example:</strong>
          * <p>2026-10-29T10:02:00+08:00</p>
          */
@@ -81,6 +98,8 @@ public class CreateCopilotSessionResponseBody extends TeaModel {
         public String finishedAt;
 
         /**
+         * <p>The cumulative number of input tokens consumed during this execution.</p>
+         * 
          * <strong>example:</strong>
          * <p>1200</p>
          */
@@ -88,6 +107,8 @@ public class CreateCopilotSessionResponseBody extends TeaModel {
         public Long inputTokens;
 
         /**
+         * <p>The cumulative number of output tokens generated during this execution.</p>
+         * 
          * <strong>example:</strong>
          * <p>80</p>
          */
@@ -95,6 +116,8 @@ public class CreateCopilotSessionResponseBody extends TeaModel {
         public Long outputTokens;
 
         /**
+         * <p>The ID of the form that is waiting for user input. Use this value when submitting user input. If no form is pending submission, the value is null.</p>
+         * 
          * <strong>example:</strong>
          * <p>form-001</p>
          */
@@ -102,6 +125,8 @@ public class CreateCopilotSessionResponseBody extends TeaModel {
         public String pendingInputId;
 
         /**
+         * <p>The execution status.</p>
+         * 
          * <strong>example:</strong>
          * <p>running</p>
          */
@@ -109,6 +134,8 @@ public class CreateCopilotSessionResponseBody extends TeaModel {
         public String status;
 
         /**
+         * <p>The execution ID. Use this value to submit user input, reconnect to the event stream, or stop the execution.</p>
+         * 
          * <strong>example:</strong>
          * <p>d71fc5ceac2949f39a264c8a585f3148</p>
          */
@@ -116,6 +143,8 @@ public class CreateCopilotSessionResponseBody extends TeaModel {
         public String turnId;
 
         /**
+         * <p>The time when the execution was updated. The time is in ISO 8601 format and includes the time zone offset.</p>
+         * 
          * <strong>example:</strong>
          * <p>2026-10-29T10:01:30+08:00</p>
          */
@@ -195,6 +224,8 @@ public class CreateCopilotSessionResponseBody extends TeaModel {
 
     public static class CreateCopilotSessionResponseBodyDataLastTurn extends TeaModel {
         /**
+         * <p>The time when the execution was created. The time is in ISO 8601 format and includes the time zone offset.</p>
+         * 
          * <strong>example:</strong>
          * <p>2026-10-29T10:01:00+08:00</p>
          */
@@ -202,6 +233,8 @@ public class CreateCopilotSessionResponseBody extends TeaModel {
         public String createdAt;
 
         /**
+         * <p>The time when the execution finished. The time is in ISO 8601 format and includes the time zone offset. If the execution has not finished, the value is null.</p>
+         * 
          * <strong>example:</strong>
          * <p>2026-10-29T10:01:00+08:00</p>
          */
@@ -209,6 +242,8 @@ public class CreateCopilotSessionResponseBody extends TeaModel {
         public String finishedAt;
 
         /**
+         * <p>The cumulative number of input tokens consumed during this execution.</p>
+         * 
          * <strong>example:</strong>
          * <p>1200</p>
          */
@@ -216,6 +251,8 @@ public class CreateCopilotSessionResponseBody extends TeaModel {
         public Long inputTokens;
 
         /**
+         * <p>The cumulative number of output tokens generated during this execution.</p>
+         * 
          * <strong>example:</strong>
          * <p>80</p>
          */
@@ -223,6 +260,8 @@ public class CreateCopilotSessionResponseBody extends TeaModel {
         public Long outputTokens;
 
         /**
+         * <p>The ID of the form that is waiting for user input.</p>
+         * 
          * <strong>example:</strong>
          * <p>form-001</p>
          */
@@ -230,6 +269,8 @@ public class CreateCopilotSessionResponseBody extends TeaModel {
         public String pendingInputId;
 
         /**
+         * <p>The execution status.</p>
+         * 
          * <strong>example:</strong>
          * <p>completed</p>
          */
@@ -237,6 +278,8 @@ public class CreateCopilotSessionResponseBody extends TeaModel {
         public String status;
 
         /**
+         * <p>The execution ID.</p>
+         * 
          * <strong>example:</strong>
          * <p>d71fc5ceac2949f39a264c8a585f3148</p>
          */
@@ -244,6 +287,8 @@ public class CreateCopilotSessionResponseBody extends TeaModel {
         public String turnId;
 
         /**
+         * <p>The time when the execution was updated. The time is in ISO 8601 format and includes the time zone offset.</p>
+         * 
          * <strong>example:</strong>
          * <p>2026-10-29T10:01:00+08:00</p>
          */
@@ -323,7 +368,7 @@ public class CreateCopilotSessionResponseBody extends TeaModel {
 
     public static class CreateCopilotSessionResponseBodyDataScheduledTask extends TeaModel {
         /**
-         * <p>本次定时执行的 Run ID</p>
+         * <p>The ID of this scheduled execution, which is used to distinguish different trigger records of the same scheduled task.</p>
          * 
          * <strong>example:</strong>
          * <p>run-example-001</p>
@@ -332,7 +377,7 @@ public class CreateCopilotSessionResponseBody extends TeaModel {
         public String runId;
 
         /**
-         * <p>计划触发时间，ISO 8601 含时区偏移</p>
+         * <p>The scheduled trigger time. The time is in ISO 8601 format and includes the time zone offset.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-10-29T09:00:00+08:00</p>
@@ -341,7 +386,7 @@ public class CreateCopilotSessionResponseBody extends TeaModel {
         public String scheduledAt;
 
         /**
-         * <p>Copilot 开始处理时间，ISO 8601 含时区偏移</p>
+         * <p>The time when Copilot started processing this schedule. The time is in ISO 8601 format and includes the time zone offset.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-10-29T09:00:00+08:00</p>
@@ -350,7 +395,7 @@ public class CreateCopilotSessionResponseBody extends TeaModel {
         public String startedAt;
 
         /**
-         * <p>任务 ID；任务删除后仍保留</p>
+         * <p>The ID of the associated scheduled task.</p>
          * 
          * <strong>example:</strong>
          * <p>42</p>
@@ -359,16 +404,16 @@ public class CreateCopilotSessionResponseBody extends TeaModel {
         public Long taskId;
 
         /**
-         * <p>触发时的任务名称快照</p>
+         * <p>The task name when the scheduled task was triggered. Subsequent changes to the task name do not affect this value.</p>
          * 
          * <strong>example:</strong>
-         * <p>每日巡检</p>
+         * <p>Daily inspection</p>
          */
         @NameInMap("taskName")
         public String taskName;
 
         /**
-         * <p>任务的 cron 时区</p>
+         * <p>The scheduling time zone of the scheduled task.</p>
          * 
          * <strong>example:</strong>
          * <p>Asia/Shanghai</p>
@@ -432,10 +477,15 @@ public class CreateCopilotSessionResponseBody extends TeaModel {
     }
 
     public static class CreateCopilotSessionResponseBodyData extends TeaModel {
+        /**
+         * <p>The information about the current active execution.</p>
+         */
         @NameInMap("activeTurn")
         public CreateCopilotSessionResponseBodyDataActiveTurn activeTurn;
 
         /**
+         * <p>The creation time.</p>
+         * 
          * <strong>example:</strong>
          * <p>2026-10-29T10:00:00+08:00</p>
          */
@@ -443,7 +493,7 @@ public class CreateCopilotSessionResponseBody extends TeaModel {
         public String createdAt;
 
         /**
-         * <p>十进制事件序号字符串，范围 0..9223372036854775807；避免 JavaScript 精度丢失</p>
+         * <p>The cursor of the latest persisted event in the session. For a newly created session that has no events, the value is &quot;0&quot;. This field is a decimal string.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -451,23 +501,30 @@ public class CreateCopilotSessionResponseBody extends TeaModel {
         @NameInMap("cursor")
         public String cursor;
 
+        /**
+         * <p>The information about the latest execution.</p>
+         */
         @NameInMap("lastTurn")
         public CreateCopilotSessionResponseBodyDataLastTurn lastTurn;
 
         /**
+         * <p>The session name. If not specified, the value is New Session.</p>
+         * 
          * <strong>example:</strong>
-         * <p>排查 CPU 负载</p>
+         * <p>Troubleshoot CPU load</p>
          */
         @NameInMap("name")
         public String name;
 
         /**
-         * <p>定时任务触发快照；非定时会话为空</p>
+         * <p>The information about the associated scheduled task.</p>
          */
         @NameInMap("scheduledTask")
         public CreateCopilotSessionResponseBodyDataScheduledTask scheduledTask;
 
         /**
+         * <p>The session ID. Use this value to send messages, query, update, or delete the session later.</p>
+         * 
          * <strong>example:</strong>
          * <p>c356bc310e4345c3a602a2912322ad21</p>
          */
@@ -475,7 +532,7 @@ public class CreateCopilotSessionResponseBody extends TeaModel {
         public String sessionId;
 
         /**
-         * <p>会话初始来源：chat、scheduled_task、alert；后续追问不改变来源</p>
+         * <p>The session source. Valid values: openapi for active calls, cron for scheduled tasks, im_dingtalk for DingTalk, im_feishu for Lark, and alert for alerts. The session created by this operation is openapi.</p>
          * 
          * <strong>example:</strong>
          * <p>openapi</p>
@@ -484,6 +541,8 @@ public class CreateCopilotSessionResponseBody extends TeaModel {
         public String sessionType;
 
         /**
+         * <p>The session status. The session created by this operation is active, which indicates that the session is available. It does not indicate that the agent is executing a task.</p>
+         * 
          * <strong>example:</strong>
          * <p>active</p>
          */
@@ -491,6 +550,8 @@ public class CreateCopilotSessionResponseBody extends TeaModel {
         public String status;
 
         /**
+         * <p>The update time.</p>
+         * 
          * <strong>example:</strong>
          * <p>2026-10-29T10:00:00+08:00</p>
          */

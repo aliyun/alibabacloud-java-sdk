@@ -14,10 +14,10 @@ public class GetAIQueryResultResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The response data. The data volume can be large.</p>
+     * <p>The returned results. The data volume is large.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;task_id\&quot;: \&quot;y4ba8uRV\&quot;}</p>
+     * <p>{&quot;task_id&quot;: &quot;y4ba8uRV&quot;}</p>
      */
     @NameInMap("data")
     public String data;
@@ -27,7 +27,7 @@ public class GetAIQueryResultResponseBody extends TeaModel {
      * 
      * <strong>example:</strong>
      * <p>Analysis ID: 56dae746-ef55-4f77-8373-cb3594c41457
-     * Analysis failed for instance i-bp164ns76pzirbwv0snt. Cause: Not get GPU trace data for \&quot;56dae746-ef55-4f77-8373-cb3594c41457\&quot; \&quot;[\&quot;93811\&quot;]\&quot;!</p>
+     * Analysis failed for instance i-bp164ns76pzirbwv0snt. Cause: Not get GPU trace data for &quot;56dae746-ef55-4f77-8373-cb3594c41457&quot; &quot;[&quot;93811&quot;]&quot;!</p>
      */
     @NameInMap("message")
     public String message;

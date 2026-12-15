@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetListRecordRequest extends TeaModel {
     /**
-     * <p>The ID of the specified analysis record.</p>
+     * <p>The ID of the analysis record.</p>
      * 
      * <strong>example:</strong>
      * <p>xxxxxxxxx-f37b-478d-87f6-2259ed8766bf</p>
@@ -22,6 +22,12 @@ public class GetListRecordRequest extends TeaModel {
     @NameInMap("current")
     public Long current;
 
+    /**
+     * <p><strong>[Deprecated]</strong> This parameter is deprecated.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>123</p>
+     */
     @NameInMap("customId")
     public Long customId;
 

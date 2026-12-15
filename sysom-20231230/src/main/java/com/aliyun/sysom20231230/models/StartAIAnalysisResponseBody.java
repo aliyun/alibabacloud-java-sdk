@@ -14,7 +14,7 @@ public class StartAIAnalysisResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The response data.</p>
+     * <p>The returned data.</p>
      */
     @NameInMap("data")
     public StartAIAnalysisResponseBodyData data;

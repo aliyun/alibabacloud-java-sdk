@@ -15,7 +15,7 @@ public class GetServiceFuncStatusRequest extends TeaModel {
     public String channel;
 
     /**
-     * <p>The diagnostic parameters. Different types of diagnostics require different diagnostic parameters. You can use this field to filter records whose parameters match the specified values.</p>
+     * <p>Diagnostic parameters. Different types of diagnostics require different diagnostic parameters. You can use this field to filter records where the parameters match the specified values.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("params")

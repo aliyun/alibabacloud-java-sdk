@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListDiagnosisResponseBody extends TeaModel {
     /**
-     * <p>The request ID, which can be used for end-to-end diagnostics.</p>
+     * <p>The request ID. It can be used for end-to-end diagnostics.</p>
      * 
      * <strong>example:</strong>
      * <p>44841312-7227-55C9-AE03-D59729BFAE38</p>
@@ -16,8 +16,8 @@ public class ListDiagnosisResponseBody extends TeaModel {
     /**
      * <p>The status code.</p>
      * <ul>
-     * <li><code>code == Success</code> indicates that the authorization is successful.</li>
-     * <li>Other status codes indicate that the authorization failed. Check the <code>message</code> field for the detailed fault information.</li>
+     * <li>If <code>code</code> is <code>Success</code>, the authorization is successful.</li>
+     * <li>Any other status code indicates that the authorization failed. If the authorization failed, check the <code>message</code> field for the detailed error message.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -35,8 +35,8 @@ public class ListDiagnosisResponseBody extends TeaModel {
     /**
      * <p>The error message.</p>
      * <ul>
-     * <li>If <code>code == Success</code>, this field is empty.</li>
-     * <li>Otherwise, this field contains the request error information.</li>
+     * <li>If <code>code</code> is <code>Success</code>, this field is empty.</li>
+     * <li>Otherwise, this field contains the request error message.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -47,7 +47,7 @@ public class ListDiagnosisResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The total number of records.</p>
+     * <p>The total count.</p>
      * 
      * <strong>example:</strong>
      * <p>319</p>
@@ -102,7 +102,7 @@ public class ListDiagnosisResponseBody extends TeaModel {
 
     public static class ListDiagnosisResponseBodyData extends TeaModel {
         /**
-         * <p>The diagnostic error code. A value of 0 indicates no error.</p>
+         * <p>The diagnostic error code. A value of 0 indicates no errors.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -402,8 +402,7 @@ public class ListDiagnosisResponseBody extends TeaModel {
         public String serviceName;
 
         /**
-         * <p>The execution status of the diagnostic task.</p>
-         * <p>Valid values:</p>
+         * <p>The execution status of the diagnostic task. Valid values:</p>
          * <ul>
          * <li><strong>Ready</strong>: Ready.</li>
          * <li><strong>Running</strong>: Running.</li>
@@ -436,7 +435,7 @@ public class ListDiagnosisResponseBody extends TeaModel {
         public String updatedAt;
 
         /**
-         * <p>The URL of the diagnostic details.</p>
+         * <p>The URL for diagnostic details.</p>
          * 
          * <strong>example:</strong>
          * <p>/diagnose/detail/qe3Z34sa</p>

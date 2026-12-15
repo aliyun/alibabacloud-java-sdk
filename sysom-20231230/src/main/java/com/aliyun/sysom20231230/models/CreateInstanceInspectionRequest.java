@@ -14,7 +14,7 @@ public class CreateInstanceInspectionRequest extends TeaModel {
     public String instance;
 
     /**
-     * <p>The anomaly items.</p>
+     * <p>The exception items.</p>
      */
     @NameInMap("items")
     public java.util.List<String> items;

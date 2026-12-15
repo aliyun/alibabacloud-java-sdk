@@ -5,19 +5,19 @@ import com.aliyun.tea.*;
 
 public class AuthDiagnosisRequest extends TeaModel {
     /**
-     * <p>Specifies whether to enable automatic creation of the service-linked role.</p>
+     * <p>Specifies whether to automatically create the service-linked role.</p>
      */
     @NameInMap("autoCreateRole")
     public Boolean autoCreateRole;
 
     /**
-     * <p>Specifies whether to automatically install the latest version of the agent if it is not already installed.</p>
+     * <p>Specifies whether to automatically install the latest version of the agent if the agent is not installed.</p>
      */
     @NameInMap("autoInstallAgent")
     public Boolean autoInstallAgent;
 
     /**
-     * <p>The list of instances authorized for diagnostics.</p>
+     * <p>The list of instances to authorize for diagnosis.</p>
      */
     @NameInMap("instances")
     public java.util.List<AuthDiagnosisRequestInstances> instances;

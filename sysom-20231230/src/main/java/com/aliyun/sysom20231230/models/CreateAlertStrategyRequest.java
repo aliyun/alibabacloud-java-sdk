@@ -15,13 +15,13 @@ public class CreateAlertStrategyRequest extends TeaModel {
     public Boolean enabled;
 
     /**
-     * <p>The Kubernetes label.</p>
+     * <p>The Kubernetes labels.</p>
      */
     @NameInMap("k8sLabel")
     public Boolean k8sLabel;
 
     /**
-     * <p>The alert policy name.</p>
+     * <p>The Policy Name of the alerting policy.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -88,10 +88,16 @@ public class CreateAlertStrategyRequest extends TeaModel {
         public java.util.List<Integer> destinations;
 
         /**
-         * <p>The collection of anomaly items that trigger alerts.</p>
+         * <p>The collection of anomaly metrics that trigger alerts.</p>
          */
         @NameInMap("items")
         public java.util.List<String> items;
+
+        /**
+         * <p>The collection of alert levels.</p>
+         */
+        @NameInMap("levels")
+        public java.util.List<String> levels;
 
         public static CreateAlertStrategyRequestStrategy build(java.util.Map<String, ?> map) throws Exception {
             CreateAlertStrategyRequestStrategy self = new CreateAlertStrategyRequestStrategy();
@@ -120,6 +126,14 @@ public class CreateAlertStrategyRequest extends TeaModel {
         }
         public java.util.List<String> getItems() {
             return this.items;
+        }
+
+        public CreateAlertStrategyRequestStrategy setLevels(java.util.List<String> levels) {
+            this.levels = levels;
+            return this;
+        }
+        public java.util.List<String> getLevels() {
+            return this.levels;
         }
 
     }

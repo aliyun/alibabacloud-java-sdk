@@ -8,7 +8,7 @@ public class GetCveHotfixResponseBody extends TeaModel {
      * <p>The status code.</p>
      * <ul>
      * <li>If <code>code == Success</code>, the authorization is successful.</li>
-     * <li>Other status codes indicate that the authorization failed. If the authorization failed, check the <code>message</code> field for the detailed fault information.</li>
+     * <li>Other status codes indicate that the authorization failed. If the authorization fails, check the <code>message</code> field for the detailed fault information.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -163,7 +163,7 @@ public class GetCveHotfixResponseBody extends TeaModel {
 
     public static class GetCveHotfixResponseBodyDataHotfix extends TeaModel {
         /**
-         * <p>The hotfix description.</p>
+         * <p>The description of the hotfix.</p>
          * 
          * <strong>example:</strong>
          * <p>Fixes the kernel issue corresponding to the CVE</p>
@@ -172,7 +172,7 @@ public class GetCveHotfixResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The hotfix name.</p>
+         * <p>The name of the hotfix.</p>
          * 
          * <strong>example:</strong>
          * <p>12345678</p>
@@ -181,7 +181,7 @@ public class GetCveHotfixResponseBody extends TeaModel {
         public String hotfixName;
 
         /**
-         * <p>The hotfix module name.</p>
+         * <p>The module name of the hotfix.</p>
          * 
          * <strong>example:</strong>
          * <p>kpatch_example</p>
@@ -196,7 +196,7 @@ public class GetCveHotfixResponseBody extends TeaModel {
         public java.util.List<GetCveHotfixResponseBodyDataHotfixPackages> packages;
 
         /**
-         * <p>The hotfix version.</p>
+         * <p>The version of the hotfix.</p>
          * 
          * <strong>example:</strong>
          * <p>1.0</p>

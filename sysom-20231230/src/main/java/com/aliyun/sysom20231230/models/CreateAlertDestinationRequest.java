@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateAlertDestinationRequest extends TeaModel {
     /**
-     * <p>The ID of the IM bot.</p>
+     * <p>The ID of the IM chatbot.</p>
      * 
      * <strong>example:</strong>
      * <p>0ab724ba952448eab4b5ed7ebe1d51ab</p>
@@ -14,7 +14,7 @@ public class CreateAlertDestinationRequest extends TeaModel {
     public String appId;
 
     /**
-     * <p>The secret key of the IM bot.</p>
+     * <p>The secret key of the IM chatbot.</p>
      * 
      * <strong>example:</strong>
      * <p>cmxjamd2a2MwbzAweHgqZ2U4TH55RjNOP0RUOy8tVVo</p>
@@ -23,13 +23,13 @@ public class CreateAlertDestinationRequest extends TeaModel {
     public String appSecret;
 
     /**
-     * <p>The ID of the group.</p>
+     * <p>The group ID.</p>
      */
     @NameInMap("group_id")
     public java.util.List<String> groupId;
 
     /**
-     * <p>Specifies whether the IM bot is enabled.</p>
+     * <p>Specifies whether the IM chatbot is enabled.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -62,7 +62,7 @@ public class CreateAlertDestinationRequest extends TeaModel {
     public String source;
 
     /**
-     * <p>The push target. Currently, only DingTalk bots are supported.</p>
+     * <p>The push target. Currently, only DingTalk chatbots are supported.</p>
      * 
      * <strong>example:</strong>
      * <p>dingtalk</p>
@@ -159,7 +159,7 @@ public class CreateAlertDestinationRequest extends TeaModel {
         public String phone;
 
         /**
-         * <p>The secret key of the bot.</p>
+         * <p>The secret key of the chatbot.</p>
          * 
          * <strong>example:</strong>
          * <p>SECxxx</p>
@@ -168,7 +168,7 @@ public class CreateAlertDestinationRequest extends TeaModel {
         public String sec;
 
         /**
-         * <p>The webhook URL of the bot.</p>
+         * <p>The webhook URL of the chatbot.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://oapi.dingtalk.com/robot/send?access_token=xxx">https://oapi.dingtalk.com/robot/send?access_token=xxx</a></p>

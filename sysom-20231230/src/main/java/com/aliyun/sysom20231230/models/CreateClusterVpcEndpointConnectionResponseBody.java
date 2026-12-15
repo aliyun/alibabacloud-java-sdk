@@ -14,13 +14,13 @@ public class CreateClusterVpcEndpointConnectionResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The returned data.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("data")
     public CreateClusterVpcEndpointConnectionResponseBodyData data;
 
     /**
-     * <p>The description of the error code. This parameter is empty if no error occurs.</p>
+     * <p>The error message. This parameter is empty if no error occurs.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>

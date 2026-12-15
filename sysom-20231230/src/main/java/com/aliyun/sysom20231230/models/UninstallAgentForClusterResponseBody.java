@@ -16,8 +16,8 @@ public class UninstallAgentForClusterResponseBody extends TeaModel {
     /**
      * <p>The status code.</p>
      * <ul>
-     * <li><code>code == Success</code> indicates that the authorization was successful.</li>
-     * <li>Other status codes indicate that the authorization failed. Check the <code>message</code> field for the detailed fault information.</li>
+     * <li>If <code>code == Success</code>, the authorization is successful.</li>
+     * <li>Other status codes indicate that the authorization failed. If the authorization fails, check the <code>message</code> field for the detailed fault message.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -27,7 +27,7 @@ public class UninstallAgentForClusterResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The response data.</p>
+     * <p>The returned data.</p>
      */
     @NameInMap("data")
     public UninstallAgentForClusterResponseBodyData data;
@@ -36,7 +36,7 @@ public class UninstallAgentForClusterResponseBody extends TeaModel {
      * <p>The error message.</p>
      * <ul>
      * <li>If <code>code == Success</code>, this field is empty.</li>
-     * <li>Otherwise, this field contains the request error information.</li>
+     * <li>Otherwise, this field contains the request error message.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -84,7 +84,8 @@ public class UninstallAgentForClusterResponseBody extends TeaModel {
 
     public static class UninstallAgentForClusterResponseBodyData extends TeaModel {
         /**
-         * <p>The task ID. You can use this task ID to call the GetAgentTasK operation to query the execution status of the task.</p>
+         * <p>The task ID.
+         * You can call GetAgentTasK by using this task ID to query the execution status of the task.</p>
          * 
          * <strong>example:</strong>
          * <p>049ea0609515414b9e19c3389d7ba638</p>

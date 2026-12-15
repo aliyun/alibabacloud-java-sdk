@@ -20,7 +20,7 @@ public class GetAbnormalEventsCountResponseBody extends TeaModel {
     public java.util.List<GetAbnormalEventsCountResponseBodyData> data;
 
     /**
-     * <p>The business error message. This parameter is not empty when success is false.</p>
+     * <p>The business error message. This value is not empty when success is false.</p>
      * 
      * <strong>example:</strong>
      * <p>result: code=1 msg=(Request failed, status_code != 200)</p>
@@ -59,13 +59,13 @@ public class GetAbnormalEventsCountResponseBody extends TeaModel {
 
     public static class GetAbnormalEventsCountResponseBodyData extends TeaModel {
         /**
-         * <p>The list of abnormal events.</p>
+         * <p>The list of anomaly events.</p>
          */
         @NameInMap("eventList")
         public java.util.List<String> eventList;
 
         /**
-         * <p>The type of the abnormality.</p>
+         * <p>The anomaly type.</p>
          * 
          * <strong>example:</strong>
          * <p>health</p>
@@ -74,7 +74,7 @@ public class GetAbnormalEventsCountResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>The number of abnormalities of this type.</p>
+         * <p>The number of anomalies of the type.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

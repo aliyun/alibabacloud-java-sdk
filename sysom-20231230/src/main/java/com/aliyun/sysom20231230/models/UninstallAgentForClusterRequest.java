@@ -25,7 +25,7 @@ public class UninstallAgentForClusterRequest extends TeaModel {
     /**
      * <p>The cluster ID.</p>
      * <blockquote>
-     * <p>This parameter must be set to the ID of an ACK cluster.</p>
+     * <p>You must specify the ID of an ACK cluster.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

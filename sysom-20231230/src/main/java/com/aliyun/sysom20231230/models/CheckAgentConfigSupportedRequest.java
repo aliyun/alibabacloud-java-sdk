@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CheckAgentConfigSupportedRequest extends TeaModel {
     /**
-     * <p>The ID of the component to update. You can obtain the component ID from the ListAgents operation.</p>
+     * <p>The ID of the component to update. You can obtain the component ID from ListAgents.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -46,13 +46,13 @@ public class CheckAgentConfigSupportedRequest extends TeaModel {
      * <p>The configuration content.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;code\&quot;: \&quot;BABA\&quot;, \&quot;changeRate\&quot;: \&quot;-1.434%\&quot;, \&quot;exchange\&quot;: \&quot;NYSE\&quot;, \&quot;price\&quot;: \&quot;112.690\&quot;, \&quot;changePrice\&quot;: \&quot;-$1.640\&quot;, \&quot;currency\&quot;: \&quot;USD\&quot;, \&quot;date\&quot;: \&quot;2026-06-11T20:01 EDT\&quot;}</p>
+     * <p>{&quot;code&quot;: &quot;BABA&quot;, &quot;changeRate&quot;: &quot;-1.434%&quot;, &quot;exchange&quot;: &quot;NYSE&quot;, &quot;price&quot;: &quot;112.690&quot;, &quot;changePrice&quot;: &quot;-$1.640&quot;, &quot;currency&quot;: &quot;USD&quot;, &quot;date&quot;: &quot;2026-06-11T20:01 EDT&quot;}</p>
      */
     @NameInMap("content")
     public String content;
 
     /**
-     * <p>The list of instances. Separate multiple instance IDs with commas (,).</p>
+     * <p>The list of instances. Separate multiple instances with commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>i-bp10ktsji8vsbd8gco5i,i-bp1163pp7k7njfggvuqp,i-bp12ytprghv6rwzfgypm</p>

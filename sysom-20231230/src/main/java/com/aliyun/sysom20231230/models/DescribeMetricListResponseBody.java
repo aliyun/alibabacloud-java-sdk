@@ -8,7 +8,7 @@ public class DescribeMetricListResponseBody extends TeaModel {
      * <p>The status code.</p>
      * <ul>
      * <li>If <code>code == Success</code>, the authorization is successful.</li>
-     * <li>Other status codes indicate that the authorization failed. Check the <code>message</code> field for the detailed fault information.</li>
+     * <li>Other status codes indicate that the authorization failed. If the authorization fails, check the <code>message</code> field for the detailed error message.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -26,13 +26,13 @@ public class DescribeMetricListResponseBody extends TeaModel {
     /**
      * <p>The error message.</p>
      * <ul>
-     * <li>If <code>code == Success</code>, this field is empty.</li>
-     * <li>Otherwise, this field contains the request error information.</li>
+     * <li>If the value of code is Success, this field is empty.</li>
+     * <li>Otherwise, this field contains the error message of the request.</li>
      * </ul>
      * 
      * <strong>example:</strong>
      * <p>Analysis ID: 56dae746-ef55-4f77-8373-cb3594c41457
-     * Analysis failed for machine i-bp164ns76pzirbwv0snt. Failure reason: Not get GPU trace data for \&quot;56dae746-ef55-4f77-8373-cb3594c41457\&quot; \&quot;[\&quot;93811\&quot;]\&quot;!</p>
+     * The analysis failed for instance i-bp164ns76pzirbwv0snt. Cause: Not get GPU trace data for &quot;56dae746-ef55-4f77-8373-cb3594c41457&quot; &quot;[&quot;93811&quot;]&quot;!</p>
      */
     @NameInMap("message")
     public String message;
@@ -85,16 +85,16 @@ public class DescribeMetricListResponseBody extends TeaModel {
 
     public static class DescribeMetricListResponseBodyData extends TeaModel {
         /**
-         * <p>The metric labels.</p>
+         * <p>The labels of the metric.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;taskExecName\&quot;: \&quot;build-and-deploy\&quot;, \&quot;pipelineName\&quot;: \&quot;pipeline-run-1722909642357\&quot;}</p>
+         * <p>{&quot;taskExecName&quot;: &quot;build-and-deploy&quot;, &quot;pipelineName&quot;: &quot;pipeline-run-1722909642357&quot;}</p>
          */
         @NameInMap("labels")
         public String labels;
 
         /**
-         * <p>The metric name.</p>
+         * <p>The name of the metric.</p>
          * 
          * <strong>example:</strong>
          * <p>sysom_cpu_usage_idle</p>

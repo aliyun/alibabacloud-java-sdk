@@ -5,8 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateVmcoreDiagnosisTaskRequest extends TeaModel {
     /**
-     * <p>The download URL of the debuginfo-common file. This parameter is optional when the diagnosis type is vmcore.</p>
-     * <p>For CentOS or Alinux kernel diagnostics, the corresponding debuginfo-common file is automatically downloaded, so this parameter is not required. For other distribution kernels, manually provide the download URL of the debuginfo-common file that corresponds to the kernel version.</p>
+     * <p>The download URL of the debuginfo-common file. This parameter is optional when the diagnostic type is vmcore. For CentOS or Alinux kernel diagnostics, the corresponding debuginfo-common file is automatically downloaded, and you do not need to provide this parameter. For other Linux distributions, you must manually provide the download URL of the debuginfo-common file that matches the Milvus version.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://bucket-cn-hangzhou.oss-cn-hangzhou.aliyuncs.com/debuginfo-common/file/path">https://bucket-cn-hangzhou.oss-cn-hangzhou.aliyuncs.com/debuginfo-common/file/path</a></p>
@@ -15,8 +14,8 @@ public class CreateVmcoreDiagnosisTaskRequest extends TeaModel {
     public String debuginfoCommonUrl;
 
     /**
-     * <p>The download URL of the debuginfo file. This parameter is optional when the diagnosis type is vmcore.</p>
-     * <p>For CentOS or Alinux kernel diagnostics, the corresponding debuginfo file is automatically downloaded, so this parameter is not required. For other distribution kernels, manually provide the download URL of the debuginfo file that corresponds to the kernel version.</p>
+     * <p>The download URL of the debuginfo file or the vmcore file. This parameter is optional when the diagnosis type is vmcore.</p>
+     * <p>For CentOS or Alinux kernel diagnostics, the system automatically downloads the corresponding debuginfo file, and you do not need to specify this parameter. For other Linux distributions, you must manually provide the download URL of the debuginfo file that matches the kernel version.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://bucket-cn-hangzhou.oss-cn-hangzhou.aliyuncs.com/debuginfo/file/path">https://bucket-cn-hangzhou.oss-cn-hangzhou.aliyuncs.com/debuginfo/file/path</a></p>
@@ -25,7 +24,7 @@ public class CreateVmcoreDiagnosisTaskRequest extends TeaModel {
     public String debuginfoUrl;
 
     /**
-     * <p>The download URL of the dmesg log file. This parameter is required when the diagnosis type is dmesg.</p>
+     * <p>The download URL of the dmesg log file. This parameter is required when the diagnostic type is dmesg.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://bucket-cn-hangzhou.oss-cn-hangzhou.aliyuncs.com/dmesg/file/path">https://bucket-cn-hangzhou.oss-cn-hangzhou.aliyuncs.com/dmesg/file/path</a></p>
@@ -36,8 +35,8 @@ public class CreateVmcoreDiagnosisTaskRequest extends TeaModel {
     /**
      * <p>The task type. Valid values:</p>
      * <ul>
-     * <li>vmcore: a vmcore file diagnostic task.</li>
-     * <li>dmesg: a dmesg log diagnostic task.</li>
+     * <li>vmcore: vmcore file diagnostic task</li>
+     * <li>dmesg: dmesg log diagnostic task</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -48,7 +47,7 @@ public class CreateVmcoreDiagnosisTaskRequest extends TeaModel {
     public String taskType;
 
     /**
-     * <p>The download URL of the vmcore file. This parameter is required when the diagnosis type is vmcore.</p>
+     * <p>The download URL of the vmcore file. This parameter is required when the diagnostic type is vmcore.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://bucket-cn-hangzhou.oss-cn-hangzhou.aliyuncs.com/vmcore/file/path">https://bucket-cn-hangzhou.oss-cn-hangzhou.aliyuncs.com/vmcore/file/path</a></p>
