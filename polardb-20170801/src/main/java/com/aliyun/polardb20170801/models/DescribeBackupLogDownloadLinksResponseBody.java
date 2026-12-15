@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeBackupLogDownloadLinksResponseBody extends TeaModel {
     /**
-     * <p>The physical log backup details.</p>
+     * <p>The redo log backup details.</p>
      */
     @NameInMap("BackupLogDownloadLinkItem")
     public java.util.List<DescribeBackupLogDownloadLinksResponseBodyBackupLogDownloadLinkItem> backupLogDownloadLinkItem;
@@ -42,7 +42,7 @@ public class DescribeBackupLogDownloadLinksResponseBody extends TeaModel {
 
     public static class DescribeBackupLogDownloadLinksResponseBodyBackupLogDownloadLinkItem extends TeaModel {
         /**
-         * <p>The physical backup log ID.</p>
+         * <p>The redo log backup ID.</p>
          * 
          * <strong>example:</strong>
          * <p>78167430</p>
@@ -51,7 +51,7 @@ public class DescribeBackupLogDownloadLinksResponseBody extends TeaModel {
         public String backupLogId;
 
         /**
-         * <p>The Internet download link for the physical backup log.</p>
+         * <p>The public download URL of the redo log backup.</p>
          */
         @NameInMap("DownloadLink")
         public String downloadLink;
@@ -66,13 +66,13 @@ public class DescribeBackupLogDownloadLinksResponseBody extends TeaModel {
         public String errorCode;
 
         /**
-         * <p>The internal network download link for the physical backup log.</p>
+         * <p>The internal network download URL of the redo log backup.</p>
          */
         @NameInMap("IntranetDownloadLink")
         public String intranetDownloadLink;
 
         /**
-         * <p>The expiration time of the download link. The time is displayed in UTC.</p>
+         * <p>The expiration time of the download URL. The time is displayed in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-10-23T03:00:00Z</p>

@@ -20,7 +20,7 @@ public class DescribeAccountsZonalResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The query token. Set the value to the NextToken value returned in the last API call. If no subsequent query is required, do not specify this parameter.</p>
+     * <p>The query token. Set the value to the NextToken value returned from the previous API call. If no subsequent query is required, do not specify this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>212db86sca4384811e0b5e8707e******</p>
@@ -38,7 +38,7 @@ public class DescribeAccountsZonalResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries on the current page.</p>
+     * <p>The number of entries returned on the current page.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -163,7 +163,7 @@ public class DescribeAccountsZonalResponseBody extends TeaModel {
         /**
          * <p>The lock status of the account. Valid values:</p>
          * <ul>
-         * <li><p>UnLock: The account is not locked.</p>
+         * <li><p>UnLock: The account is unlocked.</p>
          * </li>
          * <li><p>Lock: The account is locked.</p>
          * </li>
@@ -185,7 +185,7 @@ public class DescribeAccountsZonalResponseBody extends TeaModel {
         public String accountName;
 
         /**
-         * <p>The expiration time of the password.</p>
+         * <p>The password validity period of the account. A value of <code>undefined</code> indicates that no validity period is set, <code>infinity</code> indicates that the password never expires, and <code>-infinity</code> indicates that the password has expired. If a specific expiration time is set, a UTC time string in ISO 8601 format (<code>YYYY-MM-DDThh:mm:ssZ</code>) is returned instead of a timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>undefined</p>
@@ -195,14 +195,9 @@ public class DescribeAccountsZonalResponseBody extends TeaModel {
 
         /**
          * <p>The status of the account. Valid values:</p>
-         * <ul>
-         * <li><p>Creating: The account is being created.</p>
-         * </li>
-         * <li><p>Available: The account is available.</p>
-         * </li>
-         * <li><p>Deleting: The account is being deleted.</p>
-         * </li>
-         * </ul>
+         * <p>Creating: The account is being created.</p>
+         * <p>Available: The account is available.</p>
+         * <p>Deleting: The account is being deleted.</p>
          * 
          * <strong>example:</strong>
          * <p>Available</p>

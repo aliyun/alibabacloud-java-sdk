@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteEncryptionDBRolePrivilegeResponseBody extends TeaModel {
     /**
-     * <p>The cluster ID.</p>
+     * <p>The ID of the cluster.</p>
      * 
      * <strong>example:</strong>
      * <p>pc-**************</p>
@@ -16,7 +16,7 @@ public class DeleteEncryptionDBRolePrivilegeResponseBody extends TeaModel {
     /**
      * <p>The message returned for the request.</p>
      * <blockquote>
-     * <p>If the request is successful, <code>Successful</code> is returned. If the request fails, an error message is returned, such as an error code.</p>
+     * <p>If the request succeeds, this parameter returns <code>Successful</code>. If the request fails, an error message is returned, such as an error code.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -26,7 +26,7 @@ public class DeleteEncryptionDBRolePrivilegeResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID.</p>
+     * <p>Id of the request</p>
      * 
      * <strong>example:</strong>
      * <p>24A1990B-4F6E-482B-B8CB-75C612******</p>
@@ -35,9 +35,9 @@ public class DeleteEncryptionDBRolePrivilegeResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the request succeeded. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: The request was successful.</p>
+     * <li><p><strong>true</strong>: The request succeeded.</p>
      * </li>
      * <li><p><strong>false</strong>: The request failed.</p>
      * </li>

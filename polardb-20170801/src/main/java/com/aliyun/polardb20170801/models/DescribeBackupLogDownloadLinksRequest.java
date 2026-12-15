@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class DescribeBackupLogDownloadLinksRequest extends TeaModel {
     /**
-     * <p>The physical log backup IDs.</p>
+     * <p>The redo log backup IDs.</p>
      * <blockquote>
-     * <p>Call DescribeBackupLogs to obtain valid IDs. This parameter is required when you call the operation. If you omit this parameter, the InvalidArchiveLogIds.Malformed error (HTTP 400) is returned.</p>
+     * <p>First, invoke DescribeBackupLogs to obtain valid IDs. This parameter is required when you invoke the operation. If you omit this parameter, the InvalidArchiveLogIds.Malformed error (HTTP 400) is returned.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -29,7 +29,7 @@ public class DescribeBackupLogDownloadLinksRequest extends TeaModel {
     public String DBClusterId;
 
     /**
-     * <p>The validity period of the download link, in hours. Valid values: 1 to 596523.</p>
+     * <p>The validity period of the download URLs, in hours. Valid values: 1 to 596523.</p>
      * 
      * <strong>example:</strong>
      * <p>3</p>
