@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class PartitionSummary extends TeaModel {
     /**
-     * <p>The partition creation time.</p>
+     * <p>The creation time of the partition.</p>
      * 
      * <strong>example:</strong>
      * <p>1744970111419</p>
@@ -14,7 +14,7 @@ public class PartitionSummary extends TeaModel {
     public Long createdAt;
 
     /**
-     * <p>The database name.</p>
+     * <p>The name of the database.</p>
      * 
      * <strong>example:</strong>
      * <p>default</p>
@@ -23,7 +23,7 @@ public class PartitionSummary extends TeaModel {
     public String databaseName;
 
     /**
-     * <p>The last data access time.</p>
+     * <p>The time when the data was last accessed.</p>
      * 
      * <strong>example:</strong>
      * <p>1744970111419</p>
@@ -41,7 +41,7 @@ public class PartitionSummary extends TeaModel {
     public String lastRequester;
 
     /**
-     * <p>The partition name.</p>
+     * <p>The name of the partition.</p>
      * 
      * <strong>example:</strong>
      * <p>hh=18</p>
@@ -51,12 +51,15 @@ public class PartitionSummary extends TeaModel {
 
     /**
      * <p>The storage action parameters.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;storage-lifecycle.restore-state.duration-day&quot;:&quot;1&quot;}</p>
      */
     @NameInMap("storageActionParams")
     public java.util.Map<String, String> storageActionParams;
 
     /**
-     * <p>The storage class transition time.</p>
+     * <p>The time when the storage class was changed.</p>
      * 
      * <strong>example:</strong>
      * <p>1764556155852</p>
@@ -74,7 +77,7 @@ public class PartitionSummary extends TeaModel {
     public String storageClass;
 
     /**
-     * <p>The table name.</p>
+     * <p>The name of the table.</p>
      * 
      * <strong>example:</strong>
      * <p>table_name</p>

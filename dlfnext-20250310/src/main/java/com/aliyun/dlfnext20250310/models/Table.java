@@ -29,7 +29,7 @@ public class Table extends TeaModel {
     public IcebergTableMetadata icebergTableMetadata;
 
     /**
-     * <p>The table UUID.</p>
+     * <p>The UUID of the table.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -47,7 +47,7 @@ public class Table extends TeaModel {
     public Boolean isExternal;
 
     /**
-     * <p>The table name.</p>
+     * <p>The name of the table.</p>
      * 
      * <strong>example:</strong>
      * <p>table_test</p>
@@ -56,7 +56,7 @@ public class Table extends TeaModel {
     public String name;
 
     /**
-     * <p>The table owner.</p>
+     * <p>The owner of the table.</p>
      * 
      * <strong>example:</strong>
      * <p>acs:ram::[accountId]:root</p>
@@ -65,7 +65,7 @@ public class Table extends TeaModel {
     public String owner;
 
     /**
-     * <p>The table path.</p>
+     * <p>The path of the table.</p>
      * 
      * <strong>example:</strong>
      * <p>oss://clg-paimon-xxx/db-xxx/tbl-xxxx</p>
@@ -80,7 +80,7 @@ public class Table extends TeaModel {
     public Schema schema;
 
     /**
-     * <p>The table schema ID.</p>
+     * <p>The ID of the table schema information.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -107,7 +107,16 @@ public class Table extends TeaModel {
     public String storageAction;
 
     /**
-     * <p>The storage class transition time.</p>
+     * <p>The parameters for the storage action.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;storage-lifecycle.restore-state.duration-day&quot;:&quot;1&quot;}</p>
+     */
+    @NameInMap("storageActionParams")
+    public java.util.Map<String, String> storageActionParams;
+
+    /**
+     * <p>The time of the storage class transition.</p>
      * 
      * <strong>example:</strong>
      * <p>1764556155852</p>
@@ -123,6 +132,15 @@ public class Table extends TeaModel {
      */
     @NameInMap("storageClass")
     public String storageClass;
+
+    /**
+     * <p>The refresh status of the storage class.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>CONFIRMED</p>
+     */
+    @NameInMap("storageRefreshStatus")
+    public String storageRefreshStatus;
 
     /**
      * <p>The type.</p>
@@ -252,6 +270,14 @@ public class Table extends TeaModel {
         return this.storageAction;
     }
 
+    public Table setStorageActionParams(java.util.Map<String, String> storageActionParams) {
+        this.storageActionParams = storageActionParams;
+        return this;
+    }
+    public java.util.Map<String, String> getStorageActionParams() {
+        return this.storageActionParams;
+    }
+
     public Table setStorageActionTimestamp(Long storageActionTimestamp) {
         this.storageActionTimestamp = storageActionTimestamp;
         return this;
@@ -266,6 +292,14 @@ public class Table extends TeaModel {
     }
     public String getStorageClass() {
         return this.storageClass;
+    }
+
+    public Table setStorageRefreshStatus(String storageRefreshStatus) {
+        this.storageRefreshStatus = storageRefreshStatus;
+        return this;
+    }
+    public String getStorageRefreshStatus() {
+        return this.storageRefreshStatus;
     }
 
     public Table setType(String type) {

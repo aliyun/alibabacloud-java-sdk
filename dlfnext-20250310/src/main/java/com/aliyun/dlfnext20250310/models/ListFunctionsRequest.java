@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListFunctionsRequest extends TeaModel {
     /**
-     * <p>A pattern to filter function names.</p>
+     * <p>The fuzzy match pattern for the function name.</p>
      * 
      * <strong>example:</strong>
      * <p>function%</p>
@@ -14,7 +14,7 @@ public class ListFunctionsRequest extends TeaModel {
     public String functionNamePattern;
 
     /**
-     * <p>The maximum number of records to return in the response.</p>
+     * <p>The maximum number of records to return for the request.</p>
      * 
      * <strong>example:</strong>
      * <p>1000</p>
@@ -23,7 +23,7 @@ public class ListFunctionsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>A pagination token. Use this token to retrieve the next page of results. Pass an empty string (&quot;&quot;) if this parameter is not returned in the response.</p>
+     * <p>The pagination token used to retrieve the next page of data. If no token is provided in the response, pass an empty string (&quot;&quot;) or an empty string (&quot;&quot;).</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>

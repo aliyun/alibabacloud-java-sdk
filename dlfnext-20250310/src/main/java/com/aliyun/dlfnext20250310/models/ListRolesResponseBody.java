@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListRolesResponseBody extends TeaModel {
     /**
-     * <p>The token used to retrieve the next page of results. If a null value is returned, the current page is the last page.</p>
+     * <p>The pagination token used to retrieve the next page of results. A null value indicates that the current page is the last page of results.</p>
      * 
      * <strong>example:</strong>
      * <p>E8ABEB1C3DB893D16576269017992F57</p>
@@ -14,7 +14,7 @@ public class ListRolesResponseBody extends TeaModel {
     public String nextPageToken;
 
     /**
-     * <p>The roles.</p>
+     * <p>The list of role information.</p>
      */
     @NameInMap("roles")
     public java.util.List<Role> roles;

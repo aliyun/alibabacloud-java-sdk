@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DataField extends TeaModel {
     /**
-     * <p>The column description.</p>
+     * <p>The description of the table field.</p>
      * 
      * <strong>example:</strong>
      * <p>description</p>
@@ -14,16 +14,16 @@ public class DataField extends TeaModel {
     public String description;
 
     /**
-     * <p>The column ID.</p>
+     * <p>The ID of the table field.</p>
      * 
      * <strong>example:</strong>
-     * <p>0</p>
+     * <p>1</p>
      */
     @NameInMap("id")
     public Integer id;
 
     /**
-     * <p>The column name.</p>
+     * <p>The name of the table field.</p>
      * 
      * <strong>example:</strong>
      * <p>order_id</p>
@@ -32,7 +32,7 @@ public class DataField extends TeaModel {
     public String name;
 
     /**
-     * <p>The column type.</p>
+     * <p>The type of the table field.</p>
      */
     @NameInMap("type")
     public FullDataType type;

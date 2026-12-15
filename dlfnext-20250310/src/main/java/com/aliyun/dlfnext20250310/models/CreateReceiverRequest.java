@@ -8,13 +8,13 @@ public class CreateReceiverRequest extends TeaModel {
      * <p>The comment.</p>
      * 
      * <strong>example:</strong>
-     * <p>客户A。</p>
+     * <p>Customer A.</p>
      */
     @NameInMap("comment")
     public String comment;
 
     /**
-     * <p>The name of the receiver.</p>
+     * <p>The name of the recipient.</p>
      * 
      * <strong>example:</strong>
      * <p>receiver_name</p>
@@ -23,7 +23,7 @@ public class CreateReceiverRequest extends TeaModel {
     public String receiverName;
 
     /**
-     * <p>The ID of the receiver\&quot;s account.</p>
+     * <p>The account ID of the recipient.</p>
      * 
      * <strong>example:</strong>
      * <p>1111</p>

@@ -5,19 +5,19 @@ import com.aliyun.tea.*;
 
 public class AlterDatabaseResponseBody extends TeaModel {
     /**
-     * <p>The items that remain unchanged.</p>
+     * <p>The list of missing items.</p>
      */
     @NameInMap("missing")
     public java.util.List<String> missing;
 
     /**
-     * <p>The deleted items.</p>
+     * <p>The list of removals.</p>
      */
     @NameInMap("removed")
     public java.util.List<String> removed;
 
     /**
-     * <p>The updated items.</p>
+     * <p>The list of updates.</p>
      */
     @NameInMap("updated")
     public java.util.List<String> updated;

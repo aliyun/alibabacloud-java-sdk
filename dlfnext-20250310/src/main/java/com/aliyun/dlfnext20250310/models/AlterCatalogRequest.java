@@ -5,13 +5,16 @@ import com.aliyun.tea.*;
 
 public class AlterCatalogRequest extends TeaModel {
     /**
-     * <p>The items to delete.</p>
+     * <p>The list of removals.</p>
      */
     @NameInMap("removals")
     public java.util.List<String> removals;
 
     /**
-     * <p>The items to update.</p>
+     * <p>The list of updates.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;comment&quot;:&quot;Updated catalog comment&quot;}</p>
      */
     @NameInMap("updates")
     public java.util.Map<String, String> updates;

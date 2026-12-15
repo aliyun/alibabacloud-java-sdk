@@ -14,7 +14,7 @@ public class AlterReceiverRequest extends TeaModel {
     public String comment;
 
     /**
-     * <p>The name of the sink.</p>
+     * <p>The name of the receiver.</p>
      * 
      * <strong>example:</strong>
      * <p>receiver_name</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AlterShareResourcesRequest extends TeaModel {
     /**
-     * <p>The ID of the catalog.</p>
+     * <p>The data catalog ID.</p>
      * 
      * <strong>example:</strong>
      * <p>clg-paimon-xxxx</p>
@@ -14,7 +14,7 @@ public class AlterShareResourcesRequest extends TeaModel {
     public String catalogId;
 
     /**
-     * <p>The shared resources.</p>
+     * <p>The list of shared resources.</p>
      */
     @NameInMap("shareResourceList")
     public java.util.List<ShareResource> shareResourceList;

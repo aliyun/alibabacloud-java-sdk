@@ -33,6 +33,14 @@ public class Function extends TeaModel {
 
     /**
      * <p>The function metadata definitions.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{
+     *   &quot;star_rocks&quot;: {
+     *     &quot;type&quot;: &quot;sql&quot;,
+     *     &quot;definition&quot;: &quot;x * y&quot;
+     *   }
+     * }</p>
      */
     @NameInMap("definitions")
     public java.util.Map<String, FunctionDefinition> definitions;
@@ -56,7 +64,7 @@ public class Function extends TeaModel {
     public String id;
 
     /**
-     * <p>The field input parameters.</p>
+     * <p>The input parameters.</p>
      */
     @NameInMap("inputParams")
     public java.util.List<DataField> inputParams;
@@ -72,6 +80,9 @@ public class Function extends TeaModel {
 
     /**
      * <p>The extension options.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;version&quot;:&quot;1.0&quot;}</p>
      */
     @NameInMap("options")
     public java.util.Map<String, String> options;

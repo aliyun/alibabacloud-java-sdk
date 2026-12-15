@@ -41,7 +41,7 @@ public class Receiver extends TeaModel {
     public String receiverName;
 
     /**
-     * <p>The receiver\&quot;s account ID.</p>
+     * <p>The receiver&quot;s account ID.</p>
      * 
      * <strong>example:</strong>
      * <p>1111</p>

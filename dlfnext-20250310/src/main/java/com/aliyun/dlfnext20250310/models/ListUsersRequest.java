@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListUsersRequest extends TeaModel {
     /**
-     * <p>The number of entries to return on each page.</p>
+     * <p>The maximum number of results per page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -14,7 +14,7 @@ public class ListUsersRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token used to retrieve the next page of results. If this parameter is not returned in the response, pass an empty string (&quot;&quot;).</p>
+     * <p>The pagination token used to retrieve the next page of results. If no token is provided in the response, pass an empty string (&quot;&quot;) or an empty character (&quot;&quot;).</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -23,7 +23,7 @@ public class ListUsersRequest extends TeaModel {
     public String pageToken;
 
     /**
-     * <p>The type of the user.</p>
+     * <p>The user type.</p>
      * 
      * <strong>example:</strong>
      * <p>RAM_USER</p>
@@ -32,7 +32,7 @@ public class ListUsersRequest extends TeaModel {
     public String type;
 
     /**
-     * <p>The user name.</p>
+     * <p>The username.</p>
      * 
      * <strong>example:</strong>
      * <p>user_name</p>

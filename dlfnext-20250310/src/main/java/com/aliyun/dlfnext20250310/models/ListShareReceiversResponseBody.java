@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListShareReceiversResponseBody extends TeaModel {
     /**
-     * <p>The token to retrieve the next page of results. If this parameter is null, it indicates that this is the last page of results.</p>
+     * <p>The pagination token used to retrieve the next page of data. A null value indicates that the current page is the last page of results.</p>
      * 
      * <strong>example:</strong>
      * <p>“”</p>
@@ -14,7 +14,7 @@ public class ListShareReceiversResponseBody extends TeaModel {
     public String nextPageToken;
 
     /**
-     * <p>The receivers.</p>
+     * <p>The list of receivers.</p>
      */
     @NameInMap("receivers")
     public java.util.List<Receiver> receivers;

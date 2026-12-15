@@ -6,28 +6,28 @@ import com.aliyun.tea.*;
 public class BatchRevokePermissionsResponseBody extends TeaModel {
     /**
      * <ul>
-     * <li><p>If success is false, a business error message is returned.</p>
+     * <li><p>If success is false, the business error message is returned.</p>
      * </li>
      * <li><p>If success is true, an empty value is returned.</p>
      * </li>
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>空</p>
+     * <p>Empty</p>
      */
     @NameInMap("errorMessage")
     public String errorMessage;
 
     /**
-     * <p>The results of permissions that failed to be revoked in batches.</p>
+     * <p>The results of failed batch authorization revocations.</p>
      */
     @NameInMap("failurePermissions")
     public java.util.List<FailurePermission> failurePermissions;
 
     /**
-     * <p>Indicates whether the API call is successful. Valid values:</p>
+     * <p>Indicates whether the API call was successful. Valid values:</p>
      * <ul>
-     * <li>true: The API call is successful.</li>
+     * <li>true: The API call was successful.</li>
      * <li>false: The API call failed.</li>
      * </ul>
      * 

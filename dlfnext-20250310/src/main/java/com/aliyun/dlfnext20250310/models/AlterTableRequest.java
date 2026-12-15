@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AlterTableRequest extends TeaModel {
     /**
-     * <p>The changes made to the table.</p>
+     * <p>The list of table change information.</p>
      */
     @NameInMap("changes")
     public java.util.List<FullSchemaChange> changes;

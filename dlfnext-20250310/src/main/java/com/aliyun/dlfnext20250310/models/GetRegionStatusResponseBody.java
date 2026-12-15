@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetRegionStatusResponseBody extends TeaModel {
     /**
-     * <p>Indicates whether DLF\&quot;s service-linked role has been created.</p>
+     * <p>Indicates whether DLF&quot;s service-linked role has been created.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

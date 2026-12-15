@@ -5,26 +5,22 @@ import com.aliyun.tea.*;
 
 public class BatchGrantPermissionsResponseBody extends TeaModel {
     /**
-     * <p>The error message. This parameter is not empty when success is false, indicating a business error. This parameter is empty when success is true.</p>
+     * <p>The business error message. This value is not empty when success is set to false, and is empty when success is set to true.</p>
      * 
      * <strong>example:</strong>
-     * <p>空</p>
+     * <p>null</p>
      */
     @NameInMap("errorMessage")
     public String errorMessage;
 
     /**
-     * <p>The list of permissions that failed to be granted.</p>
+     * <p>The list of failed grants.</p>
      */
     @NameInMap("failurePermissions")
     public java.util.List<FailurePermission> failurePermissions;
 
     /**
-     * <p>Indicates whether the API call was successful. Valid values:</p>
-     * <ul>
-     * <li>true: The API call was successful.</li>
-     * <li>false: The API call failed.</li>
-     * </ul>
+     * <p>Indicates whether the API call is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>True</p>

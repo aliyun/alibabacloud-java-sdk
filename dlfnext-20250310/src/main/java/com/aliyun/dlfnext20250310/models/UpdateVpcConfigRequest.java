@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateVpcConfigRequest extends TeaModel {
     /**
-     * <p>The list of VPC IDs to delete.</p>
+     * <p>The list of VPC IDs to remove.</p>
      */
     @NameInMap("removals")
     public java.util.List<String> removals;
@@ -40,12 +40,15 @@ public class UpdateVpcConfigRequest extends TeaModel {
     public static class UpdateVpcConfigRequestUpdates extends TeaModel {
         /**
          * <p>The list of configuration items.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;key1&quot;:&quot;value1&quot;,&quot;key2&quot;:&quot;value2&quot;}</p>
          */
         @NameInMap("extendedOptions")
         public java.util.Map<String, String> extendedOptions;
 
         /**
-         * <p>VPC ID。</p>
+         * <p>The VPC ID.</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-uf67xxxx</p>

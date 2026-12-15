@@ -23,7 +23,7 @@ public class IcebergPartitionField extends TeaModel {
     public String name;
 
     /**
-     * <p>The source ID.</p>
+     * <p>The ID of the corresponding column.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>
@@ -32,7 +32,7 @@ public class IcebergPartitionField extends TeaModel {
     public Long sourceId;
 
     /**
-     * <p>The transformation rule.</p>
+     * <p>The transform rule.</p>
      * 
      * <strong>example:</strong>
      * <p>day</p>

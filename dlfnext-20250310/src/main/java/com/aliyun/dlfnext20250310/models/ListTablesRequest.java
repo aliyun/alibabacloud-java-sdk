@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListTablesRequest extends TeaModel {
     /**
-     * <p>The maximum number of records to return.</p>
+     * <p>The maximum number of records to return for this request.</p>
      * 
      * <strong>example:</strong>
      * <p>1000</p>
@@ -14,7 +14,7 @@ public class ListTablesRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token to retrieve the next page of results. If the response does not include this parameter, pass an empty string (&quot;&quot;).</p>
+     * <p>The pagination token used to retrieve the next page of results. If no token is provided in the response, pass an empty string (&quot;&quot;) or an empty character (&quot;&quot;).</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -23,7 +23,7 @@ public class ListTablesRequest extends TeaModel {
     public String pageToken;
 
     /**
-     * <p>The table name pattern.</p>
+     * <p>The fuzzy match pattern for the table name.</p>
      * 
      * <strong>example:</strong>
      * <p>table%</p>

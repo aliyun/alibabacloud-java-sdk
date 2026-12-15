@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListViewDetailsRequest extends TeaModel {
     /**
-     * <p>The maximum number of records to return in a single request.</p>
+     * <p>The maximum number of records to retrieve at a time.</p>
      * 
      * <strong>example:</strong>
      * <p>1000</p>
@@ -14,7 +14,7 @@ public class ListViewDetailsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token for the next page of results. If the response does not include this token, pass an empty string (&quot;&quot;).</p>
+     * <p>The pagination token used to retrieve the next page of results. If not provided in the response, pass an empty string (&quot;&quot;) or an empty character (&quot;&quot;).</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -23,7 +23,7 @@ public class ListViewDetailsRequest extends TeaModel {
     public String pageToken;
 
     /**
-     * <p>A pattern to filter view names.</p>
+     * <p>The fuzzy match pattern for the view name.</p>
      * 
      * <strong>example:</strong>
      * <p>view%</p>

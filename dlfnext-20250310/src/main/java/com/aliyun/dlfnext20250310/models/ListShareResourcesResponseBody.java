@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListShareResourcesResponseBody extends TeaModel {
     /**
-     * <p>The ID of the catalog.</p>
+     * <p>The ID of the data catalog.</p>
      * 
      * <strong>example:</strong>
      * <p>clg-paimon-xxxx</p>
@@ -14,7 +14,7 @@ public class ListShareResourcesResponseBody extends TeaModel {
     public String catalogId;
 
     /**
-     * <p>The token used to page through results. A null value indicates that this is the last page.</p>
+     * <p>The pagination token used to retrieve the next page of data. A null value indicates that the last page of results is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -23,7 +23,7 @@ public class ListShareResourcesResponseBody extends TeaModel {
     public String nextPageToken;
 
     /**
-     * <p>The shared resources.</p>
+     * <p>The list of shared resources.</p>
      */
     @NameInMap("shareResources")
     public java.util.List<ShareResource> shareResources;

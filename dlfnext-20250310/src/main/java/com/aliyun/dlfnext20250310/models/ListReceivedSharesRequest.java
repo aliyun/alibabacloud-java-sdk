@@ -14,7 +14,7 @@ public class ListReceivedSharesRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token to retrieve the next page of results. If the response does not include this token, pass an empty string (&quot;&quot;).</p>
+     * <p>The pagination token used to retrieve the next page of results. If the response does not include a token, pass an empty string (&quot;&quot;).</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>

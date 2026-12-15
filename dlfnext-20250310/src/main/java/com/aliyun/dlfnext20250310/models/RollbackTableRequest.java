@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RollbackTableRequest extends TeaModel {
     /**
-     * <p>The details of the instance.</p>
+     * <p>The rollback instance information.</p>
      */
     @NameInMap("instant")
     public FullInstant instant;

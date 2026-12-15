@@ -14,7 +14,7 @@ public class AlterShareRequest extends TeaModel {
     public String comment;
 
     /**
-     * <p>Specifies whether to enable the write permission for the share.</p>
+     * <p>Specifies whether to enable write permissions for the share.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>

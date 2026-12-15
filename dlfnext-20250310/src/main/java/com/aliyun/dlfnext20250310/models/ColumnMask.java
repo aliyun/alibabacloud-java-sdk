@@ -8,7 +8,7 @@ public class ColumnMask extends TeaModel {
      * <p>The column masking expression.</p>
      * 
      * <strong>example:</strong>
-     * <p>CONCAT(\&quot;<em><strong>-</strong>-</em>***\&quot;)</p>
+     * <p>CONCAT(&quot;<em><strong>-</strong>-</em>***&quot;)</p>
      */
     @NameInMap("expression")
     public String expression;

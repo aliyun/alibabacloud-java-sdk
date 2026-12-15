@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class AlterShareReceiversRequest extends TeaModel {
     /**
-     * <p>The receivers to add.</p>
+     * <p>The list of added receivers.</p>
      */
     @NameInMap("addedReceivers")
     public java.util.List<String> addedReceivers;
 
     /**
-     * <p>The receivers to remove.</p>
+     * <p>The list of removed receivers.</p>
      */
     @NameInMap("removedReceivers")
     public java.util.List<String> removedReceivers;

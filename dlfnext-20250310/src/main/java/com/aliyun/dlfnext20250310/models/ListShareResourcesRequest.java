@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListShareResourcesRequest extends TeaModel {
     /**
-     * <p>The maximum number of records to return.</p>
+     * <p>The maximum number of records to return for the current request.</p>
      * 
      * <strong>example:</strong>
      * <p>1000</p>
@@ -14,7 +14,7 @@ public class ListShareResourcesRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token used to page through results. If this parameter is not returned, pass an empty string (&quot;&quot;).</p>
+     * <p>The pagination token used to retrieve the next page of data. If the response does not include a token, pass an empty string (&quot;&quot;) or an empty character (&quot;&quot;).</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>

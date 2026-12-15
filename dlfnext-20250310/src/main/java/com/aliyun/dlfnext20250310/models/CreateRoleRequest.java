@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateRoleRequest extends TeaModel {
     /**
-     * <p>The role description.</p>
+     * <p>The description of the role.</p>
      * 
      * <strong>example:</strong>
      * <p>role_description</p>
@@ -14,7 +14,7 @@ public class CreateRoleRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The role display name.</p>
+     * <p>The display name of the role.</p>
      * 
      * <strong>example:</strong>
      * <p>role_display_name</p>
@@ -23,7 +23,7 @@ public class CreateRoleRequest extends TeaModel {
     public String displayName;
 
     /**
-     * <p>The role name.</p>
+     * <p>The name of the role.</p>
      * 
      * <strong>example:</strong>
      * <p>role_name</p>

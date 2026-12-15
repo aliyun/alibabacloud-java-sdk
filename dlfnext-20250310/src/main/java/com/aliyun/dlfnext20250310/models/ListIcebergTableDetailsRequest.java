@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListIcebergTableDetailsRequest extends TeaModel {
     /**
-     * <p>The maximum number of records to return in a single request.</p>
+     * <p>The maximum number of records to retrieve at a time.</p>
      * 
      * <strong>example:</strong>
      * <p>1000</p>
@@ -14,7 +14,7 @@ public class ListIcebergTableDetailsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token to retrieve the next page of results. If this parameter is not returned in the response, pass an empty string (&quot;&quot;).</p>
+     * <p>The pagination token used to retrieve the next page of data. If it is not provided in the response, pass an empty string (&quot;&quot;) or an empty character (&quot;&quot;).</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -23,7 +23,7 @@ public class ListIcebergTableDetailsRequest extends TeaModel {
     public String pageToken;
 
     /**
-     * <p>The pattern to filter table names.</p>
+     * <p>The fuzzy match pattern for table names.</p>
      * 
      * <strong>example:</strong>
      * <p>table%</p>

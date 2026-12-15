@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListSnapshotsResponseBody extends TeaModel {
     /**
-     * <p>The token used to retrieve the next page of results. If this parameter is not returned, all results have been returned.</p>
+     * <p>The page token used to retrieve the next page of results. A null value indicates that the current query has reached the last page of results.</p>
      * 
      * <strong>example:</strong>
      * <p>E8ABEB1C3DB893D16576269017992F57</p>
@@ -14,7 +14,7 @@ public class ListSnapshotsResponseBody extends TeaModel {
     public String nextPageToken;
 
     /**
-     * <p>A list of snapshots.</p>
+     * <p>The list of snapshots.</p>
      */
     @NameInMap("snapshots")
     public java.util.List<Snapshot> snapshots;

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateCatalogRequest extends TeaModel {
     /**
-     * <p>Specifies whether the catalog is a shared data catalog.</p>
+     * <p>Specifies whether the data catalog is shared.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -14,7 +14,7 @@ public class CreateCatalogRequest extends TeaModel {
     public Boolean isShared;
 
     /**
-     * <p>The name of the data catalog.</p>
+     * <p>The name.</p>
      * 
      * <strong>example:</strong>
      * <p>catalog_demo</p>
@@ -24,6 +24,9 @@ public class CreateCatalogRequest extends TeaModel {
 
     /**
      * <p>The configuration parameter struct.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;comment&quot;:&quot;Example catalog&quot;}</p>
      */
     @NameInMap("options")
     public java.util.Map<String, String> options;
@@ -38,7 +41,7 @@ public class CreateCatalogRequest extends TeaModel {
     public String shareId;
 
     /**
-     * <p>The type of the data catalog.</p>
+     * <p>The type.</p>
      * 
      * <strong>example:</strong>
      * <p>PAIMON</p>

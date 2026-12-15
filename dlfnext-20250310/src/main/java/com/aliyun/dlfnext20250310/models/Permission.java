@@ -15,6 +15,13 @@ public class Permission extends TeaModel {
 
     /**
      * <p>The column masking transformation rules mapped by column name. The key is the column name, and the value is the corresponding masking transformation configuration.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{
+     *   &quot;phone&quot;: {
+     *     &quot;expression&quot;: &quot;CONCAT(&quot;<em><strong>-</strong>-</em>***&quot;)&quot;
+     *   }
+     * }</p>
      */
     @NameInMap("columnMasking")
     public java.util.Map<String, ColumnMask> columnMasking;

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetTableTokenRequest extends TeaModel {
     /**
-     * <p>Specifies whether the access is from a VPC.</p>
+     * <p>Specifies whether the access is over the internal network.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>

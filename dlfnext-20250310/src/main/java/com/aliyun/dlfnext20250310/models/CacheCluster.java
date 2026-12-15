@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CacheCluster extends TeaModel {
     /**
-     * <p>Cluster ID</p>
+     * <p>The cluster ID.</p>
      * 
      * <strong>example:</strong>
      * <p>dc-wqewqr*****</p>
@@ -14,7 +14,7 @@ public class CacheCluster extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>Cluster name</p>
+     * <p>The cluster name.</p>
      * 
      * <strong>example:</strong>
      * <p>cluster_name</p>
@@ -23,7 +23,7 @@ public class CacheCluster extends TeaModel {
     public String clusterName;
 
     /**
-     * <p>Creation time</p>
+     * <p>The creation time.</p>
      * 
      * <strong>example:</strong>
      * <p>1744970111419</p>
@@ -32,7 +32,7 @@ public class CacheCluster extends TeaModel {
     public Long createdAt;
 
     /**
-     * <p>Creator name</p>
+     * <p>The name of the creator.</p>
      * 
      * <strong>example:</strong>
      * <p>acs:ram::[accountId]:root</p>
@@ -41,7 +41,7 @@ public class CacheCluster extends TeaModel {
     public String createdBy;
 
     /**
-     * <p>Version of the deployed instance</p>
+     * <p>The deployed instance version.</p>
      * 
      * <strong>example:</strong>
      * <p>1.0.0</p>
@@ -50,16 +50,16 @@ public class CacheCluster extends TeaModel {
     public String deployInstanceVersion;
 
     /**
-     * <p>Deployed options version</p>
+     * <p>The deployed options version.</p>
      * 
      * <strong>example:</strong>
-     * <p>1.0.0</p>
+     * <p>1</p>
      */
     @NameInMap("deployOptionsVersion")
     public Long deployOptionsVersion;
 
     /**
-     * <p>Milvus Version</p>
+     * <p>The instance version.</p>
      * 
      * <strong>example:</strong>
      * <p>1.0.0</p>
@@ -68,31 +68,36 @@ public class CacheCluster extends TeaModel {
     public String instanceVersion;
 
     /**
-     * <p>Cache cluster configuration</p>
+     * <p>The cache cluster configuration.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;worker.replicas&quot;:&quot;2&quot;}</p>
      */
     @NameInMap("options")
     public java.util.Map<String, String> options;
 
     /**
-     * <p>Options version</p>
+     * <p>The options version.</p>
      * 
      * <strong>example:</strong>
-     * <p>1.0.0</p>
+     * <p>1</p>
      */
     @NameInMap("optionsVersion")
     public Long optionsVersion;
 
     /**
-     * <p>Cache cluster status. Valid values:
-     * ● NEW: Newly created and not started.
-     * ● STARTING: Starting.
-     * ● START_FAILED: Start failed.
-     * ● RUNNING: Running.
-     * ● PENDING_RESTART: Pending restart.
-     * ● PENDING_TERMINATE: Pending termination.
-     * ● TERMINATING: Terminating.
-     * ● TERMINATE_FAILED: Termination failed.
-     * ● TERMINATED: Terminated.</p>
+     * <p>The cache cluster status. Valid values:</p>
+     * <ul>
+     * <li>NEW: The cluster is created but not started.</li>
+     * <li>STARTING: The cluster is starting.</li>
+     * <li>START_FAILED: The cluster failed to start.</li>
+     * <li>RUNNING: The cluster is running.</li>
+     * <li>PENDING_RESTART: The cluster is pending a restart.</li>
+     * <li>PENDING_TERMINATE: The cluster is pending termination.</li>
+     * <li>TERMINATING: The cluster is being terminated.</li>
+     * <li>TERMINATE_FAILED: The cluster failed to terminate.</li>
+     * <li>TERMINATED: The cluster is terminated.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>RUNNING</p>
@@ -101,7 +106,7 @@ public class CacheCluster extends TeaModel {
     public String status;
 
     /**
-     * <p>Update time</p>
+     * <p>The update time.</p>
      * 
      * <strong>example:</strong>
      * <p>1764555848748</p>
@@ -110,7 +115,7 @@ public class CacheCluster extends TeaModel {
     public Long updatedAt;
 
     /**
-     * <p>Updater name</p>
+     * <p>The name of the updater.</p>
      * 
      * <strong>example:</strong>
      * <p>acs:ram::[accountId]:root</p>
@@ -119,7 +124,7 @@ public class CacheCluster extends TeaModel {
     public String updatedBy;
 
     /**
-     * <p>vSwitch list</p>
+     * <p>The list of vSwitches.</p>
      */
     @NameInMap("vSwitches")
     public java.util.List<CacheClusterVSwitches> vSwitches;
@@ -252,7 +257,7 @@ public class CacheCluster extends TeaModel {
 
     public static class CacheClusterVSwitches extends TeaModel {
         /**
-         * <p>vSwitch ID</p>
+         * <p>The vSwitch ID.</p>
          * 
          * <strong>example:</strong>
          * <p>vsw-bp1thxw8sgypzj2j*****</p>
@@ -261,7 +266,7 @@ public class CacheCluster extends TeaModel {
         public String vSwitchId;
 
         /**
-         * <p>Instance zone</p>
+         * <p>The zone of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou-e</p>

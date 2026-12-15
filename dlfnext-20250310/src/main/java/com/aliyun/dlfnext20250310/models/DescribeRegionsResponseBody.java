@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeRegionsResponseBody extends TeaModel {
     /**
-     * <p>The regions.</p>
+     * <p>The list of regions.</p>
      */
     @NameInMap("regions")
     public java.util.List<DescribeRegionsResponseBodyRegions> regions;
@@ -28,13 +28,13 @@ public class DescribeRegionsResponseBody extends TeaModel {
          * <p>The description.</p>
          * 
          * <strong>example:</strong>
-         * <p>华东 1</p>
+         * <p>East China 1</p>
          */
         @NameInMap("description")
         public String description;
 
         /**
-         * <p>The region ID.</p>
+         * <p>The name.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -46,7 +46,7 @@ public class DescribeRegionsResponseBody extends TeaModel {
          * <p>The display name.</p>
          * 
          * <strong>example:</strong>
-         * <p>华东1（杭州）</p>
+         * <p>China (Hangzhou)</p>
          */
         @NameInMap("showName")
         public String showName;

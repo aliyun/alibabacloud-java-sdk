@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListRoleUsersRequest extends TeaModel {
     /**
-     * <p>The number of entries per page.</p>
+     * <p>The maximum number of results per page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -14,7 +14,7 @@ public class ListRoleUsersRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token to retrieve the next page of results. If the response does not return a token, pass an empty string (&quot;&quot;).</p>
+     * <p>The pagination token used to retrieve the next page of results. If no token is returned in the response, pass an empty string (&quot;&quot;) or an empty character (&quot;&quot;).</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -23,7 +23,7 @@ public class ListRoleUsersRequest extends TeaModel {
     public String pageToken;
 
     /**
-     * <p>The resource descriptor for the DLF role.</p>
+     * <p>The resource descriptor of the role.</p>
      * 
      * <strong>example:</strong>
      * <p>acs:dlf::[accountId]:role/role_name</p>

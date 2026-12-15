@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListViewDetailsResponseBody extends TeaModel {
     /**
-     * <p>The token for the next page of results. If null is returned, all results have been retrieved.</p>
+     * <p>The pagination token used to retrieve the next page of results. A null value indicates that the current page is the last page of results.</p>
      * 
      * <strong>example:</strong>
      * <p>“”</p>
@@ -14,7 +14,7 @@ public class ListViewDetailsResponseBody extends TeaModel {
     public String nextPageToken;
 
     /**
-     * <p>A list of views.</p>
+     * <p>The list of views.</p>
      */
     @NameInMap("viewDetails")
     public java.util.List<View> viewDetails;

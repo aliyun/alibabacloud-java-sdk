@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RevokeRoleFromUsersRequest extends TeaModel {
     /**
-     * <p>The resource descriptor for the DLF role.</p>
+     * <p>The resource descriptor of the role.</p>
      * 
      * <strong>example:</strong>
      * <p>acs:dlf::[accountId]:role/role_name</p>
@@ -14,7 +14,7 @@ public class RevokeRoleFromUsersRequest extends TeaModel {
     public String rolePrincipal;
 
     /**
-     * <p>The resource descriptors for the users.</p>
+     * <p>The list of resource descriptors for users.</p>
      */
     @NameInMap("userPrincipals")
     public java.util.List<String> userPrincipals;

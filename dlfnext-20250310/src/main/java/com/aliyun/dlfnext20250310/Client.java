@@ -8,6 +8,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "DlfNext";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "regional";
         this.checkConfig(config);
         this._endpoint = this.getEndpoint("dlfnext", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -28,7 +31,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates a catalog.</p>
+     * <p>Updates the data catalog.</p>
      * 
      * @param request AlterCatalogRequest
      * @param headers map
@@ -66,7 +69,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates a catalog.</p>
+     * <p>Updates the data catalog.</p>
      * 
      * @param request AlterCatalogRequest
      * @return AlterCatalogResponse
@@ -130,7 +133,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates a sink.</p>
+     * <p>Updates a receiver.</p>
      * 
      * @param request AlterReceiverRequest
      * @param headers map
@@ -168,7 +171,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates a sink.</p>
+     * <p>Updates a receiver.</p>
      * 
      * @param request AlterReceiverRequest
      * @return AlterReceiverResponse
@@ -236,7 +239,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the receivers of a share.</p>
+     * <p>Updates the receivers in a share.</p>
      * 
      * @param request AlterShareReceiversRequest
      * @param headers map
@@ -274,7 +277,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the receivers of a share.</p>
+     * <p>Updates the receivers in a share.</p>
      * 
      * @param request AlterShareReceiversRequest
      * @return AlterShareReceiversResponse
@@ -338,7 +341,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates a table.</p>
+     * <p>Updates table information in the data lake by name.</p>
      * 
      * @param request AlterTableRequest
      * @param headers map
@@ -372,7 +375,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates a table.</p>
+     * <p>Updates table information in the data lake by name.</p>
      * 
      * @param request AlterTableRequest
      * @return AlterTableResponse
@@ -479,7 +482,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Revokes permissions in batches.</p>
+     * <p>Revokes authorizations in batches.</p>
      * 
      * @param request BatchRevokePermissionsRequest
      * @param headers map
@@ -513,7 +516,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Revokes permissions in batches.</p>
+     * <p>Revokes authorizations in batches.</p>
      * 
      * @param request BatchRevokePermissionsRequest
      * @return BatchRevokePermissionsResponse
@@ -640,7 +643,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a receiver.</p>
+     * <p>Creates a recipient.</p>
      * 
      * @param request CreateReceiverRequest
      * @param headers map
@@ -682,7 +685,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a receiver.</p>
+     * <p>Creates a recipient.</p>
      * 
      * @param request CreateReceiverRequest
      * @return CreateReceiverResponse
@@ -695,7 +698,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a DLF role.</p>
+     * <p>Creates a role.</p>
      * 
      * @param request CreateRoleRequest
      * @param headers map
@@ -737,7 +740,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a DLF role.</p>
+     * <p>Creates a role.</p>
      * 
      * @param request CreateRoleRequest
      * @return CreateRoleResponse
@@ -805,7 +808,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a table.</p>
+     * <p>Creates a data table in a data lake.</p>
      * 
      * @param request CreateTableRequest
      * @param headers map
@@ -843,7 +846,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a table.</p>
+     * <p>Creates a data table in a data lake.</p>
      * 
      * @param request CreateTableRequest
      * @return CreateTableResponse
@@ -856,7 +859,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a DLF role.</p>
+     * <p>Deletes a role.</p>
      * 
      * @param request DeleteRoleRequest
      * @param headers map
@@ -890,7 +893,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a DLF role.</p>
+     * <p>Deletes a role.</p>
      * 
      * @param request DeleteRoleRequest
      * @return DeleteRoleResponse
@@ -903,7 +906,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the regions where DLF is activated.</p>
+     * <p>Queries the regions where DLF is activated.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -929,7 +932,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the regions where DLF is activated.</p>
+     * <p>Queries the regions where DLF is activated.</p>
      * @return DescribeRegionsResponse
      */
     public DescribeRegionsResponse describeRegions() throws Exception {
@@ -940,7 +943,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a DLF catalog. The deletion fails unless the following conditions are met: all tables and databases under the catalog have been deleted, and the databases and tables have been deleted for at least 24 hours.</p>
+     * <p>Deletes a data lake data catalog. The deletion fails unless the following conditions are met: all tables and self-managed databases in the catalog are deleted, and at least 24 hours have passed since the databases and tables were deleted.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -966,7 +969,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes a DLF catalog. The deletion fails unless the following conditions are met: all tables and databases under the catalog have been deleted, and the databases and tables have been deleted for at least 24 hours.</p>
+     * <p>Deletes a data lake data catalog. The deletion fails unless the following conditions are met: all tables and self-managed databases in the catalog are deleted, and at least 24 hours have passed since the databases and tables were deleted.</p>
      * @return DropCatalogResponse
      */
     public DropCatalogResponse dropCatalog(String catalog) throws Exception {
@@ -977,7 +980,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Drops a database.</p>
+     * <p>Deletes a database in a data lake.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -1003,7 +1006,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Drops a database.</p>
+     * <p>Deletes a database in a data lake.</p>
      * @return DropDatabaseResponse
      */
     public DropDatabaseResponse dropDatabase(String catalogId, String database) throws Exception {
@@ -1014,7 +1017,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Removes a receiver.</p>
+     * <p>Deletes a recipient.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -1040,7 +1043,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Removes a receiver.</p>
+     * <p>Deletes a recipient.</p>
      * @return DropReceiverResponse
      */
     public DropReceiverResponse dropReceiver(String receiver) throws Exception {
@@ -1088,7 +1091,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Drops a table.</p>
+     * <p>Deletes a table in a data lake.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -1114,7 +1117,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Drops a table.</p>
+     * <p>Deletes a table in a data lake.</p>
      * @return DropTableResponse
      */
     public DropTableResponse dropTable(String catalogId, String database, String table) throws Exception {
@@ -1125,7 +1128,48 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of a catalog.</p>
+     * <p>Retrieves the tenant access control settings.</p>
+     * 
+     * @param request GetAccessControlSettingsRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetAccessControlSettingsResponse
+     */
+    public GetAccessControlSettingsResponse getAccessControlSettingsWithOptions(GetAccessControlSettingsRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetAccessControlSettings"),
+            new TeaPair("version", "2025-03-10"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/dlf/v1/auth/access-control-settings"),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetAccessControlSettingsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Retrieves the tenant access control settings.</p>
+     * 
+     * @param request GetAccessControlSettingsRequest
+     * @return GetAccessControlSettingsResponse
+     */
+    public GetAccessControlSettingsResponse getAccessControlSettings(GetAccessControlSettingsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getAccessControlSettingsWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Retrieves the details of the data catalog.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -1151,7 +1195,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of a catalog.</p>
+     * <p>Retrieves the details of the data catalog.</p>
      * @return GetCatalogResponse
      */
     public GetCatalogResponse getCatalog(String catalog) throws Exception {
@@ -1162,7 +1206,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of a catalog.</p>
+     * <p>Retrieves the details of a data catalog.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -1188,7 +1232,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of a catalog.</p>
+     * <p>Retrieves the details of a data catalog.</p>
      * @return GetCatalogByIdResponse
      */
     public GetCatalogByIdResponse getCatalogById(String id) throws Exception {
@@ -1293,7 +1337,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the storage overview trends of the data catalog.</p>
+     * <p>Retrieves the storage overview trends of a data catalog.</p>
      * 
      * @param request GetCatalogSummaryTrendRequest
      * @param headers map
@@ -1331,7 +1375,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the storage overview trends of the data catalog.</p>
+     * <p>Retrieves the storage overview trends of a data catalog.</p>
      * 
      * @param request GetCatalogSummaryTrendRequest
      * @return GetCatalogSummaryTrendResponse
@@ -1344,7 +1388,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains a temporary access credential (token) for a catalog.</p>
+     * <p>Obtains temporary access credentials for a data lake catalog.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -1370,7 +1414,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains a temporary access credential (token) for a catalog.</p>
+     * <p>Obtains temporary access credentials for a data lake catalog.</p>
      * @return GetCatalogTokenResponse
      */
     public GetCatalogTokenResponse getCatalogToken(String catalog) throws Exception {
@@ -1465,7 +1509,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries an Iceberg database.</p>
+     * <p>Queries the Iceberg database.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -1491,7 +1535,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries an Iceberg database.</p>
+     * <p>Queries the Iceberg database.</p>
      * @return GetIcebergNamespaceResponse
      */
     public GetIcebergNamespaceResponse getIcebergNamespace(String catalogId, String namespace) throws Exception {
@@ -1701,7 +1745,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of a share.</p>
+     * <p>Retrieves a share.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -1727,7 +1771,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of a share.</p>
+     * <p>Retrieves a share.</p>
      * @return GetShareResponse
      */
     public GetShareResponse getShare(String share) throws Exception {
@@ -1738,7 +1782,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of a table in a data lake.</p>
+     * <p>Retrieves the details of a data table in a data lake.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -1764,7 +1808,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the details of a table in a data lake.</p>
+     * <p>Retrieves the details of a data table in a data lake.</p>
      * @return GetTableResponse
      */
     public GetTableResponse getTable(String catalogId, String database, String table) throws Exception {
@@ -1775,7 +1819,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the compaction details of a table.</p>
+     * <p>Queries the compaction details of a table.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -1801,7 +1845,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the compaction details of a table.</p>
+     * <p>Queries the compaction details of a table.</p>
      * @return GetTableCompactionResponse
      */
     public GetTableCompactionResponse getTableCompaction(String catalogId, String database, String table) throws Exception {
@@ -1812,7 +1856,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a table snapshot.</p>
+     * <p>Retrieves a table snapshot.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -1838,7 +1882,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a table snapshot.</p>
+     * <p>Retrieves a table snapshot.</p>
      * @return GetTableSnapshotResponse
      */
     public GetTableSnapshotResponse getTableSnapshot(String catalogId, String database, String table) throws Exception {
@@ -1896,7 +1940,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains a temporary access credential for a data lake table.</p>
+     * <p>Obtains temporary access credentials for a data lake table.</p>
      * 
      * @param request GetTableTokenRequest
      * @param headers map
@@ -1930,7 +1974,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtains a temporary access credential for a data lake table.</p>
+     * <p>Obtains temporary access credentials for a data lake table.</p>
      * 
      * @param request GetTableTokenRequest
      * @return GetTableTokenResponse
@@ -1990,7 +2034,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtain the VPC configuration.</p>
+     * <p>Retrieves the VPC configuration.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -2016,7 +2060,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Obtain the VPC configuration.</p>
+     * <p>Retrieves the VPC configuration.</p>
      * @return GetVpcConfigResponse
      */
     public GetVpcConfigResponse getVpcConfig() throws Exception {
@@ -2027,7 +2071,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Grants a role to one or more users.</p>
+     * <p>Grants role permissions to users in batches.</p>
      * 
      * @param request GrantRoleToUsersRequest
      * @param headers map
@@ -2065,7 +2109,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Grants a role to one or more users.</p>
+     * <p>Grants role permissions to users in batches.</p>
      * 
      * @param request GrantRoleToUsersRequest
      * @return GrantRoleToUsersResponse
@@ -2078,7 +2122,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of catalogs.</p>
+     * <p>Lists data catalogs.</p>
      * 
      * @param request ListCatalogsRequest
      * @param headers map
@@ -2120,7 +2164,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of catalogs.</p>
+     * <p>Lists data catalogs.</p>
      * 
      * @param request ListCatalogsRequest
      * @return ListCatalogsResponse
@@ -2133,10 +2177,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation returns the DLF data access role and KMS key policy authorization statements required to configure BYOK SSE KMS. The customer master key is configured at the catalog level by using oss.sse.kms.key-id. When you create a table, you can enable SSE KMS for the table by setting the table property oss.sse.kms.enabled to true. Tables with KMS encryption enabled and tables without encryption can coexist in the same catalog.</p>
+     * <p>This operation returns the Data Lake Formation (DLF) data access role and Key Management Service (KMS) key policy authorization statements required to configure Bring Your Own Key (BYOK) server-side encryption (SSE) with KMS. The customer master key is configured at the catalog level by using the oss.sse.kms.key-id property. When you create a table, you can enable SSE-KMS for the table by setting the table property oss.sse.kms.enabled to true. Tables with KMS encryption enabled and tables without encryption can coexist in the same catalog.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the list of databases in the data lake by using a paged query with paging.</p>
+     * <p>Performs a paged query to retrieve the list of databases in the data lake by using paging.</p>
      * 
      * @param request ListDatabaseDetailsRequest
      * @param headers map
@@ -2182,10 +2226,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This operation returns the DLF data access role and KMS key policy authorization statements required to configure BYOK SSE KMS. The customer master key is configured at the catalog level by using oss.sse.kms.key-id. When you create a table, you can enable SSE KMS for the table by setting the table property oss.sse.kms.enabled to true. Tables with KMS encryption enabled and tables without encryption can coexist in the same catalog.</p>
+     * <p>This operation returns the Data Lake Formation (DLF) data access role and Key Management Service (KMS) key policy authorization statements required to configure Bring Your Own Key (BYOK) server-side encryption (SSE) with KMS. The customer master key is configured at the catalog level by using the oss.sse.kms.key-id property. When you create a table, you can enable SSE-KMS for the table by setting the table property oss.sse.kms.enabled to true. Tables with KMS encryption enabled and tables without encryption can coexist in the same catalog.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the list of databases in the data lake by using a paged query with paging.</p>
+     * <p>Performs a paged query to retrieve the list of databases in the data lake by using paging.</p>
      * 
      * @param request ListDatabaseDetailsRequest
      * @return ListDatabaseDetailsResponse
@@ -2198,7 +2242,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves databases.</p>
+     * <p>Lists databases.</p>
      * 
      * @param request ListDatabasesRequest
      * @param headers map
@@ -2240,7 +2284,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves databases.</p>
+     * <p>Lists databases.</p>
      * 
      * @param request ListDatabasesRequest
      * @return ListDatabasesResponse
@@ -2308,7 +2352,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists Iceberg namespaces.</p>
+     * <p>Queries the list of Iceberg databases.</p>
      * 
      * @param request ListIcebergNamespaceDetailsRequest
      * @param headers map
@@ -2350,7 +2394,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists Iceberg namespaces.</p>
+     * <p>Queries the list of Iceberg databases.</p>
      * 
      * @param request ListIcebergNamespaceDetailsRequest
      * @return ListIcebergNamespaceDetailsResponse
@@ -2414,7 +2458,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the details of Iceberg tables.</p>
+     * <p>Queries the details of Iceberg tables.</p>
      * 
      * @param request ListIcebergTableDetailsRequest
      * @param headers map
@@ -2456,7 +2500,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the details of Iceberg tables.</p>
+     * <p>Queries the details of Iceberg tables.</p>
      * 
      * @param request ListIcebergTableDetailsRequest
      * @return ListIcebergTableDetailsResponse
@@ -2524,7 +2568,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the partitions of a data table.</p>
+     * <p>Retrieves the list of partitions for a data table.</p>
      * 
      * @param request ListPartitionsRequest
      * @param headers map
@@ -2566,7 +2610,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the partitions of a data table.</p>
+     * <p>Retrieves the list of partitions for a data table.</p>
      * 
      * @param request ListPartitionsRequest
      * @return ListPartitionsResponse
@@ -2579,7 +2623,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of partitions by their names.</p>
+     * <p>Retrieves a list of partitions by name.</p>
      * 
      * @param request ListPartitionsByNamesRequest
      * @param headers map
@@ -2613,7 +2657,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of partitions by their names.</p>
+     * <p>Retrieves a list of partitions by name.</p>
      * 
      * @param request ListPartitionsByNamesRequest
      * @return ListPartitionsByNamesResponse
@@ -2626,7 +2670,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the permission information of a specified resource or a specified principal.</p>
+     * <p>Retrieves the permissions for a specified resource or principal.</p>
      * 
      * @param request ListPermissionsRequest
      * @param headers map
@@ -2688,7 +2732,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the permission information of a specified resource or a specified principal.</p>
+     * <p>Retrieves the permissions for a specified resource or principal.</p>
      * 
      * @param request ListPermissionsRequest
      * @return ListPermissionsResponse
@@ -2701,7 +2745,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves shares.</p>
+     * <p>Retrieves a list of provided shares.</p>
      * 
      * @param request ListProvidedSharesRequest
      * @param headers map
@@ -2739,7 +2783,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves shares.</p>
+     * <p>Retrieves a list of provided shares.</p>
      * 
      * @param request ListProvidedSharesRequest
      * @return ListProvidedSharesResponse
@@ -2752,7 +2796,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves received shares.</p>
+     * <p>Retrieves the list of accepted shares.</p>
      * 
      * @param request ListReceivedSharesRequest
      * @param headers map
@@ -2790,7 +2834,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves received shares.</p>
+     * <p>Retrieves the list of accepted shares.</p>
      * 
      * @param request ListReceivedSharesRequest
      * @return ListReceivedSharesResponse
@@ -2803,7 +2847,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of receivers.</p>
+     * <p>Retrieves a list of recipients.</p>
      * 
      * @param request ListReceiversRequest
      * @param headers map
@@ -2845,7 +2889,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of receivers.</p>
+     * <p>Retrieves a list of recipients.</p>
      * 
      * @param request ListReceiversRequest
      * @return ListReceiversResponse
@@ -2858,7 +2902,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the users for a role.</p>
+     * <p>Retrieves the list of users for a role.</p>
      * 
      * @param request ListRoleUsersRequest
      * @param headers map
@@ -2900,7 +2944,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the users for a role.</p>
+     * <p>Retrieves the list of users for a role.</p>
      * 
      * @param request ListRoleUsersRequest
      * @return ListRoleUsersResponse
@@ -2913,7 +2957,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves roles.</p>
+     * <p>Retrieves a list of roles.</p>
      * 
      * @param request ListRolesRequest
      * @param headers map
@@ -2955,7 +2999,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves roles.</p>
+     * <p>Retrieves a list of roles.</p>
      * 
      * @param request ListRolesRequest
      * @return ListRolesResponse
@@ -2968,7 +3012,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Gets the receivers of a share.</p>
+     * <p>Retrieves the list of receivers in a share.</p>
      * 
      * @param request ListShareReceiversRequest
      * @param headers map
@@ -3006,7 +3050,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Gets the receivers of a share.</p>
+     * <p>Retrieves the list of receivers in a share.</p>
      * 
      * @param request ListShareReceiversRequest
      * @return ListShareReceiversResponse
@@ -3019,7 +3063,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves shared resources.</p>
+     * <p>Retrieves a list of shared resources.</p>
      * 
      * @param request ListShareResourcesRequest
      * @param headers map
@@ -3057,7 +3101,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves shared resources.</p>
+     * <p>Retrieves a list of shared resources.</p>
      * 
      * @param request ListShareResourcesRequest
      * @return ListShareResourcesResponse
@@ -3070,7 +3114,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Returns a list of table snapshots.</p>
+     * <p>Lists the snapshots of a table.</p>
      * 
      * @param request ListSnapshotsRequest
      * @param headers map
@@ -3108,7 +3152,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Returns a list of table snapshots.</p>
+     * <p>Lists the snapshots of a table.</p>
      * 
      * @param request ListSnapshotsRequest
      * @return ListSnapshotsResponse
@@ -3121,7 +3165,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of tables.</p>
+     * <p>Retrieves a list of table details.</p>
      * 
      * @param request ListTableDetailsRequest
      * @param headers map
@@ -3171,7 +3215,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of tables.</p>
+     * <p>Retrieves a list of table details.</p>
      * 
      * @param request ListTableDetailsRequest
      * @return ListTableDetailsResponse
@@ -3184,7 +3228,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of tables.</p>
+     * <p>Retrieves a list of tables in the data lake.</p>
      * 
      * @param request ListTablesRequest
      * @param headers map
@@ -3226,7 +3270,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of tables.</p>
+     * <p>Retrieves a list of tables in the data lake.</p>
      * 
      * @param request ListTablesRequest
      * @return ListTablesResponse
@@ -3239,7 +3283,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the roles assigned to a user.</p>
+     * <p>Retrieves a list of user roles.</p>
      * 
      * @param request ListUserRolesRequest
      * @param headers map
@@ -3281,7 +3325,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the roles assigned to a user.</p>
+     * <p>Retrieves a list of user roles.</p>
      * 
      * @param request ListUserRolesRequest
      * @return ListUserRolesResponse
@@ -3353,7 +3397,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the details of one or more views.</p>
+     * <p>Retrieves a list of view details.</p>
      * 
      * @param request ListViewDetailsRequest
      * @param headers map
@@ -3395,7 +3439,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Lists the details of one or more views.</p>
+     * <p>Retrieves a list of view details.</p>
      * 
      * @param request ListViewDetailsRequest
      * @return ListViewDetailsResponse
@@ -3408,7 +3452,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Returns the names of views.</p>
+     * <p>Retrieves the list of view names.</p>
      * 
      * @param request ListViewsRequest
      * @param headers map
@@ -3450,7 +3494,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Returns the names of views.</p>
+     * <p>Retrieves the list of view names.</p>
      * 
      * @param request ListViewsRequest
      * @return ListViewsResponse
@@ -3500,7 +3544,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Revokes a role from one or more users.</p>
+     * <p>Removes multiple users from a role.</p>
      * 
      * @param request RevokeRoleFromUsersRequest
      * @param headers map
@@ -3538,7 +3582,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Revokes a role from one or more users.</p>
+     * <p>Removes multiple users from a role.</p>
      * 
      * @param request RevokeRoleFromUsersRequest
      * @return RevokeRoleFromUsersResponse
@@ -3767,7 +3811,54 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates a DLF role.</p>
+     * <p>Updates the tenant access control settings.</p>
+     * 
+     * @param request UpdateAccessControlSettingsRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateAccessControlSettingsResponse
+     */
+    public UpdateAccessControlSettingsResponse updateAccessControlSettingsWithOptions(UpdateAccessControlSettingsRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.catalogVisibilityEnabled)) {
+            body.put("catalogVisibilityEnabled", request.catalogVisibilityEnabled);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateAccessControlSettings"),
+            new TeaPair("version", "2025-03-10"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/dlf/v1/auth/access-control-settings"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "none")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateAccessControlSettingsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Updates the tenant access control settings.</p>
+     * 
+     * @param request UpdateAccessControlSettingsRequest
+     * @return UpdateAccessControlSettingsResponse
+     */
+    public UpdateAccessControlSettingsResponse updateAccessControlSettings(UpdateAccessControlSettingsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.updateAccessControlSettingsWithOptions(request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Updates a role.</p>
      * 
      * @param request UpdateRoleRequest
      * @param headers map
@@ -3809,7 +3900,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates a DLF role.</p>
+     * <p>Updates a role.</p>
      * 
      * @param request UpdateRoleRequest
      * @return UpdateRoleResponse
@@ -3822,7 +3913,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the users for a role.</p>
+     * <p>Updates role users.</p>
      * 
      * @param request UpdateRoleUsersRequest
      * @param headers map
@@ -3860,7 +3951,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the users for a role.</p>
+     * <p>Updates role users.</p>
      * 
      * @param request UpdateRoleUsersRequest
      * @return UpdateRoleUsersResponse

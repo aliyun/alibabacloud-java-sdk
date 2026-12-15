@@ -59,7 +59,7 @@ public class TableSummary extends TeaModel {
     public Long latestSnapshotDataSizeInBytes;
 
     /**
-     * <p>The storage size of archive data files.</p>
+     * <p>The storage size of archived data files.</p>
      * 
      * <strong>example:</strong>
      * <p>10240</p>
@@ -77,7 +77,7 @@ public class TableSummary extends TeaModel {
     public Long objTypeColdArchiveSize;
 
     /**
-     * <p>The storage size of infrequent access data files.</p>
+     * <p>The storage size of infrequently accessed data files.</p>
      * 
      * <strong>example:</strong>
      * <p>10240</p>
@@ -114,12 +114,15 @@ public class TableSummary extends TeaModel {
 
     /**
      * <p>The storage action parameters.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;storage-lifecycle.restore-state.duration-day&quot;:&quot;1&quot;}</p>
      */
     @NameInMap("storageActionParams")
     public java.util.Map<String, String> storageActionParams;
 
     /**
-     * <p>The storage class transition time.</p>
+     * <p>The storage class conversion time.</p>
      * 
      * <strong>example:</strong>
      * <p>1767491579459</p>
@@ -191,7 +194,7 @@ public class TableSummary extends TeaModel {
     public Long totalFileCount;
 
     /**
-     * <p>The table storage capacity, in bytes.</p>
+     * <p>The storage capacity of the table, in bytes.</p>
      * 
      * <strong>example:</strong>
      * <p>1024</p>
@@ -218,7 +221,7 @@ public class TableSummary extends TeaModel {
     public Long totalMetaSizeInBytes;
 
     /**
-     * <p>The number of standard or infrequent access partitions that have not been accessed in the last 180 days.</p>
+     * <p>The number of standard or infrequently accessed partitions that have not been accessed in the last 180 days.</p>
      * 
      * <strong>example:</strong>
      * <p>0</p>

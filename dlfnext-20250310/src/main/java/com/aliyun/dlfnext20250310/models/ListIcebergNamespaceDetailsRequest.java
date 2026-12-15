@@ -5,9 +5,11 @@ import com.aliyun.tea.*;
 
 public class ListIcebergNamespaceDetailsRequest extends TeaModel {
     /**
-     * <p>The number of entries to return on each page.
-     * Default value: 1000.
-     * Maximum value: 1000.</p>
+     * <p>The page size.
+     * Default value:
+     *     1000
+     * Maximum value:
+     *     1000</p>
      * 
      * <strong>example:</strong>
      * <p>1000</p>
@@ -16,7 +18,7 @@ public class ListIcebergNamespaceDetailsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The namespace name pattern. Supports right-hand fuzzy matching with the percent sign (%).</p>
+     * <p>The SQL-style right fuzzy match pattern for databases. The percent sign (%) is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>namespace%</p>
@@ -25,7 +27,7 @@ public class ListIcebergNamespaceDetailsRequest extends TeaModel {
     public String namespaceNamePattern;
 
     /**
-     * <p>The token for the next page of results. If the response does not include this token, pass an empty string (&quot;&quot;).</p>
+     * <p>The pagination token used to retrieve the next page of results. If no token is provided in the response, pass an empty string (&quot;&quot;) or an empty character (&quot;&quot;).</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>

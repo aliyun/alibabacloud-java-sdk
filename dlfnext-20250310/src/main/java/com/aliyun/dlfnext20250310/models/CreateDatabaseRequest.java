@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateDatabaseRequest extends TeaModel {
     /**
-     * <p>The name of the database.</p>
+     * <p>The database name.</p>
      * 
      * <strong>example:</strong>
      * <p>database_name</p>
@@ -14,7 +14,10 @@ public class CreateDatabaseRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The configuration options.</p>
+     * <p>The list of configuration parameters.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;comment&quot;:&quot;Created by test&quot;}</p>
      */
     @NameInMap("options")
     public java.util.Map<String, String> options;

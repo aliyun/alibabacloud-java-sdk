@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class Schema extends TeaModel {
     /**
-     * <p>The comment for the table.</p>
+     * <p>The comment information of the table.</p>
      * 
      * <strong>example:</strong>
      * <p>description</p>
@@ -14,25 +14,28 @@ public class Schema extends TeaModel {
     public String comment;
 
     /**
-     * <p>A list of table column definitions.</p>
+     * <p>The list of field definitions for the table.</p>
      */
     @NameInMap("fields")
     public java.util.List<DataField> fields;
 
     /**
-     * <p>A list of table configuration options.</p>
+     * <p>The list of configuration parameters for the table.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;bucket&quot;:&quot;5&quot;}</p>
      */
     @NameInMap("options")
     public java.util.Map<String, String> options;
 
     /**
-     * <p>A list of partition column names.</p>
+     * <p>The list of partition field names for the table.</p>
      */
     @NameInMap("partitionKeys")
     public java.util.List<String> partitionKeys;
 
     /**
-     * <p>A list of primary key column names.</p>
+     * <p>The list of primary key field names for the table.</p>
      */
     @NameInMap("primaryKeys")
     public java.util.List<String> primaryKeys;

@@ -14,7 +14,10 @@ public class ViewSchema extends TeaModel {
     public String comment;
 
     /**
-     * <p>Queries for different engines.</p>
+     * <p>The queries for different engines.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;spark&quot;:&quot;select id from t1;&quot;}</p>
      */
     @NameInMap("dialects")
     public java.util.Map<String, String> dialects;
@@ -26,7 +29,10 @@ public class ViewSchema extends TeaModel {
     public java.util.List<DataField> fields;
 
     /**
-     * <p>The configuration parameters for the view.</p>
+     * <p>The list of configuration parameters for the view.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;k1&quot;:&quot;t1&quot;}</p>
      */
     @NameInMap("options")
     public java.util.Map<String, String> options;

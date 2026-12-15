@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListIcebergTableDetailsResponseBody extends TeaModel {
     /**
-     * <p>The token to retrieve the next page of results. If this parameter is null, all results have been returned.</p>
+     * <p>The pagination token used to retrieve the next page of data. A null value indicates that the current query has reached the last page of results.</p>
      * 
      * <strong>example:</strong>
      * <p>&quot;&quot;</p>
@@ -14,7 +14,7 @@ public class ListIcebergTableDetailsResponseBody extends TeaModel {
     public String nextPageToken;
 
     /**
-     * <p>A list of data tables.</p>
+     * <p>The list of tables.</p>
      */
     @NameInMap("tableDetails")
     public java.util.List<IcebergTable> tableDetails;

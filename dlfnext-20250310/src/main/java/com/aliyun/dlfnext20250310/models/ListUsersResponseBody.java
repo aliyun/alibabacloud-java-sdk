@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListUsersResponseBody extends TeaModel {
     /**
-     * <p>The pagination token used to retrieve the next page of results. A null value indicates that this is the last page of results.</p>
+     * <p>The pagination token used to retrieve the next page of results. A null value indicates that the current query has reached the last page of results.</p>
      * 
      * <strong>example:</strong>
      * <p>E8ABEB1C3DB893D16576269017992F57</p>
@@ -14,7 +14,7 @@ public class ListUsersResponseBody extends TeaModel {
     public String nextPageToken;
 
     /**
-     * <p>The users.</p>
+     * <p>The list of user information.</p>
      */
     @NameInMap("users")
     public java.util.List<User> users;
