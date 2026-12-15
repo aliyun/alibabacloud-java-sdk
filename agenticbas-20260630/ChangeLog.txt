@@ -1,3 +1,7 @@
+2026-12-15 Version: 1.1.1
+- Update API CreatePentestTask: add request parameters OperationInput.EnableActionReview.
+
+
 2026-11-18 Version: 1.1.0
 - Support API BatchVerifyPentestVuln.
 - Support API DescribePentestVulnDetail.
