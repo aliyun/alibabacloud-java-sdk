@@ -4797,7 +4797,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the settled Credit usage aggregated by session with paging. Inspection and alert analysis are aggregated by each task execution.</p>
+     * <p>Performs a paged query with paging to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis records are aggregated each time you execute a node.</p>
      * 
      * @param request ListAgentUsageConversationsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4849,7 +4849,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the settled Credit usage aggregated by session with paging. Inspection and alert analysis are aggregated by each task execution.</p>
+     * <p>Performs a paged query with paging to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis records are aggregated each time you execute a node.</p>
      * 
      * @param request ListAgentUsageConversationsRequest
      * @return ListAgentUsageConversationsResponse
@@ -5483,7 +5483,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The list API returns paginated results by default. The Page and PageSize parameters are optional. Run records are a list of RunItems that show the processing results of each document in each import run.
+     * <p>By default, the list operation returns paginated results. Page and PageSize are optional parameters. A run record is a list of RunItems, which displays the processing results of each document in an import run.
      * The Data list field in the response is returned as an array, and Total indicates the total number of entries that meet the conditions.</p>
      * 
      * <b>summary</b> : 
@@ -5531,7 +5531,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The list API returns paginated results by default. The Page and PageSize parameters are optional. Run records are a list of RunItems that show the processing results of each document in each import run.
+     * <p>By default, the list operation returns paginated results. Page and PageSize are optional parameters. A run record is a list of RunItems, which displays the processing results of each document in an import run.
      * The Data list field in the response is returned as an array, and Total indicates the total number of entries that meet the conditions.</p>
      * 
      * <b>summary</b> : 

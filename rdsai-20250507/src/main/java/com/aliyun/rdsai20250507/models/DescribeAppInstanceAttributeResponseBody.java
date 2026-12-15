@@ -24,6 +24,12 @@ public class DescribeAppInstanceAttributeResponseBody extends TeaModel {
 
     /**
      * <p>The reserved parameter.</p>
+     */
+    @NameInMap("Archived")
+    public Boolean archived;
+
+    /**
+     * <p>The reserved parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>Reserved parameter</p>
@@ -47,7 +53,7 @@ public class DescribeAppInstanceAttributeResponseBody extends TeaModel {
     public java.util.List<DescribeAppInstanceAttributeResponseBodyComponents> components;
 
     /**
-     * <p>The instance ID of the RDS PostgreSQL database instance associated with the AI application.</p>
+     * <p>The instance ID of the RDS PostgreSQL database connected to the AI application.</p>
      * 
      * <strong>example:</strong>
      * <p>pgm-2ze49qv594vi****</p>
@@ -56,7 +62,7 @@ public class DescribeAppInstanceAttributeResponseBody extends TeaModel {
     public String DBInstanceName;
 
     /**
-     * <p>The EIP instance ID.</p>
+     * <p>The instance ID of the EIP.</p>
      * 
      * <strong>example:</strong>
      * <p>eip-wz9sfo01afag4hxc0utq0</p>
@@ -278,6 +284,14 @@ public class DescribeAppInstanceAttributeResponseBody extends TeaModel {
     }
     public String getAppType() {
         return this.appType;
+    }
+
+    public DescribeAppInstanceAttributeResponseBody setArchived(Boolean archived) {
+        this.archived = archived;
+        return this;
+    }
+    public Boolean getArchived() {
+        return this.archived;
     }
 
     public DescribeAppInstanceAttributeResponseBody setBranchName(String branchName) {
@@ -543,7 +557,7 @@ public class DescribeAppInstanceAttributeResponseBody extends TeaModel {
          * <p>The reserved parameter.</p>
          * 
          * <strong>example:</strong>
-         * <p>Reserved parameter</p>
+         * <p>false</p>
          */
         @NameInMap("IsSystemKey")
         public Boolean isSystemKey;
@@ -561,7 +575,7 @@ public class DescribeAppInstanceAttributeResponseBody extends TeaModel {
          * <p>The reserved parameter.</p>
          * 
          * <strong>example:</strong>
-         * <p>Reserved parameter</p>
+         * <p>1073741824</p>
          */
         @NameInMap("SlsStorageBytes")
         public Long slsStorageBytes;

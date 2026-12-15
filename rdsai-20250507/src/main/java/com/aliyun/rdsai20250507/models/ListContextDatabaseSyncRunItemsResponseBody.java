@@ -47,7 +47,7 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request succeeded.</p>
+     * <p>Indicates whether the request is successful.</p>
      */
     @NameInMap("Success")
     public Boolean success;
@@ -125,7 +125,7 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
         public String ctxdbDocumentId;
 
         /**
-         * <p>The fine-grained execution status of the current synchronization item, which indicates the processing result of a single document in the current run. Common valid values include uploaded, uploaded-pending-review, upload-accepted, upload-busy, metadata-updating, metadata-updated, migrated, failed, source-failed, replace, warning, deferred, resume, skip, skipped, unsupported, and cancelled.</p>
+         * <p>The fine-grained execution status of the current synchronization item, which indicates the processing result of a single document in this run. Common valid values include uploaded, uploaded-pending-review, upload-accepted, upload-busy, metadata-updating, metadata-updated, migrated, failed, source-failed, replace, warning, deferred, resume, skip, skipped, unsupported, and cancelled.</p>
          * 
          * <strong>example:</strong>
          * <p>uploaded</p>
@@ -141,6 +141,24 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
          */
         @NameInMap("DecisionCategory")
         public String decisionCategory;
+
+        /**
+         * <p>The number of link hops, which indicates how many levels of intra-document links the document has traversed from the user&quot;s selected scope to be brought into this synchronization. The value starts from 1, and the upper limit is determined by the link follow-up depth (linkDepth) in the datasource config. If the same document is linked by multiple paths, the minimum number of hops is used. Documents within the user&quot;s selected scope (including subdocuments expanded along the folder) are not brought in by links, and null is returned.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        @NameInMap("LinkHop")
+        public Integer linkHop;
+
+        /**
+         * <p>The document ID of the source parent document on the source side. This is the previous-hop document whose body contains the link that brought the current document into this synchronization. This field is returned together with LinkHop. For documents within the user&quot;s selected scope, null is returned.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>doc-1234567890</p>
+         */
+        @NameInMap("LinkParentProviderDocumentId")
+        public String linkParentProviderDocumentId;
 
         /**
          * <p>The source document ID.</p>
@@ -173,7 +191,7 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
          * <p>The source path.</p>
          * 
          * <strong>example:</strong>
-         * <p>/Development Documents/Project Plan</p>
+         * <p>/R&amp;D Documents/Project plan</p>
          */
         @NameInMap("SourcePath")
         public String sourcePath;
@@ -191,7 +209,7 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
          * <p>The title.</p>
          * 
          * <strong>example:</strong>
-         * <p>Project Plan</p>
+         * <p>Project plan</p>
          */
         @NameInMap("Title")
         public String title;
@@ -240,6 +258,22 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
         }
         public String getDecisionCategory() {
             return this.decisionCategory;
+        }
+
+        public ListContextDatabaseSyncRunItemsResponseBodyDataItems setLinkHop(Integer linkHop) {
+            this.linkHop = linkHop;
+            return this;
+        }
+        public Integer getLinkHop() {
+            return this.linkHop;
+        }
+
+        public ListContextDatabaseSyncRunItemsResponseBodyDataItems setLinkParentProviderDocumentId(String linkParentProviderDocumentId) {
+            this.linkParentProviderDocumentId = linkParentProviderDocumentId;
+            return this;
+        }
+        public String getLinkParentProviderDocumentId() {
+            return this.linkParentProviderDocumentId;
         }
 
         public ListContextDatabaseSyncRunItemsResponseBodyDataItems setProviderDocumentId(String providerDocumentId) {
@@ -305,13 +339,13 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
          * <p>The data list.</p>
          * 
          * <strong>example:</strong>
-         * <p>[{&quot;SourceRecordId&quot;:&quot;sr-as1llqmkol****&quot;, &quot;ArtifactIndex&quot;:0, &quot;ProviderDocumentId&quot;:&quot;doc-1234567890&quot;, &quot;Title&quot;:&quot;Project Plan&quot;}]</p>
+         * <p>[{&quot;SourceRecordId&quot;:&quot;sr-as1llqmkol****&quot;, &quot;ArtifactIndex&quot;:0, &quot;ProviderDocumentId&quot;:&quot;doc-1234567890&quot;, &quot;Title&quot;:&quot;Project plan&quot;}]</p>
          */
         @NameInMap("Items")
         public java.util.List<ListContextDatabaseSyncRunItemsResponseBodyDataItems> items;
 
         /**
-         * <p>The page number. Pages start from 1.</p>
+         * <p>The page number, starting from 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
