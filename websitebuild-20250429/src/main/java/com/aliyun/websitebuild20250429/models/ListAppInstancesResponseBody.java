@@ -41,7 +41,7 @@ public class ListAppInstancesResponseBody extends TeaModel {
     public Integer currentPageNum;
 
     /**
-     * <p>The request results. When QueryMode is set to CONTENT_CREATION, only BizId, Name, Domain, and Version are guaranteed to be valid. Version returns V2.0 only for 2.0 sites, and is empty for 1.0 sites.</p>
+     * <p>The request result.</p>
      */
     @NameInMap("Data")
     public java.util.List<AppInstanceAggregate> data;
@@ -71,7 +71,8 @@ public class ListAppInstancesResponseBody extends TeaModel {
     public java.util.List<?> errorArgs;
 
     /**
-     * <p>The number of results per query. Valid values: 10 to 100. Default value: 20.</p>
+     * <p>The maximum number of results per query.</p>
+     * <p>Valid values: 10 to 100. Default value: 20.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -89,7 +90,7 @@ public class ListAppInstancesResponseBody extends TeaModel {
     public Boolean nextPage;
 
     /**
-     * <p>The token used to start the next query. This parameter is empty if no subsequent query is required.</p>
+     * <p>The token for the next query. This parameter is empty if no next query exists.</p>
      * 
      * <strong>example:</strong>
      * <p>dw+qdTi1EjVSWX/INJdYNw==</p>
@@ -125,7 +126,7 @@ public class ListAppInstancesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>In addition to the pagination limit, the server processes a maximum of the latest 1,000 records for the current query. If the number of results exceeds 1,000, <strong>ResultLimit</strong> is <strong>true</strong>. Narrow the time range and search again. Otherwise, <strong>ResultLimit</strong> is <strong>false</strong>.</p>
+     * <p>Indicates whether the result limit is reached. In addition to the pagination limit, the server processes a maximum of the latest 1,000 records for the current query. If the number of results exceeds 1,000, <strong>ResultLimit</strong> is <strong>true</strong>. Narrow the time range and search again. Otherwise, <strong>ResultLimit</strong> is <strong>false</strong>.</p>
      * 
      * <strong>example:</strong>
      * <p>False</p>
@@ -143,16 +144,16 @@ public class ListAppInstancesResponseBody extends TeaModel {
     public String rootErrorCode;
 
     /**
-     * <p>The exception message.</p>
+     * <p>The error message.</p>
      * 
      * <strong>example:</strong>
-     * <p>System exception</p>
+     * <p>System error</p>
      */
     @NameInMap("RootErrorMsg")
     public String rootErrorMsg;
 
     /**
-     * <p>The starting offset.</p>
+     * <p>The start position.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

@@ -14,6 +14,15 @@ public class AppServiceProfile extends TeaModel {
     public String bizId;
 
     /**
+     * <p>The delivery version recorded when the design service is ordered, such as V1.0 or V2.0. Subsequent changes to the site version do not change the original order record. Existing service orders that do not have this field recorded may not be returned.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>V2.0</p>
+     */
+    @NameInMap("DesignDeliveryVersion")
+    public String designDeliveryVersion;
+
+    /**
      * <p>The design type.</p>
      * 
      * <strong>example:</strong>
@@ -78,6 +87,14 @@ public class AppServiceProfile extends TeaModel {
     }
     public String getBizId() {
         return this.bizId;
+    }
+
+    public AppServiceProfile setDesignDeliveryVersion(String designDeliveryVersion) {
+        this.designDeliveryVersion = designDeliveryVersion;
+        return this;
+    }
+    public String getDesignDeliveryVersion() {
+        return this.designDeliveryVersion;
     }
 
     public AppServiceProfile setDesignType(String designType) {

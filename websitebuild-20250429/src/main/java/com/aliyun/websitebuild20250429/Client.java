@@ -1543,6 +1543,62 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Issues a short-term passwordless login link to the workspace for the designer currently assigned to the original design service order on behalf of the partner.</p>
+     * 
+     * @param request CreateDesignLoginTicketForPartnerRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateDesignLoginTicketForPartnerResponse
+     */
+    public CreateDesignLoginTicketForPartnerResponse createDesignLoginTicketForPartnerWithOptions(CreateDesignLoginTicketForPartnerRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.deliveryFlowId)) {
+            query.put("DeliveryFlowId", request.deliveryFlowId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.designerId)) {
+            query.put("DesignerId", request.designerId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
+            query.put("InstanceId", request.instanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.serviceBizId)) {
+            query.put("ServiceBizId", request.serviceBizId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateDesignLoginTicketForPartner"),
+            new TeaPair("version", "2025-04-29"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateDesignLoginTicketForPartnerResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Issues a short-term passwordless login link to the workspace for the designer currently assigned to the original design service order on behalf of the partner.</p>
+     * 
+     * @param request CreateDesignLoginTicketForPartnerRequest
+     * @return CreateDesignLoginTicketForPartnerResponse
+     */
+    public CreateDesignLoginTicketForPartnerResponse createDesignLoginTicketForPartner(CreateDesignLoginTicketForPartnerRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.createDesignLoginTicketForPartnerWithOptions(request, runtime);
+    }
+
+    /**
      * <b>description</b> :
      * <p>Generates and distributes channel drafts.</p>
      * 
@@ -3372,10 +3428,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the application instance information.</p>
+     * <p>Queries application instance information.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the application instance information.</p>
+     * <p>Queries application instance information.</p>
      * 
      * @param request GetAppInstanceForAdminRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3411,10 +3467,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the application instance information.</p>
+     * <p>Queries application instance information.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the application instance information.</p>
+     * <p>Queries application instance information.</p>
      * 
      * @param request GetAppInstanceForAdminRequest
      * @return GetAppInstanceForAdminResponse
@@ -3426,7 +3482,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the configuration information of the code generation plug-in.</p>
+     * <p>Retrieves the configuration information of the code generation plugin.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the details of an instance.</p>
@@ -3461,7 +3517,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the configuration information of the code generation plug-in.</p>
+     * <p>Retrieves the configuration information of the code generation plugin.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the details of an instance.</p>
@@ -4045,6 +4101,54 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order.</p>
+     * 
+     * @param request GetAppServiceForPartnerRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetAppServiceForPartnerResponse
+     */
+    public GetAppServiceForPartnerResponse getAppServiceForPartnerWithOptions(GetAppServiceForPartnerRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.bizId)) {
+            query.put("BizId", request.bizId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
+            query.put("InstanceId", request.instanceId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetAppServiceForPartner"),
+            new TeaPair("version", "2025-04-29"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetAppServiceForPartnerResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order.</p>
+     * 
+     * @param request GetAppServiceForPartnerRequest
+     * @return GetAppServiceForPartnerResponse
+     */
+    public GetAppServiceForPartnerResponse getAppServiceForPartner(GetAppServiceForPartnerRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getAppServiceForPartnerWithOptions(request, runtime);
+    }
+
+    /**
      * <b>description</b> :
      * <p>Retrieves the configuration information of the code generation plugin.</p>
      * 
@@ -4347,6 +4451,50 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public GetAppTokenServiceResponse getAppTokenService() throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.getAppTokenServiceWithOptions(runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the website requirement analysis details.</p>
+     * 
+     * @param request GetAppWebsiteRequirementAnalysisForPartnerRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetAppWebsiteRequirementAnalysisForPartnerResponse
+     */
+    public GetAppWebsiteRequirementAnalysisForPartnerResponse getAppWebsiteRequirementAnalysisForPartnerWithOptions(GetAppWebsiteRequirementAnalysisForPartnerRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.instanceId)) {
+            query.put("InstanceId", request.instanceId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetAppWebsiteRequirementAnalysisForPartner"),
+            new TeaPair("version", "2025-04-29"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetAppWebsiteRequirementAnalysisForPartnerResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the website requirement analysis details.</p>
+     * 
+     * @param request GetAppWebsiteRequirementAnalysisForPartnerRequest
+     * @return GetAppWebsiteRequirementAnalysisForPartnerResponse
+     */
+    public GetAppWebsiteRequirementAnalysisForPartnerResponse getAppWebsiteRequirementAnalysisForPartner(GetAppWebsiteRequirementAnalysisForPartnerRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getAppWebsiteRequirementAnalysisForPartnerWithOptions(request, runtime);
     }
 
     /**
@@ -5840,7 +5988,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries application instances.</p>
+     * <p>Queries a list of application instances.</p>
      * 
      * @param tmpReq ListAppInstancesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -5942,7 +6090,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries application instances.</p>
+     * <p>Queries a list of application instances.</p>
      * 
      * @param request ListAppInstancesRequest
      * @return ListAppInstancesResponse

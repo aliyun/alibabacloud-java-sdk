@@ -41,9 +41,9 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
     public String dynamicCode;
 
     /**
-     * <p>The dynamic error message, which is used to replace <code>%s</code> in the <strong>ErrMessage</strong> response parameter.</p>
+     * <p>The dynamic error message, which is used to replace <code>%s</code> in the error message of the <strong>ErrMessage</strong> response parameter.</p>
      * <blockquote>
-     * <p>If <strong>ErrMessage</strong> returns <strong>The Value of Input Parameter %s is not valid</strong> and <strong>DynamicMessage</strong> returns <strong>DtsJobId</strong>, the <strong>DtsJobId</strong> request parameter is invalid.</p>
+     * <p>If <strong>ErrMessage</strong> returns <strong>The Value of Input Parameter %s is not valid</strong> and <strong>DynamicMessage</strong> returns <strong>DtsJobId</strong>, it indicates that the <strong>DtsJobId</strong> request parameter is invalid.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -271,7 +271,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
 
     public static class GetAppInstanceForPartnerResponseBodyModuleAppDesignSpec extends TeaModel {
         /**
-         * <p>Specifies whether bilingual support is enabled.</p>
+         * <p>Specifies whether to use bilingual mode.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -298,7 +298,13 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public String businessScope;
 
         /**
-         * <p>The specified color. Valid values: - <strong>black</strong>: black - <strong>white</strong>: white - <strong>red</strong>: red - <strong>blue</strong>: blue.</p>
+         * <p>The specified color. Valid values:</p>
+         * <ul>
+         * <li><strong>black</strong>: Black.</li>
+         * <li><strong>white</strong>: White.</li>
+         * <li><strong>red</strong>: Red.</li>
+         * <li><strong>blue</strong>: Blue.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>style</p>
@@ -602,7 +608,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
 
     public static class GetAppInstanceForPartnerResponseBodyModuleAppOperationAddressActions extends TeaModel {
         /**
-         * <p>The action key, which uniquely identifies an operation.</p>
+         * <p>The action key used to uniquely identify an operation.</p>
          * 
          * <strong>example:</strong>
          * <p>BeginDialogue</p>
@@ -611,7 +617,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public String actionKey;
 
         /**
-         * <p>The action display text used to show the action name in the user interface.</p>
+         * <p>The action display text used to show the operation name in the user interface.</p>
          * 
          * <strong>example:</strong>
          * <p>placeHolder</p>
@@ -620,7 +626,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public String actionText;
 
         /**
-         * <p>The enabled status, which indicates whether the action is available.</p>
+         * <p>Indicates whether the operation is available.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -629,7 +635,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public Boolean enable;
 
         /**
-         * <p>The URL to which the user is redirected when the action is clicked.</p>
+         * <p>The URL to which you are redirected when you click the operation.</p>
          * 
          * <strong>example:</strong>
          * <p>placeHolder</p>
@@ -678,7 +684,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
 
     public static class GetAppInstanceForPartnerResponseBodyModuleAppOperationAddressDashboardActions extends TeaModel {
         /**
-         * <p>The action key, which uniquely identifies an operation.</p>
+         * <p>The action key used to uniquely identify an operation.</p>
          * 
          * <strong>example:</strong>
          * <p>CollectedNumber</p>
@@ -687,7 +693,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public String actionKey;
 
         /**
-         * <p>The action display text used to show the action name in the user interface.</p>
+         * <p>The action display text used to show the operation name in the user interface.</p>
          * 
          * <strong>example:</strong>
          * <p>placeHolder</p>
@@ -696,7 +702,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public String actionText;
 
         /**
-         * <p>The enabled status, which indicates whether the action is available.</p>
+         * <p>Indicates whether the operation is available.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -705,7 +711,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public Boolean enable;
 
         /**
-         * <p>The URL to which the user is redirected when the action is clicked.</p>
+         * <p>The URL to which you are redirected when you click the operation.</p>
          * 
          * <strong>example:</strong>
          * <p>placeHolder</p>
@@ -778,7 +784,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public String aiDesignUrl;
 
         /**
-         * <p>The application publishing URL.</p>
+         * <p>The application publish URL.</p>
          * 
          * <strong>example:</strong>
          * <p>placeHolder</p>
@@ -802,7 +808,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public String designUrl;
 
         /**
-         * <p>The application instance logon URL.</p>
+         * <p>The logon URL of the application instance.</p>
          * 
          * <strong>example:</strong>
          * <p>placeHolder</p>
@@ -953,7 +959,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public String qrCode;
 
         /**
-         * <p>The delivery service group type, such as DingTalk <code>dingtalk</code> or WeChat <code>wx</code>.</p>
+         * <p>The delivery service group type, such as DingTalk (<code>dingtalk</code>) or WeChat (<code>wx</code>).</p>
          * 
          * <strong>example:</strong>
          * <p>hive</p>
@@ -1034,7 +1040,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public Integer finalStepNo;
 
         /**
-         * <p>The completion time of the delivery node. The value is a UNIX timestamp in milliseconds.</p>
+         * <p>The completion time of the delivery node. It is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1767323045000</p>
@@ -1052,7 +1058,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public Boolean isContainerNode;
 
         /**
-         * <p>The ID of the OBServer node where the resource node is located.</p>
+         * <p>The ID of the OBServer node where the resource node resides.</p>
          * 
          * <strong>example:</strong>
          * <p>2927b500-c4e2-4241-bacf-0a2991c4be12</p>
@@ -1074,7 +1080,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
          * <p>The running status of the node. Valid values:</p>
          * <ul>
          * <li><strong>UP</strong>: The node is running.</li>
-         * <li><strong>DOWN</strong>: The node has failed.</li>
+         * <li><strong>DOWN</strong>: The node is faulty.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1084,7 +1090,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public String nodeStatus;
 
         /**
-         * <p>The operator role.</p>
+         * <p>The role of the operator.</p>
          * 
          * <strong>example:</strong>
          * <p>OperatorRole</p>
@@ -1199,7 +1205,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
 
     public static class GetAppInstanceForPartnerResponseBodyModuleAppServiceListOperationAddressActions extends TeaModel {
         /**
-         * <p>The action key, which uniquely identifies an operation.</p>
+         * <p>The action key used to uniquely identify an operation.</p>
          * 
          * <strong>example:</strong>
          * <p>CollectedNumber</p>
@@ -1208,7 +1214,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public String actionKey;
 
         /**
-         * <p>The action display text used to show the action name in the user interface.</p>
+         * <p>The action display text used to show the operation name in the user interface.</p>
          * 
          * <strong>example:</strong>
          * <p>ActionText</p>
@@ -1217,7 +1223,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public String actionText;
 
         /**
-         * <p>The enabled status, which indicates whether the action is available.</p>
+         * <p>Indicates whether the operation is available.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -1226,7 +1232,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public Boolean enable;
 
         /**
-         * <p>The URL to which the user is redirected when the action is clicked.</p>
+         * <p>The URL to which you are redirected when you click the operation.</p>
          * 
          * <strong>example:</strong>
          * <p>Href</p>
@@ -1275,7 +1281,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
 
     public static class GetAppInstanceForPartnerResponseBodyModuleAppServiceListOperationAddressDashboardActions extends TeaModel {
         /**
-         * <p>The action key, which uniquely identifies an operation.</p>
+         * <p>The action key used to uniquely identify an operation.</p>
          * 
          * <strong>example:</strong>
          * <p>AbortDialogue</p>
@@ -1284,7 +1290,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public String actionKey;
 
         /**
-         * <p>The action display text used to show the action name in the user interface.</p>
+         * <p>The action display text used to show the operation name in the user interface.</p>
          * 
          * <strong>example:</strong>
          * <p>ActionText</p>
@@ -1293,7 +1299,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public String actionText;
 
         /**
-         * <p>The enabled status, which indicates whether the action is available.</p>
+         * <p>Indicates whether the operation is available.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -1302,7 +1308,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public Boolean enable;
 
         /**
-         * <p>The URL to which the user is redirected when the action is clicked.</p>
+         * <p>The URL to which you are redirected when you click the operation.</p>
          * 
          * <strong>example:</strong>
          * <p>Href</p>
@@ -1375,7 +1381,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public String aiDesignUrl;
 
         /**
-         * <p>The application publishing URL.</p>
+         * <p>The application publish URL.</p>
          * 
          * <strong>example:</strong>
          * <p>AppPublishUrl</p>
@@ -1399,7 +1405,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public String designUrl;
 
         /**
-         * <p>The application instance logon URL.</p>
+         * <p>The logon URL of the application instance.</p>
          * 
          * <strong>example:</strong>
          * <p>InstanceLoginUrl</p>
@@ -1532,6 +1538,15 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public String bizId;
 
         /**
+         * <p>The delivery version recorded when the design service is ordered, such as V1.0 or V2.0. Subsequent changes to the site version do not change the original order record. This field may not be returned for existing service orders that do not have this field recorded.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>V2.0</p>
+         */
+        @NameInMap("DesignDeliveryVersion")
+        public String designDeliveryVersion;
+
+        /**
          * <p>The design type.</p>
          * 
          * <strong>example:</strong>
@@ -1632,6 +1647,14 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         }
         public String getBizId() {
             return this.bizId;
+        }
+
+        public GetAppInstanceForPartnerResponseBodyModuleAppServiceListProfile setDesignDeliveryVersion(String designDeliveryVersion) {
+            this.designDeliveryVersion = designDeliveryVersion;
+            return this;
+        }
+        public String getDesignDeliveryVersion() {
+            return this.designDeliveryVersion;
         }
 
         public GetAppInstanceForPartnerResponseBodyModuleAppServiceListProfile setDesignType(String designType) {
@@ -1736,7 +1759,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public Integer deleted;
 
         /**
-         * <p>The end time. The value is in ISO 8601 format and uses the UTC time zone (Z).</p>
+         * <p>The end time in ISO 8601 format in the UTC time zone.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-07-18T02:23:00Z</p>
@@ -1772,7 +1795,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public String gmtModified;
 
         /**
-         * <p>The application operation URL.</p>
+         * <p>The application operation address.</p>
          */
         @NameInMap("Group")
         public GetAppInstanceForPartnerResponseBodyModuleAppServiceListGroup group;
@@ -1817,7 +1840,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public String orderId;
 
         /**
-         * <p>The service configuration of the instance.</p>
+         * <p>The instance service configuration.</p>
          */
         @NameInMap("Profile")
         public GetAppInstanceForPartnerResponseBodyModuleAppServiceListProfile profile;
@@ -1850,7 +1873,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public String slug;
 
         /**
-         * <p>The start time. The value is a UNIX timestamp in milliseconds.</p>
+         * <p>The start time. It is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1754447102000</p>
@@ -2073,7 +2096,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public String gmtModified;
 
         /**
-         * <p>The user to whom the ICP filing service code belongs.</p>
+         * <p>The owner of the ICP filing service code.</p>
          * 
          * <strong>example:</strong>
          * <p>grantAliyunPk</p>
@@ -2082,7 +2105,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public String grantAliyunPk;
 
         /**
-         * <p>The phone number.</p>
+         * <p>The mobile phone number.</p>
          * 
          * <strong>example:</strong>
          * <p>138****8000</p>
@@ -2213,7 +2236,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public String partnerId;
 
         /**
-         * <p>Valid values: unknown, init, testing, and online.</p>
+         * <p>Valid values: unknown, init, testing, online.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -2326,7 +2349,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public String deployArea;
 
         /**
-         * <p>The domain name list.</p>
+         * <p>The list of domain names.</p>
          * 
          * <strong>example:</strong>
          * <p>[white:],<em>.eduresource.cn,</em>.dingtalk.com,<em>.aliyun.com,</em>.aliyuncs.com,euser.edu-aliyun.com,s-gm.mmstat.com</p>
@@ -2371,7 +2394,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public String icpbaNo;
 
         /**
-         * <p>The image list.</p>
+         * <p>The list of images.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;Image&quot;: []}</p>
@@ -2380,7 +2403,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public String imageList;
 
         /**
-         * <p>The Lx instance ID.</p>
+         * <p>The associated instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>placeHolder</p>
@@ -2389,7 +2412,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public String lxInstanceId;
 
         /**
-         * <p>The order placement time in the yyyy-MM-dd HH:mm:ss format.</p>
+         * <p>The order time in the yyyy-MM-dd HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-09-17 10:30:00</p>
@@ -2443,7 +2466,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public String previewUrl;
 
         /**
-         * <p>The current product edition. Valid values: YUNQI_NATIVE, WXZ_1_0.</p>
+         * <p>The current product edition. Valid values: YUNQI_NATIVE and WXZ_1_0.</p>
          * 
          * <strong>example:</strong>
          * <p>YUNQI_NATIVE</p>
@@ -2524,7 +2547,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public String templateId;
 
         /**
-         * <p>The text list.</p>
+         * <p>The list of text entries.</p>
          * 
          * <strong>example:</strong>
          * <p>placeHolder</p>
@@ -2895,7 +2918,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public String deployArea;
 
         /**
-         * <p>The domain name list.</p>
+         * <p>The list of domain names.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;activity.syruijia.top&quot;, &quot;admin.syruijia.top&quot;, &quot;api.syruijia.top&quot;, &quot;game-admin.syruijia.top&quot;, &quot;h5game.syruijia.top&quot;, &quot;home.syruijia.top&quot;, &quot;invite.syruijia.top&quot;]</p>
@@ -2940,7 +2963,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public String icpbaNo;
 
         /**
-         * <p>The image list.</p>
+         * <p>The list of images.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;Image&quot;: []}</p>
@@ -2949,7 +2972,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public String imageList;
 
         /**
-         * <p>The Lx instance ID.</p>
+         * <p>The associated instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>placeHolder</p>
@@ -2958,7 +2981,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public String lxInstanceId;
 
         /**
-         * <p>The order placement time in the yyyy-MM-dd HH:mm:ss format.</p>
+         * <p>The order time in the yyyy-MM-dd HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-09-17 10:30:00</p>
@@ -3075,7 +3098,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public String templateId;
 
         /**
-         * <p>The text list.</p>
+         * <p>The list of text entries.</p>
          * 
          * <strong>example:</strong>
          * <p>placeHolder</p>
@@ -3394,7 +3417,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public String buildType;
 
         /**
-         * <p>Indicates whether the instance is deleted.</p>
+         * <p>Specifies whether the instance is deleted.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -3439,7 +3462,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public String domain;
 
         /**
-         * <p>The end time. The value is in ISO 8601 format and uses the UTC time zone (Z).</p>
+         * <p>The end time in ISO 8601 format in the UTC time zone.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-05-23T15:01:25.891Z</p>
@@ -3553,7 +3576,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public String slug;
 
         /**
-         * <p>The source type. Valid value: MARKET_CLOUD_DREAM.</p>
+         * <p>The source type, such as MARKET_CLOUD_DREAM.</p>
          * 
          * <strong>example:</strong>
          * <p>MARKET_CLOUD_DREAM</p>
@@ -3862,13 +3885,13 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public java.util.List<GetAppInstanceForPartnerResponseBodyModuleAiStaffList> aiStaffList;
 
         /**
-         * <p>The design specification associated with the application.</p>
+         * <p>The design sheet associated with the application.</p>
          */
         @NameInMap("AppDesignSpec")
         public GetAppInstanceForPartnerResponseBodyModuleAppDesignSpec appDesignSpec;
 
         /**
-         * <p>The application operation URL.</p>
+         * <p>The application operation address.</p>
          */
         @NameInMap("AppOperationAddress")
         public GetAppInstanceForPartnerResponseBodyModuleAppOperationAddress appOperationAddress;
@@ -3916,7 +3939,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public String buildType;
 
         /**
-         * <p>Indicates whether the instance is deleted.</p>
+         * <p>Specifies whether the instance is deleted.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -3961,7 +3984,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public String domain;
 
         /**
-         * <p>The end time. The value is in ISO 8601 format and uses the UTC time zone (Z).</p>
+         * <p>The end time in ISO 8601 format in the UTC time zone.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-01-05T15:59:00Z</p>
@@ -4027,7 +4050,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
          * <p>The application icon.</p>
          * 
          * <strong>example:</strong>
-         * <p><a href="https://yzm.zshud.com:34901/cloud-phone/wellness_1763631730804.png">https://yzm.zshud.com:34901/cloud-phone/wellness_1763631730804.png</a></p>
+         * <p><a href="https://yzm.zshud.com:34901/cloud-phone/%E5%85%BB%E7%94%9F_1763631730804.png">https://yzm.zshud.com:34901/cloud-phone/养生_1763631730804.png</a></p>
          */
         @NameInMap("IconUrl")
         public String iconUrl;
@@ -4087,7 +4110,7 @@ public class GetAppInstanceForPartnerResponseBody extends TeaModel {
         public String slug;
 
         /**
-         * <p>The source type. Valid value: MARKET_CLOUD_DREAM.</p>
+         * <p>The source type, such as MARKET_CLOUD_DREAM.</p>
          * 
          * <strong>example:</strong>
          * <p>MARKET_CLOUD_DREAM</p>
