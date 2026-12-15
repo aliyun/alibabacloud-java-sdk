@@ -11,7 +11,7 @@ public class ListDetectionRulesResponseBody extends TeaModel {
     public java.util.List<ListDetectionRulesResponseBodyDetectionRules> detectionRules;
 
     /**
-     * <p>The maximum number of entries to return in the current request.</p>
+     * <p>The maximum number of data entries to return in this request.</p>
      * 
      * <strong>example:</strong>
      * <p>50</p>
@@ -225,7 +225,7 @@ public class ListDetectionRulesResponseBody extends TeaModel {
 
     public static class ListDetectionRulesResponseBodyDetectionRulesPlaybook extends TeaModel {
         /**
-         * <p>The input parameter configuration for calling the playbook.</p>
+         * <p>The input parameter configuration for invoking the playbook.</p>
          * 
          * <strong>example:</strong>
          * <p>[
@@ -359,10 +359,10 @@ public class ListDetectionRulesResponseBody extends TeaModel {
         /**
          * <p>The ID of the alert template for the detection rule. Valid values:</p>
          * <ul>
-         * <li>ALERT_ACTIVITY: Other alerts.</li>
-         * <li>EDR_ALERT_ACTIVITY: Endpoint detection and response alerts.</li>
-         * <li>FIREWALL_ALERT_ACTIVITY: Firewall alerts.</li>
-         * <li>WAF_ALERT_ACTIVITY: Web Application Firewall (WAF) alerts.</li>
+         * <li>ALERT_ACTIVITY: other alerts</li>
+         * <li>EDR_ALERT_ACTIVITY: endpoint detection and response alerts</li>
+         * <li>FIREWALL_ALERT_ACTIVITY: firewall alerts</li>
+         * <li>WAF_ALERT_ACTIVITY: Web Application Firewall alerts</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -390,10 +390,10 @@ public class ListDetectionRulesResponseBody extends TeaModel {
         public Integer alertThresholdCount;
 
         /**
-         * <p>The list of alert threshold fields, separated by commas.</p>
+         * <p>The list of alert threshold fields. The value is a JSON string array.</p>
          * 
          * <strong>example:</strong>
-         * <p>alert_type,ip</p>
+         * <p>[&quot;alert_type&quot;,&quot;ip&quot;]</p>
          */
         @NameInMap("AlertThresholdGroup")
         public String alertThresholdGroup;
@@ -495,9 +495,9 @@ public class ListDetectionRulesResponseBody extends TeaModel {
         /**
          * <p>The status of the detection rule. Valid values:</p>
          * <ul>
-         * <li>enabled: Enabled.</li>
-         * <li>disabled: Disabled.</li>
-         * <li>testing: Testing.</li>
+         * <li>enabled: enabled</li>
+         * <li>disabled: disabled</li>
+         * <li>testing: testing</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -533,9 +533,9 @@ public class ListDetectionRulesResponseBody extends TeaModel {
         /**
          * <p>The type of the detection rule. Valid values:</p>
          * <ul>
-         * <li>preset: Preset detection rule.</li>
-         * <li>custom: Custom detection rule.</li>
-         * <li>custom_template: Rule template.</li>
+         * <li>preset: preset detection rule</li>
+         * <li>custom: custom detection rule</li>
+         * <li>custom_template: rule template</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -562,11 +562,11 @@ public class ListDetectionRulesResponseBody extends TeaModel {
         /**
          * <p>The event aggregation type. Valid values:</p>
          * <ul>
-         * <li>none: No events are generated.</li>
-         * <li>graph_compute: Graph computing (supported by predefined rules).</li>
-         * <li>expert: Expert rule.</li>
-         * <li>passthrough: Alerting pass-through (one-to-one).</li>
-         * <li>window: Same-type aggregation (window).</li>
+         * <li>none: no event generated</li>
+         * <li>graph_compute: graph computing (supported by predefined rules)</li>
+         * <li>expert: expert rules</li>
+         * <li>passthrough: alerting pass-through (one-to-one)</li>
+         * <li>window: similar aggregation (window)</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -622,7 +622,7 @@ public class ListDetectionRulesResponseBody extends TeaModel {
         public String playbookUuid;
 
         /**
-         * <p>The start time of the scheduling. The value is a 13-digit UNIX timestamp.</p>
+         * <p>The start time of the schedule. The value is a 13-digit UNIX timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1733269771123</p>
@@ -631,7 +631,7 @@ public class ListDetectionRulesResponseBody extends TeaModel {
         public Long scheduleBeginTime;
 
         /**
-         * <p>The Cron expression for scheduling. This parameter is required when ScheduleType is set to cron.</p>
+         * <p>The cron expression for scheduling. This parameter is required when ScheduleType is set to cron.</p>
          * 
          * <strong>example:</strong>
          * <p>5m</p>
@@ -660,8 +660,8 @@ public class ListDetectionRulesResponseBody extends TeaModel {
         /**
          * <p>The scheduling type. Valid values:</p>
          * <ul>
-         * <li>fixed_rate: Fixed interval.</li>
-         * <li>cron: Cron expression.</li>
+         * <li>fixed_rate: fixed interval</li>
+         * <li>cron: cron expression</li>
          * </ul>
          * 
          * <strong>example:</strong>

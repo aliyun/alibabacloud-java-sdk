@@ -23,7 +23,7 @@ public class CreateDetectionRuleRequest extends TeaModel {
     public String alertAttCkMapping;
 
     /**
-     * <p>The alert description. You can use $$ to reference query output fields.</p>
+     * <p>The description of the alert. You can use $$ to reference query output fields.</p>
      * 
      * <strong>example:</strong>
      * <p>Alert from: $product_code$, detected network attack from $src_ip$, affected assets include: $dst_ip$</p>
@@ -57,7 +57,7 @@ public class CreateDetectionRuleRequest extends TeaModel {
     public String alertLevelMapping;
 
     /**
-     * <p>The alert name. You can use $$ to reference query output fields.</p>
+     * <p>The name of the alert. You can use $$ to reference query output fields.</p>
      * 
      * <strong>example:</strong>
      * <p>Detected high-frequency multi-type network attacks from $src_ip$</p>
@@ -99,10 +99,10 @@ public class CreateDetectionRuleRequest extends TeaModel {
     public Integer alertThresholdCount;
 
     /**
-     * <p>The list of alert threshold fields, separated by commas.</p>
+     * <p>The list of alert threshold fields. The value is a JSON string array.</p>
      * 
      * <strong>example:</strong>
-     * <p>alert_type,ip</p>
+     * <p>[&quot;alert_type&quot;,&quot;ip&quot;]</p>
      */
     @NameInMap("AlertThresholdGroup")
     public String alertThresholdGroup;
@@ -135,7 +135,7 @@ public class CreateDetectionRuleRequest extends TeaModel {
     public String alertTypeMapping;
 
     /**
-     * <p>The expression content of the detection rule.</p>
+     * <p>The content of the detection rule expression.</p>
      * 
      * <strong>example:</strong>
      * <p>*|set session mode=scan;SELECT * FROM log
@@ -157,7 +157,7 @@ public class CreateDetectionRuleRequest extends TeaModel {
     public String detectionExpressionContent;
 
     /**
-     * <p>The expression type of the detection rule. Valid values:</p>
+     * <p>The type of the detection rule expression. Valid values:</p>
      * <ul>
      * <li>sql: SQL</li>
      * <li>playbook: playbook</li>
@@ -258,7 +258,7 @@ public class CreateDetectionRuleRequest extends TeaModel {
     /**
      * <p>The event aggregation type. Valid values:</p>
      * <ul>
-     * <li>none: No events are generated.</li>
+     * <li>none: no events are generated</li>
      * <li>graph_compute: graph computing, supported by predefined rules</li>
      * <li>expert: expert rules</li>
      * <li>passthrough: alerting pass-through, one-to-one mapping</li>
@@ -326,7 +326,7 @@ public class CreateDetectionRuleRequest extends TeaModel {
     public String playbookUuid;
 
     /**
-     * <p>The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</p>
+     * <p>The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</p>
      * <ul>
      * <li>cn-hangzhou: The assets are located in the Chinese mainland.</li>
      * <li>ap-southeast-1: The assets are located outside the Chinese mainland.</li>
@@ -366,7 +366,7 @@ public class CreateDetectionRuleRequest extends TeaModel {
     public String scheduleExpression;
 
     /**
-     * <p>The maximum number of retries upon timeout. Valid values: 1 to 100.</p>
+     * <p>The maximum number of retries after a timeout. Valid values: 1 to 100.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -375,7 +375,7 @@ public class CreateDetectionRuleRequest extends TeaModel {
     public Integer scheduleMaxRetries;
 
     /**
-     * <p>The maximum timeout period. Unit: seconds. Valid values: 60 to 1800.</p>
+     * <p>The maximum timeout period in seconds. Valid values: 60 to 1800.</p>
      * 
      * <strong>example:</strong>
      * <p>60</p>
@@ -384,7 +384,7 @@ public class CreateDetectionRuleRequest extends TeaModel {
     public Integer scheduleMaxTimeout;
 
     /**
-     * <p>The scheduling type. Valid values:</p>
+     * <p>The schedule type. Valid values:</p>
      * <ul>
      * <li>fixed_rate: fixed interval</li>
      * <li>cron: cron expression</li>
@@ -397,7 +397,7 @@ public class CreateDetectionRuleRequest extends TeaModel {
     public String scheduleType;
 
     /**
-     * <p>The length of the scheduling window.</p>
+     * <p>The length of the schedule window.</p>
      * 
      * <strong>example:</strong>
      * <p>5m</p>

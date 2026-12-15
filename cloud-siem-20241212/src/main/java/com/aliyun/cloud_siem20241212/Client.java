@@ -415,6 +415,110 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>Notifications are subject to frequency and time limits.
+     * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates a data connector.</p>
+     * 
+     * @param request CreateDataConnectorRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateDataConnectorResponse
+     */
+    public CreateDataConnectorResponse createDataConnectorWithOptions(CreateDataConnectorRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.authConfigId)) {
+            body.put("AuthConfigId", request.authConfigId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.authConfigProduct)) {
+            body.put("AuthConfigProduct", request.authConfigProduct);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.authConfigVendor)) {
+            body.put("AuthConfigVendor", request.authConfigVendor);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dataConnectorConfig)) {
+            body.put("DataConnectorConfig", request.dataConnectorConfig);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dataConnectorStatus)) {
+            body.put("DataConnectorStatus", request.dataConnectorStatus);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dataConnectorType)) {
+            body.put("DataConnectorType", request.dataConnectorType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.destDataSourceId)) {
+            body.put("DestDataSourceId", request.destDataSourceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.lang)) {
+            body.put("Lang", request.lang);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.logProjectName)) {
+            body.put("LogProjectName", request.logProjectName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.logRegionId)) {
+            body.put("LogRegionId", request.logRegionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.logStoreName)) {
+            body.put("LogStoreName", request.logStoreName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            body.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.roleFor)) {
+            body.put("RoleFor", request.roleFor);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.srcDataType)) {
+            body.put("SrcDataType", request.srcDataType);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateDataConnector"),
+            new TeaPair("version", "2024-12-12"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateDataConnectorResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Notifications are subject to frequency and time limits.
+     * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates a data connector.</p>
+     * 
+     * @param request CreateDataConnectorRequest
+     * @return CreateDataConnectorResponse
+     */
+    public CreateDataConnectorResponse createDataConnector(CreateDataConnectorRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.createDataConnectorWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Creates a data ingestion policy to ingest log data from data sources into threat analysis.
      * Before you begin:</p>
      * <ol>
@@ -1589,6 +1693,62 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public CreateVendorResponse createVendor(CreateVendorRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.createVendorWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Updates a collector.</p>
+     * 
+     * @param request DeleteDataConnectorRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteDataConnectorResponse
+     */
+    public DeleteDataConnectorResponse deleteDataConnectorWithOptions(DeleteDataConnectorRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.dataConnectorId)) {
+            body.put("DataConnectorId", request.dataConnectorId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.lang)) {
+            body.put("Lang", request.lang);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            body.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.roleFor)) {
+            body.put("RoleFor", request.roleFor);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteDataConnector"),
+            new TeaPair("version", "2024-12-12"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteDataConnectorResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Updates a collector.</p>
+     * 
+     * @param request DeleteDataConnectorRequest
+     * @return DeleteDataConnectorResponse
+     */
+    public DeleteDataConnectorResponse deleteDataConnector(DeleteDataConnectorRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.deleteDataConnectorWithOptions(request, runtime);
     }
 
     /**
@@ -3096,6 +3256,134 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
+     * <p>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves the details of a data connector.</p>
+     * 
+     * @param request GetDataConnectorRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetDataConnectorResponse
+     */
+    public GetDataConnectorResponse getDataConnectorWithOptions(GetDataConnectorRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.dataConnectorId)) {
+            body.put("DataConnectorId", request.dataConnectorId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dataConnectorName)) {
+            body.put("DataConnectorName", request.dataConnectorName);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.lang)) {
+            body.put("Lang", request.lang);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            body.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.roleFor)) {
+            body.put("RoleFor", request.roleFor);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetDataConnector"),
+            new TeaPair("version", "2024-12-12"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetDataConnectorResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Retrieves the details of a data connector.</p>
+     * 
+     * @param request GetDataConnectorRequest
+     * @return GetDataConnectorResponse
+     */
+    public GetDataConnectorResponse getDataConnector(GetDataConnectorRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getDataConnectorWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries data ingestion details based on the data ingestion ID.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries data ingestion details.</p>
+     * 
+     * @param request GetDataIngestionRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetDataIngestionResponse
+     */
+    public GetDataIngestionResponse getDataIngestionWithOptions(GetDataIngestionRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.dataIngestionId)) {
+            body.put("DataIngestionId", request.dataIngestionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.lang)) {
+            body.put("Lang", request.lang);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            body.put("RegionId", request.regionId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.roleFor)) {
+            body.put("RoleFor", request.roleFor);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetDataIngestion"),
+            new TeaPair("version", "2024-12-12"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetDataIngestionResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries data ingestion details based on the data ingestion ID.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Queries data ingestion details.</p>
+     * 
+     * @param request GetDataIngestionRequest
+     * @return GetDataIngestionResponse
+     */
+    public GetDataIngestionResponse getDataIngestion(GetDataIngestionRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getDataIngestionWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Queries the log storage region, project, capacity, Logstore, and multi-account delivery settings of the current account. Before updating the multi-account configuration, read Data.DeliverySettings.ConfigurationVersion and TargetProject, and pass them to the write API operation unchanged. Capacity is measured in GB, and TTL is measured in days. Account UIDs in DeliverySettings are strings. If reading optional delivery settings fails, the cause is returned in DeliverySettingsError, while other storage information is still returned.</p>
      * 
      * <b>summary</b> : 
@@ -4354,11 +4642,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Notifications are subject to frequency and time limits.
-     * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</p>
+     * <p>Notification delivery is subject to frequency and time limits.
+     * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the list of data ingestion policies.</p>
+     * <p>Retrieves a list of data ingestion policies.</p>
      * 
      * @param tmpReq ListDataIngestionsRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4432,11 +4720,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Notifications are subject to frequency and time limits.
-     * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</p>
+     * <p>Notification delivery is subject to frequency and time limits.
+     * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the list of data ingestion policies.</p>
+     * <p>Retrieves a list of data ingestion policies.</p>
      * 
      * @param request ListDataIngestionsRequest
      * @return ListDataIngestionsResponse
@@ -4854,7 +5142,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</p>
+     * <p>Notifications are subject to frequency and time limits.
+     * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves a list of detection rules.</p>
@@ -4987,7 +5276,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</p>
+     * <p>Notifications are subject to frequency and time limits.
+     * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves a list of detection rules.</p>
@@ -7962,7 +8252,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The JsonConfig request parameter is a highly complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * <p>The JsonConfig request parameter is a complex JSON configuration. We provide a utility class to help with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates a detection rule.</p>
@@ -8145,7 +8435,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>The JsonConfig request parameter is a highly complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * <p>The JsonConfig request parameter is a complex JSON configuration. We provide a utility class to help with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates a detection rule.</p>

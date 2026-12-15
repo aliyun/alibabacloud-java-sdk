@@ -107,10 +107,10 @@ public class ListDetectionRulesRequest extends TeaModel {
      * <p>The event summaries type. Valid values:</p>
      * <ul>
      * <li>none: No events are generated.</li>
-     * <li>graph_compute: Graph computing. Supported by preset rules.</li>
+     * <li>graph_compute: Graph computing (supported by preset rules).</li>
      * <li>expert: Expert rules.</li>
      * <li>passthrough: alerting pass-through (one-to-one).</li>
-     * <li>window: Similar event aggregation (window).</li>
+     * <li>window: Similar aggregation (window).</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -158,7 +158,7 @@ public class ListDetectionRulesRequest extends TeaModel {
     public java.util.List<String> logSchemaIds;
 
     /**
-     * <p>The maximum number of entries to return in the current request.</p>
+     * <p>The maximum number of data entries to return in this request.</p>
      * 
      * <strong>example:</strong>
      * <p>50</p>
@@ -220,10 +220,10 @@ public class ListDetectionRulesRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets reside. Valid values:</p>
+     * <p>The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</p>
      * <ul>
-     * <li>cn-hangzhou: Assets reside in the Chinese mainland.</li>
-     * <li>ap-southeast-1: Assets reside outside the Chinese mainland.</li>
+     * <li>cn-hangzhou: Assets are located in the Chinese mainland.</li>
+     * <li>ap-southeast-1: Assets are located outside the Chinese mainland.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -233,7 +233,7 @@ public class ListDetectionRulesRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the user whose perspective the administrator assumes.</p>
+     * <p>The ID of the user whose perspective the administrator switches to.</p>
      * 
      * <strong>example:</strong>
      * <p>113091674488****</p>

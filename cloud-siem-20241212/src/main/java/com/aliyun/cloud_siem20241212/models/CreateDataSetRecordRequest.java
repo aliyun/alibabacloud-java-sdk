@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateDataSetRecordRequest extends TeaModel {
     /**
-     * <p>The optional request token. The operation checks for duplicate records based on the primary key of the dataset.</p>
+     * <p>An optional request token. This operation checks for duplicate records based on the primary key of the dataset.</p>
      * 
      * <strong>example:</strong>
      * <p>tf-t0-3-create-record</p>

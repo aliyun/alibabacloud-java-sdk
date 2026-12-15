@@ -34,11 +34,11 @@ public class UpdateDetectionRuleRequest extends TeaModel {
     /**
      * <p>The threat level of the alert. Valid values:</p>
      * <ul>
-     * <li>5: critical</li>
-     * <li>4: high</li>
-     * <li>3: medium</li>
-     * <li>2: low</li>
-     * <li>1: informational</li>
+     * <li>5: Critical.</li>
+     * <li>4: High.</li>
+     * <li>3: Medium.</li>
+     * <li>2: Low.</li>
+     * <li>1: Informational.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -93,10 +93,10 @@ public class UpdateDetectionRuleRequest extends TeaModel {
     public Integer alertThresholdCount;
 
     /**
-     * <p>The list of alert threshold fields, separated by commas (,).</p>
+     * <p>The list of alert threshold fields. The value is a JSON string array.</p>
      * 
      * <strong>example:</strong>
-     * <p>alert_type,ip</p>
+     * <p>[&quot;alert_type&quot;,&quot;ip&quot;]</p>
      */
     @NameInMap("AlertThresholdGroup")
     public String alertThresholdGroup;
@@ -111,7 +111,7 @@ public class UpdateDetectionRuleRequest extends TeaModel {
     public String alertThresholdPeriod;
 
     /**
-     * <p>The alerting type.</p>
+     * <p>The alert type.</p>
      * 
      * <strong>example:</strong>
      * <p>siem_rule_type_alert_storm</p>
@@ -120,7 +120,7 @@ public class UpdateDetectionRuleRequest extends TeaModel {
     public String alertType;
 
     /**
-     * <p>The alerting type mapping.</p>
+     * <p>The alert type mapping.</p>
      * 
      * <strong>example:</strong>
      * <p>Abnormal process behavior</p>
@@ -217,9 +217,9 @@ public class UpdateDetectionRuleRequest extends TeaModel {
     /**
      * <p>The type of the detection rule. Valid values:</p>
      * <ul>
-     * <li>preset: preset detection rule</li>
-     * <li>custom: custom detection rule</li>
-     * <li>custom_template: rule template</li>
+     * <li>preset: Preset detection rule.</li>
+     * <li>custom: Custom detection rule.</li>
+     * <li>custom_template: Rule template.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -239,7 +239,7 @@ public class UpdateDetectionRuleRequest extends TeaModel {
     public String entityMappings;
 
     /**
-     * <p>The event aggregation period configuration.</p>
+     * <p>The event aggregation epoch configuration.</p>
      * 
      * <strong>example:</strong>
      * <p>60m</p>
@@ -248,13 +248,13 @@ public class UpdateDetectionRuleRequest extends TeaModel {
     public String incidentAggregationExpression;
 
     /**
-     * <p>The event summaries type. Valid values:</p>
+     * <p>The event aggregation type. Valid values:</p>
      * <ul>
      * <li>none: No events are generated.</li>
-     * <li>graph_compute: graph computing (supported by preset rules)</li>
-     * <li>expert: expert rule</li>
-     * <li>passthrough: alerting pass-through (one-to-one)</li>
-     * <li>window: homogeneous aggregation (window)</li>
+     * <li>graph_compute: Graph computing. Supported by preset rules.</li>
+     * <li>expert: Expert rules.</li>
+     * <li>passthrough: Alert pass-through (one-to-one).</li>
+     * <li>window: Similar aggregation (window).</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -317,10 +317,10 @@ public class UpdateDetectionRuleRequest extends TeaModel {
     public String playbookUuid;
 
     /**
-     * <p>The region where the data management center of Threat Analysis is deployed. You must select the region of the management center based on the region where your assets are deployed. Valid values:</p>
+     * <p>The region where the data management center of Cloud Threat Detection and Response (CTDR) is located. Select the region based on where your assets are deployed. Valid values:</p>
      * <ul>
-     * <li>cn-hangzhou: Assets are deployed in the Chinese mainland.</li>
-     * <li>ap-southeast-1: Assets are deployed outside the Chinese mainland.</li>
+     * <li>cn-hangzhou: The assets are located in the Chinese mainland.</li>
+     * <li>ap-southeast-1: The assets are located outside the Chinese mainland.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -348,7 +348,7 @@ public class UpdateDetectionRuleRequest extends TeaModel {
     public Long scheduleBeginTime;
 
     /**
-     * <p>The cron expression for scheduling. This parameter is required when ScheduleType is set to cron.</p>
+     * <p>The Cron expression for scheduling. This parameter is required when ScheduleType is set to cron.</p>
      * 
      * <strong>example:</strong>
      * <p>1h</p>
@@ -377,8 +377,8 @@ public class UpdateDetectionRuleRequest extends TeaModel {
     /**
      * <p>The scheduling type. Valid values:</p>
      * <ul>
-     * <li>fixed_rate: fixed interval</li>
-     * <li>cron: cron expression</li>
+     * <li>fixed_rate: Fixed interval.</li>
+     * <li>cron: Cron expression.</li>
      * </ul>
      * 
      * <strong>example:</strong>
