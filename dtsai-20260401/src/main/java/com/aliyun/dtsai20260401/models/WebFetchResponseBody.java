@@ -16,11 +16,11 @@ public class WebFetchResponseBody extends TeaModel {
     /**
      * <p>The actual output format. Valid values:</p>
      * <ul>
-     * <li><p><strong>markdown</strong>: Markdown format.</p>
+     * <li><p><strong>markdown</strong>: Markdown format</p>
      * </li>
-     * <li><p><strong>html</strong>: HTML format.</p>
+     * <li><p><strong>html</strong>: HTML format</p>
      * </li>
-     * <li><p><strong>text</strong>: Plain text format.</p>
+     * <li><p><strong>text</strong>: plain text format</p>
      * </li>
      * </ul>
      * 
@@ -58,6 +58,24 @@ public class WebFetchResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
+     * <p>The Base64-encoded string of the original image. This parameter is returned when the input URL points to an image.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jZ1sAAAAASUVORK5CYII=</p>
+     */
+    @NameInMap("ImageBase64")
+    public String imageBase64;
+
+    /**
+     * <p>The media type of the original image, such as image/png or image/jpeg.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>image/png</p>
+     */
+    @NameInMap("ImageContentType")
+    public String imageContentType;
+
+    /**
      * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
@@ -65,6 +83,24 @@ public class WebFetchResponseBody extends TeaModel {
      */
     @NameInMap("RequestId")
     public String requestId;
+
+    /**
+     * <p>The Base64-encoded string of the web page screenshot.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jZ1sAAAAASUVORK5CYII=</p>
+     */
+    @NameInMap("ScreenshotBase64")
+    public String screenshotBase64;
+
+    /**
+     * <p>The media type of the web page screenshot, such as image/jpeg.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>image/jpeg</p>
+     */
+    @NameInMap("ScreenshotContentType")
+    public String screenshotContentType;
 
     /**
      * <p>Indicates whether the request is successful.</p>
@@ -96,12 +132,12 @@ public class WebFetchResponseBody extends TeaModel {
     /**
      * <p>The URL classification result. Valid values:</p>
      * <ul>
-     * <li><strong>static_html</strong>: Static HTML pages.</li>
-     * <li><strong>dynamic_js</strong>: Single-page application (SPA) pages that require JavaScript rendering.</li>
-     * <li><strong>audio</strong>: Audio files.</li>
-     * <li><strong>video</strong>: Video files.</li>
-     * <li><strong>document</strong>: Document files, such as PDF, Word, PPT, and Excel.</li>
-     * <li><strong>unknown</strong>: Unrecognized.</li>
+     * <li><strong>static_html</strong>: static HTML page</li>
+     * <li><strong>dynamic_js</strong>: SPA page that requires JavaScript rendering</li>
+     * <li><strong>audio</strong>: audio file</li>
+     * <li><strong>video</strong>: video file</li>
+     * <li><strong>document</strong>: document file, such as PDF, Word, PPT, or Excel</li>
+     * <li><strong>unknown</strong>: unrecognized</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -155,12 +191,44 @@ public class WebFetchResponseBody extends TeaModel {
         return this.httpStatusCode;
     }
 
+    public WebFetchResponseBody setImageBase64(String imageBase64) {
+        this.imageBase64 = imageBase64;
+        return this;
+    }
+    public String getImageBase64() {
+        return this.imageBase64;
+    }
+
+    public WebFetchResponseBody setImageContentType(String imageContentType) {
+        this.imageContentType = imageContentType;
+        return this;
+    }
+    public String getImageContentType() {
+        return this.imageContentType;
+    }
+
     public WebFetchResponseBody setRequestId(String requestId) {
         this.requestId = requestId;
         return this;
     }
     public String getRequestId() {
         return this.requestId;
+    }
+
+    public WebFetchResponseBody setScreenshotBase64(String screenshotBase64) {
+        this.screenshotBase64 = screenshotBase64;
+        return this;
+    }
+    public String getScreenshotBase64() {
+        return this.screenshotBase64;
+    }
+
+    public WebFetchResponseBody setScreenshotContentType(String screenshotContentType) {
+        this.screenshotContentType = screenshotContentType;
+        return this;
+    }
+    public String getScreenshotContentType() {
+        return this.screenshotContentType;
     }
 
     public WebFetchResponseBody setSuccess(Boolean success) {

@@ -14,13 +14,22 @@ public class WebFetchRequest extends TeaModel {
     public String agentName;
 
     /**
+     * <p>Specifies whether to return a screenshot of the web page. Default value: false. If you set this parameter to true to obtain a web page screenshot, you can read the screenshot by using ScreenshotBase64.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
+    @NameInMap("IncludeScreenshot")
+    public Boolean includeScreenshot;
+
+    /**
      * <p>The output format. Valid values:</p>
      * <ul>
-     * <li><p><strong>markdown</strong>: Markdown format.</p>
+     * <li><p><strong>markdown</strong>: Markdown format</p>
      * </li>
-     * <li><p><strong>html</strong>: HTML format.</p>
+     * <li><p><strong>html</strong>: HTML format</p>
      * </li>
-     * <li><p><strong>text</strong>: Plain text format.</p>
+     * <li><p><strong>text</strong>: plain text format</p>
      * </li>
      * </ul>
      * 
@@ -41,7 +50,7 @@ public class WebFetchRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>Reserved for system use. You do not need to specify this parameter.</p>
+     * <p>Reserved. You do not need to specify this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -70,6 +79,14 @@ public class WebFetchRequest extends TeaModel {
     }
     public String getAgentName() {
         return this.agentName;
+    }
+
+    public WebFetchRequest setIncludeScreenshot(Boolean includeScreenshot) {
+        this.includeScreenshot = includeScreenshot;
+        return this;
+    }
+    public Boolean getIncludeScreenshot() {
+        return this.includeScreenshot;
     }
 
     public WebFetchRequest setOutputFormat(String outputFormat) {

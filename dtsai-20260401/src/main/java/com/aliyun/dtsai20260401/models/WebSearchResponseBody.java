@@ -32,7 +32,7 @@ public class WebSearchResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The search query statement.</p>
+     * <p>The search query statement returned when the synchronous search is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>Spring Boot</p>
@@ -50,7 +50,13 @@ public class WebSearchResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The list of search results.</p>
+     * <p>The list of screenshots of the search engine result pages returned when the synchronous search is successful and IncludeScreenshot is set to true. An empty array is returned if no screenshots are available.</p>
+     */
+    @NameInMap("SearchPageScreenshots")
+    public java.util.List<WebSearchResponseBodySearchPageScreenshots> searchPageScreenshots;
+
+    /**
+     * <p>The list of results returned when the synchronous search is successful.</p>
      */
     @NameInMap("SearchResult")
     public java.util.List<WebSearchResponseBodySearchResult> searchResult;
@@ -65,7 +71,7 @@ public class WebSearchResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The actual total number of returned results.</p>
+     * <p>The total number of actual results returned when the synchronous search is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -118,6 +124,14 @@ public class WebSearchResponseBody extends TeaModel {
         return this.requestId;
     }
 
+    public WebSearchResponseBody setSearchPageScreenshots(java.util.List<WebSearchResponseBodySearchPageScreenshots> searchPageScreenshots) {
+        this.searchPageScreenshots = searchPageScreenshots;
+        return this;
+    }
+    public java.util.List<WebSearchResponseBodySearchPageScreenshots> getSearchPageScreenshots() {
+        return this.searchPageScreenshots;
+    }
+
     public WebSearchResponseBody setSearchResult(java.util.List<WebSearchResponseBodySearchResult> searchResult) {
         this.searchResult = searchResult;
         return this;
@@ -142,7 +156,158 @@ public class WebSearchResponseBody extends TeaModel {
         return this.totalResults;
     }
 
+    public static class WebSearchResponseBodySearchPageScreenshots extends TeaModel {
+        /**
+         * <p>The Base64 encoding of the original screenshot bytes.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jZ1sAAAAASUVORK5CYII=</p>
+         */
+        @NameInMap("DataBase64")
+        public String dataBase64;
+
+        /**
+         * <p>The error message returned when the screenshot generation for the page fails.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>TargetClosedError</p>
+         */
+        @NameInMap("Error")
+        public String error;
+
+        /**
+         * <p>The media type of the screenshot data, such as image/jpeg.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>image/png</p>
+         */
+        @NameInMap("MimeType")
+        public String mimeType;
+
+        /**
+         * <p>The starting offset of the search engine result page, starting from 0.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
+        @NameInMap("PageOffset")
+        public Integer pageOffset;
+
+        /**
+         * <p>The URL of the search engine result page for which the screenshot is generated.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://www.baidu.com/s?wd=DTS">https://www.baidu.com/s?wd=DTS</a></p>
+         */
+        @NameInMap("PageUrl")
+        public String pageUrl;
+
+        /**
+         * <p>The list of result URLs on the search result page.</p>
+         */
+        @NameInMap("ResultUrls")
+        public java.util.List<String> resultUrls;
+
+        /**
+         * <p>The search engine that generated the result page screenshot.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>baidu</p>
+         */
+        @NameInMap("SearchEngine")
+        public String searchEngine;
+
+        public static WebSearchResponseBodySearchPageScreenshots build(java.util.Map<String, ?> map) throws Exception {
+            WebSearchResponseBodySearchPageScreenshots self = new WebSearchResponseBodySearchPageScreenshots();
+            return TeaModel.build(map, self);
+        }
+
+        public WebSearchResponseBodySearchPageScreenshots setDataBase64(String dataBase64) {
+            this.dataBase64 = dataBase64;
+            return this;
+        }
+        public String getDataBase64() {
+            return this.dataBase64;
+        }
+
+        public WebSearchResponseBodySearchPageScreenshots setError(String error) {
+            this.error = error;
+            return this;
+        }
+        public String getError() {
+            return this.error;
+        }
+
+        public WebSearchResponseBodySearchPageScreenshots setMimeType(String mimeType) {
+            this.mimeType = mimeType;
+            return this;
+        }
+        public String getMimeType() {
+            return this.mimeType;
+        }
+
+        public WebSearchResponseBodySearchPageScreenshots setPageOffset(Integer pageOffset) {
+            this.pageOffset = pageOffset;
+            return this;
+        }
+        public Integer getPageOffset() {
+            return this.pageOffset;
+        }
+
+        public WebSearchResponseBodySearchPageScreenshots setPageUrl(String pageUrl) {
+            this.pageUrl = pageUrl;
+            return this;
+        }
+        public String getPageUrl() {
+            return this.pageUrl;
+        }
+
+        public WebSearchResponseBodySearchPageScreenshots setResultUrls(java.util.List<String> resultUrls) {
+            this.resultUrls = resultUrls;
+            return this;
+        }
+        public java.util.List<String> getResultUrls() {
+            return this.resultUrls;
+        }
+
+        public WebSearchResponseBodySearchPageScreenshots setSearchEngine(String searchEngine) {
+            this.searchEngine = searchEngine;
+            return this;
+        }
+        public String getSearchEngine() {
+            return this.searchEngine;
+        }
+
+    }
+
     public static class WebSearchResponseBodySearchResult extends TeaModel {
+        /**
+         * <p>The original URL of the result on the search engine result page, which retains the address before redirection. This parameter is returned when IncludeOriginalUrl is set to true and the search engine provides the URL.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://www.baidu.com/link?url=example">https://www.baidu.com/link?url=example</a></p>
+         */
+        @NameInMap("OriginalUrl")
+        public String originalUrl;
+
+        /**
+         * <p>The search engine from which the result is retrieved.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>baidu</p>
+         */
+        @NameInMap("SearchEngine")
+        public String searchEngine;
+
+        /**
+         * <p>The URL of the search engine result page that contains the result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://www.baidu.com/s?wd=DTS">https://www.baidu.com/s?wd=DTS</a></p>
+         */
+        @NameInMap("SearchEngineUrl")
+        public String searchEngineUrl;
+
         /**
          * <p>The summary of the web page content.</p>
          * 
@@ -173,6 +338,30 @@ public class WebSearchResponseBody extends TeaModel {
         public static WebSearchResponseBodySearchResult build(java.util.Map<String, ?> map) throws Exception {
             WebSearchResponseBodySearchResult self = new WebSearchResponseBodySearchResult();
             return TeaModel.build(map, self);
+        }
+
+        public WebSearchResponseBodySearchResult setOriginalUrl(String originalUrl) {
+            this.originalUrl = originalUrl;
+            return this;
+        }
+        public String getOriginalUrl() {
+            return this.originalUrl;
+        }
+
+        public WebSearchResponseBodySearchResult setSearchEngine(String searchEngine) {
+            this.searchEngine = searchEngine;
+            return this;
+        }
+        public String getSearchEngine() {
+            return this.searchEngine;
+        }
+
+        public WebSearchResponseBodySearchResult setSearchEngineUrl(String searchEngineUrl) {
+            this.searchEngineUrl = searchEngineUrl;
+            return this;
+        }
+        public String getSearchEngineUrl() {
+            return this.searchEngineUrl;
         }
 
         public WebSearchResponseBodySearchResult setSnippet(String snippet) {
