@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class PublishAppConfigRequest extends TeaModel {
     /**
-     * <p>The agent ID. This parameter must be the AgentId returned by the AddAppAgent operation after the agent is added.</p>
+     * <p>The agent ID. This parameter must be the AgentId returned after an agent is added by calling the AddAppAgent operation.</p>
      * 
      * <strong>example:</strong>
      * <p>ag.abcxxx</p>
@@ -23,7 +23,7 @@ public class PublishAppConfigRequest extends TeaModel {
     public String agentName;
 
     /**
-     * <p>The application ID. This parameter must be the AppId returned by the AddAppConfig operation after the application is created.</p>
+     * <p>The app ID. This parameter must be the AppId returned after an app is created by calling the AddAppConfig operation.</p>
      * 
      * <strong>example:</strong>
      * <p>txt_check_agent_01</p>
@@ -32,10 +32,10 @@ public class PublishAppConfigRequest extends TeaModel {
     public String appId;
 
     /**
-     * <p>The configuration details. The value is a JSON string. The outer object contains the agentItemConfigs field, and its value is a re-serialized JSON array string (a double-nested structure) represented as a sequence of characters. Each array element in agentItemConfigs is an agent configuration object. Supported fields include agentId (string, the agent ID. Use the actual value returned by AddAppAgent or a clear placeholder such as <your-agent-id>), name (string, the agent name), and enable (boolean, specifies whether to enable the agent). Differences and connections with the Config parameter of ModifyAppAgent: The Config parameter of ModifyAppAgent describes the runtime configuration of a single agent (model, scene, or labelConfig), and you must first configure the agent by calling ModifyAppAgent. The Config parameter of this operation aggregates all agent entries (agentItemConfigs) under the application for overall publishing.</p>
+     * <p>The configuration details. The value is a JSON string. The outer object contains the agentItemConfigs field, whose value is a serialized JSON array string (a double-nested structure). Each element in the agentItemConfigs array is an agent configuration object. Supported fields include: agentId (string, the agent ID. Use the actual value returned by AddAppAgent or a clear placeholder such as <your-agent-id>), name (string, the agent name), and enable (boolean, specifies whether to enable the agent). Differences and connections with the Config parameter of ModifyAppAgent: The Config parameter of ModifyAppAgent describes the runtime configuration (model/scene/labelConfig) of a single agent, and you must first configure the agent by calling ModifyAppAgent. The Config parameter of this operation aggregates all agent entries (agentItemConfigs) under the app for overall publishing.</p>
      * 
      * <strong>example:</strong>
-     * <p>{&quot;agentItemConfigs&quot;: &quot;[{\&quot;agentId\&quot;:\&quot;ag.abcxxx\&quot;,\&quot;enable\&quot;:true,\&quot;name\&quot;:\&quot;Agent 1\&quot;}]&quot;}</p>
+     * <p>{&quot;agentItemConfigs&quot;: &quot;[{&quot;agentId&quot;:&quot;ag.abcxxx&quot;,&quot;enable&quot;:true,&quot;name&quot;:&quot;Agent 1&quot;}]&quot;}</p>
      */
     @NameInMap("Config")
     public String config;

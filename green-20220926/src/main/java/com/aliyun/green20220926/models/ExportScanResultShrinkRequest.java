@@ -23,6 +23,24 @@ public class ExportScanResultShrinkRequest extends TeaModel {
     public String endDate;
 
     /**
+     * <p>The export mode.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>async</p>
+     */
+    @NameInMap("ExportMode")
+    public String exportMode;
+
+    /**
+     * <p>The export name.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Model Protection-2026-12-09 00:00:00 to 2026-12-15 23:59:59</p>
+     */
+    @NameInMap("ExportName")
+    public String exportName;
+
+    /**
      * <p>The number of entries per page.</p>
      * 
      * <strong>example:</strong>
@@ -57,6 +75,15 @@ public class ExportScanResultShrinkRequest extends TeaModel {
      */
     @NameInMap("ResourceType")
     public String resourceType;
+
+    /**
+     * <p>The export scenario.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>SCAN_RESULT_EXPORT_MODEL_PROTECTION</p>
+     */
+    @NameInMap("Scene")
+    public String scene;
 
     /**
      * <p>The sort field.</p>
@@ -97,6 +124,22 @@ public class ExportScanResultShrinkRequest extends TeaModel {
         return this.endDate;
     }
 
+    public ExportScanResultShrinkRequest setExportMode(String exportMode) {
+        this.exportMode = exportMode;
+        return this;
+    }
+    public String getExportMode() {
+        return this.exportMode;
+    }
+
+    public ExportScanResultShrinkRequest setExportName(String exportName) {
+        this.exportName = exportName;
+        return this;
+    }
+    public String getExportName() {
+        return this.exportName;
+    }
+
     public ExportScanResultShrinkRequest setPageSize(Integer pageSize) {
         this.pageSize = pageSize;
         return this;
@@ -127,6 +170,14 @@ public class ExportScanResultShrinkRequest extends TeaModel {
     }
     public String getResourceType() {
         return this.resourceType;
+    }
+
+    public ExportScanResultShrinkRequest setScene(String scene) {
+        this.scene = scene;
+        return this;
+    }
+    public String getScene() {
+        return this.scene;
     }
 
     public ExportScanResultShrinkRequest setSortShrink(String sortShrink) {

@@ -56,7 +56,7 @@ public class GetAiAppNodeDetailResponseBody extends TeaModel {
     public String nodeType;
 
     /**
-     * <p>The request ID, which is assigned by the backend to uniquely identify a request. You can use this ID to troubleshoot issues.</p>
+     * <p>The request ID provided by the backend to uniquely identify a request. You can use this ID to troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAA-BBBB-CCCCC-DDDD-EEEEEEEE****</p>
@@ -221,7 +221,7 @@ public class GetAiAppNodeDetailResponseBody extends TeaModel {
          * <p>The name.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>Sample event</p>
          */
         @NameInMap("Name")
         public String name;
@@ -236,7 +236,7 @@ public class GetAiAppNodeDetailResponseBody extends TeaModel {
         public String riskLevel;
 
         /**
-         * <p>The time when the event occurred. Specify the time in the yyyy-MM-dd HH:mm:ss format.</p>
+         * <p>The time when the event occurred, in the yyyy-MM-dd HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-01-01 16:08:38</p>
@@ -245,10 +245,10 @@ public class GetAiAppNodeDetailResponseBody extends TeaModel {
         public String time;
 
         /**
-         * <p>The trace ID, which is used to precisely query trace information.</p>
+         * <p>The trace ID, which is used to accurately query trace information.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxxxx</p>
+         * <p>0abb7ee117615311812886711e0a15</p>
          */
         @NameInMap("TraceId")
         public String traceId;

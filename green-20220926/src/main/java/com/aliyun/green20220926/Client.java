@@ -1870,10 +1870,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API operation must be used in conjunction with the Image Moderation Enhanced Edition API. After calling the Image Moderation Enhanced Edition API, you can call this operation to obtain more detection information. This API operation is free of charge.</p>
+     * <p>API operation must be used in conjunction with the Image Moderation Enhancement Edition API. After you call the Image Moderation Enhancement Edition API, you can call API operation to obtain more scan information. API operation is free of charge.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves OSS results v2.</p>
+     * <p>Retrieves OSS scan results V2.</p>
      * 
      * @param request DescribeOssV2ResultRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1929,10 +1929,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>This API operation must be used in conjunction with the Image Moderation Enhanced Edition API. After calling the Image Moderation Enhanced Edition API, you can call this operation to obtain more detection information. This API operation is free of charge.</p>
+     * <p>API operation must be used in conjunction with the Image Moderation Enhancement Edition API. After you call the Image Moderation Enhancement Edition API, you can call API operation to obtain more scan information. API operation is free of charge.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves OSS results v2.</p>
+     * <p>Retrieves OSS scan results V2.</p>
      * 
      * @param request DescribeOssV2ResultRequest
      * @return DescribeOssV2ResultResponse
@@ -2308,6 +2308,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
             body.put("EndDate", request.endDate);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.exportMode)) {
+            body.put("ExportMode", request.exportMode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.exportName)) {
+            body.put("ExportName", request.exportName);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
             body.put("PageSize", request.pageSize);
         }
@@ -2318,6 +2326,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.resourceType)) {
             body.put("ResourceType", request.resourceType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.scene)) {
+            body.put("Scene", request.scene);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.sortShrink)) {
@@ -2480,7 +2492,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the statistics of an AI application.</p>
+     * <p>Retrieves the statistical data of an AI application.</p>
      * 
      * @param request GetAiAppDetailStatRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2524,7 +2536,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the statistics of an AI application.</p>
+     * <p>Retrieves the statistical data of an AI application.</p>
      * 
      * @param request GetAiAppDetailStatRequest
      * @return GetAiAppDetailStatResponse
@@ -2594,7 +2606,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>AI applications must be created through the Model Studio or Dify platform. Call chain: ListAiAppByPage (to obtain the AppId) → GetAiAppDetailTopo (to obtain the NodeId, NodeName, and NodeType) → GetAiAppNodeDetail.</p>
+     * <p>AI applications must be created through the Model Studio or Dify platform. Call chain: ListAiAppByPage (obtain AppId) → GetAiAppDetailTopo (obtain NodeId, NodeName, and NodeType) → GetAiAppNodeDetail.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves the details of an app node.</p>
@@ -2653,7 +2665,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>AI applications must be created through the Model Studio or Dify platform. Call chain: ListAiAppByPage (to obtain the AppId) → GetAiAppDetailTopo (to obtain the NodeId, NodeName, and NodeType) → GetAiAppNodeDetail.</p>
+     * <p>AI applications must be created through the Model Studio or Dify platform. Call chain: ListAiAppByPage (obtain AppId) → GetAiAppDetailTopo (obtain NodeId, NodeName, and NodeType) → GetAiAppNodeDetail.</p>
      * 
      * <b>summary</b> : 
      * <p>Retrieves the details of an app node.</p>
@@ -3902,7 +3914,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the OSS detection user status.</p>
+     * <p>Retrieves the user status for OSS detection.</p>
      * 
      * @param request GetOssCheckStatusRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3934,7 +3946,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the OSS detection user status.</p>
+     * <p>Retrieves the user status for OSS detection.</p>
      * 
      * @param request GetOssCheckStatusRequest
      * @return GetOssCheckStatusResponse
@@ -6132,7 +6144,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Prerequisites: Before calling ModifyFeatureConfig, call GetFeatureConfig to query valid Type/Field combinations and their corresponding Config structures. Submit modifications based on the query results to avoid configuration update failures caused by invalid combinations.</p>
+     * <p>Prerequisites: Before you call ModifyFeatureConfig, call GetFeatureConfig to query valid Type and Field combinations and their corresponding Config structures. Submit modifications based on the query results to prevent configuration update failures caused by invalid combinations.</p>
      * 
      * <b>summary</b> : 
      * <p>Saves the feature configuration.</p>
@@ -6193,7 +6205,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Prerequisites: Before calling ModifyFeatureConfig, call GetFeatureConfig to query valid Type/Field combinations and their corresponding Config structures. Submit modifications based on the query results to avoid configuration update failures caused by invalid combinations.</p>
+     * <p>Prerequisites: Before you call ModifyFeatureConfig, call GetFeatureConfig to query valid Type and Field combinations and their corresponding Config structures. Submit modifications based on the query results to prevent configuration update failures caused by invalid combinations.</p>
      * 
      * <b>summary</b> : 
      * <p>Saves the feature configuration.</p>
@@ -6352,7 +6364,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Saves and publishes the application configuration.</p>
+     * <p>Saves and publishes the app configuration.</p>
      * 
      * @param request PublishAppConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6408,7 +6420,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Saves and publishes the application configuration.</p>
+     * <p>Saves and publishes the app configuration.</p>
      * 
      * @param request PublishAppConfigRequest
      * @return PublishAppConfigResponse
@@ -6766,7 +6778,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the scan status of an AI application.</p>
+     * <p>Updates the scan status of AI applications.</p>
      * 
      * @param request UpdateAiAppScanStatusRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6806,7 +6818,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates the scan status of an AI application.</p>
+     * <p>Updates the scan status of AI applications.</p>
      * 
      * @param request UpdateAiAppScanStatusRequest
      * @return UpdateAiAppScanStatusResponse

@@ -50,7 +50,7 @@ public class GetAiAppDetailStatResponseBody extends TeaModel {
     public Float modelCountDau;
 
     /**
-     * <p>The request ID assigned by the backend to uniquely identify the request. You can use this ID to troubleshoot issues.</p>
+     * <p>The ID assigned by the backend to uniquely identify a request. You can use this ID to troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAA-BBBB-CCCCC-DDDD-EEEEEEEE****</p>
@@ -68,7 +68,7 @@ public class GetAiAppDetailStatResponseBody extends TeaModel {
     public Long riskEventCount;
 
     /**
-     * <p>The number of tokens consumed.</p>
+     * <p>The number of consumed tokens.</p>
      * 
      * <strong>example:</strong>
      * <p>11000</p>
@@ -77,7 +77,7 @@ public class GetAiAppDetailStatResponseBody extends TeaModel {
     public Long tokenCount;
 
     /**
-     * <p>The day-over-day comparison of the number of tokens consumed.</p>
+     * <p>The day-over-day comparison of the number of consumed tokens.</p>
      * 
      * <strong>example:</strong>
      * <p>-0.15</p>

@@ -22,9 +22,9 @@ public class UpdateAiAppScanStatusResponseBody extends TeaModel {
     /**
      * <p>The status. Valid values:</p>
      * <ul>
-     * <li>SUCCESS: Success.</li>
-     * <li>PARTIAL_SUCCESS: Partial success.</li>
-     * <li>FAILED: Failure.</li>
+     * <li>SUCCESS: Succeeded.</li>
+     * <li>PARTIAL_SUCCESS: Partially succeeded.</li>
+     * <li>FAILED: Failed.</li>
      * </ul>
      * 
      * <strong>example:</strong>

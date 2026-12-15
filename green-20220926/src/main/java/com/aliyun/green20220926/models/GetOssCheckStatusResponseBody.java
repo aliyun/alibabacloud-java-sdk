@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetOssCheckStatusResponseBody extends TeaModel {
     /**
-     * <p>Bid。</p>
+     * <p>The Alibaba Cloud account ID (Bid).</p>
      * 
      * <strong>example:</strong>
      * <p>26842</p>
@@ -26,13 +26,13 @@ public class GetOssCheckStatusResponseBody extends TeaModel {
      * <p>The commodity code.</p>
      * 
      * <strong>example:</strong>
-     * <p>xxx</p>
+     * <p>lvwang_cip_public_cn</p>
      */
     @NameInMap("CommodityCode")
     public String commodityCode;
 
     /**
-     * <p>Indicates whether there is an overdue payment.</p>
+     * <p>Indicates whether the account has overdue payments.</p>
      * 
      * <strong>example:</strong>
      * <p>False</p>
@@ -41,7 +41,7 @@ public class GetOssCheckStatusResponseBody extends TeaModel {
     public Boolean indebt;
 
     /**
-     * <p>Indicates whether Security Center is authorized.</p>
+     * <p>Indicates whether RAM authorization is granted.</p>
      * 
      * <strong>example:</strong>
      * <p>True</p>
@@ -50,7 +50,7 @@ public class GetOssCheckStatusResponseBody extends TeaModel {
     public String ramStatus;
 
     /**
-     * <p>The ID assigned by the backend to uniquely identify a request. This ID can be used for troubleshooting.</p>
+     * <p>The ID assigned by the backend to uniquely identify a request. This ID can be used to troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAA-BBBB-CCCCC-DDDD-EEEEEEEE****</p>

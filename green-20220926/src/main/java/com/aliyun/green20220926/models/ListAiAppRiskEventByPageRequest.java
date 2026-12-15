@@ -44,7 +44,7 @@ public class ListAiAppRiskEventByPageRequest extends TeaModel {
      * <p>The query parameters.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;Lang\&quot;:\&quot;zh\&quot;}</p>
+     * <p>{&quot;Lang&quot;:&quot;zh&quot;}</p>
      */
     @NameInMap("Query")
     public String query;

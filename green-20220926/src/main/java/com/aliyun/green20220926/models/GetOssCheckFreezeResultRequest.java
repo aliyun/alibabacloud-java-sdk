@@ -44,7 +44,7 @@ public class GetOssCheckFreezeResultRequest extends TeaModel {
      * <p>The query conditions. Note: This parameter is actually required. You must provide a JSON string that contains the TaskId field, such as {&quot;TaskId&quot;:&quot;P_XXX&quot;}. If this parameter is not provided, the API returns a 400 error (oss.check.task.not.exists).</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;TaskId\&quot;:\&quot;P_O3SI0I\&quot;}</p>
+     * <p>{&quot;TaskId&quot;:&quot;P_O3SI0I&quot;}</p>
      */
     @NameInMap("Query")
     public String query;

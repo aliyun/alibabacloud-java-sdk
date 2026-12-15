@@ -77,7 +77,7 @@ public class ListAppConfigHistoryResponseBody extends TeaModel {
          * <p><strong>[Deprecated]</strong> The configuration details.</p>
          * 
          * <strong>example:</strong>
-         * <p>{&quot;agentItemConfigs&quot;: &quot;[{\&quot;agentId\&quot;:\&quot;ag.abcxxx\&quot;,\&quot;enable\&quot;:true,\&quot;name\&quot;:\&quot;Agent 1\&quot;}]&quot;}</p>
+         * <p>{&quot;agentItemConfigs&quot;: &quot;[{&quot;agentId&quot;:&quot;ag.abcxxx&quot;,&quot;enable&quot;:true,&quot;name&quot;:&quot;Agent 1&quot;}]&quot;}</p>
          */
         @NameInMap("CustomConfig")
         public java.util.Map<String, ?> customConfig;
@@ -252,7 +252,7 @@ public class ListAppConfigHistoryResponseBody extends TeaModel {
          * <p><strong>[Deprecated]</strong> The configuration details.</p>
          * 
          * <strong>example:</strong>
-         * <p>{&quot;agentItemConfigs&quot;: &quot;[{\&quot;agentId\&quot;:\&quot;ag.abcxxx\&quot;,\&quot;enable\&quot;:true,\&quot;name\&quot;:\&quot;Agent 1\&quot;}]&quot;}</p>
+         * <p>{&quot;agentItemConfigs&quot;: &quot;[{&quot;agentId&quot;:&quot;ag.abcxxx&quot;,&quot;enable&quot;:true,&quot;name&quot;:&quot;Agent 1&quot;}]&quot;}</p>
          */
         @NameInMap("CustomConfig")
         public java.util.Map<String, ?> customConfig;

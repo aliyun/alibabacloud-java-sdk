@@ -8,7 +8,7 @@ public class CreatePreCheckRequest extends TeaModel {
      * <p>The filter configuration for each bucket. This parameter can be parsed as a JSON map. The key is the bucket name, and the value is the filter configuration, which includes prefix and suffix filters and a list of filter characters.</p>
      * 
      * <strong>example:</strong>
-     * <p>&quot;{\&quot;test-bucket1\&quot;:{\&quot;prefixFilterType\&quot;:\&quot;include\&quot;,\&quot;prefixFilters\&quot;:[\&quot;test1\&quot;]},\&quot;test-bucket2\&quot;:{\&quot;prefixFilterType\&quot;:\&quot;exclude\&quot;,\&quot;prefixFilters\&quot;:[\&quot;test2\&quot;]}}&quot;</p>
+     * <p>&quot;{&quot;test-bucket1&quot;:{&quot;prefixFilterType&quot;:&quot;include&quot;,&quot;prefixFilters&quot;:[&quot;test1&quot;]},&quot;test-bucket2&quot;:{&quot;prefixFilterType&quot;:&quot;exclude&quot;,&quot;prefixFilters&quot;:[&quot;test2&quot;]}}&quot;</p>
      */
     @NameInMap("BucketPrefixFilterConfig")
     public String bucketPrefixFilterConfig;
@@ -17,7 +17,7 @@ public class CreatePreCheckRequest extends TeaModel {
      * <p>The buckets.</p>
      * 
      * <strong>example:</strong>
-     * <p>[{\&quot;Bucket\&quot;:\&quot;bucket01-test\&quot;,\&quot;Region\&quot;:\&quot;cn-beijing\&quot;}]</p>
+     * <p>[{&quot;Bucket&quot;:&quot;bucket01-test&quot;,&quot;Region&quot;:&quot;cn-beijing&quot;}]</p>
      */
     @NameInMap("Buckets")
     public String buckets;

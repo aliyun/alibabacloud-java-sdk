@@ -8,7 +8,7 @@ public class GetFeatureConfigRequest extends TeaModel {
      * <p>The query conditions.</p>
      * 
      * <strong>example:</strong>
-     * <p>{\&quot;Lang\&quot;:\&quot;zh\&quot;,\&quot;CategoryType\&quot;:1,\&quot;Default\&quot;:false,\&quot;ParentCategoryId\&quot;:1720}</p>
+     * <p>{&quot;Lang&quot;:&quot;zh&quot;,&quot;CategoryType&quot;:1,&quot;Default&quot;:false,&quot;ParentCategoryId&quot;:1720}</p>
      */
     @NameInMap("Query")
     public String query;

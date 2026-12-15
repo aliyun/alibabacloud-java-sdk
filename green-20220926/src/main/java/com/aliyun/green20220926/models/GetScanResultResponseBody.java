@@ -38,7 +38,7 @@ public class GetScanResultResponseBody extends TeaModel {
     public String msg;
 
     /**
-     * <p>The ID assigned by the backend to uniquely identify the request. You can use this ID to troubleshoot issues.</p>
+     * <p>The ID assigned by the backend to uniquely identify a request. You can use this ID to troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAA-BBBB-CCCCC-DDDD-EEEEEEEE****</p>
@@ -110,7 +110,7 @@ public class GetScanResultResponseBody extends TeaModel {
 
     public static class GetScanResultResponseBodyDataItemsResult extends TeaModel {
         /**
-         * <p>The confidence score. The value ranges from 0 to 100 and is rounded to two decimal places.</p>
+         * <p>The confidence score. The value ranges from 0 to 100 and is accurate to two decimal places.</p>
          * 
          * <strong>example:</strong>
          * <p>50.0</p>
@@ -169,7 +169,7 @@ public class GetScanResultResponseBody extends TeaModel {
 
     public static class GetScanResultResponseBodyDataItems extends TeaModel {
         /**
-         * <p>The AccountId parameter provided by the customer.</p>
+         * <p>The AccountId input parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>accountIdtest123</p>
@@ -187,7 +187,7 @@ public class GetScanResultResponseBody extends TeaModel {
         public String apiLabels;
 
         /**
-         * <p>The machine-assisted moderation time. The value is a UNIX/POSIX timestamp in milliseconds.</p>
+         * <p>The machine-assisted moderation time. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1755501226</p>
@@ -232,7 +232,7 @@ public class GetScanResultResponseBody extends TeaModel {
         public String appId;
 
         /**
-         * <p>The attack level. The value is returned based on the configured high and low risk scores. Valid values:</p>
+         * <p>The attack level, which is returned based on the configured risk score thresholds. Valid values:</p>
          * <ul>
          * <li>high: High risk.</li>
          * <li>medium: Medium risk.</li>
@@ -247,7 +247,7 @@ public class GetScanResultResponseBody extends TeaModel {
         public String attackLevel;
 
         /**
-         * <p>The Model Studio request ID.</p>
+         * <p>The Model Studio RequestId.</p>
          * 
          * <strong>example:</strong>
          * <p>93a2f484-ac61-9b2e-9765-88600c83c1ea</p>
@@ -259,7 +259,7 @@ public class GetScanResultResponseBody extends TeaModel {
          * <p>The content.</p>
          * 
          * <strong>example:</strong>
-         * <p>This is a sample text content for detection</p>
+         * <p>This is sample text content to be moderated</p>
          */
         @NameInMap("Content")
         public String content;
@@ -295,13 +295,13 @@ public class GetScanResultResponseBody extends TeaModel {
          * <p>The feedback information.</p>
          * 
          * <strong>example:</strong>
-         * <p>Violating content was detected, and the review conclusion is a violation</p>
+         * <p>The scan detected violating content, and the manual review conclusion is a violation</p>
          */
         @NameInMap("ExtFeedback")
         public String extFeedback;
 
         /**
-         * <p>The reserved parameter.</p>
+         * <p>The reserved parameters.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -379,7 +379,7 @@ public class GetScanResultResponseBody extends TeaModel {
         public String labels;
 
         /**
-         * <p>The LiveId parameter provided by the customer.</p>
+         * <p>The LiveId input parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>liveIdtest123</p>
@@ -406,7 +406,7 @@ public class GetScanResultResponseBody extends TeaModel {
         public String maliciousUrlLevel;
 
         /**
-         * <p>Specifies whether the task is exclusively manually reviewed.</p>
+         * <p>Specifies whether the moderation is exclusively manual.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -421,7 +421,7 @@ public class GetScanResultResponseBody extends TeaModel {
         public java.util.List<String> noLabels;
 
         /**
-         * <p>The frame capture offset value.</p>
+         * <p>The frame capture offset.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -475,13 +475,13 @@ public class GetScanResultResponseBody extends TeaModel {
         public String resourceType;
 
         /**
-         * <p>The returned collection.</p>
+         * <p>The returned result set.</p>
          */
         @NameInMap("Result")
         public java.util.List<GetScanResultResponseBodyDataItemsResult> result;
 
         /**
-         * <p>The review labels.</p>
+         * <p>The manual review labels.</p>
          * 
          * <strong>example:</strong>
          * <p>porn</p>
@@ -490,7 +490,7 @@ public class GetScanResultResponseBody extends TeaModel {
         public String reviewLabels;
 
         /**
-         * <p>The review status.</p>
+         * <p>The manual review status.</p>
          * 
          * <strong>example:</strong>
          * <p>high</p>
@@ -499,7 +499,7 @@ public class GetScanResultResponseBody extends TeaModel {
         public String reviewRiskLevel;
 
         /**
-         * <p>The review time. The value is a UNIX/POSIX timestamp in milliseconds.</p>
+         * <p>The manual review time. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1755501226</p>
@@ -508,7 +508,7 @@ public class GetScanResultResponseBody extends TeaModel {
         public String reviewTime;
 
         /**
-         * <p>The reviewer.</p>
+         * <p>The manual reviewer.</p>
          * 
          * <strong>example:</strong>
          * <p>1234567890123456</p>
@@ -517,7 +517,7 @@ public class GetScanResultResponseBody extends TeaModel {
         public String reviewUid;
 
         /**
-         * <p>Specifies whether the task has been reviewed.</p>
+         * <p>Specifies whether the task has been manually reviewed.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -526,7 +526,7 @@ public class GetScanResultResponseBody extends TeaModel {
         public Boolean reviewed;
 
         /**
-         * <p>The risk level. The value is returned based on the configured high and low risk scores. Valid values:</p>
+         * <p>The risk level, which is returned based on the configured risk score thresholds. Valid values:</p>
          * <ul>
          * <li>high: High risk.</li>
          * <li>medium: Medium risk.</li>
@@ -541,7 +541,7 @@ public class GetScanResultResponseBody extends TeaModel {
         public String riskLevel;
 
         /**
-         * <p>The details of the hit risk.</p>
+         * <p>The details of the matched risk.</p>
          * 
          * <strong>example:</strong>
          * <p>Pornographic services</p>
@@ -550,7 +550,7 @@ public class GetScanResultResponseBody extends TeaModel {
         public String riskTips;
 
         /**
-         * <p>The hit risk keywords.</p>
+         * <p>The matched risk keywords.</p>
          * 
          * <strong>example:</strong>
          * <p>Pornography_vulgar words</p>
@@ -577,12 +577,12 @@ public class GetScanResultResponseBody extends TeaModel {
         public Float score;
 
         /**
-         * <p>The sensitivity level. The value is returned based on the configured sensitivity scores. Valid values:</p>
+         * <p>The sensitivity level, which is returned based on the configured risk score thresholds. Valid values:</p>
          * <ul>
          * <li><strong>S1</strong>: Low sensitivity.</li>
          * <li><strong>S2</strong>: Medium sensitivity.</li>
-         * <li><strong>S3</strong>: Relatively high sensitivity.</li>
-         * <li><strong>S4</strong>: High sensitivity.</li>
+         * <li><strong>S3</strong>: High sensitivity.</li>
+         * <li><strong>S4</strong>: Extremely high sensitivity.</li>
          * <li><strong>S0</strong>: Non-sensitive.</li>
          * </ul>
          * 
@@ -668,7 +668,7 @@ public class GetScanResultResponseBody extends TeaModel {
         public java.util.List<java.util.Map<String, ?>> voiceLabels;
 
         /**
-         * <p>Specifies whether audio detection is enabled.</p>
+         * <p>Specifies whether audio scanning is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>True</p>

@@ -11,7 +11,7 @@ public class GetAiAppDetailTopoResponseBody extends TeaModel {
     public java.util.List<GetAiAppDetailTopoResponseBodyData> data;
 
     /**
-     * <p>The ID assigned by the backend to uniquely identify a request. You can use this ID to troubleshoot issues.</p>
+     * <p>The ID assigned by the backend to uniquely identify the request. You can use this ID to troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAA-BBBB-CCCCC-DDDD-EEEEEEEE****</p>
@@ -81,9 +81,9 @@ public class GetAiAppDetailTopoResponseBody extends TeaModel {
         /**
          * <p>The node type. Valid values:</p>
          * <ul>
-         * <li><strong>APP</strong>: The full agent trace.</li>
-         * <li><strong>MODEL</strong>: The large language model.</li>
-         * <li><strong>TOOL</strong>: The tool.</li>
+         * <li><strong>APP</strong>: the full agent pipeline.</li>
+         * <li><strong>MODEL</strong>: the large language model.</li>
+         * <li><strong>TOOL</strong>: the tool.</li>
          * </ul>
          * 
          * <strong>example:</strong>
