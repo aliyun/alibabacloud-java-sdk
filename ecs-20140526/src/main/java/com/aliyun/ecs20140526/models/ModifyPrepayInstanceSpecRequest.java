@@ -11,14 +11,14 @@ public class ModifyPrepayInstanceSpecRequest extends TeaModel {
      * <p>Specifies whether to enable automatic payment when you upgrade the instance type. Valid values:</p>
      * <ul>
      * <li>true: enables automatic payment.</li>
-     * <li>false: generates the order without deducting fees.</li>
+     * <li>false: generates an order without deducting fees.</li>
      * </ul>
      * <p>Default value: true.</p>
      * <blockquote>
      * <ul>
-     * <li>When automatic payment is enabled, you must ensure that your payment method balance is sufficient. Otherwise, an abnormal order is generated and can only be canceled.</li>
-     * <li>If your payment method balance is insufficient, you can set <code>AutoPay</code> to <code>false</code> to generate an unpaid order. Then, you can log on to the ECS console to complete the payment.</li>
-     * <li>If the <code>OperatorType</code> parameter is set to <code>downgrade</code>, the <code>AutoPay</code> parameter is ignored.</li>
+     * <li>If you set this parameter to true, make sure that the balance of your payment method is sufficient. Otherwise, an abnormal order is generated and can only be canceled.</li>
+     * <li>If the balance of your payment method is insufficient, set <code>AutoPay</code> to <code>false</code>. An unpaid order is generated, and you can log on to the ECS console to pay for the order.</li>
+     * <li>If <code>OperatorType</code> is set to <code>downgrade</code>, the <code>AutoPay</code> parameter is ignored.</li>
      * </ul>
      * </blockquote>
      * 
@@ -76,13 +76,13 @@ public class ModifyPrepayInstanceSpecRequest extends TeaModel {
     public String instanceType;
 
     /**
-     * <p>Specifies whether to allow cross-cluster instance type upgrade. Valid values:</p>
+     * <p>Specifies whether to allow cross-cluster instance type upgrades. Valid values:</p>
      * <ul>
      * <li>true: yes.</li>
      * <li>false: no.</li>
      * </ul>
      * <p>Default value: false.</p>
-     * <p>If the <code>MigrateAcrossZone</code> parameter is set to <code>true</code> and you upgrade the ECS instance based on the returned information, take note of the following items:</p>
+     * <p>When the <code>MigrateAcrossZone</code> parameter is set to <code>true</code> and you upgrade the ECS instance based on the returned information, take note of the following items:</p>
      * <p>VPC-connected instances: For <a href="https://help.aliyun.com/document_detail/55263.html">retired instance types</a>, when you upgrade a non-I/O optimized instance to an I/O optimized instance, the disk device names and software authorization codes of the ECS instance change. For Linux instances, basic disks (cloud) are identified as xvda or xvdb, and ultra disks (cloud_efficiency) and standard SSDs (cloud_ssd) are identified as vda or vdb.</p>
      * 
      * <strong>example:</strong>
@@ -97,7 +97,7 @@ public class ModifyPrepayInstanceSpecRequest extends TeaModel {
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>null</p>
+     * <p>Offline</p>
      */
     @NameInMap("ModifyMode")
     public String modifyMode;
@@ -108,13 +108,13 @@ public class ModifyPrepayInstanceSpecRequest extends TeaModel {
      * <p>You do not need to specify this parameter. The system automatically determines whether to upgrade or downgrade the instance type. If you specify this parameter, follow these rules:</p>
      * </blockquote>
      * <ul>
-     * <li><p>upgrade: upgrades the instance type. Make sure that your payment method balance is sufficient.</p>
+     * <li><p>upgrade: upgrades the instance type. Make sure that the balance of your payment method is sufficient.</p>
      * </li>
-     * <li><p>downgrade: downgrades the instance type. If the instance type specified by <code>InstanceType</code> is lower than the current instance type, set <code>OperatorType</code> to <code>downgrade</code>.</p>
+     * <li><p>downgrade: downgrades the instance type. When the instance type specified in <code>InstanceType</code> is lower than the current instance type, set <code>OperatorType</code> to <code>downgrade</code>.</p>
      * </li>
      * </ul>
      * <blockquote>
-     * <p>For precautions about upgrading or downgrading instance types, see the preceding operation description section.</p>
+     * <p>For precautions on upgrading or downgrading the instance type, see the preceding operation description section.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -147,7 +147,7 @@ public class ModifyPrepayInstanceSpecRequest extends TeaModel {
      * </ul>
      * <p>Default value: false.</p>
      * <blockquote>
-     * <p>If the instance is in the <strong>Stopped</strong> state, it remains in the Stopped state and no action is performed even if you set <code>RebootWhenFinished</code> to <code>true</code>.</p>
+     * <p>If the instance is in the <strong>Stopped</strong> state, it remains in this state and no operations are performed even if you set RebootWhenFinished to true.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -319,7 +319,7 @@ public class ModifyPrepayInstanceSpecRequest extends TeaModel {
          * <ul>
          * <li>cloud_efficiency: ultra disk.</li>
          * <li>cloud_ssd: standard SSD.<blockquote>
-         * <p>This parameter is valid only when you upgrade from a <a href="https://help.aliyun.com/document_detail/55263.html">retired instance type</a> to a <a href="https://help.aliyun.com/document_detail/25378.html">normally sold instance family</a> and upgrade a non-I/O optimized instance type to an I/O optimized instance type.</p>
+         * <p>This parameter is valid only when you upgrade from a <a href="https://help.aliyun.com/document_detail/55263.html">retired instance type</a> to an <a href="https://help.aliyun.com/document_detail/25378.html">instance family that is normally sold</a> and change a non-I/O optimized instance type to an I/O optimized instance type.</p>
          * </blockquote>
          * </li>
          * </ul>

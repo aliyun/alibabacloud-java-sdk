@@ -10,8 +10,8 @@ public class DescribeCapacityReservationsRequest extends TeaModel {
     /**
      * <p>The billing method of the instance. Valid values:</p>
      * <ul>
-     * <li>PostPaid: Pay-as-you-go.</li>
-     * <li>PrePaid: Subscription.</li>
+     * <li>PostPaid: pay-as-you-go</li>
+     * <li>PrePaid: subscription</li>
      * </ul>
      * <p>Default value: PostPaid.</p>
      * 
@@ -22,7 +22,7 @@ public class DescribeCapacityReservationsRequest extends TeaModel {
     public String instanceChargeType;
 
     /**
-     * <p>The instance type. You can use this parameter to query only active capacity reservations. To query released capacity reservations, you can only use the PrivatePoolOptions.Ids parameter.</p>
+     * <p>The instance type. You can use this parameter to query only active capacity reservations. To query released capacity reservations, you must specify the PrivatePoolOptions.Ids parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>ecs.c6.large</p>
@@ -31,7 +31,7 @@ public class DescribeCapacityReservationsRequest extends TeaModel {
     public String instanceType;
 
     /**
-     * <p>The number of entries per page in a paging query.</p>
+     * <p>The number of entries to return per page in a paging query.</p>
      * <p>Maximum value: 100.</p>
      * <p>Default value: 10.</p>
      * 
@@ -42,7 +42,7 @@ public class DescribeCapacityReservationsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token for the capacity reservation query. Obtain the token from the response of the previous request.</p>
+     * <p>The pagination token for the query. You can obtain the token from the response of the previous request.</p>
      * 
      * <strong>example:</strong>
      * <p>caeba0bbb2be03f84eb48b699f0a4883</p>
@@ -84,7 +84,7 @@ public class DescribeCapacityReservationsRequest extends TeaModel {
     /**
      * <p>The resource group ID. When you use this parameter to filter resources, the resource count cannot exceed 1,000.</p>
      * <blockquote>
-     * <p>Default resource group filtering is not supported.</p>
+     * <p>Filtering by the default resource group is not supported.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -102,10 +102,10 @@ public class DescribeCapacityReservationsRequest extends TeaModel {
     /**
      * <p>The status of the capacity reservation. Valid values:</p>
      * <ul>
-     * <li>All: All statuses.</li>
-     * <li>Pending: Initialization. Capacity reservations that take effect at a specified time enter the initialization status first.</li>
-     * <li>Preparing: Preparing. Capacity reservations that take effect at a specified time are in the preparing status during resource delivery.</li>
-     * <li>Prepared: Pending. Capacity reservations that take effect at a specified time are in the pending status after resource delivery is complete and before the service officially takes effect.</li>
+     * <li>All: all statuses.</li>
+     * <li>Pending: Initializing. A capacity reservation that takes effect at a specified time first enters the initializing state.</li>
+     * <li>Preparing: Preparing. A capacity reservation that takes effect at a specified time is in the preparing state during the resource delivery phase.</li>
+     * <li>Prepared: Pending. A capacity reservation that takes effect at a specified time is in the pending state after resource delivery is complete and before the service officially takes effect.</li>
      * <li>Active: Active.</li>
      * <li>Released: Released, including manual release and automatic release upon expiration.</li>
      * </ul>
@@ -284,8 +284,8 @@ public class DescribeCapacityReservationsRequest extends TeaModel {
 
     public static class DescribeCapacityReservationsRequestTag extends TeaModel {
         /**
-         * <p>The tag key. N specifies that you can configure multiple tag keys for filtering. Valid values of N: 1 to 20.</p>
-         * <p>If you use a single tag to filter resources, the resource count returned cannot exceed 1,000. If you use multiple tags to filter resources, the resource count of resources that are attached to all the specified tags cannot exceed 1,000. If the resource count exceeds 1,000, call the <a href="https://help.aliyun.com/document_detail/110425.html">ListTagResources</a> operation to query the resources.</p>
+         * <p>The tag key. N indicates that you can specify multiple tag keys in the Settings for filtering. Valid values of N: 1 to 20.</p>
+         * <p>When you use a single tag to filter resources, the resource count under the tag cannot exceed 1,000. When you use multiple tags to filter resources, the resource count of resources that are attached to all the specified tags cannot exceed 1,000. If the resource count exceeds 1,000, call the <a href="https://help.aliyun.com/document_detail/110425.html">ListTagResources</a> operation to query the resources.</p>
          * 
          * <strong>example:</strong>
          * <p>TestKey</p>
@@ -294,7 +294,7 @@ public class DescribeCapacityReservationsRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value. N specifies that you can configure multiple tag values for filtering. Valid values of N: 1 to 20.</p>
+         * <p>The tag value. N indicates that you can specify multiple tag values for filtering. Valid values of N: 1 to 20.</p>
          * 
          * <strong>example:</strong>
          * <p>TestValue</p>

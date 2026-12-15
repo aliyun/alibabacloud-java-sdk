@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CopyImageRequest extends TeaModel {
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The ClientToken parameter can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
+     * <p>Ensures the idempotence of the request. You can generate the value from your client to ensure that the value is unique across different requests. <strong>ClientToken</strong> supports only ASCII characters and can be up to 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>123e4567-e89b-12d3-a456-426655440000</p>
@@ -14,7 +14,7 @@ public class CopyImageRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The description of the copied image. The description must be 2 to 256 characters in length, and cannot start with http:// or https://.</p>
+     * <p>The description of the copied image. The description must be 2 to 256 characters in length and cannot start with <code>http://</code> or <code>https://</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>This is a description example.</p>
@@ -23,7 +23,7 @@ public class CopyImageRequest extends TeaModel {
     public String destinationDescription;
 
     /**
-     * <p>The name of the copied image. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character, and cannot start with aliyun or acs:. It cannot contain http:// or https://. It can contain digits, periods (.), colons (:), underscores (_), and hyphens (-).</p>
+     * <p>The name of the copied image. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character, and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>. It can contain digits, periods (.), colons (:), underscores (_), and hyphens (-).</p>
      * 
      * <strong>example:</strong>
      * <p>YourImageName</p>
@@ -43,8 +43,8 @@ public class CopyImageRequest extends TeaModel {
     /**
      * <p>Specifies whether to only perform a dry run for this request. Valid values:</p>
      * <ul>
-     * <li>true: performs a dry run. The system checks whether your AccessKey pair is valid, whether the Resource Access Management (RAM) user has authorization, and whether the required parameters are specified. If the request fails the dry run, the corresponding error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.</li>
-     * <li>false: sends a Normal request. If the request passes the dry run, a 2XX HTTP status code is returned and the operation is performed.</li>
+     * <li>true: Sends a dry run request. The check items include whether the AccessKey pair is valid, the authorization of the RAM user, and whether required parameters are specified. If the dry run fails, the corresponding error message is returned. If the dry run succeeds, the <code>DryRunOperation</code> error code is returned.</li>
+     * <li>false: Sends a normal request. If the request passes the check, a 2XX HTTP status code is returned and the operation is performed.</li>
      * </ul>
      * <p>Default value: false.</p>
      * 
@@ -116,9 +116,9 @@ public class CopyImageRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The resource group ID of the image after replication. If you do not specify this parameter, the image after replication belongs to the default resource group.</p>
+     * <p>The ID of the resource group to which the copied image belongs. If you do not specify this parameter, the copied image belongs to the default resource group.</p>
      * <blockquote>
-     * <p>If you invoke this operation as a Resource Access Management (RAM) user and leave ResourceGroupId empty, note that if the Resource Access Management (RAM) user does not have permissions on the default resource group, the operation returns the <code>Forbidden: User not authorized to operate on the specified resource</code> error. Update the Settings of ResourceGroupId to the ID of a resource group on which the Resource Access Management (RAM) user has permissions, or use the corresponding Alibaba Cloud account to grant the Resource Access Management (RAM) user permissions on the default resource group, and then invoke this operation again.</p>
+     * <p>If you call this operation as a Resource Access Management (RAM) user and leave <code>ResourceGroupId</code> empty, note that if the RAM user does not have permissions on the default resource group, the call returns the <code>Forbidden: User not authorized to operate on the specified resource</code> error. Specify a resource group ID that the RAM user has permissions on, or use the corresponding Alibaba Cloud account to grant the RAM user permissions on the default resource group before you call this operation again.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -274,7 +274,7 @@ public class CopyImageRequest extends TeaModel {
 
     public static class CopyImageRequestTag extends TeaModel {
         /**
-         * <p>The key of tag N of the copied image. Valid values of N: 1 to 20. If you specify this parameter, it cannot be an empty string. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</p>
+         * <p>The tag key of the copied image. Valid values of N: 1 to 20. The tag key cannot be an empty string. It can be up to 128 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code> or contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>TestKey</p>
@@ -283,7 +283,7 @@ public class CopyImageRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The value of tag N of the copied image. Valid values of N: 1 to 20. If you specify this parameter, it can be an empty string. The tag value can be up to 128 characters in length. It cannot start with acs:, and cannot contain http:// or https://.</p>
+         * <p>The tag value of the copied image. Valid values of N: 1 to 20. The tag value can be an empty string. It can be up to 128 characters in length, and cannot start with <code>acs:</code> or contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>TestValue</p>

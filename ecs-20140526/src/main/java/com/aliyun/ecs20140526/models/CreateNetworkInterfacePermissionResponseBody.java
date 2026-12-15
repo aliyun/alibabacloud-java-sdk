@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateNetworkInterfacePermissionResponseBody extends TeaModel {
     /**
-     * <p>The collection of elastic network interface controller (NIC) permissions.</p>
+     * <p>The collection of information consisting of the Elastic Network Interface (ENI) authorization list.</p>
      */
     @NameInMap("NetworkInterfacePermission")
     public CreateNetworkInterfacePermissionResponseBodyNetworkInterfacePermission networkInterfacePermission;
@@ -60,7 +60,7 @@ public class CreateNetworkInterfacePermissionResponseBody extends TeaModel {
         public String networkInterfaceId;
 
         /**
-         * <p>The ID of the elastic network interface controller (NIC) permission.</p>
+         * <p>The ID of the Elastic Network Interface (ENI) authorization.</p>
          * 
          * <strong>example:</strong>
          * <p>eni-perm-bp1cs4lwn56lfb****</p>
@@ -69,7 +69,7 @@ public class CreateNetworkInterfacePermissionResponseBody extends TeaModel {
         public String networkInterfacePermissionId;
 
         /**
-         * <p>The elastic network interface controller (NIC) permission.</p>
+         * <p>The Elastic Network Interface (ENI) authorization.</p>
          * 
          * <strong>example:</strong>
          * <p>InstanceAttach</p>
@@ -78,10 +78,10 @@ public class CreateNetworkInterfacePermissionResponseBody extends TeaModel {
         public String permission;
 
         /**
-         * <p>The state of the elastic network interface controller (NIC) permission. Valid values:</p>
+         * <p>The state of the Elastic Network Interface (ENI) authorization. Valid values:</p>
          * <ul>
          * <li>Pending: The authorization is in progress.</li>
-         * <li>Granted: The authorization is granted.</li>
+         * <li>Granted: Authorized.</li>
          * <li>Revoking: The authorization is being revoked.</li>
          * <li>Revoked: The authorization is revoked.</li>
          * </ul>

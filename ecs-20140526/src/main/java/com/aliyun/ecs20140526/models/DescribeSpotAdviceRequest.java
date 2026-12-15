@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeSpotAdviceRequest extends TeaModel {
     /**
-     * <p>The number of vCPUs of the instance type. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance family</a>.</p>
+     * <p>The number of vCPUs for the instance type. For valid values, see <a href="https://help.aliyun.com/document_detail/25378.html">instance families</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -14,7 +14,7 @@ public class DescribeSpotAdviceRequest extends TeaModel {
     public Integer cores;
 
     /**
-     * <p>The number of GPUs of the GPU-accelerated instance. For more information, see <a href="https://help.aliyun.com/document_detail/108496.html">Overview of GPU-accelerated instances</a>.</p>
+     * <p>The number of GPUs for the GPU-accelerated instance. For valid values, see <a href="https://help.aliyun.com/document_detail/108496.html">Overview of GPU-accelerated compute-optimized instances</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -23,14 +23,14 @@ public class DescribeSpotAdviceRequest extends TeaModel {
     public Integer gpuAmount;
 
     /**
-     * <p>The GPU type. Valid values:</p>
+     * <p>The type of the GPU. Valid values:</p>
      * <ul>
      * <li>NVIDIA P4</li>
      * <li>NVIDIA T4</li>
      * <li>NVIDIA P100 </li>
      * <li>NVIDIA V100</li>
      * </ul>
-     * <p>Default value: null, which indicates that all types are queried. For more information, see <a href="https://help.aliyun.com/document_detail/108496.html">Overview of GPU-accelerated instances</a>.</p>
+     * <p>Default value: none, which indicates that all types are queried. For more information, see <a href="https://help.aliyun.com/document_detail/108496.html">Overview of GPU-accelerated compute-optimized instances</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>NVIDIA T4</p>
@@ -41,11 +41,11 @@ public class DescribeSpotAdviceRequest extends TeaModel {
     /**
      * <p>The level of the instance family. Valid values:</p>
      * <ul>
-     * <li>EntryLevel: entry level.</li>
-     * <li>EnterpriseLevel: enterprise level.</li>
-     * <li>CreditEntryLevel: credit-based entry level. For more information, see <a href="https://help.aliyun.com/document_detail/59977.html">Burstable instances</a>.</li>
+     * <li>EntryLevel: entry-level.</li>
+     * <li>EnterpriseLevel: enterprise-level.</li>
+     * <li>CreditEntryLevel: credit entry-level. For more information, see <a href="https://help.aliyun.com/document_detail/59977.html">Burstable instances</a>.</li>
      * </ul>
-     * <p>Default value: null, which indicates that all levels are queried.</p>
+     * <p>Default value: none, which indicates that all levels are queried.</p>
      * 
      * <strong>example:</strong>
      * <p>EntryLevel</p>
@@ -54,7 +54,7 @@ public class DescribeSpotAdviceRequest extends TeaModel {
     public String instanceFamilyLevel;
 
     /**
-     * <p>The instance family. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance family</a>.</p>
+     * <p>The instance family. For valid values, see <a href="https://help.aliyun.com/document_detail/25378.html">instance families</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>ecs.c5</p>
@@ -66,13 +66,13 @@ public class DescribeSpotAdviceRequest extends TeaModel {
      * <p>The list of instance types. You can specify up to 10 instance types.</p>
      * 
      * <strong>example:</strong>
-     * <p>ecs.c5.large</p>
+     * <p>[&quot;ecs.c5.large&quot;]</p>
      */
     @NameInMap("InstanceTypes")
     public java.util.List<String> instanceTypes;
 
     /**
-     * <p>The memory size of the instance type. Unit: GiB. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance family</a>.</p>
+     * <p>The memory size of the instance type. Unit: GiB. For valid values, see <a href="https://help.aliyun.com/document_detail/25378.html">instance families</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>8.0</p>
@@ -81,7 +81,7 @@ public class DescribeSpotAdviceRequest extends TeaModel {
     public Float memory;
 
     /**
-     * <p>The minimum number of vCPUs of the instance type. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance family</a>.</p>
+     * <p>The minimum number of vCPUs for the instance type. For valid values, see <a href="https://help.aliyun.com/document_detail/25378.html">instance families</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -90,7 +90,7 @@ public class DescribeSpotAdviceRequest extends TeaModel {
     public Integer minCores;
 
     /**
-     * <p>The minimum memory size of the instance type. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance family</a>.</p>
+     * <p>The minimum memory size of the instance type. For valid values, see <a href="https://help.aliyun.com/document_detail/25378.html">instance families</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>8.0</p>
@@ -105,7 +105,7 @@ public class DescribeSpotAdviceRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The region ID. You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> to query the most recent region list.</p>
+     * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -122,7 +122,7 @@ public class DescribeSpotAdviceRequest extends TeaModel {
 
     /**
      * <p>The zone ID.</p>
-     * <p>Default value: null, which indicates that all zones in the specified region are queried.</p>
+     * <p>Default value: none, which indicates that all zones in the specified region are queried.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou-i</p>

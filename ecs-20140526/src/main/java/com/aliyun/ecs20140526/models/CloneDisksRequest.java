@@ -15,8 +15,8 @@ public class CloneDisksRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable the performance burst feature for the new disk. Valid values:</p>
      * <ul>
-     * <li>true: enables the feature.</li>
-     * <li>false: disables the feature.<blockquote>
+     * <li>true: yes.</li>
+     * <li>false: no.<blockquote>
      * <p>This parameter is supported only when DiskCategory is set to cloud_auto. For more information, see <a href="https://www.alibabacloud.com/help/en/ecs/user-guide/essd-autopl-disks">ESSD AutoPL disks</a>.</p>
      * </blockquote>
      * </li>
@@ -29,7 +29,7 @@ public class CloneDisksRequest extends TeaModel {
     public Boolean burstingEnabled;
 
     /**
-     * <p>Ensures the idempotence of the request. You can generate a parameter value from your client to ensure that the value is unique across different requests. The ClientToken parameter only supports ASCII characters and can be up to 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
+     * <p>Ensures the idempotence of the request. You can generate the value from your client and make sure that the value is unique across different requests. The ClientToken parameter only supports ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>123e4567-e89b-12d3-a456-426655440000</p>
@@ -47,18 +47,18 @@ public class CloneDisksRequest extends TeaModel {
     public String destinationZoneId;
 
     /**
-     * <p>The type of the new disk. Valid values:</p>
+     * <p>The disk type of the new disk. Valid values:</p>
      * <ul>
-     * <li>cloud_essd: standard SSD.</li>
+     * <li>cloud_essd: ESSD.</li>
      * <li>cloud_auto: ESSD AutoPL disk.</li>
      * <li>cloud_essd_entry: ESSD Entry disk.</li>
-     * <li>cloud_regional_disk_auto: zone-redundant enterprise SSD.</li>
+     * <li>cloud_regional_disk_auto: zone-redundant ESSD.</li>
      * </ul>
      * <blockquote>
-     * <p>Disk type restrictions for cloud disk cloning:</p>
+     * <p>Limits on disk types for cloud disk cloning:</p>
      * <ul>
-     * <li>A non-zone-redundant cloud disk can only be cloned to a non-zone-redundant type.</li>
-     * <li>A zone-redundant cloud disk can only be cloned to a zone-redundant type.</li>
+     * <li>Non-zone-redundant cloud disks can only be cloned to non-zone-redundant types.</li>
+     * <li>Zone-redundant cloud disks can only be cloned to zone-redundant types.</li>
      * </ul>
      * </blockquote>
      * <p>This parameter is required.</p>
@@ -70,8 +70,8 @@ public class CloneDisksRequest extends TeaModel {
     public String diskCategory;
 
     /**
-     * <p>The name of the disk. The name must be 2 to 128 characters in length. It can contain letters in the Unicode Letter category (including English and Chinese characters) and ASCII digits (0 to 9). It can also contain colons (:), underscores (_), periods (.), and hyphens (-). It must start with a letter in the Unicode Letter category.</p>
-     * <p>Default value: null.</p>
+     * <p>The name of the disk. The name must be 2 to 128 characters in length and can contain letters in the Unicode Letter category (including English and Chinese letters) and ASCII digits (0-9). It can contain colons (:), underscores (_), periods (.), and hyphens (-). It must start with a letter in the Unicode Letter category.</p>
+     * <p>Default value: empty.</p>
      * 
      * <strong>example:</strong>
      * <p>MyDiskName</p>
@@ -80,10 +80,10 @@ public class CloneDisksRequest extends TeaModel {
     public String diskName;
 
     /**
-     * <p>Specifies whether to only perform a dry run for the request. Valid values:</p>
+     * <p>Specifies whether to only perform a dry run for this request. Valid values:</p>
      * <ul>
-     * <li>true: sends a check request and does not perform the actual operation. The check items include whether the AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether required parameters are specified. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned.</li>
-     * <li>false (default): sends a normal request. After the check succeeds, the 2XX HTTP status code is returned and the actual operation is performed.</li>
+     * <li>true: sends a check request and does not query the filing status. The check items include whether the AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether the required parameters are specified. If the check fails, the corresponding error is returned. If the check succeeds, the error code DryRunOperation is returned.</li>
+     * <li>false (default): sends a Normal request. If the check succeeds, a 2XX HTTP status code is returned and the filing status is directly queried.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -118,8 +118,8 @@ public class CloneDisksRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable the multi-attach attribute for the new disk. Valid values:</p>
      * <ul>
-     * <li>Disabled: disables the attribute.</li>
-     * <li>Enabled: enables the attribute. Currently, only standard SSDs support the Settings of <code>Enabled</code>.</li>
+     * <li>Disabled: disables the feature.</li>
+     * <li>Enabled: enables the feature. Currently, only ESSDs support the Enabled Settings.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -133,7 +133,7 @@ public class CloneDisksRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The Settings of the performance level for a standard SSD. Valid values:</p>
+     * <p>Settings for the performance level when creating an ESSD. Valid values:</p>
      * <ul>
      * <li>PL0: A single disk can deliver up to 10,000 random read/write IOPS.</li>
      * <li>PL1: A single disk can deliver up to 50,000 random read/write IOPS.</li>
@@ -143,7 +143,7 @@ public class CloneDisksRequest extends TeaModel {
      * <blockquote>
      * <p>If DiskCategory is set to cloud_essd, the PerformanceLevel parameter is required.</p>
      * </blockquote>
-     * <p>For more information about how to select the performance level of an enterprise SSD, see <a href="https://help.aliyun.com/document_detail/122389.html">enterprise SSDs</a>.</p>
+     * <p>For more information about how to select the performance level of an ESSD, see <a href="https://help.aliyun.com/document_detail/122389.html">ESSD</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>PL1</p>
@@ -152,10 +152,11 @@ public class CloneDisksRequest extends TeaModel {
     public String performanceLevel;
 
     /**
-     * <p>The provisioned read and write IOPS of the ESSD AutoPL disk. Valid values:</p>
+     * <p>The provisioned read/write IOPS of the ESSD AutoPL disk. Valid values:</p>
      * <ul>
-     * <li>If the capacity is less than or equal to 3 GiB, provisioned performance is not supported.</li>
-     * <li>If the capacity is greater than or equal to 4 GiB, the valid values are 0 to min{(1,000 IOPS/GiB × Capacity - Baseline IOPS), 50,000}.</li>
+     * <li>Capacity (GiB) &lt;= 3: Provisioned performance is not supported.</li>
+     * <li>Capacity (GiB) &gt;= 4: [0, min{(1,000
+     * IOPS/GiB × Capacity - Baseline IOPS), 50,000}].</li>
      * </ul>
      * <p>Baseline performance = max{min{1,800 + 50 × Capacity, 50,000}, 3,000}.</p>
      * <blockquote>
@@ -200,7 +201,7 @@ public class CloneDisksRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The capacity of the new disk. Unit: GiB. You must specify this parameter. Valid values:</p>
+     * <p>The capacity of the new disk. Unit: GiB. You must specify a value for this parameter. Valid values:</p>
      * <ul>
      * <li>cloud_essd: The valid values vary by performance level.<ul>
      * <li>PL0: 1 to 65,536.</li>
@@ -469,7 +470,7 @@ public class CloneDisksRequest extends TeaModel {
 
     public static class CloneDisksRequestTag extends TeaModel {
         /**
-         * <p>The tag key of the disk. Valid values of N: 1 to 20. If you specify Tag.N.Key, it cannot be an empty string. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</p>
+         * <p>The tag key of the disk. Valid values of N: 1 to 20. If you specify Tag.N.Key, it cannot be an empty string. It can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.</p>
          * 
          * <strong>example:</strong>
          * <p>TestKey</p>
@@ -478,7 +479,7 @@ public class CloneDisksRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value of the disk. Valid values of N: 1 to 20. If you specify Tag.N.Value, it can be an empty string. The tag value can be up to 128 characters in length and cannot contain http:// or https://.</p>
+         * <p>The tag value of the disk. Valid values of N: 1 to 20. If you specify Tag.N.Value, it can be an empty string. It can be up to 128 characters in length and cannot contain http:// or https://.</p>
          * 
          * <strong>example:</strong>
          * <p>TestValue</p>

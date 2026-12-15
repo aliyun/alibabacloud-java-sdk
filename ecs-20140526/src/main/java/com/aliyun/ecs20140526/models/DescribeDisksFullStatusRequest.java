@@ -8,30 +8,30 @@ public class DescribeDisksFullStatusRequest extends TeaModel {
     public DescribeDisksFullStatusRequestEventTime eventTime;
 
     /**
-     * <p>The block storage ID. Valid values of N: 1 to 100.</p>
+     * <p>The ID of the block storage device. Valid values of N: 1 to 100.</p>
      * 
      * <strong>example:</strong>
-     * <p>d-bp67acfmxazb4p****</p>
+     * <p>[&quot;d-bp67acfmxazb4p****&quot;]</p>
      */
     @NameInMap("DiskId")
     public java.util.List<String> diskId;
 
     /**
-     * <p>The event ID. Valid values of N: 1 to 100.</p>
+     * <p>The ID of the event. Valid values of N: 1 to 100.</p>
      * 
      * <strong>example:</strong>
-     * <p>e-bp67acfmxazb4p****</p>
+     * <p>[&quot;e-bp67acfmxazb4p****&quot;]</p>
      */
     @NameInMap("EventId")
     public java.util.List<String> eventId;
 
     /**
-     * <p>The event type of the block storage device. Valid values: </p>
+     * <p>Specifies the event type of the block storage device. Valid values: </p>
      * <ul>
-     * <li>Degraded: The block storage performance is degraded.</li>
-     * <li>SeverelyDegraded: The block storage performance is severely degraded.</li>
-     * <li>Stalled: The block storage performance is severely impacted.</li>
-     * <li>ErrorDetected: A local disk is damaged.</li>
+     * <li>Degraded: Storage performance of the block storage device is degraded.</li>
+     * <li>SeverelyDegraded: Storage performance of the block storage device is severely degraded.</li>
+     * <li>Stalled: Storage performance of the block storage device is severely affected.</li>
+     * <li>ErrorDetected: The local disk is damaged.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -41,13 +41,13 @@ public class DescribeDisksFullStatusRequest extends TeaModel {
     public String eventType;
 
     /**
-     * <p>The health status of the block storage device. Valid values: </p>
+     * <p>Specifies the health status of the block storage device. Valid values: </p>
      * <ul>
-     * <li>Impaired: temporarily unreadable and unwritable.</li>
-     * <li>Warning: degraded service.</li>
-     * <li>Initializing: being initialized.</li>
-     * <li>InsufficientData: insufficient data.</li>
-     * <li>NotApplicable: not applicable.</li>
+     * <li>Impaired: The disk is temporarily unreadable and unwritable.</li>
+     * <li>Warning: The service is degraded.</li>
+     * <li>Initializing: The disk is being initialized.</li>
+     * <li>InsufficientData: Data is insufficient.</li>
+     * <li>NotApplicable: Not applicable.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -83,7 +83,7 @@ public class DescribeDisksFullStatusRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The region ID of the block storage device. You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> to query the most recent region list.</p>
+     * <p>The region ID of the block storage device. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -93,7 +93,7 @@ public class DescribeDisksFullStatusRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the resource group to which the block storage resource belongs. When you use this parameter to filter resources, the resource count cannot exceed 1,000.</p>
+     * <p>The ID of the resource group to which the block storage resource belongs. When you use this parameter to filter resources, the number of resources cannot exceed 1,000.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-aek2kkmhmhs****</p>
@@ -108,14 +108,14 @@ public class DescribeDisksFullStatusRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The lifecycle status of the block storage device. For more information, see <a href="https://help.aliyun.com/document_detail/25689.html">Disk states</a>. Valid values: </p>
+     * <p>Specifies the lifecycle status of the block storage device. For more information, see <a href="https://help.aliyun.com/document_detail/25689.html">Disk status table</a>. Valid values: </p>
      * <ul>
-     * <li>In_use: in use.</li>
-     * <li>Available: to be attached.</li>
-     * <li>Attaching: being attached.</li>
-     * <li>Detaching: being detached.</li>
-     * <li>Creating: being created.</li>
-     * <li>ReIniting: being initialized.</li>
+     * <li>In_use: The disk is in use.</li>
+     * <li>Available: The disk is unattached.</li>
+     * <li>Attaching: The disk is being attached.</li>
+     * <li>Detaching: The disk is being detached.</li>
+     * <li>Creating: The disk is being created.</li>
+     * <li>ReIniting: The disk is being initialized.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -125,7 +125,7 @@ public class DescribeDisksFullStatusRequest extends TeaModel {
     public String status;
 
     /**
-     * <p>The tags.</p>
+     * <p>The list of tags.</p>
      */
     @NameInMap("Tag")
     public java.util.List<DescribeDisksFullStatusRequestTag> tag;
@@ -257,8 +257,9 @@ public class DescribeDisksFullStatusRequest extends TeaModel {
 
     public static class DescribeDisksFullStatusRequestEventTime extends TeaModel {
         /**
-         * <p>The end of the time range during which to query events.</p>
-         * <p>Specify the time in the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format. The time must be in UTC.</p>
+         * <p>The end time of the event occurrence time to query.</p>
+         * <p>Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+         * <a href="https://help.aliyun.com/document_detail/25696.html">ISO8601</a></p>
          * 
          * <strong>example:</strong>
          * <p>2018-05-08T02:48:52Z</p>
@@ -267,8 +268,9 @@ public class DescribeDisksFullStatusRequest extends TeaModel {
         public String end;
 
         /**
-         * <p>The start of the time range during which to query events.</p>
-         * <p>Specify the time in the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format. The time must be in UTC.</p>
+         * <p>The start time of the event occurrence time to query.</p>
+         * <p>Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+         * <a href="https://help.aliyun.com/document_detail/25696.html">ISO8601</a></p>
          * 
          * <strong>example:</strong>
          * <p>2018-05-06T02:43:10Z</p>
@@ -301,8 +303,8 @@ public class DescribeDisksFullStatusRequest extends TeaModel {
 
     public static class DescribeDisksFullStatusRequestTag extends TeaModel {
         /**
-         * <p>The tag key attached to the block storage resource. N specifies that you can set one or more tag keys. The value of N in this parameter corresponds to the value of N in the <code>Tag.N.Value</code> parameter to form a key-value pair. Valid values of N: 1 to 20.</p>
-         * <p>If you use a single tag to filter resources, the resource count with that tag cannot exceed 1,000. If you use multiple tags to filter resources, the resource count of resources that are attached to all specified tags cannot exceed 1,000.</p>
+         * <p>The tag key bound to the block storage resource. N indicates that you can specify one or more tag keys, and the value of N corresponds to the value of N in the <code>Tag.N.Value</code> parameter to form a key-value pair. Valid values of N: 1 to 20.</p>
+         * <p>When you use a single tag to filter resources, the number of resources under the tag cannot exceed 1,000. When you use multiple tags to filter resources, the number of resources that are bound to all the specified tags cannot exceed 1,000.</p>
          * 
          * <strong>example:</strong>
          * <p>TestKey</p>
@@ -311,7 +313,7 @@ public class DescribeDisksFullStatusRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value attached to the block storage resource. N specifies that you can set one or more tag values. The value of N in this parameter corresponds to the value of N in the <code>Tag.N.Key</code> parameter to form a key-value pair. Valid values of N: 1 to 20.</p>
+         * <p>The tag value bound to the block storage resource. N indicates that you can specify one or more tag values, and the value of N corresponds to the value of N in the <code>Tag.N.Key</code> parameter to form a key-value pair. Valid values of N: 1 to 20.</p>
          * 
          * <strong>example:</strong>
          * <p>TestValue</p>

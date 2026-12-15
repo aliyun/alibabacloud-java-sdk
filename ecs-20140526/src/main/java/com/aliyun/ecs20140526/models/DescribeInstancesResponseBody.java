@@ -8,7 +8,7 @@ public class DescribeInstancesResponseBody extends TeaModel {
     public DescribeInstancesResponseBodyInstances instances;
 
     /**
-     * <p>The pagination token returned by this call.</p>
+     * <p>The query token returned by the current call.</p>
      * 
      * <strong>example:</strong>
      * <p>caeba0bbb2be03f84eb48b699f0a4883</p>
@@ -44,9 +44,9 @@ public class DescribeInstancesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of instances returned.</p>
+     * <p>The total number of instances queried.</p>
      * <blockquote>
-     * <p>When you use the <code>MaxResults</code> and <code>NextToken</code> parameters for paging in a paged query, the returned value of the <code>TotalCount</code> parameter is meaningless.</p>
+     * <p>When you use the MaxResults and NextToken parameters for paging, the returned value of the TotalCount parameter is meaningless.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

@@ -7,7 +7,7 @@ public class DeleteSnapshotRequest extends TeaModel {
     /**
      * <p>Specifies whether to force delete a snapshot that has been used to create a disk. Valid values:</p>
      * <ul>
-     * <li><p>true: Force deletes the snapshot. After the snapshot is forcibly deleted, the disk cannot be reinitialized.</p>
+     * <li><p>true: Force deletes the snapshot. After the snapshot is force deleted, the disk cannot be reinitialized.</p>
      * </li>
      * <li><p>false: Does not force delete the snapshot.</p>
      * </li>

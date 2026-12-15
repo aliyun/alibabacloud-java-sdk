@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AuthorizeSecurityGroupEgressRequest extends TeaModel {
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The <strong>ClientToken</strong> value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>123e4567-e89b-12d3-a456-426655440000</p>
@@ -14,7 +14,7 @@ public class AuthorizeSecurityGroupEgressRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p><strong>[Deprecated]</strong> Use Permissions.N.Description to specify the description of the rule.</p>
+     * <p><strong>[Deprecated]</strong> Use Permissions.N.Description to specify the rule description.</p>
      * 
      * <strong>example:</strong>
      * <p>This is description.</p>
@@ -44,7 +44,7 @@ public class AuthorizeSecurityGroupEgressRequest extends TeaModel {
     public String destGroupId;
 
     /**
-     * <p><strong>[Deprecated]</strong> Use Permissions.N.DestGroupOwnerAccount to specify the Alibaba Cloud account to which the destination security group belongs.</p>
+     * <p><strong>[Deprecated]</strong> Use Permissions.N.DestGroupOwnerAccount to specify the Alibaba Cloud account that owns the destination security group.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="mailto:Test@aliyun.com">Test@aliyun.com</a></p>
@@ -54,7 +54,7 @@ public class AuthorizeSecurityGroupEgressRequest extends TeaModel {
     public String destGroupOwnerAccount;
 
     /**
-     * <p><strong>[Deprecated]</strong> Use Permissions.N.DestGroupOwnerId to specify the ID of the Alibaba Cloud account to which the destination security group belongs.</p>
+     * <p><strong>[Deprecated]</strong> Use Permissions.N.DestGroupOwnerId to specify the ID of the Alibaba Cloud account that owns the destination security group.</p>
      * 
      * <strong>example:</strong>
      * <p>12345678910</p>
@@ -64,7 +64,7 @@ public class AuthorizeSecurityGroupEgressRequest extends TeaModel {
     public Long destGroupOwnerId;
 
     /**
-     * <p><strong>[Deprecated]</strong> Use Permissions.N.DestPrefixListId to specify the destination prefix list ID.</p>
+     * <p><strong>[Deprecated]</strong> Use Permissions.N.DestPrefixListId to specify the source prefix list ID.</p>
      * 
      * <strong>example:</strong>
      * <p>pl-x1j1k5ykzqlixdcy****</p>
@@ -120,13 +120,13 @@ public class AuthorizeSecurityGroupEgressRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The array of security group rules. Length: 1 to 100.</p>
+     * <p>The security group rules. Array length: 1 to 100.</p>
      */
     @NameInMap("Permissions")
     public java.util.List<AuthorizeSecurityGroupEgressRequestPermissions> permissions;
 
     /**
-     * <p><strong>[Deprecated]</strong> Use Permissions.N.Policy for the access permission settings.</p>
+     * <p><strong>[Deprecated]</strong> Use Permissions.N.Policy for access permission settings.</p>
      * 
      * <strong>example:</strong>
      * <p>accept</p>
@@ -416,7 +416,7 @@ public class AuthorizeSecurityGroupEgressRequest extends TeaModel {
         public String description;
 
         /**
-         * <p>The destination IPv4 Classless Inter-Domain Routing (CIDR) block settings for access permissions. Supports Classless Inter-Domain Routing (CIDR) format and IPv4 format IP address ranges.</p>
+         * <p>The destination IPv4 Classless Inter-Domain Routing (CIDR) block for which access permission settings are required. IP address ranges in CIDR format and IPv4 format are supported.</p>
          * 
          * <strong>example:</strong>
          * <p>10.0.0.0/8</p>
@@ -425,11 +425,11 @@ public class AuthorizeSecurityGroupEgressRequest extends TeaModel {
         public String destCidrIp;
 
         /**
-         * <p>The ID of the destination security group for which you want to configure access permissions.</p>
+         * <p>The ID of the destination security group for which access permission settings are required.</p>
          * <ul>
          * <li><p>You must specify at least one of the following parameters: DestGroupId, DestCidrIp, Ipv6DestCidrIp, and DestPrefixListId.</p>
          * </li>
-         * <li><p>If you specify DestGroupId but do not specify DestCidrIp, the NicType parameter can only be set to intranet.</p>
+         * <li><p>If you specify DestGroupId but do not specify DestCidrIp, the default value of the NicType parameter can only be intranet.</p>
          * </li>
          * <li><p>If you specify both DestGroupId and DestCidrIp, the DestCidrIp parameter takes precedence.</p>
          * </li>
@@ -442,9 +442,9 @@ public class AuthorizeSecurityGroupEgressRequest extends TeaModel {
         public String destGroupId;
 
         /**
-         * <p>The Alibaba Cloud account to which the destination security group belongs when you configure security group rules across accounts. </p>
+         * <p>The Alibaba Cloud account that owns the destination security group when making security group rule settings across accounts. </p>
          * <ul>
-         * <li>If neither DestGroupOwnerAccount nor DestGroupOwnerId is specified, the rule is considered to configure access permissions for your other security groups.</li>
+         * <li>If neither DestGroupOwnerAccount nor DestGroupOwnerId is specified, it is considered to set the access permissions for your other security groups.</li>
          * <li>If the DestCidrIp parameter is specified, the DestGroupOwnerAccount parameter is invalid.</li>
          * </ul>
          * 
@@ -455,9 +455,9 @@ public class AuthorizeSecurityGroupEgressRequest extends TeaModel {
         public String destGroupOwnerAccount;
 
         /**
-         * <p>The ID of the Alibaba Cloud account to which the destination security group belongs when you configure security group rules across accounts. </p>
+         * <p>The ID of the Alibaba Cloud account that owns the destination security group when making security group rule settings across accounts. </p>
          * <ul>
-         * <li>If neither DestGroupOwnerId nor DestGroupOwnerAccount is specified, the rule is considered to configure access permissions for your other security groups.</li>
+         * <li>If neither DestGroupOwnerId nor DestGroupOwnerAccount is specified, it is considered to set the access permissions for your other security groups.</li>
          * <li>If the DestCidrIp parameter is specified, the DestGroupOwnerId parameter is invalid.</li>
          * </ul>
          * 
@@ -468,7 +468,7 @@ public class AuthorizeSecurityGroupEgressRequest extends TeaModel {
         public Long destGroupOwnerId;
 
         /**
-         * <p>The ID of the destination prefix list for which you want to configure access permissions. You can call the <a href="https://help.aliyun.com/document_detail/205046.html">DescribePrefixLists</a> operation to query the IDs of available prefix lists.</p>
+         * <p>The ID of the destination prefix list for which access permission settings are required. You can invoke the <a href="https://help.aliyun.com/document_detail/205046.html">DescribePrefixLists</a> operation to query available prefix list IDs.</p>
          * <p>Precautions:</p>
          * <p>If you specify the DestCidrIp, Ipv6DestCidrIp, or DestGroupId parameter, this parameter is ignored.</p>
          * <p>For more information, see <a href="~~25412#SecurityGroupQuota1~~">Security group limits</a>.</p>
@@ -492,15 +492,15 @@ public class AuthorizeSecurityGroupEgressRequest extends TeaModel {
          * <li>ALL: all protocols.</li>
          * </ul>
          * <ol start="2">
-         * <li>IANA-standard protocol numbers, which are integers from 0 to 255. This is supported in the following regions:</li>
+         * <li>IANA-standard protocol numbers, which are integers from 0 to 255. Supported regions:</li>
          * </ol>
          * <ul>
          * <li>Philippines</li>
          * <li>UK</li>
          * <li>Malaysia</li>
-         * <li>China (Hohhot)</li>
-         * <li>China (Qingdao)</li>
-         * <li>US West</li>
+         * <li>Hohhot</li>
+         * <li>Qingdao</li>
+         * <li>US (Silicon Valley)</li>
          * <li>Singapore</li>
          * </ul>
          * 
@@ -511,7 +511,7 @@ public class AuthorizeSecurityGroupEgressRequest extends TeaModel {
         public String ipProtocol;
 
         /**
-         * <p>The destination IPv6 Classless Inter-Domain Routing (CIDR) block settings for access permissions. Supports Classless Inter-Domain Routing (CIDR) format and IPv6 format IP address ranges.</p>
+         * <p>The destination IPv6 Classless Inter-Domain Routing (CIDR) block for which access permission settings are required. IP address ranges in CIDR format and IPv6 format are supported.</p>
          * <blockquote>
          * <p>This parameter is valid only for VPC-type ECS instances that support IPv6. You cannot specify both this parameter and the DestCidrIp parameter.</p>
          * </blockquote>
@@ -523,10 +523,10 @@ public class AuthorizeSecurityGroupEgressRequest extends TeaModel {
         public String ipv6DestCidrIp;
 
         /**
-         * <p>The source IPv6 CIDR block. CIDR blocks and IPv6 address ranges are supported. </p>
+         * <p>The source IPv6 CIDR block. IP address ranges in CIDR format and IPv6 format are supported. </p>
          * <p>This parameter is used to support quintuple rules. For more information, see <a href="https://help.aliyun.com/document_detail/97439.html">Quintuple rules for security groups</a>.</p>
          * <blockquote>
-         * <p>This parameter is valid only for VPC-type ECS instances that support IPv6. You cannot specify both this parameter and the DestCidrIp parameter.</p>
+         * <p>This parameter is valid only for VPC-type ECS instances that support IPv6. This parameter and the DestCidrIp parameter cannot be specified in the settings at the same time.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -536,12 +536,12 @@ public class AuthorizeSecurityGroupEgressRequest extends TeaModel {
         public String ipv6SourceCidrIp;
 
         /**
-         * <p>The network interface controller (NIC) type for security group rules in the classic network type. Valid values: </p>
+         * <p>The network interface controller (NIC) type for security group rules of the classic network type. Valid values: </p>
          * <ul>
          * <li>internet: public NIC.</li>
          * <li>intranet: internal network NIC.<ul>
-         * <li>For security group rules in a VPC, you do not need to set the NIC type settings. The default value is intranet.</li>
-         * <li>When you configure mutual access between security groups by specifying only the DestGroupId parameter, the default value is intranet.</li>
+         * <li>For security group rules in a VPC, no NIC type settings are required. The default value is intranet.</li>
+         * <li>When making settings for mutual access between security groups by specifying only the DestGroupId parameter, the default value is intranet.</li>
          * </ul>
          * </li>
          * </ul>
@@ -557,7 +557,7 @@ public class AuthorizeSecurityGroupEgressRequest extends TeaModel {
          * <p>The access permission settings. Valid values: </p>
          * <ul>
          * <li>accept: allows access.</li>
-         * <li>drop: denies access and does not return a rejection message. The request from the source experiences a timeout or fails to establish a connection.</li>
+         * <li>drop: deny access without returning a rejection message. This manifests as a request timeout or connection failure on the initiator side.</li>
          * </ul>
          * <p>Default value: accept.</p>
          * 
@@ -568,7 +568,7 @@ public class AuthorizeSecurityGroupEgressRequest extends TeaModel {
         public String policy;
 
         /**
-         * <p>The destination port range for the protocols enabled in the security group. Valid values:</p>
+         * <p>The destination port range for the protocol specified in the security group rule. Valid values:</p>
          * <ul>
          * <li>TCP or UDP: 1 to 65535. Separate the start port and the end port with a forward slash (/). Example: 1/200.</li>
          * <li>ICMP: -1/-1.</li>
@@ -583,11 +583,11 @@ public class AuthorizeSecurityGroupEgressRequest extends TeaModel {
         public String portRange;
 
         /**
-         * <p>The ID of the port range list.
-         * You can invoke the DescribePortRangeLists operation to query the IDs of available port range lists.</p>
+         * <p>The port list ID.
+         * You can invoke the DescribePortRangeLists operation to query available port list IDs.</p>
          * <ul>
          * <li>If you specify the Permissions.N.PortRange parameter, this parameter is ignored.</li>
-         * <li>Port range list settings are not supported when the network type of the security group is classic network. For more information about the limits on security groups and port range lists, see <a href="~~25412#SecurityGroupQuota1~~">Security group limits</a>.</li>
+         * <li>When the network type of the security group is classic network, port list settings are not supported. For more information about the limits on security groups and port lists, see <a href="~~25412#SecurityGroupQuota1~~">Security group limits</a>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -607,7 +607,7 @@ public class AuthorizeSecurityGroupEgressRequest extends TeaModel {
         public String priority;
 
         /**
-         * <p>The source IPv4 CIDR block. CIDR blocks and IPv4 address ranges are supported.</p>
+         * <p>The source IPv4 CIDR block. IP address ranges in CIDR format and IPv4 format are supported.</p>
          * <p>This parameter is used to support quintuple rules. For more information, see <a href="https://help.aliyun.com/document_detail/97439.html">Quintuple rules for security groups</a>.</p>
          * 
          * <strong>example:</strong>
@@ -617,7 +617,7 @@ public class AuthorizeSecurityGroupEgressRequest extends TeaModel {
         public String sourceCidrIp;
 
         /**
-         * <p>The source port range for the protocols enabled in the security group. Valid values:</p>
+         * <p>The source port range for the protocol specified in the security group rule. Valid values:</p>
          * <ul>
          * <li>TCP or UDP: 1 to 65535. Separate the start port and the end port with a forward slash (/). Example: 1/200.</li>
          * <li>ICMP: -1/-1.</li>

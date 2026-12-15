@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class InvokeCommandRequest extends TeaModel {
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can only contain ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">Ensure idempotence</a>.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can only contain ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">Ensure idempotence</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>123e4567-e89b-12d3-a456-42665544****</p>
@@ -32,15 +32,15 @@ public class InvokeCommandRequest extends TeaModel {
      * <ul>
      * <li><p>If you specify this parameter, Cloud Assistant runs the script in the specified container on the instance.</p>
      * </li>
-     * <li><p>If you specify this parameter, the command can only be run on Linux instances where the Cloud Assistant Agent version is 2.2.3.344 or later.</p>
+     * <li><p>If you specify this parameter, this feature is supported only on Linux instances where the Cloud Assistant Agent version is 2.2.3.344 or later.</p>
      * <ul>
      * <li>For more information about how to view the Cloud Assistant Agent version, see <a href="https://help.aliyun.com/document_detail/64921.html">Install the Cloud Assistant Agent</a>.</li>
      * <li>For more information about how to upgrade the Cloud Assistant Agent version, see <a href="https://help.aliyun.com/document_detail/134383.html">Upgrade or disable the upgrade of the Cloud Assistant Agent</a>.</li>
      * </ul>
      * </li>
-     * <li><p>If you specify this parameter, the <code>Username</code> parameter specified in this operation and the <code>WorkingDir</code> parameter specified in <a href="https://help.aliyun.com/document_detail/64844.html">CreateCommand</a> do not take effect. The command can only be run by the default user of the container in the default working directory of the container. For more information, see <a href="https://help.aliyun.com/document_detail/456641.html">Use Cloud Assistant to run commands in containers</a>.</p>
+     * <li><p>If you specify this parameter, the <code>Username</code> parameter specified in this operation and the <code>WorkingDir</code> parameter specified in <a href="https://help.aliyun.com/document_detail/64844.html">CreateCommand</a> do not take effect. You can only run the command as the default user of the container in the default working directory of the container. For more information, see <a href="https://help.aliyun.com/document_detail/456641.html">Use Cloud Assistant to run commands in containers</a>.</p>
      * </li>
-     * <li><p>If you specify this parameter, only shell scripts can be run in Linux containers. You cannot specify an interpreter for the script content by using a command such as <code>#!/usr/bin/python</code> at the beginning of the script. For more information, see <a href="https://help.aliyun.com/document_detail/456641.html">Use Cloud Assistant to run commands in containers</a>.</p>
+     * <li><p>If you specify this parameter, only shell scripts can be run in Linux containers. You cannot specify the interpreter for the script content at the beginning of the script by using a command similar to <code>#!/usr/bin/python</code>. For more information, see <a href="https://help.aliyun.com/document_detail/456641.html">Use Cloud Assistant to run commands in containers</a>.</p>
      * </li>
      * </ul>
      * 
@@ -56,15 +56,15 @@ public class InvokeCommandRequest extends TeaModel {
      * <ul>
      * <li><p>If you specify this parameter, Cloud Assistant runs the script in the specified container on the instance.</p>
      * </li>
-     * <li><p>If you specify this parameter, the command can only be run on Linux instances where the Cloud Assistant Agent version is 2.2.3.344 or later.</p>
+     * <li><p>If you specify this parameter, this feature is supported only on Linux instances where the Cloud Assistant Agent version is 2.2.3.344 or later.</p>
      * <ul>
      * <li>For more information about how to view the Cloud Assistant Agent version, see <a href="https://help.aliyun.com/document_detail/64921.html">Install the Cloud Assistant Agent</a>.</li>
      * <li>For more information about how to upgrade the Cloud Assistant Agent version, see <a href="https://help.aliyun.com/document_detail/134383.html">Upgrade or disable the upgrade of the Cloud Assistant Agent</a>.</li>
      * </ul>
      * </li>
-     * <li><p>If you specify this parameter, the <code>Username</code> parameter specified in this operation and the <code>WorkingDir</code> parameter specified in <a href="https://help.aliyun.com/document_detail/64844.html">CreateCommand</a> do not take effect. The command can only be run by the default user of the container in the default working directory of the container. For more information, see <a href="https://help.aliyun.com/document_detail/456641.html">Use Cloud Assistant to run commands in containers</a>.</p>
+     * <li><p>If you specify this parameter, the <code>Username</code> parameter specified in this operation and the <code>WorkingDir</code> parameter specified in <a href="https://help.aliyun.com/document_detail/64844.html">CreateCommand</a> do not take effect. You can only run the command as the default user of the container in the default working directory of the container. For more information, see <a href="https://help.aliyun.com/document_detail/456641.html">Use Cloud Assistant to run commands in containers</a>.</p>
      * </li>
-     * <li><p>If you specify this parameter, only shell scripts can be run in Linux containers. You cannot specify an interpreter for the script content by using a command such as <code>#!/usr/bin/python</code> at the beginning of the script. For more information, see <a href="https://help.aliyun.com/document_detail/456641.html">Use Cloud Assistant to run commands in containers</a>.</p>
+     * <li><p>If you specify this parameter, only shell scripts can be run in Linux containers. You cannot specify the interpreter for the script content at the beginning of the script by using a command similar to <code>#!/usr/bin/python</code>. For more information, see <a href="https://help.aliyun.com/document_detail/456641.html">Use Cloud Assistant to run commands in containers</a>.</p>
      * </li>
      * </ul>
      * 
@@ -77,30 +77,30 @@ public class InvokeCommandRequest extends TeaModel {
     /**
      * <p>The execution time of the scheduled command. Three scheduled execution modes are supported: execution at fixed intervals (based on rate expressions), one-time execution at a specified time, and clock-based scheduled execution (based on cron expressions).</p>
      * <ul>
-     * <li><p>Execution at fixed intervals: runs the command at a specified interval based on a rate expression. The interval can be set in seconds (s), minutes (m), hours (h), or days (d). This mode is suitable for scenarios where tasks are run at fixed intervals. The format is <code>rate(&lt;interval value&gt;&lt;interval unit&gt;)</code>. For example, to run the command every 5 minutes, use <code>rate(5m)</code>. The following limits apply to execution at fixed intervals:</p>
+     * <li><p>Execution at fixed intervals: based on rate expressions, the command is run at the specified time interval. The time interval can be specified in seconds (s), minutes (m), hours (h), or days (d). This mode is suitable for scenarios where tasks are run at fixed intervals. The format is <code>rate(&lt;interval value&gt;&lt;interval unit&gt;)</code>. For example, to run the command every 5 minutes, the format is <code>rate(5m)</code>. The following limits apply to execution at fixed intervals:</p>
      * <ul>
-     * <li>The specified interval must not exceed 7 days or be less than 60 seconds, and must be greater than the timeout period of the scheduled task.</li>
+     * <li>The specified time interval must not exceed 7 days, must not be less than 60 seconds, and must be greater than the timeout period of the scheduled task.</li>
      * <li>The execution interval is based only on the fixed frequency and is independent of the actual time required to run the task. For example, if you set the command to run every 5 minutes and the task takes 2 minutes to complete, the next execution starts 3 minutes after the task is completed.</li>
-     * <li>The task is not run immediately upon creation. For example, if you set the command to run every 5 minutes, the command is not run immediately upon task creation, but starts 5 minutes after the task is created.</li>
+     * <li>The task is not run immediately upon creation. For example, if you set the command to run every 5 minutes, the command is not run immediately upon task creation. Instead, the first execution starts 5 minutes after the task is created.</li>
      * </ul>
      * </li>
-     * <li><p>One-time execution at a specified time: runs the command once at the specified time zone and time point. The format is <code>at(yyyy-MM-dd HH:mm:ss &lt;time zone&gt;)</code>. If you do not specify a time zone, the UTC time zone is used by default. The time zone supports the following three formats:</p>
+     * <li><p>One-time execution at a specified time: the command is run once at the specified time in the specified time zone. The format is <code>at(yyyy-MM-dd HH:mm:ss &lt;time zone&gt;)</code>, which means <code>at(year-month-day hour:minute:second &lt;time zone&gt;)</code>. If you do not specify a time zone, the UTC time zone is used by default. The time zone supports the following three formats:</p>
      * <ul>
-     * <li>Time zone full name: for example, <code>Asia/Shanghai</code> (China/Shanghai time) and <code>America/Los_Angeles</code> (US/Los Angeles time).</li>
-     * <li>Time zone offset from Greenwich Mean Time: for example, <code>GMT+8:00</code> (East 8th zone) and <code>GMT-7:00</code> (West 7th zone). When you use the GMT format, leading zeros are not supported for the hour.</li>
+     * <li>Full name of the time zone: for example, <code>Asia/Shanghai</code> (China/Shanghai time) and <code>America/Los_Angeles</code> (US/Los Angeles time).</li>
+     * <li>Offset of the time zone relative to Greenwich Mean Time (GMT): for example, <code>GMT+8:00</code> (East 8th zone) and <code>GMT-7:00</code> (West 7th zone). When you use the GMT format, leading zeros are not supported for the hour.</li>
      * <li>Time zone abbreviation: only UTC (Coordinated Universal Time) is supported.</li>
      * </ul>
-     * <p>For example, to run the command once at 13:15:30 on June 6, 2022 in the China/Shanghai time zone, use <code>at(2022-06-06 13:15:30 Asia/Shanghai)</code>. To run the command once at 13:15:30 on June 6, 2022 in the West 7th zone, use <code>at(2022-06-06 13:15:30 GMT-7:00)</code>.</p>
+     * <p>For example, to run the command once at 13:15:30 on June 6, 2022 in the China/Shanghai time zone, the format is <code>at(2022-06-06 13:15:30 Asia/Shanghai)</code>. To run the command once at 13:15:30 on June 6, 2022 in the West 7th zone, the format is <code>at(2022-06-06 13:15:30 GMT-7:00)</code>.</p>
      * </li>
-     * <li><p>Clock-based scheduled execution (based on cron expressions): runs the command based on a cron expression. The format is <code>&lt;seconds&gt; &lt;minutes&gt; &lt;hours&gt; &lt;day of month&gt; &lt;month&gt; &lt;day of week&gt; &lt;year (optional)&gt; &lt;time zone&gt;</code>, which is <code>&lt;cron expression&gt; &lt;time zone&gt;</code>. The scheduled task execution time is calculated and executed based on the cron expression in the specified time zone. If you do not specify a time zone, the internal system time zone of the instance that runs the scheduled task is used by default. For more information about cron expressions, see <a href="https://help.aliyun.com/document_detail/64769.html">Cron expressions</a>. The time zone supports the following three formats:</p>
+     * <li><p>Clock-based scheduled execution (based on cron expressions): the command is run based on the scheduled task specified by a cron expression. The format is <code>&lt;seconds&gt; &lt;minutes&gt; &lt;hours&gt; &lt;day of month&gt; &lt;month&gt; &lt;day of week&gt; &lt;year (optional)&gt; &lt;time zone&gt;</code>, which means <code>&lt;cron expression&gt; &lt;time zone&gt;</code>. In the specified time zone, the execution time of the scheduled task is calculated based on the cron expression and the command is run. If you do not specify a time zone, the system time zone of the instance where the scheduled task is run is used by default. For more information about cron expressions, see <a href="https://help.aliyun.com/document_detail/64769.html">Cron expressions</a>. The time zone supports the following three formats:</p>
      * <ul>
-     * <li>Time zone full name: for example, <code>Asia/Shanghai</code> (China/Shanghai time) and <code>America/Los_Angeles</code> (US/Los Angeles time).</li>
-     * <li>Time zone offset from Greenwich Mean Time: for example, <code>GMT+8:00</code> (East 8th zone) and <code>GMT-7:00</code> (West 7th zone). When you use the GMT format, leading zeros are not supported for the hour.</li>
-     * <li>Time zone abbreviation: only UTC (Coordinated Universal Time) is supported.
-     * For example, to run the command once at 10:15 every day in 2022 in the China/Shanghai time zone, use <code>0 15 10 ? * * 2022 Asia/Shanghai</code>. To run the command every half hour from 10:00 to 11:30 every day in 2022 in the East 8th zone, use <code>0 0/30 10-11 * * ? 2022 GMT+8:00</code>. To run the command every 5 minutes from 14:00 to 14:55 every day in October every two years starting from 2022 in the UTC time zone, use <code>0 0/5 14 * 10 ? 2022/2 UTC</code>.</li>
+     * <li>Full name of the time zone: for example, <code>Asia/Shanghai</code> (China/Shanghai time) and <code>America/Los_Angeles</code> (US/Los Angeles time).</li>
+     * <li>Offset of the time zone relative to GMT: for example, <code>GMT+8:00</code> (East 8th zone) and <code>GMT-7:00</code> (West 7th zone). When you use the GMT format, leading zeros are not supported for the hour.</li>
+     * <li>Time zone abbreviation: only UTC is supported.
+     * For example, to run the command once at 10:15 every day in 2022 in the China/Shanghai time zone, the format is <code>0 15 10 ? * * 2022 Asia/Shanghai</code>. To run the command every half hour from 10:00 to 11:30 every day in 2022 in the East 8th zone, the format is <code>0 0/30 10-11 * * ? 2022 GMT+8:00</code>. To run the command every 5 minutes from 14:00 to 14:55 every day in October every two years starting from 2022 in the UTC time zone, the format is <code>0 0/5 14 * 10 ? 2022/2 UTC</code>.</li>
      * </ul>
      * <blockquote>
-     * <p>The minimum specified time interval must be greater than or equal to the timeout period of the scheduled task and not less than 10 seconds.</p>
+     * <p>The minimum time interval must be greater than or equal to the timeout period of the scheduled task and must not be less than 10 seconds.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -109,7 +109,7 @@ public class InvokeCommandRequest extends TeaModel {
     public String frequency;
 
     /**
-     * <p>The list of instance IDs on which the command is run. You can specify up to 100 instance IDs. Valid values of N: 1 to 100.</p>
+     * <p>The list of instances on which you want to run the command. You can specify up to 100 instance IDs. Valid values of N: 1 to 100.</p>
      * <p>You can also apply for a quota increase in Quota Center. The quota name is the maximum number of instances supported for command execution.</p>
      * 
      * <strong>example:</strong>
@@ -128,9 +128,9 @@ public class InvokeCommandRequest extends TeaModel {
     public String launcher;
 
     /**
-     * <p>The OSS data shipping configuration for the command execution output.</p>
+     * <p>The OSS delivery configuration for the command execution output.</p>
      * <ul>
-     * <li>Format: <code>oss://${BucketName}/${Prefix}</code>. <code>${BucketName}</code> is the name of the OSS bucket to which the data is shipped, and <code>${Prefix}</code> is the directory prefix to which the data is shipped.</li>
+     * <li>Format: oss://${BucketName}/${Prefix}. ${BucketName} is the name of the OSS bucket to which the output is delivered, and ${Prefix} is the directory prefix to which the output is delivered.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -150,7 +150,7 @@ public class InvokeCommandRequest extends TeaModel {
      * <ul>
      * <li>The key in the map cannot be an empty string and can be up to 64 characters in length.</li>
      * <li>The value in the map can be an empty string.</li>
-     * <li>The total length of the custom parameters and the original command content cannot exceed 24 KB after Base64 encoding.</li>
+     * <li>The total length of the custom parameters and the original command content after Base64 encoding cannot exceed 24 KB.</li>
      * <li>The set of custom parameter names must be a subset of the parameter set defined when the command was created. For parameters that are not passed, you can use an empty string instead.</li>
      * </ul>
      * <p>You can leave this parameter unspecified to disable custom parameters.</p>
@@ -175,10 +175,10 @@ public class InvokeCommandRequest extends TeaModel {
      * <p>The execution mode of the command. Valid values:</p>
      * <ul>
      * <li>Once: runs the command immediately.</li>
-     * <li>Period: runs the command on a schedule. If you set this parameter to <code>Period</code>, you must also specify the <code>Frequency</code> parameter.</li>
+     * <li>Period: runs the command on a schedule. When this parameter is set to <code>Period</code>, you must also specify the <code>Frequency</code> parameter.</li>
      * <li>NextRebootOnly: automatically runs the command the next time the instance starts.</li>
      * <li>EveryReboot: automatically runs the command every time the instance starts.</li>
-     * <li>DryRun: only prechecks the request. The command is not actually run. The check items include the request parameters, instance execution environment, and Cloud Assistant Agent running status.</li>
+     * <li>DryRun: only prechecks the request. The command execution does not take effect. The check items include request parameters, instance execution environment, and Cloud Assistant Agent running status.</li>
      * </ul>
      * <p>Default value:</p>
      * <ul>
@@ -188,7 +188,7 @@ public class InvokeCommandRequest extends TeaModel {
      * <p>Precautions:</p>
      * <ul>
      * <li>You can call the <a href="https://help.aliyun.com/document_detail/64838.html">StopInvocation</a> operation to stop a pending or scheduled command.</li>
-     * <li>If you set this parameter to <code>Period</code> or <code>EveryReboot</code>, you can call the <a href="https://help.aliyun.com/document_detail/64845.html">DescribeInvocationResults</a> operation and set <code>IncludeHistory</code> to <code>true</code> to view the historical records of the scheduled command execution.</li>
+     * <li>When this parameter is set to <code>Period</code> or <code>EveryReboot</code>, you can call the <a href="https://help.aliyun.com/document_detail/64845.html">DescribeInvocationResults</a> operation and specify <code>IncludeHistory=true</code> to view the historical records of scheduled command executions.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -198,11 +198,11 @@ public class InvokeCommandRequest extends TeaModel {
     public String repeatMode;
 
     /**
-     * <p>The ID of the resource group in which the command is run. When you specify this parameter:</p>
+     * <p>The ID of the resource group to which the command execution belongs. When you specify this parameter:</p>
      * <ul>
-     * <li><p>If the ECS instance specified by InstanceId belongs to a non-default resource group, the ECS instance must belong to this resource group.</p>
+     * <li><p>If the ECS instance specified by InstanceId belongs to a non-default resource group, the instance must belong to this resource group.</p>
      * </li>
-     * <li><p>You can specify this parameter to filter the corresponding command execution results by calling the <a href="https://help.aliyun.com/document_detail/64840.html">DescribeInvocations</a> or <a href="https://help.aliyun.com/document_detail/64845.html">DescribeInvocationResults</a> operation.</p>
+     * <li><p>You can filter command execution results by specifying this parameter by calling the <a href="https://help.aliyun.com/document_detail/64840.html">DescribeInvocations</a> or <a href="https://help.aliyun.com/document_detail/64845.html">DescribeInvocationResults</a> operation.</p>
      * </li>
      * </ul>
      * 
@@ -219,7 +219,7 @@ public class InvokeCommandRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The list of tags used to filter instances. You can run the command on instances with the same tag in batches without specifying InstanceId.</p>
+     * <p>The list of tags used to filter instances. You can run commands in batches on instances that have the same tags without specifying InstanceId.</p>
      */
     @NameInMap("ResourceTag")
     public java.util.List<InvokeCommandRequestResourceTag> resourceTag;
@@ -234,7 +234,7 @@ public class InvokeCommandRequest extends TeaModel {
      * <p>The mode used when the task is stopped (manually stopped or interrupted due to execution timeout). Valid values:</p>
      * <ul>
      * <li>Process: stops the current script process.</li>
-     * <li>ProcessTree: stops the current process tree, which includes the script process and all its child processes.</li>
+     * <li>ProcessTree: stops the current process tree (the script process and all child processes created by it).</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -244,7 +244,9 @@ public class InvokeCommandRequest extends TeaModel {
     public String terminationMode;
 
     /**
+     * <blockquote>
      * <p><strong>[Deprecated]</strong> This parameter is deprecated and does not take effect even if it is specified.</p>
+     * </blockquote>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -259,7 +261,7 @@ public class InvokeCommandRequest extends TeaModel {
      * </li>
      * <li><p>A timeout occurs when the command cannot be run due to process issues, missing modules, or a missing Cloud Assistant Agent. After a timeout, the command process is forcibly terminated.</p>
      * </li>
-     * <li><p>If you do not specify this parameter, the timeout period specified when the command was created is used.</p>
+     * <li><p>If you do not specify this value, the timeout period specified when the command was created is used.</p>
      * </li>
      * <li><p>This value applies only to the current command execution and does not change the timeout period of the command itself.</p>
      * </li>
@@ -274,10 +276,10 @@ public class InvokeCommandRequest extends TeaModel {
     /**
      * <p>The name of the user that runs the command on the ECS instance. The name can be up to 255 characters in length.</p>
      * <ul>
-     * <li>For ECS instances that run Linux, the command is run by the root user by default.</li>
-     * <li>For ECS instances that run Windows, the command is run by the System user by default.</li>
+     * <li>For Linux ECS instances, the command is run by the root user by default.</li>
+     * <li>For Windows ECS instances, the command is run by the System user by default.</li>
      * </ul>
-     * <p>You can also specify another existing user on the instance to run the command. Running Cloud Assistant commands as a regular user is more secure. For more information, see <a href="https://help.aliyun.com/document_detail/203771.html">Configure a regular user to run Cloud Assistant commands</a>.</p>
+     * <p>You can also specify another existing user on the instance to run the command. Running Cloud Assistant commands as a regular user is more secure. For more information, see <a href="https://help.aliyun.com/document_detail/203771.html">Specify a regular user to run Cloud Assistant commands</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -286,10 +288,10 @@ public class InvokeCommandRequest extends TeaModel {
     public String username;
 
     /**
-     * <p>The name of the password for the user that executes the command on a Windows instance. The name can be up to 255 characters in length.</p>
-     * <p>If you want to execute the command on a Windows instance as a non-default user (other than System), you must specify both <code>Username</code> and this parameter. To reduce the risk of password leakage, the plaintext password must be hosted in the parameter repository of System Operations Management. Here, you only pass the name of the password. For more information, see <a href="https://help.aliyun.com/document_detail/186828.html">Encrypt parameters</a> and <a href="https://help.aliyun.com/document_detail/203771.html">Settings for regular users to execute Cloud Assistant commands</a>.</p>
+     * <p>The name of the password for the user that runs the command on a Windows instance. The name can be up to 255 characters in length.</p>
+     * <p>To run a command as a non-default user (other than System) on a Windows instance, you must specify both the <code>Username</code> parameter and this parameter. To reduce the risk of password leakage, you must store the plaintext password in the parameter repository of CloudOps Orchestration Service (OOS) and specify only the password name here. For more information, see <a href="https://help.aliyun.com/document_detail/186828.html">Encrypted parameters</a> and <a href="https://help.aliyun.com/document_detail/203771.html">Configure a regular user to run Cloud Assistant commands</a>.</p>
      * <blockquote>
-     * <p>You do not need to pass this parameter when you run the command as the root user on a Linux instance or the System user on a Windows instance.</p>
+     * <p>You do not need to specify this parameter when you run the command as the root user on a Linux instance or the System user on a Windows instance.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -301,7 +303,7 @@ public class InvokeCommandRequest extends TeaModel {
     /**
      * <p>The directory in which the command is run on the ECS instance. The length cannot exceed 200 characters.</p>
      * <ul>
-     * <li>If you do not specify this parameter, the running directory specified when the command was created is used.</li>
+     * <li>If you do not specify this value, the running directory specified when the command was created is used.</li>
      * <li>This value applies only to the current command execution and does not change the running directory of the command itself.</li>
      * </ul>
      * 
@@ -513,13 +515,13 @@ public class InvokeCommandRequest extends TeaModel {
          * <p>The tag key used to filter instances.</p>
          * <p>Precautions:</p>
          * <ul>
-         * <li><p>This parameter conflicts with the InstanceId parameter and cannot be specified at the same time.</p>
+         * <li><p>This parameter conflicts with the InstanceId parameter. You cannot specify both parameters at the same time.</p>
          * </li>
          * <li><p>Valid values of N: 1 to 10. The value cannot be an empty string.</p>
          * </li>
-         * <li><p>The number of instances under the tag cannot exceed the limit of InstanceId.N. If the number of instances exceeds the limit, control the number of instances by adding batch tags, such as batch: b1.</p>
+         * <li><p>The number of instances under the tag cannot exceed the limit on the number of InstanceId.N values. If the number of instances exceeds the limit, we recommend that you control the number of instances by adding batch tags, such as batch: b1.</p>
          * </li>
-         * <li><p>The value can be up to 64 characters in length and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <li><p>The value can be up to 64 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.</p>
          * </li>
          * </ul>
          * 
@@ -535,7 +537,7 @@ public class InvokeCommandRequest extends TeaModel {
          * <ul>
          * <li>Valid values of N: 1 to 10.</li>
          * <li>The value can be an empty string.</li>
-         * <li>The value can be up to 128 characters in length and cannot contain <code>http://</code> or <code>https://</code>.</li>
+         * <li>The value can be up to 128 characters in length and cannot contain http:// or https://.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -569,8 +571,8 @@ public class InvokeCommandRequest extends TeaModel {
 
     public static class InvokeCommandRequestTag extends TeaModel {
         /**
-         * <p>The tag key for the command to execute. Valid values of N: 1 to 20. The value cannot be an empty string.</p>
-         * <p>If you use a single tag to filter resources, the resource count under the tag cannot exceed 1,000. If you use multiple tags to filter resources, the resource count of resources attached to all the specified tags cannot exceed 1,000. If the resource count exceeds 1,000, you must use the <a href="https://help.aliyun.com/document_detail/110425.html">ListTagResources</a> operation to query the resources.</p>
+         * <p>The tag key of the command to execute. Valid values of N: 1 to 20. The value cannot be an empty string.</p>
+         * <p>If you use a single tag to filter resources, the resource count returned cannot exceed 1,000. If you use multiple tags to filter resources, the resource count of resources that have multiple tags attached cannot exceed 1,000. If the resource count exceeds 1,000, you must use the <a href="https://help.aliyun.com/document_detail/110425.html">ListTagResources</a> operation to query the resources.</p>
          * <p>The value can be up to 64 characters in length and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>

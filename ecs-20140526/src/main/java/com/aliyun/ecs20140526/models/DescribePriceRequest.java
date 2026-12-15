@@ -14,7 +14,7 @@ public class DescribePriceRequest extends TeaModel {
     public DescribePriceRequestSystemDisk systemDisk;
 
     /**
-     * <p>The number of Elastic Compute Service (ECS) servers that you want to purchase. You can use this parameter to query the price of purchasing servers in a specific configuration in batches. Valid values: 1 to 1000.</p>
+     * <p>The number of Elastic Compute Service (ECS) instances with specified configurations that you want to purchase in batch. Valid values: 1 to 1000.</p>
      * <p>Default value: 1.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class DescribePriceRequest extends TeaModel {
     public Integer amount;
 
     /**
-     * <p>The total number of times that the elasticity assurance can be applied. Set the value to Unlimited. Only the unlimited mode within the service effective period is supported.</p>
+     * <p>The total number of elasticity assurances. Valid value: Unlimited. Currently, only the unlimited mode within the effective period of the service is supported.</p>
      * <p>Default value: Unlimited.</p>
      * 
      * <strong>example:</strong>
@@ -43,7 +43,7 @@ public class DescribePriceRequest extends TeaModel {
     public Integer capacity;
 
     /**
-     * <p>The dedicated host type. You can call <a href="https://help.aliyun.com/document_detail/134240.html">DescribeDedicatedHostTypes</a> to query the most recent list of dedicated host types.</p>
+     * <p>The dedicated host type. You can call the <a href="https://help.aliyun.com/document_detail/134240.html">DescribeDedicatedHostTypes</a> operation to query the most recent dedicated host type list.</p>
      * 
      * <strong>example:</strong>
      * <p>ddh.c5</p>
@@ -52,8 +52,8 @@ public class DescribePriceRequest extends TeaModel {
     public String dedicatedHostType;
 
     /**
-     * <p>This parameter takes effect only when ResourceType is set to instance.</p>
-     * <p>The image ID, which specifies the runtime environment to load when the instance starts. You can call <a href="https://help.aliyun.com/document_detail/25534.html">DescribeImages</a> to query available image resources. If you do not specify this parameter, the price of a Linux image is queried by default.</p>
+     * <p>This parameter takes effect only when the ResourceType parameter is set to instance.</p>
+     * <p>The image ID, which specifies the runtime environment to be loaded when the instance is started. You can call the <a href="https://help.aliyun.com/document_detail/25534.html">DescribeImages</a> operation to query the available image resources. If you do not specify this parameter, the prices of Linux images are queried by default.</p>
      * 
      * <strong>example:</strong>
      * <p>centos_7_05_64_20G_alibase_20181212.vhd</p>
@@ -62,7 +62,7 @@ public class DescribePriceRequest extends TeaModel {
     public String imageId;
 
     /**
-     * <p>The total number of instances that you want to reserve within an instance type.</p>
+     * <p>The total number of instances to be reserved within an instance type.</p>
      * <p>Valid values: 1 to 1000.</p>
      * 
      * <strong>example:</strong>
@@ -72,9 +72,9 @@ public class DescribePriceRequest extends TeaModel {
     public Integer instanceAmount;
 
     /**
-     * <p>The total number of vCPUs supported by the elasticity assurance. When you call this operation, the system calculates the number of instances that the elasticity assurance needs to support based on the specified InstanceType (rounded up).</p>
+     * <p>The total number of vCPUs for instances supported by the elasticity assurance. When you call the API operation, the system calculates the number of instances to be supported by the elasticity assurance based on the specified InstanceType parameter and rounds up the result.</p>
      * <blockquote>
-     * <p>When you call this operation to query the price of an elasticity assurance, you can specify only one of the InstanceCoreCpuCount and InstanceAmount parameters.</p>
+     * <p>When you call the API operation to query the price of an elasticity assurance, you can specify only one of the InstanceCpuCoreCount and InstanceAmount parameters.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -86,8 +86,8 @@ public class DescribePriceRequest extends TeaModel {
     /**
      * <p>The network type of the instance. Valid values:</p>
      * <ul>
-     * <li>vpc: Virtual Private Cloud (VPC).</li>
-     * <li>classic: classic network. The classic network is no longer available. For more information, see <a href="https://help.aliyun.com/document_detail/2833134.html">Discontinuation notice</a>.</li>
+     * <li>vpc: VPC.</li>
+     * <li>classic: classic network. The classic network is discontinued. For more information, see <a href="https://help.aliyun.com/document_detail/2833134.html">Discontinuation notice</a>.</li>
      * </ul>
      * <p>Default value: vpc.</p>
      * 
@@ -98,7 +98,7 @@ public class DescribePriceRequest extends TeaModel {
     public String instanceNetworkType;
 
     /**
-     * <p>The instance type. You must specify this parameter when the <code>ResourceType</code> parameter is set to <code>instance</code>. For more details, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance family</a>. You can also invoke <a href="https://help.aliyun.com/document_detail/25620.html">DescribeInstanceTypes</a> to query the most recent instance type list.</p>
+     * <p>The instance type. When the <code>ResourceType</code> parameter is set to <code>instance</code>, you must specify this parameter. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance families</a>. You can also call the <a href="https://help.aliyun.com/document_detail/25620.html">DescribeInstanceTypes</a> operation to obtain the most recent instance type list.</p>
      * 
      * <strong>example:</strong>
      * <p>ecs.g6.large</p>
@@ -107,10 +107,10 @@ public class DescribePriceRequest extends TeaModel {
     public String instanceType;
 
     /**
-     * <p>The instance type. Only a single instance type can be specified for the unlimited elasticity assurance.</p>
+     * <p>The instance type. Currently, only a single instance type can be specified for the unlimited assurance service.</p>
      * 
      * <strong>example:</strong>
-     * <p>ecs.g6.xlarge</p>
+     * <p>[&quot;ecs.t6-c1m1.large&quot;]</p>
      */
     @NameInMap("InstanceTypeList")
     public java.util.List<String> instanceTypeList;
@@ -142,11 +142,11 @@ public class DescribePriceRequest extends TeaModel {
     /**
      * <p>Specifies whether the queried instance is an I/O optimized instance. Valid values:</p>
      * <ul>
-     * <li>none: non-I/O optimization.</li>
-     * <li>optimized: I/O optimized.</li>
+     * <li>none: The instance is not I/O optimized.</li>
+     * <li>optimized: The instance is I/O optimized.</li>
      * </ul>
-     * <p>If InstanceType is set to a <a href="https://help.aliyun.com/document_detail/55263.html">Series I</a> instance type, the default value is none.</p>
-     * <p>If InstanceType is set to an instance type that is not in <a href="https://help.aliyun.com/document_detail/55263.html">Series I</a>, the default value is optimized.</p>
+     * <p>When the InstanceType parameter is set to a <a href="https://help.aliyun.com/document_detail/55263.html">Generation I</a> instance type, the default value is none.</p>
+     * <p>When the InstanceType parameter is set to a non-<a href="https://help.aliyun.com/document_detail/55263.html">Generation I</a> instance type, the default value is optimized.</p>
      * 
      * <strong>example:</strong>
      * <p>optimized</p>
@@ -155,7 +155,7 @@ public class DescribePriceRequest extends TeaModel {
     public String ioOptimized;
 
     /**
-     * <p>The Internet Service Provider. Valid values: </p>
+     * <p>The Internet service provider. Valid values: </p>
      * <ul>
      * <li>cmcc: China Mobile.</li>
      * <li>telecom: China Telecom.</li>
@@ -170,7 +170,7 @@ public class DescribePriceRequest extends TeaModel {
     public String isp;
 
     /**
-     * <p>The payment option of the reserved instance. Valid values:</p>
+     * <p>The payment type of the reserved instance. Valid values:</p>
      * <ul>
      * <li>No Upfront: no upfront.</li>
      * <li>Partial Upfront: partial upfront.</li>
@@ -190,19 +190,19 @@ public class DescribePriceRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The billing duration of Elastic Compute Service (ECS) servers. Valid values:</p>
+     * <p>The billing cycle of the Elastic Compute Service (ECS) instance. Valid values:</p>
      * <p>&lt;props=&quot;china&quot;&gt;</p>
      * <ul>
-     * <li>If the PriceUnit parameter is set to Month: 1 to 9.</li>
-     * <li>If the PriceUnit parameter is set to Year: 1 to 5.</li>
-     * <li>If the PriceUnit parameter is set to Hour: 1.</li>
-     * <li>If the PriceUnit parameter is set to Week: 1 to 4.</li>
+     * <li>When the PriceUnit parameter is set to Month: 1 to 9.</li>
+     * <li>When the PriceUnit parameter is set to Year: 1 to 5.</li>
+     * <li>When the PriceUnit parameter is set to Hour: 1.</li>
+     * <li>When the PriceUnit parameter is set to Week: 1 to 4.</li>
      * </ul>
      * <p>&lt;props=&quot;intl&quot;&gt;</p>
      * <ul>
-     * <li>If the PriceUnit parameter is set to Month: 1 to 9.</li>
-     * <li>If the PriceUnit parameter is set to Year: 1 to 5.</li>
-     * <li>If the PriceUnit parameter is set to Hour: 1.</li>
+     * <li>When the PriceUnit parameter is set to Month: 1 to 9.</li>
+     * <li>When the PriceUnit parameter is set to Year: 1 to 5.</li>
+     * <li>When the PriceUnit parameter is set to Hour: 1.</li>
      * </ul>
      * <p>Default value: 1.</p>
      * 
@@ -215,7 +215,7 @@ public class DescribePriceRequest extends TeaModel {
     /**
      * <p>The operating system type of the image used by the instance. Valid values: </p>
      * <ul>
-     * <li>Windows: Windows Server operating system.</li>
+     * <li>Windows: Windows Server operating systems.</li>
      * <li>Linux: Linux and Unix-like operating systems.</li>
      * </ul>
      * 
@@ -226,19 +226,19 @@ public class DescribePriceRequest extends TeaModel {
     public String platform;
 
     /**
-     * <p>The pricing unit for querying Elastic Compute Service (ECS) server prices across different billing cycles. Valid values:</p>
+     * <p>The unit of the billing cycle for Elastic Compute Service (ECS). Valid values:</p>
      * <p>&lt;props=&quot;china&quot;&gt;</p>
      * <ul>
-     * <li>Month: monthly pricing unit.</li>
-     * <li>Year: yearly pricing unit.</li>
-     * <li>Hour (default): hourly pricing unit.</li>
-     * <li>Week: weekly pricing unit.</li>
+     * <li>Month: monthly billing.</li>
+     * <li>Year: yearly billing.</li>
+     * <li>Hour (default): hourly billing.</li>
+     * <li>Week: weekly billing.</li>
      * </ul>
      * <p>&lt;props=&quot;intl&quot;&gt;</p>
      * <ul>
-     * <li>Month: monthly pricing unit.</li>
-     * <li>Year: yearly pricing unit.</li>
-     * <li>Hour (default): hourly pricing unit.</li>
+     * <li>Month: monthly billing.</li>
+     * <li>Year: yearly billing.</li>
+     * <li>Hour (default): hourly billing.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -248,21 +248,21 @@ public class DescribePriceRequest extends TeaModel {
     public String priceUnit;
 
     /**
-     * <p>The list of recurrence rules for the time-sharing elasticity assurance.</p>
+     * <p>The recurrence rules for the scheduled elasticity assurance.</p>
      * <p>&lt;props=&quot;china&quot;&gt;</p>
      * <blockquote>
-     * <p>The time-sharing elasticity assurance feature is available only in specific regions and to specific users. To use this feature, <a href="https://selfservice.console.aliyun.com/ticket/createIndex">submit a ticket</a>.</p>
+     * <p>The scheduled elasticity assurance feature is available only in specific regions and for specific users. If you want to use this feature, <a href="https://selfservice.console.aliyun.com/ticket/createIndex">submit a ticket</a>.</p>
      * </blockquote>
      * <p>&lt;props=&quot;intl&quot;&gt;</p>
      * <blockquote>
-     * <p>The time-sharing elasticity assurance feature is available only in specific regions and to specific users. To use this feature, <a href="https://smartservice.console.aliyun.com/service/create-ticket-intl">submit a ticket</a>.</p>
+     * <p>The scheduled elasticity assurance feature is available only in specific regions and for specific users. If you want to use this feature, <a href="https://smartservice.console.aliyun.com/service/create-ticket-intl">submit a ticket</a>.</p>
      * </blockquote>
      */
     @NameInMap("RecurrenceRules")
     public java.util.List<DescribePriceRequestRecurrenceRules> recurrenceRules;
 
     /**
-     * <p>The region ID. You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> to query the most recent region list.</p>
+     * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -278,15 +278,15 @@ public class DescribePriceRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The type of the resource. Valid values:</p>
+     * <p>The type of the target resource. Valid values:</p>
      * <ul>
-     * <li>instance: queries the most recent price list of ECS instances. If you set this parameter to <code>instance</code>, you must also specify the <code>InstanceType</code> parameter.</li>
-     * <li>disk: queries the most recent price list of disks. If you set this parameter to <code>disk</code>, you must also specify the <code>DataDisk.1.Category</code> and <code>DataDisk.1.Size</code> parameters.</li>
-     * <li>diskperformance: queries the most recent price list of provisioned performance for ESSD AutoPL disks. You must also specify the <code>DataDisk.1.Category</code> and <code>DataDisk.1.ProvisionedIops</code> parameters.</li>
-     * <li>bandwidth: queries the most recent price list of bandwidth.</li>
-     * <li>ddh: queries the most recent price list of dedicated hosts.</li>
-     * <li>ElasticityAssurance: queries the price of elasticity assurance services. If you set this parameter to <code>ElasticityAssurance</code>, you must also specify the <code>InstanceType</code> parameter.</li>
-     * <li>CapacityReservation: queries the price of capacity reservation services. If you set this parameter to <code>CapacityReservation</code>, you must also specify the <code>InstanceType</code> parameter.</li>
+     * <li>instance: queries the latest prices of ECS instances. When this value is used, you must specify the <code>InstanceType</code> parameter.</li>
+     * <li>disk: queries the latest prices of cloud disks. When this value is used, you must specify the <code>DataDisk.1.Category</code> and <code>DataDisk.1.Size</code> parameters.</li>
+     * <li>diskperformance: queries the latest prices of the provisioned performance of ESSD AutoPL disks. You must specify the <code>DataDisk.1.Category</code> and <code>DataDisk.1.ProvisionedIops</code> parameters.</li>
+     * <li>bandwidth: queries the latest prices of bandwidth.</li>
+     * <li>ddh: queries the latest prices of dedicated hosts.</li>
+     * <li>ElasticityAssurance: queries the prices of elasticity assurances. When this value is used, you must specify the <code>InstanceType</code> parameter.</li>
+     * <li>CapacityReservation: queries the prices of capacity reservations. When this value is used, you must specify the <code>InstanceType</code> parameter.</li>
      * </ul>
      * <p>Default value: instance.</p>
      * 
@@ -299,8 +299,8 @@ public class DescribePriceRequest extends TeaModel {
     /**
      * <p>The scope of the reserved instance. Valid values: </p>
      * <ul>
-     * <li>Region: regional. </li>
-     * <li>Zone: zonal.</li>
+     * <li>Region: region-level. </li>
+     * <li>Zone: zone-level.</li>
      * </ul>
      * <p>Default value: Region.</p>
      * 
@@ -313,10 +313,10 @@ public class DescribePriceRequest extends TeaModel {
     /**
      * <p>The protection period of the spot instance. Unit: hours. Default value: 1. Valid values:</p>
      * <ul>
-     * <li>1: After a spot instance is created, Alibaba Cloud ensures that the instance is not automatically released within 1 hour. After 1 hour, the system automatically compares the bid price with the market price and checks the resource inventory to determine whether to retain automatic release the instance.</li>
-     * <li>0: After a spot instance is created, Alibaba Cloud does not ensure that the instance runs for 1 hour. The system automatically compares the bid price with the market price and checks the resource inventory to determine whether to retain automatic release the instance.</li>
+     * <li>1: Alibaba Cloud guarantees that the spot instance runs for 1 hour after it is created and is not subject to automatic release. After 1 hour, the system automatically compares your bid with the marketplace price and checks resource inventory to determine whether to retain or revoke the spot instance.</li>
+     * <li>0: Alibaba Cloud does not guarantee that the spot instance runs for 1 hour after it is created. The system automatically compares your bid with the marketplace price and checks resource inventory to determine whether to retain or revoke the spot instance.</li>
      * </ul>
-     * <p>Alibaba Cloud sends an ECS system event notification 5 minutes before the instance is released. Spot instances are billed by second. Select an appropriate protection period based on the expected task execution duration.</p>
+     * <p>Alibaba Cloud sends a notification through an ECS system event 5 minutes before the spot instance is revoked. Spot instances support billing by the second. We recommend that you select an appropriate protection period based on the execution duration of your specific tasks.</p>
      * <blockquote>
      * <p>This parameter takes effect only when SpotStrategy is set to SpotWithPriceLimit or SpotAsPriceGo.</p>
      * </blockquote>
@@ -328,15 +328,15 @@ public class DescribePriceRequest extends TeaModel {
     public Integer spotDuration;
 
     /**
-     * <p>The bidding policy for the pay-as-you-go instance. Valid values:</p>
+     * <p>The preemption policy for the pay-as-you-go instance. Valid values:</p>
      * <ul>
-     * <li>NoSpot: a regular pay-as-you-go instance.</li>
-     * <li>SpotWithPriceLimit: a spot instance with a maximum price limit.</li>
-     * <li>SpotAsPriceGo: a spot instance for which the system automatically bids at up to the pay-as-you-go price.</li>
+     * <li>NoSpot: regular pay-as-you-go instance.</li>
+     * <li>SpotWithPriceLimit: spot instance with a specified maximum price.</li>
+     * <li>SpotAsPriceGo: spot instance for which the system automatically bids up to the pay-as-you-go price.</li>
      * </ul>
      * <p>Default value: NoSpot.</p>
      * <blockquote>
-     * <p>This parameter takes effect only when <code>PriceUnit=Hour</code> and <code>Period=1</code>. Because the default value of <code>PriceUnit</code> is <code>Hour</code> and the default value of <code>Period</code> is <code>1</code>, you do not need to set the <code>PriceUnit</code> and <code>Period</code> parameters when you set this parameter.</p>
+     * <p>This parameter takes effect only when <code>PriceUnit</code> is set to <code>Hour</code> and <code>Period</code> is set to <code>1</code>. The default value of <code>PriceUnit</code> is <code>Hour</code> and the default value of <code>Period</code> is <code>1</code>. Therefore, you do not need to specify <code>PriceUnit</code> and <code>Period</code> when you configure this parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -346,7 +346,7 @@ public class DescribePriceRequest extends TeaModel {
     public String spotStrategy;
 
     /**
-     * <p>The effective period of the time-sharing elasticity assurance. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC+0. For more information, see <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a>.</p>
+     * <p>The effective period of the scheduled elasticity assurance service. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC. For more information, see <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>2020-10-30T06:32:00Z</p>
@@ -357,7 +357,7 @@ public class DescribePriceRequest extends TeaModel {
     /**
      * <p>The zone ID.</p>
      * <blockquote>
-     * <p>Spot instance prices may vary across zones. When you query spot instance prices, we recommend that you specify ZoneId to query the spot instance price in a specific zone.</p>
+     * <p>The prices of spot instances may vary across zones. When you query the prices of spot instances, we recommend that you specify ZoneId to query the prices in a specific zone.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -643,7 +643,7 @@ public class DescribePriceRequest extends TeaModel {
          * <li>cloud_efficiency: ultra disk.</li>
          * <li>cloud_ssd: standard SSD.</li>
          * <li>ephemeral_ssd: local SSD.</li>
-         * <li>cloud_essd: enterprise SSD (ESSD).</li>
+         * <li>cloud_essd: enterprise SSD.</li>
          * <li>cloud_auto: ESSD AutoPL disk.
          * &lt;props=&quot;china&quot;&gt;</li>
          * <li>cloud_essd_entry: ESSD Entry disk.</li>
@@ -657,7 +657,7 @@ public class DescribePriceRequest extends TeaModel {
         public String category;
 
         /**
-         * <p>The performance level of data disk N when the disk is an enterprise SSD (ESSD). This parameter is valid only when <code>DataDisk.N.Category=cloud_essd</code>. Valid values:</p>
+         * <p>The performance level of data disk N when the disk is an ESSD. This parameter takes effect only when <code>DataDisk.N.Category</code> is set to <code>cloud_essd</code>. Valid values:</p>
          * <ul>
          * <li>PL0.</li>
          * <li>PL1 (default).</li>
@@ -706,10 +706,10 @@ public class DescribePriceRequest extends TeaModel {
         public Long size;
 
         /**
-         * <p>The provisioned read/write IOPS of the ESSD AutoPL disk. Valid values: 0 to min{50,000, 1000 × Capacity - Baseline performance}.</p>
+         * <p>The provisioned read and write IOPS of the ESSD AutoPL disk. Valid values: 0 to min{50,000, 1000 × Capacity - Baseline performance}.</p>
          * <p>Baseline performance = min{1,800 + 50 × Capacity, 50,000}.</p>
          * <blockquote>
-         * <p>This parameter is supported only when <code>DiskCategory</code> is set to <code>cloud_auto</code>. For more information, see <a href="https://help.aliyun.com/document_detail/368372.html">ESSD AutoPL disk</a>.</p>
+         * <p>This parameter is supported only when <code>DiskCategory</code> is set to <code>cloud_auto</code>. For more information, see <a href="https://help.aliyun.com/document_detail/368372.html">ESSD AutoPL disks</a>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -719,7 +719,7 @@ public class DescribePriceRequest extends TeaModel {
         public Long provisionedIops;
 
         /**
-         * <p>The ID of the dedicated block storage cluster. If you want to use disks in a dedicated block storage cluster as data disks, specify this parameter.</p>
+         * <p>The ID of the dedicated block storage cluster. If you want to use disk resources in a dedicated block storage cluster as data disks, set this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>dbsc-j5e1sf2vaf5he8m2****</p>
@@ -776,8 +776,8 @@ public class DescribePriceRequest extends TeaModel {
 
     public static class DescribePriceRequestSchedulerOptions extends TeaModel {
         /**
-         * <p>This parameter takes effect only when ResourceType is set to instance.</p>
-         * <p>The ID of the dedicated host. You can call <a href="https://help.aliyun.com/document_detail/134242.html">DescribeDedicatedHosts</a> to query the list of dedicated host IDs.</p>
+         * <p>This parameter takes effect only when the ResourceType parameter is set to instance.</p>
+         * <p>The ID of the dedicated host. You can call the <a href="https://help.aliyun.com/document_detail/134242.html">DescribeDedicatedHosts</a> operation to query the list of dedicated host IDs.</p>
          * 
          * <strong>example:</strong>
          * <p>dh-bp67acfmxazb4p****</p>
@@ -786,15 +786,15 @@ public class DescribePriceRequest extends TeaModel {
         public String dedicatedHostId;
 
         /**
-         * <p>The deployment set strategy. Valid values:</p>
+         * <p>The deployment set policy. Valid values:</p>
          * <ul>
-         * <li>Availability: high availability strategy.</li>
-         * <li>AvailabilityGroup: deployment set group high availability strategy.</li>
-         * <li>LowLatency: low network latency strategy.</li>
-         * <li>ProximityLooseDispersion: proximity loose dispersion strategy.</li>
+         * <li>Availability: high availability policy.</li>
+         * <li>AvailabilityGroup: deployment set group high availability policy.</li>
+         * <li>LowLatency: low network latency policy.</li>
+         * <li>ProximityLooseDispersion: proximity loose dispersion policy.</li>
          * </ul>
          * <blockquote>
-         * <p>Only when the strategy is set to ProximityLooseDispersion, the API response includes the price details for &quot;Resource&quot;: &quot;deploymentSet&quot;. Other deployment set strategies are free of charge, so the API response does not include price information for &quot;Resource&quot;: &quot;deploymentSet&quot;.</p>
+         * <p>The API response includes the price details for <code>&quot;Resource&quot;: &quot;deploymentSet&quot;</code> only when the policy is set to ProximityLooseDispersion. Other deployment set policies are free of charge, so the API response does not include the price information for <code>&quot;Resource&quot;: &quot;deploymentSet&quot;</code>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -828,21 +828,21 @@ public class DescribePriceRequest extends TeaModel {
 
     public static class DescribePriceRequestSystemDisk extends TeaModel {
         /**
-         * <p>The category of the system disk. When you query the price of a system disk, you must also specify <code>ImageId</code>. Valid values:</p>
+         * <p>The category of the system disk. When you query the price of the system disk, you must specify the <code>ImageId</code> parameter. Valid values:</p>
          * <ul>
          * <li>cloud: basic disk.</li>
          * <li>cloud_efficiency: ultra disk.</li>
          * <li>cloud_ssd: standard SSD.</li>
          * <li>ephemeral_ssd: local SSD.</li>
-         * <li>cloud_essd: enterprise SSD (ESSD).</li>
+         * <li>cloud_essd: enterprise SSD.</li>
          * <li>cloud_auto: ESSD AutoPL disk.
          * &lt;props=&quot;china&quot;&gt;</li>
          * <li>cloud_essd_entry: ESSD Entry disk.</li>
          * </ul>
-         * <p>Description of default values:</p>
+         * <p>Default values:</p>
          * <ul>
-         * <li>If InstanceType is set to a retired instance type and the <code>IoOptimized</code> parameter is set to <code>none</code>, the default value is <code>cloud</code>.</li>
-         * <li>In other cases, the default value is <code>cloud_efficiency</code>.&lt;props=&quot;china&quot;&gt; After January 30, 2026, for instance types that support only cloud_essd, the default value is changed from cloud_efficiency to cloud_essd PL0. For more information, see <a href="https://www.aliyun.com/notice/117844">Change notice</a>.</li>
+         * <li>When the InstanceType parameter is set to a retired instance type and the <code>IoOptimized</code> parameter is set to <code>none</code>, the default value is <code>cloud</code>.</li>
+         * <li>In other cases, the default value is <code>cloud_efficiency</code>.&lt;props=&quot;china&quot;&gt; After January 30, 2026, for instance types that support only cloud_essd, the default value is changed from cloud_efficiency to cloud_essd PL0. For more information, see <a href="https://www.aliyun.com/notice/117844">Announcement</a>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -852,11 +852,13 @@ public class DescribePriceRequest extends TeaModel {
         public String category;
 
         /**
-         * <p>The performance level of the system disk when the system disk is an enterprise SSD (ESSD). This parameter is valid only when <code>SystemDiskCategory=cloud_essd</code>. Valid values:</p>
-         * <p>PL0.
-         * PL1 (default).
-         * PL2.
-         * PL3.</p>
+         * <p>The performance level of the system disk when the system disk is an enterprise SSD. This parameter takes effect only when the <code>SystemDiskCategory</code> parameter is set to <code>cloud_essd</code>. Valid values:</p>
+         * <ul>
+         * <li>PL0.</li>
+         * <li>PL1 (default).</li>
+         * <li>PL2.</li>
+         * <li>PL3.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>PL1</p>
@@ -868,7 +870,7 @@ public class DescribePriceRequest extends TeaModel {
          * <p>The size of the system disk. Unit: GiB. Valid values:</p>
          * <ul>
          * <li>Basic disk: 20 to 500.</li>
-         * <li>Enterprise SSD (ESSD):<ul>
+         * <li>Enterprise SSD:<ul>
          * <li>PL0: 1 to 2048.</li>
          * <li>PL1: 20 to 2048.</li>
          * <li>PL2: 461 to 2048.</li>
@@ -878,7 +880,7 @@ public class DescribePriceRequest extends TeaModel {
          * <li>ESSD AutoPL disk: 1 to 2048.</li>
          * <li>Other disk categories: 20 to 2048.</li>
          * </ul>
-         * <p>Default value: max{20, size of the image specified by the ImageId parameter}.</p>
+         * <p>Default value: the maximum value between 20 and the size of the image specified by the ImageId parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>80</p>
@@ -887,7 +889,7 @@ public class DescribePriceRequest extends TeaModel {
         public Integer size;
 
         /**
-         * <p>The ID of the dedicated block storage cluster. To use a disk in a dedicated block storage cluster as the system disk, specify this parameter.</p>
+         * <p>The ID of the dedicated block storage cluster. If you want to use a disk in a dedicated block storage cluster as the system disk, specify this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>dbsc-j5e1sf2vaf5he8m2****</p>
@@ -936,7 +938,7 @@ public class DescribePriceRequest extends TeaModel {
 
     public static class DescribePriceRequestRecurrenceRules extends TeaModel {
         /**
-         * <p>The end time of the time-sharing assurance. The value must be on the hour.</p>
+         * <p>The end hour of the scheduled assurance. The value must be an exact hour.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -962,11 +964,11 @@ public class DescribePriceRequest extends TeaModel {
         public String recurrenceType;
 
         /**
-         * <p>The value of the recurrence rule.</p>
+         * <p>The execution value of the recurrence rule.</p>
          * <ul>
-         * <li>If <code>RecurrenceType</code> is set to <code>Daily</code>, you can specify only one value. Valid values: 1 to 31. The value specifies the interval in days between recurrences.</li>
-         * <li>If <code>RecurrenceType</code> is set to <code>Weekly</code>, you can specify multiple values separated by commas (,). The values for Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, and Saturday are 0, 1, 2, 3, 4, 5, and 6. For example, <code>1,2</code> specifies Monday and Tuesday.</li>
-         * <li>If <code>RecurrenceType</code> is set to <code>Monthly</code>, the format is <code>A-B</code>. Valid values of A and B: 1 to 31. B must be greater than or equal to A. For example, <code>1-5</code> specifies the 1st to 5th day of each month.</li>
+         * <li>If <code>RecurrenceType</code> is set to <code>Daily</code>, you can specify only one value. Valid values: 1 to 31. This value indicates the interval in days.</li>
+         * <li>If <code>RecurrenceType</code> is set to <code>Weekly</code>, you can specify multiple values separated by commas (,). The values 0, 1, 2, 3, 4, 5, and 6 represent Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, and Saturday. For example, <code>1,2</code> indicates Monday and Tuesday.</li>
+         * <li>If <code>RecurrenceType</code> is set to <code>Monthly</code>, the format is <code>A-B</code>. Valid values of A and B: 1 to 31. B must be greater than or equal to A. For example, <code>1-5</code> indicates the 1st to the 5th day of each month.</li>
          * </ul>
          * <blockquote>
          * <p>You must specify both <code>RecurrenceType</code> and <code>RecurrenceValue</code>.</p>
@@ -979,9 +981,9 @@ public class DescribePriceRequest extends TeaModel {
         public String recurrenceValue;
 
         /**
-         * <p>The effective period of the time-sharing assurance. The value must be on the hour.</p>
+         * <p>The start hour of the effective period for the scheduled assurance. The value must be an exact hour.</p>
          * <blockquote>
-         * <p>Specify both StartHour and EndHour. The difference between the two values must be at least 4 hours.</p>
+         * <p>You must specify both StartHour and EndHour, and the difference between them must be at least 4 hours.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

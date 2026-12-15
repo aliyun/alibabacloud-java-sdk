@@ -8,7 +8,7 @@ public class DescribeElasticityAssurancesResponseBody extends TeaModel {
     public DescribeElasticityAssurancesResponseBodyElasticityAssuranceSet elasticityAssuranceSet;
 
     /**
-     * <p>The maximum number of entries per page for the elasticity assurance.</p>
+     * <p>The number of entries returned per page for the elasticity assurance query.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -17,7 +17,7 @@ public class DescribeElasticityAssurancesResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token for the next query.</p>
+     * <p>The pagination token for the next query of elasticity assurances.</p>
      * 
      * <strong>example:</strong>
      * <p>caeba0bbb2be03f84eb48b699f0a4883</p>
@@ -35,7 +35,7 @@ public class DescribeElasticityAssurancesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of entries that match the query conditions.</p>
+     * <p>The total number of entries that meet the query conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

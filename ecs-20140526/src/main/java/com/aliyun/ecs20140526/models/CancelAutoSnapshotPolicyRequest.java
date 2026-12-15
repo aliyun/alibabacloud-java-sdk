@@ -14,11 +14,11 @@ public class CancelAutoSnapshotPolicyRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The ID of the automatic snapshot policy that you want to cancel.</p>
+     * <p>The ID of the automatic snapshot policy to cancel.</p>
      * <ul>
-     * <li>Default value: empty. If you use the default value, note the following items:<ul>
-     * <li>If only one automatic snapshot policy is applied to the cloud disk, the automatic snapshot policy is canceled.</li>
-     * <li>If more than one automatic snapshot policy is applied to the cloud disk, the <code>OperationDenied.TooManyAutoSnapshotPolicies</code> error code is returned and the request fails. Specify the <code>autoSnapshotPolicyId</code> parameter to specify the ID of the automatic snapshot policy that you want to cancel.</li>
+     * <li>Default value: null. If you use the default value, take note of the following items:<ul>
+     * <li>If only one automatic snapshot policy is applied to the cloud disk, the policy is canceled.</li>
+     * <li>If more than one automatic snapshot policy is applied to the cloud disk, the <code>OperationDenied.TooManyAutoSnapshotPolicies</code> error code is returned and the request fails. Specify <code>autoSnapshotPolicyId</code> to explicitly specify the ID of the automatic snapshot policy to cancel.</li>
      * </ul>
      * </li>
      * </ul>
@@ -30,7 +30,7 @@ public class CancelAutoSnapshotPolicyRequest extends TeaModel {
     public String autoSnapshotPolicyId;
 
     /**
-     * <p>The IDs of the cloud disks. To cancel the automatic snapshot policy for multiple cloud disks, specify the cloud disk IDs in a JSON array in the format of &quot;d-xxxxxxxxx&quot;, &quot;d-yyyyyyyyy&quot;, … &quot;d-zzzzzzzzz&quot;. Separate multiple cloud disk IDs with commas (,).</p>
+     * <p>The IDs of the target cloud disks. To cancel the automatic snapshot policy for multiple cloud disks, specify the cloud disk IDs as a JSON array in the format of [&quot;d-xxxxxxxxx&quot;, &quot;d-yyyyyyyyy&quot;, ..., &quot;d-zzzzzzzzz&quot;]. Separate multiple cloud disk IDs with commas (,).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -40,7 +40,7 @@ public class CancelAutoSnapshotPolicyRequest extends TeaModel {
     public String diskIds;
 
     /**
-     * <p>The region ID of the automatic snapshot policy and cloud disks. You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> to query the most recent region list.</p>
+     * <p>The region ID of the automatic snapshot policy and the cloud disks. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

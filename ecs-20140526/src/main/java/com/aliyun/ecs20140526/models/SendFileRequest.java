@@ -22,7 +22,7 @@ public class SendFileRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>#!/bin/bash  echo &quot;Current User is :&quot;  echo $(ps | grep &quot;$$&quot; | awk \&quot;{print $2}\&quot;)  --------  oss://bucketName/objectName</p>
+     * <p>#!/bin/bash  echo &quot;Current User is :&quot;  echo $(ps | grep &quot;$$&quot; | awk &quot;{print $2}&quot;)  --------  oss://bucketName/objectName</p>
      */
     @NameInMap("Content")
     public String content;

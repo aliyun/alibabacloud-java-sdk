@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class RebootInstancesRequest extends TeaModel {
     /**
-     * <p>The batch operation mode. Valid values:</p>
+     * <p>Specifies the batch operation mode. Valid values:</p>
      * <ul>
-     * <li><p>AllTogether: In this mode, a success message is returned if all instances are restarted. If any instance fails validation, all instances fail to restart and an error message is returned.</p>
+     * <li><p>AllTogether: In this mode, if all instances are restarted successfully, a success message is returned. If any instance fails the verification, all instances fail to restart, and a failure message is returned.</p>
      * </li>
-     * <li><p>SuccessFirst: In this mode, each instance is restarted separately. The response includes the operation result for each instance.</p>
+     * <li><p>SuccessFirst: In this mode, each instance is restarted separately, and the returned result includes the operation result of each instance.</p>
      * </li>
      * </ul>
      * <p>Default value: AllTogether.</p>
@@ -21,14 +21,14 @@ public class RebootInstancesRequest extends TeaModel {
     public String batchOptimization;
 
     /**
-     * <p>Specifies whether to perform only a dry run. Valid values:</p>
+     * <p>Specifies whether to only precheck this request. Valid values:</p>
      * <ul>
-     * <li><p>true: performs only a dry run without restarting the instance. The system checks the required parameters, request format, and instance status. If the check fails, the corresponding error is returned. If the check passes, <code>DRYRUN.SUCCESS</code> is returned.</p>
+     * <li><p>true: sends a check request and does not restart the instance. Check items include whether required parameters are specified, the request format, and the instance status. If the check fails, the corresponding error is returned. If the check succeeds, DRYRUN.SUCCESS is returned.</p>
      * <blockquote>
-     * <p>If the BatchOptimization parameter is set to <code>SuccessFirst</code>, the dry run result for <code>DryRun=true</code> returns only <code>DRYRUN.SUCCESS</code>.</p>
+     * <p>If the BatchOptimization parameter is set to SuccessFirst, the precheck result for DryRun=true only returns DRYRUN.SUCCESS.</p>
      * </blockquote>
      * </li>
-     * <li><p>false: performs a dry run and sends the request. After the check passes, the instance is restarted.</p>
+     * <li><p>false: sends a normal request and directly restarts the instance after the check succeeds.</p>
      * </li>
      * </ul>
      * <p>Default value: false.</p>
@@ -40,9 +40,9 @@ public class RebootInstancesRequest extends TeaModel {
     public Boolean dryRun;
 
     /**
-     * <p>Specifies whether to force restart the instance. Valid values:</p>
+     * <p>Specifies whether to force a restart. Valid values:</p>
      * <ul>
-     * <li><p>true: forces a restart. This is equivalent to a power-off operation. Cached data that has not been written to storage devices is lost.</p>
+     * <li><p>true: forces a restart. This is equivalent to a typical power-off operation. All cached data that is not written to the storage device is lost.</p>
      * </li>
      * <li><p>false: performs a normal restart.</p>
      * </li>
@@ -56,11 +56,11 @@ public class RebootInstancesRequest extends TeaModel {
     public Boolean forceReboot;
 
     /**
-     * <p>The instance ID array. Array length: 1 to 100.</p>
+     * <p>The array of instance IDs. Array length: 1 to 100.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>i-bp67acfmxazb4p****</p>
+     * <p>[&quot;i-bp67acfmxazb4p****&quot;]</p>
      */
     @NameInMap("InstanceId")
     public java.util.List<String> instanceId;
@@ -72,7 +72,7 @@ public class RebootInstancesRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The region ID of the instance. You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> to query the most recent region list.</p>
+     * <p>The region ID of the instance. You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> to view the latest list of Alibaba Cloud regions.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

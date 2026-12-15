@@ -8,7 +8,7 @@ public class DescribeElasticityAssurancesRequest extends TeaModel {
     public DescribeElasticityAssurancesRequestPrivatePoolOptions privatePoolOptions;
 
     /**
-     * <p>The billing method of the instance. Valid values: PostPaid. Only pay-as-you-go is supported.</p>
+     * <p>The billing method of the instance. Valid values: PostPaid. Currently, only pay-as-you-go is supported.</p>
      * <p>Default value: PostPaid.</p>
      * 
      * <strong>example:</strong>
@@ -18,7 +18,7 @@ public class DescribeElasticityAssurancesRequest extends TeaModel {
     public String instanceChargeType;
 
     /**
-     * <p>The instance type. You can use the instance type to query only active elasticity assurances. Released elasticity assurances can be queried only by using <code>PrivatePoolOptions.Ids</code>.</p>
+     * <p>The instance type. You can use the instance type to query only active elasticity assurances. To query released elasticity assurances, use PrivatePoolOptions.Ids.</p>
      * 
      * <strong>example:</strong>
      * <p>ecs.c6.large</p>
@@ -27,7 +27,7 @@ public class DescribeElasticityAssurancesRequest extends TeaModel {
     public String instanceType;
 
     /**
-     * <p>The maximum number of entries per page for a paged query.</p>
+     * <p>The number of entries per page for paging.</p>
      * <p>Maximum value: 100.</p>
      * <p>Default value: 10.</p>
      * 
@@ -38,7 +38,7 @@ public class DescribeElasticityAssurancesRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token for the elasticity assurance query. Obtain the value from the result of the previous request.</p>
+     * <p>The pagination token for querying elasticity assurances. You can obtain the token from the response of the previous request.</p>
      * 
      * <strong>example:</strong>
      * <p>caeba0bbb2be03f84eb48b699f0a4883</p>
@@ -55,9 +55,9 @@ public class DescribeElasticityAssurancesRequest extends TeaModel {
     /**
      * <p>The type of the elasticity assurance. Valid values:</p>
      * <ul>
-     * <li><p>ElasticityAssurance: standard elasticity assurance. This is the type when RecurrenceRules is not specified.</p>
+     * <li><p>ElasticityAssurance: regular elasticity assurance. If RecurrenceRules is not specified, the elasticity assurance is a regular elasticity assurance.</p>
      * </li>
-     * <li><p>TimeDivisionElasticityAssurance: time-division elasticity assurance. This is the type when RecurrenceRules is specified.</p>
+     * <li><p>TimeDivisionElasticityAssurance: time-based elasticity assurance. If RecurrenceRules is specified, the elasticity assurance is a time-based elasticity assurance.</p>
      * </li>
      * </ul>
      * 
@@ -68,9 +68,7 @@ public class DescribeElasticityAssurancesRequest extends TeaModel {
     public String packageType;
 
     /**
-     * <blockquote>
-     * <p>This parameter is deprecated.</p>
-     * </blockquote>
+     * <p><strong>[Deprecated]</strong> This parameter is deprecated.</p>
      * 
      * <strong>example:</strong>
      * <p>null</p>
@@ -79,7 +77,7 @@ public class DescribeElasticityAssurancesRequest extends TeaModel {
     public String platform;
 
     /**
-     * <p>The ID of the region to which the elasticity assurance belongs. You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> to query the most recent region list.</p>
+     * <p>The region ID of the elasticity assurance. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -89,7 +87,7 @@ public class DescribeElasticityAssurancesRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the resource group. When you use this parameter to filter resources, the resource count cannot exceed 1,000.</p>
+     * <p>The resource group ID. When you use this parameter to filter resources, the resource count cannot exceed 1,000.</p>
      * <blockquote>
      * <p>Filtering by the default resource group is not supported.</p>
      * </blockquote>
@@ -109,14 +107,14 @@ public class DescribeElasticityAssurancesRequest extends TeaModel {
     /**
      * <p>The status of the elasticity assurance. Valid values:</p>
      * <ul>
-     * <li>All: all states.</li>
-     * <li>Deactived: to be activated. This state is in invitational preview.</li>
-     * <li>Preparing: being prepared.</li>
-     * <li>Prepared: to take effect.</li>
-     * <li>Active: in effect.</li>
+     * <li>All: all statuses.</li>
+     * <li>Deactived: pending activation. This status is in invitational preview.</li>
+     * <li>Preparing: preparing.</li>
+     * <li>Prepared: pending effectiveness.</li>
+     * <li>Active: active.</li>
      * <li>Released: released.</li>
      * </ul>
-     * <p>If you do not specify this parameter, elasticity assurances in all states except Pending and Released are queried.</p>
+     * <p>If you do not specify this parameter, elasticity assurances in all statuses except Pending and Released are queried.</p>
      * 
      * <strong>example:</strong>
      * <p>Active</p>
@@ -131,7 +129,7 @@ public class DescribeElasticityAssurancesRequest extends TeaModel {
     public java.util.List<DescribeElasticityAssurancesRequestTag> tag;
 
     /**
-     * <p>The zone ID in the region to which the elasticity assurance belongs.</p>
+     * <p>The zone ID of the region to which the elasticity assurance belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou-h</p>
@@ -299,8 +297,8 @@ public class DescribeElasticityAssurancesRequest extends TeaModel {
 
     public static class DescribeElasticityAssurancesRequestTag extends TeaModel {
         /**
-         * <p>The tag key. N indicates that you can set multiple tag keys for filtering. Valid values of N: 1 to 20.</p>
-         * <p>If you use a single tag to filter resources, the resource count with this tag cannot exceed 1,000. If you use multiple tags to filter resources, the resource count of resources that have all specified tags attached cannot exceed 1,000. If the resource count exceeds 1,000, call the <a href="https://help.aliyun.com/document_detail/110425.html">ListTagResources</a> operation to query resources.</p>
+         * <p>The tag key. N specifies the Settings for multiple tag keys for filtering. Valid values of N: 1 to 20.</p>
+         * <p>When you use a single tag to filter resources, the returned resource count cannot exceed 1,000. When you use multiple tags to filter resources, the resource count for resources attached to all the specified tags cannot exceed 1,000. If the resource count exceeds 1,000, call the <a href="https://help.aliyun.com/document_detail/110425.html">ListTagResources</a> operation to query the resources.</p>
          * 
          * <strong>example:</strong>
          * <p>TestKey</p>
@@ -309,7 +307,7 @@ public class DescribeElasticityAssurancesRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value. N indicates that you can specify multiple tag keys for filtering. Valid values of N: 1 to 20.</p>
+         * <p>The tag value. N specifies that you can set multiple tag values for filtering. Valid values of N: 1 to 20.</p>
          * 
          * <strong>example:</strong>
          * <p>TestValue</p>

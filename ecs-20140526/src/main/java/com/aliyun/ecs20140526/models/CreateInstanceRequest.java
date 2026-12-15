@@ -18,7 +18,7 @@ public class CreateInstanceRequest extends TeaModel {
      * <ul>
      * <li><p>default: The instance is not associated with the dedicated host. If an instance in economical mode is stopped and then started, and the original dedicated host has insufficient resources, the instance is automatically deployed on another dedicated host in the automatic deployment resource pool.</p>
      * </li>
-     * <li><p>host: The instance is associated with the dedicated host. If an instance in economical mode is stopped and then started, the instance is still deployed on the original dedicated host. If the original dedicated host has insufficient resources, the instance fails to be restarted.</p>
+     * <li><p>host: The instance is associated with the dedicated host. If an instance in economical mode is stopped and then started, it is still deployed on the original dedicated host. If the original dedicated host has insufficient resources, the instance fails to start.</p>
      * </li>
      * </ul>
      * <p>Default value: default.</p>
@@ -38,7 +38,7 @@ public class CreateInstanceRequest extends TeaModel {
     public java.util.List<CreateInstanceRequestArn> arn;
 
     /**
-     * <p>Specifies whether to enable auto-renewal. This parameter takes effect only when the InstanceChargeType parameter is set to PrePaid. Valid values:</p>
+     * <p>Specifies whether to enable auto-renewal. This parameter takes effect only when InstanceChargeType is set to PrePaid. Valid values:</p>
      * <ul>
      * <li>true: enables auto-renewal.</li>
      * <li>false (default): disables auto-renewal.</li>
@@ -51,7 +51,7 @@ public class CreateInstanceRequest extends TeaModel {
     public Boolean autoRenew;
 
     /**
-     * <p>The auto-renewal duration. This parameter is required when the AutoRenew parameter is set to true.</p>
+     * <p>The auto-renewal duration. This parameter is required when AutoRenew is set to true.</p>
      * <p>&lt;props=&quot;china&quot;&gt;When PeriodUnit is set to Week, valid values of AutoRenewPeriod are 1, 2, and 3.</p>
      * <p>When PeriodUnit is set to Month, valid values of AutoRenewPeriod are 1, 2, 3, 6, and 12.</p>
      * 
@@ -62,7 +62,7 @@ public class CreateInstanceRequest extends TeaModel {
     public Integer autoRenewPeriod;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The ClientToken value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that it is unique among different requests. The ClientToken value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>123e4567-e89b-12d3-a456-426655440000</p>
@@ -73,7 +73,7 @@ public class CreateInstanceRequest extends TeaModel {
     /**
      * <p>The ID of the cluster to which the instance belongs.</p>
      * <blockquote>
-     * <p>This parameter will be deprecated. To improve compatibility, use other parameters instead.</p>
+     * <p>This parameter is deprecated. To ensure compatibility, use other parameters instead.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -85,8 +85,8 @@ public class CreateInstanceRequest extends TeaModel {
     /**
      * <p>The performance mode of the burstable instance. Valid values:</p>
      * <ul>
-     * <li>Standard: standard mode. For more information about the instance performance, see the &quot;Standard mode&quot; section in <a href="https://help.aliyun.com/document_detail/59977.html">Overview of burstable instances</a>.</li>
-     * <li>Unlimited: unlimited mode. For more information about the instance performance, see the &quot;Unlimited mode&quot; section in <a href="https://help.aliyun.com/document_detail/59977.html">Overview of burstable instances</a>.</li>
+     * <li>Standard: standard mode. For more information about the performance of the instance in standard mode, see the &quot;Standard mode&quot; section in <a href="https://help.aliyun.com/document_detail/59977.html">Overview of burstable instances</a>.</li>
+     * <li>Unlimited: unlimited mode. For more information about the performance of the instance in unlimited mode, see the &quot;Unlimited mode&quot; section in <a href="https://help.aliyun.com/document_detail/59977.html">Overview of burstable instances</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -103,10 +103,10 @@ public class CreateInstanceRequest extends TeaModel {
 
     /**
      * <p>The ID of the dedicated host.
-     * &lt;props=&quot;china&quot;&gt;You can invoke the <a href="https://help.aliyun.com/document_detail/134242.html">DescribeDedicatedHosts</a> operation to query the list of dedicated host IDs.</p>
-     * <p>&lt;props=&quot;intl&quot;&gt;You can invoke the <a href="https://help.aliyun.com/document_detail/134242.html">DescribeDedicatedHosts</a> operation to query the list of dedicated host IDs.</p>
+     * &lt;props=&quot;china&quot;&gt;You can call the <a href="https://help.aliyun.com/document_detail/134242.html">DescribeDedicatedHosts</a> operation to query the list of dedicated host IDs.</p>
+     * <p>&lt;props=&quot;intl&quot;&gt;You can call the <a href="https://help.aliyun.com/document_detail/134242.html">DescribeDedicatedHosts</a> operation to query the list of dedicated host IDs.</p>
      * <blockquote>
-     * <p>Notice: Dedicated hosts do not support spot instance. If you specify the DedicatedHostId parameter, the SpotStrategy and SpotPriceLimit settings in the request are automatically ignored.</notice></p>
+     * <p>Notice: Dedicated hosts do not support spot instances. If you specify the DedicatedHostId parameter, the SpotStrategy and SpotPriceLimit settings in the request are automatically ignored.</notice></p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -116,13 +116,13 @@ public class CreateInstanceRequest extends TeaModel {
     public String dedicatedHostId;
 
     /**
-     * <p>The release protection attribute of the instance. It specifies whether the instance can be released through the console or by calling the <a href="https://help.aliyun.com/document_detail/25507.html">DeleteInstance</a> operation.</p>
+     * <p>The release protection property of the instance. It specifies whether the instance can be released through the console or by calling the <a href="https://help.aliyun.com/document_detail/25507.html">DeleteInstance</a> operation.</p>
      * <ul>
      * <li>true: enables release protection.</li>
      * <li>false (default): disables release protection.</li>
      * </ul>
      * <blockquote>
-     * <p>This attribute applies only to pay-as-you-go instances and restricts only manual release operations. It does not take effect on system release operations.</p>
+     * <p>This property applies only to pay-as-you-go instances. It prevents only manual release operations and does not take effect on system release operations.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -150,7 +150,8 @@ public class CreateInstanceRequest extends TeaModel {
     public String deploymentSetId;
 
     /**
-     * <p>The description of the instance. The description must be 2 to 256 characters in length and cannot start with <code>http://</code> or <code>https://</code>. Default value: empty.</p>
+     * <p>The description of the instance. The description must be 2 to 256 characters in length and cannot start with http:// or https://.</p>
+     * <p>Default value: empty.</p>
      * 
      * <strong>example:</strong>
      * <p>InstanceTest</p>
@@ -161,7 +162,7 @@ public class CreateInstanceRequest extends TeaModel {
     /**
      * <p>Specifies whether to perform only a dry run on the request. Valid values:</p>
      * <ul>
-     * <li>true: performs a dry run and does not create the instance. The system checks whether required parameters are specified, the request format, service limits, and ECS inventory. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned.</li>
+     * <li>true: performs a dry run and does not create the instance. The system checks whether required parameters are specified, the request format is valid, and the business limits and ECS inventory are met. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned.</li>
      * <li>false (default): performs a dry run and creates the instance if the check succeeds.</li>
      * </ul>
      * 
@@ -172,11 +173,11 @@ public class CreateInstanceRequest extends TeaModel {
     public Boolean dryRun;
 
     /**
-     * <p>The hostname of the Elastic Compute Service server.</p>
+     * <p>The hostname of the Elastic Compute Service instance.</p>
      * <ul>
-     * <li>The hostname cannot start or end with a period (.) or a hyphen (-), and cannot contain consecutive periods (.) or hyphens (-).</li>
-     * <li>For a Windows instance: The hostname must be 2 to 15 characters in length and cannot contain periods (.). It cannot contain only digits. It can contain letters, digits, and hyphens (-).</li>
-     * <li>For other instances such as Linux instances: The hostname must be 2 to 64 characters in length. It can contain multiple periods (.). The string between two periods is a segment, which can contain letters, digits, and hyphens (-).</li>
+     * <li>The hostname cannot start or end with a period (.) or a hyphen (-). It cannot contain consecutive periods (.) or hyphens (-).</li>
+     * <li>Windows instance: The hostname must be 2 to 15 characters in length. It cannot contain periods (.) and cannot contain only digits. It can contain uppercase and lowercase letters, digits, and hyphens (-).</li>
+     * <li>Other instances (such as Linux instances): The hostname must be 2 to 64 characters in length. It can contain multiple periods (.). The string between two consecutive periods is a segment. Each segment can contain uppercase and lowercase letters, digits, and hyphens (-).</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -186,7 +187,7 @@ public class CreateInstanceRequest extends TeaModel {
     public String hostName;
 
     /**
-     * <p>The ID of the HPC cluster to which the instance belongs.</p>
+     * <p>The ID of the High Performance Computing (HPC) cluster to which the instance belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>hpc-bp67acfmxazb4p****</p>
@@ -225,12 +226,12 @@ public class CreateInstanceRequest extends TeaModel {
     /**
      * <p>Specifies whether to forcibly use the security hardening mode (IMDSv2) to access instance metadata. Valid values:</p>
      * <ul>
-     * <li>optional: IMDSv2 is not required.</li>
-     * <li>required: IMDSv2 is required. After you set this value, you cannot access instance metadata in normal mode.</li>
+     * <li>optional: does not forcibly use IMDSv2.</li>
+     * <li>required: forcibly uses IMDSv2. If you set this value, you cannot access instance metadata in normal mode.</li>
      * </ul>
      * <p>Default value: optional.</p>
      * <blockquote>
-     * <p>For more information about the modes for accessing instance metadata, see <a href="https://help.aliyun.com/document_detail/150575.html">Access modes of instance metadata</a>.</p>
+     * <p>For more information about the modes of accessing instance metadata, see <a href="https://help.aliyun.com/document_detail/150575.html">Access modes of instance metadata</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -240,7 +241,7 @@ public class CreateInstanceRequest extends TeaModel {
     public String httpTokens;
 
     /**
-     * <p>The name of the image family. You can set this parameter to use the latest available image in the specified image family to create the instance.</p>
+     * <p>The name of the image family. You can set this parameter to obtain the latest available image in the image family to create an instance.</p>
      * <ul>
      * <li>If ImageId is specified, you cannot specify this parameter.</li>
      * <li>If ImageId is not specified, you can specify this parameter.</li>
@@ -253,7 +254,7 @@ public class CreateInstanceRequest extends TeaModel {
     public String imageFamily;
 
     /**
-     * <p>The ID of the image used to start the instance. To use an Alibaba Cloud Marketplace image, you can view the ImageId on the image details page in Alibaba Cloud Marketplace. This parameter is required if you do not specify the ImageFamily parameter to use the latest available image in an image family.</p>
+     * <p>The ID of the image. The image is used to start the instance. To use an Alibaba Cloud Marketplace image, you can view the ImageId on the image details page in Alibaba Cloud Marketplace. This parameter is required unless you specify ImageFamily to use the latest available image in an image family.</p>
      * 
      * <strong>example:</strong>
      * <p>ubuntu_18_04_64_20G_alibase_20190624.vhd</p>
@@ -284,7 +285,7 @@ public class CreateInstanceRequest extends TeaModel {
     public String instanceChargeType;
 
     /**
-     * <p>The name of the instance. The name must be 2 to 128 characters in length and can contain letters and digits. It can also contain colons (:), underscores (_), periods (.), and hyphens (-). If this parameter is not specified, the instance ID is used as the default value.</p>
+     * <p>The name of the instance. The name must be 2 to 128 characters in length. It can contain letters and digits. It can also contain colons (:), underscores (_), periods (.), and hyphens (-). If this parameter is not specified, the default value is the instance ID.</p>
      * 
      * <strong>example:</strong>
      * <p>k8s-node-[1,4]-alibabacloud</p>
@@ -295,8 +296,8 @@ public class CreateInstanceRequest extends TeaModel {
     /**
      * <p>The instance type.</p>
      * <ul>
-     * <li>Instance type selection: Refer to <a href="https://help.aliyun.com/document_detail/25378.html">instance family</a> or invoke the <a href="https://help.aliyun.com/document_detail/25620.html">DescribeInstanceTypes</a> operation to view the performance data of the target instance type. You can also refer to <a href="https://help.aliyun.com/document_detail/58291.html">Selection Settings</a> to learn how to select an instance type.</li>
-     * <li>Inventory query: invoke the <a href="https://help.aliyun.com/document_detail/66186.html">DescribeAvailableResource</a> operation to check the resource availability in a specified region or zone.</li>
+     * <li>Instance type selection: Refer to <a href="https://help.aliyun.com/document_detail/25378.html">instance families</a> or call the <a href="https://help.aliyun.com/document_detail/25620.html">DescribeInstanceTypes</a> operation to view the performance data of the target instance type. You can also refer to <a href="https://help.aliyun.com/document_detail/58291.html">Instance type selection and configuration</a> to learn how to select an instance type.</li>
+     * <li>Inventory query: Call the <a href="https://help.aliyun.com/document_detail/66186.html">DescribeAvailableResource</a> operation to check the available resources in a specified region or zone.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -346,10 +347,10 @@ public class CreateInstanceRequest extends TeaModel {
     public Integer internetMaxBandwidthOut;
 
     /**
-     * <p>Specifies whether the instance is I/O optimized. Valid values:</p>
+     * <p>Specifies whether the instance is an I/O optimized instance. Valid values:</p>
      * <ul>
-     * <li>none: The instance is not I/O optimized.</li>
-     * <li>optimized: The instance is I/O optimized.</li>
+     * <li>none: The instance is not an I/O optimized instance.</li>
+     * <li>optimized: The instance is an I/O optimized instance.</li>
      * </ul>
      * <p>Default value for <a href="https://help.aliyun.com/document_detail/55263.html">retired instance types</a>: none.</p>
      * <p>Default value for other instance types: optimized.</p>
@@ -363,7 +364,7 @@ public class CreateInstanceRequest extends TeaModel {
     /**
      * <p>The name of the SSH key pair.</p>
      * <blockquote>
-     * <p>For a Windows instance, this parameter is ignored. Default value: empty. Even if you specify this parameter, only the Password parameter takes effect.</p>
+     * <p>For Windows instances, this parameter is ignored. Default value: empty. Even if you specify this parameter, the system uses only the Password value.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -399,14 +400,14 @@ public class CreateInstanceRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The password of the instance. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. The following special characters are supported:</p>
-     * <pre><code>()`~!@#$%^&amp;*-_+=|{}[]:;\\&quot;&lt;&gt;,.?/
+     * <p>The password of the instance. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include:</p>
+     * <pre><code>()`~!@#$%^&amp;*-_+=|{}[]:;\&quot;&lt;&gt;,.?/
      * </code></pre>
      * <p>Note:</p>
      * <ul>
-     * <li>If you specify the Password parameter, send requests over HTTPS to prevent password leaks.</li>
-     * <li>For a Windows instance, the password cannot start with a forward slash (/).</li>
-     * <li>Instances of some operating systems do not support passwords and only support SSH key pairs. Examples: Others Linux and Fedora CoreOS.</li>
+     * <li>If you specify the Password parameter, send the request over HTTPS to prevent password leaks.</li>
+     * <li>The password of a Windows instance cannot start with a forward slash (/).</li>
+     * <li>Instances of some operating systems do not support password configuration and only support SSH key pair configuration. Examples: Others Linux and Fedora CoreOS.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -416,7 +417,7 @@ public class CreateInstanceRequest extends TeaModel {
     public String password;
 
     /**
-     * <p>Specifies whether to use the password preset in the image. When you specify this parameter, leave the Password parameter empty and make sure that the selected image has a preset password.</p>
+     * <p>Specifies whether to use the password preset in the image. When you specify this parameter, leave Password empty and make sure that the selected image has a preset password.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -425,7 +426,7 @@ public class CreateInstanceRequest extends TeaModel {
     public Boolean passwordInherit;
 
     /**
-     * <p>The subscription period of the resource. The unit is specified by PeriodUnit. This parameter takes effect and is required only when the InstanceChargeType parameter is set to PrePaid. If DedicatedHostId is specified, the subscription period cannot exceed the subscription period of the dedicated host. Valid values:</p>
+     * <p>The subscription period of the instance. The unit is specified by PeriodUnit. This parameter is required and takes effect only when InstanceChargeType is set to PrePaid. If DedicatedHostId is specified, the subscription period cannot exceed that of the dedicated host. Valid values:</p>
      * <p>&lt;props=&quot;china&quot;&gt;</p>
      * <ul>
      * <li>When PeriodUnit is set to Week, valid values of Period are 1, 2, 3, and 4.</li>
@@ -458,7 +459,7 @@ public class CreateInstanceRequest extends TeaModel {
     public String periodUnit;
 
     /**
-     * <p>The private IP address of the instance. The IP address must be an idle IP address within the CIDR block of the vSwitch specified by VSwitchId.</p>
+     * <p>The private IP address of the instance. The IP address must be an available IP address in the CIDR block of the vSwitch specified by VSwitchId.</p>
      * 
      * <strong>example:</strong>
      * <p>172.16.236.*</p>
@@ -467,7 +468,7 @@ public class CreateInstanceRequest extends TeaModel {
     public String privateIpAddress;
 
     /**
-     * <p>The name of the instance RAM role. You can use the RAM API operation <a href="https://help.aliyun.com/document_detail/28713.html">ListRoles</a> to query the instance RAM roles that you have created.</p>
+     * <p>The name of the instance RAM role. You can use the RAM API operation <a href="https://help.aliyun.com/document_detail/28713.html">ListRoles</a> to query the RAM roles that you have created.</p>
      * 
      * <strong>example:</strong>
      * <p>RAMTestName</p>
@@ -525,14 +526,14 @@ public class CreateInstanceRequest extends TeaModel {
     /**
      * <p>The protection period of the preemptible instance. Unit: hours. Default value: 1. Valid values:</p>
      * <ul>
-     * <li>1: Alibaba Cloud guarantees that the spot instance is not subject to automatic release within 1 hour after it is created. After 1 hour, the system automatically compares the bid price with the marketplace price and checks the resource inventory to determine whether to retain or revoke the spot instance.</li>
-     * <li>0: Alibaba Cloud does not guarantee that the spot instance runs for 1 hour after it is created. The system automatically compares the bid price with the marketplace price and checks the resource inventory to determine whether to retain or revoke the spot instance.</li>
+     * <li>1: Alibaba Cloud guarantees that the spot instance is not automatically released within 1 hour after it is created. After 1 hour, the system automatically compares the bid price with the marketplace price and checks resource inventory to determine whether to retain or reclaim the spot instance.</li>
+     * <li>0: Alibaba Cloud does not guarantee that the spot instance runs for 1 hour after it is created. The system automatically compares the bid price with the marketplace price and checks resource inventory to determine whether to retain or reclaim the spot instance.</li>
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>This parameter can only be set to 0 or 1.</li>
-     * <li>Preemptible instances use billing by second. Select an appropriate protection period based on the execution duration of your task.</li>
-     * <li>Alibaba Cloud sends you a notification through ECS system events 5 minutes before the automatic release of the spot instance.</li>
+     * <li>Valid values of this parameter are only 0 and 1.</li>
+     * <li>Preemptible instances are billed by the second. Select an appropriate protection period based on the execution duration of your tasks.</li>
+     * <li>Alibaba Cloud sends a notification through an ECS system event 5 minutes before the spot instance is reclaimed.</li>
      * </ul>
      * </blockquote>
      * 
@@ -543,12 +544,12 @@ public class CreateInstanceRequest extends TeaModel {
     public Integer spotDuration;
 
     /**
-     * <p>The break mode of the preemptible instance. Valid values:</p>
+     * <p>The interruption behavior of the preemptible instance. Valid values:</p>
      * <ul>
      * <li><p>Terminate: releases the instance.</p>
      * </li>
      * <li><p>Stop: puts the instance into economical mode.</p>
-     * <p>For more information about the economical mode, see <a href="https://help.aliyun.com/document_detail/63353.html">Economical mode for pay-as-you-go instances</a>.</p>
+     * <p>For more information about economical mode, see <a href="https://help.aliyun.com/document_detail/63353.html">Economical mode for pay-as-you-go instances</a>.</p>
      * </li>
      * </ul>
      * <p>Default value: Terminate.</p>
@@ -560,7 +561,7 @@ public class CreateInstanceRequest extends TeaModel {
     public String spotInterruptionBehavior;
 
     /**
-     * <p>The maximum hourly price of the instance. This parameter supports up to three decimal places and takes effect when the SpotStrategy parameter is set to SpotWithPriceLimit.</p>
+     * <p>The maximum hourly price of the instance. The value can be accurate to three decimal places. This parameter takes effect when SpotStrategy is set to SpotWithPriceLimit.</p>
      * 
      * <strong>example:</strong>
      * <p>0.98</p>
@@ -569,7 +570,7 @@ public class CreateInstanceRequest extends TeaModel {
     public Float spotPriceLimit;
 
     /**
-     * <p>The preemption policy for spot instance. This parameter takes effect when the InstanceChargeType parameter is set to PostPaid. Valid values:</p>
+     * <p>The preemption policy for the pay-as-you-go instance. This parameter takes effect when InstanceChargeType is set to PostPaid. Valid values:</p>
      * <ul>
      * <li>NoSpot (default): Spot instance is a regular pay-as-you-go instance.</li>
      * <li>SpotWithPriceLimit: Spot instance is a preemptible instance with a maximum hourly price.</li>
@@ -609,9 +610,9 @@ public class CreateInstanceRequest extends TeaModel {
     /**
      * <p>Specifies whether to create the instance on a dedicated host. Valid values:</p>
      * <ul>
-     * <li><p>default: creates the instance on a non-dedicated host.</p>
+     * <li><p>default: The instance is created on a non-dedicated host.</p>
      * </li>
-     * <li><p>host: creates the instance on a dedicated host. If you do not specify DedicatedHostId, Alibaba Cloud automatically selects a dedicated host to deploy the instance.</p>
+     * <li><p>host: The instance is created on a dedicated host. If you do not specify DedicatedHostId, Alibaba Cloud automatically selects a dedicated host for the instance.</p>
      * </li>
      * </ul>
      * <p>Default value: default.</p>
@@ -641,9 +642,9 @@ public class CreateInstanceRequest extends TeaModel {
     public String userData;
 
     /**
-     * <p>If you create a VPC instance, you must specify the vSwitch ID. You can invoke the <a href="https://help.aliyun.com/document_detail/35748.html">DescribeVSwitches</a> operation to query the information about created vSwitches.</p>
+     * <p>The ID of the vSwitch. This parameter is required when you create a VPC instance. You can call the <a href="https://help.aliyun.com/document_detail/35748.html">DescribeVSwitches</a> operation to query the information of created vSwitches.</p>
      * <blockquote>
-     * <p>If you specify the VSwitchId parameter, the specified ZoneId parameter must match the zone of the vSwitch. You can also leave the ZoneId parameter empty, and the system automatically selects the zone of the specified vSwitch.</p>
+     * <p>If you specify the VSwitchId parameter, the ZoneId parameter must be set to the zone where the vSwitch resides. You can also leave ZoneId empty, and the system automatically selects the zone where the specified vSwitch resides.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -664,7 +665,7 @@ public class CreateInstanceRequest extends TeaModel {
     /**
      * <p>The zone ID of the instance. For more information, see <a href="https://help.aliyun.com/document_detail/25610.html">DescribeZones</a> to obtain the zone list.</p>
      * <blockquote>
-     * <p>If you specify the VSwitchId parameter, the specified ZoneId parameter must match the zone of the vSwitch. You can also leave the ZoneId parameter empty, and the system automatically selects the zone of the specified vSwitch.</p>
+     * <p>If you specify the VSwitchId parameter, the ZoneId parameter must be set to the zone where the vSwitch resides. You can also leave ZoneId empty, and the system automatically selects the zone where the specified vSwitch resides.</p>
      * </blockquote>
      * <p>Default value: empty. The system automatically selects a zone.</p>
      * 
@@ -1204,7 +1205,7 @@ public class CreateInstanceRequest extends TeaModel {
 
     public static class CreateInstanceRequestPrivatePoolOptions extends TeaModel {
         /**
-         * <p>The ID of the private pool, which is the ID of the elasticity assurance or capacity reservation.</p>
+         * <p>The ID of the private pool. It is the ID of the Elasticity Assurance or Capacity Reservation.</p>
          * 
          * <strong>example:</strong>
          * <p>eap-bp67acfmxazb4****</p>
@@ -1213,14 +1214,14 @@ public class CreateInstanceRequest extends TeaModel {
         public String id;
 
         /**
-         * <p>The private pool options for starting spot instance. After the elasticity assurance or capacity reservation service takes effect, a private pool is generated for you to select when you start spot instance. Valid values:</p>
+         * <p>The private pool options for starting spot instance. After Elasticity Assurance or Capacity Reservation takes effect, a private pool is generated for you to select when you start spot instance. Valid values:</p>
          * <ul>
-         * <li>Open: open mode. The system automatically matches an open private pool. If no matching private pool is available, the system uses resources from the public pool to start spot instance. In this mode, you do not need to specify the PrivatePoolOptions.Id parameter.</li>
-         * <li>Target: specified mode. The system uses the specified private pool to start spot instance. If the specified private pool is unavailable, spot instance fails to be started. In this mode, you must specify the private pool ID, which means the PrivatePoolOptions.Id parameter is required.</li>
+         * <li>Open: open mode. The system automatically matches an open private pool. If no matching private pool is available, the system uses public resources to start spot instance. In this mode, you do not need to specify the PrivatePoolOptions.Id parameter.</li>
+         * <li>Target: specified mode. The system uses the specified private pool to start spot instance. If the specified private pool is unavailable, spot instance fails to start. In this mode, you must specify the private pool ID, which means the PrivatePoolOptions.Id parameter is required.</li>
          * <li>None: no private pool. Spot instance is started without using a private pool.</li>
          * </ul>
          * <p>Default value: None.</p>
-         * <p>In any of the following scenarios, the private pool options for starting spot instance can only be set to None or left empty:</p>
+         * <p>In the following scenarios, the private pool option for starting spot instance can only be set to None or left empty:</p>
          * <ul>
          * <li>Creating a preemptible instance.</li>
          * <li>Creating an ECS instance on a dedicated host.</li>
@@ -1265,11 +1266,11 @@ public class CreateInstanceRequest extends TeaModel {
          * <li>cloud: basic disk.</li>
          * <li>cloud_auto: ESSD AutoPL disk.</li>
          * <li>cloud_essd_entry: ESSD Entry disk.<blockquote>
-         * <p>The cloud_essd_entry value is supported only when the InstanceType parameter is set to <a href="https://help.aliyun.com/document_detail/457079.html">u1, universal instance family</a> (<code>ecs.u1</code>) or <a href="https://help.aliyun.com/document_detail/108489.html">e, economy instance family</a> (<code>ecs.e</code>).</p>
+         * <p>The cloud_essd_entry value is supported only when the InstanceType parameter is set to <a href="https://help.aliyun.com/document_detail/457079.html">u1, universal instance family</a> (ecs.u1) or <a href="https://help.aliyun.com/document_detail/108489.html">e, economy instance family</a> (ecs.e).</p>
          * </blockquote>
          * </li>
          * </ul>
-         * <p>Default value: cloud for retired instance types that are not I/O optimized, and cloud_efficiency for other instance types.</p>
+         * <p>Default value: cloud for retired instance types that are not I/O optimized instances, and cloud_efficiency for other instance types.</p>
          * 
          * <strong>example:</strong>
          * <p>cloud_ssd</p>
@@ -1288,7 +1289,7 @@ public class CreateInstanceRequest extends TeaModel {
         public String description;
 
         /**
-         * <p>The name of the system disk. The name must be 2 to 128 characters in length. It can contain characters in the Letter category of Unicode, such as English letters, Chinese characters, and digits. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).</p>
+         * <p>The name of the system disk. The name must be 2 to 128 characters in length. It can contain letters and digits. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).</p>
          * <p>Default value: empty.</p>
          * 
          * <strong>example:</strong>
@@ -1298,14 +1299,14 @@ public class CreateInstanceRequest extends TeaModel {
         public String diskName;
 
         /**
-         * <p>The performance level of the ESSD used as the system disk. Valid values:</p>
+         * <p>The performance level of the enterprise SSD used as the system disk. Valid values:</p>
          * <ul>
-         * <li>PL0: A single ESSD can deliver up to 10,000 random read/write IOPS.</li>
-         * <li>PL1 (default): A single ESSD can deliver up to 50,000 random read/write IOPS.</li>
-         * <li>PL2: A single ESSD can deliver up to 100,000 random read/write IOPS.</li>
-         * <li>PL3: A single ESSD can deliver up to 1,000,000 random read/write IOPS.</li>
+         * <li>PL0: A single enterprise SSD can deliver up to 10,000 random read/write IOPS.</li>
+         * <li>PL1 (default): A single enterprise SSD can deliver up to 50,000 random read/write IOPS.</li>
+         * <li>PL2: A single enterprise SSD can deliver up to 100,000 random read/write IOPS.</li>
+         * <li>PL3: A single enterprise SSD can deliver up to 1,000,000 random read/write IOPS.</li>
          * </ul>
-         * <p>For more information about how to select the performance level of an ESSD, see <a href="https://help.aliyun.com/document_detail/122389.html">ESSD</a>.</p>
+         * <p>For more information about how to select the performance level of an enterprise SSD, see <a href="https://help.aliyun.com/document_detail/122389.html">Enterprise SSDs</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>PL1</p>
@@ -1331,7 +1332,7 @@ public class CreateInstanceRequest extends TeaModel {
         public Integer size;
 
         /**
-         * <p>The ID of the dedicated block storage cluster. Specify this parameter if you want to use a cloud disk in a dedicated block storage cluster as the system disk when creating an ECS instance.</p>
+         * <p>The ID of the dedicated block storage cluster. Specify this parameter if you want to use a disk from a dedicated block storage cluster as the system disk when creating an ECS instance.</p>
          * 
          * <strong>example:</strong>
          * <p>dbsc-j5e1sf2vaf5he8m2****</p>
@@ -1469,11 +1470,11 @@ public class CreateInstanceRequest extends TeaModel {
          * <li>cloud: basic disk.</li>
          * <li>cloud_auto: ESSD AutoPL disk.</li>
          * <li>cloud_essd_entry: ESSD Entry disk.<blockquote>
-         * <p>The cloud_essd_entry value is supported only when the InstanceType parameter is set to the ecs.u1 or ecs.e family.</p>
+         * <p>The cloud_essd_entry value is supported only when the InstanceType parameter is set to the ecs.u1 or ecs.e instance family.</p>
          * </blockquote>
          * </li>
          * <li>elastic_ephemeral_disk_standard: standard elastic ephemeral disk.</li>
-         * <li>elastic_ephemeral_disk_premium: elastic ephemeral disk - Premium Edition.</li>
+         * <li>elastic_ephemeral_disk_premium: Premium Edition elastic ephemeral disk.</li>
          * </ul>
          * <p>Default value for I/O optimized instances: cloud_efficiency. Default value for non-I/O optimized instances: cloud.</p>
          * 
@@ -1509,7 +1510,7 @@ public class CreateInstanceRequest extends TeaModel {
         /**
          * <p>The mount point of the data disk.</p>
          * <blockquote>
-         * <p>This parameter is applicable only to full images. You can set this parameter to the mount point of the data disk in the full image, and modify the corresponding DataDisk.N.Size and DataDisk.N.Category parameters to change the disk category and size of the data disk in the full image.</p>
+         * <p>This parameter is applicable only to full images. You can set this parameter to the mount point of the data disk in the full image, and modify the DataDisk.N.Size and DataDisk.N.Category parameters to change the disk category and size of the data disk in the full image.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -1519,7 +1520,7 @@ public class CreateInstanceRequest extends TeaModel {
         public String device;
 
         /**
-         * <p>The name of the data disk. The name must be 2 to 128 characters in length and can contain characters in the Unicode Letter category, such as English letters, Chinese characters, and digits. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).</p>
+         * <p>The name of the data disk. The name must be 2 to 128 characters in length. It can contain letters and digits. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).</p>
          * 
          * <strong>example:</strong>
          * <p>DataDiskName</p>
@@ -1555,7 +1556,7 @@ public class CreateInstanceRequest extends TeaModel {
         public Boolean encrypted;
 
         /**
-         * <p>The ID of the KMS key used by the disk.</p>
+         * <p>The ID of the Key Management Service (KMS) key used by the disk.</p>
          * 
          * <strong>example:</strong>
          * <p>0e478b7a-4262-4802-b8cb-00d****</p>
@@ -1564,14 +1565,14 @@ public class CreateInstanceRequest extends TeaModel {
         public String KMSKeyId;
 
         /**
-         * <p>The performance level of the ESSD used as the data disk. The value of N must be the same as the value of N in DataDisk.N.Category=cloud_essd. Valid values:</p>
+         * <p>The performance level of the enterprise SSD used as the data disk. The value of N must be the same as the value of N in DataDisk.N.Category=cloud_essd. Valid values:</p>
          * <ul>
-         * <li>PL0: A single ESSD can deliver up to 10,000 random read/write IOPS.</li>
-         * <li>PL1 (default): A single ESSD can deliver up to 50,000 random read/write IOPS.</li>
-         * <li>PL2: A single ESSD can deliver up to 100,000 random read/write IOPS.</li>
-         * <li>PL3: A single ESSD can deliver up to 1,000,000 random read/write IOPS.</li>
+         * <li>PL0: A single enterprise SSD can deliver up to 10,000 random read/write IOPS.</li>
+         * <li>PL1 (default): A single enterprise SSD can deliver up to 50,000 random read/write IOPS.</li>
+         * <li>PL2: A single enterprise SSD can deliver up to 100,000 random read/write IOPS.</li>
+         * <li>PL3: A single enterprise SSD can deliver up to 1,000,000 random read/write IOPS.</li>
          * </ul>
-         * <p>For more information about how to select the performance level of an ESSD, see <a href="https://help.aliyun.com/document_detail/122389.html">ESSD</a>.</p>
+         * <p>For more information about how to select the performance level of an enterprise SSD, see <a href="https://help.aliyun.com/document_detail/122389.html">Enterprise SSDs</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>PL2</p>
@@ -1606,9 +1607,9 @@ public class CreateInstanceRequest extends TeaModel {
         /**
          * <p>The ID of the snapshot used to create data disk N. Valid values of N: 1 to 16.</p>
          * <ul>
-         * <li><p>After you specify the DataDisk.N.SnapshotId parameter, the DataDisk.N.Size parameter is ignored, and the actual size of the created disk is the size of the specified snapshot.</p>
+         * <li><p>If you specify the DataDisk.N.SnapshotId parameter, the DataDisk.N.Size parameter is ignored, and the size of the created disk is the same as the size of the specified snapshot.</p>
          * </li>
-         * <li><p>You cannot use snapshots created on or before July 15, 2013. Otherwise, the request is rejected and an error is returned.</p>
+         * <li><p>You cannot use snapshots created on or before July 15, 2013. If you use such a snapshot, the request is rejected and an error is returned.</p>
          * </li>
          * </ul>
          * 
@@ -1619,7 +1620,7 @@ public class CreateInstanceRequest extends TeaModel {
         public String snapshotId;
 
         /**
-         * <p>The ID of the dedicated block storage cluster. If you want to use disk resources from a dedicated block storage cluster as data disks when you create an ECS instance, specify this parameter.</p>
+         * <p>The ID of the dedicated block storage cluster. If you want to use disk resources in a dedicated block storage cluster as data disks when you create an ECS instance, specify this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>dbsc-j5e1sf2vaf5he8m2****</p>
@@ -1732,7 +1733,7 @@ public class CreateInstanceRequest extends TeaModel {
 
     public static class CreateInstanceRequestTag extends TeaModel {
         /**
-         * <p>The tag key of the instance, cloud disk, and primary ENI. Valid values of N: 1 to 20. If specified, this parameter cannot be an empty string. It can be up to 128 characters in length, cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>The tag key of the instance, disk, and primary ENI. Valid values of N: 1 to 20. If you specify this parameter, it cannot be an empty string. The value can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code> and cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>TestKey</p>
@@ -1741,7 +1742,7 @@ public class CreateInstanceRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value of the instance, cloud disk, and primary ENI. Valid values of N: 1 to 20. If specified, this parameter can be an empty string. It can be up to 128 characters in length and cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>The tag value of the instance, disk, and primary ENI. Valid values of N: 1 to 20. If you specify this parameter, it can be an empty string. The value can be up to 128 characters in length and cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>TestValue</p>

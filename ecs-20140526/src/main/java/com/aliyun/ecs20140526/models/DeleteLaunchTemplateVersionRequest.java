@@ -5,11 +5,11 @@ import com.aliyun.tea.*;
 
 public class DeleteLaunchTemplateVersionRequest extends TeaModel {
     /**
-     * <p>The version numbers of the template to be deleted.</p>
+     * <p>The version numbers of the launch template to delete.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>2</p>
+     * <p>[2]</p>
      */
     @NameInMap("DeleteVersion")
     public java.util.List<Long> deleteVersion;

@@ -5,31 +5,31 @@ import com.aliyun.tea.*;
 
 public class DescribeLaunchTemplatesRequest extends TeaModel {
     /**
-     * <p>The IDs of one or more launch templates.</p>
+     * <p>The IDs of one or more instance launch templates.</p>
      * <ul>
      * <li><p>You can query up to 100 launch templates at a time.</p>
      * </li>
-     * <li><p>You must specify LaunchTemplateId or LaunchTemplateName to determine the template.</p>
+     * <li><p>You must specify LaunchTemplateId or LaunchTemplateName to identify the template.</p>
      * </li>
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>lt-m5e3ofjr1zn1aw7q****</p>
+     * <p>[&quot;lt-m5e3ofjr1zn1aw7q****&quot;]</p>
      */
     @NameInMap("LaunchTemplateId")
     public java.util.List<String> launchTemplateId;
 
     /**
-     * <p>The names of one or more launch templates.</p>
+     * <p>The names of one or more instance launch templates.</p>
      * <ul>
      * <li><p>You can query up to 100 launch templates at a time.</p>
      * </li>
-     * <li><p>You must specify LaunchTemplateId or LaunchTemplateName to determine the template.</p>
+     * <li><p>You must specify LaunchTemplateId or LaunchTemplateName to identify the template.</p>
      * </li>
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>wd-152630748****</p>
+     * <p>[&quot;wd-152630748****&quot;]</p>
      */
     @NameInMap("LaunchTemplateName")
     public java.util.List<String> launchTemplateName;
@@ -41,7 +41,7 @@ public class DescribeLaunchTemplatesRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The page number of the launch template list. Minimum value: 1.</p>
+     * <p>The page number of the instance launch template list. Pages start from page 1.</p>
      * <p>Default value: 1.</p>
      * 
      * <strong>example:</strong>
@@ -51,7 +51,7 @@ public class DescribeLaunchTemplatesRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page for a paged query.</p>
+     * <p>The Settings for the number of entries to return on each page during paging in a paged query.</p>
      * <p>Default value: 10.</p>
      * 
      * <strong>example:</strong>
@@ -61,7 +61,7 @@ public class DescribeLaunchTemplatesRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The region ID. You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> to query the most recent region list.</p>
+     * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to view the latest list of Alibaba Cloud regions.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -77,9 +77,9 @@ public class DescribeLaunchTemplatesRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The ID of the resource group to which the launch template belongs. When you use this parameter to filter resources, the resource count cannot exceed 1000.</p>
+     * <p>The ID of the resource group to which the launch template belongs. If you use this parameter to filter resources, the resource count cannot exceed 1,000.</p>
      * <blockquote>
-     * <p>Filtering by the default resource group is not supported.</p>
+     * <p>You cannot use the default resource group to filter resources.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -89,9 +89,9 @@ public class DescribeLaunchTemplatesRequest extends TeaModel {
     public String templateResourceGroupId;
 
     /**
-     * <p>The list of tag key-value pairs of the launch template itself.</p>
+     * <p>The tags of the launch template.</p>
      * <blockquote>
-     * <p>Currently, you can create and query tags of launch templates only by calling API operations. You cannot create or view tags in the console.</p>
+     * <p>You can only create and query tags for launch templates by calling API operations. You cannot create or view tags in the console.</p>
      * </blockquote>
      */
     @NameInMap("TemplateTag")
@@ -193,7 +193,7 @@ public class DescribeLaunchTemplatesRequest extends TeaModel {
     public static class DescribeLaunchTemplatesRequestTemplateTag extends TeaModel {
         /**
          * <p>The tag key of the launch template. Valid values of N: 1 to 20.</p>
-         * <p>If you use a single tag to filter resources, the resource count with the specified tag cannot exceed 1000. If you use multiple tags to filter resources, the resource count of resources that have all specified tags attached cannot exceed 1000. If the resource count exceeds 1000, call the <a href="https://help.aliyun.com/document_detail/110425.html">ListTagResources</a> operation to query resources.</p>
+         * <p>If you use a single tag to filter resources, the resource count for that tag cannot exceed 1,000. If you use multiple tags to filter resources, the resource count for resources to which you attach multiple tags cannot exceed 1,000. If the resource count exceeds 1,000, call the <a href="https://help.aliyun.com/document_detail/110425.html">ListTagResources</a> operation to query the resources.</p>
          * 
          * <strong>example:</strong>
          * <p>TestKey</p>

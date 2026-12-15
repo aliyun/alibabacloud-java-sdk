@@ -8,7 +8,7 @@ public class DescribeDedicatedHostsResponseBody extends TeaModel {
     public DescribeDedicatedHostsResponseBodyDedicatedHosts dedicatedHosts;
 
     /**
-     * <p>The pagination token returned by the current call. If you use MaxResults and NextToken for pagination and this value is empty, no more data is available.</p>
+     * <p>The query token returned when you invoke the operation. If you use the MaxResults and NextToken parameters for a paged query and this parameter is empty, no more data is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>e71d8a535bd9cc11</p>
@@ -17,7 +17,7 @@ public class DescribeDedicatedHostsResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The page number of the dedicated host list.</p>
+     * <p>The page number of the dedicated hosts.</p>
      * 
      * <strong>example:</strong>
      * <p>5</p>
@@ -26,7 +26,7 @@ public class DescribeDedicatedHostsResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page specified in the request.</p>
+     * <p>The number of entries returned per page.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

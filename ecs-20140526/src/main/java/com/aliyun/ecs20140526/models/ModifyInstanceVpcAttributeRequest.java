@@ -7,7 +7,7 @@ public class ModifyInstanceVpcAttributeRequest extends TeaModel {
     /**
      * <p>The instance ID.</p>
      * <blockquote>
-     * <p>When you call this operation, the ECS instance must be in the <strong>Stopped</strong> (<code>Stopped</code>) state. For other restrictions on the instance, read the <strong>Operation description</strong> section carefully.</p>
+     * <p>When you call this operation, the ECS instance must be in the <strong>Stopped</strong> (<code>Stopped</code>) state. For other limits on the instance, read the <strong>Operation description</strong> section carefully.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -26,9 +26,9 @@ public class ModifyInstanceVpcAttributeRequest extends TeaModel {
     /**
      * <p>The new private IP address.</p>
      * <blockquote>
-     * <p>The PrivateIpAddress parameter depends on VSwitchId. The specified IP address must be within the CIDR block of the vSwitch.</p>
+     * <p>The PrivateIpAddress parameter depends on the VSwitchId parameter. The specified IP address must fall within the CIDR block of the vSwitch.</p>
      * </blockquote>
-     * <p>Default value: If this parameter is not specified, an IP address is randomly assigned from the CIDR block of the vSwitch.</p>
+     * <p>Default value: If you do not specify this parameter, an IP address is randomly assigned from the CIDR block of the vSwitch.</p>
      * 
      * <strong>example:</strong>
      * <p><code>172.17.**.**</code></p>
@@ -43,17 +43,17 @@ public class ModifyInstanceVpcAttributeRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The list of security group IDs that the instance joins after the VPC is modified. This parameter is required only when the VpcId parameter is specified.</p>
+     * <p>The list of security group IDs to which the instance is added after its VPC is modified. This parameter is required only when the VpcId parameter is specified.</p>
      * <ul>
-     * <li>The VPC of the security group must match the target VPC.</li>
-     * <li>Specifies the list of security groups that the instance joins after the modification. You can specify one or more security groups. The number of security groups is subject to the limit on the number of security groups that an instance can join. For more information, see <a href="~~25412#SecurityGroupQuota1~~">Limits</a>.</li>
-     * <li>All security groups in the list must be of the same type.</li>
-     * <li>Switching between security group types is supported.
-     *     When an ECS instance switches between security group types, make sure that you understand the differences in the security group rule configurations of the two security group types to avoid affecting the instance network. For more information, see <a href="https://help.aliyun.com/document_detail/25387.html">Security group overview</a>.</li>
+     * <li>The VPC to which the security groups belong must be the same as the destination VPC.</li>
+     * <li>You can specify one or more security groups to which the instance is added after the modification. The number of security groups is subject to the limits on the number of security groups to which an instance can be added. For more information about the limits, see <a href="~~25412#SecurityGroupQuota1~~">Limits</a>.</li>
+     * <li>The security groups in the list must be of the same type.</li>
+     * <li>You can switch the type of the security groups.
+     *     When you switch the security group type for an ECS instance, you must fully understand the differences in the configuration of the security group rules for the two types of security groups to avoid affecting the network of the instance. For more information, see <a href="https://help.aliyun.com/document_detail/25387.html">Overview of security groups</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>sg-o6w9l8bc8dgmkw87****</p>
+     * <p>[&quot;sg-o6w9l8bc8dgmkw87****&quot;]</p>
      */
     @NameInMap("SecurityGroupId")
     public java.util.List<String> securityGroupId;
@@ -62,8 +62,8 @@ public class ModifyInstanceVpcAttributeRequest extends TeaModel {
      * <p>The vSwitch ID.</p>
      * <ul>
      * <li>If the specified ID is the current vSwitch of the instance, the vSwitch of the instance remains unchanged.</li>
-     * <li>If the specified ID is a new vSwitch and the VpcId parameter is not specified, the new and original vSwitches must belong to the same zone and the same VPC.</li>
-     * <li>If the VpcId parameter is specified, the vSwitch ID specified in this parameter must belong to the VpcId and must be in the same zone as the original vSwitch.</li>
+     * <li>If the specified ID is a new vSwitch and the VpcId parameter is empty, the old and new vSwitches must belong to the same zone and the same VPC.</li>
+     * <li>If the VpcId parameter is not empty, the specified vSwitch ID must belong to the VPC specified by VpcId and be in the same zone as the original vSwitch.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -74,7 +74,7 @@ public class ModifyInstanceVpcAttributeRequest extends TeaModel {
     public String vSwitchId;
 
     /**
-     * <p>The target VPC ID.</p>
+     * <p>The destination VPC ID.</p>
      * 
      * <strong>example:</strong>
      * <p>vpc-bp1vwnn14rqpyiczj****</p>

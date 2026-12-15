@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeNetworkInterfacesRequest extends TeaModel {
     /**
-     * <p>The ID of the instance to which the ENI is attached.</p>
+     * <p>The instance ID to which the elastic network interface controller (NIC) is currently attached.</p>
      * 
      * <strong>example:</strong>
      * <p>i-bp1e2l6djkndyuli****</p>
@@ -14,19 +14,19 @@ public class DescribeNetworkInterfacesRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The IPv6 address of the ENI. N indicates that you can specify multiple IPv6 addresses. Valid values of N: 1 to 100.</p>
+     * <p>The IPv6 address of the elastic network interface controller (NIC). N indicates that you can configure multiple IPv6 addresses. Valid values of N: 1 to 100.</p>
      * 
      * <strong>example:</strong>
-     * <p>2408:4321:180:1701:94c7:bc38:3bfa:****</p>
+     * <p>[&quot;2408:4321:180:1701:94c7:bc38:3bfa:****&quot;]</p>
      */
     @NameInMap("Ipv6Address")
     public java.util.List<String> ipv6Address;
 
     /**
-     * <p>The maximum number of entries per page for a paged query. Valid values: 10 to 500.</p>
+     * <p>The maximum number of entries to return on each page during a paging query. Valid values: 10 to 500.</p>
      * <p>Default value:</p>
      * <ul>
-     * <li>If this parameter is not specified or the specified value is less than 10, the default value is 10.</li>
+     * <li>If you do not specify a value or the specified value is less than 10, the default value is 10.</li>
      * <li>If the specified value is greater than 500, the default value is 500.</li>
      * </ul>
      * 
@@ -37,16 +37,16 @@ public class DescribeNetworkInterfacesRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The ENI ID. Valid values of N: 1 to 100.</p>
+     * <p>The elastic network interface controller (NIC) ID. Valid values of N: 1 to 100.</p>
      * 
      * <strong>example:</strong>
-     * <p>eni-bp125p95hhdhn3ot****</p>
+     * <p>[&quot;eni-bp125p95hhdhn3ot****&quot;]</p>
      */
     @NameInMap("NetworkInterfaceId")
     public java.util.List<String> networkInterfaceId;
 
     /**
-     * <p>The name of the ENI. The name must be 2 to 128 characters in length and can contain Unicode letters, including English letters, Chinese characters, and digits. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).</p>
+     * <p>The name of the elastic network interface controller (NIC). The name must be 2 to 128 characters in length, and can contain characters in the letter categorization of Unicode, including English, Chinese, and digits. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).</p>
      * 
      * <strong>example:</strong>
      * <p>test-eni-name</p>
@@ -72,7 +72,7 @@ public class DescribeNetworkInterfacesRequest extends TeaModel {
 
     /**
      * <blockquote>
-     * <p><strong>[Deprecated]</strong> Use the <code>MaxResults</code> or <code>NextToken</code> parameter for paged queries.</p>
+     * <p><strong>[Deprecated]</strong> This parameter is deprecated. We recommend that you specify the MaxResults or NextToken parameter to perform paged queries.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -84,7 +84,7 @@ public class DescribeNetworkInterfacesRequest extends TeaModel {
 
     /**
      * <blockquote>
-     * <p><strong>[Deprecated]</strong> Use the <code>MaxResults</code> or <code>NextToken</code> parameter for paged queries.</p>
+     * <p><strong>[Deprecated]</strong> This parameter is deprecated. We recommend that you specify the MaxResults or NextToken parameter to perform paged queries.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -95,7 +95,7 @@ public class DescribeNetworkInterfacesRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The primary private IPv4 address of the ENI.</p>
+     * <p>The primary private network IPv4 address of the elastic network interface controller (NIC).</p>
      * 
      * <strong>example:</strong>
      * <p><code>192.168.**.**</code></p>
@@ -104,10 +104,10 @@ public class DescribeNetworkInterfacesRequest extends TeaModel {
     public String primaryIpAddress;
 
     /**
-     * <p>The secondary private IPv4 address of the ENI. Valid values of N: 1 to 100.</p>
+     * <p>The secondary private IP address of the elastic network interface controller (NIC). Valid values of N: 1 to 100.</p>
      * 
      * <strong>example:</strong>
-     * <p><code>192.168.**.**</code></p>
+     * <p>[&quot;<code>192.168.**.**</code>&quot;]</p>
      */
     @NameInMap("PrivateIpAddress")
     public java.util.List<String> privateIpAddress;
@@ -154,7 +154,7 @@ public class DescribeNetworkInterfacesRequest extends TeaModel {
     public String securityGroupId;
 
     /**
-     * <p>Specifies whether the ENI is managed by an Alibaba Cloud service or a Virtual Network Operator (VNO).</p>
+     * <p>Specifies whether the user of the elastic network interface controller (NIC) is an Alibaba Cloud service or a Virtual Network Operator (VNO).</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -163,15 +163,15 @@ public class DescribeNetworkInterfacesRequest extends TeaModel {
     public Boolean serviceManaged;
 
     /**
-     * <p>The status of the ENI. Valid values:</p>
+     * <p>The stateful status of the elastic network interface controller (NIC). Valid values:</p>
      * <ul>
-     * <li>Available: available.</li>
-     * <li>Attaching: attaching.</li>
-     * <li>InUse: in use.</li>
-     * <li>Detaching: detaching.</li>
-     * <li>Deleting: deleting.</li>
+     * <li>Available: active.</li>
+     * <li>Attaching: The elastic network interface controller (NIC) is being attached.</li>
+     * <li>InUse: The elastic network interface controller (NIC) is attached.</li>
+     * <li>Detaching: The elastic network interface controller (NIC) is being detached.</li>
+     * <li>Deleting: The elastic network interface controller (NIC) is being deleted.</li>
      * </ul>
-     * <p>Default value: empty. An empty value indicates that all statuses are queried.</p>
+     * <p>Default value: empty, which indicates that elastic network interface controller (NIC) in all states are queried.</p>
      * 
      * <strong>example:</strong>
      * <p>Available</p>
@@ -186,12 +186,12 @@ public class DescribeNetworkInterfacesRequest extends TeaModel {
     public java.util.List<DescribeNetworkInterfacesRequestTag> tag;
 
     /**
-     * <p>The ENI type. Valid values:</p>
+     * <p>The elastic network interface controller (NIC) type. Valid values:</p>
      * <ul>
      * <li>Primary: primary ENI.</li>
      * <li>Secondary: secondary ENI.</li>
      * </ul>
-     * <p>Default value: empty. An empty value indicates that all types are queried.</p>
+     * <p>Default value: empty, which indicates that elastic network interface controller (NIC) of all types are queried.</p>
      * 
      * <strong>example:</strong>
      * <p>Secondary</p>
@@ -200,7 +200,7 @@ public class DescribeNetworkInterfacesRequest extends TeaModel {
     public String type;
 
     /**
-     * <p>The vSwitch ID of the ENI.</p>
+     * <p>The vSwitch ID of the elastic network interface controller (NIC).</p>
      * 
      * <strong>example:</strong>
      * <p>vsw-bp16usj2p27htro3****</p>
@@ -209,7 +209,7 @@ public class DescribeNetworkInterfacesRequest extends TeaModel {
     public String vSwitchId;
 
     /**
-     * <p>The VPC ID of the ENI.</p>
+     * <p>The VPC ID of the elastic network interface controller (NIC).</p>
      * 
      * <strong>example:</strong>
      * <p>vpc-bp1j7w3gc1cexjqd****</p>
@@ -410,7 +410,7 @@ public class DescribeNetworkInterfacesRequest extends TeaModel {
 
     public static class DescribeNetworkInterfacesRequestTag extends TeaModel {
         /**
-         * <p>The tag key of the ENI. Valid values of N: 1 to 20.</p>
+         * <p>The tag key of the elastic network interface controller (NIC). Valid values of N: 1 to 20.</p>
          * 
          * <strong>example:</strong>
          * <p>TestKey</p>
@@ -419,8 +419,8 @@ public class DescribeNetworkInterfacesRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value of the ENI. Valid values of N: 1 to 20.</p>
-         * <p>If you use a single tag to filter resources, the resource count returned cannot exceed 1,000. If you use multiple tags to filter resources, the resource count of resources to which you attach multiple tags cannot exceed 1,000. If the resource count exceeds 1,000, call the <a href="https://help.aliyun.com/document_detail/110425.html">ListTagResources</a> operation to query the resources.</p>
+         * <p>The tag value of the elastic network interface controller (NIC). Valid values of N: 1 to 20.</p>
+         * <p>If you use a single tag to filter resources, the resource count returned cannot exceed 1,000. If you use multiple tags to filter resources, the resource count of resources to which multiple tags are attached cannot exceed 1,000. If the resource count exceeds 1,000, call the <a href="https://help.aliyun.com/document_detail/110425.html">ListTagResources</a> operation to query the resources.</p>
          * 
          * <strong>example:</strong>
          * <p>TestValue</p>

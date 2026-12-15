@@ -18,7 +18,7 @@ public class DescribeDisksResponseBody extends TeaModel {
 
     /**
      * <blockquote>
-     * <p>This parameter will be deprecated soon. Use the <code>NextToken</code> and <code>MaxResults</code> parameters for pagination.</p>
+     * <p>This parameter will be deprecated soon. Use the <code>NextToken</code> and <code>MaxResults</code> parameters to perform paged queries.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -29,7 +29,7 @@ public class DescribeDisksResponseBody extends TeaModel {
 
     /**
      * <blockquote>
-     * <p>This parameter will be deprecated soon. Use the <code>NextToken</code> and <code>MaxResults</code> parameters for pagination.</p>
+     * <p>This parameter will be deprecated soon. Use the <code>NextToken</code> and <code>MaxResults</code> parameters to perform paged queries.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -50,7 +50,7 @@ public class DescribeDisksResponseBody extends TeaModel {
     /**
      * <p>The total number of queried entries.</p>
      * <blockquote>
-     * <p>When you use the <code>MaxResults</code> and <code>NextToken</code> parameters for pagination, the returned value of the <code>TotalCount</code> parameter is invalid.</p>
+     * <p>When you use the <code>MaxResults</code> and <code>NextToken</code> parameters for paged queries, the returned value of the <code>TotalCount</code> parameter is invalid.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

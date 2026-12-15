@@ -8,15 +8,15 @@ public class DescribeSnapshotsRequest extends TeaModel {
     public java.util.List<DescribeSnapshotsRequestFilter> filter;
 
     /**
-     * <p>The snapshot category. Valid values:</p>
+     * <p>The category of the snapshot. Valid values:</p>
      * <ul>
-     * <li>Standard: Standard snapshot.</li>
-     * <li>Flash: Local snapshot. This value will soon be deprecated. Local snapshots are replaced by the snapshot instant access feature. The parameter description is as follows:<ul>
-     * <li>If you used local snapshots before December 14, 2020, you can use this parameter normally.</li>
+     * <li>Standard: standard snapshot</li>
+     * <li>Flash: local snapshot. This parameter value will be deprecated. Local snapshots are replaced by the snapshot instant access feature. The parameter description is as follows:<ul>
+     * <li>If you used local snapshots before December 14, 2020, you can use this parameter.</li>
      * <li>If you did not use local snapshots before December 14, 2020, you cannot use this parameter.</li>
      * </ul>
      * </li>
-     * <li>archive: Archive snapshot.</li>
+     * <li>archive: archive snapshot</li>
      * </ul>
      * <p>&lt;props=&quot;china&quot;&gt;For more information, see <a href="https://help.aliyun.com/noticelist/articleid/1060755542.html">Notice on Alibaba Cloud Snapshot Service Upgrade and New Billing Items on December 14</a>.</p>
      * 
@@ -36,10 +36,10 @@ public class DescribeSnapshotsRequest extends TeaModel {
     public String diskId;
 
     /**
-     * <p>Specifies whether to only perform a dry run for this request.</p>
+     * <p>Specifies whether to perform a dry run. Valid values:</p>
      * <ul>
-     * <li>true: The system sends a check request without querying resources. The check items include whether the AccessKey pair is valid, the authorization of Resource Access Management (RAM) users, and whether required parameters are specified. If the check fails, the system returns an error. If the check succeeds, the system returns the error code DryRunOperation.</li>
-     * <li>false (default): The system sends a normal request. If the request passes the check, the system returns an HTTP status code 2xx and queries resources.</li>
+     * <li>true: sends a check request and does not query resources. The check items include whether the AccessKey pair is valid, whether the Resource Access Management (RAM) user has the required authorization, and whether the required parameters are specified. If the check fails, an error message is returned. If the check succeeds, the error code DryRunOperation is returned.</li>
+     * <li>false (default): sends a Normal request. If the check succeeds, a 2xx HTTP status code is returned and resources are queried.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -58,7 +58,7 @@ public class DescribeSnapshotsRequest extends TeaModel {
     public Boolean encrypted;
 
     /**
-     * <p>The specified instance ID. This parameter specifies the instance whose disk snapshots you want to query.</p>
+     * <p>The instance ID. Specify this parameter to query the snapshots of the disks attached to the instance.</p>
      * 
      * <strong>example:</strong>
      * <p>i-bp67acfmxazb4p****</p>
@@ -67,7 +67,7 @@ public class DescribeSnapshotsRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The ID of the KMS key that corresponds to the data disk.</p>
+     * <p>The ID of the Key Management Service (KMS) key used for the data disk.</p>
      * 
      * <strong>example:</strong>
      * <p>0e478b7a-4262-4802-b8cb-00d3fb40****</p>
@@ -76,7 +76,7 @@ public class DescribeSnapshotsRequest extends TeaModel {
     public String KMSKeyId;
 
     /**
-     * <p>The number of entries per page for a paged query. Maximum value: 100.</p>
+     * <p>The number of entries per page for paging. Maximum value: 100.</p>
      * <p>Default value: 10.</p>
      * 
      * <strong>example:</strong>
@@ -102,7 +102,7 @@ public class DescribeSnapshotsRequest extends TeaModel {
 
     /**
      * <blockquote>
-     * <p>This parameter will be deprecated soon. We recommend that you use the NextToken and MaxResults parameters to perform a paged query.</p>
+     * <p>This parameter will be taken offline. We recommend that you use the NextToken and MaxResults parameters for paging.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -113,7 +113,7 @@ public class DescribeSnapshotsRequest extends TeaModel {
 
     /**
      * <blockquote>
-     * <p>This parameter will be deprecated soon. We recommend that you use the NextToken and MaxResults parameters to perform a paged query.</p>
+     * <p>This parameter will be taken offline. We recommend that you use the NextToken and MaxResults parameters for paging.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -135,7 +135,7 @@ public class DescribeSnapshotsRequest extends TeaModel {
     /**
      * <p>The ID of the resource group. When you use this parameter to filter resources, the resource count cannot exceed 1,000.</p>
      * <blockquote>
-     * <p>Filtering by the default resource group is not supported.</p>
+     * <p>You cannot use the default resource group for filtering.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -151,7 +151,7 @@ public class DescribeSnapshotsRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The snapshot IDs. The value can be a JSON array that consists of up to 100 snapshot IDs. Separate multiple IDs with commas (,).</p>
+     * <p>The IDs of the snapshots. The value can be a JSON array that consists of up to 100 snapshot IDs. Separate multiple IDs with commas (,).</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;s-bp67acfmxazb4p****&quot;, &quot;s-bp67acfmxazb5p****&quot;, … &quot;s-bp67acfmxazb6p****&quot;]</p>
@@ -169,7 +169,7 @@ public class DescribeSnapshotsRequest extends TeaModel {
     public String snapshotLinkId;
 
     /**
-     * <p>The snapshot name.</p>
+     * <p>The name of the snapshot.</p>
      * 
      * <strong>example:</strong>
      * <p>testSnapshotName</p>
@@ -182,7 +182,7 @@ public class DescribeSnapshotsRequest extends TeaModel {
      * <ul>
      * <li>auto: The snapshot is automatically created.</li>
      * <li>user: The snapshot is manually created.</li>
-     * <li>all (default): All automatic creation types.</li>
+     * <li>all: All automatic creation types. This is the default value.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -192,10 +192,10 @@ public class DescribeSnapshotsRequest extends TeaModel {
     public String snapshotType;
 
     /**
-     * <p>The type of the source disk from which the snapshot is created. Valid values: </p>
+     * <p>The type of the source disk. Valid values: </p>
      * <ul>
-     * <li>system: System disk.</li>
-     * <li>data: Data disk.</li>
+     * <li>system: system disk</li>
+     * <li>data: data disk</li>
      * </ul>
      * <blockquote>
      * <p>The values are not case-sensitive.</p>
@@ -208,12 +208,12 @@ public class DescribeSnapshotsRequest extends TeaModel {
     public String sourceDiskType;
 
     /**
-     * <p>The snapshot status. Valid values: </p>
+     * <p>The status of the snapshot. Valid values: </p>
      * <ul>
      * <li>progressing: The snapshot is being created.</li>
      * <li>accomplished: The snapshot is created.</li>
      * <li>failed: The snapshot fails to be created.</li>
-     * <li>all (default): All snapshot statuses.</li>
+     * <li>all: All snapshot statuses. This is the default value.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -229,7 +229,7 @@ public class DescribeSnapshotsRequest extends TeaModel {
     public java.util.List<DescribeSnapshotsRequestTag> tag;
 
     /**
-     * <p>The usage of the snapshot. Valid values: </p>
+     * <p>Specifies whether the snapshot is used to create an image or a disk. Valid values: </p>
      * <ul>
      * <li>image: The snapshot is used to create a custom image.</li>
      * <li>disk: The snapshot is used to create a disk.</li>
@@ -450,7 +450,7 @@ public class DescribeSnapshotsRequest extends TeaModel {
 
     public static class DescribeSnapshotsRequestFilter extends TeaModel {
         /**
-         * <p>The filter key used when querying resources. The value must be <code>CreationStartTime</code>. If you specify both <code>Filter.1.Key</code> and <code>Filter.1.Value</code>, you can query the resources created after the specified point in time.</p>
+         * <p>The filter key used to query resources. Set the value to <code>CreationStartTime</code>. If you specify both <code>Filter.1.Key</code> and <code>Filter.1.Value</code>, you can query the resources created after the specified point in time.</p>
          * 
          * <strong>example:</strong>
          * <p>CreationStartTime</p>
@@ -459,7 +459,7 @@ public class DescribeSnapshotsRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The filter value used when querying resources. If you specify this parameter, you must also specify the <code>Filter.1.Key</code> parameter. The value must be in the <code>yyyy-MM-ddTHH:mmZ</code> format and use the UTC+0 time zone.</p>
+         * <p>The filter value used to query resources. If you specify this parameter, you must also specify the <code>Filter.1.Key</code> parameter. The value must be in the <code>yyyy-MM-ddTHH:mmZ</code> format. The time must be in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2019-12-13T17:00Z</p>

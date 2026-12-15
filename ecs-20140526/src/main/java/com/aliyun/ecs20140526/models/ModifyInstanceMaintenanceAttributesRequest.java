@@ -7,9 +7,9 @@ public class ModifyInstanceMaintenanceAttributesRequest extends TeaModel {
     /**
      * <p>The maintenance action. Valid values:</p>
      * <ul>
-     * <li>Stop: The instance is stopped (that is, the instance goes down).</li>
-     * <li>AutoRecover: The instance is automatically recovered.</li>
-     * <li>AutoRedeploy: The instance is redeployed upon downtime, with possible data disk loss.</li>
+     * <li>Stop: stops the instance, which simulates a downtime event.</li>
+     * <li>AutoRecover: automatically recovers the instance.</li>
+     * <li>AutoRedeploy: redeploys the instance upon downtime. Data on data disks is lost.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -22,7 +22,7 @@ public class ModifyInstanceMaintenanceAttributesRequest extends TeaModel {
      * <p>The instance ID. Valid values of N: 1 to 100.</p>
      * 
      * <strong>example:</strong>
-     * <p>i-bp67acfmxazb4ph****</p>
+     * <p>[&quot;i-bp67acfmxazb4ph****&quot;]</p>
      */
     @NameInMap("InstanceId")
     public java.util.List<String> instanceId;
@@ -34,10 +34,10 @@ public class ModifyInstanceMaintenanceAttributesRequest extends TeaModel {
     public java.util.List<ModifyInstanceMaintenanceAttributesRequestMaintenanceWindow> maintenanceWindow;
 
     /**
-     * <p>Specifies whether to send an event notification before instance downtime maintenance. Valid values:</p>
+     * <p>Specifies whether to send event notifications before O&amp;M operations for instance downtime. Valid values:</p>
      * <ul>
-     * <li>true: An event notification is sent.</li>
-     * <li>false: No event notification is sent.</li>
+     * <li>true: sends event notifications.</li>
+     * <li>false: does not send event notifications.</li>
      * </ul>
      * <p>Default value: false.</p>
      * 
@@ -148,7 +148,7 @@ public class ModifyInstanceMaintenanceAttributesRequest extends TeaModel {
 
     public static class ModifyInstanceMaintenanceAttributesRequestMaintenanceWindow extends TeaModel {
         /**
-         * <p>The end time of the time window. The time must be on the hour. Minutes and seconds cannot be specified. The start time and end time must be specified together, and the interval between them must be 1 to 23 hours. The time is in the UTC+8 time zone and in the <code>HH:mm:ss</code> format. Valid values of N: 1. Only one time window can be specified.</p>
+         * <p>The end time of the time window. The time must be on the hour. Minutes and seconds are not allowed. You must specify both the start time and the end time. The interval between the start time and the end time must be 1 to 23 hours. The time is in the UTC+8 time zone and in the <code>HH:mm:ss</code> format. Valid values of N: 1. Only one time window is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>18:00:00</p>
@@ -157,7 +157,7 @@ public class ModifyInstanceMaintenanceAttributesRequest extends TeaModel {
         public String endTime;
 
         /**
-         * <p>The start time of the time window. The time must be on the hour. Minutes and seconds cannot be specified. The start time and end time must be specified together, and the interval between them must be 1 to 23 hours. The time is in the UTC+8 time zone and in the <code>HH:mm:ss</code> format. Valid values of N: 1. Only one time window can be specified.</p>
+         * <p>The start time of the time window. The time must be on the hour. Minutes and seconds are not allowed. You must specify both the start time and the end time. The interval between the start time and the end time must be 1 to 23 hours. The time is in the UTC+8 time zone and in the <code>HH:mm:ss</code> format. Valid values of N: 1. Only one time window is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>02:00:00</p>

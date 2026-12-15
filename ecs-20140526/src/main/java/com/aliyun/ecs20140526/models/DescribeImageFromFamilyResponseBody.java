@@ -195,7 +195,7 @@ public class DescribeImageFromFamilyResponseBody extends TeaModel {
 
     public static class DescribeImageFromFamilyResponseBodyImage extends TeaModel {
         /**
-         * <p>The system architecture type of the image. Valid values:</p>
+         * <p>The system architecture of the image. Valid values:</p>
          * <ul>
          * <li>i386</li>
          * <li>x86_64</li>
@@ -208,7 +208,7 @@ public class DescribeImageFromFamilyResponseBody extends TeaModel {
         public String architecture;
 
         /**
-         * <p>The time when the image was created. The time follows the ISO 8601 standard in UTC.</p>
+         * <p>The time when the image was created. The time follows the ISO 8601 standard and is displayed in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2018-01-10T01:01:10Z</p>
@@ -258,10 +258,10 @@ public class DescribeImageFromFamilyResponseBody extends TeaModel {
         /**
          * <p>The alias of the image owner. Valid values:</p>
          * <ul>
-         * <li>system: public image.</li>
-         * <li>self: your custom image.</li>
-         * <li>others: public image of another user.</li>
-         * <li>marketplace: Alibaba Cloud Marketplace image.</li>
+         * <li>system: public images.</li>
+         * <li>self: your custom images.</li>
+         * <li>others: images shared by other users.</li>
+         * <li>marketplace: Alibaba Cloud Marketplace images.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -280,7 +280,7 @@ public class DescribeImageFromFamilyResponseBody extends TeaModel {
         public String imageVersion;
 
         /**
-         * <p>Indicates whether the image is a copy of another image.</p>
+         * <p>Indicates whether the image is a copied image.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -289,7 +289,7 @@ public class DescribeImageFromFamilyResponseBody extends TeaModel {
         public Boolean isCopied;
 
         /**
-         * <p>Indicates whether the custom image has been shared with other users.</p>
+         * <p>Indicates whether the custom image was shared with other users.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -298,7 +298,7 @@ public class DescribeImageFromFamilyResponseBody extends TeaModel {
         public String isSelfShared;
 
         /**
-         * <p>Indicates whether you have subscribed to the Terms of Service for the image product that corresponds to the product code.</p>
+         * <p>Indicates whether you have subscribed to the terms of service for the image product associated with the product code.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -307,7 +307,7 @@ public class DescribeImageFromFamilyResponseBody extends TeaModel {
         public Boolean isSubscribed;
 
         /**
-         * <p>Indicates whether cloud-init is supported.</p>
+         * <p>Indicates whether the image supports cloud-init.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -316,7 +316,7 @@ public class DescribeImageFromFamilyResponseBody extends TeaModel {
         public Boolean isSupportCloudinit;
 
         /**
-         * <p>Indicates whether the image can be used on I/O optimized instances.</p>
+         * <p>Indicates whether the image can run on I/O optimized instances.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -325,7 +325,7 @@ public class DescribeImageFromFamilyResponseBody extends TeaModel {
         public Boolean isSupportIoOptimized;
 
         /**
-         * <p>The China-locale display name of the operating system.</p>
+         * <p>The Chinese display name of the operating system.</p>
          * 
          * <strong>example:</strong>
          * <p>Alibaba Cloud Linux 2.1903</p>
@@ -334,7 +334,7 @@ public class DescribeImageFromFamilyResponseBody extends TeaModel {
         public String OSName;
 
         /**
-         * <p>The type of the operating system. Valid values:</p>
+         * <p>The operating system type. Valid values:</p>
          * <ul>
          * <li>windows</li>
          * <li>linux</li>
@@ -365,7 +365,7 @@ public class DescribeImageFromFamilyResponseBody extends TeaModel {
         public String productCode;
 
         /**
-         * <p>The image creation progress, in percent.</p>
+         * <p>The image creation progress, in percentage.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -385,10 +385,10 @@ public class DescribeImageFromFamilyResponseBody extends TeaModel {
         /**
          * <p>The status of the image. Valid values:</p>
          * <ul>
-         * <li>UnAvailable: unavailable</li>
-         * <li>Available: available</li>
-         * <li>Creating: being created</li>
-         * <li>CreateFailed: failed to be created</li>
+         * <li>UnAvailable: The image is unavailable.</li>
+         * <li>Available: The image is available.</li>
+         * <li>Creating: The image is being created.</li>
+         * <li>CreateFailed: The image failed to be created.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -401,10 +401,10 @@ public class DescribeImageFromFamilyResponseBody extends TeaModel {
         public DescribeImageFromFamilyResponseBodyImageTags tags;
 
         /**
-         * <p>The type of resource to which the image is associated. Valid values:</p>
+         * <p>The type of the resource that references the image. Valid values:</p>
          * <ul>
-         * <li>instance: one or more ECS instances have been created from the image.</li>
-         * <li>none: no ECS instances have been created from the image.</li>
+         * <li>instance: One or more ECS instances were created from the image.</li>
+         * <li>none: No ECS instances were created from the image.</li>
          * </ul>
          * 
          * <strong>example:</strong>

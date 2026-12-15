@@ -33,7 +33,7 @@ public class ListTagResourcesRequest extends TeaModel {
      * <p>The ID of the ECS resource. Valid values of N: 1 to 50.</p>
      * 
      * <strong>example:</strong>
-     * <p>i-bp1j6qtvdm8w0z1o****</p>
+     * <p>[&quot;i-bp1j6qtvdm8w0z1o****&quot;]</p>
      */
     @NameInMap("ResourceId")
     public java.util.List<String> resourceId;
@@ -48,7 +48,7 @@ public class ListTagResourcesRequest extends TeaModel {
      * <p>The resource type. Valid values:</p>
      * <ul>
      * <li>instance: ECS instance</li>
-     * <li>disk: cloud disk</li>
+     * <li>disk: disk</li>
      * <li>snapshot: snapshot</li>
      * <li>image: image</li>
      * <li>securitygroup: security group</li>
@@ -84,7 +84,7 @@ public class ListTagResourcesRequest extends TeaModel {
     /**
      * <p>The tag filtering rules.</p>
      * <blockquote>
-     * <p>This parameter is in invitational preview and is not publicly available.</p>
+     * <p>This parameter is in invitational preview and is not available.</p>
      * </blockquote>
      */
     @NameInMap("TagFilter")
@@ -177,20 +177,20 @@ public class ListTagResourcesRequest extends TeaModel {
 
     public static class ListTagResourcesRequestTag extends TeaModel {
         /**
-         * <p>The tag key used for exact match when querying ECS resources. The tag key must be 1 to 128 characters in length. Valid values of N: 1 to 20.</p>
+         * <p>The tag key used for exact match when you query ECS resources. The tag key must be 1 to 128 characters in length. Valid values of N: 1 to 20.</p>
          * <p>Usage notes for the Tag.N parameter:</p>
          * <ul>
          * <li><p>Method 1: Used to exactly query ECS resources bound to specific tags. It consists of a key-value pair.</p>
          * <ul>
-         * <li><p>If only Tag.N.Key is specified, all resources associated with the tag key are returned.</p>
+         * <li><p>If you specify only Tag.N.Key, all resources associated with the tag key are returned.</p>
          * </li>
-         * <li><p>If only Tag.N.Value is specified, the InvalidParameter.TagValue error is returned.</p>
+         * <li><p>If you specify only Tag.N.Value, the InvalidParameter.TagValue error is returned.</p>
          * </li>
-         * <li><p>If multiple tag key-value pairs are specified, only ECS resources that meet all the tag key-value pairs are returned.</p>
+         * <li><p>If you specify multiple tag key-value pairs, only ECS resources that meet all the tag key-value pairs are queried.</p>
          * </li>
          * </ul>
          * </li>
-         * <li><p>Method 2: Used to query resources in non-default resource groups. The Key is fixed as acs:rm:rgId, and the corresponding Value is the resource group ID.</p>
+         * <li><p>Method 2: Used to query resource information in non-default resource groups. The Key is fixed to acs:rm:rgId, and the corresponding Value is the resource group ID.</p>
          * <ul>
          * <li><p>If Key is set to acs:rm:rgId, Value can only be a non-default resource group ID. If the specified resource group ID is the default resource group, an error message is returned.</p>
          * </li>
@@ -207,7 +207,7 @@ public class ListTagResourcesRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value used for exact match when querying ECS resources. The tag value must be 1 to 128 characters in length. Valid values of N: 1 to 20.</p>
+         * <p>The tag value used for exact match when you query ECS resources. The tag value must be 1 to 128 characters in length. Valid values of N: 1 to 20.</p>
          * <blockquote>
          * <p>When Key is set to acs:rm:rgId, this parameter can only be set to a resource group ID, and the resource group ID cannot be the default resource group.</p>
          * </blockquote>
@@ -243,16 +243,16 @@ public class ListTagResourcesRequest extends TeaModel {
 
     public static class ListTagResourcesRequestTagFilter extends TeaModel {
         /**
-         * <p>The tag key used for fuzzy match when querying ECS resources. The tag key must be 1 to 128 characters in length. Valid values of N: 1 to 5.</p>
-         * <p>TagFilter.N is used to fuzzy query ECS resources bound to specific tags. It consists of a key and one or more values. Fuzzy queries may have a delay of 2 seconds and only support scenarios where the number of resources after fuzzy filtering is less than or equal to 5,000.</p>
+         * <p>The tag key used for fuzzy match when you query ECS resources. The tag key must be 1 to 128 characters in length. Valid values of N: 1 to 5.</p>
+         * <p> TagFilter.N is used to fuzzy query ECS resources bound to specific tags. It consists of one key and one or more values. Fuzzy queries may have a latency of 2 seconds and only support scenarios where the number of resources after fuzzy filtering is less than or equal to 5,000.</p>
          * <ul>
-         * <li><p>When you fuzzy query ECS resources by tag key (TagFilter.N.TagKey), the tag value (TagFilter.N.TagValues.N) must be empty. For example, to fuzzy search for ECS resources with the tag key environment, you can set TagFilter.1.TagKey to env* (prefix match), <em>env</em> (infix match), or env (exact match), and TagFilter.1.TagValues must be empty.</p>
+         * <li><p>When you fuzzy query ECS resources by tag key (TagFilter.N.TagKey), the tag value (TagFilter.N.TagValues.N) must be empty. For example, to fuzzy search for ECS resources whose tag key is <code>environment</code>, you can set TagFilter.1.TagKey to <code>env*</code> (prefix match), <code>*env*</code> (infix match), or <code>env</code> (exact match), and TagFilter.1.TagValues must be empty.</p>
          * </li>
-         * <li><p>When you fuzzy query ECS resources by tag value (TagFilter.N.TagValues.N), the tag key (TagFilter.N.TagKey) must be set to an exact value. For example, to fuzzy search for ECS resources with the tag key env and the tag value product, you must set TagFilter.1.TagKey exactly to env, and you can set TagFilter.1.TagValues.1 to proc* (prefix match), <em>proc</em> (infix match), or proc (exact match). You can use only one search method under the same TagKey. If multiple different search methods are set, the first method prevails.</p>
+         * <li><p>When you fuzzy query ECS resources by tag value (TagFilter.N.TagValues.N), the tag key (TagFilter.N.TagKey) must be set to an exact value. For example, to fuzzy search for ECS resources whose tag key is <code>env</code> and tag value is <code>product</code>, TagFilter.1.TagKey must be exactly set to <code>env</code>, and TagFilter.1.TagValues.1 can be set to <code>proc*</code> (prefix match), <code>*proc*</code> (infix match), or <code>proc</code> (exact match). You can use only one search method under the same TagKey. If multiple different search methods are set, the first method prevails.</p>
          * </li>
-         * <li><p>Tag keys have an intersection relationship. Only ECS resources that meet all the specified tag keys are returned.</p>
+         * <li><p>Tag keys have an intersection relationship. Only ECS resources that meet all the specified tag keys are queried.</p>
          * </li>
-         * <li><p>Tag values under the same tag key have a union relationship. ECS resources that meet any of the specified tag values for the tag key are returned.</p>
+         * <li><p>Tag values under the same tag key have a union relationship. ECS resources that meet any of the tag values specified for the tag key are queried.</p>
          * </li>
          * </ul>
          * <blockquote>
@@ -266,10 +266,10 @@ public class ListTagResourcesRequest extends TeaModel {
         public String tagKey;
 
         /**
-         * <p>The tag value used for fuzzy match when querying ECS resources. The tag value must be 1 to 128 characters in length. Valid values of N: 1 to 5. For the specific metric description, see the description of the TagFilter.N.TagKey parameter.</p>
+         * <p>The tag values used for fuzzy match when you query ECS resources. The tag value must be 1 to 128 characters in length. Valid values of N: 1 to 5. For more information, see the metric description of the TagFilter.N.TagKey parameter.</p>
          * 
          * <strong>example:</strong>
-         * <p>TestTagFilter</p>
+         * <p>[&quot;TestTagFilter&quot;]</p>
          */
         @NameInMap("TagValues")
         public java.util.List<String> tagValues;

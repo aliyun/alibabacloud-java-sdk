@@ -8,7 +8,7 @@ public class DescribeNetworkInterfacesResponseBody extends TeaModel {
     public DescribeNetworkInterfacesResponseBodyNetworkInterfaceSets networkInterfaceSets;
 
     /**
-     * <p>The pagination token returned by the current request.</p>
+     * <p>The pagination token returned by this call.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAdDWBF2****</p>
@@ -17,9 +17,9 @@ public class DescribeNetworkInterfacesResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The page number for paged queries.</p>
+     * <p>The paging query parameter.</p>
      * <blockquote>
-     * <p>This parameter will be deprecated soon. Use NextToken and MaxResults for pagination.</p>
+     * <p>This parameter will be taken offline soon. Use NextToken and MaxResults to complete the paging query.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -29,9 +29,9 @@ public class DescribeNetworkInterfacesResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The page size for paged queries.</p>
+     * <p>The paging query parameter.</p>
      * <blockquote>
-     * <p>This parameter will be deprecated soon. Use NextToken and MaxResults for pagination.</p>
+     * <p>This parameter will be taken offline soon. Use NextToken and MaxResults to complete the paging query.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -50,9 +50,9 @@ public class DescribeNetworkInterfacesResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of returned ENIs.</p>
+     * <p>The total number of elastic network interface controllers (NIC) returned.</p>
      * <blockquote>
-     * <p>When you use the <code>MaxResults</code> and <code>NextToken</code> parameters for pagination, the returned value of the <code>TotalCount</code> parameter is meaningless.</p>
+     * <p>When you use the <code>MaxResults</code> and <code>NextToken</code> parameters for a paging query, the returned value of the <code>TotalCount</code> parameter is meaningless.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

@@ -7,7 +7,7 @@ public class DescribeInstanceAttributeResponseBody extends TeaModel {
     /**
      * <p>The ID of the cluster to which the instance belongs.</p>
      * <blockquote>
-     * <p>This parameter will be deprecated. To improve compatibility, use other parameters.</p>
+     * <p>This parameter will be deprecated. To improve compatibility, use other parameters instead.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -35,10 +35,10 @@ public class DescribeInstanceAttributeResponseBody extends TeaModel {
     public String creationTime;
 
     /**
-     * <p>The running mode of the burstable instance. Valid values:</p>
+     * <p>The operating pattern of the burstable instance. Valid values:</p>
      * <ul>
-     * <li>Standard: standard mode. For more information about instance performance, see <a href="~~59977#section-svb-w9d-dju~~">Performance modes</a>. </li>
-     * <li>Unlimited: unlimited mode. For more information about instance performance, see <a href="~~59977#section-svb-w9d-dju~~">Performance modes</a>.</li>
+     * <li>Standard: Standard pattern. For more information about instance performance, see <a href="~~59977#section-svb-w9d-dju~~">performance schema</a>. </li>
+     * <li>Unlimited: Unlimited pattern. For more information about instance performance, see <a href="~~59977#section-svb-w9d-dju~~">performance schema</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -63,17 +63,17 @@ public class DescribeInstanceAttributeResponseBody extends TeaModel {
     public String description;
 
     /**
-     * <p>The Elastic IP Address (EIP) information.</p>
+     * <p>The Elastic IP Address (EIP) binding information.</p>
      */
     @NameInMap("EipAddress")
     public DescribeInstanceAttributeResponseBodyEipAddress eipAddress;
 
     /**
-     * <p>Indicates whether the jumbo frame feature is enabled for the ECS instance. Valid values:</p>
+     * <p>Specifies whether the jumbo frame feature is enabled for the ECS instance. Valid values:</p>
      * <ul>
-     * <li><p>true: The feature is enabled.</p>
+     * <li><p>true: Enabled.</p>
      * </li>
-     * <li><p>false: The feature is disabled.</p>
+     * <li><p>false: Disabled.</p>
      * </li>
      * </ul>
      * <p>For more information, see <a href="https://help.aliyun.com/document_detail/200512.html">ECS instance MTU</a>.</p>
@@ -85,10 +85,10 @@ public class DescribeInstanceAttributeResponseBody extends TeaModel {
     public Boolean enableJumboFrame;
 
     /**
-     * <p>Indicates whether VPC network traffic encryption is enabled for the instance. Valid values:</p>
+     * <p>Specifies whether VPC network traffic encryption is enabled for the instance. Valid values:</p>
      * <ul>
-     * <li>true: The feature is enabled.</li>
-     * <li>false: The feature is disabled.<blockquote>
+     * <li>true: Enabled.</li>
+     * <li>false: Disabled.<blockquote>
      * <p>This parameter is in invitational preview and is not available for public use.</p>
      * </blockquote>
      * </li>
@@ -133,8 +133,8 @@ public class DescribeInstanceAttributeResponseBody extends TeaModel {
     /**
      * <p>The billing method of the instance. Valid values:</p>
      * <ul>
-     * <li>PrePaid: subscription.</li>
-     * <li>PostPaid: pay-as-you-go.</li>
+     * <li>PrePaid: Subscription.</li>
+     * <li>PostPaid: Pay-as-you-go.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -165,7 +165,7 @@ public class DescribeInstanceAttributeResponseBody extends TeaModel {
      * <p>The network type of the instance. Valid values: </p>
      * <ul>
      * <li>vpc: Virtual Private Cloud (VPC).</li>
-     * <li>classic: classic network. The classic network is retired. For more information, see <a href="https://help.aliyun.com/document_detail/2833134.html">Retirement notice</a>.</li>
+     * <li>classic: Classic network. The classic network feature is retired. For more information, see <a href="https://help.aliyun.com/document_detail/2833134.html">Retirement notice</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -186,11 +186,11 @@ public class DescribeInstanceAttributeResponseBody extends TeaModel {
     /**
      * <p>The billing method for public bandwidth. Valid values:</p>
      * <ul>
-     * <li>PayByBandwidth: pay-by-bandwidth.</li>
-     * <li>PayByTraffic: pay-by-traffic.</li>
+     * <li>PayByBandwidth: Pay-by-bandwidth.</li>
+     * <li>PayByTraffic: Pay-by-traffic.</li>
      * </ul>
      * <blockquote>
-     * <p>In the <strong>pay-by-traffic</strong> mode, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the <strong>pay-by-bandwidth</strong> mode.</p>
+     * <p>In the <strong>pay-by-traffic</strong> pattern, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the <strong>pay-by-bandwidth</strong> pattern.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -218,7 +218,7 @@ public class DescribeInstanceAttributeResponseBody extends TeaModel {
     public Integer internetMaxBandwidthOut;
 
     /**
-     * <p>Indicates whether the instance is I/O optimized. Valid values:</p>
+     * <p>Specifies whether the instance is I/O optimized. Valid values:</p>
      * <ul>
      * <li><p>optimized: The instance is I/O optimized.</p>
      * </li>
@@ -274,6 +274,9 @@ public class DescribeInstanceAttributeResponseBody extends TeaModel {
     @NameInMap("SecurityGroupIds")
     public DescribeInstanceAttributeResponseBodySecurityGroupIds securityGroupIds;
 
+    /**
+     * <p>The security configuration options of the instance.</p>
+     */
     @NameInMap("SecurityOptions")
     public DescribeInstanceAttributeResponseBodySecurityOptions securityOptions;
 
@@ -292,7 +295,7 @@ public class DescribeInstanceAttributeResponseBody extends TeaModel {
      * <li>Pending: The instance is being created.</li>
      * <li>Running: The instance is running.</li>
      * <li>Starting: The instance is starting.</li>
-     * <li>Stopping: The instance is being stopped.</li>
+     * <li>Stopping: The instance is stopping.</li>
      * <li>Stopped: The instance is stopped.</li>
      * </ul>
      * 
@@ -303,10 +306,10 @@ public class DescribeInstanceAttributeResponseBody extends TeaModel {
     public String status;
 
     /**
-     * <p>Indicates whether the instance continues to be billed after it is stopped. Valid values:</p>
+     * <p>Specifies whether the instance continues to be billed after it is stopped. Valid values:</p>
      * <ul>
-     * <li>KeepCharging: The instance continues to be billed after it is stopped, and inventory resources are reserved.</li>
-     * <li>StopCharging: The instance is not billed after it is stopped. After the instance is stopped, resources such as vCPUs, memory, and public IP addresses are released. Whether the instance can be restarted depends on the availability of resources in the current region.</li>
+     * <li>KeepCharging: The instance continues to be billed after it is stopped, and inventory resources are reserved for you.</li>
+     * <li>StopCharging: The instance is not billed after it is stopped. After the instance is stopped, resources such as vCPUs, memory, and public IP addresses are released. Whether the instance can be successfully restarted depends on the availability of resources in the current region.</li>
      * <li>Not-applicable: The instance does not support the economical mode.</li>
      * </ul>
      * 
@@ -319,7 +322,7 @@ public class DescribeInstanceAttributeResponseBody extends TeaModel {
     /**
      * <p>The VLAN ID of the instance.</p>
      * <blockquote>
-     * <p>This parameter will be deprecated. To improve compatibility, use other parameters.</p>
+     * <p>This parameter will be deprecated. To improve compatibility, use other parameters instead.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -335,7 +338,7 @@ public class DescribeInstanceAttributeResponseBody extends TeaModel {
     public DescribeInstanceAttributeResponseBodyVpcAttributes vpcAttributes;
 
     /**
-     * <p>The zone of the instance.</p>
+     * <p>The zone to which the instance belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou-g</p>
@@ -638,7 +641,7 @@ public class DescribeInstanceAttributeResponseBody extends TeaModel {
 
     public static class DescribeInstanceAttributeResponseBodyDedicatedHostAttribute extends TeaModel {
         /**
-         * <p>The ID of the dedicated host.</p>
+         * <p>The dedicated host ID.</p>
          * 
          * <strong>example:</strong>
          * <p>dh-2ze7qrzz6lvbfhr0****</p>
@@ -680,7 +683,7 @@ public class DescribeInstanceAttributeResponseBody extends TeaModel {
 
     public static class DescribeInstanceAttributeResponseBodyEipAddress extends TeaModel {
         /**
-         * <p>The ID of the EIP.</p>
+         * <p>The EIP ID.</p>
          * 
          * <strong>example:</strong>
          * <p>eip-wz9uilio26dfscamm****</p>
@@ -689,7 +692,7 @@ public class DescribeInstanceAttributeResponseBody extends TeaModel {
         public String allocationId;
 
         /**
-         * <p>The Internet bandwidth limit of the EIP. Unit: Mbit/s.</p>
+         * <p>The public bandwidth limit of the EIP. Unit: Mbit/s.</p>
          * 
          * <strong>example:</strong>
          * <p>8</p>
@@ -700,11 +703,11 @@ public class DescribeInstanceAttributeResponseBody extends TeaModel {
         /**
          * <p>The billing method for public bandwidth. Valid values:</p>
          * <ul>
-         * <li>PayByBandwidth: pay-by-bandwidth.</li>
-         * <li>PayByTraffic: pay-by-traffic.</li>
+         * <li>PayByBandwidth: Pay-by-bandwidth.</li>
+         * <li>PayByTraffic: Pay-by-traffic.</li>
          * </ul>
          * <blockquote>
-         * <p>In the <strong>pay-by-traffic</strong> mode, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the <strong>pay-by-bandwidth</strong> mode.</p>
+         * <p>In the <strong>pay-by-traffic</strong> pattern, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the <strong>pay-by-bandwidth</strong> pattern.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -783,7 +786,7 @@ public class DescribeInstanceAttributeResponseBody extends TeaModel {
     public static class DescribeInstanceAttributeResponseBodyNetworkOptions extends TeaModel {
         /**
          * <p>The bandwidth weight.</p>
-         * <p>The supported values vary by instance type. You can call the <a href="https://help.aliyun.com/document_detail/2679699.html">DescribeInstanceTypes</a> operation to query the supported bandwidth weight values for the current instance type.</p>
+         * <p>The supported values vary by instance type. You can call the <a href="https://help.aliyun.com/document_detail/2679699.html">DescribeInstanceTypes</a> operation to query the supported bandwidth weights for the current instance type.</p>
          * 
          * <strong>example:</strong>
          * <p>Vpc-L1</p>
@@ -792,11 +795,11 @@ public class DescribeInstanceAttributeResponseBody extends TeaModel {
         public String bandwidthWeighting;
 
         /**
-         * <p>Indicates whether the jumbo frame feature is enabled for the instance. Valid values:</p>
+         * <p>Specifies whether the jumbo frame feature is enabled for the instance. Valid values:</p>
          * <ul>
-         * <li><p>true: The feature is enabled.</p>
+         * <li><p>true: Enabled.</p>
          * </li>
-         * <li><p>false: The feature is disabled.</p>
+         * <li><p>false: Disabled.</p>
          * </li>
          * </ul>
          * <p>For more information, see <a href="https://help.aliyun.com/document_detail/200512.html">ECS instance MTU</a>.</p>
@@ -808,10 +811,10 @@ public class DescribeInstanceAttributeResponseBody extends TeaModel {
         public Boolean enableJumboFrame;
 
         /**
-         * <p>Indicates whether VPC network traffic encryption is enabled for the instance. Valid values:</p>
+         * <p>Specifies whether VPC network traffic encryption is enabled for the instance. Valid values:</p>
          * <ul>
-         * <li>true: The feature is enabled.</li>
-         * <li>false: The feature is disabled.</li>
+         * <li>true: Enabled.</li>
+         * <li>false: Disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -929,7 +932,7 @@ public class DescribeInstanceAttributeResponseBody extends TeaModel {
 
     public static class DescribeInstanceAttributeResponseBodySecurityOptions extends TeaModel {
         /**
-         * <p>Indicates whether UEFI Secure Boot is enabled.</p>
+         * <p>Specifies whether UEFI Secure Boot is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -973,7 +976,7 @@ public class DescribeInstanceAttributeResponseBody extends TeaModel {
 
     public static class DescribeInstanceAttributeResponseBodyVpcAttributes extends TeaModel {
         /**
-         * <p>The IP address of the cloud service, which is used for network communication between cloud services in the VPC.</p>
+         * <p>The IP address of the cloud service, which is used for network connectivity between cloud services in the VPC.</p>
          * 
          * <strong>example:</strong>
          * <p><code>172.17.**.**</code></p>

@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class DescribeSecurityGroupsRequest extends TeaModel {
     /**
-     * <p>Specifies whether to perform only a dry run. Valid values:</p>
+     * <p>Specifies whether to only perform a dry run for this request. Valid values:</p>
      * <ul>
-     * <li>true: performs only a dry run. The system checks the request for potential issues, including invalid AccessKey pairs, unauthorized Resource Access Management (RAM) users, and missing parameter values. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.</li>
-     * <li>false: performs a dry run and sends the Normal request. If the request passes the dry run, a 2XX HTTP status code is returned and the authorization is verified.</li>
+     * <li>true: Sends a check request and does not query resources. The check items include whether the AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether required parameters are specified. If the request fails the dry run, an error is returned. If the request passes the dry run, the DryRunOperation error code is returned.</li>
+     * <li>false: Sends a Normal request. If the request passes the check, a 2XX HTTP status code is returned and resources are queried.</li>
      * </ul>
      * <p>Default value: false.</p>
      * 
@@ -19,9 +19,7 @@ public class DescribeSecurityGroupsRequest extends TeaModel {
     public Boolean dryRun;
 
     /**
-     * <blockquote>
-     * <p>This parameter is deprecated.</p>
-     * </blockquote>
+     * <p><strong>[Deprecated]</strong></p>
      * 
      * <strong>example:</strong>
      * <p>null</p>
@@ -30,10 +28,7 @@ public class DescribeSecurityGroupsRequest extends TeaModel {
     public Boolean fuzzyQuery;
 
     /**
-     * <p>Specifies whether to query the capacity information of the security group. If you set this parameter to True, the <code>EcsCount</code> and <code>AvailableInstanceAmount</code> values in the response are valid.</p>
-     * <blockquote>
-     * <p>This parameter is deprecated.</p>
-     * </blockquote>
+     * <p><strong>[Deprecated]</strong> Specifies whether to query the capacity information of the security group. If you set this parameter to True, the EcsCount and AvailableInstanceAmount parameters in the response are valid.</p>
      * 
      * <strong>example:</strong>
      * <p>null</p>
@@ -42,7 +37,7 @@ public class DescribeSecurityGroupsRequest extends TeaModel {
     public Boolean isQueryEcsCount;
 
     /**
-     * <p>The maximum number of entries per page for a paged query. Settings this parameter indicates that the <code>MaxResults</code> and <code>NextToken</code> combination is used for paging.</p>
+     * <p>The maximum number of entries per page for a paged query. If you specify this parameter, the query is performed by using the combination of the MaxResults and NextToken parameters.</p>
      * <p>Maximum value: 100.</p>
      * <p>Default value: 10.</p>
      * 
@@ -55,8 +50,8 @@ public class DescribeSecurityGroupsRequest extends TeaModel {
     /**
      * <p>The network type of the security group. Valid values:</p>
      * <ul>
-     * <li>vpc: VPC.</li>
-     * <li>classic: classic network. The classic network is deprecated. For more information, see <a href="https://help.aliyun.com/document_detail/2833134.html">Deprecation notice</a>.</li>
+     * <li>vpc: VPC</li>
+     * <li>classic: classic network. The classic network feature is discontinued. For more information, see <a href="https://help.aliyun.com/document_detail/2833134.html">Discontinuation notice</a>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -66,7 +61,7 @@ public class DescribeSecurityGroupsRequest extends TeaModel {
     public String networkType;
 
     /**
-     * <p>The pagination token. Set this parameter to the NextToken value returned in the previous call. You do not need to set this parameter for the first request.</p>
+     * <p>The pagination token. Set the value to the NextToken value returned from the previous call. You do not need to specify this parameter when you call this operation for the first time.</p>
      * 
      * <strong>example:</strong>
      * <p>e71d8a535bd9cc11</p>
@@ -81,9 +76,7 @@ public class DescribeSecurityGroupsRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <blockquote>
-     * <p>This parameter will be offline soon. Use NextToken and MaxResults for paged query and paging operations.</p>
-     * </blockquote>
+     * <p><strong>[Deprecated]</strong> This parameter will be offline soon. We recommend that you use NextToken and MaxResults for paging and paged query operations.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -92,9 +85,7 @@ public class DescribeSecurityGroupsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <blockquote>
-     * <p>This parameter will be offline soon. Use NextToken and MaxResults for paged query and paging operations.</p>
-     * </blockquote>
+     * <p><strong>[Deprecated]</strong> This parameter will be offline soon. We recommend that you use NextToken and MaxResults for paging and paged query operations.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -103,7 +94,7 @@ public class DescribeSecurityGroupsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The region ID. You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> to query the most recent region list.</p>
+     * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -113,7 +104,7 @@ public class DescribeSecurityGroupsRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the resource group to which the security group belongs. When you use this parameter to filter resources, the resource count cannot exceed 1,000. You can invoke <a href="https://help.aliyun.com/document_detail/158855.html">ListResourceGroups</a> to query resource groups.</p>
+     * <p>The ID of the resource group to which the security group belongs. When you use this parameter to filter resources, the resource count cannot exceed 1,000. You can invoke the <a href="https://help.aliyun.com/document_detail/158855.html">ListResourceGroups</a> operation to query the resource group list.</p>
      * <blockquote>
      * <p>Filtering by the default resource group is not supported.</p>
      * </blockquote>
@@ -131,7 +122,7 @@ public class DescribeSecurityGroupsRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The security group ID.</p>
+     * <p>The ID of the security group.</p>
      * 
      * <strong>example:</strong>
      * <p>sg-bp67acfmxazb4p****</p>
@@ -140,7 +131,7 @@ public class DescribeSecurityGroupsRequest extends TeaModel {
     public String securityGroupId;
 
     /**
-     * <p>The IDs of security groups. You can specify up to 100 security group IDs. Separate multiple IDs with commas (,) in a JSON array format.</p>
+     * <p>The IDs of the security groups. You can specify up to 100 security group IDs at a time. Separate multiple IDs with commas (,). The value must be a JSON array.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;sg-bp67acfmxazb4p****&quot;, &quot;sg-bp67acfmxazb4p****&quot;, &quot;sg-bp67acfmxazb4p****&quot;,....]</p>
@@ -158,10 +149,10 @@ public class DescribeSecurityGroupsRequest extends TeaModel {
     public String securityGroupName;
 
     /**
-     * <p>The type of the security group. Valid values:</p>
+     * <p>The security group type. Valid values:</p>
      * <ul>
-     * <li>normal: basic security group.</li>
-     * <li>enterprise: advanced security group.</li>
+     * <li>normal: basic security group</li>
+     * <li>enterprise: advanced security group</li>
      * </ul>
      * <blockquote>
      * <p>If you do not specify this parameter, security groups of all types are queried.</p>
@@ -174,10 +165,10 @@ public class DescribeSecurityGroupsRequest extends TeaModel {
     public String securityGroupType;
 
     /**
-     * <p>Specifies whether managed security group is managed. Valid values:</p>
+     * <p>Specifies whether the security group is a managed security group. Valid values:</p>
      * <ul>
-     * <li>true: Managed security group is managed.</li>
-     * <li>false: Managed security group is not managed.</li>
+     * <li>true: The security group is a managed security group.</li>
+     * <li>false: The security group is not a managed security group.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -380,7 +371,7 @@ public class DescribeSecurityGroupsRequest extends TeaModel {
     public static class DescribeSecurityGroupsRequestTag extends TeaModel {
         /**
          * <p>The tag key of the security group. Valid values of N: 1 to 20.</p>
-         * <p>If you use a single tag to filter resources, the resource count with the specified tag cannot exceed 1,000. If you use multiple tags to filter resources, the resource count that have all specified tags attached cannot exceed 1,000. If the resource count exceeds 1,000, call <a href="https://help.aliyun.com/document_detail/110425.html">ListTagResources</a> to query resources.</p>
+         * <p>If you use a single tag to filter resources, the resource count returned cannot exceed 1,000. If you use multiple tags to filter resources, the resource count of resources that are attached with multiple tags cannot exceed 1,000. If the resource count exceeds 1,000, use the <a href="https://help.aliyun.com/document_detail/110425.html">ListTagResources</a> operation to query the resources.</p>
          * 
          * <strong>example:</strong>
          * <p>TestKey</p>

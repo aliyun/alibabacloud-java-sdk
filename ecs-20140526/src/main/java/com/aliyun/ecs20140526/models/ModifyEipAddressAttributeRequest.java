@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyEipAddressAttributeRequest extends TeaModel {
     /**
-     * <p>The ID of the EIP.</p>
+     * <p>The ID of the EIP that you want to modify.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class ModifyEipAddressAttributeRequest extends TeaModel {
     public String allocationId;
 
     /**
-     * <p>The maximum bandwidth of the EIP. Unit: Mbit/s.</p>
+     * <p>The peak bandwidth of the EIP that you want to modify. Unit: Mbit/s.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -7,8 +7,8 @@ public class ModifyDiskChargeTypeRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable automatic payment. Valid values: </p>
      * <ul>
-     * <li>true: enables automatic payment. This is the default value. Make sure that your account balance is sufficient. If your account balance is insufficient, an abnormal order is generated and can only be canceled. </li>
-     * <li>false: generates an order without deducting fees. If your account balance is insufficient, a normal unpaid order is generated. You can log on to the Alibaba Cloud <strong>Expenses and Costs</strong> console and pay the order on the &lt;props=&quot;china&quot;&gt;<ph><a href="https://usercenter2.aliyun.com/order/list">My Orders</a></ph>&lt;props=&quot;intl&quot;&gt;<ph><a href="https://usercenter2-intl.aliyun.com/order/list">Orders</a></ph> page.</li>
+     * <li>true (default): enables automatic payment. Make sure that your account balance is sufficient. If your account balance is insufficient, an abnormal order is generated and can only be canceled. </li>
+     * <li>false: generates an order without deducting fees. If your account balance is insufficient, a normal unpaid order is generated. You can logon to the Alibaba Cloud <strong>Expenses and Costs</strong> console and pay the order on the &lt;props=&quot;china&quot;&gt;<ph><a href="https://usercenter2.aliyun.com/order/list">My Orders</a></ph>&lt;props=&quot;intl&quot;&gt;<ph><a href="https://usercenter2-intl.aliyun.com/order/list">Order Management</a></ph> page.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -18,7 +18,7 @@ public class ModifyDiskChargeTypeRequest extends TeaModel {
     public Boolean autoPay;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">Ensure idempotence</a>.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can only contain ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>123e4567-e89b-12d3-a456-426655440000</p>
@@ -27,9 +27,9 @@ public class ModifyDiskChargeTypeRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The new billing method of the disk. Valid values: </p>
+     * <p>The billing method of the disk. Valid values: </p>
      * <ul>
-     * <li>PrePaid: changes the billing method of the data disk from pay-as-you-go to subscription. This is the default value. </li>
+     * <li>PrePaid (default): changes the billing method of the data disk from pay-as-you-go to subscription. </li>
      * <li>PostPaid: changes the billing method of the data disk from subscription to pay-as-you-go.</li>
      * </ul>
      * <blockquote>
@@ -43,7 +43,7 @@ public class ModifyDiskChargeTypeRequest extends TeaModel {
     public String diskChargeType;
 
     /**
-     * <p>The IDs of the disks. The value is a JSON array. You can specify up to 16 disk IDs. Separate multiple IDs with commas (,).</p>
+     * <p>The list of disk IDs. The value is a JSON array. You can specify up to 16 disk IDs. Separate multiple disk IDs with commas (,).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

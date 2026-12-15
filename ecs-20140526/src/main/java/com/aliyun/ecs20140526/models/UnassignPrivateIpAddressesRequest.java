@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UnassignPrivateIpAddressesRequest extends TeaModel {
     /**
-     * <p>The IPv4 prefixes to delete.</p>
+     * <p>The IPv4 prefixes to be removed.</p>
      */
     @NameInMap("Ipv4Prefix")
     public java.util.List<String> ipv4Prefix;
@@ -27,16 +27,16 @@ public class UnassignPrivateIpAddressesRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The secondary private IP addresses to delete.</p>
+     * <p>The secondary private IP addresses to be removed.</p>
      * 
      * <strong>example:</strong>
-     * <p><code>192.168.**.**</code></p>
+     * <p>[&quot;<code>192.168.**.**</code>&quot;]</p>
      */
     @NameInMap("PrivateIpAddress")
     public java.util.List<String> privateIpAddress;
 
     /**
-     * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the latest Alibaba Cloud regions.</p>
+     * <p>The region ID of the resource. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

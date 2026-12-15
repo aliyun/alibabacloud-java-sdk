@@ -11,7 +11,7 @@ public class TagResourcesRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The region ID of the resource. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</p>
+     * <p>The region ID of the resource. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to view the latest list of Alibaba Cloud regions.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class TagResourcesRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>i-bp67acfmxazb4ph****</p>
+     * <p>[&quot;i-bp67acfmxazb4ph****&quot;]</p>
      */
     @NameInMap("ResourceId")
     public java.util.List<String> resourceId;
@@ -43,7 +43,7 @@ public class TagResourcesRequest extends TeaModel {
      * <li>securitygroup: security group.</li>
      * <li>volume: storage volume.</li>
      * <li>eni: Elastic Network Interface (ENI).</li>
-     * <li>ddh: ECS dedicated host.</li>
+     * <li>ddh: dedicated host.</li>
      * <li>ddhcluster: dedicated host cluster.</li>
      * <li>keypair: SSH key pair.</li>
      * <li>launchtemplate: launch template.</li>
@@ -53,7 +53,7 @@ public class TagResourcesRequest extends TeaModel {
      * <li>capacityreservation: capacity reservation.</li>
      * <li>command: Cloud Assistant command.</li>
      * <li>invocation: Cloud Assistant command execution or file delivery result.</li>
-     * <li>activation: Cloud Assistant managed instance activation code.</li>
+     * <li>activation: activation code for a Cloud Assistant managed instance.</li>
      * <li>managedinstance: Cloud Assistant managed instance.</li>
      * </ul>
      * <p>This parameter is required.</p>
@@ -134,7 +134,7 @@ public class TagResourcesRequest extends TeaModel {
 
     public static class TagResourcesRequestTag extends TeaModel {
         /**
-         * <p>The tag key. It cannot be empty or an empty string. It can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</p>
+         * <p>The tag key. It cannot be empty or an empty string. It can be up to 128 characters in length, and cannot start with aliyun or acs:. It cannot contain http:// or https://.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

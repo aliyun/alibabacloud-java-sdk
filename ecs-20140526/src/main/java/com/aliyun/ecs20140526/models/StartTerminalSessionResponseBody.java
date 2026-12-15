@@ -14,7 +14,7 @@ public class StartTerminalSessionResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The security token that is attached to the request header of the WebSocket and used by the system to verify the request.</p>
+     * <p>The security token that is appended to the WebSocket request header and used by the system to verify the request.</p>
      * 
      * <strong>example:</strong>
      * <p>d86c2df2-d19c-4bd8-b817-a19ef123****</p>

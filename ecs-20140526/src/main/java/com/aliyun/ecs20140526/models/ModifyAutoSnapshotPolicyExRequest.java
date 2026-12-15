@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class ModifyAutoSnapshotPolicyExRequest extends TeaModel {
     /**
-     * <p>The retention period of cross-region replicated snapshots. Unit: days. Valid values:</p>
+     * <p>The retention period of the cross-region replicated snapshots. Unit: days. Valid values:</p>
      * <ul>
      * <li>-1: The snapshots are permanently retained.</li>
-     * <li>1 to 65535: The specified number of days for which the snapshots are retained.</li>
+     * <li>1 to 65535: The snapshots are retained for the specified number of days.</li>
      * </ul>
      * <p>Default value: -1.</p>
      * 
@@ -19,7 +19,7 @@ public class ModifyAutoSnapshotPolicyExRequest extends TeaModel {
     public Integer copiedSnapshotsRetentionDays;
 
     /**
-     * <p>The encryption parameters for cross-region snapshot replication.</p>
+     * <p>The encryption configuration for cross-region snapshot replication.</p>
      */
     @NameInMap("CopyEncryptionConfiguration")
     public ModifyAutoSnapshotPolicyExRequestCopyEncryptionConfiguration copyEncryptionConfiguration;
@@ -27,8 +27,8 @@ public class ModifyAutoSnapshotPolicyExRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable cross-region replication for automatic snapshots. Valid values:</p>
      * <ul>
-     * <li>true: Enabled.</li>
-     * <li>false: Disabled.</li>
+     * <li>true: Cross-region replication is enabled.</li>
+     * <li>false: Cross-region replication is disabled.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -91,11 +91,11 @@ public class ModifyAutoSnapshotPolicyExRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The days of the week on which automatic snapshots are created. Valid values: 1 to 7, which represent Monday to Sunday. For example, 1 indicates Monday.</p>
-     * <p>If you want to create automatic snapshots multiple times a week, you can specify multiple days:</p>
+     * <p>The days of the week on which automatic snapshots are created. Valid values: 1 to 7, which correspond to Monday to Sunday. For example, 1 indicates Monday.</p>
+     * <p>If you want to create automatic snapshots on multiple days within a week, you can specify multiple days:</p>
      * <ul>
      * <li>You can specify up to 7 days.</li>
-     * <li>Specify multiple days in a JSON array format such as <code>&quot;1&quot;, &quot;2&quot;, … &quot;7&quot;</code>. Separate the days with commas (,).</li>
+     * <li>Specify multiple days in a JSON array format, such as <code>&quot;1&quot;, &quot;2&quot;, … &quot;7&quot;</code>. Separate the days with commas (,).</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -108,7 +108,7 @@ public class ModifyAutoSnapshotPolicyExRequest extends TeaModel {
      * <p>The retention period of automatic snapshots. Unit: days. Valid values:</p>
      * <ul>
      * <li>-1: The snapshots are permanently retained.</li>
-     * <li>1 to 65536: The specified number of days for which the snapshots are retained.</li>
+     * <li>1 to 65536: The snapshots are retained for the specified number of days.</li>
      * </ul>
      * <p>Default value: -1.</p>
      * 
@@ -123,7 +123,7 @@ public class ModifyAutoSnapshotPolicyExRequest extends TeaModel {
      * <p>If you want to create multiple automatic snapshots within a day, you can specify multiple points in time:</p>
      * <ul>
      * <li>You can specify up to 24 points in time.</li>
-     * <li>Specify multiple points in time in a JSON array format such as <code>&quot;0&quot;, &quot;1&quot;, … &quot;23&quot;</code>. Separate the points in time with commas (,).</li>
+     * <li>Specify multiple points in time in a JSON array format, such as <code>&quot;0&quot;, &quot;1&quot;, … &quot;23&quot;</code>. Separate the points in time with commas (,).</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -318,8 +318,8 @@ public class ModifyAutoSnapshotPolicyExRequest extends TeaModel {
         /**
          * <p>Specifies whether to enable encryption for cross-region snapshot replication. Valid values:</p>
          * <ul>
-         * <li>true: Yes. </li>
-         * <li>false: No.</li>
+         * <li>true: Encryption is enabled. </li>
+         * <li>false: Encryption is disabled.</li>
          * </ul>
          * <p>Default value: false.</p>
          * 
@@ -373,7 +373,7 @@ public class ModifyAutoSnapshotPolicyExRequest extends TeaModel {
         /**
          * <p>The tag key.</p>
          * <p>Valid values of N: 1 to 5.</p>
-         * <p>The value cannot be an empty string. It can be up to 128 characters in length, and cannot start with aliyun or acs:. It cannot contain http:// or https://.</p>
+         * <p>The tag key cannot be an empty string. It can be up to 128 characters in length, and cannot start with aliyun or acs: or contain http:// or https://.</p>
          * 
          * <strong>example:</strong>
          * <p>Environment</p>
@@ -386,7 +386,7 @@ public class ModifyAutoSnapshotPolicyExRequest extends TeaModel {
          * <p>Valid values of N: 1 to 5.</p>
          * <p>It can be up to 128 characters in length and cannot contain <code>http://</code> or <code>https://</code>.</p>
          * <blockquote>
-         * <p>If you leave this parameter empty or specify an empty string, it indicates any value.</p>
+         * <p>If this parameter is left empty or set to an empty string, it indicates any value.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

@@ -7,11 +7,11 @@ public class ModifyDiskAttributeRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable the performance burst feature for a disk that supports this feature. Valid values:</p>
      * <ul>
-     * <li>true: Yes.</li>
-     * <li>false: No.</li>
+     * <li>true: yes.</li>
+     * <li>false: no.</li>
      * </ul>
      * <blockquote>
-     * <p>An error is returned if you specify this parameter for a disk that does not support the performance burst feature.</p>
+     * <p>An error is returned if you specify any value for a disk that does not support the performance burst feature.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -23,12 +23,12 @@ public class ModifyDiskAttributeRequest extends TeaModel {
     /**
      * <p>Specifies whether to delete the automatic snapshots of the disk when the disk is deleted. Valid values:</p>
      * <ul>
-     * <li><p>true: Yes.</p>
+     * <li><p>true: Deletes the automatic snapshots.</p>
      * </li>
-     * <li><p>false: No.</p>
+     * <li><p>false: Retains the automatic snapshots.</p>
      * </li>
      * </ul>
-     * <p>Default value: null. A null value indicates that the current value is not changed.</p>
+     * <p>Default value: null. A value of null indicates that the current value is not changed.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -37,15 +37,15 @@ public class ModifyDiskAttributeRequest extends TeaModel {
     public Boolean deleteAutoSnapshot;
 
     /**
-     * <p>Specifies whether the disk is released along with the instance. Default value: null. A value of null indicates that the current value remains unchanged.</p>
+     * <p>Specifies whether to release the disk when the instance is released. Default value: null. A value of null indicates that the current value is not changed.</p>
      * <p>&lt;props=&quot;china&quot;&gt;This parameter is not supported for disks that have the multi-attach feature enabled.</p>
-     * <p>An error is returned if you set the <code>DeleteWithInstance</code> parameter to <code>false</code> in either of the following scenarios: </p>
+     * <p>An error is returned if you set the DeleteWithInstance parameter to false in the following scenarios: </p>
      * <ul>
      * <li>The disk category is local disk (ephemeral).  </li>
-     * <li>The disk category is basic disk (cloud) and the disk is not detachable (Portable=false).</li>
+     * <li>The disk category is basic disk (cloud) and the disk is not removable (Portable=false).</li>
      * </ul>
      * <blockquote>
-     * <p>Warning: If you configure the disk not to be released with the instance (DeleteWithInstance=false), the disk is still released along with the instance if the ECS instance to which the disk is attached is locked for security reasons and the OperationLocks parameter indicates a lock status of &quot;LockReason&quot;:&quot;security&quot;. In this case, the DeleteWithInstance attribute of the disk is ignored.</p>
+     * <p>Warning: If you set this parameter to false, the disk is still released when the attached ECS instance is released due to security locks (with &quot;LockReason&quot; : &quot;security&quot; in OperationLocks), regardless of the DeleteWithInstance setting.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -55,7 +55,7 @@ public class ModifyDiskAttributeRequest extends TeaModel {
     public Boolean deleteWithInstance;
 
     /**
-     * <p>The description of the disk. The description must be 2 to 256 characters in length and cannot start with <code>http://</code> or <code>https://</code>.</p>
+     * <p>The disk description. The description must be 2 to 256 characters in length and cannot start with http:// or https://.</p>
      * 
      * <strong>example:</strong>
      * <p>TestDescription</p>
@@ -66,7 +66,7 @@ public class ModifyDiskAttributeRequest extends TeaModel {
     /**
      * <p>The ID of the disk whose attributes you want to modify.</p>
      * <blockquote>
-     * <p>You cannot specify both the DiskId and DiskIds.N parameters. Specify one of them based on your requirements.</p>
+     * <p>You cannot specify both DiskId and DiskIds.N at the same time. Specify one of them based on your needs.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -78,17 +78,17 @@ public class ModifyDiskAttributeRequest extends TeaModel {
     /**
      * <p>The IDs of the disks whose attributes you want to modify. Valid values of N: 0 to 100.</p>
      * <blockquote>
-     * <p>You cannot specify both the DiskId and DiskIds.N parameters. Specify one of them based on your requirements.</p>
+     * <p>You cannot specify both DiskId and DiskIds.N at the same time. Specify one of them based on your needs.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>d-bp1famypsnar20bv****</p>
+     * <p>[&quot;d-bp1famypsnar20bv****&quot;]</p>
      */
     @NameInMap("DiskIds")
     public java.util.List<String> diskIds;
 
     /**
-     * <p>The name of the disk. The name must be 2 to 128 characters in length and can contain letters and digits in Unicode. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).</p>
+     * <p>The disk name. The name must be 2 to 128 characters in length and can contain letters and digits in Unicode. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).</p>
      * 
      * <strong>example:</strong>
      * <p>MyDiskName</p>
@@ -99,12 +99,12 @@ public class ModifyDiskAttributeRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable the automatic snapshot policy feature for the disk. Valid values:</p>
      * <ul>
-     * <li>true: Yes.</li>
-     * <li>false: No.</li>
+     * <li>true: Enables the feature.</li>
+     * <li>false: Disables the feature.</li>
      * </ul>
-     * <p>Default value: null. A null value indicates that the current value is not changed.</p>
+     * <p>Default value: null. A value of null indicates that the current value is not changed.</p>
      * <blockquote>
-     * <p><strong>[Deprecated]</strong> This parameter is deprecated. The automatic snapshot policy feature is enabled by default for newly created disks. You only need to apply an automatic snapshot policy to the disk.</p>
+     * <p><strong>[Deprecated]</strong> This parameter is deprecated. The automatic snapshot policy feature is enabled by default for newly created disks. You only need to apply an automatic snapshot policy to the disk to use this feature.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

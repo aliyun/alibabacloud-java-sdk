@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateNetworkInterfaceResponseBody extends TeaModel {
     /**
-     * <p>The description of the Elastic Network Interface (ENI).</p>
+     * <p>The description of the ENI.</p>
      * 
      * <strong>example:</strong>
      * <p>testDescription</p>
@@ -23,7 +23,7 @@ public class CreateNetworkInterfaceResponseBody extends TeaModel {
     public CreateNetworkInterfaceResponseBodyIpv6Sets ipv6Sets;
 
     /**
-     * <p>The MAC address of the Elastic Network Interface (ENI).</p>
+     * <p>The MAC address of the ENI.</p>
      * 
      * <strong>example:</strong>
      * <p>00:16:3e:12:<strong>:</strong></p>
@@ -32,7 +32,7 @@ public class CreateNetworkInterfaceResponseBody extends TeaModel {
     public String macAddress;
 
     /**
-     * <p>The ID of the Elastic Network Interface (ENI).</p>
+     * <p>The ID of the ENI.</p>
      * 
      * <strong>example:</strong>
      * <p>eni-bp14v2sdd3v8htln****</p>
@@ -41,7 +41,7 @@ public class CreateNetworkInterfaceResponseBody extends TeaModel {
     public String networkInterfaceId;
 
     /**
-     * <p>The name of the Elastic Network Interface (ENI).</p>
+     * <p>The name of the ENI.</p>
      * 
      * <strong>example:</strong>
      * <p>my-eni-name</p>
@@ -50,7 +50,7 @@ public class CreateNetworkInterfaceResponseBody extends TeaModel {
     public String networkInterfaceName;
 
     /**
-     * <p>The ID of the account to which the Elastic Network Interface (ENI) belongs.</p>
+     * <p>The ID of the account that owns the ENI.</p>
      * 
      * <strong>example:</strong>
      * <p>123456****</p>
@@ -59,7 +59,7 @@ public class CreateNetworkInterfaceResponseBody extends TeaModel {
     public String ownerId;
 
     /**
-     * <p>The private IP address of the Elastic Network Interface (ENI).</p>
+     * <p>The private IP address of the ENI.</p>
      * 
      * <strong>example:</strong>
      * <p><code>172.17.**.**</code></p>
@@ -92,7 +92,7 @@ public class CreateNetworkInterfaceResponseBody extends TeaModel {
     public CreateNetworkInterfaceResponseBodySecurityGroupIds securityGroupIds;
 
     /**
-     * <p>The ID of the Virtual Network Operator (VNO) corresponding to the Elastic Network Interface (ENI).</p>
+     * <p>The ID of the virtual network operator (VNO) associated with the ENI.</p>
      * 
      * <strong>example:</strong>
      * <p>12345678910</p>
@@ -101,7 +101,7 @@ public class CreateNetworkInterfaceResponseBody extends TeaModel {
     public Long serviceID;
 
     /**
-     * <p>Indicates whether the user of the Elastic Network Interface (ENI) is a cloud service or a VNO.</p>
+     * <p>Specifies whether the ENI is used by a cloud service or a virtual network operator (VNO).</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -111,7 +111,7 @@ public class CreateNetworkInterfaceResponseBody extends TeaModel {
 
     /**
      * <blockquote>
-     * <p>This parameter is in invitational preview and is not yet available.</p>
+     * <p>This parameter is in invitational preview and is not available.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -121,7 +121,7 @@ public class CreateNetworkInterfaceResponseBody extends TeaModel {
     public Boolean sourceDestCheck;
 
     /**
-     * <p>The status of the elastic network interface (ENI).</p>
+     * <p>The status of the Elastic Network Interface (ENI).</p>
      * 
      * <strong>example:</strong>
      * <p>Available</p>
@@ -133,7 +133,7 @@ public class CreateNetworkInterfaceResponseBody extends TeaModel {
     public CreateNetworkInterfaceResponseBodyTags tags;
 
     /**
-     * <p>The type of the Elastic Network Interface (ENI).</p>
+     * <p>The type of the ENI.</p>
      * 
      * <strong>example:</strong>
      * <p>Secondary</p>
@@ -151,7 +151,7 @@ public class CreateNetworkInterfaceResponseBody extends TeaModel {
     public String vSwitchId;
 
     /**
-     * <p>The ID of the VPC to which the ENI belongs.</p>
+     * <p>The ID of the virtual private cloud (VPC) to which the ENI belongs.</p>
      * 
      * <strong>example:</strong>
      * <p>vpc-bp1j7w3gc1cexjqd****</p>

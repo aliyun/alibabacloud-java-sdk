@@ -339,7 +339,7 @@ public class ModifyCloudAssistantSettingsRequest extends TeaModel {
          * <p>The directory prefix of the OSS bucket. Constraints:</p>
          * <ul>
          * <li>The length cannot exceed 254 characters.</li>
-         * <li>It cannot start with a forward slash (/) or a backslash (\).</li>
+         * <li>It cannot start with a forward slash (/) or a backslash ().</li>
          * </ul>
          * <p>Note: Pass an empty string (&quot;&quot;) if no directory prefix is required. If a directory prefix was previously set and is no longer needed, pass an empty string (&quot;&quot;) to clear it.</p>
          * 

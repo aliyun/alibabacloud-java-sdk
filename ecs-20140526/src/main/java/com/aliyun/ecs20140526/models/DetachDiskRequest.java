@@ -5,17 +5,17 @@ import com.aliyun.tea.*;
 
 public class DetachDiskRequest extends TeaModel {
     /**
-     * <p>The Settings for the automatic release property when uninstalling a system disk or data disk. Specifies whether the system disk or data disk is released when the ECS instance is released.</p>
+     * <p>Specifies the Settings of the automatic release property when uninstalling a system disk or data disk. This parameter indicates whether the system disk or data disk is released when the ECS instance is released.</p>
      * <ul>
      * <li>true: The disk is released.</li>
-     * <li>false: The disk is not released. The disk is retained and transformed to a pay-as-you-go data disk.</li>
+     * <li>false: The disk is not released. The cloud disk is retained and transformed to a pay-as-you-go data disk.</li>
      * </ul>
      * <p>Default value: true.</p>
      * <p>Take note of the following items:</p>
      * <ul>
-     * <li>This parameter cannot be configured for disks that have the multi-attach attribute enabled.</li>
-     * <li>If you uninstall a data disk, the default value is <code>false</code>.</li>
-     * <li>If the disk to be uninstalled is an elastic ephemeral disk, you must set the <code>DeleteWithInstance</code> parameter to <code>true</code>.</li>
+     * <li>This parameter is not supported for cloud disks that have the multi-attach attribute enabled.</li>
+     * <li>If the disk to be uninstalled is a data disk, the default value is <code>false</code>.</li>
+     * <li>If the target disk to be uninstalled is an <code>elastic ephemeral disk</code>, you must set the <code>DeleteWithInstance</code> parameter to <code>true</code>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -43,7 +43,7 @@ public class DetachDiskRequest extends TeaModel {
     public String diskId;
 
     /**
-     * <p>The ECS instance ID to which the disk to be uninstalled is attached.</p>
+     * <p>The instance ID of the ECS instance to which the disk to be uninstalled is attached.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

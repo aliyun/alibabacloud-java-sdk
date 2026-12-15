@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifySnapshotAttributeRequest extends TeaModel {
     /**
-     * <p>The description of the snapshot. The description can be empty and can be up to 256 characters in length. It cannot start with http:// or https://.</p>
+     * <p>The description of the snapshot. The description can be left empty and can be up to 256 characters in length. It cannot start with http:// or https://.</p>
      * 
      * <strong>example:</strong>
      * <p>testDescription</p>
@@ -14,14 +14,14 @@ public class ModifySnapshotAttributeRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>Specifies whether to trigger a shutdown of the snapshot instant access (active) feature. Valid values:</p>
+     * <p>Specifies whether to perform a shutdown of the snapshot instant access feature, which makes the snapshot active. Valid values:</p>
      * <ul>
-     * <li>true: Triggers a shutdown of the snapshot instant access (active) feature.</li>
-     * <li>false: Does not trigger a shutdown of the snapshot instant access (active) feature.</li>
+     * <li>true: Performs a shutdown of the snapshot instant access feature.</li>
+     * <li>false: Does not perform a shutdown of the snapshot instant access feature.</li>
      * </ul>
      * <p>Default value: false.</p>
      * <blockquote>
-     * <p><strong>[Deprecated]</strong> This parameter is deprecated. Standard snapshots of an ESSD disk (enterprise SSD, not standard SSD) are upgraded to <a href="https://help.aliyun.com/document_detail/193667.html">instant access by default</a>. You do not need to perform additional configurations, and no additional fees are incurred.</p>
+     * <p><strong>[Deprecated]</strong> This parameter is deprecated. Standard snapshots of enterprise SSD (standard SSD) disks are upgraded to <a href="https://help.aliyun.com/document_detail/193667.html">instant access by default</a>. You do not need to perform additional configurations, and no additional fees are incurred.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -43,9 +43,9 @@ public class ModifySnapshotAttributeRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The retention period of the snapshot in days. When you specify this parameter, the retention period is calculated from the <strong>creation time</strong> of the snapshot. The creation time is represented in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format and displayed in UTC. Valid values: 1 to 65536.</p>
+     * <p>The snapshot retention period in days. When this value is set, the snapshot retention period is calculated from the <strong>creation time</strong> of the snapshot (expressed in the ISO 8601 standard, using UTC+0, in the yyyy-MM-ddTHH:mm:ssZ format). Valid values: 1 to 65536.</p>
      * <blockquote>
-     * <p>The retention period of a snapshot can only be extended. You cannot shorten the existing retention period of a snapshot.</p>
+     * <p>The snapshot retention period can only be extended. You cannot shorten the existing retention period of a snapshot.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

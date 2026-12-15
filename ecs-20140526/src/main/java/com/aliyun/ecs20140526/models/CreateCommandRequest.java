@@ -191,7 +191,7 @@ public class CreateCommandRequest extends TeaModel {
      * <p>Default value: </p>
      * <ul>
      * <li>Linux instances: the home directory of the root user, which is <code>/root</code>.  </li>
-     * <li>Windows instances: the directory where the Cloud Assistant Agent process is located, such as <code>C:\\Windows\\System32</code>.</li>
+     * <li>Windows instances: the directory where the Cloud Assistant Agent process is located, such as <code>C:\Windows\System32</code>.</li>
      * </ul>
      * <blockquote>
      * <p>If you set this parameter to a different directory, make sure that the directory exists on the instance.</p>

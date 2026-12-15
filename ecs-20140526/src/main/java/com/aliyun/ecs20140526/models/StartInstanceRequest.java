@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class StartInstanceRequest extends TeaModel {
     /**
-     * <p>Specifies whether to perform only a dry run, without performing the actual request. Valid values:</p>
+     * <p>Specifies whether to only perform a dry run for this request. Valid values:</p>
      * <ul>
-     * <li>true: performs only a dry run. The instance is not started. The system checks whether the request parameters are valid, whether the Resource Access Management (RAM) user has the required authorization, and whether the required parameters are specified. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned.</li>
-     * <li>false: sends a normal request. If the check succeeds, a 2XX HTTP status code is returned and the instance is started.</li>
+     * <li>true: performs a dry run without starting the instance. The system checks whether your AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether the required parameters are specified. If the request fails the check, the corresponding error is returned. If the request passes the check, the DryRunOperation error code is returned.</li>
+     * <li>false: sends a Normal request. If the request passes the check, an HTTP status code of 2xx is returned and the instance is started.</li>
      * </ul>
      * <p>Default value: false.</p>
      * 
@@ -19,14 +19,14 @@ public class StartInstanceRequest extends TeaModel {
     public Boolean dryRun;
 
     /**
-     * <p>Specifies whether to recover the instance to its initial health state when a local disk fails. This parameter is applicable to instances that use local disks, such as instances in the d1, i1, or i2 instance families. Valid values:</p>
+     * <p>Specifies whether to recover the instance to its initial healthy state when you start the instance if a local disk fails. This parameter is applicable to instances with local disks, such as instance types in the d1, i1, or i2 instance family. Valid values:</p>
      * <ul>
-     * <li><p>true: Recovers the instance to its initial health state.</p>
+     * <li><p>true: recovers the instance to its initial healthy state.</p>
      * <blockquote>
-     * <p>Warning: All data stored on the local disks of the instance is lost.</p>
+     * <p>Warning: Data on the original local disks of the instance will be lost.</p>
      * </blockquote>
      * </li>
-     * <li><p>false: Does not perform any action and maintains the current state.</p>
+     * <li><p>false: does not perform any operations and maintains the current state.</p>
      * </li>
      * </ul>
      * <p>Default value: false.</p>
@@ -38,7 +38,7 @@ public class StartInstanceRequest extends TeaModel {
     public Boolean initLocalDisk;
 
     /**
-     * <p>The ID of the instance that you want to start.</p>
+     * <p>The instance ID of the instance to start.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

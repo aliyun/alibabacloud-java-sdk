@@ -8,13 +8,13 @@ public class DescribeImagePipelinesRequest extends TeaModel {
      * <p>The ID of the image template. Valid values of N: 1 to 20.</p>
      * 
      * <strong>example:</strong>
-     * <p>ip-2ze5tsl5bp6nf2b3****</p>
+     * <p>[&quot;ip-2ze5tsl5bp6nf2b3****&quot;]</p>
      */
     @NameInMap("ImagePipelineId")
     public java.util.List<String> imagePipelineId;
 
     /**
-     * <p>The maximum number of entries to return per page in a paging query. Valid values: 1 to 500.</p>
+     * <p>The number of entries per page for paging. Valid values: 1 to 500.</p>
      * <p>Default value: 50.</p>
      * 
      * <strong>example:</strong>
@@ -33,7 +33,7 @@ public class DescribeImagePipelinesRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The query token. The value is the <code>NextToken</code> parameter value returned by the previous call to this operation. You do not need to specify this parameter for the first call.</p>
+     * <p>The query token. Set the value to the <code>NextToken</code> value returned by the previous call to this operation. You do not need to specify this parameter when you call this operation for the first time.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAdDWBF2****</p>
@@ -48,7 +48,7 @@ public class DescribeImagePipelinesRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</p>
+     * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the latest Alibaba Cloud region list.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

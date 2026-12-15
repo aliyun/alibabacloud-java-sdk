@@ -26,9 +26,9 @@ public class ModifyDiskSpecResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The ID of the disk specification change task.</p>
+     * <p>The task ID of the disk specification change.</p>
      * <blockquote>
-     * <p>This parameter is not returned if you only modify the performance level (PL) of an ESSD.</p>
+     * <p>This parameter is not returned if you only modify the performance level (PL) of an enterprise SSD disk (not a standard SSD).</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

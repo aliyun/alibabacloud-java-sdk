@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AssignIpv6AddressesRequest extends TeaModel {
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The <strong>ClientToken</strong> parameter can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. <strong>ClientToken</strong> supports only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">Ensure idempotence</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>123e4567-e89b-12d3-a456-426655440000</p>
@@ -14,22 +14,22 @@ public class AssignIpv6AddressesRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The IPv6 addresses to be allocated to the Elastic network interface controller (NIC). You can specify a maximum of 10 IPv6 addresses. Valid values of N: 1 to 10.</p>
-     * <p>Example: Ipv6Address.1=2001:db8:1234:1a00::\<em>\</em>\<em>\</em></p>
+     * <p>The IPv6 addresses to allocate to the Elastic Network Interface (ENI) (network interface controller (NIC)). You can specify up to 10 IPv6 addresses. Valid values of N: 1 to 10.</p>
+     * <p>Example: Ipv6Address.1=2001:db8:1234:1a00::****</p>
      * <blockquote>
-     * <p>When you invoke this operation, you must configure the Settings for either the Ipv6Addresses.N parameter or the Ipv6AddressCount parameter, but you cannot configure both.</p>
+     * <p>When you invoke this operation, you must specify either the <code>Ipv6Addresses.N</code> parameter or the <code>Ipv6AddressCount</code> parameter, but you cannot specify both parameters at the same time.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>2001:db8:1234:1a00::****</p>
+     * <p>[&quot;2001:db8:1234:1a00::****&quot;]</p>
      */
     @NameInMap("Ipv6Address")
     public java.util.List<String> ipv6Address;
 
     /**
-     * <p>The number of randomly generated IPv6 addresses to be allocated to the Elastic network interface controller (NIC). Valid values: 1 to 10.</p>
+     * <p>The number of randomly generated IPv6 addresses to allocate to the Elastic Network Interface (ENI) (network interface controller (NIC)). Valid values: 1 to 10.</p>
      * <blockquote>
-     * <p>When you invoke this operation, you must configure the Settings for either the Ipv6Addresses.N parameter or the Ipv6AddressCount parameter, but you cannot configure both.</p>
+     * <p>When you invoke this operation, you must specify either the <code>Ipv6Addresses.N</code> parameter or the <code>Ipv6AddressCount</code> parameter, but you cannot specify both parameters at the same time.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -39,18 +39,18 @@ public class AssignIpv6AddressesRequest extends TeaModel {
     public Integer ipv6AddressCount;
 
     /**
-     * <p>The IPv6 prefixes to be allocated to the Elastic network interface controller (NIC). Valid values of N: 1 to 10.</p>
+     * <p>The IPv6 prefixes to allocate to the Elastic Network Interface (ENI) (network interface controller (NIC)). Valid values of N: 1 to 10.</p>
      * <blockquote>
-     * <p>If you want to allocate IPv6 prefixes to the Elastic network interface controller (NIC), you must configure the Settings for either the Ipv6Prefix.N parameter or the Ipv6PrefixCount parameter, but you cannot configure both.</p>
+     * <p>If you want to specify IPv6 prefixes for the Elastic Network Interface (ENI) (network interface controller (NIC)), you must specify either Ipv6Prefix.N or Ipv6PrefixCount, but you cannot specify both parameters at the same time.</p>
      * </blockquote>
      */
     @NameInMap("Ipv6Prefix")
     public java.util.List<String> ipv6Prefix;
 
     /**
-     * <p>The number of IPv6 prefixes to be allocated to the Elastic network interface controller (NIC). Valid values: 1 to 10.</p>
+     * <p>The number of IPv6 prefixes to allocate to the Elastic Network Interface (ENI) (network interface controller (NIC)). Valid values: 1 to 10.</p>
      * <blockquote>
-     * <p>If you want to allocate IPv6 prefixes to the Elastic network interface controller (NIC), you must configure the Settings for either the Ipv6Prefix.N parameter or the Ipv6PrefixCount parameter, but you cannot configure both.</p>
+     * <p>If you want to specify IPv6 prefixes for the Elastic Network Interface (ENI) (network interface controller (NIC)), you must specify either Ipv6Prefix.N or Ipv6PrefixCount, but you cannot specify both parameters at the same time.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -60,7 +60,7 @@ public class AssignIpv6AddressesRequest extends TeaModel {
     public Integer ipv6PrefixCount;
 
     /**
-     * <p>The ID of the Elastic network interface controller (NIC).</p>
+     * <p>The ID of the Elastic Network Interface (ENI) (network interface controller (NIC)).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -76,7 +76,7 @@ public class AssignIpv6AddressesRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The region ID of the Elastic network interface controller (NIC). You can invoke the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</p>
+     * <p>The ID of the region where the Elastic Network Interface (ENI) (network interface controller (NIC)) resides. You can invoke the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

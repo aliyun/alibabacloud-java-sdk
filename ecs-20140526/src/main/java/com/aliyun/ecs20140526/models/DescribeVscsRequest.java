@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeVscsRequest extends TeaModel {
     /**
-     * <p>The instance ID to which the cloud disk or local disk is attached.</p>
+     * <p>The instance ID to which the disk or local disk is attached.</p>
      * 
      * <strong>example:</strong>
      * <p>i-bp67acfmxazb4ph****</p>
@@ -14,7 +14,7 @@ public class DescribeVscsRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The maximum number of entries to return. Valid values: 10 to 500. Default value: 10. If you do not specify this parameter or specify a value less than 10, the default value is 10. If you specify a value greater than 500, the default value is 500.</p>
+     * <p>The maximum number of entries to return. Valid values: 10 to 500. Default value: 10. If you do not specify this parameter or specify a value less than 10, the default value 10 is used. If you specify a value greater than 500, the default value 500 is used.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -23,7 +23,7 @@ public class DescribeVscsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The query token returned by this request.</p>
+     * <p>The query token returned for the current request.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAdDWBF2</p>
@@ -38,7 +38,7 @@ public class DescribeVscsRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</p>
+     * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent Alibaba Cloud region list.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -48,7 +48,7 @@ public class DescribeVscsRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the resource group to which the instance belongs. If you use this parameter to filter resources, the resource count cannot exceed 1,000. Note: You cannot filter resources by the default resource group.</p>
+     * <p>The ID of the resource group to which the instance belongs. If you use this parameter to filter resources, the resource count cannot exceed 1,000. Note: Filtering by the default resource group is not supported.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-bp67acfmxazb4p****</p>
@@ -65,14 +65,14 @@ public class DescribeVscsRequest extends TeaModel {
     /**
      * <p>The status of the VSCs to query. If you do not specify this parameter, VSCs in all states are returned. Valid values:</p>
      * <ul>
-     * <li>In_use: In use.</li>
-     * <li>Attaching: Being attached.</li>
-     * <li>Detaching: Being detached.</li>
-     * <li>AttachFailed: Attachment failed.</li>
-     * <li>DetachFailed: Detachment failed.</li>
-     * <li>All: All states.
-     * Default value: All.</li>
+     * <li>In_use: The VSC is in use.</li>
+     * <li>Attaching: The VSC is being attached.</li>
+     * <li>Detaching: The VSC is being detached.</li>
+     * <li>AttachFailed: The VSC failed to be attached.</li>
+     * <li>DetachFailed: The VSC failed to be detached.</li>
+     * <li>All: All states.</li>
      * </ul>
+     * <p>Default value: All.</p>
      * 
      * <strong>example:</strong>
      * <p>Successful</p>
@@ -81,13 +81,14 @@ public class DescribeVscsRequest extends TeaModel {
     public String status;
 
     /**
-     * <p>The tags.</p>
+     * <p>The list of tags.</p>
      */
     @NameInMap("Tag")
     public java.util.List<DescribeVscsRequestTag> tag;
 
     /**
-     * <p>The IDs of the VSCs to query. Specify up to 100 VSC IDs.</p>
+     * <p>The IDs of the VSCs to query.</p>
+     * <p>You can specify up to 100 VSC IDs.</p>
      */
     @NameInMap("VscIds")
     public java.util.List<String> vscIds;
@@ -195,7 +196,9 @@ public class DescribeVscsRequest extends TeaModel {
 
     public static class DescribeVscsRequestTag extends TeaModel {
         /**
-         * <p>The tag key of the command. Valid values of N: 1 to 20. If you specify this parameter, it cannot be an empty string. If you use a single tag to filter resources, the resource count cannot exceed 1,000. If you use multiple tags to filter resources, the resource count of resources that have all the specified tags attached cannot exceed 1,000. If the resource count exceeds 1,000, you must call the <a href="https://help.aliyun.com/document_detail/110425.html">ListTagResources</a> operation to query the resources. The tag key can be up to 64 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</p>
+         * <p>The tag key of the command. Valid values of N: 1 to 20. The tag key cannot be an empty string.</p>
+         * <p>If you use a single tag to filter resources, the resource count under the tag cannot exceed 1,000. If you use multiple tags to filter resources, the resource count of resources to which you attach multiple tags cannot exceed 1,000. If the resource count exceeds 1,000, you must call the <a href="https://help.aliyun.com/document_detail/110425.html">ListTagResources</a> operation to query the resources.</p>
+         * <p>The tag key can be up to 64 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>Environment</p>
@@ -204,7 +207,7 @@ public class DescribeVscsRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value. Valid values of N: 1 to 20. If you specify this parameter, it can be an empty string. The tag value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</p>
+         * <p>The tag value. Valid values of N: 1 to 20. The tag value can be an empty string. The tag value can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>TestValue</p>

@@ -8,7 +8,7 @@ public class CreateCapacityReservationRequest extends TeaModel {
     public CreateCapacityReservationRequestPrivatePoolOptions privatePoolOptions;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, and you must make sure that the value is unique among different requests. The client token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must ensure that it is unique among different requests. The token can only contain ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">Ensure idempotence</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>0c593ea1-3bea-11e9-b96b-88e9fe637760</p>
@@ -17,7 +17,7 @@ public class CreateCapacityReservationRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The description of the capacity reservation. The description must be 2 to 256 characters in length, and can contain letters and Chinese characters. It cannot start with http:// or https://.</p>
+     * <p>The description of the capacity reservation. The description must be 2 to 256 characters in length and cannot start with <code>http://</code> or <code>https://</code>.</p>
      * <p>Default value: empty.</p>
      * 
      * <strong>example:</strong>
@@ -27,7 +27,7 @@ public class CreateCapacityReservationRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The expiration time of the capacity reservation. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be displayed in UTC+0. For more information, see <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a>.</p>
+     * <p>The expiration time of the capacity reservation. Specify the time in the ISO 8601 standard in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format. The time must be in UTC. For more information, see <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>2021-10-30T06:32:00Z</p>
@@ -38,8 +38,8 @@ public class CreateCapacityReservationRequest extends TeaModel {
     /**
      * <p>The expiration pattern of the capacity reservation. Valid values:</p>
      * <ul>
-     * <li>Limited: releases the reservation at a specified time. You must also specify the EndTime parameter.</li>
-     * <li>Unlimited: manual release. The expiration time is not limited.</li>
+     * <li>Limited: releases the reservation at a specified time. You must also specify the <code>EndTime</code> parameter.</li>
+     * <li>Unlimited: manual release. No time limit is imposed.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -49,7 +49,7 @@ public class CreateCapacityReservationRequest extends TeaModel {
     public String endTimeType;
 
     /**
-     * <p>The total number of instances to be reserved for the instance type.</p>
+     * <p>The total number of instances to be reserved for a single instance type.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -59,7 +59,7 @@ public class CreateCapacityReservationRequest extends TeaModel {
     public Integer instanceAmount;
 
     /**
-     * <p>The billing method for the instance. Currently, only PostPaid (pay-as-you-go) is supported. Default value: PostPaid.</p>
+     * <p>The billing method of the instance. Only PostPaid (pay-as-you-go) is supported. Default value: PostPaid.</p>
      * 
      * <strong>example:</strong>
      * <p>PostPaid</p>
@@ -68,7 +68,7 @@ public class CreateCapacityReservationRequest extends TeaModel {
     public String instanceChargeType;
 
     /**
-     * <p>The instance type. Currently, you can configure the settings for a capacity reservation for only one instance type. You can invoke <a href="https://help.aliyun.com/document_detail/25620.html">DescribeInstanceTypes</a> to query the instance types of servers provided by Elastic Compute Service (ECS).</p>
+     * <p>The instance type. Currently, you can configure a capacity reservation for only one instance type. You can invoke the <a href="https://help.aliyun.com/document_detail/25620.html">DescribeInstanceTypes</a> operation to query the instance types provided by Elastic Compute Service.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -84,7 +84,7 @@ public class CreateCapacityReservationRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The operating system type of the image used by the instance. This parameter corresponds to the Platform parameter of a regional reserved instance. If the operating system type of the capacity reservation matches that of the regional reserved instance, you can use the regional reserved instance to offset the bills for the unused capacity of the capacity reservation. Valid values:</p>
+     * <p>The operating system type of the image used by the instance. This parameter corresponds to the <code>Platform</code> parameter of a regional reserved instance. If the operating system type of the capacity reservation matches that of the regional reserved instance, you can use the regional reserved instance to offset the bills for the unused capacity of the capacity reservation. Valid values:</p>
      * <ul>
      * <li>Windows: Windows Server operating systems.</li>
      * <li>Linux: Linux and Unix-like operating systems.</li>
@@ -101,7 +101,7 @@ public class CreateCapacityReservationRequest extends TeaModel {
     public String platform;
 
     /**
-     * <p>The region ID of the capacity reservation. You can call <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> to query the most recent region list.</p>
+     * <p>The region ID of the capacity reservation. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -126,9 +126,9 @@ public class CreateCapacityReservationRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The effective mode of the capacity reservation. Currently, calling this API operation only supports setting the reservation to take effect immediately. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be displayed in UTC.</p>
+     * <p>The activation mode of the capacity reservation. Currently, calling this API operation only supports setting this parameter to take effect immediately. Specify the time in the ISO 8601 standard in the <code>yyyy-MM-ddTHH:mm:ssZ</code> format. The time must be in UTC.</p>
      * <blockquote>
-     * <p>If this parameter is not specified, the capacity reservation takes effect immediately.</p>
+     * <p>If you do not specify this parameter, the capacity reservation takes effect immediately.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -148,7 +148,7 @@ public class CreateCapacityReservationRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>cn-hangzhou-h</p>
+     * <p>[&quot;cn-hangzhou-h&quot;]</p>
      */
     @NameInMap("ZoneId")
     public java.util.List<String> zoneId;
@@ -306,8 +306,8 @@ public class CreateCapacityReservationRequest extends TeaModel {
         /**
          * <p>The type of the private pool generated after the capacity reservation takes effect. Valid values:</p>
          * <ul>
-         * <li>Open: open mode. When an instance is started, the system automatically matches the capacity of an open private pool. If no eligible private pool capacity is available, the instance is started by using public pool resources.</li>
-         * <li>Target: targeted mode. The instance is started by using the capacity of the specified private pool. If the capacity of the private pool is unavailable, the instance fails to be started.</li>
+         * <li>Open: open mode. When you start an instance, the system automatically matches the capacity of an open private pool. If no eligible private pool capacity is available, the instance uses public pool resources.</li>
+         * <li>Target: targeted mode. The instance uses the capacity of a specified private pool. If the specified private pool capacity is unavailable, the instance fails to start.</li>
          * </ul>
          * <p>Default value: Open.</p>
          * 
@@ -318,7 +318,7 @@ public class CreateCapacityReservationRequest extends TeaModel {
         public String matchCriteria;
 
         /**
-         * <p>The name of the capacity reservation. The name must be 2 to 128 characters in length, and can contain letters and Chinese characters. It must start with a letter or a Chinese character, and cannot start with http:// or https://. It can contain digits, colons (:), underscores (_), and hyphens (-).</p>
+         * <p>The name of the capacity reservation. The name must be 2 to 128 characters in length and start with a letter or a Chinese character. It cannot start with <code>http://</code> or <code>https://</code>. It can contain digits, colons (:), underscores (_), and hyphens (-).</p>
          * 
          * <strong>example:</strong>
          * <p>crpTestName</p>
@@ -351,7 +351,7 @@ public class CreateCapacityReservationRequest extends TeaModel {
 
     public static class CreateCapacityReservationRequestTag extends TeaModel {
         /**
-         * <p>The tag key of the capacity reservation. Valid values of N: 1 to 20. If this parameter is specified, it cannot be an empty string. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, or contain http:// or https://.</p>
+         * <p>The tag key of the capacity reservation. Valid values of N: 1 to 20. If this parameter is specified, it cannot be an empty string. The tag key can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>TestKey</p>
@@ -360,7 +360,7 @@ public class CreateCapacityReservationRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value of the capacity reservation. Valid values of N: 1 to 20. If this parameter is specified, it can be an empty string. The tag value can be up to 128 characters in length. It cannot start with acs:, or contain http:// or https://.</p>
+         * <p>The tag value of the capacity reservation. Valid values of N: 1 to 20. If this parameter is specified, it can be an empty string. The tag value can be up to 128 characters in length. It cannot start with <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>TestValue</p>

@@ -16,7 +16,7 @@ public class CreateNetworkInterfaceRequest extends TeaModel {
     public String businessType;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The <strong>ClientToken</strong> parameter can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">Ensure idempotence</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>123e4567-e89b-12d3-a456-426655440000</p>
@@ -34,9 +34,9 @@ public class CreateNetworkInterfaceRequest extends TeaModel {
     /**
      * <p>Specifies whether to retain the ENI when the instance is released. Valid values:</p>
      * <ul>
-     * <li><p>true: does not retain the ENI.</p>
+     * <li><p>true: The ENI is not retained.</p>
      * </li>
-     * <li><p>false: retains the ENI.</p>
+     * <li><p>false: The ENI is retained.</p>
      * </li>
      * </ul>
      * 
@@ -87,7 +87,7 @@ public class CreateNetworkInterfaceRequest extends TeaModel {
     /**
      * <p>One or more IPv4 prefixes that are allocated to the Elastic Network Interface (ENI). Valid values of N: 1 to 10.</p>
      * <blockquote>
-     * <p>If you want to configure IPv4 prefixes for the Elastic Network Interface (ENI), you must specify either the Ipv4Prefix.N parameter or the Ipv4PrefixCount parameter, but you cannot specify both parameters.</p>
+     * <p>If you want to allocate IPv4 prefixes to the Elastic Network Interface (ENI), you must specify the Settings for the Ipv4Prefix.N parameter or the Ipv4PrefixCount parameter, but you cannot specify both parameters.</p>
      * </blockquote>
      */
     @NameInMap("Ipv4Prefix")
@@ -96,7 +96,7 @@ public class CreateNetworkInterfaceRequest extends TeaModel {
     /**
      * <p>The number of IPv4 prefixes that are allocated to the Elastic Network Interface (ENI). Valid values: 1 to 10.</p>
      * <blockquote>
-     * <p>If you want to configure IPv4 prefixes for the Elastic Network Interface (ENI), you must specify either the Ipv4Prefix.N parameter or the Ipv4PrefixCount parameter, but you cannot specify both parameters.</p>
+     * <p>If you want to allocate IPv4 prefixes to the Elastic Network Interface (ENI), you must specify the Settings for the Ipv4Prefix.N parameter or the Ipv4PrefixCount parameter, but you cannot specify both parameters.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -106,14 +106,14 @@ public class CreateNetworkInterfaceRequest extends TeaModel {
     public Integer ipv4PrefixCount;
 
     /**
-     * <p>One or more IPv6 addresses that are allocated to the Elastic Network Interface (ENI). You can specify up to 10 IPv6 addresses. Valid values of N: 1 to 10.</p>
-     * <p>Example: Ipv6Address.1=2001:db8:1234:1a00::\<em>\</em>\<em>\</em></p>
+     * <p>One or more IPv6 addresses that are allocated to the Elastic Network Interface (ENI). You can specify the Settings for up to 10 IPv6 addresses. Valid values of N: 1 to 10.</p>
+     * <p>Example: Ipv6Address.1=2001:db8:1234:1a00::****</p>
      * <blockquote>
-     * <p>If you want to configure IPv6 addresses for the Elastic Network Interface (ENI), you must specify either the Ipv6Addresses.N parameter or the Ipv6AddressCount parameter, but you cannot specify both parameters.</p>
+     * <p>If you want to allocate IPv6 addresses to the Elastic Network Interface (ENI), you must specify the Settings for the <code>Ipv6Addresses.N</code> parameter or the <code>Ipv6AddressCount</code> parameter, but you cannot specify both parameters.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>2001:db8:1234:1a00::****</p>
+     * <p>[&quot;2001:db8:1234:1a00::****&quot;]</p>
      */
     @NameInMap("Ipv6Address")
     public java.util.List<String> ipv6Address;
@@ -121,7 +121,7 @@ public class CreateNetworkInterfaceRequest extends TeaModel {
     /**
      * <p>The number of IPv6 addresses that are randomly generated for the Elastic Network Interface (ENI). Valid values: 1 to 10.</p>
      * <blockquote>
-     * <p>If you want to configure IPv6 addresses for the Elastic Network Interface (ENI), you must specify either the Ipv6Addresses.N parameter or the Ipv6AddressCount parameter, but you cannot specify both parameters.</p>
+     * <p>If you want to allocate IPv6 addresses to the Elastic Network Interface (ENI), you must specify the Settings for the <code>Ipv6Addresses.N</code> parameter or the <code>Ipv6AddressCount</code> parameter, but you cannot specify both parameters.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -133,7 +133,7 @@ public class CreateNetworkInterfaceRequest extends TeaModel {
     /**
      * <p>One or more IPv6 prefixes that are allocated to the Elastic Network Interface (ENI). Valid values of N: 1 to 10.</p>
      * <blockquote>
-     * <p>If you want to configure IPv6 prefixes for the Elastic Network Interface (ENI), you must specify either the Ipv6Prefix.N parameter or the Ipv6PrefixCount parameter, but you cannot specify both parameters.</p>
+     * <p>If you want to allocate IPv6 prefixes to the Elastic Network Interface (ENI), you must specify the Settings for the Ipv6Prefix.N parameter or the Ipv6PrefixCount parameter, but you cannot specify both parameters.</p>
      * </blockquote>
      */
     @NameInMap("Ipv6Prefix")
@@ -142,7 +142,7 @@ public class CreateNetworkInterfaceRequest extends TeaModel {
     /**
      * <p>The number of IPv6 prefixes that are allocated to the Elastic Network Interface (ENI). Valid values: 1 to 10.</p>
      * <blockquote>
-     * <p>If you want to configure IPv6 prefixes for the Elastic Network Interface (ENI), you must specify either the Ipv6Prefix.N parameter or the Ipv6PrefixCount parameter, but you cannot specify both parameters.</p>
+     * <p>If you want to allocate IPv6 prefixes to the Elastic Network Interface (ENI), you must specify the Settings for the Ipv6Prefix.N parameter or the Ipv6PrefixCount parameter, but you cannot specify both parameters.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -152,7 +152,7 @@ public class CreateNetworkInterfaceRequest extends TeaModel {
     public Integer ipv6PrefixCount;
 
     /**
-     * <p>The name of the Elastic Network Interface (ENI). The name must be 2 to 128 characters in length and can contain Unicode letters (including English and Chinese characters), ASCII digits (0-9), colons (:), underscores (_), periods (.), and hyphens (-).</p>
+     * <p>The name of the Elastic Network Interface (ENI). The name must be 2 to 128 characters in length and can contain letters in the Unicode letter category, such as English and Chinese characters, and ASCII digits (0 to 9). It can also contain colons (:), underscores (_), periods (.), and hyphens (-).</p>
      * <p>Default value: empty.</p>
      * 
      * <strong>example:</strong>
@@ -168,13 +168,13 @@ public class CreateNetworkInterfaceRequest extends TeaModel {
     public CreateNetworkInterfaceRequestNetworkInterfaceTrafficConfig networkInterfaceTrafficConfig;
 
     /**
-     * <p>The communication mode of the Elastic Network Interface (ENI). Valid values:</p>
+     * <p>The communication pattern of the Elastic Network Interface (ENI). Valid values:</p>
      * <ul>
-     * <li>Standard: uses the TCP communication mode.</li>
-     * <li>HighPerformance: enables the Elastic RDMA Interface (ERI) and uses the RDMA communication mode.</li>
+     * <li>Standard: TCP communication pattern.</li>
+     * <li>HighPerformance: Remote Direct Memory Access (RDMA) communication pattern with the Elastic RDMA Interface (ERI) enabled.</li>
      * </ul>
      * <blockquote>
-     * <p>An Elastic Network Interface (ENI) that uses the RDMA communication mode can be attached only to an instance of an instance type that supports ERI. The number of Elastic Network Interfaces (ENIs) that use the RDMA mode cannot exceed the limit of the instance family. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance families</a> and <a href="https://help.aliyun.com/document_detail/336853.html">Configure eRDMA on enterprise-level instances</a>&lt;props=&quot;china&quot;&gt; and <a href="https://help.aliyun.com/document_detail/2248432.html">Configure eRDMA on GPU-accelerated instances</a>.</p>
+     * <p>An Elastic Network Interface (ENI) that uses the RDMA communication pattern can only be attached to an instance whose instance type supports ERI. The number of Elastic Network Interface (ENI)s that use the RDMA pattern cannot exceed the limit of the instance family. For more information, see <a href="https://help.aliyun.com/document_detail/25378.html">Instance families</a> and <a href="https://help.aliyun.com/document_detail/336853.html">Configure eRDMA on enterprise-level instances</a>&lt;props=&quot;china&quot;&gt; and <a href="https://help.aliyun.com/document_detail/2248432.html">Configure eRDMA on GPU-accelerated instances</a>.</p>
      * </blockquote>
      * <p>Default value: Standard.</p>
      * 
@@ -192,7 +192,7 @@ public class CreateNetworkInterfaceRequest extends TeaModel {
 
     /**
      * <p>The primary private IP address of the Elastic Network Interface (ENI).</p>
-     * <p>The specified IP address must be an idle IP address in the CIDR block of the vSwitch. If you do not specify this parameter, by default, an idle IP address in the vSwitch is randomly allocated.</p>
+     * <p>The specified IP address must be an idle IP address in the CIDR block of the vSwitch. If you do not specify this parameter, an idle IP address in the vSwitch is randomly allocated by default.</p>
      * 
      * <strong>example:</strong>
      * <p><code>172.17.**.**</code></p>
@@ -203,19 +203,19 @@ public class CreateNetworkInterfaceRequest extends TeaModel {
     /**
      * <p>One or more secondary private IP addresses that are selected from the idle IP addresses in the CIDR block of the vSwitch to which the Elastic Network Interface (ENI) belongs. Valid values of N: 0 to 10.</p>
      * <blockquote>
-     * <p>When you allocate secondary private IP addresses, you cannot specify both the PrivateIpAddress.N parameter and the SecondaryPrivateIpAddressCount parameter.</p>
+     * <p>When you allocate secondary private IP addresses, you cannot specify both the <code>PrivateIpAddress.N</code> parameter and the <code>SecondaryPrivateIpAddressCount</code> parameter.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p><code>172.17.**.**</code></p>
+     * <p>[&quot;<code>172.17.**.**</code>&quot;]</p>
      */
     @NameInMap("PrivateIpAddress")
     public java.util.List<String> privateIpAddress;
 
     /**
      * <p>The number of queues for the Elastic Network Interface (ENI). Valid values: 1 to 2048.</p>
-     * <p>When you attach the Elastic Network Interface (ENI), this value must be less than the maximum number of queues per network interface controller (NIC) supported by the instance type. You can invoke the <a href="https://help.aliyun.com/document_detail/25620.html">DescribeInstanceTypes</a> operation to query the MaximumQueueNumberPerEni field for the maximum number of queues per network interface controller (NIC) supported by the instance type.</p>
-     * <p>Default value: empty. When you attach the Elastic Network Interface (ENI), the default number of queues for the Elastic Network Interface (ENI) supported by the instance type is used. You can invoke the <a href="https://help.aliyun.com/document_detail/25620.html">DescribeInstanceTypes</a> operation to query the SecondaryEniQueueNumber field for the default number of queues for the Elastic Network Interface (ENI) supported by the instance type.</p>
+     * <p>When you attach the Elastic Network Interface (ENI), this value must be less than the maximum number of queues per network interface controller (NIC) supported by the instance type. You can call the <a href="https://help.aliyun.com/document_detail/25620.html">DescribeInstanceTypes</a> operation to query the <code>MaximumQueueNumberPerEni</code> field for the maximum number of queues per network interface controller (NIC) supported by the instance type.</p>
+     * <p>Default value: empty. When you attach the Elastic Network Interface (ENI), the default number of queues for the Elastic Network Interface (ENI) of the instance type is used. You can call the <a href="https://help.aliyun.com/document_detail/25620.html">DescribeInstanceTypes</a> operation to query the <code>SecondaryEniQueueNumber</code> field for the default number of queues for the Elastic Network Interface (ENI) of the instance type.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -225,7 +225,7 @@ public class CreateNetworkInterfaceRequest extends TeaModel {
 
     /**
      * <p>The number of queues for the RDMA ENI.</p>
-     * <p>If you want to attach multiple RDMA ENIs to an instance, we recommend that you manually specify the QueuePairNumber for each ENI based on the upper limit of QueuePairNumber for RDMA ENIs supported by the instance type and the number of ENIs that you plan to use. Make sure that the total number of QueuePairNumber for all ENIs does not exceed the maximum value allowed by the instance type. You can call the <a href="https://help.aliyun.com/document_detail/2679699.html">DescribeInstanceTypes</a> operation to view the upper limit of the instance type.</p>
+     * <p>If you want to attach multiple RDMA ENIs to an instance, we recommend that you manually specify the QueuePairNumber for each ENI based on the upper limit of QueuePairNumber for RDMA ENIs supported by the instance type and the number of ENIs you plan to use. Make sure that the total number of QueuePairNumber for all ENIs does not exceed the maximum value allowed by the instance type. Call the <a href="https://help.aliyun.com/document_detail/2679699.html">DescribeInstanceTypes</a> operation to view the upper limit for the instance type.</p>
      * <blockquote>
      * <p>Notice: If you do not specify QueuePairNumber for an RDMA ENI, the upper limit of QueuePairNumber for all RDMA ENIs supported by the instance type is used by default. Therefore, after you attach an RDMA ENI for which QueuePairNumber is not specified, you cannot attach more RDMA ENIs. This limit does not apply to standard ENIs.</notice></p>
      * </blockquote>
@@ -237,7 +237,7 @@ public class CreateNetworkInterfaceRequest extends TeaModel {
     public Integer queuePairNumber;
 
     /**
-     * <p>The ID of the region where you want to create the Elastic Network Interface (ENI). You can invoke the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</p>
+     * <p>The ID of the region where you want to create the Elastic Network Interface (ENI). You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -247,7 +247,7 @@ public class CreateNetworkInterfaceRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the resource group. You can call the <a href="https://help.aliyun.com/document_detail/158855.html">ListResourceGroups</a> operation to query resource group information.</p>
+     * <p>The resource group ID. You can call the <a href="https://help.aliyun.com/document_detail/158855.html">ListResourceGroups</a> operation to query resource group information.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-bp67acfmxazb4ph****</p>
@@ -290,9 +290,9 @@ public class CreateNetworkInterfaceRequest extends TeaModel {
     public Integer secondaryPrivateIpAddressCount;
 
     /**
-     * <p>The ID of the security group to which you want to add the Elastic Network Interface (ENI). The security group and the Elastic Network Interface (ENI) must belong to the same VPC.</p>
+     * <p>The ID of the security group to which you want to add the Elastic Network Interface (ENI). The security group and the Elastic Network Interface (ENI) must belong to the same virtual private cloud (VPC).</p>
      * <blockquote>
-     * <p>When you invoke this operation, you must specify either SecurityGroupId or SecurityGroupIds.N, but you cannot specify both.</p>
+     * <p>When you call this operation, you must specify the Settings for <code>SecurityGroupId</code> or <code>SecurityGroupIds.N</code>, but you cannot specify both.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -302,13 +302,13 @@ public class CreateNetworkInterfaceRequest extends TeaModel {
     public String securityGroupId;
 
     /**
-     * <p>The IDs of one or more security groups to which you want to add the Elastic Network Interface (ENI). The security groups and the Elastic Network Interface (ENI) must belong to the same VPC. The valid values of N depend on the quota of security groups to which an Elastic Network Interface (ENI) can be added. For more information, see <a href="https://help.aliyun.com/document_detail/25412.html">Limits</a>.</p>
+     * <p>The IDs of one or more security groups to which you want to add the Elastic Network Interface (ENI). The security groups and the Elastic Network Interface (ENI) must belong to the same VPC. The valid values of N depend on the quota of security groups to which the Elastic Network Interface (ENI) can be added. For more information, see <a href="https://help.aliyun.com/document_detail/25412.html">Limits</a>.</p>
      * <blockquote>
-     * <p>When you invoke this operation, you must specify either SecurityGroupId or SecurityGroupIds.N, but you cannot specify both.</p>
+     * <p>When you call this operation, you must specify the Settings for <code>SecurityGroupId</code> or <code>SecurityGroupIds.N</code>, but you cannot specify both.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <p>sg-bp1fg655nh68xyz9i****</p>
+     * <p>[&quot;sg-bp1fg655nh68xyz9i****&quot;]</p>
      */
     @NameInMap("SecurityGroupIds")
     public java.util.List<String> securityGroupIds;
@@ -316,9 +316,9 @@ public class CreateNetworkInterfaceRequest extends TeaModel {
     /**
      * <p>Specifies whether to enable the source/destination checking feature. We recommend that you enable this feature to improve network security. Valid values:</p>
      * <ul>
-     * <li><p>true: enables the feature.</p>
+     * <li><p>true: Enables the feature.</p>
      * </li>
-     * <li><p>false: disables the feature.</p>
+     * <li><p>false: Disables the feature.</p>
      * </li>
      * </ul>
      * <p>Default value: false.</p>
@@ -358,7 +358,7 @@ public class CreateNetworkInterfaceRequest extends TeaModel {
     public Integer txQueueSize;
 
     /**
-     * <p>The ID of the vSwitch to which the Elastic Network Interface (ENI) belongs. The private IP address of the Elastic Network Interface (ENI) is selected from the idle IP addresses in the CIDR block of the vSwitch.</p>
+     * <p>The vSwitch ID of the Elastic Network Interface (ENI). The private IP address of the Elastic Network Interface (ENI) is allocated from the idle IP addresses in the CIDR block of the vSwitch.</p>
      * <blockquote>
      * <p>Notice: The Elastic Network Interface (ENI) and the instance to which you want to attach the Elastic Network Interface (ENI) must belong to the same zone, but they can belong to different vSwitches.</notice></p>
      * </blockquote>
@@ -689,7 +689,7 @@ public class CreateNetworkInterfaceRequest extends TeaModel {
         public Integer tcpClosedAndTimeWaitTimeout;
 
         /**
-         * <p>The timeout period for established TCP connections. Unit: seconds. Valid values: 30, 60, 80, 100, 200, 300, 500, 700, and 910.</p>
+         * <p>The timeout period for TCP connections in the ESTABLISHED state. Unit: seconds. Valid values: 30, 60, 80, 100, 200, 300, 500, 700, and 910.</p>
          * <p>Default value: 910.</p>
          * 
          * <strong>example:</strong>
@@ -840,7 +840,7 @@ public class CreateNetworkInterfaceRequest extends TeaModel {
 
     public static class CreateNetworkInterfaceRequestNetworkInterfaceTrafficConfig extends TeaModel {
         /**
-         * <p>The communication mode of the Elastic Network Interface (ENI).</p>
+         * <p>The communication pattern of the Elastic Network Interface (ENI).</p>
          * 
          * <strong>example:</strong>
          * <p>HighPerformance</p>
@@ -870,15 +870,15 @@ public class CreateNetworkInterfaceRequest extends TeaModel {
          * <p>The inbound queue depth of the Elastic Network Interface (ENI).</p>
          * <p>&lt;props=&quot;china&quot;&gt;</p>
          * <blockquote>
-         * <p>This parameter is in invitational preview and is not available. If you want to use this parameter, <a href="https://selfservice.console.aliyun.com/ticket/createIndex">submit a ticket</a> to apply for whitelist access.</p>
+         * <p>This parameter is in invitational preview and is not available. If you want to use this parameter, <a href="https://selfservice.console.aliyun.com/ticket/createIndex">submit a ticket</a> to apply for the whitelist.</p>
          * </blockquote>
          * <p>&lt;props=&quot;intl&quot;&gt;</p>
          * <blockquote>
-         * <p>This parameter is in invitational preview and is not available. If you want to use this parameter, <a href="https://smartservice.console.aliyun.com/service/create-ticket-intl">submit a ticket</a> to apply for whitelist access.</p>
+         * <p>This parameter is in invitational preview and is not available. If you want to use this parameter, <a href="https://smartservice.console.aliyun.com/service/create-ticket-intl">submit a ticket</a> to apply for the whitelist.</p>
          * </blockquote>
          * <p>When you use this parameter, take note of the following items:</p>
          * <ul>
-         * <li><p>This parameter applies only to ECS instance families of Generation 7 and later.</p>
+         * <li><p>This parameter applies only to seventh-generation and later ECS instance types.</p>
          * </li>
          * <li><p>This parameter applies only to Linux images.</p>
          * </li>
@@ -896,15 +896,15 @@ public class CreateNetworkInterfaceRequest extends TeaModel {
          * <p>The outbound queue depth of the Elastic Network Interface (ENI).</p>
          * <p>&lt;props=&quot;china&quot;&gt;</p>
          * <blockquote>
-         * <p>This parameter is in invitational preview and is not available. If you want to use this parameter, <a href="https://selfservice.console.aliyun.com/ticket/createIndex">submit a ticket</a> to apply for whitelist access.</p>
+         * <p>This parameter is in invitational preview and is not available. If you want to use this parameter, <a href="https://selfservice.console.aliyun.com/ticket/createIndex">submit a ticket</a> to apply for the whitelist.</p>
          * </blockquote>
          * <p>&lt;props=&quot;intl&quot;&gt;</p>
          * <blockquote>
-         * <p>This parameter is in invitational preview and is not available. If you want to use this parameter, <a href="https://smartservice.console.aliyun.com/service/create-ticket-intl">submit a ticket</a> to apply for whitelist access.</p>
+         * <p>This parameter is in invitational preview and is not available. If you want to use this parameter, <a href="https://smartservice.console.aliyun.com/service/create-ticket-intl">submit a ticket</a> to apply for the whitelist.</p>
          * </blockquote>
          * <p>When you use this parameter, take note of the following items:</p>
          * <ul>
-         * <li><p>This parameter applies only to ECS instance families of Generation 7 and later.</p>
+         * <li><p>This parameter applies only to seventh-generation and later ECS instance types.</p>
          * </li>
          * <li><p>This parameter applies only to Linux images.</p>
          * </li>
@@ -967,7 +967,7 @@ public class CreateNetworkInterfaceRequest extends TeaModel {
 
     public static class CreateNetworkInterfaceRequestTag extends TeaModel {
         /**
-         * <p>The tag key of the Elastic Network Interface (ENI). Valid values of N: 1 to 20. The tag key cannot be an empty string. The tag key can be up to 128 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>. The tag key cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>The tag key of the Elastic Network Interface (ENI). Valid values of N: 1 to 20. The tag key cannot be an empty string. It can be up to 128 characters in length and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>TestKey</p>
@@ -976,7 +976,7 @@ public class CreateNetworkInterfaceRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value of the Elastic Network Interface (ENI). Valid values of N: 1 to 20. The tag value can be an empty string. The tag value can be up to 128 characters in length, and cannot contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>The tag value of the Elastic Network Interface (ENI). Valid values of N: 1 to 20. The tag value can be an empty string. It can be up to 128 characters in length and cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>TestValue</p>

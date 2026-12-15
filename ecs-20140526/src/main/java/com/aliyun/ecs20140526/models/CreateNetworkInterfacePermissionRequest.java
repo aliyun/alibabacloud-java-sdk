@@ -31,10 +31,8 @@ public class CreateNetworkInterfacePermissionRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The action permitted by the elastic network interface controller (NIC) permission. Valid values:</p>
-     * <ul>
-     * <li>InstanceAttach: Allows the authorized user to attach your elastic network interface controller (NIC) to their ECS instance. The ECS instance and the elastic network interface controller (NIC) must reside in the same active zone.</li>
-     * </ul>
+     * <p>The action permitted by the Elastic Network Interface (ENI) authorization. Valid values:</p>
+     * <p>InstanceAttach: allows the authorized user to attach your Elastic Network Interface (ENI) to their ECS instance. The ECS instance must be in the same active zone as the Elastic Network Interface (ENI).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -44,7 +42,7 @@ public class CreateNetworkInterfacePermissionRequest extends TeaModel {
     public String permission;
 
     /**
-     * <p>The region of the elastic network interface controller (NIC) permission. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the latest Alibaba Cloud region list.</p>
+     * <p>The region ID of the Elastic Network Interface (ENI) authorization. You can invoke the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

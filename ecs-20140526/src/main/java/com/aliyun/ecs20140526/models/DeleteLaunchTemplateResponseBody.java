@@ -6,7 +6,7 @@ import com.aliyun.tea.*;
 public class DeleteLaunchTemplateResponseBody extends TeaModel {
     /**
      * <p>The ID of the launch template. For more information, see <a href="https://help.aliyun.com/document_detail/73759.html">DescribeLaunchTemplates</a>.</p>
-     * <p>When you use a launch template to create instances, you must specify <code>LaunchTemplateId</code> or <code>LaunchTemplateName</code> to determine the launch template.</p>
+     * <p>When you create an instance by using a launch template, you must specify LaunchTemplateId or LaunchTemplateName to identify the launch template.</p>
      * 
      * <strong>example:</strong>
      * <p>lt-bp1apo0bbbkuy0rj****</p>
@@ -14,10 +14,6 @@ public class DeleteLaunchTemplateResponseBody extends TeaModel {
     @NameInMap("LaunchTemplateId")
     public String launchTemplateId;
 
-    /**
-     * <strong>example:</strong>
-     * <p>[3,2,1]</p>
-     */
     @NameInMap("LaunchTemplateVersionNumbers")
     public DeleteLaunchTemplateResponseBodyLaunchTemplateVersionNumbers launchTemplateVersionNumbers;
 

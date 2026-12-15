@@ -16,38 +16,38 @@ public class RunCommandShrinkRequest extends TeaModel {
     /**
      * <p>The command content. The command content can be plaintext or Base64-encoded. Take note of the following items:</p>
      * <ul>
-     * <li><p>The size of the Base64-encoded command content cannot exceed 24 KB. You can set KeepCommand to specify whether to retain the command.</p>
+     * <li><p>The size of the Base64-encoded command content cannot exceed 24 KB. You can use the KeepCommand parameter to specify whether to retain the command.</p>
      * </li>
      * <li><p>If the command content is Base64-encoded, you must set ContentEncoding to Base64.</p>
      * </li>
      * <li><p>If you set EnableParameter to true, the custom parameter feature is enabled in the command content:</p>
      * <ul>
-     * <li>Use <code>{{}}</code> to define custom parameters. Spaces and line breaks before and after the parameter names within <code>{{}}</code> are ignored.</li>
-     * <li>You can define up to 20 custom parameters.</li>
-     * <li>Custom parameter names can contain letters, digits, hyphens (-), and underscores (_). The <code>acs::</code> prefix is not supported for non-built-in environment variables, and other characters are not supported. Parameter names are not case-sensitive.</li>
+     * <li>Use {{}} to enclose custom parameters. Spaces and line breaks before and after the parameter names within {{}} are ignored.</li>
+     * <li>You can specify up to 20 custom parameters.</li>
+     * <li>Custom parameter names can contain letters, digits, hyphens (-), and underscores (_). The acs:: prefix is not supported for non-built-in environment parameters, and other characters are not supported. Parameter names are not case-sensitive.</li>
      * <li>A single custom parameter name cannot exceed 64 bytes in length.</li>
      * </ul>
      * </li>
-     * <li><p>You can specify built-in environment variables as custom parameters. You do not need to manually assign values to the parameters when you run the command. Cloud Assistant automatically replaces the parameters with the corresponding values in the environment. The following built-in environment variables are supported:</p>
+     * <li><p>You can specify built-in environment parameters as custom parameters. You do not need to manually assign values to the parameters when you run the command. Cloud Assistant automatically replaces the parameters with the corresponding values in the environment. The following built-in environment parameters are supported:</p>
      * <ul>
-     * <li><code>{{ACS::RegionId}}</code>: the region ID.</li>
-     * <li><code>{{ACS::AccountId}}</code>: the UID of the Alibaba Cloud account.</li>
-     * <li><code>{{ACS::InstanceId}}</code>: the instance ID. If the command is sent to multiple instances and you want to specify <code>{{ACS::InstanceId}}</code> as a built-in environment variable, make sure that the Cloud Assistant Agent is of the following versions or later:<ul>
+     * <li>{{ACS::RegionId}}: the region ID.</li>
+     * <li>{{ACS::AccountId}}: the UID of the Alibaba Cloud account.</li>
+     * <li>{{ACS::InstanceId}}: the instance ID. If the command is delivered to multiple instances and you want to specify {{ACS::InstanceId}} as a built-in environment parameter, make sure that the Cloud Assistant Agent is of the following versions or later:<ul>
      * <li>Linux: 2.2.3.309</li>
      * <li>Windows: 2.1.3.309</li>
      * </ul>
      * </li>
-     * <li><code>{{ACS::InstanceName}}</code>: the instance name. If the command is sent to multiple instances and you want to specify <code>{{ACS::InstanceName}}</code> as a built-in environment variable, make sure that the Cloud Assistant Agent is of the following versions or later:<ul>
+     * <li>{{ACS::InstanceName}}: the instance name. If the command is delivered to multiple instances and you want to specify {{ACS::InstanceName}} as a built-in environment parameter, make sure that the Cloud Assistant Agent is of the following versions or later:<ul>
      * <li>Linux: 2.2.3.344</li>
      * <li>Windows: 2.1.3.344</li>
      * </ul>
      * </li>
-     * <li><code>{{ACS::InvokeId}}</code>: the invocation ID. If you want to specify <code>{{ACS::InvokeId}}</code> as a built-in environment variable, make sure that the Cloud Assistant Agent is of the following versions or later:<ul>
+     * <li>{{ACS::InvokeId}}: the invocation ID. If you want to specify {{ACS::InvokeId}} as a built-in environment parameter, make sure that the Cloud Assistant Agent is of the following versions or later:<ul>
      * <li>Linux: 2.2.3.309</li>
      * <li>Windows: 2.1.3.309</li>
      * </ul>
      * </li>
-     * <li><code>{{ACS::CommandId}}</code>: the command ID. If you call this operation to run the command and want to specify <code>{{ACS::CommandId}}</code> as a built-in environment variable, make sure that the Cloud Assistant Agent is of the following versions or later: <ul>
+     * <li>{{ACS::CommandId}}: the command ID. If you call this operation to run a command and want to specify {{ACS::CommandId}} as a built-in environment parameter, make sure that the Cloud Assistant Agent is of the following versions or later: <ul>
      * <li>Linux: 2.2.3.309</li>
      * <li>Windows: 2.1.3.309</li>
      * </ul>
@@ -64,13 +64,13 @@ public class RunCommandShrinkRequest extends TeaModel {
     public String commandContent;
 
     /**
-     * <p>The container ID. Only 64-bit hexadecimal strings are supported. You can use the <code>docker://</code>, <code>containerd://</code>, or <code>cri-o://</code> prefix to explicitly specify the container runtime.</p>
+     * <p>The container ID. Only 64-bit hexadecimal strings are supported. The <code>docker://</code>, <code>containerd://</code>, or <code>cri-o://</code> prefix is allowed to explicitly specify the container runtime.</p>
      * <p>Precautions:</p>
      * <ul>
      * <li>If you specify this parameter, Cloud Assistant runs the script in the specified container on the instance.</li>
      * <li>If you specify this parameter, the script can only be run on Linux instances where the Cloud Assistant Agent is version 2.2.3.344 or later.</li>
      * <li>If you specify this parameter, the specified Username and WorkingDir parameters do not take effect. The command can only be run by the default user of the container in the default working directory of the container. For more information, see <a href="https://help.aliyun.com/document_detail/456641.html">Use Cloud Assistant to run commands in containers</a>.<blockquote>
-     * <p>Only Shell scripts can be run in Linux containers. You cannot use a command similar to <code>#!/usr/bin/python</code> at the beginning of the script to specify the interpreter for the script content. For more information, see <a href="https://help.aliyun.com/document_detail/456641.html">Use Cloud Assistant to run commands in containers</a>.</p>
+     * <p>Only Shell scripts can be run in Linux containers. You cannot use a command like <code>#!/usr/bin/python</code> at the beginning of the script to specify the interpreter for the script content. For more information, see <a href="https://help.aliyun.com/document_detail/456641.html">Use Cloud Assistant to run commands in containers</a>.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -88,7 +88,7 @@ public class RunCommandShrinkRequest extends TeaModel {
      * <li>If you specify this parameter, Cloud Assistant runs the script in the specified container on the instance.</li>
      * <li>If you specify this parameter, the script can only be run on Linux instances where the Cloud Assistant Agent is version 2.2.3.344 or later.</li>
      * <li>If you specify this parameter, the specified Username and WorkingDir parameters do not take effect. The command can only be run by the default user of the container in the default working directory of the container. For more information, see <a href="https://help.aliyun.com/document_detail/456641.html">Use Cloud Assistant to run commands in containers</a>.<blockquote>
-     * <p>Only Shell scripts can be run in Linux containers. You cannot use a command similar to <code>#!/usr/bin/python</code> at the beginning of the script to specify the interpreter for the script content. For more information, see <a href="https://help.aliyun.com/document_detail/456641.html">Use Cloud Assistant to run commands in containers</a>.</p>
+     * <p>Only Shell scripts can be run in Linux containers. You cannot use a command like <code>#!/usr/bin/python</code> at the beginning of the script to specify the interpreter for the script content. For more information, see <a href="https://help.aliyun.com/document_detail/456641.html">Use Cloud Assistant to run commands in containers</a>.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -100,12 +100,12 @@ public class RunCommandShrinkRequest extends TeaModel {
     public String containerName;
 
     /**
-     * <p>The encoding mode of the command content (CommandContent). Valid values (case-insensitive):</p>
+     * <p>The encoding mode of the command content specified by CommandContent. Valid values (case-insensitive):</p>
      * <ul>
      * <li>PlainText: no encoding. The command content is transmitted in plaintext.</li>
      * <li>Base64: Base64 encoding.</li>
      * </ul>
-     * <p>Default value: PlainText. If you enter an invalid value, the value is processed as PlainText.</p>
+     * <p>Default value: PlainText. If you enter an invalid value, it is processed as PlainText.</p>
      * 
      * <strong>example:</strong>
      * <p>Base64</p>
@@ -133,32 +133,32 @@ public class RunCommandShrinkRequest extends TeaModel {
     public Boolean enableParameter;
 
     /**
-     * <p>The execution time of the scheduled command. Three scheduled execution modes are supported: execution at fixed intervals (based on rate expressions), one-time execution at a specified time, and clock-based scheduled execution (based on cron expressions).</p>
+     * <p>The execution time of the scheduled command. Three scheduled execution modes are supported: execution at fixed intervals based on rate expressions, one-time execution at a specified time, and clock-based scheduled execution based on cron expressions.</p>
      * <ul>
      * <li><p>Execution at fixed intervals: runs the command at the specified interval based on a rate expression. The interval can be specified in seconds (s), minutes (m), hours (h), or days (d). This mode is suitable for scenarios where tasks are run at fixed intervals. The format is <code>rate(&lt;interval value&gt;&lt;interval unit&gt;)</code>. For example, to run the command every 5 minutes, use <code>rate(5m)</code>. The following limits apply to execution at fixed intervals:</p>
      * <ul>
-     * <li>The interval cannot exceed 7 days or be less than 60 seconds, and must be greater than the timeout period of the scheduled task.</li>
-     * <li>The execution interval is based only on the fixed frequency and is independent of the actual time required to run the task. For example, if you set the command to run every 5 minutes and the task takes 2 minutes to complete, the next execution starts 3 minutes after the task is completed.</li>
-     * <li>The task is not run immediately upon creation. For example, if you set the command to run every 5 minutes, the command is not run immediately when the task is created. Instead, the first execution starts 5 minutes after the task is created.</li>
+     * <li>The specified interval must be greater than or equal to 60 seconds and less than or equal to 7 days, and must be greater than the timeout period of the scheduled task.</li>
+     * <li>The execution interval is based only on the fixed frequency and is independent of the actual time required to run the task. For example, if the command is scheduled to run every 5 minutes and the task takes 2 minutes to complete, the next round starts 3 minutes after the task is completed.</li>
+     * <li>The task is not run immediately upon creation. For example, if the command is scheduled to run every 5 minutes, it is not run immediately when the task is created. Instead, it starts to run 5 minutes after the task is created.</li>
      * </ul>
      * </li>
-     * <li><p>One-time execution at a specified time: runs the command once at the specified time and time zone. The format is <code>at(yyyy-MM-dd HH:mm:ss &lt;time zone&gt;)</code>. If you do not specify a time zone, the UTC time zone is used by default. The time zone supports the following three formats:</p>
+     * <li><p>One-time execution at a specified time: runs the command once at the specified time zone and time point. The format is <code>at(yyyy-MM-dd HH:mm:ss &lt;time zone&gt;)</code>. If you do not specify a time zone, the UTC time zone is used by default. The time zone supports the following three formats:</p>
      * <ul>
-     * <li>Full time zone name: such as <code>Asia/Shanghai</code> and <code>America/Los_Angeles</code>.</li>
+     * <li>Full name of the time zone: such as <code>Asia/Shanghai</code> and <code>America/Los_Angeles</code>.</li>
      * <li>Time zone offset from Greenwich Mean Time (GMT): such as <code>GMT+8:00</code> and <code>GMT-7:00</code>. When you use the GMT format, leading zeros are not supported for the hour.</li>
      * <li>Time zone abbreviation: only UTC is supported.</li>
      * </ul>
      * <p>For example, to run the command once at 13:15:30 on June 6, 2022 in the Asia/Shanghai time zone, use <code>at(2022-06-06 13:15:30 Asia/Shanghai)</code>. To run the command once at 13:15:30 on June 6, 2022 in the GMT-7:00 time zone, use <code>at(2022-06-06 13:15:30 GMT-7:00)</code>.</p>
      * </li>
-     * <li><p>Clock-based scheduled execution (based on cron expressions): runs the command based on a cron expression. The format is <code>&lt;seconds&gt; &lt;minutes&gt; &lt;hours&gt; &lt;day of month&gt; &lt;month&gt; &lt;day of week&gt; &lt;year (optional)&gt; &lt;time zone&gt;</code>, which is <code>&lt;cron expression&gt; &lt;time zone&gt;</code>. The execution time is calculated and executed based on the cron expression in the specified time zone. If you do not specify a time zone, the system time zone of the instance where the scheduled task is run is used by default. For more information about cron expressions, see <a href="https://help.aliyun.com/document_detail/64769.html">Cron expressions</a>. The time zone supports the following three formats:</p>
+     * <li><p>Clock-based scheduled execution based on cron expressions: runs the command based on a cron expression. The format is <code>&lt;seconds&gt; &lt;minutes&gt; &lt;hours&gt; &lt;day of month&gt; &lt;month&gt; &lt;day of week&gt; &lt;year (optional)&gt; &lt;time zone&gt;</code>, which is <code>&lt;cron expression&gt; &lt;time zone&gt;</code>. The scheduled task execution time is calculated and executed based on the cron expression in the specified time zone. If you do not specify a time zone, the system time zone of the instance where the scheduled task is run is used by default. For more information about cron expressions, see <a href="https://help.aliyun.com/document_detail/64769.html">Cron expressions</a>. The time zone supports the following three formats:</p>
      * <ul>
-     * <li>Full time zone name: such as <code>Asia/Shanghai</code> and <code>America/Los_Angeles</code>.</li>
+     * <li>Full name of the time zone: such as <code>Asia/Shanghai</code> and <code>America/Los_Angeles</code>.</li>
      * <li>Time zone offset from GMT: such as <code>GMT+8:00</code> and <code>GMT-7:00</code>. When you use the GMT format, leading zeros are not supported for the hour.</li>
      * <li>Time zone abbreviation: only UTC is supported.
      * For example, to run the command once at 10:15 every day in 2022 in the Asia/Shanghai time zone, use <code>0 15 10 ? * * 2022 Asia/Shanghai</code>. To run the command every half hour from 10:00 to 11:30 every day in 2022 in the GMT+8:00 time zone, use <code>0 0/30 10-11 * * ? 2022 GMT+8:00</code>. To run the command every 5 minutes from 14:00 to 14:55 every day in October every two years starting from 2022 in the UTC time zone, use <code>0 0/5 14 * 10 ? 2022/2 UTC</code>.</li>
      * </ul>
      * <blockquote>
-     * <p>The minimum interval must be greater than or equal to the timeout period of the scheduled task and not less than 10 seconds.</p>
+     * <p>The minimum specified time interval must be greater than or equal to the timeout period of the scheduled task and no less than 10 seconds.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -172,7 +172,7 @@ public class RunCommandShrinkRequest extends TeaModel {
      * <p>You can also apply for a quota increase in Quota Center. The quota name is the maximum number of instances that support command execution.</p>
      * 
      * <strong>example:</strong>
-     * <p>i-bp185dy2o3o6neg****</p>
+     * <p>[&quot;i-bp185dy2o3o6neg****&quot;]</p>
      */
     @NameInMap("InstanceId")
     public java.util.List<String> instanceId;
@@ -210,9 +210,9 @@ public class RunCommandShrinkRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The OSS delivery configuration for the command execution output.</p>
+     * <p>The Object Storage Service (OSS) delivery configuration for the command execution output.</p>
      * <ul>
-     * <li>Format: oss://${BucketName}/${Prefix}. ${BucketName} is the name of the OSS bucket to which the output is delivered, and ${Prefix} is the directory prefix to which the output is delivered.</li>
+     * <li>Format: <code>oss://${BucketName}/${Prefix}</code>. <code>${BucketName}</code> is the name of the OSS bucket to which the output is delivered, and <code>${Prefix}</code> is the directory prefix to which the output is delivered.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -228,15 +228,15 @@ public class RunCommandShrinkRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The key-value pairs of the custom parameters that are passed when the command is run. This parameter is required when the command contains custom parameters. For example, if the command content is <code>echo {{name}}</code>, you can pass the key-value pair <code>{&quot;name&quot;:&quot;Jack&quot;}</code> by using the Parameters parameter. The custom parameter automatically replaces the variable <code>name</code> to generate a new command, and <code>echo Jack</code> is actually run.</p>
-     * <p>The number of custom parameters ranges from 0 to 10. Take note of the following items:</p>
+     * <p>The key-value pairs of the custom parameters that are passed in when the command is run. This parameter is required when the command contains custom parameters. For example, if the command content is <code>echo {{name}}</code>, you can pass in the key-value pair <code>{&quot;name&quot;:&quot;Jack&quot;}</code> by using the Parameters parameter. The custom parameter automatically replaces the variable value <code>name</code> to generate a new command, and <code>echo Jack</code> is actually run.</p>
+     * <p>You can specify 0 to 10 custom parameters. Take note of the following items:</p>
      * <ul>
      * <li>The key cannot be an empty string and can be up to 64 characters in length.</li>
      * <li>The value can be an empty string.</li>
-     * <li>After the custom parameters and the original command content are Base64-encoded, the size of the Base64-encoded command content cannot exceed 24 KB. You can set KeepCommand to specify whether to retain the command.</li>
-     * <li>The set of custom parameter names must be a subset of the parameter set defined when the command is created. For parameters that are not passed, you can use empty strings.</li>
+     * <li>After the custom parameters and the original command content are Base64-encoded, the size of the Base64-encoded command content cannot exceed 24 KB. You can use the KeepCommand parameter to specify whether to retain the command.</li>
+     * <li>The specified set of custom parameter names must be a subset of the parameter set defined when the command is created. For parameters that are not passed in, you can use empty strings.</li>
      * </ul>
-     * <p>Default value: empty. An empty value indicates that this parameter is not set and the custom parameter feature is disabled.</p>
+     * <p>Default value: empty. An empty value indicates that this parameter is not specified and the custom parameter feature is disabled.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;name&quot;:&quot;Jack&quot;, &quot;accessKey&quot;:&quot;LTAI*************&quot;}</p>
@@ -258,10 +258,10 @@ public class RunCommandShrinkRequest extends TeaModel {
      * <p>The execution mode of the command. Valid values:</p>
      * <ul>
      * <li>Once: runs the command immediately.</li>
-     * <li>Period: runs the command on a schedule. If you set this parameter to Period, you must also specify the Frequency parameter.</li>
+     * <li>Period: runs the command on a schedule. When this parameter is set to Period, you must also specify the Frequency parameter.</li>
      * <li>NextRebootOnly: automatically runs the command the next time the instance starts.</li>
      * <li>EveryReboot: automatically runs the command every time the instance starts.</li>
-     * <li>DryRun: only prechecks the request. The command is not actually run. The check items include the request parameters, the instance execution environment, and the running status of the Cloud Assistant Agent.</li>
+     * <li>DryRun: only prechecks the request. The command execution does not take effect. The check items include request parameters, instance execution environment, and Cloud Assistant Agent running status.</li>
      * </ul>
      * <p>Default value:</p>
      * <ul>
@@ -270,8 +270,8 @@ public class RunCommandShrinkRequest extends TeaModel {
      * </ul>
      * <p>Precautions:</p>
      * <ul>
-     * <li>You can call the <a href="https://help.aliyun.com/document_detail/64838.html">StopInvocation</a> operation to stop a pending command or a scheduled command.</li>
-     * <li>If you set this parameter to Period or EveryReboot, you can call the <a href="https://help.aliyun.com/document_detail/64845.html">DescribeInvocationResults</a> operation and set IncludeHistory to true to view the historical records of the scheduled command execution.</li>
+     * <li>You can call the <a href="https://help.aliyun.com/document_detail/64838.html">StopInvocation</a> operation to stop a pending or scheduled command.</li>
+     * <li>When this parameter is set to Period or EveryReboot, you can call the <a href="https://help.aliyun.com/document_detail/64845.html">DescribeInvocationResults</a> operation and set IncludeHistory to true to view the historical records of the scheduled command execution.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -314,10 +314,10 @@ public class RunCommandShrinkRequest extends TeaModel {
     public java.util.List<RunCommandShrinkRequestTag> tag;
 
     /**
-     * <p>The mode used when the task is stopped, either manually or due to an execution timeout. Valid values:</p>
+     * <p>The mode used when the task is stopped, either manually or interrupted by an execution timeout. Valid values:</p>
      * <ul>
      * <li>Process: stops the current script process.</li>
-     * <li>ProcessTree: stops the current process tree, which includes the script process and all child processes created by it.</li>
+     * <li>ProcessTree: stops the current process tree, which is the collection of the script process and all its child processes.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -336,8 +336,8 @@ public class RunCommandShrinkRequest extends TeaModel {
     public Boolean timed;
 
     /**
-     * <p>The timeout period for running the command. Unit: seconds.</p>
-     * <p>A timeout occurs when the command cannot be run due to process issues, missing modules, or a missing Cloud Assistant Agent. After a timeout occurs, the command process is forcibly terminated.</p>
+     * <p>The timeout period for command execution. Unit: seconds.</p>
+     * <p>A timeout occurs when the command cannot be run due to process issues, missing modules, or a missing Cloud Assistant Agent. After a timeout, the command process is forcibly terminated.</p>
      * <p>Default value: 60.</p>
      * 
      * <strong>example:</strong>
@@ -364,8 +364,8 @@ public class RunCommandShrinkRequest extends TeaModel {
     /**
      * <p>The username that is used to run the command on the ECS instance. It can be up to 255 characters in length.</p>
      * <ul>
-     * <li>For Linux ECS instances, the command is run by the root user by default.</li>
-     * <li>For Windows ECS instances, the command is run by the System user by default.</li>
+     * <li>For Linux instances, the command is run by the root user by default.</li>
+     * <li>For Windows instances, the command is run by the System user by default.</li>
      * </ul>
      * <p>You can also specify another existing user on the instance to run the command. Running Cloud Assistant commands as a regular user is more secure. For more information, see <a href="https://help.aliyun.com/document_detail/203771.html">Configure a regular user to run Cloud Assistant commands</a>.</p>
      * 
@@ -377,9 +377,9 @@ public class RunCommandShrinkRequest extends TeaModel {
 
     /**
      * <p>The name of the password for the user that executes the command on the Windows instance. It can be up to 255 characters in length.</p>
-     * <p>If you want to execute the command as a non-default user (other than System) on a Windows instance, you must specify both <code>Username</code> and this parameter. To reduce the risk of password leakage, the plaintext password must be hosted in the parameter repository of operations management. Here, you only pass the name of the password. For more information, see <a href="https://help.aliyun.com/document_detail/186828.html">Encrypted parameters</a> and <a href="https://help.aliyun.com/document_detail/203771.html">Settings for regular users to execute Cloud Assistant commands</a>.</p>
+     * <p>If you want to execute the command as a non-default user (not System) on a Windows instance, you must specify both Username and this parameter. To reduce the risk of password leakage, the plaintext password must be hosted in the parameter repository of system operations management. Here, you only need to pass in the name of the password. For more information, see <a href="https://help.aliyun.com/document_detail/186828.html">Encryption parameters</a> and <a href="https://help.aliyun.com/document_detail/203771.html">Settings for regular users to execute Cloud Assistant commands</a>.</p>
      * <blockquote>
-     * <p>You do not need to pass this parameter when you execute the command as the root user on a Linux instance or the System user on a Windows instance.</p>
+     * <p>You do not need to specify this parameter when you use the root user of a Linux instance or the System user of a Windows instance to execute the command.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -392,8 +392,8 @@ public class RunCommandShrinkRequest extends TeaModel {
      * <p>The running directory of the command on the ECS instance. It can be up to 200 characters in length.</p>
      * <p>Default value:</p>
      * <ul>
-     * <li>For Linux instances, the default directory is the home directory of the administrator (root user), which is <code>/root</code>.</li>
-     * <li>For Windows instances, the default directory is the directory where the Cloud Assistant Agent process resides, such as <code>C:\\Windows\\System32</code>.</li>
+     * <li>For Linux instances, the default directory is the home directory of the root user, which is <code>/root</code>.</li>
+     * <li>For Windows instances, the default directory is the directory where the Cloud Assistant Agent process resides, such as <code>C:\Windows\System32</code>.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -656,9 +656,9 @@ public class RunCommandShrinkRequest extends TeaModel {
          * </li>
          * <li><p>It cannot be an empty string once specified.</p>
          * </li>
-         * <li><p>The number of instances under the tag cannot exceed the limit of InstanceId.N. If the number of instances exceeds the limit, we recommend that you control the number of instances by adding batch tags, such as batch: b1.</p>
+         * <li><p>The number of instances under the tag cannot exceed the limit of InstanceId.N. If the number of instances exceeds the limit, we recommend that you control the number of instances by adding batch tags, such as <code>batch: b1</code>.</p>
          * </li>
-         * <li><p>It can be up to 64 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.</p>
+         * <li><p>It can be up to 64 characters in length and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
          * </li>
          * </ul>
          * 
@@ -673,7 +673,7 @@ public class RunCommandShrinkRequest extends TeaModel {
          * <p>Precautions:</p>
          * <ul>
          * <li>The value can be an empty string.</li>
-         * <li>It can be up to 128 characters in length and cannot contain http:// or https://.</li>
+         * <li>It can be up to 128 characters in length and cannot contain <code>http://</code> or <code>https://</code>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -707,8 +707,8 @@ public class RunCommandShrinkRequest extends TeaModel {
 
     public static class RunCommandShrinkRequestTag extends TeaModel {
         /**
-         * <p>The tag key for the command to execute. It cannot be an empty string once specified.</p>
-         * <p>If you use a single tag to filter resources, the resource count under the tag cannot exceed 1,000. If you use multiple tags to filter resources, the resource count of queried resources that are attached to all the specified tags cannot exceed 1,000. If the resource count exceeds 1,000, you must call the <a href="https://help.aliyun.com/document_detail/110425.html">ListTagResources</a> operation to query the resources.</p>
+         * <p>The tag key of the command to execute. It cannot be an empty string once specified.</p>
+         * <p>If you use a single tag to filter resources, the resource count under the tag cannot exceed 1,000. If you use multiple tags to filter resources, the resource count of resources that are attached to all the specified tags cannot exceed 1,000. If the resource count exceeds 1,000, you must call the <a href="https://help.aliyun.com/document_detail/110425.html">ListTagResources</a> operation to query the resources.</p>
          * <p>It can be up to 64 characters in length and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>

@@ -17,7 +17,7 @@ public class DescribeAutoSnapshotPolicyExResponseBody extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The number of entries per page when the returned automatic snapshot policy list is displayed in a paging manner.</p>
+     * <p>The number of entries per page when paging the returned automatic snapshot policy.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -35,7 +35,7 @@ public class DescribeAutoSnapshotPolicyExResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The total number of automatic snapshot policy records.</p>
+     * <p>The total number of the automatic snapshot policy.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

@@ -28,7 +28,7 @@ public class CreateImageRequest extends TeaModel {
      * </ul>
      * <notice>
      * 
-     * <p>To prevent the instance from failing to start due to an unsupported boot mode, make sure that you understand the boot modes supported by the destination image before you select this parameter. For more information about image boot modes, see <a href="~~2244655#b9caa9b8bb1wf~~">Image boot modes</a>.</p>
+     * <p>To prevent the instance from failing to start due to an unsupported boot mode, make sure that you understand the boot modes supported by the target image before you select this parameter. For more information about image boot modes, see <a href="~~2244655#b9caa9b8bb1wf~~">Image boot modes</a>.</p>
      * </notice>
      * 
      * <strong>example:</strong>
@@ -38,7 +38,7 @@ public class CreateImageRequest extends TeaModel {
     public String bootMode;
 
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. <strong>ClientToken</strong> can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">Ensure idempotence</a>.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The <strong>ClientToken</strong> value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>123e4567-e89b-12d3-a456-426655440000</p>
@@ -47,7 +47,7 @@ public class CreateImageRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The image description. The description must be 2 to 256 characters in length and cannot start with http:// or https://.</p>
+     * <p>The description of the image. The description must be 2 to 256 characters in length and cannot start with http:// or https://.</p>
      * 
      * <strong>example:</strong>
      * <p>ImageTestDescription</p>
@@ -58,7 +58,7 @@ public class CreateImageRequest extends TeaModel {
     /**
      * <p>The image detection strategy. If you do not configure this parameter, detection is not triggered. Only the standard (Standard) detection mode is supported. </p>
      * <blockquote>
-     * <p>Most Linux and Windows versions are supported. For more information about image detection items and operating system limits, see <a href="https://help.aliyun.com/document_detail/439819.html">Image detection overview</a> and <a href="https://help.aliyun.com/document_detail/475800.html">Operating system limits for image detection</a>.</p>
+     * <p>Most Linux and Windows versions are supported. For more information about image detection items and operating system limits, see <a href="https://help.aliyun.com/document_detail/439819.html">Image detection overview</a> and <a href="https://help.aliyun.com/document_detail/475800.html">Image detection operating system limits</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -68,11 +68,22 @@ public class CreateImageRequest extends TeaModel {
     public String detectionStrategy;
 
     /**
-     * <p>The disks and snapshots that are used to create the custom image. If you want to create a custom image from a system disk snapshot and data disk snapshots, use this parameter to specify the snapshots.</p>
+     * <p>The disk and snapshot information used to create the custom image. If you want to create a custom image from a system disk snapshot and data disk snapshots, use this parameter to specify the snapshots.</p>
      */
     @NameInMap("DiskDeviceMapping")
     public java.util.List<CreateImageRequestDiskDeviceMapping> diskDeviceMapping;
 
+    /**
+     * <p>Specifies whether to only precheck the request. Valid values:</p>
+     * <ul>
+     * <li>true: sends a precheck request without deleting the image. If the request passes the precheck, the <code>DryRunOperation</code> error code is returned.</li>
+     * <li>false: sends a normal request. If the request passes the check, the image is deleted.</li>
+     * </ul>
+     * <p>Default value: false.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>False</p>
+     */
     @NameInMap("DryRun")
     public Boolean dryRun;
 
@@ -83,7 +94,7 @@ public class CreateImageRequest extends TeaModel {
     public CreateImageRequestFeatures features;
 
     /**
-     * <p>The image family name. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character, cannot start with aliyun or acs:, and cannot contain http:// or https://. It can contain digits, colons (:), underscores (_), and hyphens (-).</p>
+     * <p>The image family name. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with aliyun or acs:. It cannot contain http:// or https://. It can contain digits, colons (:), underscores (_), and hyphens (-).</p>
      * 
      * <strong>example:</strong>
      * <p>hangzhou-daily-update</p>
@@ -103,7 +114,7 @@ public class CreateImageRequest extends TeaModel {
     /**
      * <p>The image version.</p>
      * <blockquote>
-     * <p>If you specify an instance ID (InstanceId) and the image of the instance is an Alibaba Cloud Marketplace image or a custom image created from an Alibaba Cloud Marketplace image, this parameter must be the same as the ImageVersion of the current instance image or left empty.</p>
+     * <p>If you specify an instance ID (<code>InstanceId</code>) and the image of the instance is an Alibaba Cloud Marketplace image or a custom image created from an Alibaba Cloud Marketplace image, this parameter must be the same as the <code>ImageVersion</code> of the current instance image or left empty.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -157,7 +168,6 @@ public class CreateImageRequest extends TeaModel {
      * <li>Windows Server 2008</li>
      * <li>Windows Server 2003</li>
      * </ul>
-     * <p>Default value: Others Linux.</p>
      * 
      * <strong>example:</strong>
      * <p>CentOS</p>
@@ -178,7 +188,7 @@ public class CreateImageRequest extends TeaModel {
     /**
      * <p>The ID of the resource group to which the custom image belongs. If you do not specify the Settings for this parameter, the created image belongs to the default resource group.</p>
      * <blockquote>
-     * <p>If you use a Resource Access Management (RAM) user to invoke this operation and <code>ResourceGroupId</code> is left empty, note that if the Resource Access Management (RAM) user does not have permissions on the default resource group, the operation returns the error message <code>Forbidden: User not authorized to operate on the specified resource</code>. Configure the Settings for a resource group ID supported by the Resource Access Management (RAM) user, or use the corresponding Alibaba Cloud account to grant the Resource Access Management (RAM) user permissions on the default resource group before you invoke this operation again.</p>
+     * <p>If you use a Resource Access Management (RAM) user to invoke this operation and <code>ResourceGroupId</code> is left empty, note that if the Resource Access Management (RAM) user does not have permissions on the default resource group, the operation returns the error message <code>Forbidden: User not authorized to operate on the specified resource</code>. Specify a resource group ID that the Resource Access Management (RAM) user supports, or grant the Resource Access Management (RAM) user permissions on the default resource group by using the corresponding Alibaba Cloud account before you invoke this operation again.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -194,7 +204,7 @@ public class CreateImageRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The secure boot parameters.</p>
+     * <p>The Secure Boot parameters.</p>
      */
     @NameInMap("SecureBootOptions")
     public CreateImageRequestSecureBootOptions secureBootOptions;
@@ -202,7 +212,7 @@ public class CreateImageRequest extends TeaModel {
     /**
      * <p>The ID of the snapshot used to create the custom image.</p>
      * <blockquote>
-     * <p>If you create a custom image by using only the system disk snapshot of an instance, you can use this parameter or the DiskDeviceMapping.N.SnapshotId parameter. If you add data disk snapshots, you can only use the DiskDeviceMapping.N.SnapshotId parameter to specify the snapshots.</p>
+     * <p>If you create a custom image only from the system disk snapshot of an instance, you can use this parameter or the <code>DiskDeviceMapping.N.SnapshotId</code> parameter. If you add data disk snapshots, you can only use the <code>DiskDeviceMapping.N.SnapshotId</code> parameter to specify the snapshots.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -400,7 +410,7 @@ public class CreateImageRequest extends TeaModel {
 
     public static class CreateImageRequestDiskDeviceMapping extends TeaModel {
         /**
-         * <p>The device name of the disk in the custom image. Valid values:</p>
+         * <p>The device name specified in the custom image. Valid values:</p>
          * <ul>
          * <li><p>The device name of the system disk must be /dev/xvda.</p>
          * </li>
@@ -415,10 +425,10 @@ public class CreateImageRequest extends TeaModel {
         public String device;
 
         /**
-         * <p>The disk type in the new image. You can use this parameter to use a data disk snapshot as the system disk of the image. If you do not specify this parameter, the default value is the disk type corresponding to the snapshot. Valid values:</p>
+         * <p>The cloud disk type specified in the new image. You can use this parameter to use a data disk snapshot as the system disk of the image. If you do not specify this parameter, the default value is the cloud disk type corresponding to the snapshot. Valid values:</p>
          * <ul>
-         * <li>system: system disk. You can specify only one system disk snapshot.</li>
-         * <li>data: data disk. You can specify up to 16 data disk snapshots.</li>
+         * <li>system: system disk. Only one system disk snapshot can be specified.</li>
+         * <li>data: data disk. Up to 16 data disk snapshots can be specified.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -428,11 +438,11 @@ public class CreateImageRequest extends TeaModel {
         public String diskType;
 
         /**
-         * <p>The size of the disk. Unit: GiB. The valid values and default value of DiskDeviceMapping.N.Size depend on DiskDeviceMapping.N.SnapshotId:</p>
+         * <p>The size of the cloud disk. Unit: GiB. The valid values and default value of DiskDeviceMapping.N.Size depend on DiskDeviceMapping.N.SnapshotId:</p>
          * <ul>
          * <li>If SnapshotId is not specified, the valid values and default value of Size are as follows:<ul>
          * <li>Basic disks: 5 to 2000 GiB. Default value: 5.</li>
-         * <li>Other disks: 20 to 32768 GiB. Default value: 20.</li>
+         * <li>Other cloud disks: 20 to 32768 GiB. Default value: 20.</li>
          * </ul>
          * </li>
          * <li>If SnapshotId is specified, the value of Size must be greater than or equal to the size of the snapshot specified by SnapshotId. Default value: the size of the snapshot specified by SnapshotId.</li>
@@ -496,8 +506,8 @@ public class CreateImageRequest extends TeaModel {
         /**
          * <p>The metadata access mode of the image. Valid values:</p>
          * <ul>
-         * <li>v1: When you create an ECS instance from this image, you cannot set the metadata access mode to enforced.</li>
-         * <li>v2: When you create an ECS instance from this image, you can set the metadata access mode to enforced.</li>
+         * <li>v1: When you create an ECS instance from this image, you cannot set the metadata access mode to &quot;Reinforced mode only&quot;.</li>
+         * <li>v2: When you create an ECS instance from this image, you can set the metadata access mode to &quot;Reinforced mode only&quot;.</li>
          * </ul>
          * <p>Default value: If you create an image from a snapshot, the default value is v1. If you create an image from an instance, the default value is the ImdsSupport attribute value of the image used when the instance was created.</p>
          * 
@@ -524,14 +534,17 @@ public class CreateImageRequest extends TeaModel {
 
     public static class CreateImageRequestSecureBootOptions extends TeaModel {
         /**
-         * <p>Specifies whether the image supports secure boot. Valid values:</p>
+         * <p>Specifies whether the image supports Secure Boot. Valid values:</p>
          * <ul>
-         * <li>supported: The image supports secure boot.</li>
-         * <li>unsupported: The image does not support secure boot.<blockquote>
-         * <p>Secure Boot is supported only in UEFI or UEFI-Preferred boot mode.</p>
+         * <li>supported: Secure Boot is supported.</li>
+         * <li>unsupported: Secure Boot is not supported.<blockquote>
+         * <p>Secure Boot only supports the UEFI or UEFI-Preferred boot mode.</p>
          * </blockquote>
          * </li>
          * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>unsupported</p>
          */
         @NameInMap("SecureBootSupport")
         public String secureBootSupport;
@@ -553,7 +566,7 @@ public class CreateImageRequest extends TeaModel {
 
     public static class CreateImageRequestTag extends TeaModel {
         /**
-         * <p>The tag key of the image. Valid values of N: 1 to 20. If you specify this parameter, it cannot be an empty string. The tag key can be up to 128 characters in length and cannot start with <code>aliyun</code> or <code>acs:</code> or contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>The tag key of the image. Valid values of N: 1 to 20. If you specify this parameter, it cannot be an empty string. It can be up to 128 characters in length and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>KeyTest</p>
@@ -562,7 +575,7 @@ public class CreateImageRequest extends TeaModel {
         public String key;
 
         /**
-         * <p>The tag value of the image. Valid values of N: 1 to 20. If you specify this parameter, it can be an empty string. The tag value can be up to 128 characters in length and cannot start with <code>acs:</code> or contain <code>http://</code> or <code>https://</code>.</p>
+         * <p>The tag value of the image. Valid values of N: 1 to 20. If you specify this parameter, it can be an empty string. It can be up to 128 characters in length and cannot start with <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>ValueTest</p>

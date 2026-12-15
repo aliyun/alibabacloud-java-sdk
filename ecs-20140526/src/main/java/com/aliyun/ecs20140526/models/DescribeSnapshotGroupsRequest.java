@@ -8,7 +8,7 @@ public class DescribeSnapshotGroupsRequest extends TeaModel {
      * <p>This parameter is not available.</p>
      * 
      * <strong>example:</strong>
-     * <p>hide</p>
+     * <p>[&quot;hide&quot;]</p>
      */
     @NameInMap("AdditionalAttributes")
     public java.util.List<String> additionalAttributes;
@@ -23,7 +23,7 @@ public class DescribeSnapshotGroupsRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The number of entries to return per page in a paging query.</p>
+     * <p>The number of entries to return per page for paging in a paged query.</p>
      * <p>Maximum value: 100.</p>
      * <p>Default value: 10.</p>
      * 
@@ -43,7 +43,7 @@ public class DescribeSnapshotGroupsRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The query token. The value is the NextToken value returned from the previous API call.</p>
+     * <p>The query token. Set the value to the NextToken value returned in the last API call.</p>
      * 
      * <strong>example:</strong>
      * <p>caeba0bbb2be03f84eb48b699f0a4883</p>
@@ -86,7 +86,7 @@ public class DescribeSnapshotGroupsRequest extends TeaModel {
      * <p>The ID of snapshot-consistent group N. Valid values of N: 1 to 10.</p>
      * 
      * <strong>example:</strong>
-     * <p>ssg-j6ciyh3k52qp7ovm****</p>
+     * <p>[&quot;ssg-j6ciyh3k52qp7ovm****&quot;]</p>
      */
     @NameInMap("SnapshotGroupId")
     public java.util.List<String> snapshotGroupId;
@@ -98,12 +98,12 @@ public class DescribeSnapshotGroupsRequest extends TeaModel {
      * </li>
      * <li><p>accomplished: The snapshot-consistent group is created.</p>
      * </li>
-     * <li><p>failed: The snapshot-consistent group fails to be created.</p>
+     * <li><p>failed: The snapshot-consistent group failed to be created.</p>
      * </li>
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>accomplished</p>
+     * <p>[&quot;accomplished&quot;]</p>
      */
     @NameInMap("Status")
     public java.util.List<String> status;

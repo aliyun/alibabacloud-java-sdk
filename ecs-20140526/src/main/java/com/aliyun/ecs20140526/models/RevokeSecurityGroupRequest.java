@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class RevokeSecurityGroupRequest extends TeaModel {
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The <strong>ClientToken</strong> value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The <strong>ClientToken</strong> parameter can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>123e4567-e89b-12d3-a456-426655440000</p>
@@ -86,7 +86,7 @@ public class RevokeSecurityGroupRequest extends TeaModel {
     public java.util.List<RevokeSecurityGroupRequestPermissions> permissions;
 
     /**
-     * <p><strong>[Deprecated]</strong> Use <code>Permissions.N.Policy</code> for the Settings of access permissions.</p>
+     * <p><strong>[Deprecated]</strong> Use <code>Permissions.N.Policy</code> to configure the settings for access permissions.</p>
      * 
      * <strong>example:</strong>
      * <p>accept</p>
@@ -430,8 +430,8 @@ public class RevokeSecurityGroupRequest extends TeaModel {
         public String description;
 
         /**
-         * <p>The destination IPv4 CIDR block. CIDR blocks and IPv4 address ranges are supported.</p>
-         * <p>This parameter is used to support quintuple rules. For more information, see <a href="https://help.aliyun.com/document_detail/97439.html">Quintuple rules for security groups</a>.</p>
+         * <p>The destination IPv4 CIDR block. Both CIDR format and IPv4 format IP address ranges are supported.</p>
+         * <p>This parameter is used to support quintuple rules. For more information, see <a href="https://help.aliyun.com/document_detail/97439.html">Security group quintuple rules</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>10.0.0.0/8</p>
@@ -457,10 +457,10 @@ public class RevokeSecurityGroupRequest extends TeaModel {
         public String ipProtocol;
 
         /**
-         * <p>The destination IPv6 CIDR block. CIDR blocks and IPv6 address ranges are supported. </p>
-         * <p>This parameter is used to support quintuple rules. For more information, see <a href="https://help.aliyun.com/document_detail/97439.html">Quintuple rules for security groups</a>.</p>
+         * <p>The destination IPv6 CIDR block. Both CIDR format and IPv6 format IP address ranges are supported. </p>
+         * <p>This parameter is used to support quintuple rules. For more information, see <a href="https://help.aliyun.com/document_detail/97439.html">Security group quintuple rules</a>.</p>
          * <blockquote>
-         * <p>This parameter is valid only for VPC-type ECS instances that support IPv6. You cannot specify both this parameter and the <code>DestCidrIp</code> parameter at the same time.</p>
+         * <p>This parameter is valid only for VPC-type ECS instances that support IPv6. You cannot specify both this parameter and the <code>DestCidrIp</code> parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -470,9 +470,9 @@ public class RevokeSecurityGroupRequest extends TeaModel {
         public String ipv6DestCidrIp;
 
         /**
-         * <p>The source IPv6 Classless Inter-Domain Routing from which you want to revoke access permissions. CIDR format and IPv6 format IP address ranges are supported.</p>
+         * <p>The source IPv6 Classless Inter-Domain Routing from which you want to revoke access permissions. Both CIDR format and IPv6 format IP address ranges are supported.</p>
          * <blockquote>
-         * <p>This parameter is valid only for VPC-type ECS instances that support IPv6. Settings for this parameter and the <code>SourceCidrIp</code> parameter cannot be applied at the same time.</p>
+         * <p>This parameter is valid only for VPC-type ECS instances that support IPv6. You cannot configure settings for both this parameter and the <code>SourceCidrIp</code> parameter at the same time.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -482,12 +482,12 @@ public class RevokeSecurityGroupRequest extends TeaModel {
         public String ipv6SourceCidrIp;
 
         /**
-         * <p>The network interface controller (NIC) type of the security group rule. You do not need to specify the network interface controller (NIC) type for security group rules in a VPC. The default value is intranet, and only intranet is supported.</p>
+         * <p>The network interface controller (NIC) type of the security group rule. You do not need to configure the NIC type for VPC-type security group rules. The default value is intranet, and it can only be set to intranet.</p>
          * <blockquote>
-         * <p>The classic network feature has been taken offline. For details, see <a href="https://help.aliyun.com/document_detail/2833134.html">Offline notice</a>. The network interface controller (NIC) type for classic network security group rules. Valid values:</p>
+         * <p>The classic network feature has been retired. For details, see <a href="https://help.aliyun.com/document_detail/2833134.html">Retirement announcement</a>. The NIC type for classic network type security group rules. Valid values:</p>
          * <ul>
-         * <li>internet: public network interface controller (NIC).</li>
-         * <li>intranet: internal network interface controller (NIC).</li>
+         * <li>internet: public NIC.</li>
+         * <li>intranet: internal network NIC.</li>
          * </ul>
          * </blockquote>
          * 
@@ -501,7 +501,7 @@ public class RevokeSecurityGroupRequest extends TeaModel {
          * <p>The access permissions. Valid values: </p>
          * <ul>
          * <li>accept: allows access.</li>
-         * <li>drop: deny access without returning a rejection message. The initiator receives a message indicating that the request timeout or the connection failed.</li>
+         * <li>drop: denies access without returning a rejection message. This manifests as a request timeout or a failure to establish a connection on the initiator side.</li>
          * </ul>
          * <p>Default value: accept.</p>
          * 
@@ -512,12 +512,12 @@ public class RevokeSecurityGroupRequest extends TeaModel {
         public String policy;
 
         /**
-         * <p>The destination port range for the protocol specified in the security group rule. Valid values:</p>
+         * <p>The destination port range for the protocol opened in the security group. Valid values:</p>
          * <ul>
-         * <li>For TCP or UDP: 1 to 65535. Use a forward slash (/) to separate the start port and the end port. Example: 1/200.</li>
-         * <li>For ICMP: -1/-1.</li>
-         * <li>For GRE: -1/-1.</li>
-         * <li>For ALL: -1/-1.</li>
+         * <li>TCP/UDP: 1 to 65535. Separate the start port and the end port with a forward slash (/). Example: 1/200.</li>
+         * <li>ICMP: -1/-1.</li>
+         * <li>GRE: -1/-1.</li>
+         * <li>ALL: -1/-1.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -527,8 +527,8 @@ public class RevokeSecurityGroupRequest extends TeaModel {
         public String portRange;
 
         /**
-         * <p>The ID of the port list.</p>
-         * <p>You can call the <code>DescribePortRangeLists</code> operation to query the IDs of available port lists.</p>
+         * <p>The port list ID.</p>
+         * <p>You can call the <code>DescribePortRangeLists</code> operation to query available port list IDs.</p>
          * <p>If you specify the <code>Permissions.N.PortRange</code> parameter, this parameter is ignored.</p>
          * <p>For more information, see <a href="~~25412#SecurityGroupQuota1~~">Security group limits</a>.</p>
          * 
@@ -549,7 +549,7 @@ public class RevokeSecurityGroupRequest extends TeaModel {
         public String priority;
 
         /**
-         * <p>The source IPv4 Classless Inter-Domain Routing from which you want to revoke access permissions. CIDR format and IPv4 format IP address ranges are supported.</p>
+         * <p>The source IPv4 Classless Inter-Domain Routing from which you want to revoke access permissions. Both CIDR format and IPv4 format IP address ranges are supported.</p>
          * 
          * <strong>example:</strong>
          * <p>10.0.0.0/8</p>
@@ -571,7 +571,7 @@ public class RevokeSecurityGroupRequest extends TeaModel {
          * <ul>
          * <li><p>Advanced security groups do not support authorization between security groups.</p>
          * </li>
-         * <li><p>A basic security group can be authorized to access a maximum of 20 other security groups.</p>
+         * <li><p>A basic security group can be authorized to access up to 20 other security groups.</p>
          * </li>
          * </ul>
          * 
@@ -582,9 +582,9 @@ public class RevokeSecurityGroupRequest extends TeaModel {
         public String sourceGroupId;
 
         /**
-         * <p>The Alibaba Cloud account to which the source security group belongs when you revoke a cross-account authorization security group rule.</p>
+         * <p>The Alibaba Cloud account to which the source security group belongs when you revoke a cross-account security group rule.</p>
          * <ul>
-         * <li>If Settings for neither <code>SourceGroupOwnerAccount</code> nor <code>SourceGroupOwnerId</code> are applied, it is considered that you are revoking the access permissions from your other security groups.</li>
+         * <li>If neither <code>SourceGroupOwnerAccount</code> nor <code>SourceGroupOwnerId</code> is specified, the operation revokes access permissions from your other security groups.</li>
          * <li>If <code>SourceCidrIp</code> is specified, the <code>SourceGroupOwnerAccount</code> parameter is invalid.</li>
          * </ul>
          * 
@@ -595,9 +595,9 @@ public class RevokeSecurityGroupRequest extends TeaModel {
         public String sourceGroupOwnerAccount;
 
         /**
-         * <p>The ID of the Alibaba Cloud account to which the source security group belongs when you revoke a cross-account authorization security group rule.</p>
+         * <p>The ID of the Alibaba Cloud account to which the source security group belongs when you revoke a cross-account security group rule.</p>
          * <ul>
-         * <li>If Settings for neither <code>SourceGroupOwnerId</code> nor <code>SourceGroupOwnerAccount</code> are applied, it is considered that you are revoking the access permissions from your other security groups.</li>
+         * <li>If neither <code>SourceGroupOwnerId</code> nor <code>SourceGroupOwnerAccount</code> is specified, the operation revokes access permissions from your other security groups.</li>
          * <li>If <code>SourceCidrIp</code> is specified, the <code>SourceGroupOwnerId</code> parameter is invalid.</li>
          * </ul>
          * 
@@ -608,14 +608,14 @@ public class RevokeSecurityGroupRequest extends TeaModel {
         public Long sourceGroupOwnerId;
 
         /**
-         * <p>The source port range for the protocol specified in the security group rule. Valid values: </p>
+         * <p>The source port range for the protocol opened in the security group. Valid values: </p>
          * <ul>
-         * <li>For TCP or UDP: 1 to 65535. Use a forward slash (/) to separate the start port and the end port. Example: 1/200.</li>
-         * <li>For ICMP: -1/-1.</li>
-         * <li>For GRE: -1/-1.</li>
-         * <li>For ALL: -1/-1.</li>
+         * <li>TCP/UDP: 1 to 65535. Separate the start port and the end port with a forward slash (/). Example: 1/200.</li>
+         * <li>ICMP: -1/-1.</li>
+         * <li>GRE: -1/-1.</li>
+         * <li>ALL: -1/-1.</li>
          * </ul>
-         * <p>This parameter is used to support quintuple rules. For more information, see <a href="https://help.aliyun.com/document_detail/97439.html">Quintuple rules for security groups</a>.</p>
+         * <p>This parameter is used to support quintuple rules. For more information, see <a href="https://help.aliyun.com/document_detail/97439.html">Security group quintuple rules</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>80/80</p>
@@ -624,9 +624,9 @@ public class RevokeSecurityGroupRequest extends TeaModel {
         public String sourcePortRange;
 
         /**
-         * <p>The ID of the source prefix list from which you want to revoke access permissions. You can call the <a href="https://help.aliyun.com/document_detail/205046.html">DescribePrefixLists</a> operation to query the IDs of available prefix lists.</p>
+         * <p>The ID of the source prefix list from which you want to revoke access permissions. You can call the <a href="https://help.aliyun.com/document_detail/205046.html">DescribePrefixLists</a> operation to query available prefix list IDs.</p>
          * <p>Precautions:</p>
-         * <p>If you specify one of the <code>SourceCidrIp</code>, <code>Ipv6SourceCidrIp</code>, and <code>SourceGroupId</code> parameters, this parameter is ignored.</p>
+         * <p>If you specify one of the <code>SourceCidrIp</code>, <code>Ipv6SourceCidrIp</code>, or <code>SourceGroupId</code> parameters, this parameter is ignored.</p>
          * <p>For more information, see <a href="~~25412#SecurityGroupQuota1~~">Security group limits</a>.</p>
          * 
          * <strong>example:</strong>

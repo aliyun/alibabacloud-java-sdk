@@ -14,10 +14,10 @@ public class DeleteVscRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>Specifies whether to perform only a dry run on the request. Valid values:</p>
+     * <p>Specifies whether to only perform a dry run for the request. Valid values:</p>
      * <ul>
-     * <li>true: performs a dry run and does not query the resource status. The system checks whether your AccessKey pair is valid, whether the Resource Access Management (RAM) user has the required authorization, and whether the required parameters are specified. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.</li>
-     * <li>false: sends a normal request. If the request passes the dry run, a 2xx HTTP status code is returned and the resource status is queried.
+     * <li>true: sends a dry run request and does not query the resource status. The system checks whether your AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether the required parameters are specified. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, the DryRunOperation error code is returned.</li>
+     * <li>false: sends a normal request. If the request passes the dry run, a 2XX HTTP status code is returned and the resource status is queried.
      * Default value: false.</li>
      * </ul>
      * 

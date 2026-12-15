@@ -14,7 +14,7 @@ public class AttachDiskRequest extends TeaModel {
      * </ul>
      * <p>Default value: false.</p>
      * <blockquote>
-     * <p>If you set Bootable to true, the destination ECS instance must not have a system disk attached.</p>
+     * <p>If you set <code>Bootable</code> to <code>true</code>, the target ECS instance must not have a system disk.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -32,11 +32,11 @@ public class AttachDiskRequest extends TeaModel {
      * <p>Default value: false.</p>
      * <p>When you configure this parameter, take note of the following items:</p>
      * <ul>
-     * <li><p>If you set DeleteWithInstance to false and the ECS instance is locked for security reasons (that is, <code>{&quot;OperationLocks&quot;: {&quot;LockReason&quot; : &quot;security&quot;}}</code> is returned), this property of the disk is ignored and the disk is released along with the instance when the instance is released.</p>
+     * <li><p>If you set <code>DeleteWithInstance</code> to <code>false</code> and the ECS instance is locked for security reasons (that is, <code>OperationLocks</code> contains <code>&quot;LockReason&quot; : &quot;security&quot;</code>), the disk is released together with the instance regardless of this attribute.</p>
      * </li>
-     * <li><p>If the destination disk you want to attach is an elastic ephemeral disk, you must set DeleteWithInstance to true.</p>
+     * <li><p>If the target disk you want to attach is an elastic ephemeral disk, you must set the <code>DeleteWithInstance</code> parameter to <code>true</code>.</p>
      * </li>
-     * <li><p>This parameter cannot be configured for disks with the multi-attach feature enabled.</p>
+     * <li><p>Disks with the multi-attach feature enabled do not support this parameter.</p>
      * </li>
      * </ul>
      * 
@@ -49,7 +49,7 @@ public class AttachDiskRequest extends TeaModel {
     /**
      * <p>The device name of the disk.</p>
      * <blockquote>
-     * <p>This parameter will be deprecated. To improve compatibility, use other parameters to identify the disk.</p>
+     * <p>This parameter is being deprecated. To improve compatibility, we recommend that you use other parameters to identify the disk.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -59,9 +59,9 @@ public class AttachDiskRequest extends TeaModel {
     public String device;
 
     /**
-     * <p>The ID of the disk that you want to attach. The disk (DiskId) and the instance (InstanceId) must reside in the same zone.</p>
+     * <p>The ID of the disk that you want to attach. The disk (<code>DiskId</code>) and the instance (<code>InstanceId</code>) must reside in the same zone.</p>
      * <blockquote>
-     * <p>You can attach both data disks and system disks. For the related constraints, see the operation description section above.</p>
+     * <p>You can attach data disks and system disks. For the related constraints, see the operation description section above.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -79,7 +79,7 @@ public class AttachDiskRequest extends TeaModel {
      * </ul>
      * <p>Default value: false.</p>
      * <blockquote>
-     * <p>Currently, only regional Enterprise SSDs (ESSDs) (cloud_regional_disk_auto) support setting this parameter to true.</p>
+     * <p>Only regional Enterprise SSDs (cloud_regional_disk_auto) support setting this parameter to true.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -101,9 +101,9 @@ public class AttachDiskRequest extends TeaModel {
     /**
      * <p>The name of the SSH key pair to bind to a Linux ECS instance when you attach a system disk.</p>
      * <ul>
-     * <li><p>Windows Server: SSH key pairs are not supported. Even if you specify this parameter, only the Password configuration takes effect.</p>
+     * <li><p>Windows Server: SSH key pairs are not supported. If you specify this parameter, only the <code>Password</code> configuration takes effect.</p>
      * </li>
-     * <li><p>Linux: Password logon is disabled by default.</p>
+     * <li><p>Linux: Password logon is disabled.</p>
      * </li>
      * </ul>
      * 
@@ -120,12 +120,12 @@ public class AttachDiskRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The logon password for the instance, which is configured when you attach a system disk. This parameter takes effect only for the administrator and root usernames. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. The following special characters are supported:</p>
-     * <pre><code>()`~!@#$%^&amp;*-_+=|{}[]:;\\&quot;&lt;&gt;,.?/
+     * <p>The logon password of the instance, which is configured when you attach a system disk. This parameter takes effect only for the administrator and root usernames. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include:</p>
+     * <pre><code>()`~!@#$%^&amp;*-_+=|{}[]:;\&quot;&lt;&gt;,.?/
      * </code></pre>
      * <p>For Windows instances, the password cannot start with a forward slash (/).</p>
      * <blockquote>
-     * <p>If you specify the Password parameter, use HTTPS to send the request to prevent password leaks.</p>
+     * <p>If you specify the <code>Password</code> parameter, send requests over HTTPS to prevent password leaks.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

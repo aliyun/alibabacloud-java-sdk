@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ResizeDiskRequest extends TeaModel {
     /**
-     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">Ensure idempotence</a>.</p>
+     * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The <strong>ClientToken</strong> value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see <a href="https://help.aliyun.com/document_detail/25693.html">How to ensure idempotence</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>123e4567-e89b-12d3-a456-426655440000</p>
@@ -14,7 +14,7 @@ public class ResizeDiskRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The disk ID. You can call the <a href="https://help.aliyun.com/document_detail/25514.html">DescribeDisks</a> operation to query the disk ID.</p>
+     * <p>The cloud disk ID. You can call the <a href="https://help.aliyun.com/document_detail/25514.html">DescribeDisks</a> operation to query the cloud disk ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,29 +24,29 @@ public class ResizeDiskRequest extends TeaModel {
     public String diskId;
 
     /**
-     * <p>The target capacity for the disk scale-out. Unit: GiB. Valid values:</p>
+     * <p>The target capacity of the disk after the scale-out. Unit: GiB. Valid values:</p>
      * <ul>
-     * <li><p>System disks:</p>
+     * <li><p>System disk:</p>
      * <ul>
-     * <li>Basic disks: 20 to 500.</li>
-     * <li>Enterprise SSDs:<ul>
+     * <li>Basic disk: 20 to 500.</li>
+     * <li>Enterprise SSD:<ul>
      * <li>PL0: 1 to 2048.</li>
      * <li>PL1: 20 to 2048.</li>
      * <li>PL2: 461 to 2048.</li>
      * <li>PL3: 1261 to 2048.</li>
      * </ul>
      * </li>
-     * <li>ESSD AutoPL disks: 1 to 2048.</li>
+     * <li>ESSD AutoPL disk: 1 to 2048.</li>
      * <li>Other disk types: 20 to 2048.</li>
      * </ul>
      * </li>
-     * <li><p>Data disks:</p>
+     * <li><p>Data disk:</p>
      * <ul>
-     * <li><p>Ultra disks (cloud_efficiency): 20 to 32768.</p>
+     * <li><p>Ultra disk (cloud_efficiency): 20 to 32768.</p>
      * </li>
-     * <li><p>Standard SSDs (cloud_ssd): 20 to 32768.</p>
+     * <li><p>Standard SSD (cloud_ssd): 20 to 32768.</p>
      * </li>
-     * <li><p>Enterprise SSDs (cloud_essd): The valid values vary based on the <code>PerformanceLevel</code> parameter. You can invoke the <a href="https://help.aliyun.com/document_detail/25514.html">DescribeDisks</a> operation to query disk information and check the valid values based on the <code>PerformanceLevel</code> parameter in the response.</p>
+     * <li><p>Enterprise SSD (cloud_essd): The valid values vary based on the <code>PerformanceLevel</code> parameter. You can invoke the <a href="https://help.aliyun.com/document_detail/25514.html">DescribeDisks</a> operation to query disk information and check the value of the <code>PerformanceLevel</code> parameter in the response.</p>
      * <ul>
      * <li>PL0: 1 to 65536.</li>
      * <li>PL1: 20 to 65536.</li>
@@ -54,22 +54,22 @@ public class ResizeDiskRequest extends TeaModel {
      * <li>PL3: 1261 to 65536.</li>
      * </ul>
      * </li>
-     * <li><p>Basic disks (cloud): 5 to 2000.</p>
+     * <li><p>Basic disk (cloud): 5 to 2000.</p>
      * </li>
-     * <li><p>ESSD AutoPL disks (cloud_auto): 1 to 65536.
+     * <li><p>ESSD AutoPL disk (cloud_auto): 1 to 65536.
      * &lt;props=&quot;china&quot;&gt;</p>
      * </li>
-     * <li><p>ESSD Entry disks (cloud_essd_entry): 10 to 32768.</p>
+     * <li><p>ESSD Entry disk (cloud_essd_entry): 10 to 32768.</p>
      * </li>
-     * <li><p>Standard Edition elastic ephemeral disks (elastic_ephemeral_disk_standard): 64 to 8192.</p>
+     * <li><p>Elastic ephemeral disk - Standard Edition (elastic_ephemeral_disk_standard): 64 to 8192.</p>
      * </li>
-     * <li><p>Premium Edition elastic ephemeral disks (elastic_ephemeral_disk_premium): 64 to 8192.</p>
+     * <li><p>Elastic ephemeral disk - Premium Edition (elastic_ephemeral_disk_premium): 64 to 8192.</p>
      * </li>
      * </ul>
      * </li>
      * </ul>
      * <blockquote>
-     * <p>The specified new capacity must be greater than the original capacity. Otherwise, an error is returned when you invoke the API operation.</p>
+     * <p>The specified new disk capacity must be greater than the original disk capacity. Otherwise, an error is returned when you invoke the API.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -92,11 +92,11 @@ public class ResizeDiskRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The method for disk scale-out. Valid values:</p>
+     * <p>The method used to scale out the disk. Valid values:</p>
      * <ul>
-     * <li><p>offline (default): offline scale-out. After the scale-out, you must <a href="https://help.aliyun.com/document_detail/25440.html">restart the instance</a> in the console or invoke the <a href="https://help.aliyun.com/document_detail/25502.html">RebootInstance</a> API operation for the scale-out to take effect.</p>
+     * <li><p>offline: offline scale-out. This is the default value. After the scale-out, you must <a href="https://help.aliyun.com/document_detail/25440.html">restart the instance</a> in the console or invoke the <a href="https://help.aliyun.com/document_detail/25502.html">RebootInstance</a> API for the changes to take effect.</p>
      * </li>
-     * <li><p>online: online scale-out. The scale-out is completed without the need to restart the instance. This value is supported for ultra disks, standard SSDs, enterprise SSDs, and elastic ephemeral disks.</p>
+     * <li><p>online: online scale-out. The disk is scaled out without the need to restart the instance. This value supports ultra disks, standard SSDs, enterprise SSDs, and elastic ephemeral disks.</p>
      * </li>
      * </ul>
      * 

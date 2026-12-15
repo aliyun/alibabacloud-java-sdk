@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribePriceResponseBody extends TeaModel {
     /**
-     * <p>The price information, including the price and discount rules.</p>
+     * <p>The price information, including prices and discount rules.</p>
      */
     @NameInMap("PriceInfo")
     public DescribePriceResponseBodyPriceInfo priceInfo;
@@ -174,7 +174,7 @@ public class DescribePriceResponseBody extends TeaModel {
     public static class DescribePriceResponseBodyPriceInfoPrice extends TeaModel {
         /**
          * <p>The currency unit.</p>
-         * <p>China site: CNY.</p>
+         * <p>Chinese site: CNY.</p>
          * <p>International site: USD.</p>
          * 
          * <strong>example:</strong>
@@ -280,7 +280,7 @@ public class DescribePriceResponseBody extends TeaModel {
     public static class DescribePriceResponseBodyPriceInfoRelatedPriceMarketplaceImagePrice extends TeaModel {
         /**
          * <p>The currency unit.</p>
-         * <p>China site: CNY.</p>
+         * <p>Chinese site: CNY.</p>
          * <p>International site: USD.</p>
          * 
          * <strong>example:</strong>
@@ -357,7 +357,7 @@ public class DescribePriceResponseBody extends TeaModel {
 
     public static class DescribePriceResponseBodyPriceInfoRelatedPrice extends TeaModel {
         /**
-         * <p>The Alibaba Cloud Marketplace image price.</p>
+         * <p>The price of the Alibaba Cloud Marketplace image.</p>
          */
         @NameInMap("MarketplaceImagePrice")
         public DescribePriceResponseBodyPriceInfoRelatedPriceMarketplaceImagePrice marketplaceImagePrice;

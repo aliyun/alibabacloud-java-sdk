@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDiskAttachmentsRequest extends TeaModel {
     /**
-     * <p>The disk ID.</p>
+     * <p>The cloud disk ID.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class DescribeDiskAttachmentsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token. Obtain the value from the NextToken response parameter of the previous call. Do not specify this parameter in the first call.</p>
+     * <p>The pagination token. Obtain the value from the NextToken response parameter of the previous call. Do not specify this parameter for the first call.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAdDWBF2****</p>
@@ -36,7 +36,7 @@ public class DescribeDiskAttachmentsRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The region ID.</p>
+     * <p>The region ID of the cloud disk.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

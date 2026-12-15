@@ -19,7 +19,7 @@ public class DescribeImageComponentsRequest extends TeaModel {
     public String componentType;
 
     /**
-     * <p>The component version number in the major.minor.patch format. Each part must be a non-negative integer. You can also use the wildcard character (\*) to replace one part for fuzzy matching.</p>
+     * <p>The component version number in the major.minor.patch format. Each part must be a non-negative integer. You can also use the wildcard character (*) to replace one part for fuzzy matching.</p>
      * <blockquote>
      * <p>This parameter takes effect only when Name is specified.</p>
      * </blockquote>

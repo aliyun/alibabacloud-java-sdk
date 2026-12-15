@@ -8,7 +8,7 @@ public class DescribeImagePipelinesResponseBody extends TeaModel {
     public DescribeImagePipelinesResponseBodyImagePipeline imagePipeline;
 
     /**
-     * <p>The number of rows returned per page during paging in a paged query.</p>
+     * <p>The number of entries returned per page in a paging query.</p>
      * 
      * <strong>example:</strong>
      * <p>50</p>
@@ -17,7 +17,7 @@ public class DescribeImagePipelinesResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The pagination token returned by the current request. For more information, see the operation description.</p>
+     * <p>The query token returned by this call. For more information, see the operation description.</p>
      * 
      * <strong>example:</strong>
      * <p>AAAAAdDWBF2****</p>
@@ -108,6 +108,13 @@ public class DescribeImagePipelinesResponseBody extends TeaModel {
     }
 
     public static class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetAdvancedOptions extends TeaModel {
+        /**
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("CompleteOnImageInstantAccess")
+        public Boolean completeOnImageInstantAccess;
+
         @NameInMap("ImageNameSuffix")
         public String imageNameSuffix;
 
@@ -117,6 +124,14 @@ public class DescribeImagePipelinesResponseBody extends TeaModel {
         public static DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetAdvancedOptions build(java.util.Map<String, ?> map) throws Exception {
             DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetAdvancedOptions self = new DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetAdvancedOptions();
             return TeaModel.build(map, self);
+        }
+
+        public DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetAdvancedOptions setCompleteOnImageInstantAccess(Boolean completeOnImageInstantAccess) {
+            this.completeOnImageInstantAccess = completeOnImageInstantAccess;
+            return this;
+        }
+        public Boolean getCompleteOnImageInstantAccess() {
+            return this.completeOnImageInstantAccess;
         }
 
         public DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetAdvancedOptions setImageNameSuffix(String imageNameSuffix) {
@@ -469,9 +484,11 @@ public class DescribeImagePipelinesResponseBody extends TeaModel {
         public String platform;
 
         @NameInMap("RetainImportedImage")
+        @Deprecated
         public Boolean retainImportedImage;
 
         @NameInMap("RetentionStrategy")
+        @Deprecated
         public String retentionStrategy;
 
         @NameInMap("RoleName")
@@ -562,6 +579,7 @@ public class DescribeImagePipelinesResponseBody extends TeaModel {
             return this.platform;
         }
 
+        @Deprecated
         public DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetImportImageOptions setRetainImportedImage(Boolean retainImportedImage) {
             this.retainImportedImage = retainImportedImage;
             return this;
@@ -570,6 +588,7 @@ public class DescribeImagePipelinesResponseBody extends TeaModel {
             return this.retainImportedImage;
         }
 
+        @Deprecated
         public DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetImportImageOptions setRetentionStrategy(String retentionStrategy) {
             this.retentionStrategy = retentionStrategy;
             return this;
@@ -584,6 +603,104 @@ public class DescribeImagePipelinesResponseBody extends TeaModel {
         }
         public String getRoleName() {
             return this.roleName;
+        }
+
+    }
+
+    public static class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsCpuCores extends TeaModel {
+        @NameInMap("CpuCore")
+        public java.util.List<Integer> cpuCore;
+
+        public static DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsCpuCores build(java.util.Map<String, ?> map) throws Exception {
+            DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsCpuCores self = new DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsCpuCores();
+            return TeaModel.build(map, self);
+        }
+
+        public DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsCpuCores setCpuCore(java.util.List<Integer> cpuCore) {
+            this.cpuCore = cpuCore;
+            return this;
+        }
+        public java.util.List<Integer> getCpuCore() {
+            return this.cpuCore;
+        }
+
+    }
+
+    public static class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsInstanceTypeFamilies extends TeaModel {
+        @NameInMap("InstanceTypeFamily")
+        public java.util.List<String> instanceTypeFamily;
+
+        public static DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsInstanceTypeFamilies build(java.util.Map<String, ?> map) throws Exception {
+            DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsInstanceTypeFamilies self = new DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsInstanceTypeFamilies();
+            return TeaModel.build(map, self);
+        }
+
+        public DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsInstanceTypeFamilies setInstanceTypeFamily(java.util.List<String> instanceTypeFamily) {
+            this.instanceTypeFamily = instanceTypeFamily;
+            return this;
+        }
+        public java.util.List<String> getInstanceTypeFamily() {
+            return this.instanceTypeFamily;
+        }
+
+    }
+
+    public static class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsMemorySizes extends TeaModel {
+        @NameInMap("MemorySize")
+        public java.util.List<Float> memorySize;
+
+        public static DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsMemorySizes build(java.util.Map<String, ?> map) throws Exception {
+            DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsMemorySizes self = new DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsMemorySizes();
+            return TeaModel.build(map, self);
+        }
+
+        public DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsMemorySizes setMemorySize(java.util.List<Float> memorySize) {
+            this.memorySize = memorySize;
+            return this;
+        }
+        public java.util.List<Float> getMemorySize() {
+            return this.memorySize;
+        }
+
+    }
+
+    public static class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptions extends TeaModel {
+        @NameInMap("CpuCores")
+        public DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsCpuCores cpuCores;
+
+        @NameInMap("InstanceTypeFamilies")
+        public DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsInstanceTypeFamilies instanceTypeFamilies;
+
+        @NameInMap("MemorySizes")
+        public DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsMemorySizes memorySizes;
+
+        public static DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptions build(java.util.Map<String, ?> map) throws Exception {
+            DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptions self = new DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptions();
+            return TeaModel.build(map, self);
+        }
+
+        public DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptions setCpuCores(DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsCpuCores cpuCores) {
+            this.cpuCores = cpuCores;
+            return this;
+        }
+        public DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsCpuCores getCpuCores() {
+            return this.cpuCores;
+        }
+
+        public DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptions setInstanceTypeFamilies(DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsInstanceTypeFamilies instanceTypeFamilies) {
+            this.instanceTypeFamilies = instanceTypeFamilies;
+            return this;
+        }
+        public DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsInstanceTypeFamilies getInstanceTypeFamilies() {
+            return this.instanceTypeFamilies;
+        }
+
+        public DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptions setMemorySizes(DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsMemorySizes memorySizes) {
+            this.memorySizes = memorySizes;
+            return this;
+        }
+        public DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsMemorySizes getMemorySizes() {
+            return this.memorySizes;
         }
 
     }
@@ -603,6 +720,29 @@ public class DescribeImagePipelinesResponseBody extends TeaModel {
         }
         public java.util.List<String> getRepairItem() {
             return this.repairItem;
+        }
+
+    }
+
+    public static class DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetResourceRetentionOptions extends TeaModel {
+        /**
+         * <strong>example:</strong>
+         * <p>RetainOnlyFailed</p>
+         */
+        @NameInMap("ImportImageRetentionStrategy")
+        public String importImageRetentionStrategy;
+
+        public static DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetResourceRetentionOptions build(java.util.Map<String, ?> map) throws Exception {
+            DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetResourceRetentionOptions self = new DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetResourceRetentionOptions();
+            return TeaModel.build(map, self);
+        }
+
+        public DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetResourceRetentionOptions setImportImageRetentionStrategy(String importImageRetentionStrategy) {
+            this.importImageRetentionStrategy = importImageRetentionStrategy;
+            return this;
+        }
+        public String getImportImageRetentionStrategy() {
+            return this.importImageRetentionStrategy;
         }
 
     }
@@ -723,6 +863,9 @@ public class DescribeImagePipelinesResponseBody extends TeaModel {
         @NameInMap("InstanceType")
         public String instanceType;
 
+        @NameInMap("InstanceTypeFamilyOptions")
+        public DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptions instanceTypeFamilyOptions;
+
         @NameInMap("InternetMaxBandwidthOut")
         public Integer internetMaxBandwidthOut;
 
@@ -741,6 +884,16 @@ public class DescribeImagePipelinesResponseBody extends TeaModel {
 
         @NameInMap("ResourceGroupId")
         public String resourceGroupId;
+
+        @NameInMap("ResourceRetentionOptions")
+        public DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetResourceRetentionOptions resourceRetentionOptions;
+
+        /**
+         * <strong>example:</strong>
+         * <p>sg-bp1xxxxxxx</p>
+         */
+        @NameInMap("SecurityGroupId")
+        public String securityGroupId;
 
         @NameInMap("SystemDiskSize")
         public Integer systemDiskSize;
@@ -884,6 +1037,14 @@ public class DescribeImagePipelinesResponseBody extends TeaModel {
             return this.instanceType;
         }
 
+        public DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSet setInstanceTypeFamilyOptions(DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptions instanceTypeFamilyOptions) {
+            this.instanceTypeFamilyOptions = instanceTypeFamilyOptions;
+            return this;
+        }
+        public DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptions getInstanceTypeFamilyOptions() {
+            return this.instanceTypeFamilyOptions;
+        }
+
         public DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSet setInternetMaxBandwidthOut(Integer internetMaxBandwidthOut) {
             this.internetMaxBandwidthOut = internetMaxBandwidthOut;
             return this;
@@ -931,6 +1092,22 @@ public class DescribeImagePipelinesResponseBody extends TeaModel {
         }
         public String getResourceGroupId() {
             return this.resourceGroupId;
+        }
+
+        public DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSet setResourceRetentionOptions(DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetResourceRetentionOptions resourceRetentionOptions) {
+            this.resourceRetentionOptions = resourceRetentionOptions;
+            return this;
+        }
+        public DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetResourceRetentionOptions getResourceRetentionOptions() {
+            return this.resourceRetentionOptions;
+        }
+
+        public DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSet setSecurityGroupId(String securityGroupId) {
+            this.securityGroupId = securityGroupId;
+            return this;
+        }
+        public String getSecurityGroupId() {
+            return this.securityGroupId;
         }
 
         public DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSet setSystemDiskSize(Integer systemDiskSize) {

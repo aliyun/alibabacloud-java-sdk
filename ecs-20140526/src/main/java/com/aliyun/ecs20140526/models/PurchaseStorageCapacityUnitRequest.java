@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class PurchaseStorageCapacityUnitRequest extends TeaModel {
     /**
-     * <p>The number of SCUs that you want to purchase. Valid values: 1 to 20.</p>
+     * <p>The number of SCUs to purchase. Valid values: 1 to 20.</p>
      * <p>Default value: 1.</p>
      * 
      * <strong>example:</strong>
@@ -43,7 +43,7 @@ public class PurchaseStorageCapacityUnitRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The source of the request. Default value: OpenAPI. You do not need to specify this parameter.</p>
+     * <p>The source of the request. Default value: OpenAPI. You do not need to manually set this parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>OpenAPI</p>
@@ -52,7 +52,7 @@ public class PurchaseStorageCapacityUnitRequest extends TeaModel {
     public String fromApp;
 
     /**
-     * <p>The name of the SCU. The name must be 2 to 128 characters in length, and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter or a Chinese character, and cannot start with <code>http://</code> or <code>https://</code>.</p>
+     * <p>The name of the storage capacity unit (SCU). The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with <code>http://</code> or <code>https://</code>. It can contain digits, colons (:), underscores (_), and hyphens (-).</p>
      * 
      * <strong>example:</strong>
      * <p>ScuPurchaseDemo</p>
@@ -121,7 +121,7 @@ public class PurchaseStorageCapacityUnitRequest extends TeaModel {
 
     /**
      * <p>The effective period of the SCU. The effective period cannot be more than 180 days after the creation time. Specify the time in the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in the yyyy-MM-ddTHHZ format. The time must be in UTC.</p>
-     * <p>Default value: none, which indicates that the SCU takes effect from the creation time.</p>
+     * <p>Default value: none, which indicates that the effective period of the SCU starts from the creation time.</p>
      * 
      * <strong>example:</strong>
      * <p>2020-09-09T02Z</p>

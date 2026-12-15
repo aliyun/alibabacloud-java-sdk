@@ -5,19 +5,19 @@ import com.aliyun.tea.*;
 
 public class ModifyImageSharePermissionRequest extends TeaModel {
     /**
-     * <p>The Alibaba Cloud account ID for shared image authorization. Valid values of N: 1 to 10. If you commit more than 10 Alibaba Cloud account IDs at a time, the system processes only the first 10 account IDs and ignores the rest.</p>
+     * <p>The Alibaba Cloud account ID for the shared image authorization. Valid values of N: 1 to 10. If you commit more than 10 Alibaba Cloud accounts at a time, the system processes only the first 10 accounts and ignores the rest.</p>
      * 
      * <strong>example:</strong>
-     * <p>1234567890</p>
+     * <p>[&quot;1234567890&quot;]</p>
      */
     @NameInMap("AddAccount")
     public java.util.List<String> addAccount;
 
     /**
-     * <p>Specifies whether to only precheck the request. Valid values:</p>
+     * <p>Specifies whether to perform only a dry run on the request. Valid values:</p>
      * <ul>
-     * <li>true: sends a precheck request without modifying the image sharing permissions. If the check passes, the DryRunOperation error code is returned.</li>
-     * <li>false: sends a regular request and modifies the image sharing permissions if the check passes.</li>
+     * <li>true: Performs a dry run without modifying the image sharing permissions. If the request passes the dry run, the <code>DryRunOperation</code> error code is returned.</li>
+     * <li>false: Performs a regular request. If the request passes the check, the image sharing permissions are modified.</li>
      * </ul>
      * <p>Default value: false.</p>
      */
@@ -27,7 +27,7 @@ public class ModifyImageSharePermissionRequest extends TeaModel {
     /**
      * <p>The ID of the custom image to be shared.</p>
      * <blockquote>
-     * <p>Notice: Images with service key encryption can no longer be shared. Only images encrypted by using a customer master key (CMK) can be shared. An error is reported if you attempt to share an image with service key encryption.</p>
+     * <p>Notice: Images encrypted by using a service key are no longer supported for sharing. Only images encrypted by using a customer master key (CMK) can be shared. An error is reported if you attempt to share an image encrypted by using a service key.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -38,10 +38,10 @@ public class ModifyImageSharePermissionRequest extends TeaModel {
     public String imageId;
 
     /**
-     * <p>Specifies whether to publish or unpublish the community image. Valid values:</p>
+     * <p>Specifies whether to publish or unpublish the image as a community image. Valid values:</p>
      * <ul>
-     * <li>true: publishes the image as a community image.</li>
-     * <li>false: unpublishes the image and changes it to a regular image. If the image is already a regular image, no changes are made.</li>
+     * <li>true: Publishes the image as a community image.</li>
+     * <li>false: Unpublishes the image and reverts it to a regular image. If the image is already a regular image, no changes are made.</li>
      * </ul>
      * <p>Default value: false.</p>
      * 
@@ -79,10 +79,10 @@ public class ModifyImageSharePermissionRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The Alibaba Cloud account ID to delete from image sharing. Valid values of N: 1 to 10. If you commit more than 10 Alibaba Cloud account IDs at a time, the system processes only the first 10 account IDs and ignores the rest.</p>
+     * <p>The Alibaba Cloud account ID from which you want to delete the image sharing. Valid values of N: 1 to 10. If you commit more than 10 Alibaba Cloud accounts at a time, the system processes only the first 10 accounts and ignores the rest.</p>
      * 
      * <strong>example:</strong>
-     * <p>1234567890</p>
+     * <p>[&quot;1234567890&quot;]</p>
      */
     @NameInMap("RemoveAccount")
     public java.util.List<String> removeAccount;

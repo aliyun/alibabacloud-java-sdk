@@ -5,8 +5,8 @@ import com.aliyun.tea.*;
 
 public class ModifyDiskDeploymentRequest extends TeaModel {
     /**
-     * <p>The new disk type. This parameter is valid only during disk migration between different dedicated block storage clusters. Only cloud_essd (ESSD) is supported.</p>
-     * <p>Default value: empty, which indicates that the disk type is not changed.</p>
+     * <p>The new disk category. This parameter is valid only during migration between different dedicated block storage clusters. Currently, only cloud_essd (ESSD) is supported.</p>
+     * <p>Default value: empty. An empty value indicates that the disk category is not changed.</p>
      * 
      * <strong>example:</strong>
      * <p>cloud_essd</p>
@@ -25,10 +25,10 @@ public class ModifyDiskDeploymentRequest extends TeaModel {
     public String diskId;
 
     /**
-     * <p>Specifies whether to perform a dry run. Valid values:</p>
+     * <p>Specifies whether to only perform a dry run for this request. Valid values:</p>
      * <ul>
-     * <li>true: performs a dry run without executing the request. The system checks whether required parameters are specified, the request format is valid, service limits are met, and ECS resources are sufficient. If the request fails the check, the corresponding error is returned. If the request passes the check, the DryRunOperation error code is returned.</li>
-     * <li>false: executes the request. If the request passes the check, a 2xx HTTP status code is returned and the disk is migrated.</li>
+     * <li>true: sends a dry run request. The system checks whether required parameters are specified, the request format is valid, and business limits and ECS inventory are met. If the dry run fails, the system returns the corresponding error. If the dry run succeeds, the system returns the DryRunOperation error code.</li>
+     * <li>false: sends a normal request. If the request passes the dry run, the system returns a 2XX HTTP status code and directly performs disk migration.</li>
      * </ul>
      * <p>Default value: false.</p>
      * 
@@ -45,12 +45,12 @@ public class ModifyDiskDeploymentRequest extends TeaModel {
     public Long ownerId;
 
     /**
-     * <p>The new ESSD performance level. This parameter is valid only during disk migration between different dedicated block storage clusters. Valid values:</p>
+     * <p>The new ESSD performance level. This parameter is valid only during migration between different dedicated block storage clusters. Valid values:</p>
      * <ul>
-     * <li>PL0: A single ESSD can deliver up to 10,000 random read/write IOPS.</li>
-     * <li>PL1: A single ESSD can deliver up to 50,000 random read/write IOPS.</li>
+     * <li>PL0: A single disk can deliver up to 10,000 random read/write IOPS.</li>
+     * <li>PL1: A single disk can deliver up to 50,000 random read/write IOPS.</li>
      * </ul>
-     * <p>Default value: empty, which indicates that the performance level is not changed.</p>
+     * <p>Default value: empty. An empty value indicates that the ESSD performance level is not changed.</p>
      * 
      * <strong>example:</strong>
      * <p>PL1</p>
@@ -70,7 +70,7 @@ public class ModifyDiskDeploymentRequest extends TeaModel {
      * <li>To migrate a disk to a dedicated block storage cluster, you must specify <code>StorageClusterId</code>.</li>
      * <li>To migrate a disk to a public cloud block storage cluster, you must leave <code>StorageClusterId</code> empty.</li>
      * </ul>
-     * <p>Default value: empty, which indicates that the disk is migrated to a public cloud block storage cluster.</p>
+     * <p>Default value: empty. An empty value indicates that the disk is migrated to a public cloud block storage cluster.</p>
      * 
      * <strong>example:</strong>
      * <p>dbsc-cn-c4d2uea****</p>

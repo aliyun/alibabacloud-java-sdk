@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteDiagnosticReportsRequest extends TeaModel {
     /**
-     * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the latest Alibaba Cloud regions.</p>
+     * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to view the latest Alibaba Cloud region list.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,7 +15,7 @@ public class DeleteDiagnosticReportsRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The IDs of the diagnostic reports. A maximum of 100 IDs are supported.</p>
+     * <p>The IDs of the diagnostic reports. You can specify up to 100 IDs.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("ReportIds")

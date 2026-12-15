@@ -14,7 +14,7 @@ public class ApplyAutoSnapshotPolicyRequest extends TeaModel {
     public Long resourceOwnerId;
 
     /**
-     * <p>The ID of the target automatic snapshot policy.</p>
+     * <p>The ID of the automatic snapshot policy.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class ApplyAutoSnapshotPolicyRequest extends TeaModel {
     public String autoSnapshotPolicyId;
 
     /**
-     * <p>The IDs of one or more cloud disks. The value is a JSON array. Separate multiple cloud disk IDs with commas (,).</p>
+     * <p>The IDs of one or more disks. Specify the value as a JSON array. Separate multiple disk IDs with commas (,).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -34,7 +34,7 @@ public class ApplyAutoSnapshotPolicyRequest extends TeaModel {
     public String diskIds;
 
     /**
-     * <p>The region ID of the automatic snapshot policy and the cloud disks. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</p>
+     * <p>The region ID of the automatic snapshot policy and the disk. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
