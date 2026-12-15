@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAuditRiskRulesRequest extends TeaModel {
     /**
-     * <p>The alert source to filter by. Valid values: <code>DSC</code> (audit alerts) and <code>DSC_SLOW_SQL</code> (slow query logs).</p>
+     * <p>The alert source used for filtering. Valid values: <code>DSC</code> (audit alerts) and <code>DSC_SLOW_SQL</code> (slow query logs).</p>
      * 
      * <strong>example:</strong>
      * <p>DSC</p>
@@ -14,7 +14,7 @@ public class ListAuditRiskRulesRequest extends TeaModel {
     public String alarmSource;
 
     /**
-     * <p>The number of the page to return. Pages start from <code>1</code>. Default value: <code>1</code>.</p>
+     * <p>The page number to query. The starting value and default value are both <code>1</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -41,7 +41,7 @@ public class ListAuditRiskRulesRequest extends TeaModel {
     public Long handleStartTime;
 
     /**
-     * <p>The risk handling status to filter by. Valid values: <code>UNPROCESSED</code> (unhandled), <code>PROCESSING</code> (processing), <code>PROCESSED</code> (handled), <code>PART_PROCESSED</code> (partially handled), and <code>FAIL_PROCESSED</code> (handling failed).</p>
+     * <p>The risk handling status used for filtering. Valid values: <code>UNPROCESSED</code> (unhandled), <code>PROCESSING</code> (handling), <code>PROCESSED</code> (handled), <code>PART_PROCESSED</code> (partially handled), and <code>FAIL_PROCESSED</code> (handling failed).</p>
      * 
      * <strong>example:</strong>
      * <p>PROCESSED</p>
@@ -50,7 +50,7 @@ public class ListAuditRiskRulesRequest extends TeaModel {
     public String handleStatus;
 
     /**
-     * <p>The ID of the asset instance to filter by.</p>
+     * <p>The ID of the asset instance used for filtering.</p>
      * 
      * <strong>example:</strong>
      * <p>rm-2ze1abcdefgh****</p>
@@ -59,7 +59,7 @@ public class ListAuditRiskRulesRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The number of rule records to return on each page. Default value: <code>10</code>. Maximum value: <code>50</code>.</p>
+     * <p>The number of rule records returned per page. Default value: <code>10</code>. Maximum value: <code>50</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -68,7 +68,7 @@ public class ListAuditRiskRulesRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The code of the cloud service to filter by. Valid values: <code>ODPS</code>, <code>OSS</code>, <code>ADS</code>, <code>OTS</code>, <code>RDS</code>, <code>SelfDB</code>, <code>DRDS</code>, <code>POLARDB</code>, <code>GPDB</code>, <code>OB</code>, <code>MongoDB</code>, <code>PPAS</code>, <code>DataHub</code>, <code>CDP</code>, <code>DbAudit</code>, <code>DataWorks</code>, <code>Redis</code>, <code>Dataphin</code>, <code>PolarDBX2</code>, <code>SLS</code>, <code>CPFS</code>, <code>Lindorm</code>, <code>AiAgent</code>, and <code>NAS</code>.</p>
+     * <p>The code of the cloud service used for filtering. Valid values: <code>ODPS</code>, <code>OSS</code>, <code>ADS</code>, <code>OTS</code>, <code>RDS</code>, <code>SelfDB</code>, <code>DRDS</code>, <code>POLARDB</code>, <code>GPDB</code>, <code>OB</code>, <code>MongoDB</code>, <code>PPAS</code>, <code>DataHub</code>, <code>CDP</code>, <code>DbAudit</code>, <code>DataWorks</code>, <code>Redis</code>, <code>Dataphin</code>, <code>PolarDBX2</code>, <code>SLS</code>, <code>CPFS</code>, <code>Lindorm</code>, <code>AiAgent</code>, and <code>NAS</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>ODPS</p>
@@ -77,7 +77,7 @@ public class ListAuditRiskRulesRequest extends TeaModel {
     public String productCode;
 
     /**
-     * <p>The ID of the rule category to filter by.</p>
+     * <p>The ID of the rule category used for filtering.</p>
      * 
      * <strong>example:</strong>
      * <p>9</p>
@@ -86,7 +86,7 @@ public class ListAuditRiskRulesRequest extends TeaModel {
     public Integer ruleCategoryId;
 
     /**
-     * <p>The IDs of the rule categories to filter by. Separate multiple IDs with commas (<code>,</code>). Example: <code>14,9</code>.</p>
+     * <p>The IDs of the rule categories used for filtering. Separate multiple IDs with commas (<code>,</code>). Example: <code>14,9</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>14,9</p>
@@ -104,16 +104,16 @@ public class ListAuditRiskRulesRequest extends TeaModel {
     public Long ruleId;
 
     /**
-     * <p>The name of the audit risk rule to filter by. Fuzzy search is supported.</p>
+     * <p>The name of the audit risk rule used for filtering. Fuzzy search is supported.</p>
      * 
      * <strong>example:</strong>
-     * <p>Abnormal operation</p>
+     * <p>Anomalous operation</p>
      */
     @NameInMap("RuleName")
     public String ruleName;
 
     /**
-     * <p>The code of the risk level to filter by. Valid values: <code>1</code> (low risk), <code>2</code> (medium risk), and <code>3</code> (high risk).</p>
+     * <p>The risk level code used for filtering. Valid values: <code>1</code> (low risk), <code>2</code> (medium risk), and <code>3</code> (high risk).</p>
      * 
      * <strong>example:</strong>
      * <p>3</p>
@@ -122,7 +122,7 @@ public class ListAuditRiskRulesRequest extends TeaModel {
     public Integer warnLevel;
 
     /**
-     * <p>The English name of the risk level to filter by. Valid values: <code>Low</code> (low risk), <code>Middle</code> (medium risk), and <code>High</code> (high risk).</p>
+     * <p>The English name of the risk level used for filtering. Valid values: <code>Low</code> (low risk), <code>Middle</code> (medium risk), and <code>High</code> (high risk).</p>
      * 
      * <strong>example:</strong>
      * <p>High</p>

@@ -99,6 +99,122 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Creates a custom rule.</p>
+     * 
+     * @param request CreateAuditRuleRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateAuditRuleResponse
+     */
+    public CreateAuditRuleResponse createAuditRuleWithOptions(CreateAuditRuleRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.category)) {
+            query.put("Category", request.category);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.content)) {
+            query.put("Content", request.content);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.contentCategory)) {
+            query.put("ContentCategory", request.contentCategory);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.description)) {
+            query.put("Description", request.description);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.lang)) {
+            query.put("Lang", request.lang);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.matchType)) {
+            query.put("MatchType", request.matchType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.modelRuleIds)) {
+            query.put("ModelRuleIds", request.modelRuleIds);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.name)) {
+            query.put("Name", request.name);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.productCode)) {
+            query.put("ProductCode", request.productCode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.productId)) {
+            query.put("ProductId", request.productId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.riskLevelId)) {
+            query.put("RiskLevelId", request.riskLevelId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.ruleType)) {
+            query.put("RuleType", request.ruleType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.sourceIp)) {
+            query.put("SourceIp", request.sourceIp);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.statExpress)) {
+            query.put("StatExpress", request.statExpress);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.status)) {
+            query.put("Status", request.status);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.supportForm)) {
+            query.put("SupportForm", request.supportForm);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.target)) {
+            query.put("Target", request.target);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.templateRuleIds)) {
+            query.put("TemplateRuleIds", request.templateRuleIds);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.warnLevel)) {
+            query.put("WarnLevel", request.warnLevel);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateAuditRule"),
+            new TeaPair("version", "2026-01-20"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateAuditRuleResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Creates a custom rule.</p>
+     * 
+     * @param request CreateAuditRuleRequest
+     * @return CreateAuditRuleResponse
+     */
+    public CreateAuditRuleResponse createAuditRule(CreateAuditRuleRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.createAuditRuleWithOptions(request, runtime);
+    }
+
+    /**
      * <b>description</b> :
      * <p>Creates a column encryption rule for specified databases, tables, and columns under the same instance. Before you invoke this operation, check the instance status, supported algorithms, keys, target columns, and accounts. SubRuleList is a list of targets grouped by table, and Columns is a comma-separated character string of column names. Accounts in UserList are granted the fullAccess plaintext access permissions. A successful request only indicates that the request is accepted. You must invoke ListDataMaskingColumns and ListDataAssetAccounts to confirm the column status, account access permissions, and expiration time.
      * The parameter examples are for format illustration only. Replace them with the region, resource identity, and configuration values obtained by querying the current account when you invoke this operation.
@@ -210,6 +326,64 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public CreateDataMaskingRuleResponse createDataMaskingRule(CreateDataMaskingRuleRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.createDataMaskingRuleWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Corrects column-level detection results in Data Security Center in batches. After you submit the data columns to be corrected and the target detection rules, the service creates or updates the corresponding correction records.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates multiple correction records.</p>
+     * 
+     * @param request CreateRevisionsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateRevisionsResponse
+     */
+    public CreateRevisionsResponse createRevisionsWithOptions(CreateRevisionsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.isSyncReadOnlyResult)) {
+            query.put("IsSyncReadOnlyResult", request.isSyncReadOnlyResult);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.revisionList)) {
+            query.put("RevisionList", request.revisionList);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateRevisions"),
+            new TeaPair("version", "2026-01-20"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateRevisionsResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Corrects column-level detection results in Data Security Center in batches. After you submit the data columns to be corrected and the target detection rules, the service creates or updates the corresponding correction records.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Creates multiple correction records.</p>
+     * 
+     * @param request CreateRevisionsRequest
+     * @return CreateRevisionsResponse
+     */
+    public CreateRevisionsResponse createRevisions(CreateRevisionsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.createRevisionsWithOptions(request, runtime);
     }
 
     /**
@@ -484,7 +658,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves audit risk rules by using paging and returns rule information, alerting statistics, and handling statuses. You can filter results by rule name, rule categorization, instance, or risk level.</p>
+     * <p>Performs a paging query of audit risk rules and returns rule information, alert statistics, and handling statuses. You can filter results by rule name, rule category, instance, or risk level.</p>
      * 
      * @param request ListAuditRiskRulesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -568,7 +742,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves audit risk rules by using paging and returns rule information, alerting statistics, and handling statuses. You can filter results by rule name, rule categorization, instance, or risk level.</p>
+     * <p>Performs a paging query of audit risk rules and returns rule information, alert statistics, and handling statuses. You can filter results by rule name, rule category, instance, or risk level.</p>
      * 
      * @param request ListAuditRiskRulesRequest
      * @return ListAuditRiskRulesResponse

@@ -20,7 +20,7 @@ public class ListAuditRiskRulesResponseBody extends TeaModel {
     public java.util.List<ListAuditRiskRulesResponseBodyItems> items;
 
     /**
-     * <p>The number of entries returned per page.</p>
+     * <p>The number of entries per page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -102,7 +102,7 @@ public class ListAuditRiskRulesResponseBody extends TeaModel {
         public Long alarmCount;
 
         /**
-         * <p>The source of the alert. Valid values: <code>DSC</code> (audit alerts) and <code>DSC_SLOW_SQL</code> (slow query logs).</p>
+         * <p>The alert source. Valid values: <code>DSC</code> (audit alerts) and <code>DSC_SLOW_SQL</code> (slow query logs).</p>
          * 
          * <strong>example:</strong>
          * <p>DSC</p>
@@ -111,7 +111,7 @@ public class ListAuditRiskRulesResponseBody extends TeaModel {
         public String alarmSource;
 
         /**
-         * <p>The alert frequency calculated over a 24-hour period, expressed as the number of alerts per day, such as <code>1 alert/day</code>.</p>
+         * <p>The alert frequency calculated over 24 hours, expressed as the number of alerts per day. Example: <code>1 alert/day</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>1 alert/day</p>
@@ -120,7 +120,7 @@ public class ListAuditRiskRulesResponseBody extends TeaModel {
         public String alertFrequency;
 
         /**
-         * <p>The number of client IP addresses involved in unhandled alerts. The IP addresses are deduplicated by client IP address (<code>ClientIp</code>).</p>
+         * <p>The number of client IP addresses involved in unhandled alerts, deduplicated by client IP address (<code>ClientIp</code>).</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -129,7 +129,7 @@ public class ListAuditRiskRulesResponseBody extends TeaModel {
         public Long clientIpCount;
 
         /**
-         * <p>The time when the first alert was triggered for the risk record. The value is a UNIX timestamp in milliseconds.</p>
+         * <p>The time of the first alert for the risk record. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1792482468000</p>
@@ -147,7 +147,7 @@ public class ListAuditRiskRulesResponseBody extends TeaModel {
         public Long handleMarkTime;
 
         /**
-         * <p>The risk handling status. Valid values: <code>UNPROCESSED</code> (unhandled), <code>PROCESSING</code> (processing), <code>PROCESSED</code> (handled), <code>PART_PROCESSED</code> (partially handled), and <code>FAIL_PROCESSED</code> (handling failed).</p>
+         * <p>The risk handling status. Valid values: <code>UNPROCESSED</code> (unhandled), <code>PROCESSING</code> (handling), <code>PROCESSED</code> (handled), <code>PART_PROCESSED</code> (partially handled), and <code>FAIL_PROCESSED</code> (handling failed).</p>
          * 
          * <strong>example:</strong>
          * <p>PROCESSED</p>
@@ -156,7 +156,7 @@ public class ListAuditRiskRulesResponseBody extends TeaModel {
         public String handleStatus;
 
         /**
-         * <p>The number of asset instances involved in unhandled alerts. The instances are deduplicated.</p>
+         * <p>The number of asset instances involved in unhandled alerts, deduplicated by instance.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -165,7 +165,7 @@ public class ListAuditRiskRulesResponseBody extends TeaModel {
         public Long instanceCount;
 
         /**
-         * <p>The time when the last alert was triggered for the risk record. The value is a UNIX timestamp in milliseconds.</p>
+         * <p>The time of the last alert for the risk record. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1794363206000</p>
@@ -201,7 +201,7 @@ public class ListAuditRiskRulesResponseBody extends TeaModel {
         public String productCode;
 
         /**
-         * <p>The ID of the risk handling record. This parameter is empty if the risk is unhandled.</p>
+         * <p>The ID of the risk handling record. This field is empty if the risk is unhandled.</p>
          * 
          * <strong>example:</strong>
          * <p>10092</p>
@@ -249,7 +249,7 @@ public class ListAuditRiskRulesResponseBody extends TeaModel {
          * <p>The name of the audit risk rule.</p>
          * 
          * <strong>example:</strong>
-         * <p>Abnormal database operation audit</p>
+         * <p>Anomalous database operation audit</p>
          */
         @NameInMap("RuleName")
         public String ruleName;
@@ -261,7 +261,7 @@ public class ListAuditRiskRulesResponseBody extends TeaModel {
         public Boolean supportAi;
 
         /**
-         * <p>The total number of historical alerts for the risk record.</p>
+         * <p>The total historical number of alerts for the risk record.</p>
          * 
          * <strong>example:</strong>
          * <p>11</p>
@@ -270,7 +270,7 @@ public class ListAuditRiskRulesResponseBody extends TeaModel {
         public Long totalAlarmCount;
 
         /**
-         * <p>The total number of client IP addresses involved in historical alerts. The IP addresses are deduplicated by client IP address (<code>ClientIp</code>).</p>
+         * <p>The total historical number of client IP addresses involved in alerts, deduplicated by client IP address (<code>ClientIp</code>).</p>
          * 
          * <strong>example:</strong>
          * <p>7</p>
@@ -279,7 +279,7 @@ public class ListAuditRiskRulesResponseBody extends TeaModel {
         public Long totalClientIpCount;
 
         /**
-         * <p>The total number of asset instances involved in historical alerts. The instances are deduplicated.</p>
+         * <p>The total historical number of asset instances involved in alerts, deduplicated by instance.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -288,7 +288,7 @@ public class ListAuditRiskRulesResponseBody extends TeaModel {
         public Long totalInstanceCount;
 
         /**
-         * <p>The total number of accounts involved in historical alerts. The accounts are deduplicated by username (<code>userName</code>).</p>
+         * <p>The total historical number of accounts involved in alerts, deduplicated by username (<code>userName</code>).</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -297,7 +297,7 @@ public class ListAuditRiskRulesResponseBody extends TeaModel {
         public Long totalUserNameCount;
 
         /**
-         * <p>The number of accounts involved in unhandled alerts. The accounts are deduplicated by username (<code>userName</code>).</p>
+         * <p>The number of accounts involved in unhandled alerts, deduplicated by username (<code>userName</code>).</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -306,7 +306,7 @@ public class ListAuditRiskRulesResponseBody extends TeaModel {
         public Long userNameCount;
 
         /**
-         * <p>The code of the risk level. Valid values: <code>1</code> (low risk), <code>2</code> (medium risk), and <code>3</code> (high risk).</p>
+         * <p>The risk level code. Valid values: <code>1</code> (low risk), <code>2</code> (medium risk), and <code>3</code> (high risk).</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
