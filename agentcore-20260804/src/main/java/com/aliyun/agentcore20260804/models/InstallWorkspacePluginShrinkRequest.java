@@ -11,7 +11,7 @@ public class InstallWorkspacePluginShrinkRequest extends TeaModel {
     public String bodyShrink;
 
     /**
-     * <p>The client idempotency token.</p>
+     * <p>The client token.</p>
      * 
      * <strong>example:</strong>
      * <p>workspace-plugin-install-20260810-001</p>

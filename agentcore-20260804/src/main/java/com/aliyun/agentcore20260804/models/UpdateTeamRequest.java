@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateTeamRequest extends TeaModel {
     /**
-     * <p>The request body for updating a team.</p>
+     * <p>The request body for updating the team.</p>
      */
     @NameInMap("body")
     public UpdateTeamRequestBody body;
@@ -135,7 +135,7 @@ public class UpdateTeamRequest extends TeaModel {
          * <p>The new description of the team. If not specified, the description remains unchanged.</p>
          * 
          * <strong>example:</strong>
-         * <p>Team responsible for intelligent customer service</p>
+         * <p>Team responsible for the intelligent customer service business</p>
          */
         @NameInMap("description")
         public String description;

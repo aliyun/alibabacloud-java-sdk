@@ -14,7 +14,7 @@ public class CreateManagedAgentResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The information about the created managed Harness agent.</p>
+     * <p>The managed Harness agent information after creation.</p>
      */
     @NameInMap("data")
     public CreateManagedAgentResponseBodyData data;
@@ -47,7 +47,7 @@ public class CreateManagedAgentResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request is successful.</p>
+     * <p>Indicates whether the request succeeded.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -119,7 +119,7 @@ public class CreateManagedAgentResponseBody extends TeaModel {
         public String mountPath;
 
         /**
-         * <p>The existing non-empty relative directory under the access point. This parameter is required and verified by the backend for each mount item. The root directory, absolute paths, or parent directory segments are not allowed.</p>
+         * <p>The existing non-empty relative directory under the access point. This parameter is required and validated by the backend for each mount item. The root directory, absolute paths, and parent directory segments are not allowed.</p>
          * 
          * <strong>example:</strong>
          * <p>workspace/data</p>
@@ -128,7 +128,7 @@ public class CreateManagedAgentResponseBody extends TeaModel {
         public String path;
 
         /**
-         * <p>Specifies whether the mount is read-only. If this parameter is omitted, the default value is false. This parameter does not represent a read-only policy for a RAM role.</p>
+         * <p>Specifies whether the mount is read-only. If this parameter is omitted, the default value is false. This parameter does not represent the read-only policy of a RAM role.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -137,7 +137,7 @@ public class CreateManagedAgentResponseBody extends TeaModel {
         public Boolean readOnly;
 
         /**
-         * <p>The domain name of the access point. This parameter is required and verified by the backend for each mount item. It must not contain a protocol, port, or path. Set this parameter to the DomainName value in the response of the NAS ListAccessPoints operation.</p>
+         * <p>The access point domain name. This parameter is required and validated by the backend for each mount item. The value cannot contain a protocol, port, or path. Set this parameter to the DomainName value in the response of the NAS ListAccessPoints operation.</p>
          * 
          * <strong>example:</strong>
          * <p>ap-0123456789abcdef0.0123456789-vlm36.cn-hangzhou.nas.aliyuncs.com</p>
@@ -186,7 +186,7 @@ public class CreateManagedAgentResponseBody extends TeaModel {
 
     public static class CreateManagedAgentResponseBodyDataConfiguredSkillsVersionSelector extends TeaModel {
         /**
-         * <p>The type of the version selector. LABEL selects by tag, and VERSION selects by specific version.</p>
+         * <p>The type of the version selector.</p>
          * 
          * <strong>example:</strong>
          * <p>LABEL</p>
@@ -195,7 +195,7 @@ public class CreateManagedAgentResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>The value of the selector. For LABEL, it is the tag name, such as latest. For VERSION, it is the specific version number.</p>
+         * <p>The value of the selector. When the type is LABEL, this is the tag name, such as latest. When the type is VERSION, this is the specific version number.</p>
          * 
          * <strong>example:</strong>
          * <p>latest</p>
@@ -238,7 +238,7 @@ public class CreateManagedAgentResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The source type of the skill. REFERENCE references the AI Registry, and STATIC is provided statically with the package.</p>
+         * <p>The source type of the skill.</p>
          * 
          * <strong>example:</strong>
          * <p>REFERENCE</p>
@@ -247,7 +247,7 @@ public class CreateManagedAgentResponseBody extends TeaModel {
         public String sourceType;
 
         /**
-         * <p>The legacy-compatible field. New requests use sourceType and versionSelector.</p>
+         * <p>The legacy compatibility field. New requests use sourceType and versionSelector.</p>
          * 
          * <strong>example:</strong>
          * <p>1.0.0</p>
@@ -685,7 +685,7 @@ public class CreateManagedAgentResponseBody extends TeaModel {
 
     public static class CreateManagedAgentResponseBodyDataHitlAskUser extends TeaModel {
         /**
-         * <p>Specifies whether to allow the agent to confirm details or collect required information through a form when executing a task. A value of true indicates that the feature is enabled. A value of false indicates that the feature is explicitly disabled. If the field is missing or set to null, it indicates that the feature is not specified, which is not equivalent to false.</p>
+         * <p>Specifies whether to allow the agent to confirm details or collect required information through a form when executing a task. A value of true indicates that the feature is enabled. A value of false indicates that the feature is explicitly disabled. If the field is missing or set to null, the value is unspecified, which is not equivalent to false.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -713,7 +713,7 @@ public class CreateManagedAgentResponseBody extends TeaModel {
 
     public static class CreateManagedAgentResponseBodyDataHitl extends TeaModel {
         /**
-         * <p>The saved configuration for the agent to ask questions. If the object is missing, empty, or null, the enabled field must not be automatically treated as false.</p>
+         * <p>The saved agent questioning configuration. If the object is missing, empty, or null, the enabled field should not be automatically treated as false.</p>
          * 
          * <strong>if can be null:</strong>
          * <p>true</p>
@@ -1185,7 +1185,7 @@ public class CreateManagedAgentResponseBody extends TeaModel {
 
     public static class CreateManagedAgentResponseBodyDataRuntimeHpa extends TeaModel {
         /**
-         * <p>Specifies whether elastic auto-scaling is enabled in the current configuration.</p>
+         * <p>Specifies whether elastic scaling is enabled in the current configuration.</p>
          */
         @NameInMap("enabled")
         public Boolean enabled;
@@ -1370,7 +1370,7 @@ public class CreateManagedAgentResponseBody extends TeaModel {
 
     public static class CreateManagedAgentResponseBodyDataSkillsVersionSelector extends TeaModel {
         /**
-         * <p>The type of the version selector. LABEL selects by tag, and VERSION selects by specific version.</p>
+         * <p>The type of the version selector.</p>
          * 
          * <strong>example:</strong>
          * <p>LABEL</p>
@@ -1379,7 +1379,7 @@ public class CreateManagedAgentResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>The value of the selector. For LABEL, it is the tag name, such as latest. For VERSION, it is the specific version number.</p>
+         * <p>The value of the selector. When the type is LABEL, this is the tag name, such as latest. When the type is VERSION, this is the specific version number.</p>
          * 
          * <strong>example:</strong>
          * <p>latest</p>
@@ -1448,7 +1448,7 @@ public class CreateManagedAgentResponseBody extends TeaModel {
         public String resolvedVersion;
 
         /**
-         * <p>The source type of the skill. REFERENCE references the AI Registry, and STATIC is provided statically with the package.</p>
+         * <p>The source type of the skill.</p>
          * 
          * <strong>example:</strong>
          * <p>REFERENCE</p>
@@ -1457,7 +1457,7 @@ public class CreateManagedAgentResponseBody extends TeaModel {
         public String sourceType;
 
         /**
-         * <p>The current target version compatible with legacy clients. New clients use resolvedVersion and determine the effective runtime version based on appliedVersion.</p>
+         * <p>The current target version compatible with legacy clients. New clients use resolvedVersion and determine the runtime effective version based on appliedVersion.</p>
          * 
          * <strong>example:</strong>
          * <p>1.0.0</p>
@@ -1844,7 +1844,7 @@ public class CreateManagedAgentResponseBody extends TeaModel {
         public CreateManagedAgentResponseBodyDataHarness harness;
 
         /**
-         * <p>The saved Human-in-the-Loop (HITL) configuration of the managed agent. The askUser.enabled field indicates whether the agent is allowed to ask questions. A missing or null object does not mean the feature is explicitly disabled. This field does not indicate that the runtime configuration has taken effect.</p>
+         * <p>The saved Human-in-the-Loop (HITL) configuration for the managed agent. The askUser.enabled field indicates whether the agent is allowed to ask questions. A missing or null object does not mean it is explicitly disabled. This field does not indicate that the runtime configuration has taken effect.</p>
          * 
          * <strong>if can be null:</strong>
          * <p>true</p>
@@ -1928,7 +1928,7 @@ public class CreateManagedAgentResponseBody extends TeaModel {
         public CreateManagedAgentResponseBodyDataRuntime runtime;
 
         /**
-         * <p>The number of managed Harness Agent instances grouped by sandbox phase. Current keys: PENDING (creating or initializing), RUNNING (running), HIBERNATING (hibernating), HIBERNATED (hibernated), RESUMING (resuming), TERMINATING (terminating), and FAILED (failed during runtime). Only phases that actually occur are returned, and missing keys are treated as 0. This field is a dynamic mapping and new keys may be added in the future. The frontend can use FAILED &gt; 0 to determine whether abnormal instances exist.</p>
+         * <p>The instance counts of managed Harness agents by sandbox phase. Valid values for the current keys: PENDING (creating or initializing), RUNNING (running), HIBERNATING (hibernating), HIBERNATED (hibernated), RESUMING (resuming), TERMINATING (terminating), and FAILED (failed at runtime). Only phases that actually occur are returned, and missing keys are treated as 0. This field is a dynamic mapping and new keys may be added in the future. The frontend can use FAILED &gt; 0 to determine whether abnormal instances exist.</p>
          */
         @NameInMap("sandboxPhaseCounts")
         public java.util.Map<String, Long> sandboxPhaseCounts;

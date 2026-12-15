@@ -29,7 +29,7 @@ public class GetCredentialResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The response message. An error description is returned if the request fails.</p>
+     * <p>The response message. An error description is returned when the request fails.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -167,7 +167,7 @@ public class GetCredentialResponseBody extends TeaModel {
         public String resourceName;
 
         /**
-         * <p>The resource type. Currently, the value is mcpServer, which indicates an MCP service.</p>
+         * <p>The resource type. The current value is mcpServer, which indicates an MCP service.</p>
          * 
          * <strong>example:</strong>
          * <p>mcpServer</p>
@@ -214,7 +214,7 @@ public class GetCredentialResponseBody extends TeaModel {
         public java.util.List<GetCredentialResponseBodyDataBoundAgents> boundAgents;
 
         /**
-         * <p>The creation time in UTC format based on RFC 3339.</p>
+         * <p>The creation time. The time is in UTC and follows the RFC 3339 format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-08-12T03:04:05Z</p>
@@ -232,7 +232,7 @@ public class GetCredentialResponseBody extends TeaModel {
         public String credentialId;
 
         /**
-         * <p>The masked credential content. For the apiKey type, the masked key is returned. For the mcpHeader type, only the header name is returned, and the value is not returned.</p>
+         * <p>The masked result of the credential content. For the apiKey type, the key mask is returned. For the mcpHeader type, only the header name is returned, and the value is not returned.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;apiKey&quot;:&quot;****************&quot;}</p>
@@ -250,7 +250,7 @@ public class GetCredentialResponseBody extends TeaModel {
         public String credentialType;
 
         /**
-         * <p>The credential description. It can be up to 256 characters in length.</p>
+         * <p>The credential description. The length cannot exceed 256 characters.</p>
          * 
          * <strong>example:</strong>
          * <p>API key used to call the model service in the production environment</p>
@@ -259,7 +259,7 @@ public class GetCredentialResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The credential name. It must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names are not allowed.</p>
+         * <p>The credential name. It must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names cannot be used.</p>
          * 
          * <strong>example:</strong>
          * <p>model-api-key</p>
@@ -277,13 +277,13 @@ public class GetCredentialResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The list of MCP services applicable to the credential.</p>
+         * <p>The list of MCP services to which the credential applies.</p>
          */
         @NameInMap("resourceRefs")
         public java.util.List<GetCredentialResponseBodyDataResourceRefs> resourceRefs;
 
         /**
-         * <p>The application scope of the credential. ALL indicates all scopes, and SPECIFIED indicates specific MCP services.</p>
+         * <p>The applicable scope of the credential. ALL indicates the entire scope, and SPECIFIED indicates specified MCP services.</p>
          * 
          * <strong>example:</strong>
          * <p>ALL</p>
@@ -292,7 +292,7 @@ public class GetCredentialResponseBody extends TeaModel {
         public String resourceScope;
 
         /**
-         * <p>The last modification time in UTC format based on RFC 3339.</p>
+         * <p>The time of the last modification. The time is in UTC and follows the RFC 3339 format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-08-12T03:04:05Z</p>

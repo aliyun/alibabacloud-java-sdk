@@ -272,7 +272,7 @@ public class ListMemoryTasksResponseBody extends TeaModel {
 
     public static class ListMemoryTasksResponseBodyItemsStrategyConfig extends TeaModel {
         /**
-         * <p>The strategy-level instruction. It takes effect together with the store-level instruction. If a conflict occurs, this field takes precedence.</p>
+         * <p>Strategy-level instructions. These take effect together with store-level instructions. In case of a conflict, this field takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>Retain only long-term preferences explicitly expressed by the user</p>
@@ -371,6 +371,15 @@ public class ListMemoryTasksResponseBody extends TeaModel {
          */
         @NameInMap("memories")
         public java.util.List<ListMemoryTasksResponseBodyItemsMemories> memories;
+
+        /**
+         * <p>When a retry occurs, retryOf points to the original failed task, and taskId identifies the new task created for this retry.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>task-7bd1e45fa9114e2f</p>
+         */
+        @NameInMap("retryOf")
+        public String retryOf;
 
         /**
          * <p>startedAt</p>
@@ -477,6 +486,14 @@ public class ListMemoryTasksResponseBody extends TeaModel {
         }
         public java.util.List<ListMemoryTasksResponseBodyItemsMemories> getMemories() {
             return this.memories;
+        }
+
+        public ListMemoryTasksResponseBodyItems setRetryOf(String retryOf) {
+            this.retryOf = retryOf;
+            return this;
+        }
+        public String getRetryOf() {
+            return this.retryOf;
         }
 
         public ListMemoryTasksResponseBodyItems setStartedAt(String startedAt) {

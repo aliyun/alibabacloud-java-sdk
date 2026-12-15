@@ -146,7 +146,7 @@ public class VerifyWorkspaceAcrRamAuthorizationResponseBody extends TeaModel {
         public String eligibilityStatus;
 
         /**
-         * <p>The stable reason code for unauthorized or ineligible status. This field is omitted when there is no reason.</p>
+         * <p>The stable reason code for unauthorized or unmet conditions. Omitted when there is no reason.</p>
          * 
          * <strong>example:</strong>
          * <p>AcrRamUnauthorized</p>
@@ -158,7 +158,7 @@ public class VerifyWorkspaceAcrRamAuthorizationResponseBody extends TeaModel {
         public String reasonCode;
 
         /**
-         * <p>The user-readable reason. This field is omitted when there is no reason.</p>
+         * <p>The user-readable reason. Omitted when there is no reason.</p>
          * 
          * <strong>example:</strong>
          * <p>Authorize the Workspace role for this ACR instance.</p>
@@ -170,7 +170,7 @@ public class VerifyWorkspaceAcrRamAuthorizationResponseBody extends TeaModel {
         public String reasonMessage;
 
         /**
-         * <p>The shared role name selected by the backend. This field is not editable on the frontend.</p>
+         * <p>The name of the shared role selected by the backend. This field is not editable on the frontend.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -14,7 +14,7 @@ public class GetModelResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The detailed information about the model.</p>
+     * <p>The detailed information of the model.</p>
      */
     @NameInMap("data")
     public GetModelResponseBodyData data;
@@ -119,7 +119,7 @@ public class GetModelResponseBody extends TeaModel {
         public Boolean document;
 
         /**
-         * <p>Specifies whether the model is able to invoke multiple tool calling operations in a single response.</p>
+         * <p>Indicates whether the model supports multiple tool calling operations in a single response.</p>
          */
         @NameInMap("multiToolCall")
         public Boolean multiToolCall;
@@ -227,7 +227,7 @@ public class GetModelResponseBody extends TeaModel {
 
     public static class GetModelResponseBodyData extends TeaModel {
         /**
-         * <p>The capability configurations of the model.</p>
+         * <p>The model capability configurations.</p>
          */
         @NameInMap("capabilities")
         public GetModelResponseBodyDataCapabilities capabilities;
@@ -242,7 +242,7 @@ public class GetModelResponseBody extends TeaModel {
         public String connectionId;
 
         /**
-         * <p>The context window size of the model, in tokens. The value must be a positive integer.</p>
+         * <p>The context window size of the model, in tokens. It must be a positive integer.</p>
          * 
          * <strong>example:</strong>
          * <p>128000</p>
@@ -260,7 +260,7 @@ public class GetModelResponseBody extends TeaModel {
         public String createdAt;
 
         /**
-         * <p>The model description, which can be up to 255 characters in length.</p>
+         * <p>The model description, up to 255 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>description</p>

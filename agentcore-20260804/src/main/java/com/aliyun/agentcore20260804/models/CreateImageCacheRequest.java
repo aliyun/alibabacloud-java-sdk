@@ -12,7 +12,7 @@ public class CreateImageCacheRequest extends TeaModel {
     public CreateImageCacheRequestBody body;
 
     /**
-     * <p>The non-empty request identifier passed as a query parameter. The current implementation does not guarantee deduplication by this identifier or recovery of the original acceptance result.</p>
+     * <p>The non-empty request token passed as a query parameter. The current implementation does not guarantee deduplication or recovery of the original acceptance result based on this token.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -22,7 +22,7 @@ public class CreateImageCacheRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The product entry region, passed as a query parameter. It must match the selected region endpoint and the workspace region.</p>
+     * <p>The product entry region. This parameter is passed as a query parameter and must match the selected region endpoint and the workspace region.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -90,7 +90,7 @@ public class CreateImageCacheRequest extends TeaModel {
         public Boolean accessInternet;
 
         /**
-         * <p>Specifies whether to allow the use of a VPC for the current source reading and transfer. At least one of this parameter and accessInternet must be set to true. The server resolves the trusted network of the current workspace and does not modify the runtime network of the agent.</p>
+         * <p>Specifies whether to allow the use of a VPC for the current source reading and transfer. At least one of this parameter and accessInternet must be set to true. The server resolves the trusted network of the current workspace. This parameter does not modify the runtime network of the agent.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

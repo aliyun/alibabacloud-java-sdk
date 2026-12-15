@@ -209,13 +209,13 @@ public class UpdateTeamResponseBody extends TeaModel {
          * <p>The team description.</p>
          * 
          * <strong>example:</strong>
-         * <p>Team responsible for intelligent customer service</p>
+         * <p>Team responsible for the intelligent customer service business</p>
          */
         @NameInMap("description")
         public String description;
 
         /**
-         * <p>The team name. It can only contain lowercase letters, digits, and hyphens, must start and end with a lowercase letter or digit, and must be 1 to 128 characters in length.</p>
+         * <p>The team name. It can only contain lowercase letters, digits, and hyphens, must start and end with a lowercase letter or a digit, and must be 1 to 128 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>team-01</p>

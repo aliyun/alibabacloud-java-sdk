@@ -116,7 +116,7 @@ public class UpdateCredentialResponseBody extends TeaModel {
         public String resourceId;
 
         /**
-         * <p>The resource name. This field is empty if the resource is deleted.</p>
+         * <p>The resource name. This field is empty if the resource has been deleted.</p>
          * 
          * <strong>example:</strong>
          * <p>my-mcp-service</p>
@@ -125,7 +125,7 @@ public class UpdateCredentialResponseBody extends TeaModel {
         public String resourceName;
 
         /**
-         * <p>The resource type. The current value is mcpServer, which indicates an MCP service.</p>
+         * <p>The resource type. Currently, only mcpServer is supported, which indicates an MCP service.</p>
          * 
          * <strong>example:</strong>
          * <p>mcpServer</p>
@@ -166,7 +166,7 @@ public class UpdateCredentialResponseBody extends TeaModel {
 
     public static class UpdateCredentialResponseBodyData extends TeaModel {
         /**
-         * <p>The creation time in UTC format compliant with RFC 3339.</p>
+         * <p>The creation time, in UTC format compliant with RFC 3339.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-08-12T03:04:05Z</p>
@@ -244,7 +244,7 @@ public class UpdateCredentialResponseBody extends TeaModel {
         public String resourceScope;
 
         /**
-         * <p>The time of the last modification in UTC format compliant with RFC 3339.</p>
+         * <p>The time of the last modification, in UTC format compliant with RFC 3339.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-08-12T03:04:05Z</p>

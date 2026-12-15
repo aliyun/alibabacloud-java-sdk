@@ -119,7 +119,7 @@ public class GetCustomAgentImagePreparationResponseBody extends TeaModel {
         public String code;
 
         /**
-         * <p>The specific cause of the failure. It may include underlying errors such as image not found, authentication failure, network timeout, or certificate verification error. Passwords, tokens, or authentication headers are not returned. If the underlying system does not provide a cause, a general description is returned.</p>
+         * <p>The specific cause of the current failure. It may include underlying errors such as image not found, authentication failure, network timeout, or certificate verification error. Passwords, tokens, or authentication headers are not returned. If the underlying system does not provide a cause, a general description is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>tls: failed to verify certificate: x509: certificate signed by unknown authority</p>
@@ -161,7 +161,7 @@ public class GetCustomAgentImagePreparationResponseBody extends TeaModel {
         public String agentId;
 
         /**
-         * <p>The error details. This parameter is returned only when the task fails. Otherwise, the value is null.</p>
+         * <p>The security error. This parameter is returned only when the task fails. Otherwise, the value is null.</p>
          */
         @NameInMap("error")
         public GetCustomAgentImagePreparationResponseBodyDataError error;
@@ -176,7 +176,7 @@ public class GetCustomAgentImagePreparationResponseBody extends TeaModel {
         public String failedPhase;
 
         /**
-         * <p>The current phase. Only SUCCEEDED indicates that the target version is deployed successfully.</p>
+         * <p>The current phase. Only SUCCEEDED indicates that the target version is deployed successfully in this submission.</p>
          * 
          * <strong>example:</strong>
          * <p>FAILED</p>
@@ -185,7 +185,7 @@ public class GetCustomAgentImagePreparationResponseBody extends TeaModel {
         public String phase;
 
         /**
-         * <p>The console task ID for the current submission.</p>
+         * <p>The Console task ID of the current submission.</p>
          * 
          * <strong>example:</strong>
          * <p>agent-example:1</p>

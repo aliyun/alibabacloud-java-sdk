@@ -67,7 +67,7 @@ public class UpdateExternalAgentRequest extends TeaModel {
 
     public static class UpdateExternalAgentRequestBodyEnvironment extends TeaModel {
         /**
-         * <p>When the environment object is passed, you must explicitly provide this list, and it cannot be null. The list is replaced in its entirety. If the environment parameter is not passed during an update, the original binding is retained. If an empty list is passed or the environment parameter is null, the binding is cleared. Pass only the credential ID, not the actual key.</p>
+         * <p>This list must be explicitly provided and cannot be null when the environment object is passed. The list is replaced in its entirety. If environment is not passed during an update, the original binding is retained. If an empty list is passed or environment is null, the binding is cleared. Pass only the credential ID, not the actual key.</p>
          */
         @NameInMap("credentialReferences")
         public java.util.List<UpdateExternalAgentRequestBodyEnvironmentCredentialReferences> credentialReferences;
@@ -284,7 +284,7 @@ public class UpdateExternalAgentRequest extends TeaModel {
         public String sourceType;
 
         /**
-         * <p>The skill version field for compatibility with legacy requests. For new requests, use sourceType and versionSelector. Do not submit this parameter in combination with sourceType.</p>
+         * <p>The skill version field for compatibility with legacy requests. For new requests, use sourceType and versionSelector. Do not submit this field in combination with sourceType.</p>
          * 
          * <strong>example:</strong>
          * <p>1.0.0</p>
@@ -293,7 +293,7 @@ public class UpdateExternalAgentRequest extends TeaModel {
         public String version;
 
         /**
-         * <p>The skill reference version selector, which supports LABEL tags and specific VERSION numbers. If this parameter is omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.</p>
+         * <p>The skill reference version selector, which supports LABEL tags and VERSION specific versions. If this parameter is omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.</p>
          */
         @NameInMap("versionSelector")
         public UpdateExternalAgentRequestBodySkillsVersionSelector versionSelector;
@@ -449,7 +449,7 @@ public class UpdateExternalAgentRequest extends TeaModel {
 
     public static class UpdateExternalAgentRequestBody extends TeaModel {
         /**
-         * <p>The managed runtime. If this parameter is omitted, the saved value is retained. An explicit null or empty string is rejected by business validation. After the saved value and the request are merged, both the operating system and the runtime must be specified.</p>
+         * <p>The managed runtime. If this field is omitted, the saved value is retained. An explicit null or empty string is rejected by business validation. After the saved value and the request are merged, both the operating system and the runtime must be specified.</p>
          * 
          * <strong>example:</strong>
          * <p>codex</p>
@@ -464,13 +464,13 @@ public class UpdateExternalAgentRequest extends TeaModel {
          * <p>The description of the managed agent.</p>
          * 
          * <strong>example:</strong>
-         * <p>A code review agent running in the user environment</p>
+         * <p>A code review agent that runs in the user environment</p>
          */
         @NameInMap("description")
         public String description;
 
         /**
-         * <p>If this parameter is not passed, the original binding is retained. When an object is passed, you must explicitly provide a non-null credentialReferences list, and the list is replaced in its entirety. An empty list or a null environment clears the binding. Empty objects and objects containing only common environment variables are invalid.</p>
+         * <p>If this parameter is not passed, the original binding is retained. When an object is passed, you must explicitly provide a non-null credentialReferences list, and the list is replaced in its entirety. If the list is empty or environment is null, the binding is cleared. Empty objects and objects that contain only common environment variables are invalid.</p>
          */
         @NameInMap("environment")
         public UpdateExternalAgentRequestBodyEnvironment environment;
@@ -509,7 +509,7 @@ public class UpdateExternalAgentRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The managed operating system, which can be updated to linux-macos or windows. If this parameter is omitted, the saved value is retained. An explicit null or empty string is rejected by business validation.</p>
+         * <p>The managed operating system. You can update this field to linux-macos or windows. If this field is omitted, the saved value is retained. An explicit null or empty string is rejected by business validation.</p>
          * 
          * <strong>example:</strong>
          * <p>linux-macos</p>

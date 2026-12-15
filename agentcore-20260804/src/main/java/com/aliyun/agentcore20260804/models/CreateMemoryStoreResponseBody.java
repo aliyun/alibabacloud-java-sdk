@@ -14,7 +14,7 @@ public class CreateMemoryStoreResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The details of the memory store.</p>
+     * <p>The memory store details.</p>
      */
     @NameInMap("data")
     public CreateMemoryStoreResponseBodyData data;
@@ -105,6 +105,99 @@ public class CreateMemoryStoreResponseBody extends TeaModel {
         return this.success;
     }
 
+    public static class CreateMemoryStoreResponseBodyDataEncryption extends TeaModel {
+        /**
+         * <p>The version of the verified coverage list.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>memory-common-pool-memories-ots-v1</p>
+         */
+        @NameInMap("coverageVersion")
+        public String coverageVersion;
+
+        /**
+         * <p>The authorization and availability status of the customer key. For the real-time status, refer to the details.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>AVAILABLE</p>
+         */
+        @NameInMap("keyStatus")
+        public String keyStatus;
+
+        /**
+         * <p>The masked ID of the customer-managed key.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>****abcdef</p>
+         */
+        @NameInMap("maskedKeyId")
+        public String maskedKeyId;
+
+        /**
+         * <p>The encryption mode. NONE indicates that resource-level KMS encryption is not enabled. PLATFORM_MANAGED indicates platform-managed encryption. CUSTOMER_MANAGED indicates customer-managed encryption.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>NONE</p>
+         */
+        @NameInMap("mode")
+        public String mode;
+
+        /**
+         * <p>This field is omitted in NONE mode. OTS_BASE_TABLES indicates that independent base tables have passed verification. UNVERIFIED indicates that the coverage is pending verification.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>OTS_BASE_TABLES</p>
+         */
+        @NameInMap("scope")
+        public String scope;
+
+        public static CreateMemoryStoreResponseBodyDataEncryption build(java.util.Map<String, ?> map) throws Exception {
+            CreateMemoryStoreResponseBodyDataEncryption self = new CreateMemoryStoreResponseBodyDataEncryption();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateMemoryStoreResponseBodyDataEncryption setCoverageVersion(String coverageVersion) {
+            this.coverageVersion = coverageVersion;
+            return this;
+        }
+        public String getCoverageVersion() {
+            return this.coverageVersion;
+        }
+
+        public CreateMemoryStoreResponseBodyDataEncryption setKeyStatus(String keyStatus) {
+            this.keyStatus = keyStatus;
+            return this;
+        }
+        public String getKeyStatus() {
+            return this.keyStatus;
+        }
+
+        public CreateMemoryStoreResponseBodyDataEncryption setMaskedKeyId(String maskedKeyId) {
+            this.maskedKeyId = maskedKeyId;
+            return this;
+        }
+        public String getMaskedKeyId() {
+            return this.maskedKeyId;
+        }
+
+        public CreateMemoryStoreResponseBodyDataEncryption setMode(String mode) {
+            this.mode = mode;
+            return this;
+        }
+        public String getMode() {
+            return this.mode;
+        }
+
+        public CreateMemoryStoreResponseBodyDataEncryption setScope(String scope) {
+            this.scope = scope;
+            return this;
+        }
+        public String getScope() {
+            return this.scope;
+        }
+
+    }
+
     public static class CreateMemoryStoreResponseBodyData extends TeaModel {
         /**
          * <p>The creation time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</p>
@@ -119,13 +212,19 @@ public class CreateMemoryStoreResponseBody extends TeaModel {
          * <p>The description of the memory store.</p>
          * 
          * <strong>example:</strong>
-         * <p>Used to store the long-term preferences of users</p>
+         * <p>Saves long-term user preferences</p>
          */
         @NameInMap("description")
         public String description;
 
         /**
-         * <p>The number of events. You can query this value by calling GetMemoryStore.</p>
+         * <p>The encryption mode and verified coverage of the current memory store.</p>
+         */
+        @NameInMap("encryption")
+        public CreateMemoryStoreResponseBodyDataEncryption encryption;
+
+        /**
+         * <p>The number of events. You can call GetMemoryStore to query this value.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -137,13 +236,13 @@ public class CreateMemoryStoreResponseBody extends TeaModel {
          * <p>The custom extraction instructions.</p>
          * 
          * <strong>example:</strong>
-         * <p>Extract only long-term preferences explicitly expressed by users</p>
+         * <p>Extract only long-term preferences explicitly expressed by the user</p>
          */
         @NameInMap("extractInstructions")
         public String extractInstructions;
 
         /**
-         * <p>The number of valid memories. You can query this value by calling GetMemoryStore.</p>
+         * <p>The number of valid memories. You can call GetMemoryStore to query this value.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -179,7 +278,7 @@ public class CreateMemoryStoreResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The last updated time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</p>
+         * <p>The last update time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-09-23T10:05:00Z</p>
@@ -215,6 +314,14 @@ public class CreateMemoryStoreResponseBody extends TeaModel {
         }
         public String getDescription() {
             return this.description;
+        }
+
+        public CreateMemoryStoreResponseBodyData setEncryption(CreateMemoryStoreResponseBodyDataEncryption encryption) {
+            this.encryption = encryption;
+            return this;
+        }
+        public CreateMemoryStoreResponseBodyDataEncryption getEncryption() {
+            return this.encryption;
         }
 
         public CreateMemoryStoreResponseBodyData setEventCount(Long eventCount) {

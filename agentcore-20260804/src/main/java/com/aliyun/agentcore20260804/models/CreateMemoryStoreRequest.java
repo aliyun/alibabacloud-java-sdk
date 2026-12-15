@@ -12,7 +12,7 @@ public class CreateMemoryStoreRequest extends TeaModel {
     public CreateMemoryStoreRequestBody body;
 
     /**
-     * <p>The client token.</p>
+     * <p>The client request token.</p>
      * 
      * <strong>example:</strong>
      * <p>memory-store-create-20260909-001</p>
@@ -41,21 +41,69 @@ public class CreateMemoryStoreRequest extends TeaModel {
         return this.clientToken;
     }
 
+    public static class CreateMemoryStoreRequestBodyEncryption extends TeaModel {
+        /**
+         * <p>Required for the CUSTOMER_MANAGED mode. Specify a stable KMS key ID that belongs to the same account and region and has been authorized.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>key-example</p>
+         */
+        @NameInMap("keyId")
+        public String keyId;
+
+        /**
+         * <p>The encryption mode. This parameter is required when encryption is specified. NONE indicates that resource-level KMS encryption is not enabled. Memory V2 also supports PLATFORM_MANAGED and CUSTOMER_MANAGED. The available modes depend on the workspace and deployment capabilities.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>NONE</p>
+         */
+        @NameInMap("mode")
+        public String mode;
+
+        public static CreateMemoryStoreRequestBodyEncryption build(java.util.Map<String, ?> map) throws Exception {
+            CreateMemoryStoreRequestBodyEncryption self = new CreateMemoryStoreRequestBodyEncryption();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateMemoryStoreRequestBodyEncryption setKeyId(String keyId) {
+            this.keyId = keyId;
+            return this;
+        }
+        public String getKeyId() {
+            return this.keyId;
+        }
+
+        public CreateMemoryStoreRequestBodyEncryption setMode(String mode) {
+            this.mode = mode;
+            return this;
+        }
+        public String getMode() {
+            return this.mode;
+        }
+
+    }
+
     public static class CreateMemoryStoreRequestBody extends TeaModel {
         /**
          * <p>The description of the memory store. The description can be up to 1,024 characters in length.</p>
          * 
          * <strong>example:</strong>
-         * <p>Used to store the long-term preferences of users</p>
+         * <p>Saves long-term user preferences</p>
          */
         @NameInMap("description")
         public String description;
 
         /**
+         * <p>The encryption mode selected when creating the memory store. If encryption is omitted, the default value is NONE, which means Key Management Service (KMS) encryption is not enabled for the memory store.</p>
+         */
+        @NameInMap("encryption")
+        public CreateMemoryStoreRequestBodyEncryption encryption;
+
+        /**
          * <p>The custom extraction instructions. The instructions can be up to 4,096 characters in length.</p>
          * 
          * <strong>example:</strong>
-         * <p>Extract only long-term preferences explicitly expressed by users</p>
+         * <p>Extract only long-term preferences explicitly expressed by the user</p>
          */
         @NameInMap("extractInstructions")
         public String extractInstructions;
@@ -81,6 +129,14 @@ public class CreateMemoryStoreRequest extends TeaModel {
         }
         public String getDescription() {
             return this.description;
+        }
+
+        public CreateMemoryStoreRequestBody setEncryption(CreateMemoryStoreRequestBodyEncryption encryption) {
+            this.encryption = encryption;
+            return this;
+        }
+        public CreateMemoryStoreRequestBodyEncryption getEncryption() {
+            return this.encryption;
         }
 
         public CreateMemoryStoreRequestBody setExtractInstructions(String extractInstructions) {

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateIdentityProviderSCIMShrinkRequest extends TeaModel {
     /**
-     * <p>Submit business parameters as described in this operation. For public API operations, body parameters are mapped to backend wrappers by the gateway. Do not mix them with direct backend body wrappers.</p>
+     * <p>Specifies the business parameters submitted as described in this operation. The body parameters of public APIs are mapped to backend wrappers by the gateway. Do not mix them with direct backend body wrappers.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("body")

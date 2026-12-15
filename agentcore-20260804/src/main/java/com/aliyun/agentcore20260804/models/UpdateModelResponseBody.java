@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateModelResponseBody extends TeaModel {
     /**
-     * <p>The business status code. The value is SUCCESS if the request is successful.</p>
+     * <p>The business status code. A value of SUCCESS indicates success.</p>
      * 
      * <strong>example:</strong>
      * <p>SUCCESS</p>
@@ -20,7 +20,7 @@ public class UpdateModelResponseBody extends TeaModel {
     public UpdateModelResponseBodyData data;
 
     /**
-     * <p>The HTTP status code. The value is 200 if the request is successful.</p>
+     * <p>The HTTP status code. A value of 200 indicates success.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -227,7 +227,7 @@ public class UpdateModelResponseBody extends TeaModel {
 
     public static class UpdateModelResponseBodyData extends TeaModel {
         /**
-         * <p>The model capability configurations.</p>
+         * <p>The model capability configuration.</p>
          */
         @NameInMap("capabilities")
         public UpdateModelResponseBodyDataCapabilities capabilities;

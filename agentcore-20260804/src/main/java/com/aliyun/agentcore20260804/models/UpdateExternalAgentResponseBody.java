@@ -168,7 +168,7 @@ public class UpdateExternalAgentResponseBody extends TeaModel {
         public String sourceType;
 
         /**
-         * <p>The legacy compatibility field. Use sourceType and versionSelector for new requests.</p>
+         * <p>The legacy compatibility field. Use sourceType and versionSelector in new requests.</p>
          * 
          * <strong>example:</strong>
          * <p>1.0.0</p>
@@ -177,7 +177,7 @@ public class UpdateExternalAgentResponseBody extends TeaModel {
         public String version;
 
         /**
-         * <p>The skill reference version selector, which supports LABEL tags and specific VERSION numbers. If this parameter is omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.</p>
+         * <p>The skill reference version selector, which supports LABEL tags and VERSION specific versions. If this parameter is omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.</p>
          */
         @NameInMap("versionSelector")
         public UpdateExternalAgentResponseBodyDataConfiguredSkillsVersionSelector versionSelector;
@@ -248,7 +248,7 @@ public class UpdateExternalAgentResponseBody extends TeaModel {
 
     public static class UpdateExternalAgentResponseBodyDataEnvironment extends TeaModel {
         /**
-         * <p>When the environment object is passed, you must explicitly provide this list, and it cannot be null. The list is replaced in its entirety. If the environment parameter is not passed during an update, the original binding is retained. If an empty list is passed or the environment parameter is null, the binding is cleared. Pass only the credential ID, not the actual key.</p>
+         * <p>This list must be explicitly provided and cannot be null when the environment object is passed. The list is replaced in its entirety. If environment is not passed during an update, the original binding is retained. If an empty list is passed or environment is null, the binding is cleared. Pass only the credential ID, not the actual key.</p>
          */
         @NameInMap("credentialReferences")
         public java.util.List<UpdateExternalAgentResponseBodyDataEnvironmentCredentialReferences> credentialReferences;
@@ -270,12 +270,7 @@ public class UpdateExternalAgentResponseBody extends TeaModel {
 
     public static class UpdateExternalAgentResponseBodyDataExternalAgentStatus extends TeaModel {
         /**
-         * <p>The heartbeat status. ONLINE indicates that the most recent heartbeat did not exceed the configured timeout threshold. STALE indicates that the heartbeat has timed out. UNKNOWN indicates that the heartbeat is missing or the format is invalid. Valid values:</p>
-         * <ul>
-         * <li>ONLINE: Online.</li>
-         * <li>STALE: Heartbeat expired.</li>
-         * <li>UNKNOWN: Unknown.</li>
-         * </ul>
+         * <p>The heartbeat status. ONLINE indicates that the most recent heartbeat did not exceed the configured timeout threshold. STALE indicates that the heartbeat has timed out. UNKNOWN indicates that the heartbeat is missing or the format is invalid. Valid values: ONLINE (Online), STALE (Heartbeat expired), and UNKNOWN (Unknown).</p>
          * 
          * <strong>example:</strong>
          * <p>ONLINE</p>
@@ -368,7 +363,7 @@ public class UpdateExternalAgentResponseBody extends TeaModel {
 
     public static class UpdateExternalAgentResponseBodyDataModelQuota extends TeaModel {
         /**
-         * <p>Indicates whether the quota is enabled. This field is not returned if no quota is configured.</p>
+         * <p>Specifies whether the quota is enabled. This field is not returned if no quota is configured.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -386,7 +381,7 @@ public class UpdateExternalAgentResponseBody extends TeaModel {
         public String limitType;
 
         /**
-         * <p>Indicates whether the quota is exceeded in the current period. This field is read-only and returned by the backend.</p>
+         * <p>Specifies whether the quota is exceeded in the current cycle. This field is read-only and returned by the backend.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -413,7 +408,7 @@ public class UpdateExternalAgentResponseBody extends TeaModel {
         public String ruleStatus;
 
         /**
-         * <p>The maximum number of tokens allowed to be consumed in a single period.</p>
+         * <p>The maximum number of tokens allowed to be consumed in a single cycle.</p>
          * 
          * <strong>example:</strong>
          * <p>1000000</p>
@@ -422,7 +417,7 @@ public class UpdateExternalAgentResponseBody extends TeaModel {
         public Long usageLimit;
 
         /**
-         * <p>The number of tokens consumed in the current period. This field is read-only and returned by the backend.</p>
+         * <p>The number of tokens consumed in the current cycle. This field is read-only and returned by the backend.</p>
          * 
          * <strong>example:</strong>
          * <p>12345</p>
@@ -513,7 +508,7 @@ public class UpdateExternalAgentResponseBody extends TeaModel {
         public String modelName;
 
         /**
-         * <p>The model token quota configuration and the quota usage status for the current period. This field is empty if no quota is configured.</p>
+         * <p>The model token quota configuration and the quota usage status for the current cycle. This field is empty if no quota is configured.</p>
          */
         @NameInMap("quota")
         public UpdateExternalAgentResponseBodyDataModelQuota quota;
@@ -593,7 +588,7 @@ public class UpdateExternalAgentResponseBody extends TeaModel {
 
     public static class UpdateExternalAgentResponseBodyDataSkills extends TeaModel {
         /**
-         * <p>The effective runtime version. This field is read-only.</p>
+         * <p>The effective version in the runtime. This field is read-only.</p>
          * 
          * <strong>example:</strong>
          * <p>1.0.0</p>
@@ -647,7 +642,7 @@ public class UpdateExternalAgentResponseBody extends TeaModel {
         public String version;
 
         /**
-         * <p>The skill reference version selector, which supports LABEL tags and specific VERSION numbers. If this parameter is omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.</p>
+         * <p>The skill reference version selector, which supports LABEL tags and VERSION specific versions. If this parameter is omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.</p>
          */
         @NameInMap("versionSelector")
         public UpdateExternalAgentResponseBodyDataSkillsVersionSelector versionSelector;
@@ -827,7 +822,7 @@ public class UpdateExternalAgentResponseBody extends TeaModel {
 
     public static class UpdateExternalAgentResponseBodyData extends TeaModel {
         /**
-         * <p>The runtime selected during onboarding. This field may be omitted in historical records.</p>
+         * <p>The runtime selected during adoption. This field may be omitted in historical records.</p>
          * 
          * <strong>example:</strong>
          * <p>codex</p>
@@ -890,7 +885,7 @@ public class UpdateExternalAgentResponseBody extends TeaModel {
          * <p>The description of the managed agent.</p>
          * 
          * <strong>example:</strong>
-         * <p>A code review agent running in the user environment</p>
+         * <p>A code review agent that runs in the user environment</p>
          */
         @NameInMap("description")
         public String description;
@@ -902,7 +897,7 @@ public class UpdateExternalAgentResponseBody extends TeaModel {
         public UpdateExternalAgentResponseBodyDataEnvironment environment;
 
         /**
-         * <p>The runtime status information reported by the managed agent.</p>
+         * <p>The running status information reported by the managed agent.</p>
          */
         @NameInMap("externalAgentStatus")
         public UpdateExternalAgentResponseBodyDataExternalAgentStatus externalAgentStatus;
@@ -959,7 +954,7 @@ public class UpdateExternalAgentResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The managed operating system, such as Linux, macOS, or Windows. This field may be omitted in historical records.</p>
+         * <p>The managed operating system, such as linux-macos or windows. This field may be omitted in historical records.</p>
          * 
          * <strong>example:</strong>
          * <p>linux-macos</p>

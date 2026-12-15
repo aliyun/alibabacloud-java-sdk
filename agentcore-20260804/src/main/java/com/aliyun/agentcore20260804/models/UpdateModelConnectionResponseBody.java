@@ -158,7 +158,7 @@ public class UpdateModelConnectionResponseBody extends TeaModel {
         public String endpoint;
 
         /**
-         * <p>The name of the model connection. The length is 1 to 128 non-whitespace characters.</p>
+         * <p>The name of the model connection, which must be 1 to 128 non-whitespace characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>name</p>
@@ -167,7 +167,7 @@ public class UpdateModelConnectionResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The model invoke protocol. Currently, only OpenAI/v1 is supported. If the Settings are not provided during model creation for the connection, this default value is used.</p>
+         * <p>The model invoke protocol. Currently, only OpenAI/v1 is supported. If the Settings are not specified during model creation, this default value is used.</p>
          * 
          * <strong>example:</strong>
          * <p>OpenAI/v1</p>
@@ -176,7 +176,7 @@ public class UpdateModelConnectionResponseBody extends TeaModel {
         public String protocol;
 
         /**
-         * <p>The model provider type.</p>
+         * <p>The type of the model provider.</p>
          * 
          * <strong>example:</strong>
          * <p>qwen</p>
@@ -194,7 +194,7 @@ public class UpdateModelConnectionResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The failure summary returned when the model connection fails to be published, or when deletion fails but the connection remains in the deleting state. This field is empty for other states.</p>
+         * <p>The failure summary returned when the model connection fails to be published, or when deletion fails but the connection remains in the deleting state. This field is empty in other states.</p>
          * 
          * <strong>example:</strong>
          * <p>GatewayOperationException</p>

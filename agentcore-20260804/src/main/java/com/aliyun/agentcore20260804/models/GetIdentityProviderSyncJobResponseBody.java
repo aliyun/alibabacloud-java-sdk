@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetIdentityProviderSyncJobResponseBody extends TeaModel {
     /**
-     * <p>The business status code of the API request. SUCCESS indicates that the request is successful, but does not indicate that the asynchronous synchronization task is complete.</p>
+     * <p>The business status code of the API request. SUCCESS indicates that the request is successful, but does not indicate that the asynchronous synchronization task is completed.</p>
      * 
      * <strong>example:</strong>
      * <p>SUCCESS</p>
@@ -23,7 +23,7 @@ public class GetIdentityProviderSyncJobResponseBody extends TeaModel {
     public GetIdentityProviderSyncJobResponseBodyData data;
 
     /**
-     * <p>The HTTP status code of the API request. This does not indicate the execution result of the asynchronous task.</p>
+     * <p>The HTTP status code of the API request. It does not indicate the execution result of the asynchronous task.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -50,7 +50,7 @@ public class GetIdentityProviderSyncJobResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the API request is successful. To check whether the asynchronous task is complete, query the task status.</p>
+     * <p>Indicates whether the API request is successful. To check whether the asynchronous task is completed, query the task status.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -113,7 +113,7 @@ public class GetIdentityProviderSyncJobResponseBody extends TeaModel {
 
     public static class GetIdentityProviderSyncJobResponseBodyData extends TeaModel {
         /**
-         * <p>The current execution step of the AgentCore asynchronous task. This may not be returned if the task has not started.</p>
+         * <p>The current execution stage of the AgentCore asynchronous task. This parameter may not be returned if the task has not started.</p>
          * 
          * <strong>example:</strong>
          * <p>SYNC</p>
@@ -122,7 +122,7 @@ public class GetIdentityProviderSyncJobResponseBody extends TeaModel {
         public String currentStep;
 
         /**
-         * <p>The failure summary of the asynchronous task. This is not returned if no failure information is available. You can use this along with taskId and requestId for troubleshooting.</p>
+         * <p>The failure summary of the asynchronous task. This parameter is not returned when no failure information is available. You can use it together with taskId and requestId for troubleshooting.</p>
          * 
          * <strong>example:</strong>
          * <p>The identity provider synchronization job failed.</p>
@@ -131,7 +131,7 @@ public class GetIdentityProviderSyncJobResponseBody extends TeaModel {
         public String failureReason;
 
         /**
-         * <p>The status of the synchronization task. Valid values: PENDING: to be executed. RUNNING: executing. PAUSED: paused. SUCCESS: successful. FAILED: failed. CANCELED: canceled. The first three are non-terminal states, and the last three are terminal states. Query the status until a terminal state is reached to determine the result.</p>
+         * <p>The status of the synchronization task. PENDING: pending execution. RUNNING: running. PAUSED: paused. SUCCESS: successful. FAILED: failed. CANCELED: canceled. The first three are non-terminal states, and the last three are terminal states. Query the task until it reaches a terminal state to determine the result.</p>
          * 
          * <strong>example:</strong>
          * <p>SUCCESS</p>
@@ -140,7 +140,7 @@ public class GetIdentityProviderSyncJobResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The number of user entries that have been locally read and written or updated, including existing users. This does not represent the number of newly added users or the synchronization percentage. This is not returned if no statistics are available.</p>
+         * <p>The number of user entries that have been locally read and written or updated, including existing users. It does not represent the number of newly added users or the synchronization percentage. This parameter is not returned when no statistics are available.</p>
          * 
          * <strong>example:</strong>
          * <p>12</p>
@@ -149,7 +149,7 @@ public class GetIdentityProviderSyncJobResponseBody extends TeaModel {
         public Integer syncedUserCount;
 
         /**
-         * <p>The downstream AgentIdentity synchronization task ID. This is not returned if the task is not yet created. You cannot use this ID instead of taskId to call GetIdentityProviderSyncJob.</p>
+         * <p>The downstream AgentIdentity synchronization task ID. This parameter is not returned if the task is not created. It cannot replace taskId when calling GetIdentityProviderSyncJob.</p>
          * 
          * <strong>example:</strong>
          * <p>syncjob_0123456789abcdef0123456789abcdef</p>
@@ -158,7 +158,7 @@ public class GetIdentityProviderSyncJobResponseBody extends TeaModel {
         public String synchronizationJobId;
 
         /**
-         * <p>The local AgentCore task ID returned by CreateIdentityProviderSyncJob. This is not the synchronizationJobId of AgentIdentity. You must use the same workspace and identity provider when querying.</p>
+         * <p>The local AgentCore task ID returned by CreateIdentityProviderSyncJob. It is not the synchronizationJobId of AgentIdentity. You must use the same workspace and identity source when querying.</p>
          * 
          * <strong>example:</strong>
          * <p>12345678-1234-4234-8234-123456789abc</p>

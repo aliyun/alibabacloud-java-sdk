@@ -38,7 +38,7 @@ public class DisableConnectorResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>request-123456</p>
@@ -47,7 +47,7 @@ public class DisableConnectorResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -128,7 +128,7 @@ public class DisableConnectorResponseBody extends TeaModel {
         public String enabledAt;
 
         /**
-         * <p>The JSON string of the connector configuration before it was disabled. This is sensitive information.</p>
+         * <p>The JSON string of the connector configuration before disabling. This is sensitive information.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;site&quot;:&quot;global&quot;,&quot;organizationId&quot;:&quot;org-xxxx&quot;}</p>
@@ -137,7 +137,7 @@ public class DisableConnectorResponseBody extends TeaModel {
         public String metadata;
 
         /**
-         * <p>The name of the connector. Currently, the value is qodercli.</p>
+         * <p>The name of the connector. The current value is qodercli.</p>
          * 
          * <strong>example:</strong>
          * <p>qodercli</p>

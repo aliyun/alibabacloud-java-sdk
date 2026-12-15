@@ -29,7 +29,7 @@ public class GetWorkspacePluginResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The response message. An error description is returned if the request fails.</p>
+     * <p>The response message. Returns an error description when the request fails.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -191,7 +191,7 @@ public class GetWorkspacePluginResponseBody extends TeaModel {
 
     public static class GetWorkspacePluginResponseBodyDataConfigNetworkVpc extends TeaModel {
         /**
-         * <p>Indicates whether the VPC network is currently enabled for the collaboration component.</p>
+         * <p>Indicates whether VPC network access is enabled for the collaboration component.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

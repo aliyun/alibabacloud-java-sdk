@@ -107,6 +107,15 @@ public class RetryMemoryTaskResponseBody extends TeaModel {
 
     public static class RetryMemoryTaskResponseBodyData extends TeaModel {
         /**
+         * <p>During a retry, retryOf points to the original failed task, and taskId identifies the new task created for this retry.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>task-7bd1e45fa9114e2f</p>
+         */
+        @NameInMap("retryOf")
+        public String retryOf;
+
+        /**
          * <p>status</p>
          * <p>This parameter is required.</p>
          * 
@@ -129,6 +138,14 @@ public class RetryMemoryTaskResponseBody extends TeaModel {
         public static RetryMemoryTaskResponseBodyData build(java.util.Map<String, ?> map) throws Exception {
             RetryMemoryTaskResponseBodyData self = new RetryMemoryTaskResponseBodyData();
             return TeaModel.build(map, self);
+        }
+
+        public RetryMemoryTaskResponseBodyData setRetryOf(String retryOf) {
+            this.retryOf = retryOf;
+            return this;
+        }
+        public String getRetryOf() {
+            return this.retryOf;
         }
 
         public RetryMemoryTaskResponseBodyData setStatus(String status) {

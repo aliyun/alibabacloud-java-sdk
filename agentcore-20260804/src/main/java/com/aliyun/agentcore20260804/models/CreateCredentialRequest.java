@@ -101,7 +101,7 @@ public class CreateCredentialRequest extends TeaModel {
 
     public static class CreateCredentialRequestBody extends TeaModel {
         /**
-         * <p>The credential content, submitted as a JSON string. For the apiKey type, it contains only a non-empty apiKey. For the mcpHeader type, it contains a non-empty headers array, where each item contains a name and a value.</p>
+         * <p>The credential content, submitted as a JSON string. For the apiKey type, it contains only a non-empty apiKey. For the mcpHeader type, it contains a non-empty headers array, and each item contains a name and a value.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -121,7 +121,7 @@ public class CreateCredentialRequest extends TeaModel {
         public String credentialType;
 
         /**
-         * <p>The credential description. It can be up to 256 characters in length.</p>
+         * <p>The credential description. The description can be up to 256 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>API key used to call the model service in the production environment</p>
@@ -130,7 +130,7 @@ public class CreateCredentialRequest extends TeaModel {
         public String description;
 
         /**
-         * <p>The credential name. It must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names cannot be used.</p>
+         * <p>The credential name. The name must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names are not allowed.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

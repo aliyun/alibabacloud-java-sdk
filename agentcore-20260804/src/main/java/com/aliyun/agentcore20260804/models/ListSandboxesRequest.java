@@ -23,7 +23,7 @@ public class ListSandboxesRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>Performs a case-insensitive fuzzy search by sandbox ID fragment.</p>
+     * <p>Performs a case-insensitive fuzzy search by Sandbox ID fragment.</p>
      * 
      * <strong>example:</strong>
      * <p>2f360</p>

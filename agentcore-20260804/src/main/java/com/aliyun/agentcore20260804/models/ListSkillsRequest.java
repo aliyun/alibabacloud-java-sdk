@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListSkillsRequest extends TeaModel {
     /**
-     * <p>The maximum number of items to return per page.</p>
+     * <p>The maximum number of entries to return per page.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -23,7 +23,7 @@ public class ListSkillsRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The field used for sorting. Supported value: download_count. Default value: gmt_modified.</p>
+     * <p>The field used to sort the results. Valid value: download_count. Default value: gmt_modified.</p>
      * 
      * <strong>example:</strong>
      * <p>download_count</p>
@@ -32,7 +32,7 @@ public class ListSkillsRequest extends TeaModel {
     public String orderBy;
 
     /**
-     * <p>The owner used to filter results.</p>
+     * <p>The owner used to filter skills.</p>
      * 
      * <strong>example:</strong>
      * <p>user123</p>
@@ -50,7 +50,7 @@ public class ListSkillsRequest extends TeaModel {
     public Integer pageNo;
 
     /**
-     * <p>The number of items per page. Default value: 10. Maximum value: 50.</p>
+     * <p>The number of entries per page. Default value: 10. Maximum value: 50.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -59,7 +59,7 @@ public class ListSkillsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The visibility used to filter results. Valid values: PUBLIC and PRIVATE.</p>
+     * <p>The visibility used to filter skills. Valid values: PUBLIC and PRIVATE.</p>
      * 
      * <strong>example:</strong>
      * <p>PUBLIC</p>
@@ -77,7 +77,7 @@ public class ListSkillsRequest extends TeaModel {
     public String search;
 
     /**
-     * <p>The filter keyword.</p>
+     * <p>The keyword used to filter skills.</p>
      * 
      * <strong>example:</strong>
      * <p>customer</p>

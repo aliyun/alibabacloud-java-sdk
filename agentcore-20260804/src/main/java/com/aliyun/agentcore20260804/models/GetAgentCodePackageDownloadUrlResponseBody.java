@@ -116,7 +116,7 @@ public class GetAgentCodePackageDownloadUrlResponseBody extends TeaModel {
         public String crc64;
 
         /**
-         * <p>The time-limited read-only download URL for the code package.</p>
+         * <p>The time-limited read-only download URL of the code package.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://agentcore-platform-example.oss-cn-hangzhou.aliyuncs.com/code-packages/workspaces/ws-a1b2c3d4e5f6/550e8400-e29b-41d4-a716-446655440000/package.zip?OSSAccessKeyId=LTAI5tExample****&Expires=1792627800&Signature=ExampleSignature">https://agentcore-platform-example.oss-cn-hangzhou.aliyuncs.com/code-packages/workspaces/ws-a1b2c3d4e5f6/550e8400-e29b-41d4-a716-446655440000/package.zip?OSSAccessKeyId=LTAI5tExample****&amp;Expires=1792627800&amp;Signature=ExampleSignature</a>****</p>
@@ -170,7 +170,7 @@ public class GetAgentCodePackageDownloadUrlResponseBody extends TeaModel {
         public String format;
 
         /**
-         * <p>The resource version ID corresponding to the currently saved configuration.</p>
+         * <p>The resource version ID that corresponds to the currently saved configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>42</p>

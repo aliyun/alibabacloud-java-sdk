@@ -107,7 +107,7 @@ public class ConvertMcpToFreeEditResponseBody extends TeaModel {
 
     public static class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigAccessControl extends TeaModel {
         /**
-         * <p>The ID of the AgentCore credential referenced when the mode is set to CREDENTIAL.</p>
+         * <p>References an AgentCore credential when the mode is set to CREDENTIAL.</p>
          * 
          * <strong>example:</strong>
          * <p>credential-id</p>
@@ -116,13 +116,13 @@ public class ConvertMcpToFreeEditResponseBody extends TeaModel {
         public String credentialId;
 
         /**
-         * <p>Specifies whether entry access control is enabled.</p>
+         * <p>Specifies whether to enable entry access control.</p>
          */
         @NameInMap("enabled")
         public Boolean enabled;
 
         /**
-         * <p>The access control mode. A value of ANONYMOUS indicates anonymous access. A value of CREDENTIAL indicates authentication by using AgentCore credentials.</p>
+         * <p>ANONYMOUS indicates anonymous access. CREDENTIAL indicates that AgentCore access credentials are used.</p>
          * 
          * <strong>example:</strong>
          * <p>CREDENTIAL</p>
@@ -163,7 +163,7 @@ public class ConvertMcpToFreeEditResponseBody extends TeaModel {
 
     public static class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigAgentIdentityConfiguration extends TeaModel {
         /**
-         * <p>Specifies whether authorization is enabled.</p>
+         * <p>Specifies whether to enable authorization.</p>
          */
         @NameInMap("authorizationEnabled")
         public Boolean authorizationEnabled;
@@ -187,7 +187,7 @@ public class ConvertMcpToFreeEditResponseBody extends TeaModel {
         public String credentialProviderType;
 
         /**
-         * <p>Specifies whether agent identity is enabled.</p>
+         * <p>Specifies whether to enable agent identity.</p>
          */
         @NameInMap("enabled")
         public Boolean enabled;
@@ -233,7 +233,7 @@ public class ConvertMcpToFreeEditResponseBody extends TeaModel {
 
     public static class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigCodeConfiguration extends TeaModel {
         /**
-         * <p>The temporary code package token returned by GetMcpCodePackageUploadUrl. It is used to create or update a code deployment after the presigned upload is completed.</p>
+         * <p>The temporary code package token returned by GetMcpCodePackageUploadUrl, which is used to create or update a code deployment after a presigned upload is completed.</p>
          * 
          * <strong>example:</strong>
          * <p>upload-token</p>
@@ -289,7 +289,7 @@ public class ConvertMcpToFreeEditResponseBody extends TeaModel {
 
     public static class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigAuthConfig extends TeaModel {
         /**
-         * <p>The password for the image repository. The password is encrypted and stored on the server, and is not returned in queries. If this field is omitted during an update, the existing password is retained.</p>
+         * <p>The password for the image repository. The password is encrypted and stored on the server, and is not returned in query responses. If you omit this field during an update, the existing password is retained.</p>
          * 
          * <strong>example:</strong>
          * <p>example-password</p>
@@ -331,7 +331,7 @@ public class ConvertMcpToFreeEditResponseBody extends TeaModel {
 
     public static class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigCertConfig extends TeaModel {
         /**
-         * <p>Specifies whether to skip the verification of the TLS certificate for the image repository. A value of true indicates that the TLS certificate is not verified. Default value: false.</p>
+         * <p>Specifies whether to skip TLS certificate verification for the image repository. Default value: false.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -391,7 +391,7 @@ public class ConvertMcpToFreeEditResponseBody extends TeaModel {
         public String vSwitchId;
 
         /**
-         * <p>The ID of the VPC where the image repository resides.</p>
+         * <p>The ID of the VPC where the image repository is located.</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-example</p>
@@ -432,7 +432,7 @@ public class ConvertMcpToFreeEditResponseBody extends TeaModel {
 
     public static class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfig extends TeaModel {
         /**
-         * <p>The image repository authentication configuration. Specify this when the image repository requires username and password authentication.</p>
+         * <p>The image registry authentication configuration. Specify this when the image registry requires username and password authentication.</p>
          */
         @NameInMap("authConfig")
         public ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigAuthConfig authConfig;
@@ -444,7 +444,7 @@ public class ConvertMcpToFreeEditResponseBody extends TeaModel {
         public ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigCertConfig certConfig;
 
         /**
-         * <p>The network configuration for pulling images. Specify this field only when the image repository is accessible only within a VPC. Function Compute (FC) pulls images over this network.</p>
+         * <p>The network configuration used by Function Compute (FC) to pull images. Specify this parameter only when the image repository is accessible only within a VPC.</p>
          */
         @NameInMap("networkConfig")
         public ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig networkConfig;
@@ -512,7 +512,7 @@ public class ConvertMcpToFreeEditResponseBody extends TeaModel {
         public String image;
 
         /**
-         * <p>The image repository type.</p>
+         * <p>The image registry type.</p>
          * 
          * <strong>example:</strong>
          * <p>ACR</p>
@@ -530,13 +530,13 @@ public class ConvertMcpToFreeEditResponseBody extends TeaModel {
         public String mcpRuntimeMode;
 
         /**
-         * <p>The custom image repository configuration. This takes effect only when ImageRegistryType is set to CUSTOM. It is used to configure image pull authentication, TLS certificate verification, and private network pull.</p>
+         * <p>The custom image registry configuration. This takes effect only when ImageRegistryType is set to CUSTOM. It is used to configure image pull authentication, TLS certificate verification, and the private network for pulling images.</p>
          */
         @NameInMap("registryConfig")
         public ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfig registryConfig;
 
         /**
-         * <p>The container source type. Currently fixed to CONTAINER_IMAGE.</p>
+         * <p>The container source type, which is currently fixed to CONTAINER_IMAGE.</p>
          * 
          * <strong>example:</strong>
          * <p>CONTAINER_IMAGE</p>
@@ -629,19 +629,19 @@ public class ConvertMcpToFreeEditResponseBody extends TeaModel {
          * <p>The description of the hook.</p>
          * 
          * <strong>example:</strong>
-         * <p>Log MCP tool calls</p>
+         * <p>Log MCP tool invocations</p>
          */
         @NameInMap("description")
         public String description;
 
         /**
-         * <p>Specifies whether the hook is enabled.</p>
+         * <p>Specifies whether to enable the hook.</p>
          */
         @NameInMap("enabled")
         public Boolean enabled;
 
         /**
-         * <p>The event that triggers the hook.</p>
+         * <p>The hook event.</p>
          * 
          * <strong>example:</strong>
          * <p>PRE_CALL_TOOL</p>
@@ -656,7 +656,7 @@ public class ConvertMcpToFreeEditResponseBody extends TeaModel {
         public java.util.Map<String, String> headers;
 
         /**
-         * <p>The timeout period of the hook, in milliseconds.</p>
+         * <p>The timeout period in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>3000</p>
@@ -738,7 +738,7 @@ public class ConvertMcpToFreeEditResponseBody extends TeaModel {
 
     public static class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigHookConfiguration extends TeaModel {
         /**
-         * <p>The ordered list of hooks. The PRE_LIST_TOOLS, PRE_CALL_TOOL, POST_LIST_TOOLS, and POST_CALL_TOOL hooks are executed in the order of the array.</p>
+         * <p>Executes PRE_LIST_TOOLS, PRE_CALL_TOOL, POST_LIST_TOOLS, and POST_CALL_TOOL hooks in the order of the array.</p>
          */
         @NameInMap("hooks")
         public java.util.List<ConvertMcpToFreeEditResponseBodyDataDeploymentConfigHookConfigurationHooks> hooks;
@@ -790,7 +790,7 @@ public class ConvertMcpToFreeEditResponseBody extends TeaModel {
         public String logstore;
 
         /**
-         * <p>The name of the Simple Log Service project.</p>
+         * <p>The name of the Log Service project.</p>
          * 
          * <strong>example:</strong>
          * <p>agentcore-mcp-logs</p>
@@ -847,7 +847,7 @@ public class ConvertMcpToFreeEditResponseBody extends TeaModel {
 
     public static class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigMcpConfiguration extends TeaModel {
         /**
-         * <p>The path of the MCP endpoint, such as /mcp or /sse.</p>
+         * <p>The MCP endpoint path, such as /mcp or /sse.</p>
          * 
          * <strong>example:</strong>
          * <p>/mcp</p>
@@ -856,7 +856,7 @@ public class ConvertMcpToFreeEditResponseBody extends TeaModel {
         public String endpointPath;
 
         /**
-         * <p>The number of concurrent sessions per instance. Currently, this value is fixed at 1.</p>
+         * <p>The number of concurrent sessions per instance. The value is fixed to 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -865,7 +865,7 @@ public class ConvertMcpToFreeEditResponseBody extends TeaModel {
         public Integer sessionConcurrencyPerInstance;
 
         /**
-         * <p>The idle timeout period for a session. Unit: seconds. Default value: 1800.</p>
+         * <p>The session idle timeout period, in seconds. Default value: 1800.</p>
          * 
          * <strong>example:</strong>
          * <p>1800</p>
@@ -874,7 +874,7 @@ public class ConvertMcpToFreeEditResponseBody extends TeaModel {
         public Integer sessionIdleTimeoutSeconds;
 
         /**
-         * <p>The maximum lifetime of a session. Unit: seconds. Default value: 21600.</p>
+         * <p>The maximum session lifetime, in seconds. Default value: 21600.</p>
          * 
          * <strong>example:</strong>
          * <p>21600</p>
@@ -883,7 +883,7 @@ public class ConvertMcpToFreeEditResponseBody extends TeaModel {
         public Integer sessionMaxLifetimeSeconds;
 
         /**
-         * <p>The session mode. This parameter applies only to StreamableHTTP. Default value for creation: STATEFUL. If this parameter is omitted during an update, the original value is retained. A value of STATELESS disables FC session affinity, and the stdio gateway does not enable the stateful mode. Native HTTP services must support stateless MCP.</p>
+         * <p>The session mode. This parameter applies only to StreamableHTTP. Default value for creation: STATEFUL. If you omit this parameter during an update, the original value is retained. A value of STATELESS disables FC session affinity and prevents the stdio gateway from enabling the stateful mode. Native HTTP services must support stateless MCP.</p>
          * 
          * <strong>example:</strong>
          * <p>STATEFUL</p>
@@ -955,7 +955,7 @@ public class ConvertMcpToFreeEditResponseBody extends TeaModel {
         public String mountDir;
 
         /**
-         * <p>The address of the NAS service.</p>
+         * <p>The NAS service address.</p>
          * 
          * <strong>example:</strong>
          * <p>example.cn-hangzhou.nas.aliyuncs.com</p>
@@ -1011,7 +1011,7 @@ public class ConvertMcpToFreeEditResponseBody extends TeaModel {
         public java.util.List<ConvertMcpToFreeEditResponseBodyDataDeploymentConfigNasConfigurationMountPoints> mountPoints;
 
         /**
-         * <p>The ID of the user that runs the function.</p>
+         * <p>The user ID.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -1134,7 +1134,7 @@ public class ConvertMcpToFreeEditResponseBody extends TeaModel {
         public String bucketName;
 
         /**
-         * <p>The path in the OSS bucket.</p>
+         * <p>The path of the OSS bucket.</p>
          * 
          * <strong>example:</strong>
          * <p>/data</p>
@@ -1143,7 +1143,7 @@ public class ConvertMcpToFreeEditResponseBody extends TeaModel {
         public String bucketPath;
 
         /**
-         * <p>The endpoint of the OSS service.</p>
+         * <p>The OSS service endpoint.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://oss-cn-hangzhou.aliyuncs.com">https://oss-cn-hangzhou.aliyuncs.com</a></p>
@@ -1237,7 +1237,7 @@ public class ConvertMcpToFreeEditResponseBody extends TeaModel {
 
     public static class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigParameterTransformConfiguration extends TeaModel {
         /**
-         * <p>Specifies whether parameter transformation and result enhancement are enabled.</p>
+         * <p>Specifies whether to enable parameter transformation and result enhancement.</p>
          */
         @NameInMap("enabled")
         public Boolean enabled;
@@ -1293,7 +1293,7 @@ public class ConvertMcpToFreeEditResponseBody extends TeaModel {
 
     public static class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigProxyConfiguration extends TeaModel {
         /**
-         * <p>Specifies whether the MCP proxy is enabled.</p>
+         * <p>Specifies whether to enable the MCP proxy.</p>
          */
         @NameInMap("enabled")
         public Boolean enabled;
@@ -1315,7 +1315,7 @@ public class ConvertMcpToFreeEditResponseBody extends TeaModel {
 
     public static class ConvertMcpToFreeEditResponseBodyDataDeploymentConfigRuntimeConfiguration extends TeaModel {
         /**
-         * <p>The CPU capacity. Unit: cores. Default value: 0.25.</p>
+         * <p>The CPU specification, in cores. Default value: 0.25.</p>
          * 
          * <strong>example:</strong>
          * <p>0.25</p>
@@ -1324,7 +1324,7 @@ public class ConvertMcpToFreeEditResponseBody extends TeaModel {
         public Double cpu;
 
         /**
-         * <p>The size of the ephemeral disk. Unit: MB. Valid values: 512 and 10240.</p>
+         * <p>The ephemeral disk size, in MB. Valid values: 512 and 10240.</p>
          * 
          * <strong>example:</strong>
          * <p>512</p>
@@ -1348,7 +1348,7 @@ public class ConvertMcpToFreeEditResponseBody extends TeaModel {
         public String executionRoleArn;
 
         /**
-         * <p>The maximum number of concurrent requests that can be processed by a single instance. Default value: 200.</p>
+         * <p>The maximum number of concurrent requests per instance. Default value: 200.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -1357,7 +1357,7 @@ public class ConvertMcpToFreeEditResponseBody extends TeaModel {
         public Integer instanceConcurrency;
 
         /**
-         * <p>The memory capacity. Unit: MB. Default value: 512.</p>
+         * <p>The memory specification, in MB. Default value: 512.</p>
          * 
          * <strong>example:</strong>
          * <p>512</p>
@@ -1375,7 +1375,7 @@ public class ConvertMcpToFreeEditResponseBody extends TeaModel {
         public Integer port;
 
         /**
-         * <p>The timeout period for the function. Unit: seconds. Default value: 300.</p>
+         * <p>The function timeout period, in seconds. Default value: 300.</p>
          * 
          * <strong>example:</strong>
          * <p>300</p>
@@ -1456,7 +1456,7 @@ public class ConvertMcpToFreeEditResponseBody extends TeaModel {
 
     public static class ConvertMcpToFreeEditResponseBodyDataDeploymentConfig extends TeaModel {
         /**
-         * <p>The MCP entry access control configuration.</p>
+         * <p>The MCP entry access control.</p>
          */
         @NameInMap("accessControl")
         public ConvertMcpToFreeEditResponseBodyDataDeploymentConfigAccessControl accessControl;
@@ -1724,7 +1724,7 @@ public class ConvertMcpToFreeEditResponseBody extends TeaModel {
         public String templateInputSchema;
 
         /**
-         * <p>Specifies whether an updated template version is available.</p>
+         * <p>Specifies whether a template version update is available.</p>
          */
         @NameInMap("updateAvailable")
         public Boolean updateAvailable;
@@ -1790,7 +1790,7 @@ public class ConvertMcpToFreeEditResponseBody extends TeaModel {
         public java.util.List<String> customTags;
 
         /**
-         * <p>The deployment configuration for the code-deployed MCP.</p>
+         * <p>The deployment configuration of the code-deployed MCP.</p>
          */
         @NameInMap("deploymentConfig")
         public ConvertMcpToFreeEditResponseBodyDataDeploymentConfig deploymentConfig;
@@ -1799,7 +1799,7 @@ public class ConvertMcpToFreeEditResponseBody extends TeaModel {
          * <p>The description of the MCP service.</p>
          * 
          * <strong>example:</strong>
-         * <p>MCP service used to query the knowledge base</p>
+         * <p>MCP service for querying the knowledge base</p>
          */
         @NameInMap("description")
         public String description;
@@ -1823,7 +1823,7 @@ public class ConvertMcpToFreeEditResponseBody extends TeaModel {
         public String functionName;
 
         /**
-         * <p>The MCP source marketplace template.</p>
+         * <p>The source marketplace template for the MCP.</p>
          */
         @NameInMap("marketSource")
         public ConvertMcpToFreeEditResponseBodyDataMarketSource marketSource;
@@ -1847,7 +1847,7 @@ public class ConvertMcpToFreeEditResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The official usage tag, which is managed by the server.</p>
+         * <p>The official usage tag managed by the server.</p>
          * 
          * <strong>example:</strong>
          * <p>KNOWLEDGE_BASE</p>
@@ -1874,10 +1874,10 @@ public class ConvertMcpToFreeEditResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The reason why the MCP service is in the current status.</p>
+         * <p>The reason for the current MCP service status.</p>
          * 
          * <strong>example:</strong>
-         * <p>Code package deployment failed</p>
+         * <p>Code package deployment failure</p>
          */
         @NameInMap("statusReason")
         public String statusReason;
@@ -1889,7 +1889,7 @@ public class ConvertMcpToFreeEditResponseBody extends TeaModel {
         public ConvertMcpToFreeEditResponseBodyDataTemplate template;
 
         /**
-         * <p>The MCP type. Valid values: DIRECT_PROXY (direct proxy), HTTP_TO_MCP (HTTP to MCP), and CODE_PACKAGE (code deployment).</p>
+         * <p>The MCP type, which can be DIRECT_PROXY (direct proxy), HTTP_TO_MCP (HTTP to MCP), or CODE_PACKAGE (code deployment).</p>
          * 
          * <strong>example:</strong>
          * <p>CODE_PACKAGE</p>
@@ -1898,7 +1898,7 @@ public class ConvertMcpToFreeEditResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>Specifies whether the MCP is still constrained by the usage of the official template.</p>
+         * <p>Specifies whether the MCP is still subject to the usage constraints of the official template.</p>
          */
         @NameInMap("usageActive")
         public Boolean usageActive;

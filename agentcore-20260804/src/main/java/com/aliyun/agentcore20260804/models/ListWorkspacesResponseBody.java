@@ -56,7 +56,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>request-123456</p>
@@ -74,7 +74,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>The total number of workspaces that match the query conditions.</p>
+     * <p>The total number of workspaces that meet the query conditions.</p>
      * 
      * <strong>example:</strong>
      * <p>42</p>
@@ -226,7 +226,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
         public Boolean privateIngressEnabled;
 
         /**
-         * <p>Returns the target configuration value. Updating indicates that the change is still in progress, and UpdateFailed indicates that the current change failed. This parameter only controls whether the latest versions of managed and custom agents use the public egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.</p>
+         * <p>The returned value is the target configuration value. Updating indicates that the change is still in progress, and UpdateFailed indicates that the change failed in the current round. This setting only controls whether the latest versions of managed and custom agents use the public egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -235,7 +235,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
         public Boolean publicEgressEnabled;
 
         /**
-         * <p>Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. After this feature is disabled, the public ingress for all agent endpoints in the workspace is closed. After it is re-enabled, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter.</p>
+         * <p>The returned value is the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. If disabled, the public ingress of all agent endpoints in the workspace is closed. If re-enabled, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this setting.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -244,7 +244,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
         public Boolean publicIngressEnabled;
 
         /**
-         * <p>The network configuration of the user VPC.</p>
+         * <p>The VPC network configuration of the user.</p>
          */
         @NameInMap("vpc")
         public ListWorkspacesResponseBodyItemsNetworkConfigurationVpc vpc;
@@ -290,7 +290,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
 
     public static class ListWorkspacesResponseBodyItems extends TeaModel {
         /**
-         * <p>The creation time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</p>
+         * <p>The creation time. The time follows the RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-08-06T03:56:56Z</p>
@@ -299,7 +299,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
         public String createTime;
 
         /**
-         * <p>The workspace name.</p>
+         * <p>The name of the workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>production-agents</p>
@@ -314,7 +314,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
         public ListWorkspacesResponseBodyItemsNetworkConfiguration networkConfiguration;
 
         /**
-         * <p>The ID of the region where the workspace is located.</p>
+         * <p>The ID of the region where the workspace resides.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -323,6 +323,8 @@ public class ListWorkspacesResponseBody extends TeaModel {
         public String regionId;
 
         /**
+         * <p>The ID of the resource group to which the workspace belongs.</p>
+         * 
          * <strong>example:</strong>
          * <p>rg-acfm1234567890</p>
          */
@@ -330,7 +332,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
         public String resourceGroupId;
 
         /**
-         * <p>The workspace status. Valid values: Initializing, Initialized, Deleting, and Deleted.</p>
+         * <p>The status of the workspace. Valid values: Initializing, Initialized, Deleting, and Deleted.</p>
          * 
          * <strong>example:</strong>
          * <p>Initialized</p>
@@ -348,7 +350,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
         public String tenantId;
 
         /**
-         * <p>The workspace ID.</p>
+         * <p>The ID of the workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>ws-123456</p>

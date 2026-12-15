@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateCustomAgentDebugTokenResponseBody extends TeaModel {
     /**
-     * <p>The business status code. SUCCESS is returned if the call succeeds.</p>
+     * <p>The business status code. SUCCESS is returned if the call is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>SUCCESS</p>
@@ -29,7 +29,7 @@ public class CreateCustomAgentDebugTokenResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The description of the request result.</p>
+     * <p>The description of the request processing result.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -38,7 +38,7 @@ public class CreateCustomAgentDebugTokenResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The unique identifier of the request. You can use the ID to troubleshoot issues.</p>
+     * <p>The unique identifier of the request, which can be used for troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>F2B17684-703A-4F29-9D14-30C334A85162</p>
@@ -47,7 +47,7 @@ public class CreateCustomAgentDebugTokenResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -137,7 +137,7 @@ public class CreateCustomAgentDebugTokenResponseBody extends TeaModel {
         public String networkType;
 
         /**
-         * <p>The fingerprint used to identify the issued token. You can use the fingerprint to troubleshoot issuance records.</p>
+         * <p>The fingerprint used to identify the issued token, which can be used to troubleshoot issuance records.</p>
          * 
          * <strong>example:</strong>
          * <p>c4f5b8813a0d</p>

@@ -26,7 +26,7 @@ public class UpdateMemoryRuleRequest extends TeaModel {
 
     public static class UpdateMemoryRuleRequestBodyStrategy extends TeaModel {
         /**
-         * <p>The custom extraction instruction. If omitted, the original value is retained. An empty string clears the value.</p>
+         * <p>If omitted, the original value is retained. An empty string clears the value.</p>
          * 
          * <strong>example:</strong>
          * <p>Retain only long-term preferences explicitly expressed by the user</p>
@@ -92,7 +92,7 @@ public class UpdateMemoryRuleRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The extraction strategy. Uses partial merging, where omitted fields retain their original values.</p>
+         * <p>Performs a partial merge. Omitted fields retain their original values.</p>
          */
         @NameInMap("strategy")
         public UpdateMemoryRuleRequestBodyStrategy strategy;

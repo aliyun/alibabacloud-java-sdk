@@ -6,6 +6,9 @@ import com.aliyun.tea.*;
 public class SubmitAgentSpecVersionRequest extends TeaModel {
     /**
      * <p>The request body.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{}</p>
      */
     @NameInMap("body")
     public SubmitAgentSpecVersionRequestBody body;

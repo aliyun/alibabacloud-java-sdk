@@ -23,13 +23,13 @@ public class ListCredentialsResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The list of credentials.</p>
+     * <p>The credential list.</p>
      */
     @NameInMap("items")
     public java.util.List<ListCredentialsResponseBodyItems> items;
 
     /**
-     * <p>The actual maximum number of records returned per page in the current query.</p>
+     * <p>The maximum number of records per page that takes effect in the current query.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -217,7 +217,7 @@ public class ListCredentialsResponseBody extends TeaModel {
 
     public static class ListCredentialsResponseBodyItems extends TeaModel {
         /**
-         * <p>The number of agents bound to the credential.</p>
+         * <p>The number of agents to which the credential is bound.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -226,7 +226,7 @@ public class ListCredentialsResponseBody extends TeaModel {
         public Integer boundAgentsCounts;
 
         /**
-         * <p>The creation time in UTC, formatted according to RFC 3339.</p>
+         * <p>The creation time. The time is in UTC and follows the RFC 3339 format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-08-12T03:04:05Z</p>
@@ -244,7 +244,7 @@ public class ListCredentialsResponseBody extends TeaModel {
         public String credentialId;
 
         /**
-         * <p>The masked credential content. For the apiKey type, a key mask is returned. For the mcpHeader type, only the header name is returned, and the header value is not returned.</p>
+         * <p>The desensitized credential content. For the apiKey type, a key mask is returned. For the mcpHeader type, only the header name is returned, and the value is not returned.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;apiKey&quot;:&quot;****************&quot;}</p>
@@ -271,7 +271,7 @@ public class ListCredentialsResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The credential name. The name must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. You cannot use runtime reserved names.</p>
+         * <p>The credential name. The name must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names cannot be used.</p>
          * 
          * <strong>example:</strong>
          * <p>model-api-key</p>
@@ -295,7 +295,7 @@ public class ListCredentialsResponseBody extends TeaModel {
         public java.util.List<ListCredentialsResponseBodyItemsResourceRefs> resourceRefs;
 
         /**
-         * <p>The applicable scope of the credential. A value of ALL indicates all scopes. A value of SPECIFIED indicates specified MCP services.</p>
+         * <p>The applicable scope of the credential. A value of ALL indicates all scopes, and a value of SPECIFIED indicates specified MCP services.</p>
          * 
          * <strong>example:</strong>
          * <p>ALL</p>
@@ -304,7 +304,7 @@ public class ListCredentialsResponseBody extends TeaModel {
         public String resourceScope;
 
         /**
-         * <p>The time of the last modification in UTC, formatted according to RFC 3339.</p>
+         * <p>The time of the last modification. The time is in UTC and follows the RFC 3339 format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-08-12T03:04:05Z</p>

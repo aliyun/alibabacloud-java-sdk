@@ -38,7 +38,7 @@ public class InstallWorkspacePluginResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>request-123456</p>
@@ -119,7 +119,7 @@ public class InstallWorkspacePluginResponseBody extends TeaModel {
         public Boolean enabled;
 
         /**
-         * <p>The component name.</p>
+         * <p>The name of the component.</p>
          * 
          * <strong>example:</strong>
          * <p>collaboration</p>
@@ -128,7 +128,7 @@ public class InstallWorkspacePluginResponseBody extends TeaModel {
         public String pluginName;
 
         /**
-         * <p>The component status. Valid values: DISABLED, ENABLING, ENABLED, ENABLE_FAILED, DISABLING, and DISABLE_FAILED.</p>
+         * <p>The status of the component. Valid values: DISABLED, ENABLING, ENABLED, ENABLE_FAILED, DISABLING, and DISABLE_FAILED.</p>
          * 
          * <strong>example:</strong>
          * <p>ENABLING</p>
@@ -137,7 +137,7 @@ public class InstallWorkspacePluginResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The workspace ID.</p>
+         * <p>The ID of the workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>ws-123456</p>

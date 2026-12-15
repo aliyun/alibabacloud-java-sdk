@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListIdentityProviderDepartmentsResponseBody extends TeaModel {
     /**
-     * <p>The business status code of the API request. SUCCESS indicates that the current request is successful, but does not indicate that the asynchronous synchronization task is completed.</p>
+     * <p>The business status code of the API request. SUCCESS indicates that the request is successful, but does not indicate that the asynchronous synchronization task is completed.</p>
      * 
      * <strong>example:</strong>
      * <p>SUCCESS</p>
@@ -14,7 +14,7 @@ public class ListIdentityProviderDepartmentsResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The HTTP status code of the API request. This does not indicate the execution result of an asynchronous task.</p>
+     * <p>The HTTP status code of the API request. This code does not indicate the execution result of an asynchronous task.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -23,7 +23,7 @@ public class ListIdentityProviderDepartmentsResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The direct child departments on the current page under the current parent department. You must query the details of the child departments separately.</p>
+     * <p>The direct child departments on the current page under the specified parent department. Query the child departments separately to obtain their details.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;id&quot;:&quot;10001&quot;,&quot;name&quot;:&quot;R&amp;D Department&quot;,&quot;parentId&quot;:&quot;1&quot;,&quot;memberCount&quot;:12,&quot;hasChildren&quot;:true}]</p>
@@ -32,7 +32,7 @@ public class ListIdentityProviderDepartmentsResponseBody extends TeaModel {
     public java.util.List<ListIdentityProviderDepartmentsResponseBodyItems> items;
 
     /**
-     * <p>The maximum number of results per page used for the current query.</p>
+     * <p>The page size used for the current query.</p>
      * 
      * <strong>example:</strong>
      * <p>50</p>
@@ -50,7 +50,7 @@ public class ListIdentityProviderDepartmentsResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The token for the next page. An empty or missing value indicates that there are no subsequent pages at the current level of the parent department, which does not mean that the entire department tree has been returned.</p>
+     * <p>The token for the next page. An empty value or the absence of this parameter indicates that no subsequent pages exist at the current level of the parent department, but does not indicate that the entire department tree has been returned.</p>
      * 
      * <strong>example:</strong>
      * <p>example-next-page-token</p>
@@ -77,7 +77,7 @@ public class ListIdentityProviderDepartmentsResponseBody extends TeaModel {
     public Boolean success;
 
     /**
-     * <p>This operation does not calculate the total number of departments. The actual totalCount in the response is JSON null. Field example 1 only shows the integer format. Use nextToken for pagination.</p>
+     * <p>This operation does not count the total number of departments. The actual value of totalCount in the response is JSON null. Example 1 for this field shows only the integer format. For pagination, use nextToken.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -164,7 +164,7 @@ public class ListIdentityProviderDepartmentsResponseBody extends TeaModel {
 
     public static class ListIdentityProviderDepartmentsResponseBodyItems extends TeaModel {
         /**
-         * <p>true indicates that the department has child departments, and you can display an expansion entry based on this value. false indicates a leaf node. If this field is not returned, the status is unknown. Query the details of child departments separately by using the ID of the current node.</p>
+         * <p>Indicates whether the department has child departments. A value of true indicates that child departments exist, and you can display an expand entry based on this value. A value of false indicates a leaf node. If this parameter is not returned, the value is unknown. To obtain the details of child departments, use the ID of the current node to make another query.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -182,7 +182,7 @@ public class ListIdentityProviderDepartmentsResponseBody extends TeaModel {
         public String id;
 
         /**
-         * <p>The number of members in the department returned by the identity provider. This field is not returned when the number is unknown. Do not treat a missing value as 0.</p>
+         * <p>The number of members in the department returned by the identity provider. This parameter is not returned when the value is unknown. Do not treat a missing value as 0.</p>
          * 
          * <strong>example:</strong>
          * <p>12</p>

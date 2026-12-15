@@ -14,7 +14,7 @@ public class CreateKnowledgeBaseResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The details of the knowledge base that has entered the creation process, including the tenant ownership, status, and lastError. You can call the GetKnowledgeBase or ListKnowledgeBases operation to query the creation result.</p>
+     * <p>The details of the knowledge base in the creation process, including tenant ownership, status, and lastError. Call GetKnowledgeBase or ListKnowledgeBases to query the creation result.</p>
      */
     @NameInMap("data")
     public CreateKnowledgeBaseResponseBodyData data;
@@ -38,7 +38,7 @@ public class CreateKnowledgeBaseResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request trace ID.</p>
+     * <p>The request tracking ID.</p>
      * 
      * <strong>example:</strong>
      * <p>01A00000-0000-0000-0000-000000000001</p>
@@ -149,7 +149,7 @@ public class CreateKnowledgeBaseResponseBody extends TeaModel {
 
     public static class CreateKnowledgeBaseResponseBodyDataChunkConfiguration extends TeaModel {
         /**
-         * <p>Required under BY_HEADING, with a range of 1 to 6. Headings less than or equal to this level are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraphs or sentences. Documents without headings fall back to intelligent chunking. Ignored for other strategies and verified by the backend according to the strategy.</p>
+         * <p>The heading level. This parameter is required when the strategy is BY_HEADING, and the valid values range from 1 to 6. Headings at or above this level are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence splitting. Documents without headings fall back to intelligent chunking. This parameter is ignored for other strategies and is verified by the backend according to the strategy.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -158,7 +158,7 @@ public class CreateKnowledgeBaseResponseBody extends TeaModel {
         public Integer headingLevel;
 
         /**
-         * <p>1 to 6000 characters. It follows the character length metric of EB and is not the number of tokens. If omitted, the server-side default value is used.</p>
+         * <p>The maximum chunk size. Valid values: 1 to 6000 characters. This uses the character length metric of EB, not the token count. If omitted, the server-side default value is used.</p>
          * 
          * <strong>example:</strong>
          * <p>512</p>
@@ -167,7 +167,7 @@ public class CreateKnowledgeBaseResponseBody extends TeaModel {
         public Integer maxChunkSize;
 
         /**
-         * <p>Takes effect only for BY_LENGTH. The unit is characters, and the default value is 0. The valid value must be greater than or equal to 0 and less than the valid maxChunkSize. The length after overlapping still does not exceed the maximum chunk size. Ignored for other strategies and verified by the backend according to the strategy.</p>
+         * <p>The overlap size. This parameter takes effect only when the strategy is BY_LENGTH. The unit is characters, and the default value is 0. The valid value must be greater than or equal to 0 and less than the valid maxChunkSize. The total length after overlapping must not exceed the maximum chunk size. This parameter is ignored for other strategies and is verified by the backend according to the strategy.</p>
          * 
          * <strong>example:</strong>
          * <p>40</p>
@@ -182,7 +182,7 @@ public class CreateKnowledgeBaseResponseBody extends TeaModel {
         public CreateKnowledgeBaseResponseBodyDataChunkConfigurationPreprocessRules preprocessRules;
 
         /**
-         * <p>Required and non-empty under BY_SEPARATOR. It matches the literal string as a whole and does not use regular expressions. Ignored for other strategies.</p>
+         * <p>The separator. This parameter is required and cannot be empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole and does not use regular expressions. This parameter is ignored for other strategies.</p>
          * 
          * <strong>example:</strong>
          * <p>\n\n</p>
@@ -191,7 +191,7 @@ public class CreateKnowledgeBaseResponseBody extends TeaModel {
         public String separator;
 
         /**
-         * <p>Returns the saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for historical configuration compatibility. When creating or updating a configuration, only AUTO and BY_SEPARATOR are accepted in the first phase.</p>
+         * <p>The chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for compatibility with historical configurations. When creating or updating a configuration, only AUTO and BY_SEPARATOR are accepted in the first phase.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -255,9 +255,130 @@ public class CreateKnowledgeBaseResponseBody extends TeaModel {
 
     }
 
+    public static class CreateKnowledgeBaseResponseBodyDataEncryption extends TeaModel {
+        /**
+         * <p>The version of the verified coverage inventory.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>kb-customer-envelope-index-v1</p>
+         */
+        @NameInMap("coverageVersion")
+        public String coverageVersion;
+
+        /**
+         * <p>The key status returned by the current key usage probe. Valid values: AVAILABLE, ACCESS_DENIED, KEY_DISABLED, KEY_PENDING_DELETION, KEY_NOT_FOUND, and DEPENDENCY_UNAVAILABLE. If real-time probing is not performed, the value is PENDING_VERIFICATION.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>AVAILABLE</p>
+         */
+        @NameInMap("keyStatus")
+        public String keyStatus;
+
+        /**
+         * <p>The masked key ID returned for identification only.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>****b1c2d3</p>
+         */
+        @NameInMap("maskedKeyId")
+        public String maskedKeyId;
+
+        /**
+         * <p>Valid values: NONE: Resource-level KMS encryption is disabled. PLATFORM_MANAGED: Platform-managed encryption is used. CUSTOMER_MANAGED: A customer-managed key is used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CUSTOMER_MANAGED</p>
+         */
+        @NameInMap("mode")
+        public String mode;
+
+        /**
+         * <p>Specifies whether protected processing is enabled for the resource. The key is still verified before processing.</p>
+         */
+        @NameInMap("protectedProcessingEnabled")
+        public Boolean protectedProcessingEnabled;
+
+        /**
+         * <p>Specifies whether the published versions of the knowledge base can be queried through existing search endpoints. This is independent of the verification status of the physical encryption for index replicas.</p>
+         */
+        @NameInMap("protectedSearchEnabled")
+        public Boolean protectedSearchEnabled;
+
+        /**
+         * <p>This field is omitted when the mode is NONE. Valid values: UNVERIFIED: Coverage is pending verification. ORIGINALS_ONLY: Only original files are covered. ORIGINALS_AND_PROCESSING: Original files and processed artifacts are covered. OTS_BASE_TABLES_AND_OSS_BUCKET: Default encryption configuration for Tablestore base tables and OSS buckets is applied.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ORIGINALS_ONLY</p>
+         */
+        @NameInMap("scope")
+        public String scope;
+
+        public static CreateKnowledgeBaseResponseBodyDataEncryption build(java.util.Map<String, ?> map) throws Exception {
+            CreateKnowledgeBaseResponseBodyDataEncryption self = new CreateKnowledgeBaseResponseBodyDataEncryption();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateKnowledgeBaseResponseBodyDataEncryption setCoverageVersion(String coverageVersion) {
+            this.coverageVersion = coverageVersion;
+            return this;
+        }
+        public String getCoverageVersion() {
+            return this.coverageVersion;
+        }
+
+        public CreateKnowledgeBaseResponseBodyDataEncryption setKeyStatus(String keyStatus) {
+            this.keyStatus = keyStatus;
+            return this;
+        }
+        public String getKeyStatus() {
+            return this.keyStatus;
+        }
+
+        public CreateKnowledgeBaseResponseBodyDataEncryption setMaskedKeyId(String maskedKeyId) {
+            this.maskedKeyId = maskedKeyId;
+            return this;
+        }
+        public String getMaskedKeyId() {
+            return this.maskedKeyId;
+        }
+
+        public CreateKnowledgeBaseResponseBodyDataEncryption setMode(String mode) {
+            this.mode = mode;
+            return this;
+        }
+        public String getMode() {
+            return this.mode;
+        }
+
+        public CreateKnowledgeBaseResponseBodyDataEncryption setProtectedProcessingEnabled(Boolean protectedProcessingEnabled) {
+            this.protectedProcessingEnabled = protectedProcessingEnabled;
+            return this;
+        }
+        public Boolean getProtectedProcessingEnabled() {
+            return this.protectedProcessingEnabled;
+        }
+
+        public CreateKnowledgeBaseResponseBodyDataEncryption setProtectedSearchEnabled(Boolean protectedSearchEnabled) {
+            this.protectedSearchEnabled = protectedSearchEnabled;
+            return this;
+        }
+        public Boolean getProtectedSearchEnabled() {
+            return this.protectedSearchEnabled;
+        }
+
+        public CreateKnowledgeBaseResponseBodyDataEncryption setScope(String scope) {
+            this.scope = scope;
+            return this;
+        }
+        public String getScope() {
+            return this.scope;
+        }
+
+    }
+
     public static class CreateKnowledgeBaseResponseBodyDataLastError extends TeaModel {
         /**
-         * <p>The stable product error code. It does not return internal task identifiers, stack traces, or storage addresses.</p>
+         * <p>The stable product error code. Internal task identifiers, stack traces, or storage addresses are not returned.</p>
          * 
          * <strong>example:</strong>
          * <p>ProcessingFailed</p>
@@ -266,7 +387,7 @@ public class CreateKnowledgeBaseResponseBody extends TeaModel {
         public String code;
 
         /**
-         * <p>The sanitized error summary that can be displayed to users.</p>
+         * <p>The masked error summary that can be displayed to users.</p>
          * 
          * <strong>example:</strong>
          * <p>File parsing failed</p>
@@ -299,7 +420,7 @@ public class CreateKnowledgeBaseResponseBody extends TeaModel {
 
     public static class CreateKnowledgeBaseResponseBodyDataMetadataSchema extends TeaModel {
         /**
-         * <p>The metadata field name of the knowledge base within the workspace. It must be unique within the same schema and cannot occupy system control fields.</p>
+         * <p>The name of the metadata field for the knowledge base within the workspace. It must be unique within the same schema and cannot occupy system control fields.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -309,7 +430,7 @@ public class CreateKnowledgeBaseResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>STRING, LONG, DOUBLE, BOOLEAN, or DATETIME. Uploaded and updated string values are parsed by the backend according to this type. Nested objects are not accepted.</p>
+         * <p>The field type. Valid values: STRING, LONG, DOUBLE, BOOLEAN, or DATETIME. Uploaded and updated string values are parsed by the backend according to this type. Nested objects are not accepted.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -319,7 +440,7 @@ public class CreateKnowledgeBaseResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>The fixed value or system variable name. Retains DOCUMENT_NAME, FILE_TYPE, FILE_SIZE, DOCUMENT_UPLOAD_TIME, SOURCE_TYPE, SOURCE_URI, and SOURCE_MODIFIED_TIME. DOCUMENT_* refers to the original asset in this operation, and the variable names retain EB compatibility.</p>
+         * <p>The fixed value or system variable name. The following variables are retained: DOCUMENT_NAME, FILE_TYPE, FILE_SIZE, DOCUMENT_UPLOAD_TIME, SOURCE_TYPE, SOURCE_URI, and SOURCE_MODIFIED_TIME. DOCUMENT_* refers to the original asset in this operation, and the variable names are retained for EB compatibility.</p>
          * 
          * <strong>example:</strong>
          * <p>engineering</p>
@@ -328,7 +449,7 @@ public class CreateKnowledgeBaseResponseBody extends TeaModel {
         public String value;
 
         /**
-         * <p>CONSTANT indicates a constant. If the value is not empty, a fixed value is used. If no value is configured, the value is assigned during upload. SYSTEM_VARIABLE indicates that the value is generated by the system and cannot be overwritten by users. You cannot modify the schema after creation.</p>
+         * <p>The value mode. CONSTANT indicates a constant value. If the value is not empty, the system uses a fixed value. If you do not configure a value, the system assigns it during upload. SYSTEM_VARIABLE indicates a system-generated value that you cannot overwrite. You cannot modify the schema after creation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -378,7 +499,7 @@ public class CreateKnowledgeBaseResponseBody extends TeaModel {
 
     public static class CreateKnowledgeBaseResponseBodyDataSearchConfiguration extends TeaModel {
         /**
-         * <p>KEYWORD indicates keyword retrieve, VECTOR indicates vector retrieve, and HYBRID indicates hybrid retrieve. The request configuration takes precedence over the knowledge base configuration. If neither is configured, HYBRID is used.</p>
+         * <p>KEYWORD indicates keyword retrieval, VECTOR indicates vector retrieval, and HYBRID indicates hybrid retrieval. The request configuration takes precedence over the knowledge base configuration. If neither is configured, HYBRID is used.</p>
          * 
          * <strong>example:</strong>
          * <p>HYBRID</p>
@@ -387,7 +508,7 @@ public class CreateKnowledgeBaseResponseBody extends TeaModel {
         public String mode;
 
         /**
-         * <p>The fusion algorithm. Valid values: RRF for reciprocal rank fusion and WEIGHTED for weighted normalization fusion. This parameter takes effect only when the search mode is HYBRID. The default value is RRF.</p>
+         * <p>The fusion algorithm. RRF indicates reciprocal rank fusion, and WEIGHTED indicates weighted normalization fusion. This parameter takes effect only when the search mode is HYBRID. The default value is RRF.</p>
          * 
          * <strong>example:</strong>
          * <p>RRF</p>
@@ -396,7 +517,7 @@ public class CreateKnowledgeBaseResponseBody extends TeaModel {
         public String rankAlgorithm;
 
         /**
-         * <p>Specifies whether to enable reranking by default. This parameter applies to all three search modes. If explicitly specified in the request, the request parameter overrides this configuration. If neither is specified, the default value is false.</p>
+         * <p>Specifies whether to enable reranking by default. This parameter applies to all three search modes. The value specified in the request overrides this configuration. If neither is specified, the default value is false.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -405,7 +526,7 @@ public class CreateKnowledgeBaseResponseBody extends TeaModel {
         public Boolean rerankEnabled;
 
         /**
-         * <p>The reranking model. Valid values: qwen3-rerank, qwen3.7-text-rerank, gte-rerank-v2, and qwen3-vl-rerank. The request parameter takes precedence over this configuration. If neither is specified, qwen3-rerank is used.</p>
+         * <p>The reranking model. Supported models include qwen3-rerank, qwen3.7-text-rerank, gte-rerank-v2, and qwen3-vl-rerank. The value specified in the request takes precedence over this configuration. If neither is specified, qwen3-rerank is used.</p>
          * 
          * <strong>example:</strong>
          * <p>qwen3-rerank</p>
@@ -423,7 +544,7 @@ public class CreateKnowledgeBaseResponseBody extends TeaModel {
         public Integer rrfK;
 
         /**
-         * <p>The default number of results to return. A maximum of 100 results can be returned. The request parameter takes precedence over the knowledge base configuration. If neither is specified, 10 is used. The actual number of returned results may be less than this value after permission and published version filtering.</p>
+         * <p>The default number of results to return. A maximum of 100 results can be returned. The value specified in the request takes precedence over the knowledge base configuration. If neither is specified, 10 is used. The actual number of returned results may be less than this value after permission and published version filtering.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -505,7 +626,7 @@ public class CreateKnowledgeBaseResponseBody extends TeaModel {
 
     public static class CreateKnowledgeBaseResponseBodyData extends TeaModel {
         /**
-         * <p>The valid configuration with parsed default values. It only affects subsequently newly uploaded or explicitly reprocessed assets.</p>
+         * <p>The valid configuration with parsed default values. This only affects subsequently newly uploaded or explicitly reprocessed assets.</p>
          */
         @NameInMap("chunkConfiguration")
         public CreateKnowledgeBaseResponseBodyDataChunkConfiguration chunkConfiguration;
@@ -550,6 +671,12 @@ public class CreateKnowledgeBaseResponseBody extends TeaModel {
         public String embeddingModel;
 
         /**
+         * <p>The masked configuration and status of the knowledge base with customer-managed keys.</p>
+         */
+        @NameInMap("encryption")
+        public CreateKnowledgeBaseResponseBodyDataEncryption encryption;
+
+        /**
          * <p>The stable knowledge base ID generated by the platform, which is persistently bound to the tenantId and workspaceId. Queries and modifications must verify all three identifiers simultaneously. Access based solely on the ID is not allowed.</p>
          * 
          * <strong>example:</strong>
@@ -559,7 +686,7 @@ public class CreateKnowledgeBaseResponseBody extends TeaModel {
         public String knowledgeBaseId;
 
         /**
-         * <p>The sanitized error summary when a lifecycle operation fails.</p>
+         * <p>The masked error summary returned when a lifecycle operation fails.</p>
          * 
          * <strong>if can be null:</strong>
          * <p>true</p>
@@ -568,7 +695,7 @@ public class CreateKnowledgeBaseResponseBody extends TeaModel {
         public CreateKnowledgeBaseResponseBodyDataLastError lastError;
 
         /**
-         * <p>The metadata schema determined during creation. It cannot be modified after creation and includes configurations for constants or system variables.</p>
+         * <p>The metadata schema determined during creation. It cannot be modified after creation and includes constant or system variable configurations.</p>
          */
         @NameInMap("metadataSchema")
         public java.util.List<CreateKnowledgeBaseResponseBodyDataMetadataSchema> metadataSchema;
@@ -583,7 +710,7 @@ public class CreateKnowledgeBaseResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The region where the knowledge base is located. This region is the same as that of the associated workspace and is maintained by the server.</p>
+         * <p>The region where the knowledge base is located. This is consistent with the region of the workspace to which it belongs and is maintained by the server.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -598,7 +725,7 @@ public class CreateKnowledgeBaseResponseBody extends TeaModel {
         public CreateKnowledgeBaseResponseBodyDataSearchConfiguration searchConfiguration;
 
         /**
-         * <p>You can call the GetKnowledgeBase and ListKnowledgeBases operations to query the creation progress. Creating indicates that the creation is in progress, Active indicates that the creation is successful, and CreateFailed indicates that the creation failed. A deletion acceptance response may return Deleting, DeleteFailed, or Deleted. After deletion is accepted, GetKnowledgeBase returns that the resource does not exist, and ListKnowledgeBases no longer displays the resource while the backend continues cleanup. For the cause of a creation failure, see lastError.</p>
+         * <p>You can call GetKnowledgeBase and ListKnowledgeBases to query the creation progress: Creating indicates that the creation is in progress, Active indicates that the creation is successful, and CreateFailed indicates that the creation failed. The deletion acceptance response may return Deleting, DeleteFailed, or Deleted. After a deletion is accepted, GetKnowledgeBase returns that the resource does not exist, ListKnowledgeBases no longer displays the resource, and the backend continues to clean up the resource. For the cause of a creation failure, see lastError.</p>
          * 
          * <strong>example:</strong>
          * <p>Active</p>
@@ -607,7 +734,7 @@ public class CreateKnowledgeBaseResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The read-only tenant ownership. It is resolved by Magic based on the trusted gateway call identity and bound during creation, which is consistent with the tenant of the workspace to which it belongs. Client-specified or modified values are not accepted.</p>
+         * <p>The read-only tenant ownership. Magic parses the identity from the trusted gateway call and binds it during creation. It matches the tenant of the associated workspace and cannot be specified or modified by the client.</p>
          * 
          * <strong>example:</strong>
          * <p>1234567890123456</p>
@@ -676,6 +803,14 @@ public class CreateKnowledgeBaseResponseBody extends TeaModel {
         }
         public String getEmbeddingModel() {
             return this.embeddingModel;
+        }
+
+        public CreateKnowledgeBaseResponseBodyData setEncryption(CreateKnowledgeBaseResponseBodyDataEncryption encryption) {
+            this.encryption = encryption;
+            return this;
+        }
+        public CreateKnowledgeBaseResponseBodyDataEncryption getEncryption() {
+            return this.encryption;
         }
 
         public CreateKnowledgeBaseResponseBodyData setKnowledgeBaseId(String knowledgeBaseId) {

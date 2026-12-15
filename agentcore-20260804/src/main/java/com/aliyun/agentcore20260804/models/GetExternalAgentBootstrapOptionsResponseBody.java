@@ -29,7 +29,7 @@ public class GetExternalAgentBootstrapOptionsResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The message about the request result.</p>
+     * <p>The message about the request processing result.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -113,7 +113,7 @@ public class GetExternalAgentBootstrapOptionsResponseBody extends TeaModel {
         public Boolean available;
 
         /**
-         * <p>The access network type. Valid values: INTRANET (internal network) and INTERNET (Internet)</p>
+         * <p>The access network type. Valid values: INTRANET (internal network) and INTERNET (public network).</p>
          * 
          * <strong>example:</strong>
          * <p>INTERNET</p>

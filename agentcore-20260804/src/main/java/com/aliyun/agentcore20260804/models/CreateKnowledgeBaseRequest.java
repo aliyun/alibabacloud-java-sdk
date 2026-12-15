@@ -12,7 +12,7 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
     public CreateKnowledgeBaseRequestBody body;
 
     /**
-     * <p>The optional idempotency token for the creation request. If provided, it must be a non-blank string with a maximum length of 128 characters. Within the same workspace, the same token and the same request return the original result, while different requests return IdempotencyConflict. If not provided, each request is processed as a new request, and idempotency across request retries is not guaranteed. Creation with the same name is still subject to the name uniqueness constraint.</p>
+     * <p>The optional idempotency token for the creation request. If provided, it must be a non-blank string with a maximum length of 128 characters. Within the same workspace, the same token and identical request return the original result, while a different request returns IdempotencyConflict. If not provided, each request is processed as a new request, and idempotency across request retries is not guaranteed. Creation with the same name is still subject to the name uniqueness constraint.</p>
      * 
      * <strong>example:</strong>
      * <p>kb-create-001</p>
@@ -85,7 +85,7 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
 
     public static class CreateKnowledgeBaseRequestBodyChunkConfiguration extends TeaModel {
         /**
-         * <p>Required under BY_HEADING, with a range of 1 to 6. Headings less than or equal to this level are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraphs or sentences. Documents without headings fall back to intelligent chunking. Ignored for other strategies and verified by the backend according to the strategy.</p>
+         * <p>The heading level. This parameter is required when the strategy is BY_HEADING, and the valid values range from 1 to 6. Headings at or above this level are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence splitting. Documents without headings fall back to intelligent chunking. This parameter is ignored for other strategies and is verified by the backend according to the strategy.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -94,7 +94,7 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
         public Integer headingLevel;
 
         /**
-         * <p>1 to 6000 characters. It follows the character length metric of EB and is not the number of tokens. If omitted, the server-side default value is used.</p>
+         * <p>The maximum chunk size. Valid values: 1 to 6000 characters. This uses the character length metric of EB, not the token count. If omitted, the server-side default value is used.</p>
          * 
          * <strong>example:</strong>
          * <p>512</p>
@@ -103,7 +103,7 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
         public Integer maxChunkSize;
 
         /**
-         * <p>Takes effect only for BY_LENGTH. The unit is characters, and the default value is 0. The valid value must be greater than or equal to 0 and less than the valid maxChunkSize. The length after overlapping still does not exceed the maximum chunk size. Ignored for other strategies and verified by the backend according to the strategy.</p>
+         * <p>The overlap size. This parameter takes effect only when the strategy is BY_LENGTH. The unit is characters, and the default value is 0. The valid value must be greater than or equal to 0 and less than the valid maxChunkSize. The total length after overlapping must not exceed the maximum chunk size. This parameter is ignored for other strategies and is verified by the backend according to the strategy.</p>
          * 
          * <strong>example:</strong>
          * <p>40</p>
@@ -118,7 +118,7 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
         public CreateKnowledgeBaseRequestBodyChunkConfigurationPreprocessRules preprocessRules;
 
         /**
-         * <p>Required and non-empty under BY_SEPARATOR. It matches the literal string as a whole and does not use regular expressions. Ignored for other strategies.</p>
+         * <p>The separator. This parameter is required and cannot be empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole and does not use regular expressions. This parameter is ignored for other strategies.</p>
          * 
          * <strong>example:</strong>
          * <p>\n\n</p>
@@ -127,7 +127,7 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
         public String separator;
 
         /**
-         * <p>Returns the saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for historical configuration compatibility. When creating or updating a configuration, only AUTO and BY_SEPARATOR are accepted in the first phase.</p>
+         * <p>The chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for compatibility with historical configurations. When creating or updating a configuration, only AUTO and BY_SEPARATOR are accepted in the first phase.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -191,9 +191,68 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
 
     }
 
+    public static class CreateKnowledgeBaseRequestBodyEncryption extends TeaModel {
+        /**
+         * <p>The KMS instance ID. Provide this parameter only when the KMS instance to which the bound key belongs needs to be explicitly located.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>kst-example</p>
+         */
+        @NameInMap("kmsInstanceRef")
+        public String kmsInstanceRef;
+
+        /**
+         * <p>The customer key ID. This parameter is required when you select a customer-managed key. The value must be the ID or ARN of an immutable KMS key in the same account and region.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>key-example</p>
+         */
+        @NameInMap("kmsKeyId")
+        public String kmsKeyId;
+
+        /**
+         * <p>NONE indicates that resource-level KMS encryption is not enabled, and the default configurations of the shared OSS bucket are used. PLATFORM_MANAGED indicates platform-managed encryption. CUSTOMER_MANAGED indicates customer-managed keys. You can pass the key parameter only in the customer-managed mode.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>NONE</p>
+         */
+        @NameInMap("mode")
+        public String mode;
+
+        public static CreateKnowledgeBaseRequestBodyEncryption build(java.util.Map<String, ?> map) throws Exception {
+            CreateKnowledgeBaseRequestBodyEncryption self = new CreateKnowledgeBaseRequestBodyEncryption();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateKnowledgeBaseRequestBodyEncryption setKmsInstanceRef(String kmsInstanceRef) {
+            this.kmsInstanceRef = kmsInstanceRef;
+            return this;
+        }
+        public String getKmsInstanceRef() {
+            return this.kmsInstanceRef;
+        }
+
+        public CreateKnowledgeBaseRequestBodyEncryption setKmsKeyId(String kmsKeyId) {
+            this.kmsKeyId = kmsKeyId;
+            return this;
+        }
+        public String getKmsKeyId() {
+            return this.kmsKeyId;
+        }
+
+        public CreateKnowledgeBaseRequestBodyEncryption setMode(String mode) {
+            this.mode = mode;
+            return this;
+        }
+        public String getMode() {
+            return this.mode;
+        }
+
+    }
+
     public static class CreateKnowledgeBaseRequestBodyMetadataSchema extends TeaModel {
         /**
-         * <p>The metadata field name of the knowledge base within the workspace. It must be unique within the same schema and cannot occupy system control fields.</p>
+         * <p>The name of the metadata field for the knowledge base within the workspace. It must be unique within the same schema and cannot occupy system control fields.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -203,7 +262,7 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>STRING, LONG, DOUBLE, BOOLEAN, or DATETIME. Uploaded and updated string values are parsed by the backend according to this type. Nested objects are not accepted.</p>
+         * <p>The field type. Valid values: STRING, LONG, DOUBLE, BOOLEAN, or DATETIME. Uploaded and updated string values are parsed by the backend according to this type. Nested objects are not accepted.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -213,7 +272,7 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
         public String type;
 
         /**
-         * <p>The fixed value or system variable name. Retains DOCUMENT_NAME, FILE_TYPE, FILE_SIZE, DOCUMENT_UPLOAD_TIME, SOURCE_TYPE, SOURCE_URI, and SOURCE_MODIFIED_TIME. DOCUMENT_* refers to the original asset in this operation, and the variable names retain EB compatibility.</p>
+         * <p>The fixed value or system variable name. The following variables are retained: DOCUMENT_NAME, FILE_TYPE, FILE_SIZE, DOCUMENT_UPLOAD_TIME, SOURCE_TYPE, SOURCE_URI, and SOURCE_MODIFIED_TIME. DOCUMENT_* refers to the original asset in this operation, and the variable names are retained for EB compatibility.</p>
          * 
          * <strong>example:</strong>
          * <p>engineering</p>
@@ -222,7 +281,7 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
         public String value;
 
         /**
-         * <p>CONSTANT indicates a constant. If the value is not empty, a fixed value is used. If no value is configured, the value is assigned during upload. SYSTEM_VARIABLE indicates that the value is generated by the system and cannot be overwritten by users. You cannot modify the schema after creation.</p>
+         * <p>The value mode. CONSTANT indicates a constant value. If the value is not empty, the system uses a fixed value. If you do not configure a value, the system assigns it during upload. SYSTEM_VARIABLE indicates a system-generated value that you cannot overwrite. You cannot modify the schema after creation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -272,7 +331,7 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
 
     public static class CreateKnowledgeBaseRequestBodySearchConfiguration extends TeaModel {
         /**
-         * <p>The retrieve mode. Valid values: KEYWORD for keyword retrieve, VECTOR for AISearch retrieve, and HYBRID for hybrid retrieve. The request parameter takes precedence over the knowledge base configuration. If neither is specified, HYBRID is used.</p>
+         * <p>KEYWORD indicates keyword retrieval, VECTOR indicates vector retrieval, and HYBRID indicates hybrid retrieval. The value specified in the request takes precedence over the knowledge base configuration. If neither is specified, HYBRID is used.</p>
          * 
          * <strong>example:</strong>
          * <p>HYBRID</p>
@@ -281,7 +340,7 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
         public String mode;
 
         /**
-         * <p>The fusion algorithm. Valid values: RRF for reciprocal rank fusion and WEIGHTED for weighted normalization fusion. This parameter takes effect only when the search mode is HYBRID. The default value is RRF.</p>
+         * <p>The fusion algorithm. RRF indicates reciprocal rank fusion, and WEIGHTED indicates weighted normalization fusion. This parameter takes effect only when the search mode is HYBRID. The default value is RRF.</p>
          * 
          * <strong>example:</strong>
          * <p>RRF</p>
@@ -290,7 +349,7 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
         public String rankAlgorithm;
 
         /**
-         * <p>Specifies whether to enable reranking by default. This parameter applies to all three search modes. If explicitly specified in the request, the request parameter overrides this configuration. If neither is specified, the default value is false.</p>
+         * <p>Specifies whether to enable reranking by default. This parameter applies to all three search modes. The value specified in the request overrides this configuration. If neither is specified, the default value is false.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -299,7 +358,7 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
         public Boolean rerankEnabled;
 
         /**
-         * <p>The reranking model. Valid values: qwen3-rerank, qwen3.7-text-rerank, gte-rerank-v2, and qwen3-vl-rerank. The request parameter takes precedence over this configuration. If neither is specified, qwen3-rerank is used.</p>
+         * <p>The reranking model. Supported models include qwen3-rerank, qwen3.7-text-rerank, gte-rerank-v2, and qwen3-vl-rerank. The value specified in the request takes precedence over this configuration. If neither is specified, qwen3-rerank is used.</p>
          * 
          * <strong>example:</strong>
          * <p>qwen3-rerank</p>
@@ -317,7 +376,7 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
         public Integer rrfK;
 
         /**
-         * <p>The default number of results to return. A maximum of 100 results can be returned. The request parameter takes precedence over the knowledge base configuration. If neither is specified, 10 is used. The actual number of returned results may be less than this value after permission and published version filtering.</p>
+         * <p>The default number of results to return. A maximum of 100 results can be returned. The value specified in the request takes precedence over the knowledge base configuration. If neither is specified, 10 is used. The actual number of returned results may be less than this value after permission and published version filtering.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -399,7 +458,7 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
 
     public static class CreateKnowledgeBaseRequestBody extends TeaModel {
         /**
-         * <p>The valid configuration with parsed default values. It only affects subsequently newly uploaded or explicitly reprocessed assets.</p>
+         * <p>The valid configuration with parsed default values. This only affects subsequently newly uploaded or explicitly reprocessed assets.</p>
          */
         @NameInMap("chunkConfiguration")
         public CreateKnowledgeBaseRequestBodyChunkConfiguration chunkConfiguration;
@@ -417,7 +476,7 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
         public String description;
 
         /**
-         * <p>If omitted, the default model dimension of 1024 is used. text-embedding-v3 supports 64, 128, 256, 512, 768, and 1024. text-embedding-v4 supports 64, 128, 256, 512, 768, 1024, 1536, and 2048. qwen3.7-text-embedding supports 256, 512, 768, 1024, 1536, 2048, and 2560. qwen3.7-text-embedding-flash supports 256, 512, 768, and 1024. This cannot be modified after creation.</p>
+         * <p>The embedding vector dimensions. If omitted, the default model dimension of 1024 is used. text-embedding-v3 supports 64, 128, 256, 512, 768, and 1024. text-embedding-v4 supports 64, 128, 256, 512, 768, 1024, 1536, and 2048. qwen3.7-text-embedding supports 256, 512, 768, 1024, 1536, 2048, and 2560. qwen3.7-text-embedding-flash supports 256, 512, 768, and 1024. This cannot be modified after creation.</p>
          * 
          * <strong>example:</strong>
          * <p>1024</p>
@@ -426,13 +485,19 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
         public Integer embeddingDimension;
 
         /**
-         * <p>Only the listed Model Studio Qwen series models are supported. If omitted, the default is text-embedding-v4. This cannot be modified after creation. To change the model, you must rebuild the knowledge base.</p>
+         * <p>The embedding model. Only the listed Model Studio Qwen models are supported. If omitted, the default value is text-embedding-v4. This cannot be modified after creation. To change the model, you must rebuild the knowledge base.</p>
          * 
          * <strong>example:</strong>
          * <p>text-embedding-v4</p>
          */
         @NameInMap("embeddingModel")
         public String embeddingModel;
+
+        /**
+         * <p>The data encryption configuration. When creating a knowledge base, you can choose no encryption, platform-managed encryption, or customer-managed keys. If the encryption parameter is omitted, the default value is NONE, which means KMS encryption is not enabled for the knowledge base. The customer-managed key must belong to the same account and region as the workspace.</p>
+         */
+        @NameInMap("encryption")
+        public CreateKnowledgeBaseRequestBodyEncryption encryption;
 
         /**
          * <p>Declares the metadata fields that can be used by assets. This cannot be modified after creation. If omitted, user metadata is not used.</p>
@@ -451,7 +516,7 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The default search configuration at the knowledge base level. It takes effect when the corresponding parameters are not specified in the search request. You can modify it by calling UpdateKnowledgeBase.</p>
+         * <p>The default search configuration at the knowledge base level. This configuration takes effect when the corresponding parameters are not specified in the search request. You can modify it by calling UpdateKnowledgeBase.</p>
          */
         @NameInMap("searchConfiguration")
         public CreateKnowledgeBaseRequestBodySearchConfiguration searchConfiguration;
@@ -491,6 +556,14 @@ public class CreateKnowledgeBaseRequest extends TeaModel {
         }
         public String getEmbeddingModel() {
             return this.embeddingModel;
+        }
+
+        public CreateKnowledgeBaseRequestBody setEncryption(CreateKnowledgeBaseRequestBodyEncryption encryption) {
+            this.encryption = encryption;
+            return this;
+        }
+        public CreateKnowledgeBaseRequestBodyEncryption getEncryption() {
+            return this.encryption;
         }
 
         public CreateKnowledgeBaseRequestBody setMetadataSchema(java.util.List<CreateKnowledgeBaseRequestBodyMetadataSchema> metadataSchema) {

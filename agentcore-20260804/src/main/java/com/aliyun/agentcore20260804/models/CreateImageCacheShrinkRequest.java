@@ -12,7 +12,7 @@ public class CreateImageCacheShrinkRequest extends TeaModel {
     public String bodyShrink;
 
     /**
-     * <p>The non-empty request identifier passed as a query parameter. The current implementation does not guarantee deduplication by this identifier or recovery of the original acceptance result.</p>
+     * <p>The non-empty request token passed as a query parameter. The current implementation does not guarantee deduplication or recovery of the original acceptance result based on this token.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -22,7 +22,7 @@ public class CreateImageCacheShrinkRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The product entry region, passed as a query parameter. It must match the selected region endpoint and the workspace region.</p>
+     * <p>The product entry region. This parameter is passed as a query parameter and must match the selected region endpoint and the workspace region.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

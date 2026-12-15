@@ -107,7 +107,7 @@ public class UpdateMemoryRuleResponseBody extends TeaModel {
 
     public static class UpdateMemoryRuleResponseBodyDataStrategy extends TeaModel {
         /**
-         * <p>The strategy-level instruction. It takes effect together with the store-level instruction. In case of a conflict, this field takes precedence.</p>
+         * <p>The strategy-level instruction. It takes effect together with the store-level instruction. If a conflict occurs, this field takes precedence.</p>
          * 
          * <strong>example:</strong>
          * <p>Retain only long-term preferences explicitly expressed by the user</p>

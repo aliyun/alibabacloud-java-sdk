@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class InstallMcpMarketItemRequest extends TeaModel {
     /**
-     * <p>The MCP configuration submitted when installing the template. The configuration must comply with the input schema of the template.</p>
+     * <p>The MCP configuration submitted when you install the template. The configuration must comply with the input schema of the template.</p>
      */
     @NameInMap("body")
     public InstallMcpMarketItemRequestBody body;
 
     /**
-     * <p>The reserved query request identifier. The console backend does not read this parameter and does not provide idempotency guarantees for deduplication or restoring the original processing result based on this identifier.</p>
+     * <p>The reserved query request identifier. The current console backend does not read this parameter and does not provide idempotency guarantees such as deduplication or restoration of the original processing result based on this identifier.</p>
      * 
      * <strong>example:</strong>
      * <p>123e4567-e89b-12d3-a456-426655440000</p>
@@ -20,7 +20,7 @@ public class InstallMcpMarketItemRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The version of the template to install. You can query available versions by calling GetMcpMarketItem.</p>
+     * <p>The template version to install. You can query the version by calling GetMcpMarketItem.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -207,7 +207,7 @@ public class InstallMcpMarketItemRequest extends TeaModel {
         public Boolean enabled;
 
         /**
-         * <p>The list of backend authentication configurations for HTTP to MCP.</p>
+         * <p>The list of backend authentication configurations for HTTP-to-MCP.</p>
          */
         @NameInMap("httpToMcp")
         public java.util.List<InstallMcpMarketItemRequestBodyAuthHttpToMcp> httpToMcp;
@@ -245,7 +245,7 @@ public class InstallMcpMarketItemRequest extends TeaModel {
 
     public static class InstallMcpMarketItemRequestBodyDeploymentConfigAccessControl extends TeaModel {
         /**
-         * <p>References an AgentCore credential when mode is set to CREDENTIAL.</p>
+         * <p>References an AgentCore credential when the mode is CREDENTIAL.</p>
          * 
          * <strong>example:</strong>
          * <p>credential-id</p>
@@ -254,7 +254,7 @@ public class InstallMcpMarketItemRequest extends TeaModel {
         public String credentialId;
 
         /**
-         * <p>Specifies whether to enable ingress access control.</p>
+         * <p>Specifies whether to enable entry access control.</p>
          */
         @NameInMap("enabled")
         public Boolean enabled;
@@ -307,7 +307,7 @@ public class InstallMcpMarketItemRequest extends TeaModel {
         public Boolean authorizationEnabled;
 
         /**
-         * <p>The credential provider ARN.</p>
+         * <p>The ARN of the credential provider.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:agentidentity:cn-hangzhou:1234567890123456:provider/example</p>
@@ -316,7 +316,7 @@ public class InstallMcpMarketItemRequest extends TeaModel {
         public String credentialProviderArn;
 
         /**
-         * <p>The credential provider type.</p>
+         * <p>The type of the credential provider.</p>
          * 
          * <strong>example:</strong>
          * <p>oauth2</p>
@@ -325,7 +325,7 @@ public class InstallMcpMarketItemRequest extends TeaModel {
         public String credentialProviderType;
 
         /**
-         * <p>Specifies whether to enable Agent Identity.</p>
+         * <p>Specifies whether to enable agent identity.</p>
          */
         @NameInMap("enabled")
         public Boolean enabled;
@@ -444,7 +444,7 @@ public class InstallMcpMarketItemRequest extends TeaModel {
 
     public static class InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigAuthConfig extends TeaModel {
         /**
-         * <p>The password for the image registry. The password is encrypted and stored on the server, and is not returned during queries. If you omit this field during an update, the existing password is retained.</p>
+         * <p>The password for the image registry. The password is encrypted and stored on the server, and is not returned in query responses. If you omit this parameter during an update, the existing password is retained.</p>
          * 
          * <strong>example:</strong>
          * <p>example-password</p>
@@ -488,8 +488,8 @@ public class InstallMcpMarketItemRequest extends TeaModel {
         /**
          * <p>Specifies whether to skip the verification of the TLS certificate for the image registry. Valid values:</p>
          * <ul>
-         * <li>true: Skips the verification.</li>
-         * <li>false: Verifies the certificate.
+         * <li>true: The verification is skipped.</li>
+         * <li>false: The verification is performed.
          * Default value: false.</li>
          * </ul>
          * 
@@ -551,7 +551,7 @@ public class InstallMcpMarketItemRequest extends TeaModel {
         public String vSwitchId;
 
         /**
-         * <p>The ID of the VPC where the image registry is located.</p>
+         * <p>The ID of the VPC where the image registry resides.</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-example</p>
@@ -604,7 +604,7 @@ public class InstallMcpMarketItemRequest extends TeaModel {
         public InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigCertConfig certConfig;
 
         /**
-         * <p>The network configuration for pulling images. Specify this parameter when the image registry is accessible only within a VPC. Function Compute pulls images through this network.</p>
+         * <p>The network configuration for image pulling. Specify this parameter when the image registry is accessible only within a VPC. Function Compute pulls images through this network.</p>
          */
         @NameInMap("networkConfig")
         public InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig networkConfig;
@@ -657,7 +657,7 @@ public class InstallMcpMarketItemRequest extends TeaModel {
         public java.util.List<String> command;
 
         /**
-         * <p>The entrypoint parameters of the container.</p>
+         * <p>The entrypoint arguments for the container.</p>
          */
         @NameInMap("entrypoint")
         public java.util.List<String> entrypoint;
@@ -681,7 +681,7 @@ public class InstallMcpMarketItemRequest extends TeaModel {
         public String imageRegistryType;
 
         /**
-         * <p>The MCP runtime mode for custom containers. Currently, custom containers must expose the standard MCP themselves. Set this parameter to SELF_HOSTED.</p>
+         * <p>The MCP runtime mode. Custom containers must currently expose the standard MCP themselves. Set this parameter to SELF_HOSTED.</p>
          * 
          * <strong>example:</strong>
          * <p>SELF_HOSTED</p>
@@ -690,13 +690,13 @@ public class InstallMcpMarketItemRequest extends TeaModel {
         public String mcpRuntimeMode;
 
         /**
-         * <p>The configuration of the custom image registry. This parameter takes effect only when ImageRegistryType is set to CUSTOM. It is used to configure image pull authentication, TLS certificate verification, and the private network for pulling images.</p>
+         * <p>The custom image registry configuration. This parameter takes effect only when ImageRegistryType is set to CUSTOM. It is used to configure image pull authentication, TLS certificate verification, and the private network for image pulling.</p>
          */
         @NameInMap("registryConfig")
         public InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfig registryConfig;
 
         /**
-         * <p>The source type of the container. Currently, this parameter is fixed to CONTAINER_IMAGE.</p>
+         * <p>The container source type. Currently, this parameter is fixed to CONTAINER_IMAGE.</p>
          * 
          * <strong>example:</strong>
          * <p>CONTAINER_IMAGE</p>
@@ -777,7 +777,7 @@ public class InstallMcpMarketItemRequest extends TeaModel {
 
     public static class InstallMcpMarketItemRequestBodyDeploymentConfigHookConfigurationHooks extends TeaModel {
         /**
-         * <p>The hook API version.</p>
+         * <p>The API version of the hook.</p>
          * 
          * <strong>example:</strong>
          * <p>1.0</p>
@@ -786,7 +786,7 @@ public class InstallMcpMarketItemRequest extends TeaModel {
         public String apiVersion;
 
         /**
-         * <p>The hook description.</p>
+         * <p>The description of the hook.</p>
          * 
          * <strong>example:</strong>
          * <p>Log MCP tool calling</p>
@@ -810,7 +810,7 @@ public class InstallMcpMarketItemRequest extends TeaModel {
         public String event;
 
         /**
-         * <p>The hook request headers.</p>
+         * <p>The request headers of the hook.</p>
          */
         @NameInMap("headers")
         public java.util.Map<String, String> headers;
@@ -825,7 +825,7 @@ public class InstallMcpMarketItemRequest extends TeaModel {
         public Integer timeout;
 
         /**
-         * <p>The hook callback URL.</p>
+         * <p>The callback URL of the hook.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example.com/mcp-hook">https://example.com/mcp-hook</a></p>
@@ -932,7 +932,7 @@ public class InstallMcpMarketItemRequest extends TeaModel {
         public Boolean enableRequestMetrics;
 
         /**
-         * <p>The Function Compute log splitting start rule.</p>
+         * <p>The start rule for Function Compute log splitting.</p>
          * 
          * <strong>example:</strong>
          * <p>DefaultRegex</p>
@@ -1007,7 +1007,7 @@ public class InstallMcpMarketItemRequest extends TeaModel {
 
     public static class InstallMcpMarketItemRequestBodyDeploymentConfigMcpConfiguration extends TeaModel {
         /**
-         * <p>The endpoint path, such as /mcp or /sse.</p>
+         * <p>For example, /mcp or /sse.</p>
          * 
          * <strong>example:</strong>
          * <p>/mcp</p>
@@ -1016,7 +1016,7 @@ public class InstallMcpMarketItemRequest extends TeaModel {
         public String endpointPath;
 
         /**
-         * <p>The session concurrency per instance. Currently fixed at 1.</p>
+         * <p>Currently fixed at 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1025,7 +1025,7 @@ public class InstallMcpMarketItemRequest extends TeaModel {
         public Integer sessionConcurrencyPerInstance;
 
         /**
-         * <p>The session idle timeout in seconds. Default value: 1800.</p>
+         * <p>Unit: seconds. Default value: 1800.</p>
          * 
          * <strong>example:</strong>
          * <p>1800</p>
@@ -1034,7 +1034,7 @@ public class InstallMcpMarketItemRequest extends TeaModel {
         public Integer sessionIdleTimeoutSeconds;
 
         /**
-         * <p>The maximum session lifetime in seconds. Default value: 21600.</p>
+         * <p>Unit: seconds. Default value: 21600.</p>
          * 
          * <strong>example:</strong>
          * <p>21600</p>
@@ -1043,7 +1043,7 @@ public class InstallMcpMarketItemRequest extends TeaModel {
         public Integer sessionMaxLifetimeSeconds;
 
         /**
-         * <p>Applicable only to StreamableHTTP. The default value is STATEFUL upon creation. If omitted during an update, the original value is retained. STATELESS disables Function Compute session affinity, and the stdio gateway does not enable stateful mode. Native HTTP services must support stateless MCP.</p>
+         * <p>Only applicable to StreamableHTTP. The default value is STATEFUL when created. If omitted during an update, the original value is retained. STATELESS disables Function Compute session affinity, and the stdio gateway does not enable stateful mode. Native HTTP services must support stateless MCP themselves.</p>
          * 
          * <strong>example:</strong>
          * <p>STATEFUL</p>
@@ -1221,7 +1221,7 @@ public class InstallMcpMarketItemRequest extends TeaModel {
         public String networkMode;
 
         /**
-         * <p>The security group ID.</p>
+         * <p>The ID of the security group.</p>
          * 
          * <strong>example:</strong>
          * <p>sg-example</p>
@@ -1236,7 +1236,7 @@ public class InstallMcpMarketItemRequest extends TeaModel {
         public java.util.List<String> vSwitchIds;
 
         /**
-         * <p>The VPC ID.</p>
+         * <p>The ID of the virtual private cloud (VPC).</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-example</p>
@@ -1303,7 +1303,7 @@ public class InstallMcpMarketItemRequest extends TeaModel {
         public String bucketPath;
 
         /**
-         * <p>The OSS endpoint.</p>
+         * <p>The OSS service endpoint.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://oss-cn-hangzhou.aliyuncs.com">https://oss-cn-hangzhou.aliyuncs.com</a></p>
@@ -1403,7 +1403,7 @@ public class InstallMcpMarketItemRequest extends TeaModel {
         public Boolean enabled;
 
         /**
-         * <p>The reserved reference for the parameter transformation and result enhancement rule set.</p>
+         * <p>The reserved reference to the parameter transformation and result enhancement rule set.</p>
          * 
          * <strong>example:</strong>
          * <p>rules-1</p>
@@ -1412,7 +1412,7 @@ public class InstallMcpMarketItemRequest extends TeaModel {
         public String ruleSetId;
 
         /**
-         * <p>The transformation rule version.</p>
+         * <p>The version of the transformation rule.</p>
          * 
          * <strong>example:</strong>
          * <p>1.0</p>
@@ -1475,7 +1475,7 @@ public class InstallMcpMarketItemRequest extends TeaModel {
 
     public static class InstallMcpMarketItemRequestBodyDeploymentConfigRuntimeConfiguration extends TeaModel {
         /**
-         * <p>The CPU specifications. Unit: cores. Default value: 0.25.</p>
+         * <p>The CPU specification, in cores. Default value: 0.25.</p>
          * 
          * <strong>example:</strong>
          * <p>0.25</p>
@@ -1484,7 +1484,7 @@ public class InstallMcpMarketItemRequest extends TeaModel {
         public Double cpu;
 
         /**
-         * <p>The size of the temporary disk. Unit: MB. Valid values: 512 and 10240.</p>
+         * <p>The size of the temporary disk, in MB. Valid values: 512 and 10240.</p>
          * 
          * <strong>example:</strong>
          * <p>512</p>
@@ -1499,7 +1499,7 @@ public class InstallMcpMarketItemRequest extends TeaModel {
         public java.util.Map<String, String> environmentVariables;
 
         /**
-         * <p>The ARN of the RAM role used by user code to access downstream Alibaba Cloud resources.</p>
+         * <p>The ARN of the RAM role used when user code accesses downstream Alibaba Cloud resources.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:ram::1234567890123456:role/agentcore-mcp-execution</p>
@@ -1517,7 +1517,7 @@ public class InstallMcpMarketItemRequest extends TeaModel {
         public Integer instanceConcurrency;
 
         /**
-         * <p>The memory specifications. Unit: MB. Default value: 512.</p>
+         * <p>The memory size, in MB. Default value: 512.</p>
          * 
          * <strong>example:</strong>
          * <p>512</p>
@@ -1535,7 +1535,7 @@ public class InstallMcpMarketItemRequest extends TeaModel {
         public Integer port;
 
         /**
-         * <p>The timeout period of the function. Unit: seconds. Default value: 300.</p>
+         * <p>The function timeout period, in seconds. Default value: 300.</p>
          * 
          * <strong>example:</strong>
          * <p>300</p>
@@ -1616,13 +1616,13 @@ public class InstallMcpMarketItemRequest extends TeaModel {
 
     public static class InstallMcpMarketItemRequestBodyDeploymentConfig extends TeaModel {
         /**
-         * <p>The MCP ingress access control.</p>
+         * <p>The MCP entry access control.</p>
          */
         @NameInMap("accessControl")
         public InstallMcpMarketItemRequestBodyDeploymentConfigAccessControl accessControl;
 
         /**
-         * <p>The Agent Identity configuration.</p>
+         * <p>The agent identity configuration.</p>
          */
         @NameInMap("agentIdentityConfiguration")
         public InstallMcpMarketItemRequestBodyDeploymentConfigAgentIdentityConfiguration agentIdentityConfiguration;
@@ -1829,13 +1829,13 @@ public class InstallMcpMarketItemRequest extends TeaModel {
         public java.util.List<String> addresses;
 
         /**
-         * <p>The authentication configuration for the MCP service.</p>
+         * <p>The authentication configuration of the MCP service.</p>
          */
         @NameInMap("auth")
         public InstallMcpMarketItemRequestBodyAuth auth;
 
         /**
-         * <p>The custom tags. Multiple tags are supported and are merged and deduplicated with the fixed tags of the template.</p>
+         * <p>The custom tags. Multiple tags are supported. The custom tags are merged and deduplicated with the fixed tags of the template.</p>
          */
         @NameInMap("customTags")
         public java.util.List<String> customTags;
@@ -1850,7 +1850,7 @@ public class InstallMcpMarketItemRequest extends TeaModel {
          * <p>The description of the MCP service.</p>
          * 
          * <strong>example:</strong>
-         * <p>MCP service for querying the knowledge base</p>
+         * <p>MCP service used to query the knowledge base</p>
          */
         @NameInMap("description")
         public String description;
@@ -1874,7 +1874,7 @@ public class InstallMcpMarketItemRequest extends TeaModel {
         public String protocol;
 
         /**
-         * <p>The OpenAPI configuration used for HTTP to MCP, represented as a JSON string.</p>
+         * <p>The OpenAPI configuration used for HTTP-to-MCP, represented as a JSON string.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;openapi&quot;:&quot;3.0.3&quot;,&quot;info&quot;:{&quot;title&quot;:&quot;Knowledge API&quot;,&quot;version&quot;:&quot;1.0.0&quot;},&quot;paths&quot;:{}}</p>
@@ -1883,7 +1883,7 @@ public class InstallMcpMarketItemRequest extends TeaModel {
         public String swaggerConfig;
 
         /**
-         * <p>The type of the MCP service. Valid values: DIRECT_PROXY (direct proxy), HTTP_TO_MCP (HTTP to MCP), and CODE_PACKAGE (code deployment).</p>
+         * <p>The type of the MCP service. Valid values: DIRECT_PROXY (direct proxy), HTTP_TO_MCP (HTTP-to-MCP), and CODE_PACKAGE (code deployment).</p>
          * 
          * <strong>example:</strong>
          * <p>CODE_PACKAGE</p>

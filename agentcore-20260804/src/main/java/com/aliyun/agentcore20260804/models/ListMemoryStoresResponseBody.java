@@ -14,6 +14,15 @@ public class ListMemoryStoresResponseBody extends TeaModel {
     public String code;
 
     /**
+     * <p>Indicates whether the current workspace allows the creation of Memory V2 instances that use customer-managed keys.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>true</p>
+     */
+    @NameInMap("customerManagedEncryptionAvailable")
+    public Boolean customerManagedEncryptionAvailable;
+
+    /**
      * <p>The HTTP status code.</p>
      * 
      * <strong>example:</strong>
@@ -95,6 +104,14 @@ public class ListMemoryStoresResponseBody extends TeaModel {
         return this.code;
     }
 
+    public ListMemoryStoresResponseBody setCustomerManagedEncryptionAvailable(Boolean customerManagedEncryptionAvailable) {
+        this.customerManagedEncryptionAvailable = customerManagedEncryptionAvailable;
+        return this;
+    }
+    public Boolean getCustomerManagedEncryptionAvailable() {
+        return this.customerManagedEncryptionAvailable;
+    }
+
     public ListMemoryStoresResponseBody setHttpStatusCode(Integer httpStatusCode) {
         this.httpStatusCode = httpStatusCode;
         return this;
@@ -159,9 +176,102 @@ public class ListMemoryStoresResponseBody extends TeaModel {
         return this.totalCount;
     }
 
+    public static class ListMemoryStoresResponseBodyItemsEncryption extends TeaModel {
+        /**
+         * <p>The version of the verified coverage list.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>memory-common-pool-memories-ots-v1</p>
+         */
+        @NameInMap("coverageVersion")
+        public String coverageVersion;
+
+        /**
+         * <p>The authorization and availability status of the customer key. Refer to the details for the real-time status.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>AVAILABLE</p>
+         */
+        @NameInMap("keyStatus")
+        public String keyStatus;
+
+        /**
+         * <p>The masked identifier of the customer-managed key.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>****abcdef</p>
+         */
+        @NameInMap("maskedKeyId")
+        public String maskedKeyId;
+
+        /**
+         * <p>The encryption mode. Valid values: NONE (resource-level KMS encryption is disabled), PLATFORM_MANAGED (platform-managed), and CUSTOMER_MANAGED (customer-managed).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>NONE</p>
+         */
+        @NameInMap("mode")
+        public String mode;
+
+        /**
+         * <p>The verified coverage. This field is omitted in NONE mode. Valid values: OTS_BASE_TABLES (independent base tables are verified) and UNVERIFIED (coverage is pending verification).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>OTS_BASE_TABLES</p>
+         */
+        @NameInMap("scope")
+        public String scope;
+
+        public static ListMemoryStoresResponseBodyItemsEncryption build(java.util.Map<String, ?> map) throws Exception {
+            ListMemoryStoresResponseBodyItemsEncryption self = new ListMemoryStoresResponseBodyItemsEncryption();
+            return TeaModel.build(map, self);
+        }
+
+        public ListMemoryStoresResponseBodyItemsEncryption setCoverageVersion(String coverageVersion) {
+            this.coverageVersion = coverageVersion;
+            return this;
+        }
+        public String getCoverageVersion() {
+            return this.coverageVersion;
+        }
+
+        public ListMemoryStoresResponseBodyItemsEncryption setKeyStatus(String keyStatus) {
+            this.keyStatus = keyStatus;
+            return this;
+        }
+        public String getKeyStatus() {
+            return this.keyStatus;
+        }
+
+        public ListMemoryStoresResponseBodyItemsEncryption setMaskedKeyId(String maskedKeyId) {
+            this.maskedKeyId = maskedKeyId;
+            return this;
+        }
+        public String getMaskedKeyId() {
+            return this.maskedKeyId;
+        }
+
+        public ListMemoryStoresResponseBodyItemsEncryption setMode(String mode) {
+            this.mode = mode;
+            return this;
+        }
+        public String getMode() {
+            return this.mode;
+        }
+
+        public ListMemoryStoresResponseBodyItemsEncryption setScope(String scope) {
+            this.scope = scope;
+            return this;
+        }
+        public String getScope() {
+            return this.scope;
+        }
+
+    }
+
     public static class ListMemoryStoresResponseBodyItems extends TeaModel {
         /**
-         * <p>The creation time in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</p>
+         * <p>The creation time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-09-23T10:00:00Z</p>
@@ -173,16 +283,22 @@ public class ListMemoryStoresResponseBody extends TeaModel {
          * <p>The description of the MemoryStore.</p>
          * 
          * <strong>example:</strong>
-         * <p>Used to store long-term user preferences</p>
+         * <p>Used to save long-term user preferences</p>
          */
         @NameInMap("description")
         public String description;
 
         /**
+         * <p>The encryption mode and verified coverage of the current memory store.</p>
+         */
+        @NameInMap("encryption")
+        public ListMemoryStoresResponseBodyItemsEncryption encryption;
+
+        /**
          * <p>The custom extraction instructions.</p>
          * 
          * <strong>example:</strong>
-         * <p>Extract only long-term preferences explicitly expressed by users</p>
+         * <p>Extract only long-term preferences explicitly expressed by the user</p>
          */
         @NameInMap("extractInstructions")
         public String extractInstructions;
@@ -206,7 +322,7 @@ public class ListMemoryStoresResponseBody extends TeaModel {
         public String memoryStoreName;
 
         /**
-         * <p>The lifecycle state of the MemoryStore.</p>
+         * <p>The lifecycle status of the MemoryStore.</p>
          * 
          * <strong>example:</strong>
          * <p>Ready</p>
@@ -215,7 +331,7 @@ public class ListMemoryStoresResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The last update time in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</p>
+         * <p>The last update time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-09-23T10:05:00Z</p>
@@ -251,6 +367,14 @@ public class ListMemoryStoresResponseBody extends TeaModel {
         }
         public String getDescription() {
             return this.description;
+        }
+
+        public ListMemoryStoresResponseBodyItems setEncryption(ListMemoryStoresResponseBodyItemsEncryption encryption) {
+            this.encryption = encryption;
+            return this;
+        }
+        public ListMemoryStoresResponseBodyItemsEncryption getEncryption() {
+            return this.encryption;
         }
 
         public ListMemoryStoresResponseBodyItems setExtractInstructions(String extractInstructions) {

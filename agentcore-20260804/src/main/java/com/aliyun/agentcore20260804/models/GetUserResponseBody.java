@@ -125,7 +125,7 @@ public class GetUserResponseBody extends TeaModel {
         public String authMethod;
 
         /**
-         * <p>The creation time in UTC format based on RFC 3339.</p>
+         * <p>The time when the user was created. The time is displayed in UTC and follows the RFC 3339 format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-08-12T03:04:05Z</p>
@@ -137,7 +137,7 @@ public class GetUserResponseBody extends TeaModel {
          * <p>The display name of the user. It must be 1 to 32 characters in length.</p>
          * 
          * <strong>example:</strong>
-         * <p>Zhang San</p>
+         * <p>John Doe</p>
          */
         @NameInMap("displayName")
         public String displayName;
@@ -161,7 +161,7 @@ public class GetUserResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The note for the user. It can be up to 1,024 characters in length.</p>
+         * <p>The remarks for the user. It can be up to 1,024 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>Agent operations team member</p>
@@ -188,7 +188,7 @@ public class GetUserResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The last update time in UTC format based on RFC 3339.</p>
+         * <p>The time when the user was last modified. The time is displayed in UTC and follows the RFC 3339 format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-08-12T03:04:05Z</p>

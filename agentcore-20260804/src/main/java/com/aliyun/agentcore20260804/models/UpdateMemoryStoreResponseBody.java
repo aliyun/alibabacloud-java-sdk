@@ -105,6 +105,99 @@ public class UpdateMemoryStoreResponseBody extends TeaModel {
         return this.success;
     }
 
+    public static class UpdateMemoryStoreResponseBodyDataEncryption extends TeaModel {
+        /**
+         * <p>The version of the verified coverage list.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>memory-common-pool-memories-ots-v1</p>
+         */
+        @NameInMap("coverageVersion")
+        public String coverageVersion;
+
+        /**
+         * <p>The authorization and availability status of the customer key. Refer to the details for the real-time status.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>AVAILABLE</p>
+         */
+        @NameInMap("keyStatus")
+        public String keyStatus;
+
+        /**
+         * <p>The masked ID of the customer-managed key.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>****abcdef</p>
+         */
+        @NameInMap("maskedKeyId")
+        public String maskedKeyId;
+
+        /**
+         * <p>The encryption mode. Valid values: NONE (resource-level KMS encryption is disabled), PLATFORM_MANAGED (platform-managed), and CUSTOMER_MANAGED (customer-managed).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>NONE</p>
+         */
+        @NameInMap("mode")
+        public String mode;
+
+        /**
+         * <p>The verified coverage. This field is omitted in NONE mode. Valid values: OTS_BASE_TABLES (independent base tables are verified) and UNVERIFIED (coverage is pending verification).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>OTS_BASE_TABLES</p>
+         */
+        @NameInMap("scope")
+        public String scope;
+
+        public static UpdateMemoryStoreResponseBodyDataEncryption build(java.util.Map<String, ?> map) throws Exception {
+            UpdateMemoryStoreResponseBodyDataEncryption self = new UpdateMemoryStoreResponseBodyDataEncryption();
+            return TeaModel.build(map, self);
+        }
+
+        public UpdateMemoryStoreResponseBodyDataEncryption setCoverageVersion(String coverageVersion) {
+            this.coverageVersion = coverageVersion;
+            return this;
+        }
+        public String getCoverageVersion() {
+            return this.coverageVersion;
+        }
+
+        public UpdateMemoryStoreResponseBodyDataEncryption setKeyStatus(String keyStatus) {
+            this.keyStatus = keyStatus;
+            return this;
+        }
+        public String getKeyStatus() {
+            return this.keyStatus;
+        }
+
+        public UpdateMemoryStoreResponseBodyDataEncryption setMaskedKeyId(String maskedKeyId) {
+            this.maskedKeyId = maskedKeyId;
+            return this;
+        }
+        public String getMaskedKeyId() {
+            return this.maskedKeyId;
+        }
+
+        public UpdateMemoryStoreResponseBodyDataEncryption setMode(String mode) {
+            this.mode = mode;
+            return this;
+        }
+        public String getMode() {
+            return this.mode;
+        }
+
+        public UpdateMemoryStoreResponseBodyDataEncryption setScope(String scope) {
+            this.scope = scope;
+            return this;
+        }
+        public String getScope() {
+            return this.scope;
+        }
+
+    }
+
     public static class UpdateMemoryStoreResponseBodyData extends TeaModel {
         /**
          * <p>The creation time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</p>
@@ -125,7 +218,13 @@ public class UpdateMemoryStoreResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The number of events. You can query this value by calling the GetMemoryStore operation.</p>
+         * <p>The encryption mode and verified coverage of the current memory store.</p>
+         */
+        @NameInMap("encryption")
+        public UpdateMemoryStoreResponseBodyDataEncryption encryption;
+
+        /**
+         * <p>The number of events. You can query this by calling the GetMemoryStore operation.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -134,7 +233,7 @@ public class UpdateMemoryStoreResponseBody extends TeaModel {
         public Long eventCount;
 
         /**
-         * <p>The custom extraction instructions.</p>
+         * <p>Custom extraction instructions.</p>
          * 
          * <strong>example:</strong>
          * <p>Extract only long-term preferences explicitly expressed by the user</p>
@@ -143,7 +242,7 @@ public class UpdateMemoryStoreResponseBody extends TeaModel {
         public String extractInstructions;
 
         /**
-         * <p>The number of valid memories. You can query this value by calling the GetMemoryStore operation.</p>
+         * <p>The number of valid memories. You can query this by calling the GetMemoryStore operation.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -152,7 +251,7 @@ public class UpdateMemoryStoreResponseBody extends TeaModel {
         public Long memoryCount;
 
         /**
-         * <p>The memory store ID.</p>
+         * <p>The ID of the memory store.</p>
          * 
          * <strong>example:</strong>
          * <p>ms-2f5f9c5a8d0e4c3b</p>
@@ -170,7 +269,7 @@ public class UpdateMemoryStoreResponseBody extends TeaModel {
         public String memoryStoreName;
 
         /**
-         * <p>The lifecycle state of the memory store.</p>
+         * <p>The lifecycle status of the memory store.</p>
          * 
          * <strong>example:</strong>
          * <p>Ready</p>
@@ -215,6 +314,14 @@ public class UpdateMemoryStoreResponseBody extends TeaModel {
         }
         public String getDescription() {
             return this.description;
+        }
+
+        public UpdateMemoryStoreResponseBodyData setEncryption(UpdateMemoryStoreResponseBodyDataEncryption encryption) {
+            this.encryption = encryption;
+            return this;
+        }
+        public UpdateMemoryStoreResponseBodyDataEncryption getEncryption() {
+            return this.encryption;
         }
 
         public UpdateMemoryStoreResponseBodyData setEventCount(Long eventCount) {

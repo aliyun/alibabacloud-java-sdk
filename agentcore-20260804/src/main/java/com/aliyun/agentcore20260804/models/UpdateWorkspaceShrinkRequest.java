@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateWorkspaceShrinkRequest extends TeaModel {
     /**
-     * <p>工作空间所在的地域 ID。</p>
+     * <p>The ID of the region where the workspace resides.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -14,13 +14,13 @@ public class UpdateWorkspaceShrinkRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The update workspace request body.</p>
+     * <p>The request body for updating a workspace.</p>
      */
     @NameInMap("body")
     public String bodyShrink;
 
     /**
-     * <p>The client idempotency token.</p>
+     * <p>The client token used to ensure idempotence.</p>
      * 
      * <strong>example:</strong>
      * <p>workspace-update-20260805-001</p>

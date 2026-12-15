@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class ListMemoryRulesRequest extends TeaModel {
     /**
-     * <p>Filters by the enabled status.</p>
+     * <p>Filters the rules by enabled status.</p>
      */
     @NameInMap("enabled")
     public Boolean enabled;
 
     /**
-     * <p>The maximum number of entries per page.</p>
+     * <p>The maximum number of records per page.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>

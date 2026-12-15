@@ -158,10 +158,10 @@ public class ListMemoryRulesResponseBody extends TeaModel {
 
     public static class ListMemoryRulesResponseBodyItemsStrategy extends TeaModel {
         /**
-         * <p>The strategy-level instruction. It takes effect together with the store-level instruction. This field takes precedence in case of conflicts.</p>
+         * <p>The strategy-level instruction. It takes effect together with the store-level instruction. If a conflict occurs, this field takes precedence.</p>
          * 
          * <strong>example:</strong>
-         * <p>Retain only long-term preferences explicitly expressed by the user</p>
+         * <p>Retain only long-term preferences explicitly expressed by users</p>
          */
         @NameInMap("instruction")
         public String instruction;
@@ -214,7 +214,7 @@ public class ListMemoryRulesResponseBody extends TeaModel {
          * <p>description</p>
          * 
          * <strong>example:</strong>
-         * <p>Extract long-term preferences explicitly expressed by the user</p>
+         * <p>Extracts long-term preferences explicitly expressed by users</p>
          */
         @NameInMap("description")
         public String description;

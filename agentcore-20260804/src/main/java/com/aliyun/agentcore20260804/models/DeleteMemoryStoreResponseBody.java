@@ -105,6 +105,99 @@ public class DeleteMemoryStoreResponseBody extends TeaModel {
         return this.success;
     }
 
+    public static class DeleteMemoryStoreResponseBodyDataEncryption extends TeaModel {
+        /**
+         * <p>The version of the verified coverage list.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>memory-common-pool-memories-ots-v1</p>
+         */
+        @NameInMap("coverageVersion")
+        public String coverageVersion;
+
+        /**
+         * <p>The authorization and availability status of the customer key. Refer to the details for the real-time status.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>AVAILABLE</p>
+         */
+        @NameInMap("keyStatus")
+        public String keyStatus;
+
+        /**
+         * <p>The masked ID of the customer-managed key.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>****abcdef</p>
+         */
+        @NameInMap("maskedKeyId")
+        public String maskedKeyId;
+
+        /**
+         * <p>The encryption mode. Valid values: NONE (resource-level KMS encryption is disabled), PLATFORM_MANAGED (platform-managed), and CUSTOMER_MANAGED (customer-managed).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>NONE</p>
+         */
+        @NameInMap("mode")
+        public String mode;
+
+        /**
+         * <p>The verified coverage. This field is omitted in NONE mode. Valid values: OTS_BASE_TABLES (independent base tables have passed verification) and UNVERIFIED (coverage is pending verification).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>OTS_BASE_TABLES</p>
+         */
+        @NameInMap("scope")
+        public String scope;
+
+        public static DeleteMemoryStoreResponseBodyDataEncryption build(java.util.Map<String, ?> map) throws Exception {
+            DeleteMemoryStoreResponseBodyDataEncryption self = new DeleteMemoryStoreResponseBodyDataEncryption();
+            return TeaModel.build(map, self);
+        }
+
+        public DeleteMemoryStoreResponseBodyDataEncryption setCoverageVersion(String coverageVersion) {
+            this.coverageVersion = coverageVersion;
+            return this;
+        }
+        public String getCoverageVersion() {
+            return this.coverageVersion;
+        }
+
+        public DeleteMemoryStoreResponseBodyDataEncryption setKeyStatus(String keyStatus) {
+            this.keyStatus = keyStatus;
+            return this;
+        }
+        public String getKeyStatus() {
+            return this.keyStatus;
+        }
+
+        public DeleteMemoryStoreResponseBodyDataEncryption setMaskedKeyId(String maskedKeyId) {
+            this.maskedKeyId = maskedKeyId;
+            return this;
+        }
+        public String getMaskedKeyId() {
+            return this.maskedKeyId;
+        }
+
+        public DeleteMemoryStoreResponseBodyDataEncryption setMode(String mode) {
+            this.mode = mode;
+            return this;
+        }
+        public String getMode() {
+            return this.mode;
+        }
+
+        public DeleteMemoryStoreResponseBodyDataEncryption setScope(String scope) {
+            this.scope = scope;
+            return this;
+        }
+        public String getScope() {
+            return this.scope;
+        }
+
+    }
+
     public static class DeleteMemoryStoreResponseBodyData extends TeaModel {
         /**
          * <p>The creation time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</p>
@@ -119,13 +212,19 @@ public class DeleteMemoryStoreResponseBody extends TeaModel {
          * <p>The description of the MemoryStore.</p>
          * 
          * <strong>example:</strong>
-         * <p>Used to store the long-term preferences of users</p>
+         * <p>Used to store long-term user preferences</p>
          */
         @NameInMap("description")
         public String description;
 
         /**
-         * <p>The number of events. You can query this value by calling GetMemoryStore.</p>
+         * <p>The encryption mode and verified coverage of the current memory store.</p>
+         */
+        @NameInMap("encryption")
+        public DeleteMemoryStoreResponseBodyDataEncryption encryption;
+
+        /**
+         * <p>The number of events, which can be queried by calling GetMemoryStore.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -143,7 +242,7 @@ public class DeleteMemoryStoreResponseBody extends TeaModel {
         public String extractInstructions;
 
         /**
-         * <p>The number of valid memories. You can query this value by calling GetMemoryStore.</p>
+         * <p>The number of valid memories, which can be queried by calling GetMemoryStore.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -179,7 +278,7 @@ public class DeleteMemoryStoreResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The last update time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</p>
+         * <p>The last updated time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-09-23T10:05:00Z</p>
@@ -215,6 +314,14 @@ public class DeleteMemoryStoreResponseBody extends TeaModel {
         }
         public String getDescription() {
             return this.description;
+        }
+
+        public DeleteMemoryStoreResponseBodyData setEncryption(DeleteMemoryStoreResponseBodyDataEncryption encryption) {
+            this.encryption = encryption;
+            return this;
+        }
+        public DeleteMemoryStoreResponseBodyDataEncryption getEncryption() {
+            return this.encryption;
         }
 
         public DeleteMemoryStoreResponseBodyData setEventCount(Long eventCount) {

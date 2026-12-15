@@ -24,7 +24,7 @@ public class RetryImageCacheRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The product entry region. It is passed as a query parameter and must match the selected region endpoint and the workspace region.</p>
+     * <p>The product entry region. Pass this parameter as a query parameter. It must be consistent with the selected region endpoint and the workspace region.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

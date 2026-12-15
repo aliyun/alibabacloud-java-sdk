@@ -78,7 +78,7 @@ public class UpdateAgentIMChannelRequest extends TeaModel {
 
     public static class UpdateAgentIMChannelRequestBody extends TeaModel {
         /**
-         * <p>The channel behavior configuration. This configuration is fully replaced when passed. An empty object indicates that the default values are restored.</p>
+         * <p>The channel behavior configuration. If provided, it fully replaces the existing configuration. An empty object restores the default values.</p>
          */
         @NameInMap("channelConfig")
         public UpdateAgentIMChannelRequestBodyChannelConfig channelConfig;
@@ -88,6 +88,15 @@ public class UpdateAgentIMChannelRequest extends TeaModel {
          */
         @NameInMap("enabled")
         public Boolean enabled;
+
+        /**
+         * <p>Optional. If omitted, the original protocol is retained. If provided, the service verifies whether the current active version of the bound endpoint supports the protocol after saving.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>OPENAI_CHAT_COMPLETIONS</p>
+         */
+        @NameInMap("protocolType")
+        public String protocolType;
 
         /**
          * <p>The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public address.</p>
@@ -117,6 +126,14 @@ public class UpdateAgentIMChannelRequest extends TeaModel {
         }
         public Boolean getEnabled() {
             return this.enabled;
+        }
+
+        public UpdateAgentIMChannelRequestBody setProtocolType(String protocolType) {
+            this.protocolType = protocolType;
+            return this;
+        }
+        public String getProtocolType() {
+            return this.protocolType;
         }
 
         public UpdateAgentIMChannelRequestBody setServiceEndpointId(String serviceEndpointId) {
