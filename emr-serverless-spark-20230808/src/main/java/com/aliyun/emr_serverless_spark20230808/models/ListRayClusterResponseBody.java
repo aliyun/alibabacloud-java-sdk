@@ -19,6 +19,15 @@ public class ListRayClusterResponseBody extends TeaModel {
     @NameInMap("requestId")
     public String requestId;
 
+    /**
+     * <p>The total count.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>10</p>
+     */
+    @NameInMap("totalCount")
+    public Integer totalCount;
+
     public static ListRayClusterResponseBody build(java.util.Map<String, ?> map) throws Exception {
         ListRayClusterResponseBody self = new ListRayClusterResponseBody();
         return TeaModel.build(map, self);
@@ -40,6 +49,14 @@ public class ListRayClusterResponseBody extends TeaModel {
         return this.requestId;
     }
 
+    public ListRayClusterResponseBody setTotalCount(Integer totalCount) {
+        this.totalCount = totalCount;
+        return this;
+    }
+    public Integer getTotalCount() {
+        return this.totalCount;
+    }
+
     public static class ListRayClusterResponseBodyRayClustersHeadSpec extends TeaModel {
         /**
          * <p>The number of CPU cores.</p>
@@ -51,7 +68,7 @@ public class ListRayClusterResponseBody extends TeaModel {
         public String cpu;
 
         /**
-         * <p>Specifies whether auto-scaling is enabled for worker nodes.</p>
+         * <p>Specifies whether auto scaling is enabled for worker nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -69,7 +86,7 @@ public class ListRayClusterResponseBody extends TeaModel {
         public String gpuSpec;
 
         /**
-         * <p>The idle timeout for worker nodes.</p>
+         * <p>The idle timeout period for worker nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>60</p>
@@ -78,7 +95,7 @@ public class ListRayClusterResponseBody extends TeaModel {
         public Integer idleTimeoutSeconds;
 
         /**
-         * <p>The memory size. Unit: Gi.</p>
+         * <p>The memory size in GiB.</p>
          * 
          * <strong>example:</strong>
          * <p>8Gi</p>
@@ -87,7 +104,7 @@ public class ListRayClusterResponseBody extends TeaModel {
         public String memory;
 
         /**
-         * <p>The queue name.</p>
+         * <p>The name of the queue.</p>
          * 
          * <strong>example:</strong>
          * <p>root_queue</p>
@@ -196,7 +213,7 @@ public class ListRayClusterResponseBody extends TeaModel {
         public String groupName;
 
         /**
-         * <p>The maximum number of worker nodes when auto-scaling is enabled.</p>
+         * <p>The maximum number of worker nodes when auto scaling is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -205,7 +222,7 @@ public class ListRayClusterResponseBody extends TeaModel {
         public Integer maxReplica;
 
         /**
-         * <p>The memory size. Unit: Gi.</p>
+         * <p>The memory size in GiB.</p>
          * 
          * <strong>example:</strong>
          * <p>8Gi</p>
@@ -214,7 +231,7 @@ public class ListRayClusterResponseBody extends TeaModel {
         public String memory;
 
         /**
-         * <p>The minimum number of worker nodes when auto-scaling is enabled.</p>
+         * <p>The minimum number of worker nodes when auto scaling is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -223,7 +240,7 @@ public class ListRayClusterResponseBody extends TeaModel {
         public Integer minReplica;
 
         /**
-         * <p>The queue name.</p>
+         * <p>The name of the queue.</p>
          * 
          * <strong>example:</strong>
          * <p>root_queue</p>
@@ -241,7 +258,7 @@ public class ListRayClusterResponseBody extends TeaModel {
         public Integer replica;
 
         /**
-         * <p>The worker type.</p>
+         * <p>The type of the worker node.</p>
          * 
          * <strong>example:</strong>
          * <p>CPU</p>
@@ -393,7 +410,7 @@ public class ListRayClusterResponseBody extends TeaModel {
         public String displayReleaseVersion;
 
         /**
-         * <p>The gRPC endpoint on the internal network. The domain name can also be used to submit Ray jobs.</p>
+         * <p>The gRPC endpoint on the internal network. You can also use the domain name to submit Ray jobs.</p>
          * 
          * <strong>example:</strong>
          * <p>ray://emr-spark-ray-gateway-cn-hanghzou-internal.emr.aliyuncs.com:80</p>
@@ -408,7 +425,7 @@ public class ListRayClusterResponseBody extends TeaModel {
         public ListRayClusterResponseBodyRayClustersHeadSpec headSpec;
 
         /**
-         * <p>The instance ID of the Ray cluster.</p>
+         * <p>The Ray cluster instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>ray-uiulpgow9xljimm1-xxxxxxx</p>
@@ -435,7 +452,7 @@ public class ListRayClusterResponseBody extends TeaModel {
         public Boolean modified;
 
         /**
-         * <p>The modification time. The value is a UNIX timestamp in milliseconds.</p>
+         * <p>The update time. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1723722279800</p>
@@ -453,7 +470,7 @@ public class ListRayClusterResponseBody extends TeaModel {
         public String modifier;
 
         /**
-         * <p>The nickname of the modifier.</p>
+         * <p>The nickname of the updater.</p>
          * 
          * <strong>example:</strong>
          * <p>Alice</p>
