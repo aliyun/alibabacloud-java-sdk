@@ -1,3 +1,6 @@
+2026-12-15 Version: 15.4.2
+- Generated java 2014-08-15 for Rds.
+
 2026-12-14 Version: 15.4.1
 - Update API CreateDdrInstance: add request parameters Category.
 

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyIntelligentAuditResponseBody extends TeaModel {
     /**
-     * <p>The number of days to retain audit details.</p>
+     * <p>The number of days for which audit details are retained.</p>
      * 
      * <strong>example:</strong>
      * <p>7</p>
@@ -14,7 +14,7 @@ public class ModifyIntelligentAuditResponseBody extends TeaModel {
     public Integer auditRetentionDays;
 
     /**
-     * <p>The status of the SQL asset task. The value PENDING is returned after this operation submits an asynchronous task.</p>
+     * <p>The status of the SQL analysis task. After the current API operation delivers an asynchronous task, PENDING is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>PENDING</p>
@@ -32,7 +32,7 @@ public class ModifyIntelligentAuditResponseBody extends TeaModel {
     public String DBInstanceName;
 
     /**
-     * <p>Indicates whether legacy SLS SQL asset delivery is retained.</p>
+     * <p>Indicates whether the legacy Simple Log Service (SLS) audit log delivery is retained.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>

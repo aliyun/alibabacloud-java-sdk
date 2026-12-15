@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeIntelligentAuditConfigsResponseBody extends TeaModel {
     /**
-     * <p>The number of instances that have SQL assets enabled.</p>
+     * <p>The number of instances for which SQL analysis is enabled.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -23,7 +23,7 @@ public class DescribeIntelligentAuditConfigsResponseBody extends TeaModel {
     public Integer failedCount;
 
     /**
-     * <p>The list of SQL asset configurations for instances.</p>
+     * <p>The list of SQL analysis configurations for instances.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;AuditEnabled&quot;:false,&quot;AuditRetentionDays&quot;:7,&quot;AuditStatus&quot;:&quot;ACTIVE&quot;,&quot;ConfigUpdatedAt&quot;:1796083200000,&quot;DBInstanceName&quot;:&quot;rm-example&quot;,&quot;DeliveryMode&quot;:&quot;delivery-mode-from-response&quot;,&quot;Engine&quot;:&quot;mysql&quot;,&quot;ErrorCode&quot;:&quot;example&quot;,&quot;ErrorMessage&quot;:&quot;example&quot;,&quot;KeepOldAudit&quot;:false,&quot;LastTaskId&quot;:1,&quot;PendingReason&quot;:&quot;example&quot;,&quot;RegionId&quot;:&quot;cn-beijing&quot;,&quot;RetentionCleanupEnabled&quot;:false}]</p>
@@ -50,7 +50,7 @@ public class DescribeIntelligentAuditConfigsResponseBody extends TeaModel {
     public Integer pageCount;
 
     /**
-     * <p>The number of instances with configuration changes in progress.</p>
+     * <p>The number of instances whose configurations are being changed.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -147,7 +147,7 @@ public class DescribeIntelligentAuditConfigsResponseBody extends TeaModel {
 
     public static class DescribeIntelligentAuditConfigsResponseBodyItems extends TeaModel {
         /**
-         * <p>The SQL asset switch flag. This field is read separately from AuditStatus. Do not infer that the asset is enabled based on the success of the request.</p>
+         * <p>The SQL analysis switch flag. This field is read separately from AuditStatus. Do not infer that SQL analysis is enabled based solely on a successful request.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -156,7 +156,7 @@ public class DescribeIntelligentAuditConfigsResponseBody extends TeaModel {
         public Boolean auditEnabled;
 
         /**
-         * <p>The retention period of SQL asset details for the instance, in days. Valid values: 7, 30, 90, 180, and 365. If this parameter is omitted, the existing configuration is retained. The default value for the first time is 7.</p>
+         * <p>The retention period of SQL analysis details for the instance, in days. Valid values: 7, 30, 90, 180, and 365. If this parameter is omitted, the existing configuration is retained. The default value for the first configuration is 7.</p>
          * 
          * <strong>example:</strong>
          * <p>7</p>
@@ -165,7 +165,7 @@ public class DescribeIntelligentAuditConfigsResponseBody extends TeaModel {
         public Integer auditRetentionDays;
 
         /**
-         * <p>The current status of the SQL asset. Valid values: DISABLED, PENDING, ACTIVE, FAILED, UNKNOWN, and UNSUPPORTED. PENDING does not mean completed.</p>
+         * <p>The current status of SQL analysis. Valid values: DISABLED, PENDING, ACTIVE, FAILED, UNKNOWN, and UNSUPPORTED. PENDING indicates that the configuration is not complete.</p>
          * 
          * <strong>example:</strong>
          * <p>ACTIVE</p>
@@ -174,7 +174,7 @@ public class DescribeIntelligentAuditConfigsResponseBody extends TeaModel {
         public String auditStatus;
 
         /**
-         * <p>The configuration update time. The value is a UNIX timestamp in milliseconds.</p>
+         * <p>The time when the configuration was updated. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1796083200000</p>
@@ -192,7 +192,7 @@ public class DescribeIntelligentAuditConfigsResponseBody extends TeaModel {
         public String DBInstanceName;
 
         /**
-         * <p>The SQL asset delivery mode returned by the current service. The value is displayed based on the actual return. Do not infer billing or completeness based on the name.</p>
+         * <p>The SQL analysis delivery mode returned by the current service. The value is displayed as actually returned. Do not infer billing or completeness based on the name.</p>
          * 
          * <strong>example:</strong>
          * <p>delivery-mode-from-response</p>
@@ -201,7 +201,7 @@ public class DescribeIntelligentAuditConfigsResponseBody extends TeaModel {
         public String deliveryMode;
 
         /**
-         * <p>The database engine identifier, such as mysql. Do not infer the availability of a specific engine version based on this field.</p>
+         * <p>The database DPI engine identifier, such as mysql. Do not infer the availability of a specific DPI engine version based on this field.</p>
          * 
          * <strong>example:</strong>
          * <p>mysql</p>
@@ -228,7 +228,7 @@ public class DescribeIntelligentAuditConfigsResponseBody extends TeaModel {
         public String errorMessage;
 
         /**
-         * <p>Specifies whether to retain the legacy SQL asset delivery. If this parameter is omitted, the existing configuration is retained. The default value for the first time is true.</p>
+         * <p>Specifies whether to retain the original audit log delivery configuration. If this parameter is omitted, the existing configuration is retained. The default value for the first configuration is true.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -237,7 +237,7 @@ public class DescribeIntelligentAuditConfigsResponseBody extends TeaModel {
         public Boolean keepOldAudit;
 
         /**
-         * <p>The ID of the most recent SQL asset change task for the instance. You can use this ID to query the task by calling the DescribeTaskInfo operation.</p>
+         * <p>The ID of the most recent SQL analysis change task for the instance. You can use this ID to query the task by calling the DescribeTaskInfo operation.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -246,7 +246,7 @@ public class DescribeIntelligentAuditConfigsResponseBody extends TeaModel {
         public Long lastTaskId;
 
         /**
-         * <p>The current pending or abnormal reason. An empty value alone does not prove that the task is completed.</p>
+         * <p>The current pending or exception reason. An empty value does not independently prove that the task is complete.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -264,7 +264,7 @@ public class DescribeIntelligentAuditConfigsResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The retention cleanup switch returned by the service. Do not infer that cleanup is enabled based solely on the retention days.</p>
+         * <p>The retention period cleanup switch returned by the service. Do not infer that cleanup is enabled based solely on the retention period.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>

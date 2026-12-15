@@ -68,7 +68,7 @@ public class DescribeAuditLogExportResponseBody extends TeaModel {
     public String fileName;
 
     /**
-     * <p>The size of the exported file. Unit: bytes.</p>
+     * <p>The size of the exported file, in bytes.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>

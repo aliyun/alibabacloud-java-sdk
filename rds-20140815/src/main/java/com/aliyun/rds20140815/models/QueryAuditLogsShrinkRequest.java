@@ -34,7 +34,7 @@ public class QueryAuditLogsShrinkRequest extends TeaModel {
     public String endTime;
 
     /**
-     * <p>The list of returned fields.</p>
+     * <p>The list of fields to return.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;account&quot;,&quot;db_name&quot;,&quot;sql_command_type&quot;]</p>
@@ -43,7 +43,7 @@ public class QueryAuditLogsShrinkRequest extends TeaModel {
     public String fieldsShrink;
 
     /**
-     * <p>The filter conditions. A single condition supports all operators. AND, OR, and NOT support one level of scalar subconditions. Split complex expressions into multiple structured QueryAuditLogs or AggregateAuditLogs requests.</p>
+     * <p>The filter conditions. A single condition supports all operators. AND, OR, and NOT support one level of scalar subconditions. For complex expressions, split them into multiple structured QueryAuditLogs or AggregateAuditLogs requests.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;Operator&quot;:&quot;EQ&quot;,&quot;Field&quot;:&quot;account&quot;,&quot;Value&quot;:&quot;example_user&quot;,&quot;Filters&quot;:[{&quot;Operator&quot;:&quot;EQ&quot;,&quot;Field&quot;:&quot;account&quot;,&quot;Value&quot;:&quot;example_user&quot;}],&quot;Values&quot;:[&quot;example_user&quot;]}</p>
@@ -88,7 +88,7 @@ public class QueryAuditLogsShrinkRequest extends TeaModel {
     public String orderByShrink;
 
     /**
-     * <p>The region ID of the instance. The request uses the ApsaraDB RDS endpoint of this region.</p>
+     * <p>The ID of the region where the instance resides. The request uses the RDS endpoint of this region.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

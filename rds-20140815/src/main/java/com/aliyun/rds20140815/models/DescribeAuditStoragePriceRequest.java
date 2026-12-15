@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeAuditStoragePriceRequest extends TeaModel {
     /**
-     * <p>The assumed storage capacity for estimation, in GB. 1 GB = 2^30 bytes. Valid values: 0 to 1000000000, with up to 9 decimal places. If this parameter is not specified, the latest billable usage sample is used. If no sample is available, the estimated cost is not returned.</p>
+     * <p>The assumed storage capacity used for estimation, in GB. 1 GB = 2^30 bytes. Valid values: 0 to 1000000000, with up to 9 decimal places. If this parameter is not passed, the most recent billable usage sample is used. If no sample is available, the estimated amount is not returned.</p>
      * 
      * <strong>example:</strong>
      * <p>1.5</p>
@@ -14,7 +14,7 @@ public class DescribeAuditStoragePriceRequest extends TeaModel {
     public Float assumedStorageGB;
 
     /**
-     * <p>The instance ID. The instance must be an ApsaraDB RDS for MySQL instance owned by or authorized for the current caller. The region is determined by the endpoint. Example: rm-example.</p>
+     * <p>The instance ID. It must be an ApsaraDB RDS for MySQL instance that is owned by or authorized for the current caller. The region is determined by the access domain name. Example: rm-example.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -24,7 +24,7 @@ public class DescribeAuditStoragePriceRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The estimation duration, in hours. Valid values: 1 to 8760. Default value: 24. This parameter specifies the estimation interval when the capacity remains constant, not the actual billing cycle.</p>
+     * <p>The estimation duration, in hours. Valid values: 1 to 8760. Default value: 24. This parameter specifies the estimation interval assuming constant capacity, not the actual billing cycle.</p>
      * 
      * <strong>example:</strong>
      * <p>720</p>

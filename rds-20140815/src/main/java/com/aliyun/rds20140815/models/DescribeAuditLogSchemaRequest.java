@@ -15,7 +15,7 @@ public class DescribeAuditLogSchemaRequest extends TeaModel {
     public String DBInstanceId;
 
     /**
-     * <p>The region ID of the instance. The request uses the RDS endpoint of this region.</p>
+     * <p>The ID of the region where the instance resides. The request uses the ApsaraDB RDS endpoint of this region.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -25,7 +25,7 @@ public class DescribeAuditLogSchemaRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The schema version. If not specified, the latest version is returned by default.</p>
+     * <p>The schema version. If you do not specify this parameter, the latest version is returned by default.</p>
      * 
      * <strong>example:</strong>
      * <p>v1</p>
