@@ -15,17 +15,26 @@ public class CreateSkillRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The metadata of the skill, in JSON object format. One and only one content source must be provided. For specific fields, refer to the supplementary description of request parameters.</p>
+     * <p>The display name.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Code Review</p>
+     */
+    @NameInMap("DisplayName")
+    public String displayName;
+
+    /**
+     * <p>The metadata of the skill, formatted as a JSON object. You must provide one and only one content source. For specific fields, see the supplementary description of request parameters.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>{&quot;skillMd&quot;:&quot;# Code Review\nCheck code quality, security risks, and coding standards.&quot;}</p>
+     * <p>{&quot;skillMd&quot;:&quot;# Code Review\nChecks code quality, security risks, and coding standards.&quot;}</p>
      */
     @NameInMap("Metadata")
     public Object metadata;
 
     /**
-     * <p>The unique identifier of the skill. Only letters, digits, underscores, and hyphens are supported. The length cannot exceed 64 characters.</p>
+     * <p>The unique identifier of the skill. Only English letters, digits, underscores, and hyphens are supported. The length cannot exceed 64 characters.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -54,6 +63,14 @@ public class CreateSkillRequest extends TeaModel {
     }
     public String getDescription() {
         return this.description;
+    }
+
+    public CreateSkillRequest setDisplayName(String displayName) {
+        this.displayName = displayName;
+        return this;
+    }
+    public String getDisplayName() {
+        return this.displayName;
     }
 
     public CreateSkillRequest setMetadata(Object metadata) {

@@ -86,7 +86,7 @@ public class GetAgentResponseBody extends TeaModel {
     public Object metadata;
 
     /**
-     * <p>The saved model configuration. This information is returned only for official agents. Object arrays are supported, and historical single objects and strings are compatible. An empty array returns [ \]. Object arrays retain the original order, duplicate names, and object fields.</p>
+     * <p>The saved model configuration. This information is returned only for official agents. Object arrays are supported, and historical single objects and strings are compatible. An empty array returns [ ]. Object arrays retain the original order, duplicate names, and object fields.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;name&quot;:&quot;base&quot;,&quot;default&quot;:true},{&quot;name&quot;:&quot;base&quot;},{&quot;name&quot;:&quot;base&quot;,&quot;settings&quot;:{&quot;thinking&quot;:false,&quot;topK&quot;:5}}]</p>

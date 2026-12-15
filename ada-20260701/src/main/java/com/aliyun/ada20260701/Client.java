@@ -96,7 +96,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Name is the unique identifier of the agent within the current tenant. It can contain only letters, digits, underscores, and hyphens, and must be 1 to 128 characters in length. It cannot be modified after creation.</li>
+     * <li><code>Name</code> is the unique identifier of the agent within the current tenant. It can only contain English letters, digits, underscores, and hyphens, and must be 1 to 128 characters in length. It cannot be modified after creation.</li>
      * <li>Each agent can be bound to only one knowledge base.</li>
      * </ul>
      * 
@@ -162,7 +162,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Name is the unique identifier of the agent within the current tenant. It can contain only letters, digits, underscores, and hyphens, and must be 1 to 128 characters in length. It cannot be modified after creation.</li>
+     * <li><code>Name</code> is the unique identifier of the agent within the current tenant. It can only contain English letters, digits, underscores, and hyphens, and must be 1 to 128 characters in length. It cannot be modified after creation.</li>
      * <li>Each agent can be bound to only one knowledge base.</li>
      * </ul>
      * 
@@ -180,7 +180,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <p>Before calling this operation, obtain the name of an agent accessible to the current identity. After the session is created, save <code>JsonRpcResponse.result.sessionId</code> and use it as <code>Params.sessionId</code> for subsequent operations such as <code>PromptAgentSession</code> and <code>LoadAgentSession</code>.
-     * You can set the approval mode during creation. If omitted, the mode defaults to <code>default</code>. The availability of <code>yolo</code> depends on the target agent. If it is not supported, an error is returned. This mode does not change the caller\&quot;s permissions or replace business Q&amp;A. To retry the same creation request, reuse the same <code>clientToken</code> and the same business parameters.</p>
+     * You can set the approval mode during creation. If omitted, the mode defaults to <code>default</code>. The availability of <code>yolo</code> depends on the target agent. An error is returned if it is not supported. This mode does not change the caller\&quot;s permissions or replace business Q&amp;A. To retry the same creation request, reuse the same <code>clientToken</code> and the same business parameters.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a text session for a specified agent and obtains the session ID required for subsequent calls.</p>
@@ -230,7 +230,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <p>Before calling this operation, obtain the name of an agent accessible to the current identity. After the session is created, save <code>JsonRpcResponse.result.sessionId</code> and use it as <code>Params.sessionId</code> for subsequent operations such as <code>PromptAgentSession</code> and <code>LoadAgentSession</code>.
-     * You can set the approval mode during creation. If omitted, the mode defaults to <code>default</code>. The availability of <code>yolo</code> depends on the target agent. If it is not supported, an error is returned. This mode does not change the caller\&quot;s permissions or replace business Q&amp;A. To retry the same creation request, reuse the same <code>clientToken</code> and the same business parameters.</p>
+     * You can set the approval mode during creation. If omitted, the mode defaults to <code>default</code>. The availability of <code>yolo</code> depends on the target agent. An error is returned if it is not supported. This mode does not change the caller\&quot;s permissions or replace business Q&amp;A. To retry the same creation request, reuse the same <code>clientToken</code> and the same business parameters.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a text session for a specified agent and obtains the session ID required for subsequent calls.</p>
@@ -253,7 +253,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * </li>
      * <li>Content sources:<ul>
-     * <li><code>skillMd</code>: Directly enter the Markdown body. No YAML front matter is required. Use <code>Name</code> and <code>Description</code> for the name and description.</li>
+     * <li><code>skillMd</code>: Directly enter the Markdown body. No YAML front matter is required. Use <code>Name</code> and <code>Description</code> for the name and description respectively.</li>
      * <li><code>transitId</code>: Upload and confirm a ZIP file through Transit. The call sequence is as follows:<ol>
      * <li>Call <code>CreateTransitUploadPolicy</code> and pass in <code>FileShowName</code> to obtain <code>TransitId</code>, <code>FilePath</code>, and <code>PolicyInfo</code>.</li>
      * <li>Use <code>PolicyInfo</code> and <code>FilePath</code> to upload the ZIP file to Object Storage Service (OSS).</li>
@@ -261,7 +261,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li>Call <code>CreateSkill</code> and pass the confirmed <code>TransitId</code> in <code>Metadata.transitId</code>.</li>
      * </ol>
      * </li>
-     * <li><code>bundleUrl</code>: Pass in a public HTTPS ZIP direct link. The platform downloads the file and saves it as an artifact. The original URL is not saved or echoed.</li>
+     * <li><code>bundleUrl</code>: Pass in a public HTTPS ZIP direct link. The platform downloads and saves it as an artifact. The original URL is not saved or echoed.</li>
      * </ul>
      * </li>
      * </ul>
@@ -278,6 +278,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> body = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.description)) {
             body.put("Description", request.description);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.displayName)) {
+            body.put("DisplayName", request.displayName);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.metadata)) {
@@ -319,7 +323,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * </li>
      * <li>Content sources:<ul>
-     * <li><code>skillMd</code>: Directly enter the Markdown body. No YAML front matter is required. Use <code>Name</code> and <code>Description</code> for the name and description.</li>
+     * <li><code>skillMd</code>: Directly enter the Markdown body. No YAML front matter is required. Use <code>Name</code> and <code>Description</code> for the name and description respectively.</li>
      * <li><code>transitId</code>: Upload and confirm a ZIP file through Transit. The call sequence is as follows:<ol>
      * <li>Call <code>CreateTransitUploadPolicy</code> and pass in <code>FileShowName</code> to obtain <code>TransitId</code>, <code>FilePath</code>, and <code>PolicyInfo</code>.</li>
      * <li>Use <code>PolicyInfo</code> and <code>FilePath</code> to upload the ZIP file to Object Storage Service (OSS).</li>
@@ -327,7 +331,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <li>Call <code>CreateSkill</code> and pass the confirmed <code>TransitId</code> in <code>Metadata.transitId</code>.</li>
      * </ol>
      * </li>
-     * <li><code>bundleUrl</code>: Pass in a public HTTPS ZIP direct link. The platform downloads the file and saves it as an artifact. The original URL is not saved or echoed.</li>
+     * <li><code>bundleUrl</code>: Pass in a public HTTPS ZIP direct link. The platform downloads and saves it as an artifact. The original URL is not saved or echoed.</li>
      * </ul>
      * </li>
      * </ul>
@@ -808,15 +812,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>Query target:<ul>
      * <li>Queries by <code>Name</code>. Querying by <code>SkillId</code> is not supported.</li>
-     * <li>Prioritizes returning skills with the same name that are visible to the caller under the current tenant. If no visible records are found, it queries official skills with the same name.</li>
-     * <li>If <code>SkillVersion</code> is omitted, the current skill is returned. This parameter is omitted by default.</li>
+     * <li>Preferentially returns the skill with the same name that is visible to the caller in the current tenant. If no visible record is found, queries the official skill with the same name.</li>
+     * <li>Returns the current skill if <code>SkillVersion</code> is omitted. This parameter is omitted by default.</li>
      * </ul>
      * </li>
      * <li>Download URL:<ul>
      * <li><code>Network</code> supports <code>public</code> and <code>internal</code>. If omitted, no download URL is generated.</li>
-     * <li>If the skill has an accessible artifact, a temporary <code>DownloadUrl</code> and the corresponding <code>DownloadUrlNetwork</code> are returned.</li>
-     * <li>If the artifact does not exist, access is denied, or URL generation fails, the skill query still succeeds, but the download URL-related fields may not be returned.</li>
-     * <li>The original <code>bundleUrl</code> used during creation is not saved and will not be echoed back through this API.</li>
+     * <li>If the skill has an accessible artifact, returns a temporary <code>DownloadUrl</code> and the corresponding <code>DownloadUrlNetwork</code>.</li>
+     * <li>If the artifact does not exist, is inaccessible, or the URL generation fails, the skill query can still succeed, but the download URL-related fields may not be returned.</li>
+     * <li>The original <code>bundleUrl</code> used during creation is not saved and is not returned by this operation.</li>
      * </ul>
      * </li>
      * </ul>
@@ -865,15 +869,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <ul>
      * <li>Query target:<ul>
      * <li>Queries by <code>Name</code>. Querying by <code>SkillId</code> is not supported.</li>
-     * <li>Prioritizes returning skills with the same name that are visible to the caller under the current tenant. If no visible records are found, it queries official skills with the same name.</li>
-     * <li>If <code>SkillVersion</code> is omitted, the current skill is returned. This parameter is omitted by default.</li>
+     * <li>Preferentially returns the skill with the same name that is visible to the caller in the current tenant. If no visible record is found, queries the official skill with the same name.</li>
+     * <li>Returns the current skill if <code>SkillVersion</code> is omitted. This parameter is omitted by default.</li>
      * </ul>
      * </li>
      * <li>Download URL:<ul>
      * <li><code>Network</code> supports <code>public</code> and <code>internal</code>. If omitted, no download URL is generated.</li>
-     * <li>If the skill has an accessible artifact, a temporary <code>DownloadUrl</code> and the corresponding <code>DownloadUrlNetwork</code> are returned.</li>
-     * <li>If the artifact does not exist, access is denied, or URL generation fails, the skill query still succeeds, but the download URL-related fields may not be returned.</li>
-     * <li>The original <code>bundleUrl</code> used during creation is not saved and will not be echoed back through this API.</li>
+     * <li>If the skill has an accessible artifact, returns a temporary <code>DownloadUrl</code> and the corresponding <code>DownloadUrlNetwork</code>.</li>
+     * <li>If the artifact does not exist, is inaccessible, or the URL generation fails, the skill query can still succeed, but the download URL-related fields may not be returned.</li>
+     * <li>The original <code>bundleUrl</code> used during creation is not saved and is not returned by this operation.</li>
      * </ul>
      * </li>
      * </ul>
@@ -967,10 +971,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the global workflow configurations for a tenant and a region. The content is sensitive information. In addition to the permissions required for this operation, the ada:DownloadFile permission is also required.</p>
+     * <p>Queries the global workflow configuration for a tenant and region. The content is sensitive information. In addition to the permissions required for this operation, the ada:DownloadFile permission is also required.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the global workflow configurations.</p>
+     * <p>Queries the global workflow configuration.</p>
      * 
      * @param request GetWorkflowGlobalEnvRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -995,10 +999,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the global workflow configurations for a tenant and a region. The content is sensitive information. In addition to the permissions required for this operation, the ada:DownloadFile permission is also required.</p>
+     * <p>Queries the global workflow configuration for a tenant and region. The content is sensitive information. In addition to the permissions required for this operation, the ada:DownloadFile permission is also required.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the global workflow configurations.</p>
+     * <p>Queries the global workflow configuration.</p>
      * 
      * @param request GetWorkflowGlobalEnvRequest
      * @return GetWorkflowGlobalEnvResponse
@@ -1801,7 +1805,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * </li>
      * <li>Content sources:<ul>
-     * <li>When replacing the body or bundle, you must choose one and only one of <code>skillMd</code>, <code>transitId</code>, or <code>bundleUrl</code>.</li>
+     * <li>When replacing the body or bundle, you must choose exactly one of <code>skillMd</code>, <code>transitId</code>, or <code>bundleUrl</code>.</li>
      * <li>For the field formats of the three sources, the Transit upload confirmation process, and the <code>bundleUrl</code> restrictions, refer to CreateSkill. Pass the selected source in <code>UpdateSkill.Metadata</code>.</li>
      * </ul>
      * </li>
@@ -1824,6 +1828,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> body = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.description)) {
             body.put("Description", request.description);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.displayName)) {
+            body.put("DisplayName", request.displayName);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.expectedVersion)) {
@@ -1871,7 +1879,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * </li>
      * <li>Content sources:<ul>
-     * <li>When replacing the body or bundle, you must choose one and only one of <code>skillMd</code>, <code>transitId</code>, or <code>bundleUrl</code>.</li>
+     * <li>When replacing the body or bundle, you must choose exactly one of <code>skillMd</code>, <code>transitId</code>, or <code>bundleUrl</code>.</li>
      * <li>For the field formats of the three sources, the Transit upload confirmation process, and the <code>bundleUrl</code> restrictions, refer to CreateSkill. Pass the selected source in <code>UpdateSkill.Metadata</code>.</li>
      * </ul>
      * </li>

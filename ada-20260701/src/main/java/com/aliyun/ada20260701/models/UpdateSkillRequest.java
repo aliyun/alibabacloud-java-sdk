@@ -8,10 +8,19 @@ public class UpdateSkillRequest extends TeaModel {
      * <p>The updated description of the skill.</p>
      * 
      * <strong>example:</strong>
-     * <p>A skill used to perform code review, security checks, and risk alerts</p>
+     * <p>A skill for performing code reviews, security checks, and risk alerts</p>
      */
     @NameInMap("Description")
     public String description;
+
+    /**
+     * <p>The display name.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Code review</p>
+     */
+    @NameInMap("DisplayName")
+    public String displayName;
 
     /**
      * <p>The expected version number.</p>
@@ -23,7 +32,7 @@ public class UpdateSkillRequest extends TeaModel {
     public Long expectedVersion;
 
     /**
-     * <p>The updated metadata of the skill. The JSON object is replaced as a whole. The content supports one of the following: Transit ID, bundleUrl, or skillMd.</p>
+     * <p>The updated metadata of the skill. The JSON object is replaced as a whole. The content supports exactly one of Transit ID, bundleUrl, or skillMd.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;transitId&quot;:&quot;transit_example456&quot;}</p>
@@ -32,7 +41,7 @@ public class UpdateSkillRequest extends TeaModel {
     public Object metadata;
 
     /**
-     * <p>The name of the skill to be updated. This parameter is used only to locate the skill and cannot be used to modify the name.</p>
+     * <p>The name of the skill to update. This parameter is used only to locate the skill and cannot be used to modify the name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -61,6 +70,14 @@ public class UpdateSkillRequest extends TeaModel {
     }
     public String getDescription() {
         return this.description;
+    }
+
+    public UpdateSkillRequest setDisplayName(String displayName) {
+        this.displayName = displayName;
+        return this;
+    }
+    public String getDisplayName() {
+        return this.displayName;
     }
 
     public UpdateSkillRequest setExpectedVersion(Long expectedVersion) {

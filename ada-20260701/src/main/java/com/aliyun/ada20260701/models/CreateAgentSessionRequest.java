@@ -23,7 +23,7 @@ public class CreateAgentSessionRequest extends TeaModel {
     public String jsonrpc;
 
     /**
-     * <p>The business parameter object. For nested fields, see the supplementary description of request parameters.</p>
+     * <p>The business parameter object. For nested fields, refer to the supplementary description of request parameters.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

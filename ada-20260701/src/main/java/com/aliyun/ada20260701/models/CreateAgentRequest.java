@@ -60,7 +60,7 @@ public class CreateAgentRequest extends TeaModel {
     public String systemPrompt;
 
     /**
-     * <p>The list of references to MCP server and connector names. The same array supports both types of entries. Specify only one type of reference for each entry. For MCP, omitting items indicates all public tools, and historically specified items retain their original values.</p>
+     * <p>The list of MCP server and connector name references. The same array supports both types of entries. Specify only one type of reference for each entry. For MCP, omitting items indicates all public tools, and historically specified items retain their original values.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;mcpServerName&quot;:&quot;code-repository-mcp&quot;},{&quot;connectorName&quot;:&quot;code-review-data&quot;}]</p>
@@ -69,7 +69,7 @@ public class CreateAgentRequest extends TeaModel {
     public Object tools;
 
     /**
-     * <p>The visibility scope of the agent. Valid values: user and tenant. Default value: user.</p>
+     * <p>The visibility scope of the agent. Valid values: <code>user</code> and <code>tenant</code>. Default value: <code>user</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>user</p>
