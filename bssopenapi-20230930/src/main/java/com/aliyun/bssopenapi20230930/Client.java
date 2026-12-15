@@ -2360,13 +2360,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ol>
-     * <li>The final bill detail data for the current month is generated at 12:00 on the 3rd day of the following month. Query results before this time are for reference only and must not be used as the basis for reconciliation. Minor scenarios that may occur during the month include but are not limited to delayed billing, refunds, adjustments, and overdue payment write-offs.</li>
-     * <li>Bill detail data is updated with a 24-hour delay compared to actual expense consumption. Information related to instance IDs, such as resource names, is updated with a 48-hour delay.</li>
-     * <li>Bill data does not support providing the specific expenses for each attached resource, such as domain names, buckets, and EIPs, of cloud products with attached resources, such as CDN, OSS, and Internet Shared Bandwidth. To view statistics that include attached resource data, go to the split bill details.</li>
+     * <li>The final billing details for the current month are generated at 12:00 on the 3rd day of the following month. Query results before this time are for reference only and must not be used as the basis for reconciliation. Minor scenarios may occur during the month, including but not limited to delayed billing, refunds, adjustments, and overdue payment write-offs.</li>
+     * <li>Billing details are updated with a 24-hour delay compared to actual expense consumption. Information related to instance IDs, such as resource names, is updated with a 48-hour delay.</li>
+     * <li>Billing data does not support providing the specific expenses for each attached resource, such as domain names, buckets, and EIPs, of cloud products that support split billing, such as CDN, OSS, and Internet Shared Bandwidth. To view statistics that include attached resource data, go to the split bill details.</li>
      * <li>Data for the last 18 months is supported.</li>
-     * <li>Amounts, usage, and duration are returned as strings. Use decimal numeric types to process amounts to avoid precision loss caused by binary floating-point numbers.</li>
-     * <li>Whether a field has a value depends on the summary dimension, product billable methods, and bill data. A null value or an unreturned field does not indicate that the value is zero.</li>
-     * <li>This operation uses the field glossary of the new version of bills. For related concepts, refer to <a href="https://www.alibabacloud.com/help/en/user-center/v2-version-bill-field-description">Differences and field descriptions of the new version of bills</a>. The English path in the help documentation refers to OSS subscribe fields. The parameter names, field names, and return structure of this operation are subject to this topic.</li>
+     * <li>Amounts, usage, and durations are returned as character strings. Use decimal numeric types to process amounts to avoid precision loss caused by binary floating-point numbers.</li>
+     * <li>Whether a field has a value depends on the aggregation dimension, product billing methods, and billing data. A null value or an unreturned field does not indicate that the value is zero.</li>
+     * <li>This operation uses the field glossary of the new billing version. For related concepts, refer to <a href="https://www.alibabacloud.com/help/en/user-center/v2-version-bill-field-description">Differences and field descriptions of the new billing version</a>. The English paths in the help documentation are OSS subscribe fields. The parameter names, field names, and return structures of this operation are subject to this topic.</li>
      * </ol>
      * 
      * <b>summary</b> : 
@@ -2441,13 +2441,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ol>
-     * <li>The final bill detail data for the current month is generated at 12:00 on the 3rd day of the following month. Query results before this time are for reference only and must not be used as the basis for reconciliation. Minor scenarios that may occur during the month include but are not limited to delayed billing, refunds, adjustments, and overdue payment write-offs.</li>
-     * <li>Bill detail data is updated with a 24-hour delay compared to actual expense consumption. Information related to instance IDs, such as resource names, is updated with a 48-hour delay.</li>
-     * <li>Bill data does not support providing the specific expenses for each attached resource, such as domain names, buckets, and EIPs, of cloud products with attached resources, such as CDN, OSS, and Internet Shared Bandwidth. To view statistics that include attached resource data, go to the split bill details.</li>
+     * <li>The final billing details for the current month are generated at 12:00 on the 3rd day of the following month. Query results before this time are for reference only and must not be used as the basis for reconciliation. Minor scenarios may occur during the month, including but not limited to delayed billing, refunds, adjustments, and overdue payment write-offs.</li>
+     * <li>Billing details are updated with a 24-hour delay compared to actual expense consumption. Information related to instance IDs, such as resource names, is updated with a 48-hour delay.</li>
+     * <li>Billing data does not support providing the specific expenses for each attached resource, such as domain names, buckets, and EIPs, of cloud products that support split billing, such as CDN, OSS, and Internet Shared Bandwidth. To view statistics that include attached resource data, go to the split bill details.</li>
      * <li>Data for the last 18 months is supported.</li>
-     * <li>Amounts, usage, and duration are returned as strings. Use decimal numeric types to process amounts to avoid precision loss caused by binary floating-point numbers.</li>
-     * <li>Whether a field has a value depends on the summary dimension, product billable methods, and bill data. A null value or an unreturned field does not indicate that the value is zero.</li>
-     * <li>This operation uses the field glossary of the new version of bills. For related concepts, refer to <a href="https://www.alibabacloud.com/help/en/user-center/v2-version-bill-field-description">Differences and field descriptions of the new version of bills</a>. The English path in the help documentation refers to OSS subscribe fields. The parameter names, field names, and return structure of this operation are subject to this topic.</li>
+     * <li>Amounts, usage, and durations are returned as character strings. Use decimal numeric types to process amounts to avoid precision loss caused by binary floating-point numbers.</li>
+     * <li>Whether a field has a value depends on the aggregation dimension, product billing methods, and billing data. A null value or an unreturned field does not indicate that the value is zero.</li>
+     * <li>This operation uses the field glossary of the new billing version. For related concepts, refer to <a href="https://www.alibabacloud.com/help/en/user-center/v2-version-bill-field-description">Differences and field descriptions of the new billing version</a>. The English paths in the help documentation are OSS subscribe fields. The parameter names, field names, and return structures of this operation are subject to this topic.</li>
      * </ol>
      * 
      * <b>summary</b> : 
@@ -2464,17 +2464,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ol>
-     * <li>The final billing detail data for the current month is generated at 12:00 on the 3rd day of the next month. Query results before this time are for reference only and cannot be used as the basis for reconciliation. Minor scenarios may occur during the month, including but not limited to delayed billing, refunds, adjustments, and overdue payment write-offs.</li>
-     * <li>Billing detail data is updated with a 24-hour delay compared to actual expense consumption. Information related to instance IDs, such as resource names, is updated with a 48-hour delay.</li>
-     * <li>Billing data does not provide specific expenses for each attached resource, such as domain names, buckets, and EIPs, of split cloud products, such as CDN, OSS, and Internet Shared Bandwidth. To view data that includes attached resources, go to the split billing details.</li>
+     * <li>The final bill detail data for the current month is generated at 12:00 on the 3rd day of the next month. Query results before this time are for reference only and cannot be used as the basis for reconciliation. During the month, a few scenarios may occur, including but not limited to delayed billing, refunds, adjustments, and overdue payment write-offs.</li>
+     * <li>Bill detail data is updated with a 24-hour delay compared to actual expense consumption. Information related to instance IDs (resource names) is updated with a 48-hour delay.</li>
+     * <li>Bill data does not support providing specific expenses for each attached resource (such as domain name, bucket, and EIP) of cloud products that support split billing (such as CDN, OSS, and Internet Shared Bandwidth). To view statistics that include attached resource data, go to the split bill details.</li>
      * <li>Data for the last 18 months is supported.</li>
      * <li>Amounts, usage, and durations are returned as character strings. Use decimal numeric types to process amounts to avoid precision loss caused by binary floating-point numbers.</li>
-     * <li>Whether a field has a value depends on the summary dimension, product billable methods, and billing data. Null values or unreturned fields do not indicate that the value is zero.</li>
-     * <li>This operation uses the field glossary of the new billing version. For related concepts, see <a href="https://www.alibabacloud.com/help/en/user-center/v2-version-bill-field-description">Differences and field descriptions of the new billing version</a>. The English path in the help documentation refers to OSS subscribe fields. For the parameter names, field names, and return structure of this operation, refer to this topic.</li>
+     * <li>Whether a field has a value depends on the aggregation dimension, product Billable methods, and bill data. A null value or an unreturned field does not indicate that the value is zero.</li>
+     * <li>This operation uses the field Glossary of the new version of bills. For related concepts, refer to <a href="https://www.alibabacloud.com/help/en/user-center/v2-version-bill-field-description">Differences and field descriptions of the new version of bills</a>. The English path in the help documentation refers to OSS subscribe fields. For the parameter names, field names, and return structure of this operation, refer to this topic.</li>
      * </ol>
      * 
      * <b>summary</b> : 
-     * <p>Queries the consumption summary for a specified billing month or date by dimensions such as billing item, resource, product, and account. This operation is scheduled for deprecation. Use the ListConsumeDetailSummary operation instead.</p>
+     * <p>Queries the consumption summary for a specified billing month or date. You can view expenses by dimensions such as billing item, resource, product, and account. We recommend that you use the ListConsumeDetailSummary operation because this operation is scheduled to be deprecated.</p>
      * 
      * @param tmpReq ListConsumeSummaryRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2541,17 +2541,17 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ol>
-     * <li>The final billing detail data for the current month is generated at 12:00 on the 3rd day of the next month. Query results before this time are for reference only and cannot be used as the basis for reconciliation. Minor scenarios may occur during the month, including but not limited to delayed billing, refunds, adjustments, and overdue payment write-offs.</li>
-     * <li>Billing detail data is updated with a 24-hour delay compared to actual expense consumption. Information related to instance IDs, such as resource names, is updated with a 48-hour delay.</li>
-     * <li>Billing data does not provide specific expenses for each attached resource, such as domain names, buckets, and EIPs, of split cloud products, such as CDN, OSS, and Internet Shared Bandwidth. To view data that includes attached resources, go to the split billing details.</li>
+     * <li>The final bill detail data for the current month is generated at 12:00 on the 3rd day of the next month. Query results before this time are for reference only and cannot be used as the basis for reconciliation. During the month, a few scenarios may occur, including but not limited to delayed billing, refunds, adjustments, and overdue payment write-offs.</li>
+     * <li>Bill detail data is updated with a 24-hour delay compared to actual expense consumption. Information related to instance IDs (resource names) is updated with a 48-hour delay.</li>
+     * <li>Bill data does not support providing specific expenses for each attached resource (such as domain name, bucket, and EIP) of cloud products that support split billing (such as CDN, OSS, and Internet Shared Bandwidth). To view statistics that include attached resource data, go to the split bill details.</li>
      * <li>Data for the last 18 months is supported.</li>
      * <li>Amounts, usage, and durations are returned as character strings. Use decimal numeric types to process amounts to avoid precision loss caused by binary floating-point numbers.</li>
-     * <li>Whether a field has a value depends on the summary dimension, product billable methods, and billing data. Null values or unreturned fields do not indicate that the value is zero.</li>
-     * <li>This operation uses the field glossary of the new billing version. For related concepts, see <a href="https://www.alibabacloud.com/help/en/user-center/v2-version-bill-field-description">Differences and field descriptions of the new billing version</a>. The English path in the help documentation refers to OSS subscribe fields. For the parameter names, field names, and return structure of this operation, refer to this topic.</li>
+     * <li>Whether a field has a value depends on the aggregation dimension, product Billable methods, and bill data. A null value or an unreturned field does not indicate that the value is zero.</li>
+     * <li>This operation uses the field Glossary of the new version of bills. For related concepts, refer to <a href="https://www.alibabacloud.com/help/en/user-center/v2-version-bill-field-description">Differences and field descriptions of the new version of bills</a>. The English path in the help documentation refers to OSS subscribe fields. For the parameter names, field names, and return structure of this operation, refer to this topic.</li>
      * </ol>
      * 
      * <b>summary</b> : 
-     * <p>Queries the consumption summary for a specified billing month or date by dimensions such as billing item, resource, product, and account. This operation is scheduled for deprecation. Use the ListConsumeDetailSummary operation instead.</p>
+     * <p>Queries the consumption summary for a specified billing month or date. You can view expenses by dimensions such as billing item, resource, product, and account. We recommend that you use the ListConsumeDetailSummary operation because this operation is scheduled to be deprecated.</p>
      * 
      * @param request ListConsumeSummaryRequest
      * @return ListConsumeSummaryResponse
@@ -2925,15 +2925,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ol>
-     * <li>This operation aggregates split bill records by day or by month. You can actively use it to view the cost attribution of split resources. For products that support automatic splitting, you can view costs by attached resource, such as OSS buckets, CDN domain names, and EIPs of Internet Shared Bandwidth. For the supported scope, refer to <a href="https://www.alibabacloud.com/help/en/user-center/splitting-bill">Split bill details</a>.</li>
-     * <li>The final split bill data for the current month is generated at 12:00 on the 4th day of the following month. Query results before this time are for reference only and must not be used as the final basis for reconciliation. The generation of attached resource costs is delayed. If the data is incomplete, query again after the data is updated.</li>
+     * <li>This operation aggregates split bill records by day or by month, and can be used to view the cost attribution of split resources. For products that support automatic splitting, you can view costs by attached resource, such as OSS buckets, CDN domain names, and EIPs of Internet Shared Bandwidth. For the supported scope, refer to <a href="https://www.alibabacloud.com/help/en/user-center/splitting-bill">Split bill details</a>.</li>
+     * <li>The final split bill data for the current month is generated at 12:00 on the 4th day of the following month. Query results before this time are for reference only and shall not be used as the final basis for reconciliation. The generation of attached resource costs is delayed. If the data is incomplete, query again after the data is updated.</li>
      * <li>Amounts, usage, and durations are returned as character strings. Use decimal numeric types to process amounts to avoid precision loss caused by binary floating-point numbers.</li>
-     * <li>Whether a field has a value depends on the billing method of the product, splitting rules, and bill data. A null value or an unreturned field does not mean the value is zero. Information such as public IP addresses, private IP addresses, and resource names also depends on the resource information query capability of the product.</li>
-     * <li>This operation uses the field glossary of the new version of bills. For related concepts, refer to <a href="https://www.alibabacloud.com/help/en/user-center/v2-version-bill-field-description">Differences and field descriptions of the new version of bills</a>. The parameter names and response structure of this operation are subject to this topic.</li>
+     * <li>Whether a field has a value depends on the product billing method, splitting rules, and bill data. A null value or an unreturned field does not mean the value is zero. Information such as public IP, private IP, and resource names also depends on the resource information query capability of the product.</li>
+     * <li>This operation uses the field terminology of the new version of bills. For related concepts, see <a href="https://www.alibabacloud.com/help/en/user-center/v2-version-bill-field-description">Differences and field descriptions of the new version of bills</a>. The parameter names and response structure of this operation are subject to this topic.</li>
      * </ol>
      * 
      * <b>summary</b> : 
-     * <p>Queries the split bill summary for a specified billing month or billing date, allowing you to view the costs of resources and split items and filter the results by product, account, financial unit, resource group, and tag.</p>
+     * <p>Queries the split bill summary for a specified billing month or billing date, allowing you to view the costs of resources and split items and filter by product, account, financial unit, resource group, and tag.</p>
      * 
      * @param tmpReq ListSplitDetailSummaryRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3016,15 +3016,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ol>
-     * <li>This operation aggregates split bill records by day or by month. You can actively use it to view the cost attribution of split resources. For products that support automatic splitting, you can view costs by attached resource, such as OSS buckets, CDN domain names, and EIPs of Internet Shared Bandwidth. For the supported scope, refer to <a href="https://www.alibabacloud.com/help/en/user-center/splitting-bill">Split bill details</a>.</li>
-     * <li>The final split bill data for the current month is generated at 12:00 on the 4th day of the following month. Query results before this time are for reference only and must not be used as the final basis for reconciliation. The generation of attached resource costs is delayed. If the data is incomplete, query again after the data is updated.</li>
+     * <li>This operation aggregates split bill records by day or by month, and can be used to view the cost attribution of split resources. For products that support automatic splitting, you can view costs by attached resource, such as OSS buckets, CDN domain names, and EIPs of Internet Shared Bandwidth. For the supported scope, refer to <a href="https://www.alibabacloud.com/help/en/user-center/splitting-bill">Split bill details</a>.</li>
+     * <li>The final split bill data for the current month is generated at 12:00 on the 4th day of the following month. Query results before this time are for reference only and shall not be used as the final basis for reconciliation. The generation of attached resource costs is delayed. If the data is incomplete, query again after the data is updated.</li>
      * <li>Amounts, usage, and durations are returned as character strings. Use decimal numeric types to process amounts to avoid precision loss caused by binary floating-point numbers.</li>
-     * <li>Whether a field has a value depends on the billing method of the product, splitting rules, and bill data. A null value or an unreturned field does not mean the value is zero. Information such as public IP addresses, private IP addresses, and resource names also depends on the resource information query capability of the product.</li>
-     * <li>This operation uses the field glossary of the new version of bills. For related concepts, refer to <a href="https://www.alibabacloud.com/help/en/user-center/v2-version-bill-field-description">Differences and field descriptions of the new version of bills</a>. The parameter names and response structure of this operation are subject to this topic.</li>
+     * <li>Whether a field has a value depends on the product billing method, splitting rules, and bill data. A null value or an unreturned field does not mean the value is zero. Information such as public IP, private IP, and resource names also depends on the resource information query capability of the product.</li>
+     * <li>This operation uses the field terminology of the new version of bills. For related concepts, see <a href="https://www.alibabacloud.com/help/en/user-center/v2-version-bill-field-description">Differences and field descriptions of the new version of bills</a>. The parameter names and response structure of this operation are subject to this topic.</li>
      * </ol>
      * 
      * <b>summary</b> : 
-     * <p>Queries the split bill summary for a specified billing month or billing date, allowing you to view the costs of resources and split items and filter the results by product, account, financial unit, resource group, and tag.</p>
+     * <p>Queries the split bill summary for a specified billing month or billing date, allowing you to view the costs of resources and split items and filter by product, account, financial unit, resource group, and tag.</p>
      * 
      * @param request ListSplitDetailSummaryRequest
      * @return ListSplitDetailSummaryResponse
@@ -3037,15 +3037,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ol>
-     * <li>This operation aggregates split bill records by day or month and is active in showing the cost attribution of split resources. For products that support automatic splitting, you can view costs by attached resource, such as OSS buckets, CDN domain names, and EIPs of Internet Shared Bandwidth. The supported scope is subject to the instructions in <a href="https://www.alibabacloud.com/help/en/user-center/splitting-bill">Split bill details</a>.</li>
-     * <li>The final split bill data for the current month is generated at 12:00 on the 4th day of the following month. Query results before this time are for reference only and cannot be used as the final basis for reconciliation. The generation of attached resource costs is delayed. If the data is incomplete, query again after the data is updated.</li>
-     * <li>Amounts, usage, and durations are returned as character strings. Use decimal numeric types to process amounts to avoid precision loss caused by binary floating-point numbers.</li>
-     * <li>Whether a field has a value depends on the billing methods, splitting rules, and bill data of the product. Null values or unreturned fields do not indicate that the value is zero. Information such as public IP addresses, private IP addresses, and resource names also depends on the resource information query capability of the product.</li>
-     * <li>This operation uses the field glossary of the new version of bills. For related concepts, see <a href="https://www.alibabacloud.com/help/en/user-center/v2-version-bill-field-description">Differences and field descriptions of the new version of bills</a>. The parameter names and response structure of this operation are subject to this topic.</li>
+     * <li>This operation aggregates split bill records by day or by month, and can be actively used to view the cost attribution of split resources. For products that support automatic splitting, you can view costs by attached resource, such as OSS buckets, CDN domain names, and EIPs of Internet Shared Bandwidth. The supported scope is subject to the <a href="https://www.alibabacloud.com/help/en/user-center/splitting-bill">Split bill details</a> documentation.</li>
+     * <li>The final split bill data for the current month is generated at 12:00 on the 4th day of the following month. Query results before this time are for reference only and shall not be used as the final basis for reconciliation. The generation of attached resource costs is delayed. If the data is incomplete, query again after the data is updated.</li>
+     * <li>Amounts, usage, and durations are returned as strings. Use decimal numeric types to process amounts to avoid precision loss caused by binary floating-point numbers.</li>
+     * <li>Whether a field has a value depends on the billing methods of the product, splitting rules, and bill data. Null values or unreturned fields do not indicate that the value is zero. Information such as public IP addresses, private IP addresses, and resource names also depends on the resource information query capability of the product.</li>
+     * <li>This operation uses the field Glossary of the new version of bills. For related concepts, refer to <a href="https://www.alibabacloud.com/help/en/user-center/v2-version-bill-field-description">Differences and field descriptions of the new version of bills</a>. The parameter names and response structure of this operation are subject to this topic.</li>
      * </ol>
      * 
      * <b>summary</b> : 
-     * <p>Queries the split bill summary for a specified billing month or billing date. This operation is scheduled for deprecation. Use the ListSplitDetailSummary operation instead. This operation supports viewing the costs of resources and split items, and filtering by product, account, financial unit, resource group, and tag.</p>
+     * <p>Queries the split bill summary for a specified billing month or billing date. This operation allows you to view the costs of resources and split items, and filter the results by product, account, financial unit, resource group, and tag. We recommend that you use the ListSplitDetailSummary operation because the current operation is scheduled to be deprecated.</p>
      * 
      * @param tmpReq ListSplitSummaryRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3124,15 +3124,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <ol>
-     * <li>This operation aggregates split bill records by day or month and is active in showing the cost attribution of split resources. For products that support automatic splitting, you can view costs by attached resource, such as OSS buckets, CDN domain names, and EIPs of Internet Shared Bandwidth. The supported scope is subject to the instructions in <a href="https://www.alibabacloud.com/help/en/user-center/splitting-bill">Split bill details</a>.</li>
-     * <li>The final split bill data for the current month is generated at 12:00 on the 4th day of the following month. Query results before this time are for reference only and cannot be used as the final basis for reconciliation. The generation of attached resource costs is delayed. If the data is incomplete, query again after the data is updated.</li>
-     * <li>Amounts, usage, and durations are returned as character strings. Use decimal numeric types to process amounts to avoid precision loss caused by binary floating-point numbers.</li>
-     * <li>Whether a field has a value depends on the billing methods, splitting rules, and bill data of the product. Null values or unreturned fields do not indicate that the value is zero. Information such as public IP addresses, private IP addresses, and resource names also depends on the resource information query capability of the product.</li>
-     * <li>This operation uses the field glossary of the new version of bills. For related concepts, see <a href="https://www.alibabacloud.com/help/en/user-center/v2-version-bill-field-description">Differences and field descriptions of the new version of bills</a>. The parameter names and response structure of this operation are subject to this topic.</li>
+     * <li>This operation aggregates split bill records by day or by month, and can be actively used to view the cost attribution of split resources. For products that support automatic splitting, you can view costs by attached resource, such as OSS buckets, CDN domain names, and EIPs of Internet Shared Bandwidth. The supported scope is subject to the <a href="https://www.alibabacloud.com/help/en/user-center/splitting-bill">Split bill details</a> documentation.</li>
+     * <li>The final split bill data for the current month is generated at 12:00 on the 4th day of the following month. Query results before this time are for reference only and shall not be used as the final basis for reconciliation. The generation of attached resource costs is delayed. If the data is incomplete, query again after the data is updated.</li>
+     * <li>Amounts, usage, and durations are returned as strings. Use decimal numeric types to process amounts to avoid precision loss caused by binary floating-point numbers.</li>
+     * <li>Whether a field has a value depends on the billing methods of the product, splitting rules, and bill data. Null values or unreturned fields do not indicate that the value is zero. Information such as public IP addresses, private IP addresses, and resource names also depends on the resource information query capability of the product.</li>
+     * <li>This operation uses the field Glossary of the new version of bills. For related concepts, refer to <a href="https://www.alibabacloud.com/help/en/user-center/v2-version-bill-field-description">Differences and field descriptions of the new version of bills</a>. The parameter names and response structure of this operation are subject to this topic.</li>
      * </ol>
      * 
      * <b>summary</b> : 
-     * <p>Queries the split bill summary for a specified billing month or billing date. This operation is scheduled for deprecation. Use the ListSplitDetailSummary operation instead. This operation supports viewing the costs of resources and split items, and filtering by product, account, financial unit, resource group, and tag.</p>
+     * <p>Queries the split bill summary for a specified billing month or billing date. This operation allows you to view the costs of resources and split items, and filter the results by product, account, financial unit, resource group, and tag. We recommend that you use the ListSplitDetailSummary operation because the current operation is scheduled to be deprecated.</p>
      * 
      * @param request ListSplitSummaryRequest
      * @return ListSplitSummaryResponse

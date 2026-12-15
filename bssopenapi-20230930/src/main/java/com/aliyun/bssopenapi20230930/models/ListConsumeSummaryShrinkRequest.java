@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListConsumeSummaryShrinkRequest extends TeaModel {
     /**
-     * <p>The common filter conditions. Valid conditions for different fields take effect simultaneously. For supported fields and operations, see &quot;Common filtering&quot; in the supplementary description of request parameters.</p>
+     * <p>The common filter conditions. Valid conditions for different fields take effect simultaneously. For supported fields and operations, see Common filtering in the supplementary description of request parameters.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;FilterField&quot;:&quot;ProductCode&quot;,&quot;Operation&quot;:&quot;IN&quot;,&quot;Values&quot;:[&quot;ecs&quot;]}]</p>
@@ -14,11 +14,11 @@ public class ListConsumeSummaryShrinkRequest extends TeaModel {
     public String commonFiltersShrink;
 
     /**
-     * <p>The summary dimension. Valid values:</p>
-     * <p><code>BILLING_ITEM</code>: Summarizes by billing item. This is the default value.</p>
-     * <p><code>RESOURCE</code>: Summarizes by resource.</p>
-     * <p><code>PRODUCT</code>: Summarizes by product.</p>
-     * <p><code>ACCOUNT</code>: Summarizes by account.</p>
+     * <p>The aggregation dimension. Valid values:</p>
+     * <p><code>BILLING_ITEM</code>: aggregates data by billing item. This is the default value.</p>
+     * <p><code>RESOURCE</code>: aggregates data by resource.</p>
+     * <p><code>PRODUCT</code>: aggregates data by product.</p>
+     * <p><code>ACCOUNT</code>: aggregates data by account.</p>
      * 
      * <strong>example:</strong>
      * <p>BILLING_ITEM</p>
@@ -27,7 +27,7 @@ public class ListConsumeSummaryShrinkRequest extends TeaModel {
     public String dimensionType;
 
     /**
-     * <p>The query scope for enterprises and accounts. If not specified, the default billing scope of the current calling account is used. You can specify only one enterprise object in a single request. The actual scope is limited by permissions.</p>
+     * <p>The query scope for enterprises and accounts. If you do not specify this parameter, the default bill scope of the current calling account is used. You can specify only one enterprise object per request, and the actual scope is limited by permissions.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;EcId&quot;:&quot;123456&quot;,&quot;AccountIds&quot;:[1234567890123456]}]</p>
@@ -36,7 +36,7 @@ public class ListConsumeSummaryShrinkRequest extends TeaModel {
     public String ecIdAccountIdsShrink;
 
     /**
-     * <p>The maximum number of records expected to be returned in a single query. Explicitly pass a positive integer. Keep this value unchanged during pagination. The actual number of returned records may be less than this value.</p>
+     * <p>The maximum number of records expected to be returned for a single query. We recommend that you explicitly pass a positive integer. Keep this value unchanged during pagination. The actual number of returned records may be less than this value.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -45,7 +45,7 @@ public class ListConsumeSummaryShrinkRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token for the next page query. Omit this parameter for the first query. For subsequent queries, pass the value returned in the previous response.</p>
+     * <p>The token for the next page query. Do not specify this parameter for the first query. For subsequent queries, pass the value returned in the previous response.</p>
      * 
      * <strong>example:</strong>
      * <p>example-next-token</p>

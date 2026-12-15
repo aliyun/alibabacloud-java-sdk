@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListConsumeDetailSummaryShrinkRequest extends TeaModel {
     /**
-     * <p>The list of bill filter conditions. Each item specifies a field, a matching method, and candidate values. Multiple fields can be combined for filtering.</p>
+     * <p>The list of billing filter conditions. Each item specifies a field, a matching method, and candidate values. Multiple fields can be combined for filtering.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;FilterField&quot;:&quot;ProductCode&quot;,&quot;Operation&quot;:&quot;IN&quot;,&quot;Values&quot;:[&quot;ecs&quot;]}]</p>
@@ -14,7 +14,7 @@ public class ListConsumeDetailSummaryShrinkRequest extends TeaModel {
     public String commonFiltersShrink;
 
     /**
-     * <p>The summary dimension. BILLING_ITEM summarizes by billing item, which is the default value. RESOURCE summarizes by resource. PRODUCT summarizes by product. ACCOUNT summarizes by account.</p>
+     * <p>The aggregation dimension. BILLING_ITEM aggregates by billing item, which is the default value. RESOURCE aggregates by resource. PRODUCT aggregates by product. ACCOUNT aggregates by account.</p>
      * 
      * <strong>example:</strong>
      * <p>BILLING_ITEM</p>
@@ -32,7 +32,7 @@ public class ListConsumeDetailSummaryShrinkRequest extends TeaModel {
     public String ecIdAccountIdsShrink;
 
     /**
-     * <p>The maximum number of summary records returned per page. Pass in a positive integer.</p>
+     * <p>The maximum number of summary records to return per page. Specify a positive integer.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -41,7 +41,7 @@ public class ListConsumeDetailSummaryShrinkRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The level-1 marketplace ID. If omitted, the marketplace to which the current user belongs is used.</p>
+     * <p>The ID of the primary sales site. If omitted, the sales site to which the current user belongs is used.</p>
      * 
      * <strong>example:</strong>
      * <p>26842</p>
@@ -50,7 +50,7 @@ public class ListConsumeDetailSummaryShrinkRequest extends TeaModel {
     public String nbid;
 
     /**
-     * <p>The pagination token. Omit this parameter for the first query. For subsequent queries, pass in the NextToken returned in the previous response.</p>
+     * <p>The pagination token. Omit this parameter for the first query. For subsequent queries, pass the NextToken returned in the previous response.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJwYWdlIjoyfQ==</p>
@@ -59,7 +59,7 @@ public class ListConsumeDetailSummaryShrinkRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The billing period and time granularity for the query. Query a date range within the same billing month by day, or query a single billing month by month.</p>
+     * <p>The billing period and time granularity for the query. Specify a date range within the same billing month for daily queries, or a single billing month for monthly queries.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListConsumeDetailSummaryRequest extends TeaModel {
     /**
-     * <p>The list of bill filter conditions. Each item specifies a field, a matching method, and candidate values. Multiple fields can be combined for filtering.</p>
+     * <p>The list of billing filter conditions. Each item specifies a field, a matching method, and candidate values. Multiple fields can be combined for filtering.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;FilterField&quot;:&quot;ProductCode&quot;,&quot;Operation&quot;:&quot;IN&quot;,&quot;Values&quot;:[&quot;ecs&quot;]}]</p>
@@ -14,7 +14,7 @@ public class ListConsumeDetailSummaryRequest extends TeaModel {
     public java.util.List<ListConsumeDetailSummaryRequestCommonFilters> commonFilters;
 
     /**
-     * <p>The summary dimension. BILLING_ITEM summarizes by billing item, which is the default value. RESOURCE summarizes by resource. PRODUCT summarizes by product. ACCOUNT summarizes by account.</p>
+     * <p>The aggregation dimension. BILLING_ITEM aggregates by billing item, which is the default value. RESOURCE aggregates by resource. PRODUCT aggregates by product. ACCOUNT aggregates by account.</p>
      * 
      * <strong>example:</strong>
      * <p>BILLING_ITEM</p>
@@ -32,7 +32,7 @@ public class ListConsumeDetailSummaryRequest extends TeaModel {
     public java.util.List<ListConsumeDetailSummaryRequestEcIdAccountIds> ecIdAccountIds;
 
     /**
-     * <p>The maximum number of summary records returned per page. Pass in a positive integer.</p>
+     * <p>The maximum number of summary records to return per page. Specify a positive integer.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -41,7 +41,7 @@ public class ListConsumeDetailSummaryRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The level-1 marketplace ID. If omitted, the marketplace to which the current user belongs is used.</p>
+     * <p>The ID of the primary sales site. If omitted, the sales site to which the current user belongs is used.</p>
      * 
      * <strong>example:</strong>
      * <p>26842</p>
@@ -50,7 +50,7 @@ public class ListConsumeDetailSummaryRequest extends TeaModel {
     public String nbid;
 
     /**
-     * <p>The pagination token. Omit this parameter for the first query. For subsequent queries, pass in the NextToken returned in the previous response.</p>
+     * <p>The pagination token. Omit this parameter for the first query. For subsequent queries, pass the NextToken returned in the previous response.</p>
      * 
      * <strong>example:</strong>
      * <p>eyJwYWdlIjoyfQ==</p>
@@ -59,7 +59,7 @@ public class ListConsumeDetailSummaryRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The billing period and time granularity for the query. Query a date range within the same billing month by day, or query a single billing month by month.</p>
+     * <p>The billing period and time granularity for the query. Specify a date range within the same billing month for daily queries, or a single billing month for monthly queries.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -131,7 +131,7 @@ public class ListConsumeDetailSummaryRequest extends TeaModel {
 
     public static class ListConsumeDetailSummaryRequestCommonFilters extends TeaModel {
         /**
-         * <p>The name of the filter field. For example, use ProductCode to filter cloud products and CommodityCode to filter commodities. For optional fields and operations, refer to the supplementary description of request parameters.</p>
+         * <p>The name of the filter field. For example, use ProductCode to filter cloud products and CommodityCode to filter commodities. For available fields and operations, refer to the supplementary description of request parameters.</p>
          * 
          * <strong>example:</strong>
          * <p>ProductCode</p>
@@ -140,7 +140,7 @@ public class ListConsumeDetailSummaryRequest extends TeaModel {
         public String filterField;
 
         /**
-         * <p>The matching method. The operator is case-insensitive. IN indicates including any candidate value, which is the default value. NOT indicates excluding candidate values. PREFIX indicates matching a specified prefix. For operations supported by each field, refer to the supplementary description of request parameters.</p>
+         * <p>The matching method. The operator is case-insensitive. IN indicates including any candidate value, which is the default value. NOT indicates excluding candidate values. PREFIX indicates matching a specified prefix. For the operations supported by each field, refer to the supplementary description of request parameters.</p>
          * 
          * <strong>example:</strong>
          * <p>IN</p>
@@ -149,7 +149,7 @@ public class ListConsumeDetailSummaryRequest extends TeaModel {
         public String operation;
 
         /**
-         * <p>The candidate values for the field. The elements are strings. For example, pass in product codes when filtering by cloud product.</p>
+         * <p>The candidate values for the field. The elements are strings. For example, pass the product code when filtering by cloud product.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;ecs&quot;]</p>
@@ -190,7 +190,7 @@ public class ListConsumeDetailSummaryRequest extends TeaModel {
 
     public static class ListConsumeDetailSummaryRequestEcIdAccountIds extends TeaModel {
         /**
-         * <p>The list of account IDs to query under the enterprise. Leave it empty to select all accounts that you have permission to query under the enterprise.</p>
+         * <p>The list of account IDs to query under the enterprise. If left empty, all accounts that you have permission to query under the enterprise are selected.</p>
          * 
          * <strong>example:</strong>
          * <p>[1234567890123456]</p>
@@ -232,7 +232,7 @@ public class ListConsumeDetailSummaryRequest extends TeaModel {
 
     public static class ListConsumeDetailSummaryRequestPeriod extends TeaModel {
         /**
-         * <p>Required for daily summary in YYYY-MM-DD format. The end date can be the same as the start date, must be within the same billing month, and must not be earlier than the start date. Optional for monthly summary. If specified, it must be the same as StartTime.</p>
+         * <p>Required for daily aggregation. Specify the end date in YYYY-MM-DD format. The end date can be the same as the start date, must be within the same billing month, and must not be earlier than the start date. Optional for monthly aggregation. If specified, it must be the same as StartTime.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-08-06</p>
@@ -241,7 +241,7 @@ public class ListConsumeDetailSummaryRequest extends TeaModel {
         public String endTime;
 
         /**
-         * <p>Required. DAILY indicates summary by day, and MONTHLY indicates summary by month.</p>
+         * <p>Required. DAILY indicates daily aggregation, and MONTHLY indicates monthly aggregation.</p>
          * 
          * <strong>example:</strong>
          * <p>DAILY</p>
@@ -250,7 +250,7 @@ public class ListConsumeDetailSummaryRequest extends TeaModel {
         public String granularity;
 
         /**
-         * <p>Required. Specify the start date in YYYY-MM-DD format for daily summary, or the billing month in YYYY-MM format for monthly summary.</p>
+         * <p>Required. Specify the start date in YYYY-MM-DD format for daily aggregation, or the billing month in YYYY-MM format for monthly aggregation.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-08-06</p>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListSplitDetailSummaryShrinkRequest extends TeaModel {
     /**
-     * <p>The list of common filter conditions. Each item specifies the filter field, matching operation, and values through FilterField, Operation, and Values. For supported combinations, refer to the supplementary description of request parameters below.</p>
+     * <p>The list of common filter conditions. Each item specifies the filter field, matching operation, and values through FilterField, Operation, and Values. For supported combinations, see the supplementary description of request parameters below.</p>
      */
     @NameInMap("CommonFilters")
     public String commonFiltersShrink;
@@ -17,7 +17,7 @@ public class ListSplitDetailSummaryShrinkRequest extends TeaModel {
     public String costCategoriesFiltersShrink;
 
     /**
-     * <p>The list of enterprises and accounts. If this parameter is empty, the current account is queried.</p>
+     * <p>The list of enterprises and accounts. If empty, the current account is queried.</p>
      */
     @NameInMap("EcIdAccountIds")
     public String ecIdAccountIdsShrink;
@@ -32,7 +32,7 @@ public class ListSplitDetailSummaryShrinkRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The ID of the primary sales site. If this parameter is empty, the ID of the sales site to which the current user belongs is used by default.</p>
+     * <p>The ID of the primary marketplace. If empty, the ID of the marketplace to which the current user belongs is used by default.</p>
      * 
      * <strong>example:</strong>
      * <p>26842</p>

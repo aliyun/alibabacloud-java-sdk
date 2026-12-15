@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListConsumeSummaryRequest extends TeaModel {
     /**
-     * <p>The common filter conditions. Valid conditions for different fields take effect simultaneously. For supported fields and operations, see &quot;Common filtering&quot; in the supplementary description of request parameters.</p>
+     * <p>The common filter conditions. Valid conditions for different fields take effect simultaneously. For supported fields and operations, see Common filtering in the supplementary description of request parameters.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;FilterField&quot;:&quot;ProductCode&quot;,&quot;Operation&quot;:&quot;IN&quot;,&quot;Values&quot;:[&quot;ecs&quot;]}]</p>
@@ -14,11 +14,11 @@ public class ListConsumeSummaryRequest extends TeaModel {
     public java.util.List<ListConsumeSummaryRequestCommonFilters> commonFilters;
 
     /**
-     * <p>The summary dimension. Valid values:</p>
-     * <p><code>BILLING_ITEM</code>: Summarizes by billing item. This is the default value.</p>
-     * <p><code>RESOURCE</code>: Summarizes by resource.</p>
-     * <p><code>PRODUCT</code>: Summarizes by product.</p>
-     * <p><code>ACCOUNT</code>: Summarizes by account.</p>
+     * <p>The aggregation dimension. Valid values:</p>
+     * <p><code>BILLING_ITEM</code>: aggregates data by billing item. This is the default value.</p>
+     * <p><code>RESOURCE</code>: aggregates data by resource.</p>
+     * <p><code>PRODUCT</code>: aggregates data by product.</p>
+     * <p><code>ACCOUNT</code>: aggregates data by account.</p>
      * 
      * <strong>example:</strong>
      * <p>BILLING_ITEM</p>
@@ -27,7 +27,7 @@ public class ListConsumeSummaryRequest extends TeaModel {
     public String dimensionType;
 
     /**
-     * <p>The query scope for enterprises and accounts. If not specified, the default billing scope of the current calling account is used. You can specify only one enterprise object in a single request. The actual scope is limited by permissions.</p>
+     * <p>The query scope for enterprises and accounts. If you do not specify this parameter, the default bill scope of the current calling account is used. You can specify only one enterprise object per request, and the actual scope is limited by permissions.</p>
      * 
      * <strong>example:</strong>
      * <p>[{&quot;EcId&quot;:&quot;123456&quot;,&quot;AccountIds&quot;:[1234567890123456]}]</p>
@@ -36,7 +36,7 @@ public class ListConsumeSummaryRequest extends TeaModel {
     public java.util.List<ListConsumeSummaryRequestEcIdAccountIds> ecIdAccountIds;
 
     /**
-     * <p>The maximum number of records expected to be returned in a single query. Explicitly pass a positive integer. Keep this value unchanged during pagination. The actual number of returned records may be less than this value.</p>
+     * <p>The maximum number of records expected to be returned for a single query. We recommend that you explicitly pass a positive integer. Keep this value unchanged during pagination. The actual number of returned records may be less than this value.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>
@@ -45,7 +45,7 @@ public class ListConsumeSummaryRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The token for the next page query. Omit this parameter for the first query. For subsequent queries, pass the value returned in the previous response.</p>
+     * <p>The token for the next page query. Do not specify this parameter for the first query. For subsequent queries, pass the value returned in the previous response.</p>
      * 
      * <strong>example:</strong>
      * <p>example-next-token</p>
@@ -117,7 +117,7 @@ public class ListConsumeSummaryRequest extends TeaModel {
 
     public static class ListConsumeSummaryRequestCommonFilters extends TeaModel {
         /**
-         * <p>The name of the filter field. For supported fields and operations, see &quot;Common filtering&quot; in the supplementary description of request parameters.</p>
+         * <p>The name of the filter field. For supported fields and operations, see Common filtering in the supplementary description of request parameters.</p>
          * 
          * <strong>example:</strong>
          * <p>ProductCode</p>
@@ -126,7 +126,7 @@ public class ListConsumeSummaryRequest extends TeaModel {
         public String filterField;
 
         /**
-         * <p>The operator. Default value: <code>IN</code>. <code>IN</code> indicates inclusion or exact match. <code>NOT</code> indicates exclusion. <code>PREFIX</code> indicates prefix match. For the specific support scope, see &quot;Common filtering&quot; in the supplementary description of request parameters.</p>
+         * <p>The operator. Default value: <code>IN</code>. <code>IN</code> indicates inclusion or exact match, <code>NOT</code> indicates exclusion, and <code>PREFIX</code> indicates prefix match. For the specific support scope, see Common filtering in the supplementary description of request parameters.</p>
          * 
          * <strong>example:</strong>
          * <p>IN</p>
@@ -135,7 +135,7 @@ public class ListConsumeSummaryRequest extends TeaModel {
         public String operation;
 
         /**
-         * <p>The filter values. String arrays are always used, even for single values, Boolean values, and account IDs.</p>
+         * <p>The filter values always use a string array, even for single values, Boolean values, and account IDs.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;ecs&quot;]</p>
@@ -176,7 +176,7 @@ public class ListConsumeSummaryRequest extends TeaModel {
 
     public static class ListConsumeSummaryRequestEcIdAccountIds extends TeaModel {
         /**
-         * <p>The list of account IDs to query. This parameter is required when an enterprise object is passed. If the entire EcIdAccountIds parameter is omitted, the data of the current calling account is queried by default.</p>
+         * <p>The list of account IDs to be queried. This parameter is required when an enterprise object is passed. If the entire EcIdAccountIds parameter is omitted, the data of the current calling account is queried by default.</p>
          * 
          * <strong>example:</strong>
          * <p>[1234567890123456]</p>
@@ -218,8 +218,8 @@ public class ListConsumeSummaryRequest extends TeaModel {
 
     public static class ListConsumeSummaryRequestPeriod extends TeaModel {
         /**
-         * <p>The end time. For a monthly query, only one month is supported at a time. The value must be the same as the start month and formatted as <code>yyyy-MM</code>.</p>
-         * <p>For a daily query, this parameter is required and formatted as <code>yyyy-MM-dd</code>. It cannot be earlier than the start date, and the start and end dates must be in the same month.</p>
+         * <p>If you query data by month, only one month is supported per query. The value must be the same as the start month, and the format is <code>yyyy-MM</code>.</p>
+         * <p>If you query data by day, this parameter is required, and the format is <code>yyyy-MM-dd</code>. The end date cannot be earlier than the start date, and the start and end dates must be in the same month.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-10-07</p>
@@ -228,7 +228,7 @@ public class ListConsumeSummaryRequest extends TeaModel {
         public String endTime;
 
         /**
-         * <p>The time granularity. Valid values: <code>MONTHLY</code>: Summarizes by month. <code>DAILY</code>: Summarizes by day.</p>
+         * <p>Valid values: <code>MONTHLY</code>: aggregates data by month. <code>DAILY</code>: aggregates data by day.</p>
          * 
          * <strong>example:</strong>
          * <p>DAILY</p>
@@ -237,8 +237,8 @@ public class ListConsumeSummaryRequest extends TeaModel {
         public String granularity;
 
         /**
-         * <p>The start time. Format for monthly query: <code>yyyy-MM</code>.</p>
-         * <p>Format for daily query: <code>yyyy-MM-dd</code>.</p>
+         * <p>If you query data by month, the format is <code>yyyy-MM</code>.</p>
+         * <p>If you query data by day, the format is <code>yyyy-MM-dd</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-10-01</p>

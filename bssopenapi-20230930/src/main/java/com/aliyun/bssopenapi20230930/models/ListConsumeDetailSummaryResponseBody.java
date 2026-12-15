@@ -29,7 +29,7 @@ public class ListConsumeDetailSummaryResponseBody extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The request ID of this API call, which can be provided for troubleshooting.</p>
+     * <p>The request ID for this API call. You can provide this ID when troubleshooting issues.</p>
      * 
      * <strong>example:</strong>
      * <p>12345678-1234-4ABC-8DEF-1234567890AB</p>
@@ -76,8 +76,8 @@ public class ListConsumeDetailSummaryResponseBody extends TeaModel {
 
     public static class ListConsumeDetailSummaryResponseBodyData extends TeaModel {
         /**
-         * <p>The amount after discount. The amount after deducting the portion covered by the subscription and the bill discounts, which still includes the portion that can be deducted by coupons.</p>
-         * <p>Amount after discount (AmountAfterDiscount) = Gross amount (GrossAmount) - Subscription deducted gross amount (SubscriptionDeductGrossAmount) - Discount amount (DiscountAmount).</p>
+         * <p>The amount after discount. The amount after deducting the portion covered by the savings plan and the bill discounts. This amount still includes the portion that can be deducted by coupons.</p>
+         * <p>Amount after discount (AmountAfterDiscount) = Gross amount (GrossAmount) - Gross amount deducted by the savings plan (SubscriptionDeductGrossAmount) - Discount amount (DiscountAmount).</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -86,8 +86,8 @@ public class ListConsumeDetailSummaryResponseBody extends TeaModel {
         public String amountAfterDiscount;
 
         /**
-         * <p>The amount after subscription deduction. The remaining pay-as-you-go fees after deducting the list price of the portion covered by the subscription from the gross amount.</p>
-         * <p>Amount after subscription deduction (AmountAfterSubscriptionDeduction) = Gross amount (GrossAmount) - Subscription deducted gross amount (SubscriptionDeductGrossAmount).</p>
+         * <p>The amount after savings plan deduction. The remaining pay-as-you-go fees after deducting the list price of the portion covered by the savings plan from the gross amount.</p>
+         * <p>Amount after savings plan deduction (AmountAfterSubscriptionDeduction) = Gross amount (GrossAmount) - Gross amount deducted by the savings plan (SubscriptionDeductGrossAmount).</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -96,7 +96,7 @@ public class ListConsumeDetailSummaryResponseBody extends TeaModel {
         public String amountAfterSubscriptionDeduction;
 
         /**
-         * <p>The billing date. The date when the user incurred consumption for using the cloud product. The API uses the YYYY-MM-DD format. This field may be empty when summarized by month.</p>
+         * <p>The billing date. The date when the user incurred consumption by using the cloud product. The API uses the YYYY-MM-DD format. This field may be empty when summarized by month.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-08-06</p>
@@ -132,7 +132,7 @@ public class ListConsumeDetailSummaryResponseBody extends TeaModel {
         public String billingItemName;
 
         /**
-         * <p>The billing month. Corresponds to the month to which the bill belongs as listed in the contract. The API uses the YYYY-MM format.</p>
+         * <p>The billing month. Corresponds to the billing month listed in the contract. The API uses the YYYY-MM format.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-08</p>
@@ -168,7 +168,7 @@ public class ListConsumeDetailSummaryResponseBody extends TeaModel {
         public String commodityCode;
 
         /**
-         * <p>The commodity name, which is the name of the specific commodity corresponding to CommodityCode under the cloud product.</p>
+         * <p>The commodity name, which is the specific commodity name corresponding to CommodityCode under the cloud product.</p>
          * 
          * <strong>example:</strong>
          * <p>Elastic Compute Service (Pay-as-you-go)</p>
@@ -177,10 +177,10 @@ public class ListConsumeDetailSummaryResponseBody extends TeaModel {
         public String commodityName;
 
         /**
-         * <p>The transaction type. Indicates the transaction that generated the bill, including new purchase, renewal, downgrade, upgrade, unsubscription, exchange, fixed-fee installment, postpaid, and adjustment. For example, the transaction type for pay-as-you-go products is postpaid, and a subscription order that is refunded after payment corresponds to unsubscription.</p>
+         * <p>The transaction type. Indicates the transaction that generated the bill, including new purchase, renewal, downgrade, upgrade, unsubscription, exchange, fixed-fee installment, pay-as-you-go, and adjustment. For example, the transaction type for pay-as-you-go products is pay-as-you-go, and a subscription order that is refunded after payment corresponds to unsubscription.</p>
          * 
          * <strong>example:</strong>
-         * <p>Postpaid</p>
+         * <p>Pay-as-you-go</p>
          */
         @NameInMap("ConsumeType")
         public String consumeType;
@@ -231,7 +231,7 @@ public class ListConsumeDetailSummaryResponseBody extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>The resource name. The custom name set by the user for the cloud resource, which is displayed as &quot;Resource Name&quot; in the bill details.</p>
+         * <p>The resource name. The custom name set by the user for the cloud resource, which is displayed as Resource Name in the bill details.</p>
          * 
          * <strong>example:</strong>
          * <p>example-resource</p>
@@ -258,7 +258,7 @@ public class ListConsumeDetailSummaryResponseBody extends TeaModel {
         public String lineItemId;
 
         /**
-         * <p>The fee type. Indicates the cause of the fee. For example, subscription prepaid fees correspond to the subscription payment made when placing an order, subscription postpaid fees correspond to the postpaid portion of a subscription, and subscription unsubscription fees correspond to refunds. Pay-as-you-go fees for cloud resources are generated based on actual usage within the billing cycle. Adjustment fees, rounding fees, minimum commitment fees, and commission fees correspond to bill adjustments, settlement differences, contract agreements, and platform commissions, respectively.</p>
+         * <p>The fee type. Indicates the cause of the fee. For example, subscription prepaid fees correspond to the subscription payment made when placing an order, subscription postpaid fees correspond to the postpaid portion of a subscription, and subscription unsubscription fees correspond to refunds. Pay-as-you-go fees for cloud resources are generated based on actual usage within the billing cycle. Adjustment fees, rounding fees, minimum commitment and capping fees, and commission fees correspond to bill adjustments, settlement differences, contract agreements, and platform commissions, respectively.</p>
          * 
          * <strong>example:</strong>
          * <p>Pay-as-you-go fee for cloud resources</p>
@@ -285,10 +285,10 @@ public class ListConsumeDetailSummaryResponseBody extends TeaModel {
         public String listPriceUnit;
 
         /**
-         * <p>&lt;props=&quot;china&quot;&gt;The payable amount (tax-inclusive): the actual amount payable by the user after enjoying subscription deductions, discounts, and coupon deductions.</p>
-         * <p>Payable amount = Gross amount (GrossAmount) - Subscription deducted gross amount (SubscriptionDeductGrossAmount) - Discount amount (DiscountAmount) - Coupon deduction amount (CouponDeductionAmount).
-         * &lt;props=&quot;intl&quot;&gt;The payable amount: the actual amount payable by the user after enjoying subscription deductions, discounts, and coupon deductions. Taxes are listed separately as an independent fee type, so the payable amount in a single bill line is tax-exclusive.</p>
-         * <p>Payable amount = Gross amount (GrossAmount) - Subscription deducted gross amount (SubscriptionDeductGrossAmount) - Discount amount (DiscountAmount) - Coupon deduction amount (CouponDeductionAmount).</p>
+         * <p>&lt;props=&quot;china&quot;&gt;The payable amount (tax-inclusive): the actual amount payable by the user after enjoying savings plan deductions, discounts, and coupon deductions.</p>
+         * <p>Payable amount = Gross amount (GrossAmount) - Gross amount deducted by the savings plan (SubscriptionDeductGrossAmount) - Discount amount (DiscountAmount) - Coupon deduction amount (CouponDeductionAmount).
+         * &lt;props=&quot;intl&quot;&gt;The payable amount: the actual amount payable by the user after enjoying savings plan deductions, discounts, and coupon deductions. Taxes are listed separately as an independent fee type, so the payable amount in a single bill line is tax-exclusive.</p>
+         * <p>Payable amount = Gross amount (GrossAmount) - Gross amount deducted by the savings plan (SubscriptionDeductGrossAmount) - Discount amount (DiscountAmount) - Coupon deduction amount (CouponDeductionAmount).</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -342,7 +342,7 @@ public class ListConsumeDetailSummaryResponseBody extends TeaModel {
         public String regionCode;
 
         /**
-         * <p>The resource ID. The unique identity allocated by the cloud product or service for the resource allocation of a specific resource, used to locate the actually used resource.</p>
+         * <p>The resource ID. The unique identity that the cloud product or service will allocate during resource allocation for a specific resource, used to locate the actually used resource.</p>
          * 
          * <strong>example:</strong>
          * <p>i-example001</p>
@@ -396,7 +396,7 @@ public class ListConsumeDetailSummaryResponseBody extends TeaModel {
         public String serviceEntity;
 
         /**
-         * <p>The subscription deduction amount. The committed spend actually consumed by the savings plan to cover this pay-as-you-go fee, calculated based on the savings plan discount.</p>
+         * <p>The savings plan deduction amount. The committed amount actually consumed by the savings plan to cover this pay-as-you-go fee, calculated based on the savings plan discount.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -405,7 +405,7 @@ public class ListConsumeDetailSummaryResponseBody extends TeaModel {
         public String subscriptionDeductAmount;
 
         /**
-         * <p>The subscription deducted gross amount. The amount of pay-as-you-go resource fees covered by the savings plan, converted based on the original list price of the resources.</p>
+         * <p>The gross amount deducted by the savings plan. The amount of pay-as-you-go resource fees covered by the savings plan, converted based on the original list price of the resources.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -423,7 +423,7 @@ public class ListConsumeDetailSummaryResponseBody extends TeaModel {
         public String usage;
 
         /**
-         * <p>The usage unit, which indicates the measurement unit used for Usage. For example, when measured by the number of instances, the unit is instance.</p>
+         * <p>The usage unit, which indicates the unit of measurement used for Usage. For example, when measured by the number of instances, the unit is instance.</p>
          * 
          * <strong>example:</strong>
          * <p>Instance</p>

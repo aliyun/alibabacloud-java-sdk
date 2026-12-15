@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListSplitDetailSummaryRequest extends TeaModel {
     /**
-     * <p>The list of common filter conditions. Each item specifies the filter field, matching operation, and values through FilterField, Operation, and Values. For supported combinations, refer to the supplementary description of request parameters below.</p>
+     * <p>The list of common filter conditions. Each item specifies the filter field, matching operation, and values through FilterField, Operation, and Values. For supported combinations, see the supplementary description of request parameters below.</p>
      */
     @NameInMap("CommonFilters")
     public java.util.List<ListSplitDetailSummaryRequestCommonFilters> commonFilters;
@@ -17,7 +17,7 @@ public class ListSplitDetailSummaryRequest extends TeaModel {
     public java.util.List<ListSplitDetailSummaryRequestCostCategoriesFilters> costCategoriesFilters;
 
     /**
-     * <p>The list of enterprises and accounts. If this parameter is empty, the current account is queried.</p>
+     * <p>The list of enterprises and accounts. If empty, the current account is queried.</p>
      */
     @NameInMap("EcIdAccountIds")
     public java.util.List<ListSplitDetailSummaryRequestEcIdAccountIds> ecIdAccountIds;
@@ -32,7 +32,7 @@ public class ListSplitDetailSummaryRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The ID of the primary sales site. If this parameter is empty, the ID of the sales site to which the current user belongs is used by default.</p>
+     * <p>The ID of the primary marketplace. If empty, the ID of the marketplace to which the current user belongs is used by default.</p>
      * 
      * <strong>example:</strong>
      * <p>26842</p>
@@ -133,7 +133,7 @@ public class ListSplitDetailSummaryRequest extends TeaModel {
 
     public static class ListSplitDetailSummaryRequestCommonFilters extends TeaModel {
         /**
-         * <p>The name of the field used for filtering. For example, ProductCode represents the product code, and FinanceUnitId represents the financial unit ID.</p>
+         * <p>The name of the field used for filtering. For example, ProductCode indicates the product code, and FinanceUnitId indicates the financial unit ID.</p>
          * 
          * <strong>example:</strong>
          * <p>ProductCode</p>
@@ -142,7 +142,7 @@ public class ListSplitDetailSummaryRequest extends TeaModel {
         public String filterField;
 
         /**
-         * <p>The matching operation. IN matches the given values. NOT excludes the given values. PREFIX matches by literal prefix. If omitted, IN is used. For the operations supported by each field, refer to the description below.</p>
+         * <p>The matching operation. IN matches the given values, NOT excludes the given values, and PREFIX matches by literal prefix. If omitted, IN is used. For the operations supported by each field, see the description below.</p>
          * 
          * <strong>example:</strong>
          * <p>IN</p>
@@ -151,7 +151,7 @@ public class ListSplitDetailSummaryRequest extends TeaModel {
         public String operation;
 
         /**
-         * <p>The list of string values to match with the FilterField. For example, to query Elastic Compute Service (ECS) by ProductCode, pass <code>[&quot;ecs&quot;]</code>.</p>
+         * <p>The list of string values to match with FilterField. For example, pass <code>[&quot;ecs&quot;]</code> when querying Elastic Compute Service (ECS) by ProductCode.</p>
          */
         @NameInMap("Values")
         public java.util.List<String> values;
@@ -189,7 +189,7 @@ public class ListSplitDetailSummaryRequest extends TeaModel {
 
     public static class ListSplitDetailSummaryRequestCostCategoriesFilters extends TeaModel {
         /**
-         * <p>The cost category name used for filtering.</p>
+         * <p>The name of the cost category used for filtering.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -199,7 +199,7 @@ public class ListSplitDetailSummaryRequest extends TeaModel {
         public String costCategoriesKey;
 
         /**
-         * <p>The list of cost category values to match. If this parameter is omitted or an empty array is passed, records are filtered by the CostCategoriesKey, matching all records that have this cost category.</p>
+         * <p>The list of cost category values to match. If omitted or an empty array is passed, records with the specified CostCategoriesKey are filtered.</p>
          */
         @NameInMap("CostCategoriesValues")
         public java.util.List<String> costCategoriesValues;
@@ -229,7 +229,7 @@ public class ListSplitDetailSummaryRequest extends TeaModel {
 
     public static class ListSplitDetailSummaryRequestEcIdAccountIds extends TeaModel {
         /**
-         * <p>The list of account IDs to access. If this parameter is empty, all accounts under the current entity ID are selected.</p>
+         * <p>The list of accounts to access. If empty, all accounts under the current entity ID are selected.</p>
          */
         @NameInMap("AccountIds")
         public java.util.List<Long> accountIds;
@@ -268,7 +268,7 @@ public class ListSplitDetailSummaryRequest extends TeaModel {
 
     public static class ListSplitDetailSummaryRequestPeriod extends TeaModel {
         /**
-         * <p>Required for daily aggregation. Specify the end date in the YYYY-MM-DD format. The end date can be the same as the start date, but it must fall within the same billing month and cannot be earlier than the start date. For monthly aggregation, this parameter is optional. If specified, it must be the same as StartTime.</p>
+         * <p>Required for daily aggregation. Specify the end date in the YYYY-MM-DD format. The end date can be the same as the start date, must be within the same billing month, and cannot be earlier than the start date. For monthly aggregation, this parameter is optional. If specified, it must be the same as StartTime.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-08-06</p>
@@ -277,7 +277,7 @@ public class ListSplitDetailSummaryRequest extends TeaModel {
         public String endTime;
 
         /**
-         * <p>The aggregation granularity. DAILY aggregates data by billing date. MONTHLY aggregates data by billing month.</p>
+         * <p>The aggregation granularity. DAILY aggregates data by billing date, and MONTHLY aggregates data by billing month.</p>
          * 
          * <strong>example:</strong>
          * <p>DAILY</p>
@@ -337,7 +337,7 @@ public class ListSplitDetailSummaryRequest extends TeaModel {
         public String tagKey;
 
         /**
-         * <p>The list of tag values to match. If this parameter is omitted or an empty array is passed, resources are filtered by the TagKey, matching all resources that have this tag key.</p>
+         * <p>The list of tag values to match. If omitted or an empty array is passed, resources with the specified TagKey are filtered.</p>
          */
         @NameInMap("TagValues")
         public java.util.List<String> tagValues;
