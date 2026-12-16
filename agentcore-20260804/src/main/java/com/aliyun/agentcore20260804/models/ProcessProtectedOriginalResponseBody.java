@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ProcessProtectedOriginalResponseBody extends TeaModel {
     /**
-     * <p>请求成功时返回 SUCCESS，失败时返回对应的错误码。</p>
+     * <p>Returns SUCCESS if the request succeeds, or the corresponding error code if the request fails.</p>
      * 
      * <strong>example:</strong>
      * <p>SUCCESS</p>
@@ -14,13 +14,13 @@ public class ProcessProtectedOriginalResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>返回当前资产和处理状态。</p>
+     * <p>The current asset and its processing status.</p>
      */
     @NameInMap("data")
     public ProcessProtectedOriginalResponseBodyData data;
 
     /**
-     * <p>本次请求返回的 HTTP 状态码。</p>
+     * <p>The HTTP status code returned for the request.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>
@@ -29,7 +29,7 @@ public class ProcessProtectedOriginalResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>请求的处理结果。请求失败时，可结合 code 查看原因。</p>
+     * <p>The processing result of the request. If the request fails, check the cause based on the code.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -38,7 +38,7 @@ public class ProcessProtectedOriginalResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>本次请求的唯一标识。排查问题时，请提供此 ID。</p>
+     * <p>The unique identifier of the request. Provide this ID when you troubleshoot issues.</p>
      * 
      * <strong>example:</strong>
      * <p>A4B61D85-7B55-4CE2-A1AC-117D60F34026</p>
@@ -47,7 +47,7 @@ public class ProcessProtectedOriginalResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>返回 true 表示已受理加工任务。请查询资产的 publishedResultAvailable 字段，确认加工结果是否已发布。</p>
+     * <p>Indicates whether the request is successful. A value of true indicates that the processing task is accepted. Query the publishedResultAvailable field of the asset to check whether the processing result is published.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -110,7 +110,7 @@ public class ProcessProtectedOriginalResponseBody extends TeaModel {
 
     public static class ProcessProtectedOriginalResponseBodyDataChunkConfigurationPreprocessRules extends TeaModel {
         /**
-         * <p>是否在解析时删除 URL 和邮箱地址。</p>
+         * <p>Specifies whether to remove URLs and email addresses during parsing.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -119,7 +119,7 @@ public class ProcessProtectedOriginalResponseBody extends TeaModel {
         public Boolean removeUrlsAndEmails;
 
         /**
-         * <p>是否将连续空格、换行、制表符替换为单个空格。</p>
+         * <p>Specifies whether to replace consecutive spaces, line breaks, and tabs with a single space.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -152,7 +152,7 @@ public class ProcessProtectedOriginalResponseBody extends TeaModel {
 
     public static class ProcessProtectedOriginalResponseBodyDataChunkConfiguration extends TeaModel {
         /**
-         * <p>BY_HEADING 下必填且范围为 1 至 6。小于等于此级数的标题均作为边界；更深标题保留在正文，超长节按段落或句子回退，无标题文档退化为智能切分。其他策略忽略，由后端按策略校验。</p>
+         * <p>The heading level for splitting. This field is required when the strategy is BY_HEADING, and the value ranges from 1 to 6. Headings at or above this level are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence splitting. Documents without headings fall back to intelligent splitting. This field is ignored for other strategies and is verified by the backend based on the strategy.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -161,7 +161,7 @@ public class ProcessProtectedOriginalResponseBody extends TeaModel {
         public Integer headingLevel;
 
         /**
-         * <p>1 至 6000 字符，沿用 EB 的字符长度口径，不是 Token 数；省略使用服务端默认值。</p>
+         * <p>The maximum chunk size, which ranges from 1 to 6,000 characters. This follows the character length metric of EB and is not the number of tokens. If this field is omitted, the server-side default value is used.</p>
          * 
          * <strong>example:</strong>
          * <p>512</p>
@@ -170,7 +170,7 @@ public class ProcessProtectedOriginalResponseBody extends TeaModel {
         public Integer maxChunkSize;
 
         /**
-         * <p>仅 BY_LENGTH 生效，单位为字符，缺省为 0；有效值须大于等于 0 且小于有效 maxChunkSize，重叠后仍不超过最大分块长度。其他策略忽略，由后端按策略校验。</p>
+         * <p>The overlap size in characters. This field takes effect only when the strategy is BY_LENGTH. The default value is 0. The valid value must be greater than or equal to 0 and less than the effective maxChunkSize. The size after overlapping must not exceed the maximum chunk size. This field is ignored for other strategies and is verified by the backend based on the strategy.</p>
          * 
          * <strong>example:</strong>
          * <p>40</p>
@@ -179,13 +179,13 @@ public class ProcessProtectedOriginalResponseBody extends TeaModel {
         public Integer overlapSize;
 
         /**
-         * <p>切分前的文本预处理规则。</p>
+         * <p>The text preprocessing rules applied before splitting.</p>
          */
         @NameInMap("preprocessRules")
         public ProcessProtectedOriginalResponseBodyDataChunkConfigurationPreprocessRules preprocessRules;
 
         /**
-         * <p>BY_SEPARATOR 下必填且非空，按字面字符串整体匹配，不使用正则；其他策略忽略。</p>
+         * <p>The separator. This field is required and cannot be empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole without using regular expressions. This field is ignored for other strategies.</p>
          * 
          * <strong>example:</strong>
          * <p>\n\n</p>
@@ -194,7 +194,7 @@ public class ProcessProtectedOriginalResponseBody extends TeaModel {
         public String separator;
 
         /**
-         * <p>返回已保存的分块策略。AUTO 为自动分块，BY_SEPARATOR 为分隔符分块；BY_LENGTH 和 BY_HEADING 仅为历史配置兼容返回，新建或更新配置时一期仅接受 AUTO 和 BY_SEPARATOR。</p>
+         * <p>The saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted when you create or update a configuration.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -260,7 +260,7 @@ public class ProcessProtectedOriginalResponseBody extends TeaModel {
 
     public static class ProcessProtectedOriginalResponseBodyDataLastError extends TeaModel {
         /**
-         * <p>稳定的产品错误码；不返回内部任务标识、堆栈或存储地址。</p>
+         * <p>The stable product error code. Internal task identifiers, stacks, or storage addresses are not returned.</p>
          * 
          * <strong>example:</strong>
          * <p>ProcessingFailed</p>
@@ -269,10 +269,10 @@ public class ProcessProtectedOriginalResponseBody extends TeaModel {
         public String code;
 
         /**
-         * <p>可向用户展示的脱敏错误摘要。</p>
+         * <p>The masked error summary that can be displayed to users.</p>
          * 
          * <strong>example:</strong>
-         * <p>文件解析失败。</p>
+         * <p>File parsing failed</p>
          */
         @NameInMap("message")
         public String message;
@@ -302,7 +302,7 @@ public class ProcessProtectedOriginalResponseBody extends TeaModel {
 
     public static class ProcessProtectedOriginalResponseBodyDataMetadata extends TeaModel {
         /**
-         * <p>metadataSchema 中声明的字段名；同一请求中不得重复。固定值及系统变量字段由服务端生成，不接受客户覆盖。</p>
+         * <p>The field name declared in metadataSchema. It must be unique within the same request. Fixed value and system variable fields are generated by the server and cannot be overwritten by customers.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -312,7 +312,7 @@ public class ProcessProtectedOriginalResponseBody extends TeaModel {
         public String key;
 
         /**
-         * <p>按 schema 类型解析的字符串。上传时省略或空值表示未赋值，由 schema 填充；UpdateAsset 中省略、null 或空串表示删除该 key，未提交的 key 保持不变。DATETIME 接受 ISO 8601 含时区、yyyy-MM-dd HH:mm:ss 或 yyyy-MM-dd。</p>
+         * <p>The string parsed according to the schema type. If omitted or empty during upload, it indicates that no value is assigned and the schema fills it. In UpdateAsset, omitting, null, or an empty string indicates that the key is deleted, and unsubmitted keys remain unchanged. For DATETIME, the value accepts ISO 8601 format with a time zone, yyyy-MM-dd HH:mm:ss, or yyyy-MM-dd.</p>
          * 
          * <strong>example:</strong>
          * <p>engineering</p>
@@ -345,7 +345,7 @@ public class ProcessProtectedOriginalResponseBody extends TeaModel {
 
     public static class ProcessProtectedOriginalResponseBodyData extends TeaModel {
         /**
-         * <p>资产的稳定 ID。新建时可指定；未指定 assetId 但提供 clientToken 时由平台按资源范围和 clientToken 稳定派生，两者均未提供时每次请求创建新资产。overwrite=true 可以为同一资产登记新的上传会话，新结果发布前继续使用旧发布版本。</p>
+         * <p>The stable ID of the asset. You can specify this ID when you create an asset. If you do not specify assetId but provide clientToken, the platform derives a stable ID based on the resource scope and clientToken. If neither is provided, a new asset is created for each request. If overwrite=true, you can register a new upload session for the same asset, and the old published version continues to be used before the new result is published.</p>
          * 
          * <strong>example:</strong>
          * <p>asset-001</p>
@@ -354,13 +354,13 @@ public class ProcessProtectedOriginalResponseBody extends TeaModel {
         public String assetId;
 
         /**
-         * <p>本次资产处理使用的有效分块配置。上传显式配置优先于知识库默认值；后续知识库配置修改不改变该快照。</p>
+         * <p>The effective chunk configuration used for the current asset processing. The explicit configuration uploaded takes precedence over the knowledge base default values. Subsequent modifications to the knowledge base configuration do not change this snapshot.</p>
          */
         @NameInMap("chunkConfiguration")
         public ProcessProtectedOriginalResponseBodyDataChunkConfiguration chunkConfiguration;
 
         /**
-         * <p>当前已发布结果的 Chunk 总数，首次发布前为 0；重新分块或编辑处理中仍统计已发布结果。</p>
+         * <p>The total number of chunks in the currently published result. The value is 0 before the first publication. During re-chunking or editing, the published result is still counted.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -369,7 +369,7 @@ public class ProcessProtectedOriginalResponseBody extends TeaModel {
         public Integer chunkCount;
 
         /**
-         * <p>该资产上传原件的 MIME 类型。</p>
+         * <p>The MIME type of the uploaded original file for the asset.</p>
          * 
          * <strong>example:</strong>
          * <p>application/pdf</p>
@@ -378,7 +378,7 @@ public class ProcessProtectedOriginalResponseBody extends TeaModel {
         public String contentType;
 
         /**
-         * <p>ISO 8601 UTC 时间。</p>
+         * <p>The creation time in ISO 8601 UTC format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-10-27T02:00:00Z</p>
@@ -387,7 +387,7 @@ public class ProcessProtectedOriginalResponseBody extends TeaModel {
         public String createdAt;
 
         /**
-         * <p>禁用后不参与普通查看、检索和下载；管理接口仍受管理权限控制。</p>
+         * <p>Specifies whether the asset is enabled. If disabled, the asset does not participate in regular viewing, retrieval, and downloading. Management APIs are still controlled by management permissions.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -396,7 +396,7 @@ public class ProcessProtectedOriginalResponseBody extends TeaModel {
         public Boolean enabled;
 
         /**
-         * <p>当前上传原件的文件名；修改显示名称不改变此值。</p>
+         * <p>The file name of the currently uploaded original file. Modifying the display name does not change this value.</p>
          * 
          * <strong>example:</strong>
          * <p>guide.pdf</p>
@@ -405,7 +405,7 @@ public class ProcessProtectedOriginalResponseBody extends TeaModel {
         public String fileName;
 
         /**
-         * <p>资产所属知识库。</p>
+         * <p>The knowledge base to which the asset belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>kb-001</p>
@@ -414,13 +414,13 @@ public class ProcessProtectedOriginalResponseBody extends TeaModel {
         public String knowledgeBaseId;
 
         /**
-         * <p>当前上传或处理的脱敏错误；不含内部凭据、路径和运行标识。</p>
+         * <p>The masked error of the current upload or processing. It does not contain internal credentials, paths, or run identifiers.</p>
          */
         @NameInMap("lastError")
         public ProcessProtectedOriginalResponseBodyDataLastError lastError;
 
         /**
-         * <p>已生效的完整元数据键值列表，含常量和系统变量结果；涉及检索投影的补丁在新结果发布前不覆盖旧生效值。</p>
+         * <p>The complete list of effective metadata key-value pairs, including constants and system variable results. Patches related to retrieval projection do not overwrite old effective values before new results are published.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;key&quot;:&quot;department&quot;,&quot;value&quot;:&quot;engineering&quot;}]</p>
@@ -429,7 +429,7 @@ public class ProcessProtectedOriginalResponseBody extends TeaModel {
         public java.util.List<ProcessProtectedOriginalResponseBodyDataMetadata> metadata;
 
         /**
-         * <p>默认采用上传文件名，可通过 UpdateAsset 修改显示名称。</p>
+         * <p>The name of the asset. By default, the uploaded file name is used. You can call UpdateAsset to modify the display name.</p>
          * 
          * <strong>example:</strong>
          * <p>guide.pdf</p>
@@ -438,7 +438,7 @@ public class ProcessProtectedOriginalResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>已发布版本存在且资产未禁用、未删除时为 true；重新分块或编辑失败时可能仍为 true，首次处理失败时为 false。</p>
+         * <p>Indicates whether the published result is available. The value is true if a published version exists and the asset is neither disabled nor deleted. The value may still be true if re-chunking or editing fails, and is false if the first processing fails.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -447,7 +447,7 @@ public class ProcessProtectedOriginalResponseBody extends TeaModel {
         public Boolean publishedResultAvailable;
 
         /**
-         * <p>当前原件字节数；上传确认前不返回，确认后返回经 OSS HEAD 校验的实际大小。</p>
+         * <p>The size of the current original file in bytes. This field is not returned before the upload is confirmed. After confirmation, the actual size verified by an OSS HEAD request is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>102400</p>
@@ -456,7 +456,7 @@ public class ProcessProtectedOriginalResponseBody extends TeaModel {
         public Long sizeBytes;
 
         /**
-         * <p>源文件最后修改时间，UTC epoch 毫秒；未提供时不返回。</p>
+         * <p>The last modification time of the source file in UTC epoch milliseconds. This field is not returned if the time is not provided.</p>
          * 
          * <strong>example:</strong>
          * <p>1793066400000</p>
@@ -465,7 +465,7 @@ public class ProcessProtectedOriginalResponseBody extends TeaModel {
         public Long sourceModifiedTime;
 
         /**
-         * <p>资产导入渠道，如 UPLOAD、OSS；由平台根据可信接入路径记录，不用于授予访问权限。</p>
+         * <p>The import channel of the asset, such as UPLOAD or OSS. This is recorded by the platform based on the trusted access path and is not used to grant access permissions.</p>
          * 
          * <strong>example:</strong>
          * <p>UPLOAD</p>
@@ -474,7 +474,7 @@ public class ProcessProtectedOriginalResponseBody extends TeaModel {
         public String sourceType;
 
         /**
-         * <p>原件来源的 URI，仅用于溯源，不是下载授权，也不触发服务端抓取。</p>
+         * <p>The URI of the original file source. This is used only for tracing. It does not authorize downloads or trigger server-side fetching.</p>
          * 
          * <strong>example:</strong>
          * <p>oss://source-bucket/path/guide.pdf</p>
@@ -483,7 +483,7 @@ public class ProcessProtectedOriginalResponseBody extends TeaModel {
         public String sourceUri;
 
         /**
-         * <p>文档当前上传或处理状态。上传、重建和 Chunk 正文编辑均通过 GetAsset 轮询；PENDING 为等待处理，PROCESSING 为正在处理，完成发布后为 COMPLETED，最终失败为 FAILED 并返回 lastError。不表示某次历史请求的结果。首次处理失败没有可读结果；覆盖上传、重建或编辑期间以及失败后，已发布结果在启用和删除状态允许时仍可读。</p>
+         * <p>The current upload or processing status of the document. Upload, rebuild, and chunk body editing are all polled by using GetAsset. PENDING indicates that the task is waiting to be processed, PROCESSING indicates that the task is being processed, COMPLETED indicates that the publication is complete, and FAILED indicates that the final processing failed and lastError is returned. This field does not indicate the result of a specific historical request. No readable result is available if the first processing fails. During overwrite upload, rebuild, or editing, and after a failure, the published result remains readable if the enabled and deleted statuses allow it.</p>
          * 
          * <strong>example:</strong>
          * <p>PROCESSING</p>
@@ -492,7 +492,7 @@ public class ProcessProtectedOriginalResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>ISO 8601 UTC 时间。</p>
+         * <p>The creation time in ISO 8601 UTC format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-10-27T02:05:00Z</p>
@@ -501,7 +501,7 @@ public class ProcessProtectedOriginalResponseBody extends TeaModel {
         public String updatedAt;
 
         /**
-         * <p>资产所属工作空间。</p>
+         * <p>The workspace to which the asset belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>ws-001</p>

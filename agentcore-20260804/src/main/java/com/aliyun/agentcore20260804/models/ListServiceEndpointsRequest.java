@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListServiceEndpointsRequest extends TeaModel {
     /**
-     * <p>Filters by the target agent ID.</p>
+     * <p>Filters the results by target agent ID.</p>
      * 
      * <strong>example:</strong>
      * <p>agent-123456</p>
@@ -14,7 +14,7 @@ public class ListServiceEndpointsRequest extends TeaModel {
     public String agentId;
 
     /**
-     * <p>Filters by the target agent version.</p>
+     * <p>Filters the results by target agent version number.</p>
      * 
      * <strong>example:</strong>
      * <p>v1</p>
@@ -23,7 +23,7 @@ public class ListServiceEndpointsRequest extends TeaModel {
     public String agentVersion;
 
     /**
-     * <p>Filters by collaboration component type. Valid values: MATRIX_CLIENT, MATRIX_FEDERATION, and ELEMENT_WEB.</p>
+     * <p>Filters the results by collaboration component type. Valid values: MATRIX_CLIENT, MATRIX_FEDERATION, and ELEMENT_WEB.</p>
      * 
      * <strong>example:</strong>
      * <p>ELEMENT_WEB</p>
@@ -41,7 +41,7 @@ public class ListServiceEndpointsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The cursor used to query the next page. Do not specify this parameter for the first call. For subsequent calls, specify the nextToken value returned from the previous call.</p>
+     * <p>The cursor for querying the next page. Do not specify this parameter for the first call. For subsequent calls, specify the nextToken value returned from the previous call.</p>
      * 
      * <strong>example:</strong>
      * <p>djE6YWdlbnRjb3JlLnNlcnZpY2UtZW5kcG9pbnQubGlzdDoyMA</p>
@@ -50,7 +50,7 @@ public class ListServiceEndpointsRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>Filters by the workspace resource binding ID of the target collaboration component.</p>
+     * <p>Filters the results by the workspace resource binding ID of the target collaboration component.</p>
      * 
      * <strong>example:</strong>
      * <p>wrb-123456</p>
@@ -59,7 +59,7 @@ public class ListServiceEndpointsRequest extends TeaModel {
     public String resourceBindingId;
 
     /**
-     * <p>Filters by service endpoint status. Valid values: CREATING, READY, UPDATING, DEGRADED, DISABLED, and DELETING.</p>
+     * <p>Filters the results by service endpoint status. Valid values: CREATING, READY, UPDATING, DEGRADED, DISABLED, and DELETING.</p>
      * 
      * <strong>example:</strong>
      * <p>READY</p>
@@ -68,7 +68,7 @@ public class ListServiceEndpointsRequest extends TeaModel {
     public String status;
 
     /**
-     * <p>Filters by target type. Valid values: AGENT_VERSION and TEAM_COLLABORATION.</p>
+     * <p>Filters the results by target type. Valid values: AGENT_VERSION and TEAM_COLLABORATION.</p>
      * 
      * <strong>example:</strong>
      * <p>AGENT_VERSION</p>

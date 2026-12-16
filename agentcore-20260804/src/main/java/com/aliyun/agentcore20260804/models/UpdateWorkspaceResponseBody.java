@@ -14,7 +14,7 @@ public class UpdateWorkspaceResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The updated workspace details.</p>
+     * <p>The details of the updated workspace.</p>
      */
     @NameInMap("data")
     public UpdateWorkspaceResponseBodyData data;
@@ -110,6 +110,15 @@ public class UpdateWorkspaceResponseBody extends TeaModel {
 
     public static class UpdateWorkspaceResponseBodyDataNetworkConfigurationVpc extends TeaModel {
         /**
+         * <p>The ID of the egress security group for the VPC.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sg-bp1234567890</p>
+         */
+        @NameInMap("egressSecurityGroupId")
+        public String egressSecurityGroupId;
+
+        /**
          * <p>Specifies whether to enable VPC networking.</p>
          * 
          * <strong>example:</strong>
@@ -117,6 +126,15 @@ public class UpdateWorkspaceResponseBody extends TeaModel {
          */
         @NameInMap("enabled")
         public Boolean enabled;
+
+        /**
+         * <p>The ID of the ingress security group for the VPC.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sg-bp1234567890</p>
+         */
+        @NameInMap("ingressSecurityGroupId")
+        public String ingressSecurityGroupId;
 
         /**
          * <p>The list of vSwitch IDs.</p>
@@ -138,12 +156,28 @@ public class UpdateWorkspaceResponseBody extends TeaModel {
             return TeaModel.build(map, self);
         }
 
+        public UpdateWorkspaceResponseBodyDataNetworkConfigurationVpc setEgressSecurityGroupId(String egressSecurityGroupId) {
+            this.egressSecurityGroupId = egressSecurityGroupId;
+            return this;
+        }
+        public String getEgressSecurityGroupId() {
+            return this.egressSecurityGroupId;
+        }
+
         public UpdateWorkspaceResponseBodyDataNetworkConfigurationVpc setEnabled(Boolean enabled) {
             this.enabled = enabled;
             return this;
         }
         public Boolean getEnabled() {
             return this.enabled;
+        }
+
+        public UpdateWorkspaceResponseBodyDataNetworkConfigurationVpc setIngressSecurityGroupId(String ingressSecurityGroupId) {
+            this.ingressSecurityGroupId = ingressSecurityGroupId;
+            return this;
+        }
+        public String getIngressSecurityGroupId() {
+            return this.ingressSecurityGroupId;
         }
 
         public UpdateWorkspaceResponseBodyDataNetworkConfigurationVpc setVSwitchIds(java.util.List<String> vSwitchIds) {
@@ -166,7 +200,7 @@ public class UpdateWorkspaceResponseBody extends TeaModel {
 
     public static class UpdateWorkspaceResponseBodyDataNetworkConfiguration extends TeaModel {
         /**
-         * <p>The configuration value for the private ingress switch.</p>
+         * <p>The configuration value of the private network ingress switch.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -175,7 +209,7 @@ public class UpdateWorkspaceResponseBody extends TeaModel {
         public Boolean privateIngressEnabled;
 
         /**
-         * <p>Returns the target configuration value. Updating indicates that the change is still being executed, and UpdateFailed indicates that the current change failed. This parameter only controls the use of the platform public egress for the latest versions of managed and custom agents. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.</p>
+         * <p>Returns the target configuration value. Updating indicates that the change is still being executed, and UpdateFailed indicates that the current change failed. This parameter only controls whether the latest versions of managed and custom agents use the public network egress of the platform. It does not control fixed historical versions, model or MCP proxy egresses, or the public network egress of the user VPC.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -184,7 +218,7 @@ public class UpdateWorkspaceResponseBody extends TeaModel {
         public Boolean publicEgressEnabled;
 
         /**
-         * <p>Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. When disabled, the public ingress for all agent endpoints in the workspace is closed. When re-enabled, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter.</p>
+         * <p>Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. When disabled, the public network ingress for all agent endpoints in the workspace is closed, and the original public network ingress is restored when re-enabled. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -257,7 +291,7 @@ public class UpdateWorkspaceResponseBody extends TeaModel {
         public String bucketName;
 
         /**
-         * <p>The workspace name.</p>
+         * <p>The name of the workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>production-agents-v2</p>
@@ -272,7 +306,7 @@ public class UpdateWorkspaceResponseBody extends TeaModel {
         public UpdateWorkspaceResponseBodyDataNetworkConfiguration networkConfiguration;
 
         /**
-         * <p>The ID of the region where the workspace resides.</p>
+         * <p>The ID of the region where the workspace is located.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -281,7 +315,7 @@ public class UpdateWorkspaceResponseBody extends TeaModel {
         public String regionId;
 
         /**
-         * <p>The workspace status. Valid values: Initializing, Initialized, Deleting, and Deleted.</p>
+         * <p>The status of the workspace. Valid values: Initializing, Initialized, Deleting, and Deleted.</p>
          * 
          * <strong>example:</strong>
          * <p>Initialized</p>
@@ -299,7 +333,7 @@ public class UpdateWorkspaceResponseBody extends TeaModel {
         public String storageType;
 
         /**
-         * <p>The tenant ID.</p>
+         * <p>The ID of the tenant.</p>
          * 
          * <strong>example:</strong>
          * <p>tenant-123456</p>
@@ -308,7 +342,7 @@ public class UpdateWorkspaceResponseBody extends TeaModel {
         public String tenantId;
 
         /**
-         * <p>The ID of the workspace.</p>
+         * <p>The workspace ID.</p>
          * 
          * <strong>example:</strong>
          * <p>ws-123456</p>

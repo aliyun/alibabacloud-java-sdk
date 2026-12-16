@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListProtectedKnowledgeBaseAssetsResponseBody extends TeaModel {
     /**
-     * <p>Returns SUCCESS if the request is successful, or the corresponding error code if the request fails.</p>
+     * <p>The business status code. SUCCESS is returned if the request succeeds, and the corresponding error code is returned if the request fails.</p>
      * 
      * <strong>example:</strong>
      * <p>SUCCESS</p>
@@ -38,7 +38,7 @@ public class ListProtectedKnowledgeBaseAssetsResponseBody extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The processing result of the request. If the request fails, check the cause based on the code.</p>
+     * <p>The processing result of the request. If the request fails, check the cause based on the code parameter.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -47,7 +47,7 @@ public class ListProtectedKnowledgeBaseAssetsResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>Pass this token as is to continue pagination. If the token is empty, pagination ends. Do not use totalCount to determine the next page. Cross-page snapshots are not guaranteed during concurrent uploads, overwrites, deletions, or status changes.</p>
+     * <p>The token used to continue pagination. Pass this token as is to retrieve the next page. If it is empty, pagination ends. Do not use totalCount to determine the next page. Cross-page snapshots are not guaranteed during concurrent uploads, overwrites, deletions, or status changes.</p>
      * 
      * <strong>example:</strong>
      * <p>asset-020</p>
@@ -65,7 +65,7 @@ public class ListProtectedKnowledgeBaseAssetsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Returns true if the request is successful, and false if the request fails.</p>
+     * <p>Indicates whether the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -186,7 +186,7 @@ public class ListProtectedKnowledgeBaseAssetsResponseBody extends TeaModel {
 
     public static class ListProtectedKnowledgeBaseAssetsResponseBodyItemsChunkConfiguration extends TeaModel {
         /**
-         * <p>This parameter is required when the strategy is BY_HEADING, and the value ranges from 1 to 6. Headings at or below this level are used as boundaries. Deeper headings are kept in the body text. Overlong sections fall back to paragraphs or sentences. Documents without headings fall back to intelligent splitting. This parameter is ignored for other strategies and is verified by the backend based on the strategy.</p>
+         * <p>The heading split level. This parameter is required when the strategy is BY_HEADING, and the value ranges from 1 to 6. Headings at or below this level are used as boundaries. Deeper headings are kept in the body text. Overlong sections fall back to paragraphs or sentences. Documents without headings fall back to intelligent splitting. It is ignored for other strategies and verified by the backend based on the strategy.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -195,7 +195,7 @@ public class ListProtectedKnowledgeBaseAssetsResponseBody extends TeaModel {
         public Integer headingLevel;
 
         /**
-         * <p>The value ranges from 1 to 6000 characters. This follows the character length metric of EB and is not the number of tokens. If this parameter is omitted, the server default value is used.</p>
+         * <p>The maximum chunk length. The value ranges from 1 to 6000 characters. It follows the character length standard of EB and is not the number of tokens. If omitted, the server default value is used.</p>
          * 
          * <strong>example:</strong>
          * <p>512</p>
@@ -204,7 +204,7 @@ public class ListProtectedKnowledgeBaseAssetsResponseBody extends TeaModel {
         public Integer maxChunkSize;
 
         /**
-         * <p>This parameter takes effect only when the strategy is BY_LENGTH. The unit is characters, and the default value is 0. The valid value must be greater than or equal to 0 and less than the valid maxChunkSize. The length after overlapping must not exceed the maximum chunk length. This parameter is ignored for other strategies and is verified by the backend based on the strategy.</p>
+         * <p>The overlap length. This parameter takes effect only when the strategy is BY_LENGTH. The unit is characters, and the default value is 0. The valid value must be greater than or equal to 0 and less than the valid maxChunkSize. The length after overlapping still does not exceed the maximum chunk length. It is ignored for other strategies and verified by the backend based on the strategy.</p>
          * 
          * <strong>example:</strong>
          * <p>40</p>
@@ -219,7 +219,7 @@ public class ListProtectedKnowledgeBaseAssetsResponseBody extends TeaModel {
         public ListProtectedKnowledgeBaseAssetsResponseBodyItemsChunkConfigurationPreprocessRules preprocessRules;
 
         /**
-         * <p>This parameter is required and cannot be empty when the strategy is BY_SEPARATOR. The separator is matched as a whole literal string without regular expressions. This parameter is ignored for other strategies.</p>
+         * <p>The separator. This parameter is required and cannot be empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole and does not use regular expressions. It is ignored for other strategies.</p>
          * 
          * <strong>example:</strong>
          * <p>\n\n</p>
@@ -294,7 +294,7 @@ public class ListProtectedKnowledgeBaseAssetsResponseBody extends TeaModel {
 
     public static class ListProtectedKnowledgeBaseAssetsResponseBodyItemsLastError extends TeaModel {
         /**
-         * <p>The stable product error code. Internal task identifiers, stacks, or storage addresses are not returned.</p>
+         * <p>The stable product error code. It does not return internal task identifiers, stacks, or storage addresses.</p>
          * 
          * <strong>example:</strong>
          * <p>ProcessingFailed</p>
@@ -336,7 +336,7 @@ public class ListProtectedKnowledgeBaseAssetsResponseBody extends TeaModel {
 
     public static class ListProtectedKnowledgeBaseAssetsResponseBodyItemsMetadata extends TeaModel {
         /**
-         * <p>The field name declared in metadataSchema. The name must be unique within the same request. Fixed value and system variable fields are generated by the server and cannot be overwritten by customers.</p>
+         * <p>The field name declared in metadataSchema. It must be unique within the same request. Fixed value and system variable fields are generated by the server and cannot be overwritten by customers.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -346,7 +346,7 @@ public class ListProtectedKnowledgeBaseAssetsResponseBody extends TeaModel {
         public String key;
 
         /**
-         * <p>The string parsed according to the schema type. If this parameter is omitted or empty during upload, it indicates that no value is assigned, and the value is populated by the schema. If this parameter is omitted, null, or an empty string in UpdateAsset, it indicates that the key is deleted, and unsubmitted keys remain unchanged. For DATETIME, ISO 8601 with time zone, yyyy-MM-dd HH:mm:ss, or yyyy-MM-dd is accepted.</p>
+         * <p>The string parsed according to the schema type. If omitted or empty during upload, it indicates that no value is assigned and it is filled by the schema. If omitted, null, or an empty string in UpdateAsset, it indicates that the key is deleted, and unsubmitted keys remain unchanged. DATETIME accepts ISO 8601 with time zone, yyyy-MM-dd HH:mm:ss, or yyyy-MM-dd.</p>
          * 
          * <strong>example:</strong>
          * <p>engineering</p>
@@ -379,7 +379,7 @@ public class ListProtectedKnowledgeBaseAssetsResponseBody extends TeaModel {
 
     public static class ListProtectedKnowledgeBaseAssetsResponseBodyItems extends TeaModel {
         /**
-         * <p>The stable ID of the asset. You can specify this ID when creating an asset. If assetId is not specified but clientToken is provided, the platform stably derives the ID based on the resource scope and clientToken. If neither is provided, a new asset is created for each request. If overwrite=true, a new upload session can be registered for the same asset, and the old published version continues to be used before the new result is published.</p>
+         * <p>The stable ID of the asset. You can specify it when creating an asset. If assetId is not specified but clientToken is provided, the platform stably derives it based on the resource scope and clientToken. If neither is provided, a new asset is created for each request. If overwrite is set to true, a new upload session can be registered for the same asset, and the old published version continues to be used before the new result is published.</p>
          * 
          * <strong>example:</strong>
          * <p>asset-001</p>
@@ -388,7 +388,7 @@ public class ListProtectedKnowledgeBaseAssetsResponseBody extends TeaModel {
         public String assetId;
 
         /**
-         * <p>The effective chunk configuration used for the current asset processing. The explicitly uploaded configuration takes precedence over the knowledge base default values. Subsequent modifications to the knowledge base configuration do not change this snapshot.</p>
+         * <p>The effective chunk configuration used for the current asset processing. The explicit configuration uploaded takes precedence over the knowledge base default value. Subsequent modifications to the knowledge base configuration do not change this snapshot.</p>
          */
         @NameInMap("chunkConfiguration")
         public ListProtectedKnowledgeBaseAssetsResponseBodyItemsChunkConfiguration chunkConfiguration;
@@ -412,7 +412,7 @@ public class ListProtectedKnowledgeBaseAssetsResponseBody extends TeaModel {
         public String contentType;
 
         /**
-         * <p>The time in ISO 8601 UTC format.</p>
+         * <p>The creation time in ISO 8601 UTC format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-10-27T02:00:00Z</p>
@@ -421,7 +421,7 @@ public class ListProtectedKnowledgeBaseAssetsResponseBody extends TeaModel {
         public String createdAt;
 
         /**
-         * <p>If disabled, the asset does not participate in regular viewing, retrieval, and downloading. Management APIs are still controlled by management permissions.</p>
+         * <p>Indicates whether the asset is enabled. If disabled, it is excluded from normal viewing, retrieval, and downloading. Management APIs remain subject to management permissions.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -448,7 +448,7 @@ public class ListProtectedKnowledgeBaseAssetsResponseBody extends TeaModel {
         public String knowledgeBaseId;
 
         /**
-         * <p>The desensitized error of the current upload or processing. This error does not contain internal credentials, paths, or run identifiers.</p>
+         * <p>The desensitized error of the current upload or processing. It does not contain internal credentials, paths, or run identifiers.</p>
          */
         @NameInMap("lastError")
         public ListProtectedKnowledgeBaseAssetsResponseBodyItemsLastError lastError;
@@ -463,7 +463,7 @@ public class ListProtectedKnowledgeBaseAssetsResponseBody extends TeaModel {
         public java.util.List<ListProtectedKnowledgeBaseAssetsResponseBodyItemsMetadata> metadata;
 
         /**
-         * <p>The default value is the uploaded file name. You can call UpdateAsset to modify the display name.</p>
+         * <p>The display name of the asset. The default value is the uploaded file name. You can call UpdateAsset to modify the display name.</p>
          * 
          * <strong>example:</strong>
          * <p>guide.pdf</p>
@@ -472,7 +472,7 @@ public class ListProtectedKnowledgeBaseAssetsResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>Returns true if a published version exists and the asset is not disabled or deleted. This value may still be true if re-chunking or editing fails, and is false if the first processing fails.</p>
+         * <p>Indicates whether the published result is available. The value is true if a published version exists and the asset is not disabled or deleted. It may still be true if re-chunking or editing fails, and is false if the first processing fails.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -481,7 +481,7 @@ public class ListProtectedKnowledgeBaseAssetsResponseBody extends TeaModel {
         public Boolean publishedResultAvailable;
 
         /**
-         * <p>The size of the current original file in bytes. This value is not returned before the upload is confirmed. After confirmation, the actual size verified by the OSS HEAD request is returned.</p>
+         * <p>The size of the current original file in bytes. This parameter is not returned before the upload is confirmed. After confirmation, the actual size verified by the OSS HEAD request is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>102400</p>
@@ -490,7 +490,7 @@ public class ListProtectedKnowledgeBaseAssetsResponseBody extends TeaModel {
         public Long sizeBytes;
 
         /**
-         * <p>The last modification time of the source file in UTC epoch milliseconds. This value is not returned if it is not provided.</p>
+         * <p>The last modification time of the source file in UTC epoch milliseconds. This parameter is not returned if it is not provided.</p>
          * 
          * <strong>example:</strong>
          * <p>1793066400000</p>
@@ -499,7 +499,7 @@ public class ListProtectedKnowledgeBaseAssetsResponseBody extends TeaModel {
         public Long sourceModifiedTime;
 
         /**
-         * <p>The import channel of the asset, such as UPLOAD or OSS. This value is recorded by the platform based on the trusted access path and is not used to grant access permissions.</p>
+         * <p>The import channel of the asset, such as UPLOAD or OSS. It is recorded by the platform based on the trusted access path and is not used to grant access permissions.</p>
          * 
          * <strong>example:</strong>
          * <p>UPLOAD</p>
@@ -508,7 +508,7 @@ public class ListProtectedKnowledgeBaseAssetsResponseBody extends TeaModel {
         public String sourceType;
 
         /**
-         * <p>The URI of the original file source. This URI is used only for tracing. It does not authorize downloads or trigger server-side fetching.</p>
+         * <p>The URI of the original file source. It is used only for tracing, not for download authorization, and does not trigger server-side fetching.</p>
          * 
          * <strong>example:</strong>
          * <p>oss://source-bucket/path/guide.pdf</p>
@@ -517,7 +517,7 @@ public class ListProtectedKnowledgeBaseAssetsResponseBody extends TeaModel {
         public String sourceUri;
 
         /**
-         * <p>The current upload or processing status of the document. Upload, rebuild, and chunk body editing are polled through GetAsset. PENDING indicates waiting for processing, PROCESSING indicates processing, COMPLETED indicates that the publication is complete, and FAILED indicates that the final processing failed and lastError is returned. This status does not represent the result of a historical request. No readable result is available if the first processing fails. During overwrite upload, rebuild, or editing, and after a failure, the published result remains readable if the enabled and deleted statuses allow it.</p>
+         * <p>The current upload or processing status of the document. Uploads, rebuilds, and chunk body edits are polled through GetAsset. PENDING indicates waiting for processing, PROCESSING indicates processing, COMPLETED indicates that the publication is complete, and FAILED indicates that the final processing failed and lastError is returned. It does not represent the result of a historical request. There is no readable result if the first processing fails. During overwrite uploads, rebuilds, or edits, and after failures, the published result remains readable if the enabled and deleted statuses allow it.</p>
          * 
          * <strong>example:</strong>
          * <p>PROCESSING</p>
@@ -526,7 +526,7 @@ public class ListProtectedKnowledgeBaseAssetsResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The time in ISO 8601 UTC format.</p>
+         * <p>The creation time in ISO 8601 UTC format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-10-27T02:05:00Z</p>

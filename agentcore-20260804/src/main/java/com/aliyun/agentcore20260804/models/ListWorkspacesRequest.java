@@ -23,7 +23,7 @@ public class ListWorkspacesRequest extends TeaModel {
     public String nextToken;
 
     /**
-     * <p>The ID of the resource group. If you specify this parameter, only workspaces that belong to the resource group are returned.</p>
+     * <p>If specified, only workspaces that belong to the resource group are returned.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfm1234567890</p>

@@ -20,7 +20,7 @@ public class CreateWorkspaceRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>The region ID where the workspace is located.</p>
+     * <p>The ID of the region where the workspace is located.</p>
      * 
      * <strong>example:</strong>
      * <p>cn-hangzhou</p>
@@ -29,7 +29,7 @@ public class CreateWorkspaceRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The resource group to which the workspace belongs. If omitted, the default resource group of the account is used.</p>
+     * <p>Specifies the resource group to which the workspace belongs when it is created. If this parameter is omitted, the default resource group of the account is used.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfm1234567890</p>
@@ -76,7 +76,16 @@ public class CreateWorkspaceRequest extends TeaModel {
 
     public static class CreateWorkspaceRequestBodyNetworkConfigurationVpc extends TeaModel {
         /**
-         * <p>Whether to enable the VPC network.</p>
+         * <p>The ID of the security group bound to the egress direction of the user VPC. If this parameter is omitted, the platform creates an exclusive common egress security group for the workspace in the VPC. If this parameter is specified, the system verifies that the security group exists and matches the tenant, region, and VPC of the workspace. Otherwise, InvalidParameter is returned. The ingress and egress directions are independent of each other, and the same security group ID can be specified for both directions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sg-bp1234567890</p>
+         */
+        @NameInMap("egressSecurityGroupId")
+        public String egressSecurityGroupId;
+
+        /**
+         * <p>Specifies whether to enable the VPC network.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -85,13 +94,22 @@ public class CreateWorkspaceRequest extends TeaModel {
         public Boolean enabled;
 
         /**
-         * <p>The list of vSwitch IDs. At least one vSwitch is required when VPC network is enabled, and all vSwitches must belong to the VPC specified by VpcId.</p>
+         * <p>The ID of the security group bound to the ingress direction of the user VPC. If this parameter is omitted, the platform creates an exclusive common ingress security group for the workspace, which is bound to the dedicated endpoint of the workspace when the VPC ingress is enabled. If this parameter is specified, the system verifies that the security group exists and matches the tenant, region, and VPC of the workspace. Otherwise, InvalidParameter is returned. If the workspace is bound to a VPC but the ingress is not enabled, you can save the ingress security group selection first, and the endpoint is allocated when the ingress is enabled. The ingress and egress directions are independent of each other, and the same security group ID can be specified for both directions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sg-bp1234567890</p>
+         */
+        @NameInMap("ingressSecurityGroupId")
+        public String ingressSecurityGroupId;
+
+        /**
+         * <p>The list of vSwitch IDs. When the VPC network is enabled, the list must contain at least one vSwitch, and all vSwitches must belong to the VPC specified by VpcId.</p>
          */
         @NameInMap("vSwitchIds")
         public java.util.List<String> vSwitchIds;
 
         /**
-         * <p>The user VPC ID.</p>
+         * <p>The ID of the user VPC.</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-bp1234567890</p>
@@ -104,12 +122,28 @@ public class CreateWorkspaceRequest extends TeaModel {
             return TeaModel.build(map, self);
         }
 
+        public CreateWorkspaceRequestBodyNetworkConfigurationVpc setEgressSecurityGroupId(String egressSecurityGroupId) {
+            this.egressSecurityGroupId = egressSecurityGroupId;
+            return this;
+        }
+        public String getEgressSecurityGroupId() {
+            return this.egressSecurityGroupId;
+        }
+
         public CreateWorkspaceRequestBodyNetworkConfigurationVpc setEnabled(Boolean enabled) {
             this.enabled = enabled;
             return this;
         }
         public Boolean getEnabled() {
             return this.enabled;
+        }
+
+        public CreateWorkspaceRequestBodyNetworkConfigurationVpc setIngressSecurityGroupId(String ingressSecurityGroupId) {
+            this.ingressSecurityGroupId = ingressSecurityGroupId;
+            return this;
+        }
+        public String getIngressSecurityGroupId() {
+            return this.ingressSecurityGroupId;
         }
 
         public CreateWorkspaceRequestBodyNetworkConfigurationVpc setVSwitchIds(java.util.List<String> vSwitchIds) {
@@ -132,7 +166,7 @@ public class CreateWorkspaceRequest extends TeaModel {
 
     public static class CreateWorkspaceRequestBodyNetworkConfiguration extends TeaModel {
         /**
-         * <p>Whether to enable private network ingress. A VPC must be bound when enabled. Disabled by default when not specified.</p>
+         * <p>Specifies whether to enable private network ingress access. If this parameter is set to true, a VPC must be bound. If this parameter is not specified, the default value is false.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -141,7 +175,7 @@ public class CreateWorkspaceRequest extends TeaModel {
         public Boolean privateIngressEnabled;
 
         /**
-         * <p>Enabled by default when not specified. Controls only the platform public network egress for the latest version of managed and custom agents; does not control pinned historical versions, model/MCP proxy egress, or the public network egress of the user&quot;s own VPC.</p>
+         * <p>Specifies whether to allow public network egress access from the platform. If this parameter is not specified, the default value is true. This parameter only controls whether the latest versions of managed and custom agents use the public network egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public network egress of the user VPC.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -150,7 +184,7 @@ public class CreateWorkspaceRequest extends TeaModel {
         public Boolean publicEgressEnabled;
 
         /**
-         * <p>Enabled by default when not specified. When disabled, all Agent Endpoint public network entries in the workspace are closed, and the original public network entries are restored when re-enabled; INNER_DIRECT and user VPC entries are not affected, and collaboration and Element Web entries are not within the scope of control. When set to false, the workspace VPC must be enabled.</p>
+         * <p>Specifies whether to allow public network ingress access. If this parameter is not specified, the default value is true. If this parameter is set to false, the public network entrances of all agent endpoints in the workspace are closed. If this parameter is set to true again, the original public network entrances are restored. INNER_DIRECT and user VPC entrances are not affected. Collaboration and Element Web entrances are not controlled by this parameter. If this parameter is set to false, the workspace VPC must be enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -159,7 +193,7 @@ public class CreateWorkspaceRequest extends TeaModel {
         public Boolean publicIngressEnabled;
 
         /**
-         * <p>The user VPC network configuration.</p>
+         * <p>The VPC network configuration of the user.</p>
          */
         @NameInMap("vpc")
         public CreateWorkspaceRequestBodyNetworkConfigurationVpc vpc;
@@ -205,7 +239,7 @@ public class CreateWorkspaceRequest extends TeaModel {
 
     public static class CreateWorkspaceRequestBody extends TeaModel {
         /**
-         * <p>If specified, the workspace will directly bind to this existing AgentSpace (instead of creating a new one), and its associated CMS workspace is determined by the server-side lookup result, so CmsWorkspace validation is not required in this case. When the workspace is deleted, only the binding is removed and this AgentSpace is not deleted. Must match the current account and region, and the associated CMS workspace must be resolvable via server-side lookup; otherwise, InvalidParameter is returned.</p>
+         * <p>The name of the existing AgentSpace of the user. If this parameter is specified, the workspace is directly bound to the AgentSpace without creating a new one. The CloudMonitor workspace to which the AgentSpace belongs is subject to the server-side reverse lookup result, and the CmsWorkspace parameter does not need to be verified. When the workspace is deleted, it is only unbound, and the AgentSpace is not deleted. The AgentSpace must match the current account and region, and the associated CloudMonitor workspace must be obtained through reverse lookup. Otherwise, InvalidParameter is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>my-agent-space</p>
@@ -214,7 +248,7 @@ public class CreateWorkspaceRequest extends TeaModel {
         public String agentSpace;
 
         /**
-         * <p>If specified, the workspace will bind to this existing CMS workspace and the platform will not create a new one; when the workspace is deleted, only the binding is removed and this CMS workspace is not deleted. Must match the current account and region; otherwise, InvalidParameter is returned.</p>
+         * <p>The name of the existing CloudMonitor workspace of the user. If this parameter is specified, the workspace is bound to the CloudMonitor workspace, and the platform does not create a new one. When the workspace is deleted, it is only unbound, and the CloudMonitor workspace is not deleted. The CloudMonitor workspace must match the current account and region. Otherwise, InvalidParameter is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>my-cms-workspace</p>
@@ -239,7 +273,7 @@ public class CreateWorkspaceRequest extends TeaModel {
         public CreateWorkspaceRequestBodyNetworkConfiguration networkConfiguration;
 
         /**
-         * <p>An optional JSON string for the Workspace Skill security scan policy. When omitted, the existing legacy behavior is maintained.</p>
+         * <p>The optional JSON string of the workspace skill security scan policy. If this parameter is omitted, the existing compatibility behavior is maintained.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;enabled&quot;:false,&quot;minBlockRiskLevel&quot;:&quot;medium&quot;,&quot;maxSkipRatio&quot;:0.8}</p>
@@ -248,7 +282,7 @@ public class CreateWorkspaceRequest extends TeaModel {
         public String scanPolicy;
 
         /**
-         * <p>The workspace storage type. PLATFORM indicates platform-managed storage, and PRIVATE indicates user private OSS storage.</p>
+         * <p>The storage type of the workspace. PLATFORM indicates platform-managed storage, and PRIVATE indicates user-owned private Object Storage Service (OSS) storage.</p>
          * 
          * <strong>example:</strong>
          * <p>PRIVATE</p>

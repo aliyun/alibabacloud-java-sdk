@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateCustomAgentResponseBody extends TeaModel {
     /**
-     * <p>The result code of the request. The value is SUCCESS when the request succeeds.</p>
+     * <p>The result code of the request. The value is SUCCESS if the request succeeds.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -15,14 +15,14 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The latest submitted configuration and status of the custom code or image agent. A successful response indicates that the request is accepted, but the configuration may not have taken effect yet.</p>
+     * <p>The latest submitted configuration and status of the custom code or image agent. A successful response indicates that the request is accepted, but the configuration may not have taken effect.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("data")
     public UpdateCustomAgentResponseBodyData data;
 
     /**
-     * <p>The HTTP status code of the request. The value is 200 when the request succeeds.</p>
+     * <p>The HTTP status code of the request. The value is 200 if the request succeeds.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -32,7 +32,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
     public Integer httpStatusCode;
 
     /**
-     * <p>The description of the processing result for the request. The value is success when the request succeeds.</p>
+     * <p>The result description of the request. The value is success if the request succeeds.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -52,7 +52,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was processed successfully. A value of true indicates that the request was processed successfully. However, a successful creation, update, or deletion does not mean that the backend operation is complete.</p>
+     * <p>Indicates whether the request was successful. A value of true indicates that the request was successful. A successful creation, update, or deletion does not mean that the background operation is complete.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("success")
@@ -113,7 +113,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
 
     public static class UpdateCustomAgentResponseBodyDataAgenticFsMounts extends TeaModel {
         /**
-         * <p>The absolute mount path in the container, such as <code>/data/train</code>. Mount targets must not be duplicated or form parent-child directory overrides, and must avoid platform-reserved directories.</p>
+         * <p>The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or form parent-child directory overwrites, and must avoid platform reserved directories.</p>
          * 
          * <strong>example:</strong>
          * <p>/mnt/agenticfs/data</p>
@@ -122,7 +122,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
         public String mountPath;
 
         /**
-         * <p>The relative directory within the mounted access point.</p>
+         * <p>The relative directory in the mounted access point.</p>
          * 
          * <strong>example:</strong>
          * <p>workspace/data</p>
@@ -131,7 +131,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
         public String path;
 
         /**
-         * <p>Specifies whether the mount is read-only. A value of true indicates read-only, and a value of false indicates read and write.</p>
+         * <p>Specifies whether the mount is read-only. A value of true indicates that the mount is read-only. A value of false indicates that the mount is readable and writable.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -140,7 +140,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
         public Boolean readOnly;
 
         /**
-         * <p>The AgenticFS access point domain name used for mounting.</p>
+         * <p>The domain name of the AgenticFS access point used for mounting.</p>
          * 
          * <strong>example:</strong>
          * <p>ap-0123456789abcdef0.0123456789-vlm36.cn-hangzhou.nas.aliyuncs.com</p>
@@ -189,7 +189,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
 
     public static class UpdateCustomAgentResponseBodyDataArtifactCode extends TeaModel {
         /**
-         * <p>The startup command for the code package. This parameter is required in code package mode. The working directory is the root directory of the extracted code, which is /code. Example: python main.py. Quotes and escape characters are supported. Environment variables, pipes, and logical operations are not automatically expanded. For complex commands, use a script within the package.</p>
+         * <p>The startup command of the code package. This parameter is required in code package mode. The working directory is the root directory of the extracted code, which is /code. Example: python main.py. Quotes and escape characters are supported. Environment variables, pipes, and logical operations are not automatically expanded. For complex commands, use scripts within the package.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -199,7 +199,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
         public String entrypoint;
 
         /**
-         * <p>The code runtime environment identifier of the current saved configuration. The runtime image uses the saved snapshot. Adding a new version to the directory does not automatically change the existing configuration.</p>
+         * <p>The identifier of the code runtime environment for the currently saved configuration. The runtime image uses a saved snapshot. Adding a new version to the catalog does not automatically change the existing configuration.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -209,7 +209,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
         public String languageRuntime;
 
         /**
-         * <p>The oss:// address of the platform-fixed code package referenced by the current saved configuration, excluding the signature parameters of the source HTTPS link. You can use this to reuse an existing code package. To download the content, call GetAgentCodePackageDownloadUrl.</p>
+         * <p>The oss:// address of the platform-fixed code package referenced by the currently saved configuration. This address does not include the signature parameters of the source HTTPS link. You can use it to reuse existing code packages. To download the content, call GetAgentCodePackageDownloadUrl.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -251,7 +251,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
 
     public static class UpdateCustomAgentResponseBodyDataArtifactContainer extends TeaModel {
         /**
-         * <p>The account to which the ACR image belongs. By default, this parameter is processed as current. For cross-account access, set this parameter to other.</p>
+         * <p>The account to which the ACR image belongs. By default, this parameter is processed as current. For cross-account access, use other.</p>
          * 
          * <strong>example:</strong>
          * <p>other</p>
@@ -287,7 +287,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
         public String instanceId;
 
         /**
-         * <p>The instance name in the current workspace mapping. This is empty if the mapping is missing.</p>
+         * <p>The instance name in the current workspace mapping. This field is empty if the mapping is missing.</p>
          * 
          * <strong>example:</strong>
          * <p>Production image instance</p>
@@ -305,7 +305,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
         public String namespace;
 
         /**
-         * <p>The ARN of the pull role in the current workspace mapping. A new value is returned after the role is changed. This is empty if the mapping is missing.</p>
+         * <p>The ARN of the pull role in the current workspace mapping. A new value is returned after the role is changed. This field is empty if the mapping is missing.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:ram::1234567890123456:role/acr-pull</p>
@@ -323,7 +323,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
         public String repo;
 
         /**
-         * <p>The resolved digest of the latest saved agent version. For a tag source, the digest resolved at submission is returned. For a digest source, the digest specified at submission is returned. The actual existence of the image is subject to the actual pull or cache task result. This is empty if the digest is missing for historical versions.</p>
+         * <p>The digest of the latest saved agent version. For tag sources, the digest resolved at submission is returned. For digest sources, the digest specified at submission is returned. The existence of the image is subject to the actual pull or cache task result. This field is empty if the digest is missing for historical versions.</p>
          * 
          * <strong>example:</strong>
          * <p>sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</p>
@@ -344,7 +344,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
          * <p>The type of the image source. Valid values:</p>
          * <ul>
          * <li>acr: ACR image.</li>
-         * <li>custom: custom image source.
+         * <li>custom: Custom image source.
          * For the corresponding source configurations, refer to the descriptions of artifact.container and customImage.</li>
          * </ul>
          * <p>This parameter is required.</p>
@@ -452,7 +452,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
 
     public static class UpdateCustomAgentResponseBodyDataArtifact extends TeaModel {
         /**
-         * <p>The code package deployment configuration. This is mutually exclusive with container. The code package uses the ZIP or TAR.GZ format. Dependencies are packaged by the user. The platform does not install dependencies or perform online builds.</p>
+         * <p>The code package deployment configuration. This field is mutually exclusive with container. The code package uses the ZIP or TAR.GZ format. Dependencies are packaged by the user. The platform does not install dependencies or build online.</p>
          */
         @NameInMap("code")
         public UpdateCustomAgentResponseBodyDataArtifactCode code;
@@ -464,7 +464,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
         public UpdateCustomAgentResponseBodyDataArtifactContainer container;
 
         /**
-         * <p>The TCP port that the agent service listens on.</p>
+         * <p>The TCP port listened on by the agent service.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -542,7 +542,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
         public Long fileSize;
 
         /**
-         * <p>The format of the code package.</p>
+         * <p>The code package format.</p>
          * 
          * <strong>example:</strong>
          * <p>zip</p>
@@ -599,7 +599,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
 
     public static class UpdateCustomAgentResponseBodyDataCurrentImagePullNetwork extends TeaModel {
         /**
-         * <p>Required when <code>type=vpc</code>. It must belong to the selected VPC.</p>
+         * <p>The vSwitch ID. This parameter is required when type is set to vpc. It must belong to the selected VPC.</p>
          * 
          * <strong>example:</strong>
          * <p>sg-example</p>
@@ -608,7 +608,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
         public String securityGroupId;
 
         /**
-         * <p>Required when submitting <code>pullNetwork</code>. Validated by the backend. The default value for new creations is public network, which is independent of the agent runtime network.</p>
+         * <p>The type of the pull network. This parameter is required and verified by the backend when submitting <code>pullNetwork</code>. The default value for new creations is public network, which is independent of the agent runtime network.</p>
          * 
          * <strong>example:</strong>
          * <p>public</p>
@@ -617,7 +617,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>Required when <code>type=vpc</code>. It must belong to the selected VPC.</p>
+         * <p>The vSwitch ID. This parameter is required when type is set to vpc. It must belong to the selected VPC.</p>
          * 
          * <strong>example:</strong>
          * <p>vsw-example</p>
@@ -626,7 +626,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
         public String vSwitchId;
 
         /**
-         * <p>Required when <code>type=vpc</code>. The associated account and region are validated by the backend.</p>
+         * <p>The VPC ID. This parameter is required when type is set to vpc. The associated account and region are verified by the backend.</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-example</p>
@@ -684,7 +684,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
         public String digest;
 
         /**
-         * <p>The original image address for the custom source.</p>
+         * <p>The original image address of the custom source.</p>
          * 
          * <strong>example:</strong>
          * <p>registry.example.com/team/agent:v1</p>
@@ -711,7 +711,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
         public String namespace;
 
         /**
-         * <p>The independent pull network for custom sources.</p>
+         * <p>The dedicated pull network for custom sources.</p>
          */
         @NameInMap("pullNetwork")
         public UpdateCustomAgentResponseBodyDataCurrentImagePullNetwork pullNetwork;
@@ -850,7 +850,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
 
     public static class UpdateCustomAgentResponseBodyDataCustomImagePullNetwork extends TeaModel {
         /**
-         * <p>Required when <code>type=vpc</code>. It must belong to the selected VPC.</p>
+         * <p>The vSwitch ID. This parameter is required when type is set to vpc. It must belong to the selected VPC.</p>
          * 
          * <strong>example:</strong>
          * <p>sg-example</p>
@@ -859,7 +859,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
         public String securityGroupId;
 
         /**
-         * <p>Required when submitting <code>pullNetwork</code>. Validated by the backend. The default value for new creations is public network, which is independent of the agent runtime network.</p>
+         * <p>The type of the pull network. This parameter is required and verified by the backend when submitting <code>pullNetwork</code>. The default value for new creations is public network, which is independent of the agent runtime network.</p>
          * 
          * <strong>example:</strong>
          * <p>public</p>
@@ -868,7 +868,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>Required when <code>type=vpc</code>. It must belong to the selected VPC.</p>
+         * <p>The vSwitch ID. This parameter is required when type is set to vpc. It must belong to the selected VPC.</p>
          * 
          * <strong>example:</strong>
          * <p>vsw-example</p>
@@ -877,7 +877,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
         public String vSwitchId;
 
         /**
-         * <p>Required when <code>type=vpc</code>. The associated account and region are validated by the backend.</p>
+         * <p>The VPC ID. This parameter is required when type is set to vpc. The associated account and region are verified by the backend.</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-example</p>
@@ -926,7 +926,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
 
     public static class UpdateCustomAgentResponseBodyDataCustomImage extends TeaModel {
         /**
-         * <p>The latest saved source address, which may still be in preparation.</p>
+         * <p>The recently saved source address, which may still be in preparation.</p>
          * 
          * <strong>example:</strong>
          * <p>registry.example.com/team/agent:v1</p>
@@ -1043,7 +1043,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
 
     public static class UpdateCustomAgentResponseBodyDataEnvironment extends TeaModel {
         /**
-         * <p>The latest submitted list of environment variables.</p>
+         * <p>The list of recently submitted environment variables.</p>
          */
         @NameInMap("variables")
         public java.util.List<UpdateCustomAgentResponseBodyDataEnvironmentVariables> variables;
@@ -1075,7 +1075,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
         public Integer healthyThreshold;
 
         /**
-         * <p>The interval between two consecutive health checks, in seconds.</p>
+         * <p>The interval between two health checks, in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -1111,7 +1111,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
         public Integer timeoutSeconds;
 
         /**
-         * <p>The number of consecutive health check failures after which the agent is considered unhealthy.</p>
+         * <p>The number of consecutive health check failures required to mark the agent as unhealthy.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -1239,7 +1239,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
 
     public static class UpdateCustomAgentResponseBodyDataImagePreparation extends TeaModel {
         /**
-         * <p>The current image preparation phase. Configuration acceptance does not indicate deployment success.</p>
+         * <p>The image preparation phase for this task. Configuration acceptance does not mean successful deployment.</p>
          * 
          * <strong>example:</strong>
          * <p>QUEUED</p>
@@ -1248,7 +1248,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
         public String phase;
 
         /**
-         * <p>The task ID submitted by the console for this submission. This is not the RM operationId.</p>
+         * <p>The task ID submitted from the console. This is not the RM operation ID.</p>
          * 
          * <strong>example:</strong>
          * <p>agent-example:1</p>
@@ -1281,7 +1281,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
 
     public static class UpdateCustomAgentResponseBodyDataLatestExecutionError extends TeaModel {
         /**
-         * <p>The reason code for the waiting or execution failure of the latest configuration, which is used to determine the subsequent processing method.</p>
+         * <p>The reason code for the waiting or execution failure of the latest configuration. This code is used to determine the subsequent handling method.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -1291,17 +1291,17 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
         public String code;
 
         /**
-         * <p>The description of the reason why the latest configuration is waiting or failed to execute. Refer to code and retryable to determine what to do next.</p>
+         * <p>The description of the reason why the latest configuration is waiting or failed to execute. Refer to the code and retryable fields to determine what to do next.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>The agent execution failed. Check the configuration and resubmit</p>
+         * <p>Agent execution failed. Check the configuration and resubmit</p>
          */
         @NameInMap("message")
         public String message;
 
         /**
-         * <p>Indicates whether automatic retry is performed. If the value is true, you can query again later. If the value is false, check and fix the configuration based on the reason, and then resubmit.</p>
+         * <p>Specifies whether automatic retry is enabled. If true, you can query again later. If false, check and fix the configuration based on the reason, and then resubmit.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("retryable")
@@ -1340,7 +1340,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
 
     public static class UpdateCustomAgentResponseBodyDataLoggingSls extends TeaModel {
         /**
-         * <p>The name of the Simple Log Service Logstore that receives the agent logs.</p>
+         * <p>The name of the Simple Log Service Logstore that receives agent logs.</p>
          * 
          * <strong>example:</strong>
          * <p>agent-runtime</p>
@@ -1349,7 +1349,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
         public String logstore;
 
         /**
-         * <p>The name of the Simple Log Service project that receives the agent logs.</p>
+         * <p>The name of the Simple Log Service project that receives agent logs.</p>
          * 
          * <strong>example:</strong>
          * <p>my-agent-logs</p>
@@ -1382,7 +1382,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
 
     public static class UpdateCustomAgentResponseBodyDataLogging extends TeaModel {
         /**
-         * <p>The SLS log delivery destination.</p>
+         * <p>The Simple Log Service (SLS) log delivery destination.</p>
          */
         @NameInMap("sls")
         public UpdateCustomAgentResponseBodyDataLoggingSls sls;
@@ -1404,7 +1404,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
 
     public static class UpdateCustomAgentResponseBodyDataNetworkAccessInternet extends TeaModel {
         /**
-         * <p>Specifies whether Internet access is allowed on the agent side. The actual access remains restricted by the workspace.</p>
+         * <p>Specifies whether Internet access is allowed on the agent side. The actual access remains restricted by the workspace configuration.</p>
          */
         @NameInMap("enabled")
         public Boolean enabled;
@@ -1426,7 +1426,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
 
     public static class UpdateCustomAgentResponseBodyDataNetworkAccessVpc extends TeaModel {
         /**
-         * <p>Specifies whether access to the user VPC configured for the workspace is allowed on the agent side. The actual access remains restricted by the workspace.</p>
+         * <p>Specifies whether access to the user VPC configured for the workspace is allowed on the agent side. The actual access remains restricted by the workspace configuration.</p>
          */
         @NameInMap("enabled")
         public Boolean enabled;
@@ -1448,13 +1448,13 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
 
     public static class UpdateCustomAgentResponseBodyDataNetwork extends TeaModel {
         /**
-         * <p>The Internet access configuration of the agent. If this parameter is not configured, Internet access is allowed on the agent side but remains restricted by the workspace.</p>
+         * <p>The Internet access configuration for the agent. If this parameter is not configured, Internet access is allowed on the agent side but remains restricted by the workspace configuration.</p>
          */
         @NameInMap("accessInternet")
         public UpdateCustomAgentResponseBodyDataNetworkAccessInternet accessInternet;
 
         /**
-         * <p>The user VPC access configuration of the agent. If this parameter is not configured, user VPC access is allowed on the agent side but remains restricted by the workspace.</p>
+         * <p>The user VPC access configuration for the agent. If this parameter is not configured, user VPC access is allowed on the agent side but remains restricted by the workspace configuration.</p>
          */
         @NameInMap("accessVpc")
         public UpdateCustomAgentResponseBodyDataNetworkAccessVpc accessVpc;
@@ -1515,7 +1515,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
         public String bucketName;
 
         /**
-         * <p>The absolute mount path in the container, such as <code>/data/train</code>. Mount targets must not be duplicated or form parent-child directory overrides, and must avoid platform-reserved directories.</p>
+         * <p>The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or form parent-child directory overwrites, and must avoid platform reserved directories.</p>
          * 
          * <strong>example:</strong>
          * <p>/mnt/oss/train</p>
@@ -1524,7 +1524,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
         public String mountPath;
 
         /**
-         * <p>The non-empty relative directory prefix within the currently configured bucket.</p>
+         * <p>The non-empty relative directory prefix in the currently configured bucket.</p>
          * 
          * <strong>example:</strong>
          * <p>datasets/train</p>
@@ -1533,7 +1533,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
         public String path;
 
         /**
-         * <p>Specifies whether the mount is read-only. A value of true indicates read-only, and a value of false indicates read and write.</p>
+         * <p>Specifies whether the mount is read-only. A value of true indicates that the mount is read-only. A value of false indicates that the mount is readable and writable.</p>
          */
         @NameInMap("readOnly")
         public Boolean readOnly;
@@ -1579,7 +1579,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
 
     public static class UpdateCustomAgentResponseBodyDataProtocolPaths extends TeaModel {
         /**
-         * <p>The purpose description of the current API path.</p>
+         * <p>The usage description of the current API path.</p>
          * 
          * <strong>example:</strong>
          * <p>AG-UI conversation API</p>
@@ -1622,7 +1622,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
 
     public static class UpdateCustomAgentResponseBodyDataProtocol extends TeaModel {
         /**
-         * <p>The request header configuration for the current protocol, where the key is the name and the value is a string.</p>
+         * <p>The request header configuration for the current protocol. The key is the header name and the value is a string.</p>
          */
         @NameInMap("headers")
         public java.util.Map<String, String> headers;
@@ -1636,9 +1636,9 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
         /**
          * <p>The invocation protocol type. Valid values:</p>
          * <ul>
-         * <li>agui: AG-UI protocol.</li>
-         * <li>openai-chat-completion: OpenAI Chat Completions compatible protocol.</li>
-         * <li>custom: Custom protocol.</li>
+         * <li>agui: AG-UI protocol</li>
+         * <li>openai-chat-completion: OpenAI Chat Completions compatible protocol</li>
+         * <li>custom: custom protocol</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -1728,7 +1728,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
         public Integer maxConcurrentSessionsPerSandbox;
 
         /**
-         * <p>The upper limit of the number of instances in the current configuration.</p>
+         * <p>The maximum number of instances in the current configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -1737,7 +1737,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
         public Integer maxSandboxCount;
 
         /**
-         * <p>The lower limit of the number of instances in the current configuration.</p>
+         * <p>The minimum number of instances in the current configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1746,7 +1746,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
         public Integer minSandboxCount;
 
         /**
-         * <p>The session idle timeout in the current configuration, in seconds.</p>
+         * <p>The maximum session idle time in the current configuration, in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>600</p>
@@ -1803,7 +1803,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
 
     public static class UpdateCustomAgentResponseBodyDataRuntimeSessionPolicy extends TeaModel {
         /**
-         * <p>The name of the HTTP request header used by the session policy. This applies to ISOLATED_HEADER_FIELD.</p>
+         * <p>The name of the HTTP request header used by the session policy. This parameter is applicable to ISOLATED_HEADER_FIELD.</p>
          * 
          * <strong>example:</strong>
          * <p>X-Session-Id</p>
@@ -1812,7 +1812,13 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
         public String headerName;
 
         /**
-         * <p>The session policy type. AFFINITY: session affinity. ISOLATED_HEADER_FIELD: uses the request header specified by headerName to associate sessions. ISOLATED_COOKIE is not recommended. The compatible value DISABLED in the request is returned as AFFINITY.</p>
+         * <p>The session policy type. Valid values:</p>
+         * <ul>
+         * <li>AFFINITY: Indicates session affinity.</li>
+         * <li>ISOLATED_HEADER_FIELD: Associates sessions by using the request header specified by headerName.</li>
+         * <li>ISOLATED_COOKIE: This value is not recommended.
+         * The compatible value DISABLED in the request is returned as AFFINITY.</li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -1846,14 +1852,14 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
 
     public static class UpdateCustomAgentResponseBodyDataRuntime extends TeaModel {
         /**
-         * <p>The compute resource configuration of the agent running instances.</p>
+         * <p>The compute resource configuration of the agent runtime instance.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("compute")
         public UpdateCustomAgentResponseBodyDataRuntimeCompute compute;
 
         /**
-         * <p>The current saved elastic policy configuration, including the switch, the upper and lower limits of the number of instances, the maximum number of concurrent sessions per instance, and the session idle timeout. The upper and lower limits of the number of instances are configurations. The actual number is subject to the snapshot queried by sandboxPhaseCounts.</p>
+         * <p>The saved elastic policy configuration, which includes the enablement status, the upper and lower limits of the number of instances, the maximum number of concurrent sessions per instance, and the session idle timeout. The upper and lower limits of the number of instances are configuration values. The actual number of instances is subject to the snapshot queried by using sandboxPhaseCounts.</p>
          */
         @NameInMap("hpa")
         public UpdateCustomAgentResponseBodyDataRuntimeHpa hpa;
@@ -1926,19 +1932,19 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
         public String agentId;
 
         /**
-         * <p>The NAS storage mount configuration. Currently, the AgenticFS type is supported, which is used to mount file directories in access points to agent runtime instances. This represents the latest submitted NAS mounts.</p>
+         * <p>The NAS storage mount configuration. Currently, the AgenticFS type is supported, which is used to mount file directories in access points to agent runtime instances. This is the latest submitted NAS mount.</p>
          */
         @NameInMap("agenticFsMounts")
         public java.util.List<UpdateCustomAgentResponseBodyDataAgenticFsMounts> agenticFsMounts;
 
         /**
-         * <p>The latest submitted deployment artifact configuration, including the service listening port and ACR container image. To check whether it has taken effect, refer to latestVersionStatus.</p>
+         * <p>The latest submitted deployment artifact configuration, including the service listening port and ACR container image. Refer to latestVersionStatus to determine whether it has taken effect.</p>
          */
         @NameInMap("artifact")
         public UpdateCustomAgentResponseBodyDataArtifact artifact;
 
         /**
-         * <p>The current saved code package information.</p>
+         * <p>The currently saved code package information.</p>
          */
         @NameInMap("codePackageInfo")
         public UpdateCustomAgentResponseBodyDataCodePackageInfo codePackageInfo;
@@ -1953,7 +1959,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
         public String createMode;
 
         /**
-         * <p>The creation time of the agent, in ISO 8601 format. The trailing Z indicates the UTC time zone, and fractional seconds may be included.</p>
+         * <p>The time when the agent was created. The time is in ISO 8601 format, with a trailing Z indicating the UTC time zone. Fractional seconds may be included.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-10-10T06:00:00Z</p>
@@ -1974,7 +1980,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
         public UpdateCustomAgentResponseBodyDataCustomImage customImage;
 
         /**
-         * <p>The deployment method of the agent. Custom code or image agents are deployed and managed by the platform, and the value is MANAGED.</p>
+         * <p>The deployment method of the agent. For custom code or image agents deployed and managed by the platform, the value is MANAGED.</p>
          * 
          * <strong>example:</strong>
          * <p>MANAGED</p>
@@ -1986,7 +1992,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
          * <p>The purpose description of the agent.</p>
          * 
          * <strong>example:</strong>
-         * <p>Custom agent for providing conversation services</p>
+         * <p>Custom agent that provides conversation services</p>
          */
         @NameInMap("description")
         public String description;
@@ -2004,13 +2010,13 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
         public Long effectiveSpecVersion;
 
         /**
-         * <p>The environment variable configuration of the agent process.</p>
+         * <p>The environment variable configuration for the agent process.</p>
          */
         @NameInMap("environment")
         public UpdateCustomAgentResponseBodyDataEnvironment environment;
 
         /**
-         * <p>The HTTP health check configuration of the agent. This parameter is empty if not configured.</p>
+         * <p>The HTTP health check configuration for the agent. This parameter is empty if not configured.</p>
          */
         @NameInMap("healthCheck")
         public UpdateCustomAgentResponseBodyDataHealthCheck healthCheck;
@@ -2029,25 +2035,25 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
         public String imageCacheId;
 
         /**
-         * <p>The summary of the cache preparation acceptance.</p>
+         * <p>The summary of the image cache preparation acceptance.</p>
          */
         @NameInMap("imageCachePreparation")
         public UpdateCustomAgentResponseBodyDataImageCachePreparation imageCachePreparation;
 
         /**
-         * <p>The current associated image preparation task. The phase indicates the acceptance status. Query the preparation API for real-time progress. Normal saves do not create image preparation tasks.</p>
+         * <p>The current associated image preparation task. The phase indicates the acceptance status. Query the preparation API for real-time progress. A normal save operation does not create an image preparation task.</p>
          */
         @NameInMap("imagePreparation")
         public UpdateCustomAgentResponseBodyDataImagePreparation imagePreparation;
 
         /**
-         * <p>The waiting or execution error of the latest configuration version. This is returned only when the version is waiting for retry or fails to execute.</p>
+         * <p>The waiting or execution error of the latest configuration version. This field is returned only when the version is waiting for a retry or has failed to execute.</p>
          */
         @NameInMap("latestExecutionError")
         public UpdateCustomAgentResponseBodyDataLatestExecutionError latestExecutionError;
 
         /**
-         * <p>The current latest configuration version number. Updates with the same configuration may retain the original version number. This field does not indicate that the configuration has taken effect.</p>
+         * <p>The latest configuration version number. Updates to the same configuration may retain the original version number. This field does not indicate that the configuration has taken effect.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -2057,7 +2063,15 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
         public Long latestSpecVersion;
 
         /**
-         * <p>The execution status corresponding to latestSpecVersion. Valid values: pending (waiting for execution), processing (executing), waiting_retry (waiting for retry), succeeded (execution succeeded), failed (execution failed), and superseded (superseded by a subsequent version).</p>
+         * <p>The execution status corresponding to latestSpecVersion. Valid values:</p>
+         * <ul>
+         * <li>pending: Waiting for execution.</li>
+         * <li>processing: Executing.</li>
+         * <li>waiting_retry: Waiting for a retry.</li>
+         * <li>succeeded: Execution succeeded.</li>
+         * <li>failed: Execution failed.</li>
+         * <li>superseded: Superseded by a subsequent version.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>succeeded</p>
@@ -2069,7 +2083,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
         public String latestVersionStatus;
 
         /**
-         * <p>The latest submitted log delivery configuration.</p>
+         * <p>The recently submitted log delivery configuration.</p>
          */
         @NameInMap("logging")
         public UpdateCustomAgentResponseBodyDataLogging logging;
@@ -2085,7 +2099,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The network access configuration of the agent. The actual access scope is also restricted by the network configuration of the workspace.</p>
+         * <p>The network access configuration for the agent. The actual access scope is also restricted by the workspace network configuration.</p>
          */
         @NameInMap("network")
         public UpdateCustomAgentResponseBodyDataNetwork network;
@@ -2127,19 +2141,28 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
         public String roleArn;
 
         /**
-         * <p>The latest submitted runtime configuration, including compute specifications, session policy, and elastic policy.</p>
+         * <p>The latest committed runtime configuration, including compute specifications, session policy, and elastic policy.</p>
          */
         @NameInMap("runtime")
         public UpdateCustomAgentResponseBodyDataRuntime runtime;
 
         /**
-         * <p>The count of instances by runtime phase. Keys include PENDING (creating or initializing), RUNNING (running), HIBERNATING (hibernating), HIBERNATED (hibernated), RESUMING (resuming), TERMINATING (terminating), and FAILED (failed). Only phases that actually occur are returned, and missing keys are treated as 0.</p>
+         * <p>The count of instances by running phase. Keys include PENDING (creating or initializing), RUNNING (running), HIBERNATING (hibernating), HIBERNATED (hibernated), RESUMING (resuming), TERMINATING (terminating), and FAILED (failed). Only phases that actually occur are returned. Missing keys are treated as 0.</p>
          */
         @NameInMap("sandboxPhaseCounts")
         public java.util.Map<String, Long> sandboxPhaseCounts;
 
         /**
-         * <p>The overall status of the agent. Valid values: Creating (the agent is being created), Running (the agent is running), Failed (the agent failed), Updating (the agent is being updated), Deleting (the agent is being deleted), and Deleted (the agent is deleted). To check the execution progress of the latest configuration, query latestVersionStatus.</p>
+         * <p>The overall status of the agent. Valid values:</p>
+         * <ul>
+         * <li>Creating: The agent is being created.</li>
+         * <li>Running: The agent is running.</li>
+         * <li>Failed: The agent failed.</li>
+         * <li>Updating: The agent is being updated.</li>
+         * <li>Deleting: The agent is being deleted.</li>
+         * <li>Deleted: The agent is deleted.
+         * To check the execution progress of the latest configuration, query latestVersionStatus.</li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -2149,7 +2172,7 @@ public class UpdateCustomAgentResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The last update time of the agent, in ISO 8601 format. The trailing Z indicates the UTC time zone, and fractional seconds may be included.</p>
+         * <p>The time when the agent was last updated. The time is in ISO 8601 format, with a trailing Z indicating the UTC time zone. Fractional seconds may be included.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-10-10T06:05:00Z</p>

@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class CreateCustomAgentRequest extends TeaModel {
     /**
-     * <p>The JSON configuration of the custom code or image agent. You must specify name, artifact, roleArn, and runtime.</p>
+     * <p>The JSON configuration of the custom code or image agent. You must provide <code>name</code>, <code>artifact</code>, <code>roleArn</code>, and <code>runtime</code>.</p>
      */
     @NameInMap("body")
     public CreateCustomAgentRequestBody body;
 
     /**
-     * <p>The idempotency token passed through a query parameter. This field is required when explicitly submitting customImage or when container.type is set to custom. It is optional for ACR image and code package submissions. The token must be 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens. Reuse the same token for retries of the same submission. Using the same token for different parameters will be rejected.</p>
+     * <p>The idempotency token passed as a query parameter. This parameter is required when explicitly submitting customImage or container.type=custom. It is optional for ACR image and code package submissions. The token must be 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens. Reuse the same token for retries of the same submission. Using the same token for different parameters will be rejected.</p>
      * 
      * <strong>example:</strong>
      * <p>custom-agent-request-20261010-001</p>
@@ -42,7 +42,7 @@ public class CreateCustomAgentRequest extends TeaModel {
 
     public static class CreateCustomAgentRequestBodyAgenticFsMounts extends TeaModel {
         /**
-         * <p>The absolute mount path in the container, such as /data/train. Mount targets cannot be duplicated or form parent-child overwrites, and must avoid platform-reserved directories.</p>
+         * <p>The absolute mount path in the container, such as <code>/data/train</code>. Mount targets cannot be duplicated or form parent-child overrides, and must avoid platform-reserved directories.</p>
          * 
          * <strong>example:</strong>
          * <p>/mnt/agenticfs/data</p>
@@ -51,7 +51,7 @@ public class CreateCustomAgentRequest extends TeaModel {
         public String mountPath;
 
         /**
-         * <p>An existing non-empty relative directory under the access point. This parameter is required for each mount item and verified by the backend. Root directories, absolute paths, and parent directory traversals are not allowed.</p>
+         * <p>The existing non-empty relative directory under the access point. Required for each mount item. Root directories, absolute paths, or parent directory jumps are not allowed.</p>
          * 
          * <strong>example:</strong>
          * <p>workspace/data</p>
@@ -60,7 +60,7 @@ public class CreateCustomAgentRequest extends TeaModel {
         public String path;
 
         /**
-         * <p>Specifies whether the mount is read-only. A value of true indicates read-only, and false indicates read and write. If omitted, the default value is false.</p>
+         * <p>Specifies whether to mount as read-only. <code>true</code> indicates read-only, and <code>false</code> indicates read and write. If omitted, the default value is <code>false</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -69,7 +69,7 @@ public class CreateCustomAgentRequest extends TeaModel {
         public Boolean readOnly;
 
         /**
-         * <p>The domain name of the access point. This parameter is required for each mount item and verified by the backend. Use the DomainName from the NAS ListAccessPoints response. Do not include the protocol, port, or path.</p>
+         * <p>The access point domain name. Required for each mount item. Obtained from the <code>DomainName</code> in the NAS ListAccessPoints response. Does not include a protocol, port, or path.</p>
          * 
          * <strong>example:</strong>
          * <p>ap-0123456789abcdef0.0123456789-vlm36.cn-hangzhou.nas.aliyuncs.com</p>
@@ -138,7 +138,7 @@ public class CreateCustomAgentRequest extends TeaModel {
         public String languageRuntime;
 
         /**
-         * <p>The source address of the code package. OSS URLs (oss://) or HTTPS object URLs of standard OSS public domain names, including OSS signed URLs, are supported. External sites, custom domains, or extra authentication request headers are not supported. For local uploads, use the sourceUri returned by GetAgentCodePackageUploadUrl. The URL is re-validated and transferred during creation or update. After saving, a fixed oss:// URL of the platform is returned. You can reuse this fixed URL for regular updates.</p>
+         * <p>The source URI of the code package. OSS URLs (oss://) or HTTPS object URLs of standard OSS public domain names (including OSS signed URLs) are supported. Arbitrary external sites, custom domain names, or additional authentication request headers are not supported. After a local upload, use the sourceUri returned by GetAgentCodePackageUploadUrl. The URI is re-validated and transferred during creation or update. After being saved, a fixed oss:// URL of the platform is returned. This fixed URL can be reused for regular updates.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -198,7 +198,7 @@ public class CreateCustomAgentRequest extends TeaModel {
         public String entrypoint;
 
         /**
-         * <p>The original image address for cross-account ACR. This parameter is required when explicitly submitting the source. Specify the address in the format of registry/namespace/repo:tag or registry/namespace/repo@sha256:&lt;64-character lowercase hexadecimal&gt;, omitting the protocol prefix. Both address formats support direct pull and caching.</p>
+         * <p>The original image address for cross-account ACR. This parameter is required when the source is explicitly submitted. Specify registry/namespace/repo:tag or registry/namespace/repo@sha256:&lt;64-character lowercase hexadecimal&gt;, and omit the protocol prefix. Both address formats support direct pulling and caching.</p>
          * 
          * <strong>example:</strong>
          * <p>registry.example.cn-hangzhou.cr.aliyuncs.com/team/agent:v1</p>
@@ -234,7 +234,7 @@ public class CreateCustomAgentRequest extends TeaModel {
         public String repo;
 
         /**
-         * <p>The image tag used for deployment. This parameter cannot be empty. When updating the tag, you must also provide artifact.port and other required image fields.</p>
+         * <p>The image tag used for deployment. This parameter cannot be empty. When updating the tag, you must provide artifact.port and other required image fields at the same time.</p>
          * 
          * <strong>example:</strong>
          * <p>v1.0.0</p>
@@ -243,7 +243,7 @@ public class CreateCustomAgentRequest extends TeaModel {
         public String tag;
 
         /**
-         * <p>The source type of the image. acr indicates an ACR image, and custom indicates a custom image source. For the corresponding source configurations, refer to the descriptions of artifact.container and customImage.</p>
+         * <p>The image source type. A value of acr indicates an ACR image, and custom indicates a custom image source. For the corresponding source configurations, refer to the descriptions of artifact.container and customImage.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -325,13 +325,13 @@ public class CreateCustomAgentRequest extends TeaModel {
 
     public static class CreateCustomAgentRequestBodyArtifact extends TeaModel {
         /**
-         * <p>The code package deployment configuration. This parameter is mutually exclusive with container. You must provide sourceUri, languageRuntime, and entrypoint, and specify artifact.port. ZIP and TAR.GZ formats are supported. Dependencies must be included in the package by the caller.</p>
+         * <p>The code package deployment configuration. This parameter is mutually exclusive with container. You must provide sourceUri, languageRuntime, and entrypoint at the same time, and specify artifact.port. ZIP and TAR.GZ formats are supported. Dependencies must be provided by the caller within the package.</p>
          */
         @NameInMap("code")
         public CreateCustomAgentRequestBodyArtifactCode code;
 
         /**
-         * <p>The container image deployment configuration. This parameter is mutually exclusive with code. For Container Registry (ACR) sources, set type to acr and specify instanceId, namespace, repo, and tag. For custom sources, set type to custom and provide the full customImage.</p>
+         * <p>The container image deployment configuration. This parameter is mutually exclusive with code. For an ACR source, specify type=acr, instanceId, namespace, repo, and tag. For a custom source, specify type=custom and submit the complete customImage.</p>
          */
         @NameInMap("container")
         public CreateCustomAgentRequestBodyArtifactContainer container;
@@ -379,7 +379,7 @@ public class CreateCustomAgentRequest extends TeaModel {
 
     public static class CreateCustomAgentRequestBodyCustomImagePullNetwork extends TeaModel {
         /**
-         * <p>The vSwitch ID. This parameter is required when type=vpc and must belong to the selected VPC.</p>
+         * <p>The vSwitch ID. This parameter is required when type is set to vpc and must belong to the selected VPC.</p>
          * 
          * <strong>example:</strong>
          * <p>sg-example</p>
@@ -388,7 +388,7 @@ public class CreateCustomAgentRequest extends TeaModel {
         public String securityGroupId;
 
         /**
-         * <p>The type of the pull network. This parameter is required when submitting pullNetwork and verified by the backend. The default value for new creations is public network, which is independent of the agent runtime network.</p>
+         * <p>The pull network type. This parameter is required when pullNetwork is submitted and is validated by the backend. A default public network is created, which is independent of the agent runtime network.</p>
          * 
          * <strong>example:</strong>
          * <p>public</p>
@@ -397,7 +397,7 @@ public class CreateCustomAgentRequest extends TeaModel {
         public String type;
 
         /**
-         * <p>The vSwitch ID. This parameter is required when type=vpc and must belong to the selected VPC.</p>
+         * <p>The vSwitch ID. This parameter is required when type is set to vpc and must belong to the selected VPC.</p>
          * 
          * <strong>example:</strong>
          * <p>vsw-example</p>
@@ -406,7 +406,7 @@ public class CreateCustomAgentRequest extends TeaModel {
         public String vSwitchId;
 
         /**
-         * <p>The VPC ID. This parameter is required when type=vpc. The associated account and region are verified by the backend.</p>
+         * <p>The VPC ID. This parameter is required when type is set to vpc. The associated account and region are validated by the backend.</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-example</p>
@@ -455,7 +455,7 @@ public class CreateCustomAgentRequest extends TeaModel {
 
     public static class CreateCustomAgentRequestBodyCustomImage extends TeaModel {
         /**
-         * <p>The complete image address. This parameter is required when submitting customImage and verified by the backend. The format is registry[:port]/repository:tag or registry[:port]/repository@sha256:digest. Multi-level paths are supported. Do not include the protocol or user information.</p>
+         * <p>The image address. This parameter is required when customImage is submitted and is validated by the backend. Specify the full registry[:port]/repository:tag or registry[:port]/repository@sha256:digest format. Multi-level paths are supported. Do not include the protocol or user information.</p>
          * 
          * <strong>example:</strong>
          * <p>registry.example.com/team/agent:v1</p>
@@ -473,7 +473,7 @@ public class CreateCustomAgentRequest extends TeaModel {
         public String password;
 
         /**
-         * <p>The independent pull network configuration. This parameter is required when submitting customImage and verified by the backend. For public networks, only pass type=public.</p>
+         * <p>The pull network configuration. This parameter is required when customImage is submitted and is validated by the backend. Specify the complete independent pull network configuration. For the public network, only pass type=public.</p>
          */
         @NameInMap("pullNetwork")
         public CreateCustomAgentRequestBodyCustomImagePullNetwork pullNetwork;
@@ -543,9 +543,383 @@ public class CreateCustomAgentRequest extends TeaModel {
 
     }
 
+    public static class CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints extends TeaModel {
+        /**
+         * <p>Required. Valid values: 1 to 100.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5</p>
+         */
+        @NameInMap("maxInstances")
+        public Integer maxInstances;
+
+        /**
+         * <p>Required. Valid values: 0 to 100. This value cannot be greater than <code>maxInstances</code> in the same item.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        @NameInMap("minInstances")
+        public Integer minInstances;
+
+        /**
+         * <p>Required only for each trigger point of <code>monthly</code>. Must be non-empty and deduplicated. Valid values are integers from 1 to 31. Each row is selected independently. If a date does not exist in a specific month, it does not trigger and is not postponed to the end of the month. Must be omitted for other cycles.</p>
+         */
+        @NameInMap("monthDays")
+        public java.util.List<Integer> monthDays;
+
+        /**
+         * <p>Required. Format: HH:mm:ss. Interpreted in the time zone of the policy. Accurate to the minute, with the seconds fixed at 00.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>09:00:00</p>
+         */
+        @NameInMap("time")
+        public String time;
+
+        /**
+         * <p>Required only for each trigger point of <code>weekly</code>. Must be non-empty and deduplicated. Valid values are integers from 1 to 7, where 1 represents Monday and 7 represents Sunday. Each row is selected independently. Must be omitted for other cycles.</p>
+         */
+        @NameInMap("weekdays")
+        public java.util.List<Integer> weekdays;
+
+        public static CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints build(java.util.Map<String, ?> map) throws Exception {
+            CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints self = new CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints setMaxInstances(Integer maxInstances) {
+            this.maxInstances = maxInstances;
+            return this;
+        }
+        public Integer getMaxInstances() {
+            return this.maxInstances;
+        }
+
+        public CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints setMinInstances(Integer minInstances) {
+            this.minInstances = minInstances;
+            return this;
+        }
+        public Integer getMinInstances() {
+            return this.minInstances;
+        }
+
+        public CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints setMonthDays(java.util.List<Integer> monthDays) {
+            this.monthDays = monthDays;
+            return this;
+        }
+        public java.util.List<Integer> getMonthDays() {
+            return this.monthDays;
+        }
+
+        public CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints setTime(String time) {
+            this.time = time;
+            return this;
+        }
+        public String getTime() {
+            return this.time;
+        }
+
+        public CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints setWeekdays(java.util.List<Integer> weekdays) {
+            this.weekdays = weekdays;
+            return this;
+        }
+        public java.util.List<Integer> getWeekdays() {
+            return this.weekdays;
+        }
+
+    }
+
+    public static class CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies extends TeaModel {
+        /**
+         * <p>Required only when <code>validity=range</code>. The format is the same as <code>startTime</code>, with the seconds fixed at 00. It must be later than <code>startTime</code>. The interval does not include the end time. For <code>forever</code>, the start and end times must be omitted. Valid dates and cross-field constraints are validated by the console.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-12-01T00:00:00</p>
+         */
+        @NameInMap("endTime")
+        public String endTime;
+
+        /**
+         * <p>Required. Must be unique and stable within the endpoint. Generated by the frontend when added, and retained during editing and retries.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>policy-weekday</p>
+         */
+        @NameInMap("id")
+        public String id;
+
+        /**
+         * <p>Required. <code>5</code> indicates regular, and <code>10</code> indicates high priority. The default selection for new policies is regular. You must explicitly provide this value upon submission, as the API does not set a default value. When the final <code>dynamicPolicy.enabled</code> is <code>true</code>, the validity periods of high-priority policies cannot overlap, except for end-to-end connections. Long-term high-priority policies can overlap with other high-priority policies. When disabled, overlapping drafts can be saved, and the final configuration is validated when re-enabled. The validity of other fields and trigger conflicts within the policy are always validated. <code>priority</code> must be explicitly provided.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5</p>
+         */
+        @NameInMap("priority")
+        public Integer priority;
+
+        /**
+         * <p>Required. <code>daily</code> means every day, <code>weekly</code> means every week, and <code>monthly</code> means every month. Only submit fields corresponding to the specified cycle.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>weekly</p>
+         */
+        @NameInMap("repeat")
+        public String repeat;
+
+        /**
+         * <p>Required only when <code>validity=range</code>. Format: YYYY-MM-DDTHH:mm:ss in the policy time zone, without a time zone offset. The seconds are fixed at 00. The interval includes the start time. Editing retains existing past start times and does not reject updates or retries simply because they are earlier than the current time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-11-01T00:00:00</p>
+         */
+        @NameInMap("startTime")
+        public String startTime;
+
+        /**
+         * <p>Required and non-empty. Each item must be complete. The day of the week or day of the month is configured independently for each item. Within the same policy, identical <code>time</code> values for <code>daily</code> conflict. For <code>weekly</code> or <code>monthly</code>, conflicts occur only when the <code>time</code> is identical and the date sets intersect. This is validated by the console.</p>
+         */
+        @NameInMap("timePoints")
+        public java.util.List<CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints> timePoints;
+
+        /**
+         * <p>Required. A valid IANA time zone. All dates and times in this policy are interpreted in this time zone.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Asia/Shanghai</p>
+         */
+        @NameInMap("timeZone")
+        public String timeZone;
+
+        /**
+         * <p>Required. <code>forever</code> indicates long-term validity, and <code>range</code> indicates short-term validity. After expiration, the policy and its trigger results exit the current calculation, and the remaining policies are recalculated. If no candidates exist, the basic values are restored. The saved configuration is not automatically deleted.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>range</p>
+         */
+        @NameInMap("validity")
+        public String validity;
+
+        public static CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies build(java.util.Map<String, ?> map) throws Exception {
+            CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies self = new CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies setEndTime(String endTime) {
+            this.endTime = endTime;
+            return this;
+        }
+        public String getEndTime() {
+            return this.endTime;
+        }
+
+        public CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies setId(String id) {
+            this.id = id;
+            return this;
+        }
+        public String getId() {
+            return this.id;
+        }
+
+        public CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies setPriority(Integer priority) {
+            this.priority = priority;
+            return this;
+        }
+        public Integer getPriority() {
+            return this.priority;
+        }
+
+        public CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies setRepeat(String repeat) {
+            this.repeat = repeat;
+            return this;
+        }
+        public String getRepeat() {
+            return this.repeat;
+        }
+
+        public CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies setStartTime(String startTime) {
+            this.startTime = startTime;
+            return this;
+        }
+        public String getStartTime() {
+            return this.startTime;
+        }
+
+        public CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies setTimePoints(java.util.List<CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints> timePoints) {
+            this.timePoints = timePoints;
+            return this;
+        }
+        public java.util.List<CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints> getTimePoints() {
+            return this.timePoints;
+        }
+
+        public CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies setTimeZone(String timeZone) {
+            this.timeZone = timeZone;
+            return this;
+        }
+        public String getTimeZone() {
+            return this.timeZone;
+        }
+
+        public CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies setValidity(String validity) {
+            this.validity = validity;
+            return this;
+        }
+        public String getValidity() {
+            return this.validity;
+        }
+
+    }
+
+    public static class CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy extends TeaModel {
+        /**
+         * <p>Required upon creation. If omitted during an update, the original value is retained. Disabling it retains existing policies and restores the basic upper and lower limits. Re-enabling it triggers immediate calculation. When finally enabled, <code>policies</code> cannot be empty.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("enabled")
+        public Boolean enabled;
+
+        /**
+         * <p>Required upon creation. If omitted during an update, the original list is retained. If provided, the entire list is replaced and not merged by ID. To clear the list, you must also ensure that the final <code>enabled</code> value is <code>false</code>. Each item must be complete. Conditional requirements and cross-field constraints are validated by the server. The display order does not indicate priority.</p>
+         */
+        @NameInMap("policies")
+        public java.util.List<CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies> policies;
+
+        public static CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy build(java.util.Map<String, ?> map) throws Exception {
+            CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy self = new CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy setEnabled(Boolean enabled) {
+            this.enabled = enabled;
+            return this;
+        }
+        public Boolean getEnabled() {
+            return this.enabled;
+        }
+
+        public CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy setPolicies(java.util.List<CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies> policies) {
+            this.policies = policies;
+            return this;
+        }
+        public java.util.List<CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies> getPolicies() {
+            return this.policies;
+        }
+
+    }
+
+    public static class CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicy extends TeaModel {
+        /**
+         * <p>Provide the complete configuration upon creation. If omitted during an update, the original configuration is retained. If provided, it is merged by field. Null values are not accepted. The response returns the saved complete configuration. If no dynamic configuration exists historically, it is normalized to <code>enabled=false</code> and <code>policies=[]</code>.</p>
+         */
+        @NameInMap("dynamicPolicy")
+        public CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy dynamicPolicy;
+
+        /**
+         * <p>Independent of <code>dynamicPolicy.enabled</code>. If omitted during an update, the original value is retained.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("enabled")
+        public Boolean enabled;
+
+        /**
+         * <p>Valid values: 0 to 100. This value cannot be less than <code>minSandboxCount</code>. The basic upper and lower limits are used when dynamic scaling is disabled or no candidates exist.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5</p>
+         */
+        @NameInMap("maxSandboxCount")
+        public Integer maxSandboxCount;
+
+        /**
+         * <p>A non-negative integer. Specify this field when explicitly creating a watermark policy. The default value for new forms is 1, and the default value for legacy requests is 0. If omitted during an update, the original value is retained. A value of 0 disables extra reservations. During scheduled periods, the previous value is retained. When the watermark takes effect, it cannot exceed the maximum number of instances multiplied by the number of sessions per instance of the bound version. The watermark cannot be enabled if each instance has only one session.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
+         */
+        @NameInMap("minIdleSessions")
+        public Integer minIdleSessions;
+
+        /**
+         * <p>Valid values: 0 to 100. This value cannot be greater than <code>maxSandboxCount</code>. Submit this field in pairs with <code>maxSandboxCount</code> during an update. If both are omitted, the original values are retained. If dynamic candidates exist, the dynamic results are not overwritten.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        @NameInMap("minSandboxCount")
+        public Integer minSandboxCount;
+
+        /**
+         * <p><code>SESSION_WATERLINE</code> supplements capacity based on the number of idle sessions. <code>SCHEDULED</code> uses enabled non-empty scheduled rules. When updating only the mode, the scheduled switch is toggled synchronously. If both are provided, they must be consistent. Legacy requests can still toggle this through <code>dynamicPolicy</code>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SESSION_WATERLINE</p>
+         */
+        @NameInMap("scalingMode")
+        public String scalingMode;
+
+        public static CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicy build(java.util.Map<String, ?> map) throws Exception {
+            CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicy self = new CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicy();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicy setDynamicPolicy(CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy dynamicPolicy) {
+            this.dynamicPolicy = dynamicPolicy;
+            return this;
+        }
+        public CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy getDynamicPolicy() {
+            return this.dynamicPolicy;
+        }
+
+        public CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicy setEnabled(Boolean enabled) {
+            this.enabled = enabled;
+            return this;
+        }
+        public Boolean getEnabled() {
+            return this.enabled;
+        }
+
+        public CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicy setMaxSandboxCount(Integer maxSandboxCount) {
+            this.maxSandboxCount = maxSandboxCount;
+            return this;
+        }
+        public Integer getMaxSandboxCount() {
+            return this.maxSandboxCount;
+        }
+
+        public CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicy setMinIdleSessions(Integer minIdleSessions) {
+            this.minIdleSessions = minIdleSessions;
+            return this;
+        }
+        public Integer getMinIdleSessions() {
+            return this.minIdleSessions;
+        }
+
+        public CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicy setMinSandboxCount(Integer minSandboxCount) {
+            this.minSandboxCount = minSandboxCount;
+            return this;
+        }
+        public Integer getMinSandboxCount() {
+            return this.minSandboxCount;
+        }
+
+        public CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicy setScalingMode(String scalingMode) {
+            this.scalingMode = scalingMode;
+            return this;
+        }
+        public String getScalingMode() {
+            return this.scalingMode;
+        }
+
+    }
+
     public static class CreateCustomAgentRequestBodyEnvironmentVariables extends TeaModel {
         /**
-         * <p>The name of the environment variable. This parameter cannot be empty and must be unique within the current environment variable list.</p>
+         * <p>The name of the environment variable. It cannot be empty and must be unique within the current list of environment variables.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -611,7 +985,7 @@ public class CreateCustomAgentRequest extends TeaModel {
 
     public static class CreateCustomAgentRequestBodyHealthCheck extends TeaModel {
         /**
-         * <p>This parameter is currently invalid. Omit this field.</p>
+         * <p>This parameter does not take effect. Omit this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -621,7 +995,7 @@ public class CreateCustomAgentRequest extends TeaModel {
         public Integer healthyThreshold;
 
         /**
-         * <p>The interval between two health checks, in seconds. It must be a positive integer. If omitted, the default value is 10.</p>
+         * <p>The interval between two health checks, in seconds. It must be a positive integer. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -630,7 +1004,7 @@ public class CreateCustomAgentRequest extends TeaModel {
         public Integer intervalSeconds;
 
         /**
-         * <p>The HTTP health check path. It must start with a forward slash (/). If omitted, the default value is /healthz.</p>
+         * <p>The HTTP health check path. It must start with a forward slash (/). Default value: /healthz.</p>
          * 
          * <strong>example:</strong>
          * <p>/healthz</p>
@@ -639,7 +1013,7 @@ public class CreateCustomAgentRequest extends TeaModel {
         public String path;
 
         /**
-         * <p>The port accessed for health checks. This field is required when configuring a health check. Valid values: 1 to 65535.</p>
+         * <p>The port accessed for health checks. This parameter is required when a health check is configured. Valid values: 1 to 65535.</p>
          * 
          * <strong>example:</strong>
          * <p>8080</p>
@@ -648,7 +1022,7 @@ public class CreateCustomAgentRequest extends TeaModel {
         public Integer port;
 
         /**
-         * <p>The timeout for a single health check, in seconds. It must be a positive integer and less than intervalSeconds. If omitted, the default value is 2.</p>
+         * <p>The timeout period for a single health check, in seconds. It must be a positive integer and less than intervalSeconds. Default value: 2.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -657,7 +1031,7 @@ public class CreateCustomAgentRequest extends TeaModel {
         public Integer timeoutSeconds;
 
         /**
-         * <p>The number of consecutive health check failures required to mark the instance as unhealthy. It must be a positive integer. If omitted, the default value is 3.</p>
+         * <p>The number of consecutive health check failures required to mark the instance as unhealthy. It must be a positive integer. Default value: 3.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -765,7 +1139,7 @@ public class CreateCustomAgentRequest extends TeaModel {
 
     public static class CreateCustomAgentRequestBodyLogging extends TeaModel {
         /**
-         * <p>The Simple Log Service log delivery destination. When configuring this object, neither project nor logstore can be empty.</p>
+         * <p>The Simple Log Service log delivery destination. When this object is configured, neither project nor logstore can be empty.</p>
          */
         @NameInMap("sls")
         public CreateCustomAgentRequestBodyLoggingSls sls;
@@ -787,7 +1161,7 @@ public class CreateCustomAgentRequest extends TeaModel {
 
     public static class CreateCustomAgentRequestBodyNetworkAccessInternet extends TeaModel {
         /**
-         * <p>Specifies whether to allow the agent to access the Internet. A Boolean value must be provided when configuring accessInternet. For this to take effect, the workspace must also allow Internet access.</p>
+         * <p>Specifies whether to allow the agent to access the Internet. A Boolean value is required when accessInternet is configured. The workspace must also allow Internet access for this setting to take effect.</p>
          */
         @NameInMap("enabled")
         public Boolean enabled;
@@ -809,7 +1183,7 @@ public class CreateCustomAgentRequest extends TeaModel {
 
     public static class CreateCustomAgentRequestBodyNetworkAccessVpc extends TeaModel {
         /**
-         * <p>Specifies whether to allow the agent to access the user VPC configured in the workspace. A Boolean value must be provided when configuring accessVpc. For this to take effect, the workspace must also allow VPC access.</p>
+         * <p>Specifies whether to allow the agent to access the user VPC configured for the workspace. A Boolean value is required when accessVpc is configured. The workspace must also allow VPC access for this setting to take effect.</p>
          */
         @NameInMap("enabled")
         public Boolean enabled;
@@ -831,13 +1205,13 @@ public class CreateCustomAgentRequest extends TeaModel {
 
     public static class CreateCustomAgentRequestBodyNetwork extends TeaModel {
         /**
-         * <p>The Internet access configuration. When this access item is omitted, the agent does not restrict Internet access. However, the workspace must still allow Internet access.</p>
+         * <p>The Internet access configuration. If this item is omitted, Internet access is not restricted on the agent side. However, the workspace must still allow Internet access.</p>
          */
         @NameInMap("accessInternet")
         public CreateCustomAgentRequestBodyNetworkAccessInternet accessInternet;
 
         /**
-         * <p>The user VPC access configuration. When this access item is omitted, the agent does not restrict VPC access. However, the workspace must still be configured to allow access to the user VPC.</p>
+         * <p>The user VPC access configuration. If this item is omitted, VPC access is not restricted on the agent side. However, the workspace must be configured to allow access to the user VPC.</p>
          */
         @NameInMap("accessVpc")
         public CreateCustomAgentRequestBodyNetworkAccessVpc accessVpc;
@@ -889,7 +1263,7 @@ public class CreateCustomAgentRequest extends TeaModel {
 
     public static class CreateCustomAgentRequestBodyOssMounts extends TeaModel {
         /**
-         * <p>The name of the OSS bucket. This field is required for each mount item. The name must be 3 to 63 characters in length and can contain only lowercase letters, digits, and hyphens. It cannot start or end with a hyphen.</p>
+         * <p>The name of the OSS bucket. This parameter is required for each mount item. The name must be 3 to 63 characters in length and can contain only lowercase letters, digits, and hyphens. It cannot start or end with a hyphen.</p>
          * 
          * <strong>example:</strong>
          * <p>my-agent-data</p>
@@ -898,7 +1272,7 @@ public class CreateCustomAgentRequest extends TeaModel {
         public String bucketName;
 
         /**
-         * <p>The absolute mount path in the container, such as /data/train. Mount targets cannot be duplicated or form parent-child overwrites, and must avoid platform-reserved directories.</p>
+         * <p>The absolute mount path in the container, such as <code>/data/train</code>. Mount targets cannot be duplicated or form parent-child overrides, and must avoid platform-reserved directories.</p>
          * 
          * <strong>example:</strong>
          * <p>/mnt/oss/train</p>
@@ -907,7 +1281,7 @@ public class CreateCustomAgentRequest extends TeaModel {
         public String mountPath;
 
         /**
-         * <p>The non-empty relative object directory prefix in the bucket. This field is required for each mount item.</p>
+         * <p>The non-empty relative object directory prefix in the bucket. This parameter is required for each mount item.</p>
          * 
          * <strong>example:</strong>
          * <p>datasets/train</p>
@@ -916,7 +1290,7 @@ public class CreateCustomAgentRequest extends TeaModel {
         public String path;
 
         /**
-         * <p>Specifies whether the mount is read-only. A value of true indicates read-only, and false indicates read and write. If omitted, the default value is false.</p>
+         * <p>Specifies whether to mount as read-only. <code>true</code> indicates read-only, and <code>false</code> indicates read and write. If omitted, the default value is <code>false</code>.</p>
          */
         @NameInMap("readOnly")
         public Boolean readOnly;
@@ -1017,12 +1391,7 @@ public class CreateCustomAgentRequest extends TeaModel {
         public java.util.List<CreateCustomAgentRequestBodyProtocolPaths> paths;
 
         /**
-         * <p>The invocation protocol type. Valid values:</p>
-         * <ul>
-         * <li>agui: AG-UI protocol.</li>
-         * <li>openai-chat-completion: OpenAI Chat Completions compatible protocol.</li>
-         * <li>custom: custom protocol.</li>
-         * </ul>
+         * <p>The invocation protocol type. Valid values: agui: The AG-UI protocol. openai-chat-completion: The OpenAI Chat Completions compatible protocol. custom: A custom protocol.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -1064,7 +1433,7 @@ public class CreateCustomAgentRequest extends TeaModel {
 
     public static class CreateCustomAgentRequestBodyRuntimeCompute extends TeaModel {
         /**
-         * <p>The compute specification. INTERACTIVE indicates 1 vCPU and 2 GiB of memory. STANDARD indicates 2 vCPUs and 4 GiB of memory. HEAVY indicates 4 vCPUs and 8 GiB of memory.</p>
+         * <p>The compute specification. INTERACTIVE: 1 vCPU and 2 GiB of memory. STANDARD: 2 vCPUs and 4 GiB of memory. HEAVY: 4 vCPUs and 8 GiB of memory.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -1106,7 +1475,7 @@ public class CreateCustomAgentRequest extends TeaModel {
         public Integer maxConcurrentSessionsPerSandbox;
 
         /**
-         * <p>The maximum number of instances. Valid values: 0 to 100. Default value: 10. This value cannot be less than minSandboxCount.</p>
+         * <p>The maximum number of instances. Valid values: 0 to 100. Default value: 10. The value cannot be less than minSandboxCount.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -1115,7 +1484,7 @@ public class CreateCustomAgentRequest extends TeaModel {
         public Integer maxSandboxCount;
 
         /**
-         * <p>The minimum number of instances. Valid values: 0 to 100. Default value: 1. This value cannot be greater than maxSandboxCount.</p>
+         * <p>The minimum number of instances. Valid values: 0 to 100. Default value: 1. The value cannot be greater than maxSandboxCount.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1181,7 +1550,7 @@ public class CreateCustomAgentRequest extends TeaModel {
 
     public static class CreateCustomAgentRequestBodyRuntimeSessionPolicy extends TeaModel {
         /**
-         * <p>The name of the request header for session identification. This parameter is required when type is set to ISOLATED_HEADER_FIELD and must be a valid HTTP request header name. Do not specify this parameter for other policies.</p>
+         * <p>The name of the request header used for session identification. This parameter is required when type is set to ISOLATED_HEADER_FIELD and must be a valid HTTP request header name. Do not specify this parameter for other policy types.</p>
          * 
          * <strong>example:</strong>
          * <p>X-Session-Id</p>
@@ -1190,7 +1559,7 @@ public class CreateCustomAgentRequest extends TeaModel {
         public String headerName;
 
         /**
-         * <p>The session policy type. AFFINITY indicates session affinity. ISOLATED_HEADER_FIELD associates sessions by using the request header specified in headerName. ISOLATED_COOKIE is not recommended. DISABLED is a compatibility option, and the response returns AFFINITY.</p>
+         * <p>The session policy type. Valid values: AFFINITY: Session affinity. ISOLATED_HEADER_FIELD: Associates sessions based on the request header specified by headerName. ISOLATED_COOKIE: Not recommended for use. DISABLED: A compatibility option. The response returns AFFINITY.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -1231,13 +1600,13 @@ public class CreateCustomAgentRequest extends TeaModel {
         public CreateCustomAgentRequestBodyRuntimeCompute compute;
 
         /**
-         * <p>The elastic scaling and session configuration. Omitted fields use default values. To retain the original policy during an update, submit the complete hpa object or omit the entire runtime object.</p>
+         * <p>The scaling and session configuration. Omitted fields use default values. To retain the original policy during an update, submit the complete hpa object or omit the entire runtime object.</p>
          */
         @NameInMap("hpa")
         public CreateCustomAgentRequestBodyRuntimeHpa hpa;
 
         /**
-         * <p>The session policy configuration, which is used to set the session affinity method for requests.</p>
+         * <p>The session policy configuration, which specifies how requests are associated with sessions.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("sessionPolicy")
@@ -1294,7 +1663,7 @@ public class CreateCustomAgentRequest extends TeaModel {
         public String accessScope;
 
         /**
-         * <p>The NAS storage mount configuration. Currently, the AgenticFS type is supported and used to mount file directories in access points to agent runtime instances. This is a list of AgenticFS directory mounts. The total number of items in this list and ossMounts cannot exceed 10. If omitted or set to [] during creation, no mounts are configured. If omitted during an update, the existing configuration is retained. If set to [], the mounts are cleared. Null is not accepted.</p>
+         * <p>The NAS storage mount configuration. Currently supports the AgenticFS type, which is used to mount file directories in access points to agent runtime instances. The AgenticFS directory mount list. The total number of items combined with <code>ossMounts</code> cannot exceed 10. If omitted or set to [] during creation, no mounts exist. If omitted during an update, the original value is retained. If set to [], the list is cleared. Null is not accepted.</p>
          */
         @NameInMap("agenticFsMounts")
         public java.util.List<CreateCustomAgentRequestBodyAgenticFsMounts> agenticFsMounts;
@@ -1307,13 +1676,19 @@ public class CreateCustomAgentRequest extends TeaModel {
         public CreateCustomAgentRequestBodyArtifact artifact;
 
         /**
-         * <p>The source of the custom image. This parameter is required when artifact.container.type=custom. Omit this parameter for other sources.</p>
+         * <p>The custom image source. This parameter is required when artifact.container.type is set to custom. Omit this parameter for other sources.</p>
          */
         @NameInMap("customImage")
         public CreateCustomAgentRequestBodyCustomImage customImage;
 
         /**
-         * <p>The description of the agent purpose. The description can be up to 1,024 characters in length after leading and trailing spaces are removed.</p>
+         * <p>Optional. For applicable runtime forms, submit the complete policy in the same request when creating the default endpoint. You must include the master switch, basic upper and lower limits, and the complete <code>dynamicPolicy</code>. For explicit watermarks, you must also specify <code>minIdleSessions</code>. The server saves the agent, default endpoint, and policy in a single creation request. If the request fails, no agent without a default endpoint is left behind. If omitted, the existing creation behavior is followed. You can modify it later by calling UpdateServiceEndpoint.</p>
+         */
+        @NameInMap("defaultEndpointElasticityPolicy")
+        public CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicy defaultEndpointElasticityPolicy;
+
+        /**
+         * <p>The description of the agent&quot;s purpose. The maximum length is 1024 characters after leading and trailing spaces are removed.</p>
          * 
          * <strong>example:</strong>
          * <p>Custom agent that provides conversation services</p>
@@ -1328,19 +1703,19 @@ public class CreateCustomAgentRequest extends TeaModel {
         public CreateCustomAgentRequestBodyEnvironment environment;
 
         /**
-         * <p>The optional HTTP health check configuration. If this object is provided, the port field is required, and other unspecified fields use default values. Omitting this field during creation means no health check is configured. During an update, omitting this top-level field retains the original configuration, and passing null removes the health check.</p>
+         * <p>The optional HTTP health check configuration. If this object is provided, port is required. Unspecified items use default values. Omitting this object during creation means no health check is configured. During an update, omitting this top-level field retains the original configuration, while passing null removes the health check.</p>
          */
         @NameInMap("healthCheck")
         public CreateCustomAgentRequestBodyHealthCheck healthCheck;
 
         /**
-         * <p>The log delivery configuration for the agent. You can specify the Simple Log Service project and Logstore. After a successful creation or update, verify whether logs are delivered normally.</p>
+         * <p>The log delivery configuration for the agent. You can specify the Simple Log Service project and Logstore. After a successful creation or update, verify that logs are delivered properly.</p>
          */
         @NameInMap("logging")
         public CreateCustomAgentRequestBodyLogging logging;
 
         /**
-         * <p>The name of the custom code or image agent. The name must be 1 to 128 characters in length after leading and trailing spaces are removed, and must be unique within the same workspace.</p>
+         * <p>The name of the custom code or image agent. The length is 1 to 128 characters after leading and trailing spaces are removed. The name must be unique within the same workspace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -1350,7 +1725,7 @@ public class CreateCustomAgentRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The network access configuration for the agent. When this object is provided, omitted access items are treated as allowed. The actual accessible range is still limited by the workspace network configuration. To retain the original restrictions during an update, specify both accessInternet and accessVpc.</p>
+         * <p>The network access configuration for the agent. If this object is provided, omitted access items are treated as allowed. The actual accessible scope is still restricted by the workspace network configuration. To retain the original restrictions during an update, specify both accessInternet and accessVpc.</p>
          */
         @NameInMap("network")
         public CreateCustomAgentRequestBodyNetwork network;
@@ -1362,19 +1737,19 @@ public class CreateCustomAgentRequest extends TeaModel {
         public CreateCustomAgentRequestBodyObservability observability;
 
         /**
-         * <p>The list of OSS directory mounts. The total number of items in this list and agenticFsMounts cannot exceed 10. During an update, this list is replaced entirely. Pass [] to clear the list.</p>
+         * <p>The list of OSS directory mounts. The total number of items in this list and agenticFsMounts cannot exceed 10. The entire list is replaced during an update. Pass an empty array [] to clear the list.</p>
          */
         @NameInMap("ossMounts")
         public java.util.List<CreateCustomAgentRequestBodyOssMounts> ossMounts;
 
         /**
-         * <p>The list of invocation protocols supported by the agent. Each item includes the protocol type and optional paths and request headers. During an update, this list is replaced entirely.</p>
+         * <p>The list of invocation protocols supported by the agent. Each item includes the protocol type and optional paths and request headers. The entire list is replaced during an update.</p>
          */
         @NameInMap("protocol")
         public java.util.List<CreateCustomAgentRequestBodyProtocol> protocol;
 
         /**
-         * <p>The ARN of the RAM role used by the agent to access user cloud resources. The role must have permissions to access the cloud resources.</p>
+         * <p>The ARN of the RAM role used by the agent to access user cloud resources. The role must have the permissions required to access the cloud resources.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -1384,14 +1759,14 @@ public class CreateCustomAgentRequest extends TeaModel {
         public String roleArn;
 
         /**
-         * <p>The runtime configuration. You must provide both compute and sessionPolicy. Omitted fields in hpa use default values.</p>
+         * <p>The runtime configuration. You must specify both compute and sessionPolicy. Omitted fields in hpa use default values.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("runtime")
         public CreateCustomAgentRequestBodyRuntime runtime;
 
         /**
-         * <p>If omitted during creation, the default value is false. You can explicitly set it to true or false. New contracts reject null and invalid types. Existing compatibility endpoints are processed according to migration agreements.</p>
+         * <p>If omitted during creation, the default value is false. Explicitly set to true or false. New contracts reject null and invalid types. Existing compatible portals are handled according to migration agreements.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -1400,7 +1775,7 @@ public class CreateCustomAgentRequest extends TeaModel {
         public Boolean useImageCache;
 
         /**
-         * <p>Default value: false. If set to true, the code package or custom image agent mounts the platform or private OSS configured for the current workspace during the initial deployment.</p>
+         * <p>Default value: false. When set to true, the code package or custom image agent mounts the platform or private OSS configured for the current workspace during the initial deployment.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -1451,6 +1826,14 @@ public class CreateCustomAgentRequest extends TeaModel {
         }
         public CreateCustomAgentRequestBodyCustomImage getCustomImage() {
             return this.customImage;
+        }
+
+        public CreateCustomAgentRequestBody setDefaultEndpointElasticityPolicy(CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicy defaultEndpointElasticityPolicy) {
+            this.defaultEndpointElasticityPolicy = defaultEndpointElasticityPolicy;
+            return this;
+        }
+        public CreateCustomAgentRequestBodyDefaultEndpointElasticityPolicy getDefaultEndpointElasticityPolicy() {
+            return this.defaultEndpointElasticityPolicy;
         }
 
         public CreateCustomAgentRequestBody setDescription(String description) {

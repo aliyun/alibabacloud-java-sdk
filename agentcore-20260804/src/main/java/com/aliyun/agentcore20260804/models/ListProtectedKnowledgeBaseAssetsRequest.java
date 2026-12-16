@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListProtectedKnowledgeBaseAssetsRequest extends TeaModel {
     /**
-     * <p>The maximum number of results to return per page. Maximum value: 100. Default value: 20. Only undeleted protected assets are included in the response.</p>
+     * <p>The maximum number of entries to return on a single page. Maximum value: 100. Default value: 20. Only undeleted protected assets are included in the response.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>

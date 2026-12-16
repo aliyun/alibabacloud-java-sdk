@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UploadProtectedOriginalRequest extends TeaModel {
     /**
-     * <p>传输使用 Base64，解码后的原始文件为 1 字节至 50 MiB。</p>
+     * <p>The content is transmitted in Base64 encoding. The decoded original file size ranges from 1 byte to 8 MiB.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("body")
@@ -26,7 +26,7 @@ public class UploadProtectedOriginalRequest extends TeaModel {
 
     public static class UploadProtectedOriginalRequestBody extends TeaModel {
         /**
-         * <p>文件原始字节的标准 Base64 编码。</p>
+         * <p>The standard Base64 encoding of the original bytes of the file.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -36,7 +36,7 @@ public class UploadProtectedOriginalRequest extends TeaModel {
         public String contentBase64;
 
         /**
-         * <p>原件名称及受支持的扩展名。</p>
+         * <p>The name and supported extension of the original document.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

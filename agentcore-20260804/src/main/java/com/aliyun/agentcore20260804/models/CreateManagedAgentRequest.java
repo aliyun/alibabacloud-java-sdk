@@ -11,7 +11,7 @@ public class CreateManagedAgentRequest extends TeaModel {
     public CreateManagedAgentRequestBody body;
 
     /**
-     * <p>The reserved query parameter. The backend does not currently provide idempotency guarantees such as deduplication or result recovery based on this token.</p>
+     * <p>The reserved query parameter. The backend currently does not provide idempotency guarantees for deduplication or restoring original acceptance results based on this identifier.</p>
      * 
      * <strong>example:</strong>
      * <p>client-token-1</p>
@@ -42,7 +42,7 @@ public class CreateManagedAgentRequest extends TeaModel {
 
     public static class CreateManagedAgentRequestBodyAgenticFsMounts extends TeaModel {
         /**
-         * <p>The absolute mount path in the container, such as /data/train. Mount targets cannot be duplicated or form parent-child overwrites, and must avoid platform-reserved directories.</p>
+         * <p>The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or overlap in parent-child relationships, and must avoid platform-reserved directories.</p>
          * 
          * <strong>example:</strong>
          * <p>/mnt/agenticfs/data</p>
@@ -51,7 +51,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public String mountPath;
 
         /**
-         * <p>The existing non-empty relative directory under the access point. This parameter is required and validated by the backend for each mount item. The root directory, absolute paths, and parent directory segments are not allowed.</p>
+         * <p>The existing non-empty relative directory under the access point. This parameter is required for each mount item and validated by the backend. Root directories, absolute paths, and parent directory segments are not allowed.</p>
          * 
          * <strong>example:</strong>
          * <p>workspace/data</p>
@@ -60,7 +60,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public String path;
 
         /**
-         * <p>Specifies whether the mount is read-only. If this parameter is omitted, the default value is false. This parameter does not represent the read-only policy of a RAM role.</p>
+         * <p>Specifies whether the mount is read-only. If omitted, the default value is false. This does not represent a RAM role read-only policy.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -69,7 +69,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public Boolean readOnly;
 
         /**
-         * <p>The access point domain name. This parameter is required and validated by the backend for each mount item. The value cannot contain a protocol, port, or path. Set this parameter to the DomainName value in the response of the NAS ListAccessPoints operation.</p>
+         * <p>The domain name of the access point. This parameter is required for each mount item and validated by the backend. It must not include the protocol, port, or path. Use the DomainName value from the NAS ListAccessPoints response.</p>
          * 
          * <strong>example:</strong>
          * <p>ap-0123456789abcdef0.0123456789-vlm36.cn-hangzhou.nas.aliyuncs.com</p>
@@ -118,7 +118,7 @@ public class CreateManagedAgentRequest extends TeaModel {
 
     public static class CreateManagedAgentRequestBodyContextConfigurationBindings extends TeaModel {
         /**
-         * <p>The ID of the context resource in the current workspace.</p>
+         * <p>The context resource ID in the current workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>kb-example</p>
@@ -203,9 +203,383 @@ public class CreateManagedAgentRequest extends TeaModel {
 
     }
 
+    public static class CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints extends TeaModel {
+        /**
+         * <p>The target maximum number of instances.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5</p>
+         */
+        @NameInMap("maxInstances")
+        public Integer maxInstances;
+
+        /**
+         * <p>The target minimum number of instances.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        @NameInMap("minInstances")
+        public Integer minInstances;
+
+        /**
+         * <p>The day of month list.</p>
+         */
+        @NameInMap("monthDays")
+        public java.util.List<Integer> monthDays;
+
+        /**
+         * <p>The trigger time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>09:00:00</p>
+         */
+        @NameInMap("time")
+        public String time;
+
+        /**
+         * <p>The weekday list.</p>
+         */
+        @NameInMap("weekdays")
+        public java.util.List<Integer> weekdays;
+
+        public static CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints build(java.util.Map<String, ?> map) throws Exception {
+            CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints self = new CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints setMaxInstances(Integer maxInstances) {
+            this.maxInstances = maxInstances;
+            return this;
+        }
+        public Integer getMaxInstances() {
+            return this.maxInstances;
+        }
+
+        public CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints setMinInstances(Integer minInstances) {
+            this.minInstances = minInstances;
+            return this;
+        }
+        public Integer getMinInstances() {
+            return this.minInstances;
+        }
+
+        public CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints setMonthDays(java.util.List<Integer> monthDays) {
+            this.monthDays = monthDays;
+            return this;
+        }
+        public java.util.List<Integer> getMonthDays() {
+            return this.monthDays;
+        }
+
+        public CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints setTime(String time) {
+            this.time = time;
+            return this;
+        }
+        public String getTime() {
+            return this.time;
+        }
+
+        public CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints setWeekdays(java.util.List<Integer> weekdays) {
+            this.weekdays = weekdays;
+            return this;
+        }
+        public java.util.List<Integer> getWeekdays() {
+            return this.weekdays;
+        }
+
+    }
+
+    public static class CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies extends TeaModel {
+        /**
+         * <p>The validity end time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-12-01T00:00:00</p>
+         */
+        @NameInMap("endTime")
+        public String endTime;
+
+        /**
+         * <p>The policy identifier.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>policy-weekday</p>
+         */
+        @NameInMap("id")
+        public String id;
+
+        /**
+         * <p>The policy priority.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5</p>
+         */
+        @NameInMap("priority")
+        public Integer priority;
+
+        /**
+         * <p>The repeat cycle.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>weekly</p>
+         */
+        @NameInMap("repeat")
+        public String repeat;
+
+        /**
+         * <p>The validity start time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-11-01T00:00:00</p>
+         */
+        @NameInMap("startTime")
+        public String startTime;
+
+        /**
+         * <p>The cycle trigger time points.</p>
+         */
+        @NameInMap("timePoints")
+        public java.util.List<CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints> timePoints;
+
+        /**
+         * <p>The policy time zone.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Asia/Shanghai</p>
+         */
+        @NameInMap("timeZone")
+        public String timeZone;
+
+        /**
+         * <p>The policy validity period type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>range</p>
+         */
+        @NameInMap("validity")
+        public String validity;
+
+        public static CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies build(java.util.Map<String, ?> map) throws Exception {
+            CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies self = new CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies setEndTime(String endTime) {
+            this.endTime = endTime;
+            return this;
+        }
+        public String getEndTime() {
+            return this.endTime;
+        }
+
+        public CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies setId(String id) {
+            this.id = id;
+            return this;
+        }
+        public String getId() {
+            return this.id;
+        }
+
+        public CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies setPriority(Integer priority) {
+            this.priority = priority;
+            return this;
+        }
+        public Integer getPriority() {
+            return this.priority;
+        }
+
+        public CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies setRepeat(String repeat) {
+            this.repeat = repeat;
+            return this;
+        }
+        public String getRepeat() {
+            return this.repeat;
+        }
+
+        public CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies setStartTime(String startTime) {
+            this.startTime = startTime;
+            return this;
+        }
+        public String getStartTime() {
+            return this.startTime;
+        }
+
+        public CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies setTimePoints(java.util.List<CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints> timePoints) {
+            this.timePoints = timePoints;
+            return this;
+        }
+        public java.util.List<CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints> getTimePoints() {
+            return this.timePoints;
+        }
+
+        public CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies setTimeZone(String timeZone) {
+            this.timeZone = timeZone;
+            return this;
+        }
+        public String getTimeZone() {
+            return this.timeZone;
+        }
+
+        public CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies setValidity(String validity) {
+            this.validity = validity;
+            return this;
+        }
+        public String getValidity() {
+            return this.validity;
+        }
+
+    }
+
+    public static class CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy extends TeaModel {
+        /**
+         * <p>Specifies whether to enable the dynamic policy.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("enabled")
+        public Boolean enabled;
+
+        /**
+         * <p>The complete dynamic policy list.</p>
+         */
+        @NameInMap("policies")
+        public java.util.List<CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies> policies;
+
+        public static CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy build(java.util.Map<String, ?> map) throws Exception {
+            CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy self = new CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy setEnabled(Boolean enabled) {
+            this.enabled = enabled;
+            return this;
+        }
+        public Boolean getEnabled() {
+            return this.enabled;
+        }
+
+        public CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy setPolicies(java.util.List<CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies> policies) {
+            this.policies = policies;
+            return this;
+        }
+        public java.util.List<CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies> getPolicies() {
+            return this.policies;
+        }
+
+    }
+
+    public static class CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy extends TeaModel {
+        /**
+         * <p>The dynamic policy configuration.</p>
+         */
+        @NameInMap("dynamicPolicy")
+        public CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy dynamicPolicy;
+
+        /**
+         * <p>Specifies whether to enable the automatic elasticity mode.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        @NameInMap("enabled")
+        public Boolean enabled;
+
+        /**
+         * <p>The reserved maximum number of base instances.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5</p>
+         */
+        @NameInMap("maxSandboxCount")
+        public Integer maxSandboxCount;
+
+        /**
+         * <p>The minimum number of idle sessions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
+         */
+        @NameInMap("minIdleSessions")
+        public Integer minIdleSessions;
+
+        /**
+         * <p>The reserved minimum number of base instances.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        @NameInMap("minSandboxCount")
+        public Integer minSandboxCount;
+
+        /**
+         * <p>The endpoint elasticity type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SESSION_WATERLINE</p>
+         */
+        @NameInMap("scalingMode")
+        public String scalingMode;
+
+        public static CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy build(java.util.Map<String, ?> map) throws Exception {
+            CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy self = new CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy();
+            return TeaModel.build(map, self);
+        }
+
+        public CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy setDynamicPolicy(CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy dynamicPolicy) {
+            this.dynamicPolicy = dynamicPolicy;
+            return this;
+        }
+        public CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy getDynamicPolicy() {
+            return this.dynamicPolicy;
+        }
+
+        public CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy setEnabled(Boolean enabled) {
+            this.enabled = enabled;
+            return this;
+        }
+        public Boolean getEnabled() {
+            return this.enabled;
+        }
+
+        public CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy setMaxSandboxCount(Integer maxSandboxCount) {
+            this.maxSandboxCount = maxSandboxCount;
+            return this;
+        }
+        public Integer getMaxSandboxCount() {
+            return this.maxSandboxCount;
+        }
+
+        public CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy setMinIdleSessions(Integer minIdleSessions) {
+            this.minIdleSessions = minIdleSessions;
+            return this;
+        }
+        public Integer getMinIdleSessions() {
+            return this.minIdleSessions;
+        }
+
+        public CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy setMinSandboxCount(Integer minSandboxCount) {
+            this.minSandboxCount = minSandboxCount;
+            return this;
+        }
+        public Integer getMinSandboxCount() {
+            return this.minSandboxCount;
+        }
+
+        public CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy setScalingMode(String scalingMode) {
+            this.scalingMode = scalingMode;
+            return this;
+        }
+        public String getScalingMode() {
+            return this.scalingMode;
+        }
+
+    }
+
     public static class CreateManagedAgentRequestBodyEnvironmentCredentialReferences extends TeaModel {
         /**
-         * <p>The ID of the credential.</p>
+         * <p>The credential ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -311,7 +685,7 @@ public class CreateManagedAgentRequest extends TeaModel {
 
     public static class CreateManagedAgentRequestBodyHarnessConfiguration extends TeaModel {
         /**
-         * <p>The account key record ID in the qodercli connector. You can query the ID by calling the ListConnectors operation. This parameter does not represent the original key. This parameter can be omitted if only one record exists, but must be specified if multiple records exist. Do not specify this parameter for qwenpaw.</p>
+         * <p>The ID of the account key record in the qodercli connector. You can query this ID by calling the ListConnectors operation. This is not the original key. If there is only one record, this parameter can be omitted. If there are multiple records, this parameter is required. Do not specify this parameter for qwenpaw.</p>
          * 
          * <strong>example:</strong>
          * <p>key-example</p>
@@ -359,7 +733,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public CreateManagedAgentRequestBodyHarnessConfiguration configuration;
 
         /**
-         * <p>The runtime framework type. This parameter is required when harness is provided. Valid values: qwenpaw and qodercli.</p>
+         * <p>The type of the runtime framework. This parameter is required when harness is provided. Valid values: qwenpaw and qodercli.</p>
          * 
          * <strong>example:</strong>
          * <p>qodercli</p>
@@ -392,7 +766,7 @@ public class CreateManagedAgentRequest extends TeaModel {
 
     public static class CreateManagedAgentRequestBodyHitlAskUser extends TeaModel {
         /**
-         * <p>Specifies whether to allow the agent to confirm details or collect required information through a form when executing a task. A value of true indicates that the feature is enabled. A value of false indicates that the feature is explicitly disabled. If the field is missing or set to null, the value is unspecified, which is not equivalent to false.</p>
+         * <p>Specifies whether to allow the agent to confirm details or collect required information through a form when executing a task. A value of true indicates that the feature is enabled. A value of false indicates that the feature is explicitly disabled. If the field is missing or set to null, it indicates that the feature is not specified, which is not equivalent to false.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -420,7 +794,7 @@ public class CreateManagedAgentRequest extends TeaModel {
 
     public static class CreateManagedAgentRequestBodyHitl extends TeaModel {
         /**
-         * <p>The optional agent question configuration. An empty object or null is allowed. The default value of enabled is not automatically populated.</p>
+         * <p>The optional agent question configuration. An empty object or null is allowed. The default value of <code>enabled</code> is not automatically populated.</p>
          * 
          * <strong>if can be null:</strong>
          * <p>true</p>
@@ -445,7 +819,7 @@ public class CreateManagedAgentRequest extends TeaModel {
 
     public static class CreateManagedAgentRequestBodyModelQuota extends TeaModel {
         /**
-         * <p>Specifies whether to enable the token quota. If this parameter is not specified, the default value is true. A value of false indicates that the quota is disabled and existing quota rules are deleted.</p>
+         * <p>Specifies whether to enable the token quota. If not specified, the default value is true. If set to false, the quota is disabled and existing quota rules are deleted.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -454,7 +828,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public Boolean enabled;
 
         /**
-         * <p>The quota limit type. This parameter is required and validated by the backend when the quota is enabled. Fixed value: token.</p>
+         * <p>The type of the quota limit. This parameter is required and validated by the backend when the quota is enabled. Valid value: token.</p>
          * 
          * <strong>example:</strong>
          * <p>token</p>
@@ -521,7 +895,7 @@ public class CreateManagedAgentRequest extends TeaModel {
 
     public static class CreateManagedAgentRequestBodyModel extends TeaModel {
         /**
-         * <p>For qwenpaw, set this parameter to the workspace model connection ID. For qodercli, set this parameter to the available model identifier returned by the ListConnectorModels operation.</p>
+         * <p>For qwenpaw, use the workspace model connection ID. For qodercli, use the available model identifier returned by ListConnectorModels.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -531,7 +905,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public String modelConnectionId;
 
         /**
-         * <p>For qwenpaw, set this parameter to the name of the upstream model created under the model connection. This parameter is required. For qodercli, this parameter can be omitted.</p>
+         * <p>For qwenpaw, use the name of the upstream model created under the model connection. This parameter is required for qwenpaw. For qodercli, this parameter can be omitted.</p>
          * 
          * <strong>example:</strong>
          * <p>qwen-max</p>
@@ -540,7 +914,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public String modelName;
 
         /**
-         * <p>The model token quota configuration. If this parameter is not passed, no quota is configured.</p>
+         * <p>The model token quota configuration. If this parameter is not provided, no quota is configured.</p>
          */
         @NameInMap("quota")
         public CreateManagedAgentRequestBodyModelQuota quota;
@@ -595,7 +969,7 @@ public class CreateManagedAgentRequest extends TeaModel {
 
     public static class CreateManagedAgentRequestBodyNetworkAccessInternet extends TeaModel {
         /**
-         * <p>Specifies whether to allow access to the Internet.</p>
+         * <p>Specifies whether to allow Internet access.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -620,7 +994,7 @@ public class CreateManagedAgentRequest extends TeaModel {
 
     public static class CreateManagedAgentRequestBodyNetworkAccessVpc extends TeaModel {
         /**
-         * <p>Specifies whether to allow access to the VPC.</p>
+         * <p>Specifies whether to allow VPC access.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -690,7 +1064,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public String bucketName;
 
         /**
-         * <p>The absolute mount path in the container, such as /data/train. Mount targets cannot be duplicated or form parent-child overwrites, and must avoid platform-reserved directories.</p>
+         * <p>The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or overlap in parent-child relationships, and must avoid platform-reserved directories.</p>
          * 
          * <strong>example:</strong>
          * <p>/mnt/oss/datasets</p>
@@ -708,7 +1082,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public String path;
 
         /**
-         * <p>Specifies whether the mount is read-only. Default value: false.</p>
+         * <p>Specifies whether to mount the directory as read-only. Default value: false.</p>
          */
         @NameInMap("readOnly")
         public Boolean readOnly;
@@ -813,7 +1187,7 @@ public class CreateManagedAgentRequest extends TeaModel {
 
     public static class CreateManagedAgentRequestBodyRuntimeCompute extends TeaModel {
         /**
-         * <p>The compute specifications.</p>
+         * <p>The compute specification.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -938,7 +1312,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public String headerName;
 
         /**
-         * <p>The type of the session policy.</p>
+         * <p>The session policy type.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -979,7 +1353,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public CreateManagedAgentRequestBodyRuntimeCompute compute;
 
         /**
-         * <p>The elastic scaling and session configuration. Omitted fields use default values. To retain the original policy during an update, submit the complete hpa object or omit the entire runtime object.</p>
+         * <p>The elasticity and session configuration. Omitted fields use default values. To retain the original policy during an update, submit the complete hpa or omit the entire runtime.</p>
          */
         @NameInMap("hpa")
         public CreateManagedAgentRequestBodyRuntimeHpa hpa;
@@ -1024,7 +1398,7 @@ public class CreateManagedAgentRequest extends TeaModel {
 
     public static class CreateManagedAgentRequestBodySkillsVersionSelector extends TeaModel {
         /**
-         * <p>The type of the version selector.</p>
+         * <p>The type of the version selector. Valid values: LABEL (select by tag) and VERSION (select by specific version).</p>
          * 
          * <strong>example:</strong>
          * <p>LABEL</p>
@@ -1033,7 +1407,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public String type;
 
         /**
-         * <p>The value of the selector. When the type is LABEL, this is the tag name, such as latest. When the type is VERSION, this is the specific version number.</p>
+         * <p>The value of the selector. For LABEL, this is the tag name, such as latest. For VERSION, this is the specific version number.</p>
          * 
          * <strong>example:</strong>
          * <p>latest</p>
@@ -1076,7 +1450,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The source type of the skill.</p>
+         * <p>The source type of the skill. Valid values: REFERENCE (references the AI Registry) and STATIC (statically provided with the package).</p>
          * 
          * <strong>example:</strong>
          * <p>REFERENCE</p>
@@ -1085,7 +1459,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public String sourceType;
 
         /**
-         * <p>The skill version field for backward compatibility with legacy requests. For new requests, use sourceType and versionSelector. Do not submit this field in combination with sourceType.</p>
+         * <p>The skill version field for compatibility with legacy requests. For new requests, use sourceType and versionSelector. Do not submit this parameter in combination with sourceType.</p>
          * 
          * <strong>example:</strong>
          * <p>1.0.0</p>
@@ -1240,7 +1614,7 @@ public class CreateManagedAgentRequest extends TeaModel {
 
     public static class CreateManagedAgentRequestBodyTemplateAiRegistry extends TeaModel {
         /**
-         * <p>The name of the template in the AI Registry.</p>
+         * <p>The name of the template in the AI registry.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -1250,7 +1624,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>The version of the template in the AI Registry.</p>
+         * <p>The version of the template in the AI registry.</p>
          * 
          * <strong>example:</strong>
          * <p>1.0.0</p>
@@ -1283,7 +1657,7 @@ public class CreateManagedAgentRequest extends TeaModel {
 
     public static class CreateManagedAgentRequestBodyTemplate extends TeaModel {
         /**
-         * <p>The AI Registry template configuration.</p>
+         * <p>The AI registry template configuration.</p>
          */
         @NameInMap("aiRegistry")
         public CreateManagedAgentRequestBodyTemplateAiRegistry aiRegistry;
@@ -1367,7 +1741,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public String accessScope;
 
         /**
-         * <p>The NAS storage mount configuration. Currently, only the AgenticFS type is supported, which is used to mount file directories in an access point to the agent runtime instance. This is the list of AgenticFS directory mounts. The total number of AgenticFS mounts and ossMounts cannot exceed 10. If this parameter is omitted or set to [] during creation, no mounts are configured. If this parameter is omitted during an update, the existing mounts are retained. If this parameter is set to [], the mounts are cleared. Null is not accepted.</p>
+         * <p>The NAS storage mount configuration. Currently supports the AgenticFS type, which is used to mount file directories from access points to agent runtime instances. This is a list of AgenticFS directory mounts. The total number of AgenticFS and OSS mounts cannot exceed 10. If omitted or set to [] during creation, no mounts are configured. If omitted during an update, the existing mounts are retained. If set to [] during an update, the mounts are cleared. Null is not accepted.</p>
          */
         @NameInMap("agenticFsMounts")
         public java.util.List<CreateManagedAgentRequestBodyAgenticFsMounts> agenticFsMounts;
@@ -1380,6 +1754,12 @@ public class CreateManagedAgentRequest extends TeaModel {
          */
         @NameInMap("contextConfiguration")
         public CreateManagedAgentRequestBodyContextConfiguration contextConfiguration;
+
+        /**
+         * <p>The initial elastic policy of the default endpoint.</p>
+         */
+        @NameInMap("defaultEndpointElasticityPolicy")
+        public CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy defaultEndpointElasticityPolicy;
 
         /**
          * <p>The description of the managed Harness agent.</p>
@@ -1397,13 +1777,13 @@ public class CreateManagedAgentRequest extends TeaModel {
         public CreateManagedAgentRequestBodyEnvironment environment;
 
         /**
-         * <p>The runtime framework object. If this parameter is omitted, qwenpaw is used by default. Valid values: qwenpaw and qodercli. The type cannot be changed after creation.</p>
+         * <p>The runtime framework object. If omitted, the default value is qwenpaw. Supported values are qwenpaw and qodercli. The type cannot be changed after creation.</p>
          */
         @NameInMap("harness")
         public CreateManagedAgentRequestBodyHarness harness;
 
         /**
-         * <p>The optional human-in-the-loop (HITL) configuration. You can set hitl.askUser.enabled to specify whether to allow the agent to ask questions. Valid values: true and false. If hitl is omitted or set to null during creation, this configuration is not set and no default value is automatically populated.</p>
+         * <p>The optional human-in-the-loop (HITL) configuration. You can set <code>hitl.askUser.enabled</code> to specify whether to allow the agent to ask questions. Valid values: true and false. If <code>hitl</code> is omitted or set to null during creation, this configuration is not set and no default value is automatically populated.</p>
          * 
          * <strong>if can be null:</strong>
          * <p>true</p>
@@ -1444,7 +1824,7 @@ public class CreateManagedAgentRequest extends TeaModel {
         public CreateManagedAgentRequestBodyNetwork network;
 
         /**
-         * <p>The list of OSS directory mounts. The total number of items in this list and agenticFsMounts cannot exceed 10. Updates replace the entire list. Pass an empty array [] to clear the list.</p>
+         * <p>The list of OSS directory mounts. The total number of items in this list and agenticFsMounts cannot exceed 10. During an update, this list is replaced entirely. Pass an empty array [] to clear the list.</p>
          */
         @NameInMap("ossMounts")
         public java.util.List<CreateManagedAgentRequestBodyOssMounts> ossMounts;
@@ -1521,6 +1901,14 @@ public class CreateManagedAgentRequest extends TeaModel {
         }
         public CreateManagedAgentRequestBodyContextConfiguration getContextConfiguration() {
             return this.contextConfiguration;
+        }
+
+        public CreateManagedAgentRequestBody setDefaultEndpointElasticityPolicy(CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy defaultEndpointElasticityPolicy) {
+            this.defaultEndpointElasticityPolicy = defaultEndpointElasticityPolicy;
+            return this;
+        }
+        public CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy getDefaultEndpointElasticityPolicy() {
+            return this.defaultEndpointElasticityPolicy;
         }
 
         public CreateManagedAgentRequestBody setDescription(String description) {

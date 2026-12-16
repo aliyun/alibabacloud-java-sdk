@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CompleteProtectedOriginalUploadRequest extends TeaModel {
     /**
-     * <p>使用上传分片时相同的资产 ID、文件大小和校验值。</p>
+     * <p>The original document information. You must use the same asset ID, file size, and checksum as those used when uploading the chunks.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("body")
@@ -26,7 +26,7 @@ public class CompleteProtectedOriginalUploadRequest extends TeaModel {
 
     public static class CompleteProtectedOriginalUploadRequestBody extends TeaModel {
         /**
-         * <p>原件名称及受支持的扩展名。</p>
+         * <p>The name and supported extension of the original document.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -36,7 +36,7 @@ public class CompleteProtectedOriginalUploadRequest extends TeaModel {
         public String fileName;
 
         /**
-         * <p>完整文件原始字节的 SHA-256，64 位小写十六进制。</p>
+         * <p>The SHA-256 hash of the raw bytes of the complete file, represented as a 64-character lowercase hexadecimal string.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -46,7 +46,7 @@ public class CompleteProtectedOriginalUploadRequest extends TeaModel {
         public String fileSha256;
 
         /**
-         * <p>解码后的总字节数，范围为 1 至 52428800。</p>
+         * <p>The total number of bytes after decoding. Valid values: 1 to 52428800.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

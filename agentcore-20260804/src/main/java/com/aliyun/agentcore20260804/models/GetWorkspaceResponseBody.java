@@ -110,6 +110,15 @@ public class GetWorkspaceResponseBody extends TeaModel {
 
     public static class GetWorkspaceResponseBodyDataNetworkConfigurationVpc extends TeaModel {
         /**
+         * <p>The ID of the VPC egress security group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sg-bp1234567890</p>
+         */
+        @NameInMap("egressSecurityGroupId")
+        public String egressSecurityGroupId;
+
+        /**
          * <p>Specifies whether the VPC network is enabled.</p>
          * 
          * <strong>example:</strong>
@@ -117,6 +126,15 @@ public class GetWorkspaceResponseBody extends TeaModel {
          */
         @NameInMap("enabled")
         public Boolean enabled;
+
+        /**
+         * <p>The ID of the VPC ingress security group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sg-bp1234567890</p>
+         */
+        @NameInMap("ingressSecurityGroupId")
+        public String ingressSecurityGroupId;
 
         /**
          * <p>The vSwitch IDs.</p>
@@ -138,12 +156,28 @@ public class GetWorkspaceResponseBody extends TeaModel {
             return TeaModel.build(map, self);
         }
 
+        public GetWorkspaceResponseBodyDataNetworkConfigurationVpc setEgressSecurityGroupId(String egressSecurityGroupId) {
+            this.egressSecurityGroupId = egressSecurityGroupId;
+            return this;
+        }
+        public String getEgressSecurityGroupId() {
+            return this.egressSecurityGroupId;
+        }
+
         public GetWorkspaceResponseBodyDataNetworkConfigurationVpc setEnabled(Boolean enabled) {
             this.enabled = enabled;
             return this;
         }
         public Boolean getEnabled() {
             return this.enabled;
+        }
+
+        public GetWorkspaceResponseBodyDataNetworkConfigurationVpc setIngressSecurityGroupId(String ingressSecurityGroupId) {
+            this.ingressSecurityGroupId = ingressSecurityGroupId;
+            return this;
+        }
+        public String getIngressSecurityGroupId() {
+            return this.ingressSecurityGroupId;
         }
 
         public GetWorkspaceResponseBodyDataNetworkConfigurationVpc setVSwitchIds(java.util.List<String> vSwitchIds) {
@@ -166,7 +200,7 @@ public class GetWorkspaceResponseBody extends TeaModel {
 
     public static class GetWorkspaceResponseBodyDataNetworkConfiguration extends TeaModel {
         /**
-         * <p>The private ingress access switch for the workspace. A value of true indicates that it is enabled, and false indicates that it is disabled. This switch is independent of the enabled field in the user VPC network configuration.</p>
+         * <p>The private ingress access switch for the workspace. A value of true indicates that the feature is enabled, and a value of false indicates that the feature is disabled. This switch is independent of the enabled field in the user VPC network configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -175,7 +209,7 @@ public class GetWorkspaceResponseBody extends TeaModel {
         public Boolean privateIngressEnabled;
 
         /**
-         * <p>Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. This setting only controls whether the latest versions of managed and custom agents use the public egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.</p>
+         * <p>Returns the target configuration value. Updating indicates that the change is still being executed, and UpdateFailed indicates that the change failed in the current round. This parameter only controls the platform public egress for the latest versions of managed and custom agents. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -193,7 +227,7 @@ public class GetWorkspaceResponseBody extends TeaModel {
         public String publicEgressIp;
 
         /**
-         * <p>Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. When disabled, the public ingress for all agent endpoints in the workspace is closed. When re-enabled, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this setting.</p>
+         * <p>Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. When this feature is disabled, the public endpoints of all agent endpoints in the workspace are disabled. When this feature is re-enabled, the original public endpoints are restored. INNER_DIRECT and user VPC endpoints are not affected. Collaboration and Element Web endpoints are not controlled by this feature.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -298,7 +332,7 @@ public class GetWorkspaceResponseBody extends TeaModel {
         public GetWorkspaceResponseBodyDataNetworkConfiguration networkConfiguration;
 
         /**
-         * <p>The region ID of the workspace.</p>
+         * <p>The ID of the region where the workspace is located.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -343,7 +377,7 @@ public class GetWorkspaceResponseBody extends TeaModel {
         public String storageType;
 
         /**
-         * <p>The tenant ID.</p>
+         * <p>The ID of the tenant to which the workspace belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>tenant-123456</p>

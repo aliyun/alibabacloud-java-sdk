@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class UpdateServiceEndpointRequest extends TeaModel {
     /**
-     * <p>The service endpoint configurations to be modified in this request. Submit the supported modifiable name, bound version, invocation authentication configuration, elastic policy, or public network inbound switch based on the endpoint type. Router and hybrid ingress endpoints cannot be renamed. DEFAULT endpoints do not accept name or authentication configuration updates. When updating the elastic policy, you must pass both updateElasticity=true and clientToken.</p>
+     * <p>The service endpoint configurations to be modified in this request. Submit the supported modifiable name, bound version, invocation authentication configuration, elastic policy, or public inbound switch based on the endpoint type. Router and hybrid ingress endpoints cannot be renamed. DEFAULT endpoints do not accept name or authentication configuration updates. When updating the elastic policy, you must specify both updateElasticity=true and clientToken.</p>
      */
     @NameInMap("body")
     public UpdateServiceEndpointRequestBody body;
 
     /**
-     * <p>The idempotency token. This field is required when updateElasticity is set to true and is validated by the server. Reuse the token and the original request for the same retry. Use a new token if the logical content changes. Passing different content with the same token returns InvalidParameter. The token must be 1 to 128 characters in length and can contain letters, digits, periods (.), underscores (_), colons (:), and hyphens (-). The scope is the tenant and workspace. The receipt is retained for 7 days from the time of successful acceptance. Replays do not extend the retention period. After expiration, it is revalidated as a new submission.</p>
+     * <p>The idempotent request token. This field is required when updateElasticity is set to true and is verified by the server. Reuse the token and the original request for the same retry. Use a new token if the logical content changes. Different content with the same token returns InvalidParameter. The token must be 1 to 128 characters in length and can contain letters, digits, periods (.), underscores (_), colons (:), and hyphens (-). The scope is the tenant and workspace. The receipt is retained for 7 days from the time of successful acceptance. Replays do not renew the period. After expiration, it is re-verified as a new submission.</p>
      * 
      * <strong>example:</strong>
      * <p>550e8400-e29b-41d4-a716-446655440000</p>
@@ -42,12 +42,7 @@ public class UpdateServiceEndpointRequest extends TeaModel {
 
     public static class UpdateServiceEndpointRequestBodyAuthentication extends TeaModel {
         /**
-         * <p>The saved invocation authentication type. Valid values:</p>
-         * <ul>
-         * <li>NONE: Configured to not use the endpoint API key.</li>
-         * <li>API_KEY: Configured to use the endpoint API key.
-         * For AGENT_VERSION type endpoints of non-EDGE agents, the actual API key verification is determined by the current inbound authentication configuration of the agent and cannot be judged solely based on this field. You must provide type when passing authentication.</li>
-         * </ul>
+         * <p>The saved invocation authentication type. Valid values: NONE indicates that the endpoint API key is not used. API_KEY indicates that the endpoint API key is used. For AGENT_VERSION-type endpoints of non-EDGE agents, the actual API key verification is determined by the current inbound authentication configuration of the agent and cannot be determined solely based on this field. You must provide type when passing authentication.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -82,7 +77,7 @@ public class UpdateServiceEndpointRequest extends TeaModel {
         public Integer maxInstances;
 
         /**
-         * <p>The target minimum number of instances. This field is required. Valid values: 0 to 100. The value cannot be greater than maxInstances in the same item.</p>
+         * <p>The target minimum number of instances. This field is required. Valid values: 0 to 100. The value must not be greater than maxInstances in the same item.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -91,7 +86,7 @@ public class UpdateServiceEndpointRequest extends TeaModel {
         public Integer minInstances;
 
         /**
-         * <p>The list of days of the month. This field is required only for each trigger point of monthly. It cannot be empty and must be deduplicated. Valid values: integers from 1 to 31. Each row is selected independently. If a date does not exist in a month, it is not triggered and is not postponed to the end of the month. This field must be omitted for other cycles.</p>
+         * <p>The list of days of the month. This field is required only for each trigger point of monthly. It must not be empty and must be deduplicated. Valid values: integers from 1 to 31. Each row is selected independently. Dates that do not exist in the month do not trigger and are not postponed to the end of the month. This field must be omitted for other cycles.</p>
          */
         @NameInMap("monthDays")
         public java.util.List<Integer> monthDays;
@@ -106,7 +101,7 @@ public class UpdateServiceEndpointRequest extends TeaModel {
         public String time;
 
         /**
-         * <p>The list of days of the week. This field is required only for each trigger point of weekly. It cannot be empty and must be deduplicated. Valid values: integers from 1 to 7, where 1 represents Monday and 7 represents Sunday. Each row is selected independently. This field must be omitted for other cycles.</p>
+         * <p>The list of days of the week. This field is required only for each trigger point of weekly. It must not be empty and must be deduplicated. Valid values: integers from 1 to 7, where 1 represents Monday and 7 represents Sunday. Each row is selected independently. This field must be omitted for other cycles.</p>
          */
         @NameInMap("weekdays")
         public java.util.List<Integer> weekdays;
@@ -160,7 +155,7 @@ public class UpdateServiceEndpointRequest extends TeaModel {
 
     public static class UpdateServiceEndpointRequestBodyElasticityPolicyDynamicPolicyPolicies extends TeaModel {
         /**
-         * <p>The validity end time. This field is required only when validity is set to range. The format is the same as startTime, the seconds are fixed at 00, and it must be later than startTime. The interval does not include the end time. If validity is set to forever, the start and end times must be omitted. Valid dates and cross-field constraints are validated by the console.</p>
+         * <p>The validity period end time. This field is required only when validity is set to range. The format is the same as startTime, the seconds are fixed at 00, and it must be later than startTime. The interval does not include the end time. Start and end times must be omitted for forever. Valid dates and cross-field constraints are verified by the console.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-12-01T00:00:00</p>
@@ -178,12 +173,7 @@ public class UpdateServiceEndpointRequest extends TeaModel {
         public String id;
 
         /**
-         * <p>The policy priority. This field is required. Valid values:</p>
-         * <ul>
-         * <li>5: Normal.</li>
-         * <li>10: High.
-         * The default selection for a new policy is Normal. You must explicitly carry this value during submission, and no API default value is set. When the final dynamicPolicy.enabled is true, the validity periods of high-priority policies cannot overlap. End-to-end connection is allowed, and long-term high-priority policies can overlap with other high-priority policies. When disabled, overlapping drafts can be saved, and the final configuration is validated when re-enabled. The validity of other fields and trigger conflicts within the policy are always validated. priority must be explicitly provided.</li>
-         * </ul>
+         * <p>The policy priority. This field is required. Valid values: 5 for regular priority and 10 for high priority. The default selection for a new policy is regular. You must explicitly carry it during submission, and no API default value is set. When the final dynamicPolicy.enabled is set to true, the validity periods of high-priority policies must not overlap. End-to-end connection is allowed, and long-term high priority can overlap with other high priorities. When disabled, overlapping drafts can be saved, and the final configuration is verified when re-enabled. The validity of other fields and trigger conflicts within the policy are always verified. priority must be explicitly provided.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -192,13 +182,7 @@ public class UpdateServiceEndpointRequest extends TeaModel {
         public Integer priority;
 
         /**
-         * <p>The repeat cycle. This field is required. Valid values:</p>
-         * <ul>
-         * <li>daily: Every day.</li>
-         * <li>weekly: Every week.</li>
-         * <li>monthly: Every month.
-         * Only submit the fields corresponding to the specified cycle.</li>
-         * </ul>
+         * <p>The repeat cycle. This field is required. Valid values: daily, weekly, and monthly. Submit only the fields corresponding to the specified cycle.</p>
          * 
          * <strong>example:</strong>
          * <p>weekly</p>
@@ -207,7 +191,7 @@ public class UpdateServiceEndpointRequest extends TeaModel {
         public String repeat;
 
         /**
-         * <p>The validity start time. This field is required only when validity is set to range. Format: YYYY-MM-DDTHH:mm:ss in the policy time zone, without a time zone offset, and the seconds are fixed at 00. The interval includes the start time. Editing retains the existing past start time and does not reject updates or retries because it is earlier than the current time.</p>
+         * <p>The validity period start time. This field is required only when validity is set to range. Format: YYYY-MM-DDTHH:mm:ss in the policy time zone, without a time zone offset, and the seconds are fixed at 00. The interval includes the start time. Editing retains the existing past start time and does not reject updates or retries because it is earlier than the current time.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-11-01T00:00:00</p>
@@ -216,7 +200,7 @@ public class UpdateServiceEndpointRequest extends TeaModel {
         public String startTime;
 
         /**
-         * <p>The periodic trigger time points. This field is required and cannot be empty. Each item must be complete. The day of the week or day of the month is configured independently for each item. Within the same policy, identical time values for daily conflict. For weekly and monthly, conflicts occur only when the time values are identical and the date sets intersect. This is validated by the console.</p>
+         * <p>The cycle trigger time points. This field is required and must not be empty. Each item must be complete. The day of the week or day of the month is configured independently for each item. Within the same policy, daily conflicts occur when the time is the same. weekly and monthly conflicts occur only when the time is the same and the date sets intersect. This is verified by the console.</p>
          */
         @NameInMap("timePoints")
         public java.util.List<UpdateServiceEndpointRequestBodyElasticityPolicyDynamicPolicyPoliciesTimePoints> timePoints;
@@ -231,12 +215,7 @@ public class UpdateServiceEndpointRequest extends TeaModel {
         public String timeZone;
 
         /**
-         * <p>The policy validity period type. This field is required. Valid values:</p>
-         * <ul>
-         * <li>forever: Long-term validity.</li>
-         * <li>range: Short-term validity.
-         * After expiration, the policy and its trigger results exit the current calculation, and the remaining policies are recalculated. If no candidates exist, the basic values are restored. The saved configuration is not automatically deleted.</li>
-         * </ul>
+         * <p>The policy validity period type. This field is required. Valid values: forever for long-term validity and range for short-term validity. After expiration, the policy and its trigger results exit the current calculation, and the remaining policies are recalculated. If no candidates exist, the basic values are restored, and the saved configurations are not automatically deleted.</p>
          * 
          * <strong>example:</strong>
          * <p>range</p>
@@ -317,7 +296,7 @@ public class UpdateServiceEndpointRequest extends TeaModel {
 
     public static class UpdateServiceEndpointRequestBodyElasticityPolicyDynamicPolicy extends TeaModel {
         /**
-         * <p>Specifies whether to enable the dynamic policy. This field is required during creation. If omitted during an update, the original value is retained. Disabling it retains existing policies and restores the basic upper and lower limits. Re-enabling it triggers immediate calculation. When finally enabled, policies cannot be empty.</p>
+         * <p>Specifies whether to enable the dynamic policy. This field is required during creation. If omitted during an update, the original value is retained. Disabling it retains existing policies and restores the basic upper and lower limits. Re-enabling it triggers immediate calculation. When it is finally enabled, policies must not be empty.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -326,7 +305,7 @@ public class UpdateServiceEndpointRequest extends TeaModel {
         public Boolean enabled;
 
         /**
-         * <p>The complete list of dynamic policies. This field is required during creation. If omitted during an update, the original list is retained. If passed, it replaces the entire list and is not merged by ID. To clear the list, you must ensure that the final enabled is false. Each item must be complete. Conditional requirements and cross-field constraints are validated by the server. The display order does not serve as priority.</p>
+         * <p>The complete list of dynamic policies. This field is required during creation. If omitted during an update, the original list is retained. If passed, it replaces the entire list and is not merged by ID. To clear the list, you must ensure that the final enabled is set to false. Each item must be complete. Conditional requirements and cross-field constraints are verified by the server. The display order does not serve as priority.</p>
          */
         @NameInMap("policies")
         public java.util.List<UpdateServiceEndpointRequestBodyElasticityPolicyDynamicPolicyPolicies> policies;
@@ -356,13 +335,13 @@ public class UpdateServiceEndpointRequest extends TeaModel {
 
     public static class UpdateServiceEndpointRequestBodyElasticityPolicy extends TeaModel {
         /**
-         * <p>The dynamic policy configuration. It must be fully provided during creation. If omitted during an update, the original configuration is retained. If passed, it is merged by field and does not accept null. The response returns the saved complete configuration. If no dynamic configuration exists historically, it is normalized to enabled=false and policies=[].</p>
+         * <p>The dynamic policy configuration. Provide it in full during creation. If omitted during an update, the original configuration is retained. If passed, it is merged by field and does not accept null. The response returns the saved complete configuration. Historical configurations without dynamic policies are normalized to enabled=false and policies=[].</p>
          */
         @NameInMap("dynamicPolicy")
         public UpdateServiceEndpointRequestBodyElasticityPolicyDynamicPolicy dynamicPolicy;
 
         /**
-         * <p>Specifies whether to enable the entire automatic elasticity mode. This field is independent of dynamicPolicy.enabled. If omitted during an update, the original value is retained.</p>
+         * <p>Specifies whether to enable the overall auto-elasticity mode. This field is independent of dynamicPolicy.enabled. If omitted during an update, the original value is retained.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -371,7 +350,7 @@ public class UpdateServiceEndpointRequest extends TeaModel {
         public Boolean enabled;
 
         /**
-         * <p>The saved basic maximum number of instances. Valid values: 0 to 100. The value cannot be less than minSandboxCount. The basic upper and lower limits are used when the dynamic policy is disabled or no candidates exist.</p>
+         * <p>The saved basic maximum number of instances. Valid values: 0 to 100. The value must not be less than minSandboxCount. The basic upper and lower limits are used when dynamic scaling is disabled or no candidates exist.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -380,13 +359,31 @@ public class UpdateServiceEndpointRequest extends TeaModel {
         public Integer maxSandboxCount;
 
         /**
-         * <p>The saved basic minimum number of instances. Valid values: 0 to 100. The value cannot be greater than maxSandboxCount. It must be submitted in pairs with maxSandboxCount during an update. Omitting both retains the original values. It does not override dynamic results when dynamic candidates exist.</p>
+         * <p>The minimum number of idle sessions. It must be a non-negative integer. Specify this field when explicitly creating a waterline policy. The default value for a new form is 1, and the default value for legacy requests is 0. If omitted during an update, the original value is retained. A value of 0 disables extra reservation, and the previous value is retained during scheduled periods. When the waterline takes effect, it must not exceed the maximum number of instances multiplied by the number of sessions per instance of the bound version. The waterline cannot be enabled when there is only one session per instance.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
+         */
+        @NameInMap("minIdleSessions")
+        public Integer minIdleSessions;
+
+        /**
+         * <p>The saved basic minimum number of instances. Valid values: 0 to 100. The value must not be greater than maxSandboxCount. It must be submitted in pairs with maxSandboxCount during an update. If both are omitted, the original values are retained. It does not override dynamic results when dynamic candidates exist.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
          */
         @NameInMap("minSandboxCount")
         public Integer minSandboxCount;
+
+        /**
+         * <p>The elasticity type of the endpoint. Valid values: SESSION_WATERLINE supplements the capacity based on the number of idle sessions. SCHEDULED uses enabled and non-empty scheduled rules. When updating by passing only the mode, the scheduled switch is toggled synchronously. If both are passed, they must be consistent. Legacy requests can still toggle through dynamicPolicy.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SESSION_WATERLINE</p>
+         */
+        @NameInMap("scalingMode")
+        public String scalingMode;
 
         public static UpdateServiceEndpointRequestBodyElasticityPolicy build(java.util.Map<String, ?> map) throws Exception {
             UpdateServiceEndpointRequestBodyElasticityPolicy self = new UpdateServiceEndpointRequestBodyElasticityPolicy();
@@ -417,6 +414,14 @@ public class UpdateServiceEndpointRequest extends TeaModel {
             return this.maxSandboxCount;
         }
 
+        public UpdateServiceEndpointRequestBodyElasticityPolicy setMinIdleSessions(Integer minIdleSessions) {
+            this.minIdleSessions = minIdleSessions;
+            return this;
+        }
+        public Integer getMinIdleSessions() {
+            return this.minIdleSessions;
+        }
+
         public UpdateServiceEndpointRequestBodyElasticityPolicy setMinSandboxCount(Integer minSandboxCount) {
             this.minSandboxCount = minSandboxCount;
             return this;
@@ -425,11 +430,19 @@ public class UpdateServiceEndpointRequest extends TeaModel {
             return this.minSandboxCount;
         }
 
+        public UpdateServiceEndpointRequestBodyElasticityPolicy setScalingMode(String scalingMode) {
+            this.scalingMode = scalingMode;
+            return this;
+        }
+        public String getScalingMode() {
+            return this.scalingMode;
+        }
+
     }
 
     public static class UpdateServiceEndpointRequestBody extends TeaModel {
         /**
-         * <p>If not passed, the original binding is retained. If passed, it must be an exact source version that has been successfully deployed for the agent. Otherwise, ServiceEndpointTargetNotReady is returned. When rebinding a DEFAULT service endpoint of the GATEWAY_API type, if the original gateway runtime instance is unavailable, ServiceEndpointTargetNotReady is also returned.</p>
+         * <p>If omitted, the original binding is retained. If specified, it must be an exact source version that has been successfully deployed for the agent. Otherwise, ServiceEndpointTargetNotReady is returned. When rebinding a DEFAULT service endpoint of the GATEWAY_API type, if the original gateway runtime instance is unavailable, ServiceEndpointTargetNotReady is also returned.</p>
          * 
          * <strong>example:</strong>
          * <p>v1</p>
@@ -438,13 +451,13 @@ public class UpdateServiceEndpointRequest extends TeaModel {
         public String agentVersion;
 
         /**
-         * <p>Updates the invocation authentication configuration saved for the service endpoint, specified by type. If not passed, the original configuration is retained. This field is prohibited for DEFAULT endpoints. For AGENT_VERSION type endpoints of non-EDGE agents, the actual API key verification is determined by the current inbound authentication configuration of the agent. The management API for updating service endpoints still uses AccessKey or STS authentication and RAM authorization.</p>
+         * <p>Updates the invocation authentication configuration saved for the service endpoint, specified by type. If omitted, the original configuration is retained. This field is prohibited for DEFAULT endpoints. For AGENT_VERSION-type endpoints of non-EDGE agents, the actual API key verification is determined by the current inbound authentication configuration of the agent. The management API for updating the service endpoint still uses AccessKey (AK) or Security Token Service (STS) authentication and Resource Access Management (RAM) authorization.</p>
          */
         @NameInMap("authentication")
         public UpdateServiceEndpointRequestBodyAuthentication authentication;
 
         /**
-         * <p>Accepted only when updateElasticity is set to true. Omitting subfields retains the original values. The basic minSandboxCount and maxSandboxCount must be submitted in pairs. dynamicPolicy.enabled and policies can be updated separately. If policies is passed, it replaces the entire list. To clear the list, you must ensure that the final dynamicPolicy.enabled is false. elasticityPolicy and dynamicPolicy do not accept null, and an empty patch is invalid. Only Router-type and DEFAULT service endpoints of the GATEWAY_API_WITH_VPC_INGRESS or GATEWAY_API_WITH_PUBLIC_INGRESS type support elasticity updates. The server merges, validates, and saves the complete configuration without backfilling basic values with the current capacity. The final basic min and max values must be between 0 and 100. If the historical basic capacity exceeds the limit, you must submit valid basic min and max values at the same time even if you only modify the dynamic policy. Silent truncation is not allowed.</p>
+         * <p>Accepted only when updateElasticity is set to true. Omitting a subfield indicates that the original value is retained. The basic minSandboxCount and maxSandboxCount must be submitted in pairs. dynamicPolicy.enabled and policies can be updated separately. If policies is passed, it replaces the entire list. To clear the list, you must ensure that the final dynamicPolicy.enabled is set to false. elasticityPolicy and dynamicPolicy do not accept null, and an empty patch is invalid. Only Router-type and DEFAULT service endpoints of the GATEWAY_API_WITH_VPC_INGRESS or GATEWAY_API_WITH_PUBLIC_INGRESS type support elasticity updates. The server merges, verifies, and saves the complete configuration, and does not backfill basic values with the current capacity. The final basic min and max values must be between 0 and 100. If the historical basic capacity exceeds the limit, you must submit valid basic min and max values at the same time even if you only modify the dynamic policy. Silent truncation is not allowed.</p>
          */
         @NameInMap("elasticityPolicy")
         public UpdateServiceEndpointRequestBodyElasticityPolicy elasticityPolicy;
@@ -459,13 +472,13 @@ public class UpdateServiceEndpointRequest extends TeaModel {
         public String name;
 
         /**
-         * <p>Specifies whether to enable public network inbound access for the service endpoint. If not passed, the original value is retained. If true or false is passed, the value is replaced. Passing an explicit null or a non-boolean value returns InvalidParameter, and no restore inheritance semantics are provided. Modifying only this field triggers an ingress revision only and does not redeploy the runtime instance. Whether public network access is actually enabled is also subject to the public network inbound limit of the workspace. For more information, see effectivePublicAccessEnabled in the response.</p>
+         * <p>Specifies whether to enable public inbound access for the service endpoint. If omitted, the original value is retained. If set to true or false, the value is replaced. An explicit null or non-Boolean value returns InvalidParameter, and no restore inheritance semantics are provided. Modifying only this field triggers only an ingress revision and does not redeploy the runtime instance. Whether public network access is actually enabled is also subject to the public inbound limit of the workspace. For more information, see effectivePublicAccessEnabled in the response.</p>
          */
         @NameInMap("publicAccessEnabled")
         public Boolean publicAccessEnabled;
 
         /**
-         * <p>Specifies whether to explicitly update the elasticity configuration in this request. If omitted or set to false, the elasticityPolicy carried in this request is ignored, and the saved configuration is retained. If set to true, you must carry a valid and non-empty elasticityPolicy patch and clientToken. This field is not persisted, returned, or passed through to the resource manager, and no default value is set. Omit this field during normal editing and version rebinding.</p>
+         * <p>Specifies whether to explicitly update the elasticity configuration in this request. If omitted or set to false, the elasticityPolicy carried in this request is ignored, and the saved configuration is retained. If set to true, you must carry a valid and non-empty elasticityPolicy patch and clientToken. This field is not persisted, returned, or passed through to the resource manager (RM), and no default value is set. Omit this field during normal editing and version rebinding.</p>
          */
         @NameInMap("updateElasticity")
         public Boolean updateElasticity;

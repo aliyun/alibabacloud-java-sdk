@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UploadProtectedOriginalPartRequest extends TeaModel {
     /**
-     * <p>每片 4 MiB，末片可小于 4 MiB。同一资产 ID 和文件校验值可以乱序上传和重试。</p>
+     * <p>Each part is 4 MiB in size, except for the last part, which can be smaller than 4 MiB. Parts with the same asset ID and file checksum can be uploaded out of order and retried.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("body")
@@ -26,7 +26,7 @@ public class UploadProtectedOriginalPartRequest extends TeaModel {
 
     public static class UploadProtectedOriginalPartRequestBody extends TeaModel {
         /**
-         * <p>当前分片原始字节的标准 Base64 编码。</p>
+         * <p>The standard Base64-encoded string of the raw bytes of the current part.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -36,7 +36,7 @@ public class UploadProtectedOriginalPartRequest extends TeaModel {
         public String contentBase64;
 
         /**
-         * <p>完整文件原始字节的 SHA-256，64 位小写十六进制。</p>
+         * <p>The SHA-256 hash of the raw bytes of the complete file, represented as a 64-character lowercase hexadecimal string.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -46,7 +46,7 @@ public class UploadProtectedOriginalPartRequest extends TeaModel {
         public String fileSha256;
 
         /**
-         * <p>解码后的总字节数，范围为 1 至 52428800。</p>
+         * <p>The total number of bytes after decoding. Valid values: 1 to 52428800.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -56,7 +56,7 @@ public class UploadProtectedOriginalPartRequest extends TeaModel {
         public Long fileSize;
 
         /**
-         * <p>从 1 开始，最多 13 片。</p>
+         * <p>The sequence number of the part, starting from 1. A maximum of 13 parts are supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -66,7 +66,7 @@ public class UploadProtectedOriginalPartRequest extends TeaModel {
         public Integer partNumber;
 
         /**
-         * <p>本片原始字节的 SHA-256，64 位小写十六进制。</p>
+         * <p>The SHA-256 hash of the raw bytes of the current part, represented as a 64-character lowercase hexadecimal string.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

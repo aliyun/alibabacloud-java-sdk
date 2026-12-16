@@ -599,10 +599,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>逐片解密后校验原件大小和 SHA-256，验证通过后才登记资产。可用相同参数重试，提交成功后单独发起加工。</p>
+     * <p>Decrypts each chunk, verifies the original document size and SHA-256 hash, and registers the asset only after successful verification. You can retry with the same parameters. After a successful submission, initiate processing separately.</p>
      * 
      * <b>summary</b> : 
-     * <p>提交受保护的知识库原件分片</p>
+     * <p>Submits the chunks of a protected original document in a knowledge base.</p>
      * 
      * @param tmpReq CompleteProtectedOriginalUploadRequest
      * @param headers map
@@ -642,10 +642,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>逐片解密后校验原件大小和 SHA-256，验证通过后才登记资产。可用相同参数重试，提交成功后单独发起加工。</p>
+     * <p>Decrypts each chunk, verifies the original document size and SHA-256 hash, and registers the asset only after successful verification. You can retry with the same parameters. After a successful submission, initiate processing separately.</p>
      * 
      * <b>summary</b> : 
-     * <p>提交受保护的知识库原件分片</p>
+     * <p>Submits the chunks of a protected original document in a knowledge base.</p>
      * 
      * @param request CompleteProtectedOriginalUploadRequest
      * @return CompleteProtectedOriginalUploadResponse
@@ -1267,7 +1267,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>Deploys a user-provided code package or container image as an agent in a workspace. This corresponds to the &quot;Custom Code / Image&quot; creation method in the console.</p>
      * <h3>Preparations</h3>
-     * <p>Prepare a writable workspace and submit name, roleArn, artifact, and runtime. In runtime, specify both compute and sessionPolicy. roleArn is the RAM role used by the agent to access user cloud resources.</p>
+     * <p>Prepare a writable workspace and submit <code>name</code>, <code>roleArn</code>, <code>artifact</code>, and <code>runtime</code>. In <code>runtime</code>, specify both <code>compute</code> and <code>sessionPolicy</code>. <code>roleArn</code> is the RAM role used by the agent to access user cloud resources.</p>
      * <h3>Select a deployment method</h3>
      * <table>
      * <thead>
@@ -1278,29 +1278,29 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </thead>
      * <tbody><tr>
      * <td>ACR image</td>
-     * <td>artifact.port, and type=acr, instanceId, namespace, repo, and tag in artifact.container.</td>
+     * <td><code>artifact.port</code>, and <code>type=acr</code>, <code>instanceId</code>, <code>namespace</code>, <code>repo</code>, and <code>tag</code> in <code>artifact.container</code>.</td>
      * </tr>
      * <tr>
      * <td>Custom image</td>
-     * <td>artifact.port, artifact.container.type=custom, and the complete customImage. The clientToken query parameter is required.</td>
+     * <td><code>artifact.port</code>, <code>artifact.container.type=custom</code>, and the complete <code>customImage</code>. The <code>clientToken</code> query parameter is required.</td>
      * </tr>
      * <tr>
      * <td>Code package</td>
-     * <td>artifact.port, and sourceUri, languageRuntime, and entrypoint in artifact.code.</td>
+     * <td><code>artifact.port</code>, and <code>sourceUri</code>, <code>languageRuntime</code>, and <code>entrypoint</code> in <code>artifact.code</code>.</td>
      * </tr>
      * <tr>
-     * <td>artifact.code and artifact.container are mutually exclusive. The service listening port ranges from 1 to 65535. You can specify a startup command for a container image by using artifact.container.entrypoint. If this parameter is omitted, the default startup method of the image is used.</td>
+     * <td><code>artifact.code</code> and <code>artifact.container</code> are mutually exclusive. The service listening port ranges from 1 to 65535. You can specify a startup command for a container image by using <code>artifact.container.entrypoint</code>. If omitted, the default startup method of the image is used.</td>
      * <td></td>
      * </tr>
      * </tbody></table>
      * <h3>Code package</h3>
      * <ul>
-     * <li>ZIP and TAR.GZ formats are supported. The compressed package size ranges from 1 to 500,000,000 bytes. Dependencies must be included in the package. The platform does not install dependencies or perform online builds.</li>
-     * <li>Invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes">ListAgentCodeRuntimes</a> to query the active languageRuntime values.</li>
-     * <li>For local files, first invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl">GetAgentCodePackageUploadUrl</a>, upload the file directly based on the upload method, URL, and request headers in the response, and then commit sourceUri.</li>
-     * <li>sourceUri supports oss:// or HTTPS object URLs of standard OSS public domain names, including signed URLs. Private OSS objects must allow the workspace role to read them. You can invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageOssRamAuthorizeUrl">GetAgentCodePackageOssRamAuthorizeUrl</a> to complete the authorization first.</li>
+     * <li>Supports ZIP and TAR.GZ formats. The compressed package size ranges from 1 to 500,000,000 bytes. Dependencies must be included in the package. The platform does not install dependencies or perform online builds.</li>
+     * <li>Invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes">ListAgentCodeRuntimes</a> to query the active <code>languageRuntime</code> values.</li>
+     * <li>For local files, first invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl">GetAgentCodePackageUploadUrl</a>, upload the file directly based on the upload method, URL, and request headers in the response, and then commit <code>sourceUri</code>.</li>
+     * <li><code>sourceUri</code> supports <code>oss://</code> or HTTPS object URLs of standard OSS public domain names, including signed URLs. Private OSS objects must grant read permissions to the workspace role. You can invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageOssRamAuthorizeUrl">GetAgentCodePackageOssRamAuthorizeUrl</a> to complete the authorization first.</li>
      * <li>Read permissions, objects, and sizes are checked upon commit, and a fixed copy is saved. If the transfer failed, the agent configuration is not created. Archive integrity and decompression are checked when the instance starts.</li>
-     * <li>entrypoint is the startup command executed in the /code folder, such as python main.py. The command does not automatically execute shell pipelines or expand environment variables. You can write complex startup logic into a script within the package.
+     * <li><code>entrypoint</code> is the startup command executed in the <code>/code</code> folder, such as <code>python main.py</code>. The command does not automatically execute shell pipelines or expand environment variables. You can write complex startup logic into a script within the package.
      * Sample request body for a code package (the runtime environment is subject to the query result):</li>
      * </ul>
      * <pre><code class="language-json">{
@@ -1325,7 +1325,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * }
      * </code></pre>
      * <h3>Custom image</h3>
-     * <p>Specify the complete image address in customImage.image. Tags or digests are supported. Do not include the protocol or user information. Configure the image pull network separately in customImage.pullNetwork:</p>
+     * <p>Specify the complete image address in <code>customImage.image</code>. Tags or digests are supported. Do not include protocols or user information. Configure the image pull network separately in <code>customImage.pullNetwork</code>:</p>
      * <table>
      * <thead>
      * <tr>
@@ -1334,24 +1334,24 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tr>
      * </thead>
      * <tbody><tr>
-     * <td>Public network</td>
-     * <td>type=public. Do not specify VPC fields.</td>
+     * <td>Internet</td>
+     * <td><code>type=public</code>. Do not specify VPC fields.</td>
      * </tr>
      * <tr>
      * <td>VPC</td>
-     * <td>type=vpc. Specify vpcId, vSwitchId, and securityGroupId.</td>
+     * <td><code>type=vpc</code>. Specify <code>vpcId</code>, <code>vSwitchId</code>, and <code>securityGroupId</code>.</td>
      * </tr>
      * <tr>
-     * <td>If repository authentication is required, specify both customImage.username and customImage.password. For anonymous access, omit both. The password is not returned in the response. The image pull network and the agent runtime network are configured separately.</td>
+     * <td>If repository authentication is required, provide both <code>customImage.username</code> and <code>customImage.password</code>. For anonymous access, omit both. The response does not return the password. The image pull network and the agent runtime network are configured separately.</td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>useImageCache=true applies only to ACR images. For custom images and code packages, set this parameter to false or omit it.</td>
+     * <td><code>useImageCache=true</code> applies only to ACR images. For custom images and code packages, set this field to <code>false</code> or omit it.</td>
      * <td></td>
      * </tr>
      * </tbody></table>
      * <h3>Runtime configuration</h3>
-     * <p>Omitted fields in runtime.hpa use the following default values:</p>
+     * <p>Omitted fields in <code>runtime.hpa</code> use the following default values:</p>
      * <table>
      * <thead>
      * <tr>
@@ -1361,67 +1361,67 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tr>
      * </thead>
      * <tbody><tr>
-     * <td>enabled</td>
-     * <td>false</td>
+     * <td><code>enabled</code></td>
+     * <td><code>false</code></td>
      * <td>Specifies whether to enable elastic scaling.</td>
      * </tr>
      * <tr>
-     * <td>minSandboxCount</td>
-     * <td>1</td>
+     * <td><code>minSandboxCount</code></td>
+     * <td><code>1</code></td>
      * <td>The minimum number of instances. Valid values: 0 to 100.</td>
      * </tr>
      * <tr>
-     * <td>maxSandboxCount</td>
-     * <td>10</td>
-     * <td>The maximum number of instances. Valid values: 0 to 100. The value cannot be less than the minimum number.</td>
+     * <td><code>maxSandboxCount</code></td>
+     * <td><code>10</code></td>
+     * <td>The maximum number of instances. Valid values: 0 to 100. This value cannot be less than the minimum value.</td>
      * </tr>
      * <tr>
-     * <td>maxConcurrentSessionsPerSandbox</td>
-     * <td>20</td>
+     * <td><code>maxConcurrentSessionsPerSandbox</code></td>
+     * <td><code>20</code></td>
      * <td>The maximum number of concurrent sessions per instance. Valid values: 1 to 20.</td>
      * </tr>
      * <tr>
-     * <td>sessionTtlSeconds</td>
-     * <td>600</td>
+     * <td><code>sessionTtlSeconds</code></td>
+     * <td><code>600</code></td>
      * <td>The maximum idle time for a session, in seconds. Valid values: 60 to 86400.</td>
      * </tr>
      * <tr>
-     * <td>If sessionPolicy.type is ISOLATED_HEADER_FIELD, you must provide a valid HTTP request header name in headerName. Do not specify this field for other policies.</td>
+     * <td>If <code>sessionPolicy.type=ISOLATED_HEADER_FIELD</code>, you must provide a valid HTTP request header name in <code>headerName</code>. Do not specify this field for other policies.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>If network is omitted, the default access policy on the agent side is used. Actual access is still restricted by the workspace network. When submitting access items, specify the corresponding enabled field.</td>
+     * <td>If <code>network</code> is omitted, the default access policy on the agent side is used. Actual access is still restricted by the workspace network. When submitting access items, specify the corresponding <code>enabled</code> field.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>The total number of items in ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath must be an absolute path in the container, such as /data/train. It cannot conflict with platform-reserved directories, be duplicated, or form parent-child directory overwrites.</td>
+     * <td>The total number of items in <code>ossMounts</code> and <code>agenticFsMounts</code> cannot exceed 10. The mount target <code>mountPath</code> must use an absolute path within the container, such as <code>/data/train</code>. It cannot conflict with platform-reserved directories, be duplicated, or form parent-child directory overrides.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>File mounts are used to allow the agent to access persistent data. When using AgenticFS, you can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl">GetWorkspaceAgenticFsMountRamAuthorizeUrl</a> to complete the access point authorization first.</td>
+     * <td>File mounts are used to allow the agent to access persistent data. When using AgenticFS, you can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl">GetWorkspaceAgenticFsMountRamAuthorizeUrl</a> to complete access point authorization first.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>The path for an OSS mount must be a non-empty directory prefix in a bucket. The server for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The path must be an existing non-empty relative directory in the access point. You cannot mount the root directory of the access point. If readOnly is omitted, the default value is false.</td>
+     * <td>The <code>path</code> for an OSS mount must be a non-empty directory prefix within a bucket. The <code>server</code> for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The <code>path</code> must be an existing non-empty relative directory within the access point. You cannot mount the root directory of the access point. If <code>readOnly</code> is omitted, it defaults to <code>false</code>.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>Environment variable names must be non-empty and unique in the list. Values must be strings, and empty strings are allowed. When configuring healthCheck, you must specify port. Omitting the health check means no configuration is applied. When configuring logging.sls, specify both non-empty project and logstore.</td>
+     * <td>Environment variable names must be non-empty and unique in the list. Values must be strings, and empty strings are allowed. When configuring <code>healthCheck</code>, you must provide <code>port</code>. Omitting the health check means no configuration is applied. When configuring <code>logging.sls</code>, provide both non-empty <code>project</code> and <code>logstore</code> values.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * </tbody></table>
      * <h3>Query results and retries</h3>
-     * <p>A successful response indicates that the request has been accepted. Save the agentId and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent">GetCustomAgent</a>. Check latestVersionStatus, latestExecutionError, status, and sandboxPhaseCounts to confirm the configuration processing and instance status.
-     * The clientToken query parameter is required for custom image submissions, and optional for ACR image and code package submissions. The token must be 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens. Reuse the original token for retries of the same submission. If the parameters are the same, the existing acceptance result is returned. Use a new token for different submission content.</p>
+     * <p>A successful response indicates that the request has been accepted. Save the <code>agentId</code> and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent">GetCustomAgent</a>. Check <code>latestVersionStatus</code>, <code>latestExecutionError</code>, <code>status</code>, and <code>sandboxPhaseCounts</code> to confirm the configuration processing and instance status.
+     * The <code>clientToken</code> query parameter is required for custom image submissions, and optional for ACR image and code package submissions. The token must be 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens. Reuse the original token for retries of the same submission. The same parameters return the existing accepted result. Use a new token for different submission content.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a custom code or image agent in a specified workspace. Supports code package, ACR image, and custom image deployments, and executes the deployment asynchronously.</p>
+     * <p>Creates a custom code or image agent in a specified workspace, supporting code package, ACR image, and custom image deployments, and executes the deployment asynchronously.</p>
      * 
      * @param tmpReq CreateCustomAgentRequest
      * @param headers map
@@ -1469,7 +1469,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>Deploys a user-provided code package or container image as an agent in a workspace. This corresponds to the &quot;Custom Code / Image&quot; creation method in the console.</p>
      * <h3>Preparations</h3>
-     * <p>Prepare a writable workspace and submit name, roleArn, artifact, and runtime. In runtime, specify both compute and sessionPolicy. roleArn is the RAM role used by the agent to access user cloud resources.</p>
+     * <p>Prepare a writable workspace and submit <code>name</code>, <code>roleArn</code>, <code>artifact</code>, and <code>runtime</code>. In <code>runtime</code>, specify both <code>compute</code> and <code>sessionPolicy</code>. <code>roleArn</code> is the RAM role used by the agent to access user cloud resources.</p>
      * <h3>Select a deployment method</h3>
      * <table>
      * <thead>
@@ -1480,29 +1480,29 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </thead>
      * <tbody><tr>
      * <td>ACR image</td>
-     * <td>artifact.port, and type=acr, instanceId, namespace, repo, and tag in artifact.container.</td>
+     * <td><code>artifact.port</code>, and <code>type=acr</code>, <code>instanceId</code>, <code>namespace</code>, <code>repo</code>, and <code>tag</code> in <code>artifact.container</code>.</td>
      * </tr>
      * <tr>
      * <td>Custom image</td>
-     * <td>artifact.port, artifact.container.type=custom, and the complete customImage. The clientToken query parameter is required.</td>
+     * <td><code>artifact.port</code>, <code>artifact.container.type=custom</code>, and the complete <code>customImage</code>. The <code>clientToken</code> query parameter is required.</td>
      * </tr>
      * <tr>
      * <td>Code package</td>
-     * <td>artifact.port, and sourceUri, languageRuntime, and entrypoint in artifact.code.</td>
+     * <td><code>artifact.port</code>, and <code>sourceUri</code>, <code>languageRuntime</code>, and <code>entrypoint</code> in <code>artifact.code</code>.</td>
      * </tr>
      * <tr>
-     * <td>artifact.code and artifact.container are mutually exclusive. The service listening port ranges from 1 to 65535. You can specify a startup command for a container image by using artifact.container.entrypoint. If this parameter is omitted, the default startup method of the image is used.</td>
+     * <td><code>artifact.code</code> and <code>artifact.container</code> are mutually exclusive. The service listening port ranges from 1 to 65535. You can specify a startup command for a container image by using <code>artifact.container.entrypoint</code>. If omitted, the default startup method of the image is used.</td>
      * <td></td>
      * </tr>
      * </tbody></table>
      * <h3>Code package</h3>
      * <ul>
-     * <li>ZIP and TAR.GZ formats are supported. The compressed package size ranges from 1 to 500,000,000 bytes. Dependencies must be included in the package. The platform does not install dependencies or perform online builds.</li>
-     * <li>Invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes">ListAgentCodeRuntimes</a> to query the active languageRuntime values.</li>
-     * <li>For local files, first invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl">GetAgentCodePackageUploadUrl</a>, upload the file directly based on the upload method, URL, and request headers in the response, and then commit sourceUri.</li>
-     * <li>sourceUri supports oss:// or HTTPS object URLs of standard OSS public domain names, including signed URLs. Private OSS objects must allow the workspace role to read them. You can invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageOssRamAuthorizeUrl">GetAgentCodePackageOssRamAuthorizeUrl</a> to complete the authorization first.</li>
+     * <li>Supports ZIP and TAR.GZ formats. The compressed package size ranges from 1 to 500,000,000 bytes. Dependencies must be included in the package. The platform does not install dependencies or perform online builds.</li>
+     * <li>Invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes">ListAgentCodeRuntimes</a> to query the active <code>languageRuntime</code> values.</li>
+     * <li>For local files, first invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl">GetAgentCodePackageUploadUrl</a>, upload the file directly based on the upload method, URL, and request headers in the response, and then commit <code>sourceUri</code>.</li>
+     * <li><code>sourceUri</code> supports <code>oss://</code> or HTTPS object URLs of standard OSS public domain names, including signed URLs. Private OSS objects must grant read permissions to the workspace role. You can invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageOssRamAuthorizeUrl">GetAgentCodePackageOssRamAuthorizeUrl</a> to complete the authorization first.</li>
      * <li>Read permissions, objects, and sizes are checked upon commit, and a fixed copy is saved. If the transfer failed, the agent configuration is not created. Archive integrity and decompression are checked when the instance starts.</li>
-     * <li>entrypoint is the startup command executed in the /code folder, such as python main.py. The command does not automatically execute shell pipelines or expand environment variables. You can write complex startup logic into a script within the package.
+     * <li><code>entrypoint</code> is the startup command executed in the <code>/code</code> folder, such as <code>python main.py</code>. The command does not automatically execute shell pipelines or expand environment variables. You can write complex startup logic into a script within the package.
      * Sample request body for a code package (the runtime environment is subject to the query result):</li>
      * </ul>
      * <pre><code class="language-json">{
@@ -1527,7 +1527,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * }
      * </code></pre>
      * <h3>Custom image</h3>
-     * <p>Specify the complete image address in customImage.image. Tags or digests are supported. Do not include the protocol or user information. Configure the image pull network separately in customImage.pullNetwork:</p>
+     * <p>Specify the complete image address in <code>customImage.image</code>. Tags or digests are supported. Do not include protocols or user information. Configure the image pull network separately in <code>customImage.pullNetwork</code>:</p>
      * <table>
      * <thead>
      * <tr>
@@ -1536,24 +1536,24 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tr>
      * </thead>
      * <tbody><tr>
-     * <td>Public network</td>
-     * <td>type=public. Do not specify VPC fields.</td>
+     * <td>Internet</td>
+     * <td><code>type=public</code>. Do not specify VPC fields.</td>
      * </tr>
      * <tr>
      * <td>VPC</td>
-     * <td>type=vpc. Specify vpcId, vSwitchId, and securityGroupId.</td>
+     * <td><code>type=vpc</code>. Specify <code>vpcId</code>, <code>vSwitchId</code>, and <code>securityGroupId</code>.</td>
      * </tr>
      * <tr>
-     * <td>If repository authentication is required, specify both customImage.username and customImage.password. For anonymous access, omit both. The password is not returned in the response. The image pull network and the agent runtime network are configured separately.</td>
+     * <td>If repository authentication is required, provide both <code>customImage.username</code> and <code>customImage.password</code>. For anonymous access, omit both. The response does not return the password. The image pull network and the agent runtime network are configured separately.</td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>useImageCache=true applies only to ACR images. For custom images and code packages, set this parameter to false or omit it.</td>
+     * <td><code>useImageCache=true</code> applies only to ACR images. For custom images and code packages, set this field to <code>false</code> or omit it.</td>
      * <td></td>
      * </tr>
      * </tbody></table>
      * <h3>Runtime configuration</h3>
-     * <p>Omitted fields in runtime.hpa use the following default values:</p>
+     * <p>Omitted fields in <code>runtime.hpa</code> use the following default values:</p>
      * <table>
      * <thead>
      * <tr>
@@ -1563,67 +1563,67 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tr>
      * </thead>
      * <tbody><tr>
-     * <td>enabled</td>
-     * <td>false</td>
+     * <td><code>enabled</code></td>
+     * <td><code>false</code></td>
      * <td>Specifies whether to enable elastic scaling.</td>
      * </tr>
      * <tr>
-     * <td>minSandboxCount</td>
-     * <td>1</td>
+     * <td><code>minSandboxCount</code></td>
+     * <td><code>1</code></td>
      * <td>The minimum number of instances. Valid values: 0 to 100.</td>
      * </tr>
      * <tr>
-     * <td>maxSandboxCount</td>
-     * <td>10</td>
-     * <td>The maximum number of instances. Valid values: 0 to 100. The value cannot be less than the minimum number.</td>
+     * <td><code>maxSandboxCount</code></td>
+     * <td><code>10</code></td>
+     * <td>The maximum number of instances. Valid values: 0 to 100. This value cannot be less than the minimum value.</td>
      * </tr>
      * <tr>
-     * <td>maxConcurrentSessionsPerSandbox</td>
-     * <td>20</td>
+     * <td><code>maxConcurrentSessionsPerSandbox</code></td>
+     * <td><code>20</code></td>
      * <td>The maximum number of concurrent sessions per instance. Valid values: 1 to 20.</td>
      * </tr>
      * <tr>
-     * <td>sessionTtlSeconds</td>
-     * <td>600</td>
+     * <td><code>sessionTtlSeconds</code></td>
+     * <td><code>600</code></td>
      * <td>The maximum idle time for a session, in seconds. Valid values: 60 to 86400.</td>
      * </tr>
      * <tr>
-     * <td>If sessionPolicy.type is ISOLATED_HEADER_FIELD, you must provide a valid HTTP request header name in headerName. Do not specify this field for other policies.</td>
+     * <td>If <code>sessionPolicy.type=ISOLATED_HEADER_FIELD</code>, you must provide a valid HTTP request header name in <code>headerName</code>. Do not specify this field for other policies.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>If network is omitted, the default access policy on the agent side is used. Actual access is still restricted by the workspace network. When submitting access items, specify the corresponding enabled field.</td>
+     * <td>If <code>network</code> is omitted, the default access policy on the agent side is used. Actual access is still restricted by the workspace network. When submitting access items, specify the corresponding <code>enabled</code> field.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>The total number of items in ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath must be an absolute path in the container, such as /data/train. It cannot conflict with platform-reserved directories, be duplicated, or form parent-child directory overwrites.</td>
+     * <td>The total number of items in <code>ossMounts</code> and <code>agenticFsMounts</code> cannot exceed 10. The mount target <code>mountPath</code> must use an absolute path within the container, such as <code>/data/train</code>. It cannot conflict with platform-reserved directories, be duplicated, or form parent-child directory overrides.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>File mounts are used to allow the agent to access persistent data. When using AgenticFS, you can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl">GetWorkspaceAgenticFsMountRamAuthorizeUrl</a> to complete the access point authorization first.</td>
+     * <td>File mounts are used to allow the agent to access persistent data. When using AgenticFS, you can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl">GetWorkspaceAgenticFsMountRamAuthorizeUrl</a> to complete access point authorization first.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>The path for an OSS mount must be a non-empty directory prefix in a bucket. The server for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The path must be an existing non-empty relative directory in the access point. You cannot mount the root directory of the access point. If readOnly is omitted, the default value is false.</td>
+     * <td>The <code>path</code> for an OSS mount must be a non-empty directory prefix within a bucket. The <code>server</code> for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The <code>path</code> must be an existing non-empty relative directory within the access point. You cannot mount the root directory of the access point. If <code>readOnly</code> is omitted, it defaults to <code>false</code>.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>Environment variable names must be non-empty and unique in the list. Values must be strings, and empty strings are allowed. When configuring healthCheck, you must specify port. Omitting the health check means no configuration is applied. When configuring logging.sls, specify both non-empty project and logstore.</td>
+     * <td>Environment variable names must be non-empty and unique in the list. Values must be strings, and empty strings are allowed. When configuring <code>healthCheck</code>, you must provide <code>port</code>. Omitting the health check means no configuration is applied. When configuring <code>logging.sls</code>, provide both non-empty <code>project</code> and <code>logstore</code> values.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * </tbody></table>
      * <h3>Query results and retries</h3>
-     * <p>A successful response indicates that the request has been accepted. Save the agentId and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent">GetCustomAgent</a>. Check latestVersionStatus, latestExecutionError, status, and sandboxPhaseCounts to confirm the configuration processing and instance status.
-     * The clientToken query parameter is required for custom image submissions, and optional for ACR image and code package submissions. The token must be 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens. Reuse the original token for retries of the same submission. If the parameters are the same, the existing acceptance result is returned. Use a new token for different submission content.</p>
+     * <p>A successful response indicates that the request has been accepted. Save the <code>agentId</code> and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent">GetCustomAgent</a>. Check <code>latestVersionStatus</code>, <code>latestExecutionError</code>, <code>status</code>, and <code>sandboxPhaseCounts</code> to confirm the configuration processing and instance status.
+     * The <code>clientToken</code> query parameter is required for custom image submissions, and optional for ACR image and code package submissions. The token must be 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens. Reuse the original token for retries of the same submission. The same parameters return the existing accepted result. Use a new token for different submission content.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a custom code or image agent in a specified workspace. Supports code package, ACR image, and custom image deployments, and executes the deployment asynchronously.</p>
+     * <p>Creates a custom code or image agent in a specified workspace, supporting code package, ACR image, and custom image deployments, and executes the deployment asynchronously.</p>
      * 
      * @param request CreateCustomAgentRequest
      * @return CreateCustomAgentResponse
@@ -2371,10 +2371,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates an agent by using a platform-managed runtime framework. This corresponds to the &quot;Managed Harness&quot; creation method in the console, where you can configure the model, instructions, and skills.</p>
+     * <p>Creates an agent by using a platform-managed runtime framework. This corresponds to the Managed Harness creation method in the console, where you can configure models, instructions, and skills.</p>
      * <h3>Required configurations</h3>
-     * <p>Submit <code>name</code>, <code>model</code>, and <code>runtime</code>. The <code>runtime</code> parameter must include both <code>compute</code> and <code>sessionPolicy</code>. The agent is deployed and run by the platform. You do not need to provide a code package or a container image.</p>
-     * <h3>Harness and model</h3>
+     * <p>Submit <code>name</code>, <code>model</code>, and <code>runtime</code>. The <code>runtime</code> parameter must include both <code>compute</code> and <code>sessionPolicy</code>. The agent is deployed and run by the platform. You do not need to provide a code package or container image.</p>
+     * <h3>Harness and models</h3>
      * <table>
      * <thead>
      * <tr>
@@ -2384,14 +2384,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </thead>
      * <tbody><tr>
      * <td><code>qwenpaw</code></td>
-     * <td>This type is used by default if <code>harness</code> is omitted during creation. Set <code>model.modelConnectionId</code> to the workspace model connection ID, and set <code>model.modelName</code> to the name of the model created under this connection.</td>
+     * <td>This type is used by default if <code>harness</code> is omitted during creation. Set <code>model.modelConnectionId</code> to the workspace model connection ID, and set <code>model.modelName</code> to the name of a model created under this connection.</td>
      * </tr>
      * <tr>
      * <td><code>qodercli</code></td>
      * <td>The qodercli connector must be enabled in the workspace. Set <code>model.modelConnectionId</code> to the model identifier returned by <code>ListConnectorModels</code>. <code>model.modelName</code> can be omitted.</td>
      * </tr>
      * <tr>
-     * <td><code>harness</code> is an object, such as <code>{&quot;type&quot;:&quot;qwenpaw&quot;}</code>. For qodercli, set <code>harness.configuration.connectorServiceAccountKey</code> to the account key record ID returned by <code>ListConnectors</code>, not the original service account key. This parameter can be omitted if only one key record exists, but must be specified if multiple records exist. <code>connectorServiceAccountName</code> is the account name. Do not specify these two binding fields for qwenpaw.</td>
+     * <td><code>harness</code> is an object, such as <code>{&quot;type&quot;:&quot;qwenpaw&quot;}</code>. For qodercli, set <code>harness.configuration.connectorServiceAccountKey</code> to the account key record ID returned by <code>ListConnectors</code>, not the original service account key. This field can be omitted if there is only one key record, but it must be specified if there are multiple records. <code>connectorServiceAccountName</code> is the account name. Do not specify these two binding fields for qwenpaw.</td>
      * <td></td>
      * </tr>
      * <tr>
@@ -2400,11 +2400,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tr>
      * </tbody></table>
      * <h3>Instructions, templates, and skills</h3>
-     * <p><code>skills</code> uses the skill names in the workspace AI Registry. If <code>sourceType=REFERENCE</code>, versions are referenced by <code>versionSelector</code>: use <code>LABEL</code> with a tag name, or <code>VERSION</code> with a specific version number. If the selector is omitted, <code>LABEL/latest</code> is used. If <code>sourceType=STATIC</code>, static files bundled with the package are used, and no version selector is provided.
+     * <p><code>skills</code> uses the skill names in the workspace AI Registry. If <code>sourceType=REFERENCE</code>, versions are referenced by <code>versionSelector</code>: use <code>LABEL</code> with a tag name, or <code>VERSION</code> with a specific version number. If the selector is omitted, <code>LABEL/latest</code> is used. If <code>sourceType=STATIC</code>, static files included in the package are used, and no version selector is provided.
      * For <code>template.aiRegistry</code>, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, <code>instruction</code>, <code>promptVariables</code>, and <code>subAgents</code> are derived from the template, and the corresponding fields in the current request do not take effect. Explicit skills and template skills are recorded separately. You can query the target and effective versions by using <code>configuredSkills</code> and <code>skills</code>.
      * If no template is used, you can set instructions by using <code>instruction</code>, declare variables by using <code>promptVariables</code>, and configure up to 20 sub-agents by using <code>subAgents</code>. The name and instruction of each sub-agent cannot be empty, and the name of each sub-agent must be unique. Tools currently use <code>tools[].type=MCP</code>.</p>
      * <h3>Runtime configurations and mounts</h3>
-     * <p>Omitted fields in <code>runtime.hpa</code> use the following default values:</p>
+     * <p>Fields omitted in <code>runtime.hpa</code> use the following default values:</p>
      * <table>
      * <thead>
      * <tr>
@@ -2436,10 +2436,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <tr>
      * <td><code>sessionTtlSeconds</code></td>
      * <td><code>600</code></td>
-     * <td>The maximum idle time of a session, in seconds. Valid values: 20 to 86400.</td>
+     * <td>The maximum idle time for a session, in seconds. Valid values: 20 to 86400.</td>
      * </tr>
      * <tr>
-     * <td>If <code>sessionPolicy.type=ISOLATED_HEADER_FIELD</code>, you must specify <code>headerName</code>. Do not specify this parameter for other policies.</td>
+     * <td>If <code>sessionPolicy.type=ISOLATED_HEADER_FIELD</code>, you must provide <code>headerName</code>. Do not specify this field for other policies.</td>
      * <td></td>
      * <td></td>
      * </tr>
@@ -2449,12 +2449,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <td></td>
      * </tr>
      * <tr>
-     * <td>The total number of <code>ossMounts</code> and <code>agenticFsMounts</code> cannot exceed 10. The mount target <code>mountPath</code> uses an absolute path in the container, such as <code>/data/train</code>. The path cannot conflict with platform-reserved directories, and cannot be duplicated or form parent-child directory overwrites.</td>
+     * <td>The total number of <code>ossMounts</code> and <code>agenticFsMounts</code> cannot exceed 10. The mount target <code>mountPath</code> uses an absolute path in the container, such as <code>/data/train</code>. It cannot conflict with platform-reserved directories, and it cannot be duplicated or form parent-child directory overwrites.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>File mounts are used to allow the agent to access persistent data. When you use AgenticFS, you can first complete the access point authorization by using <code>GetWorkspaceAgenticFsMountRamAuthorizeUrl</code>.</td>
+     * <td>File mounts are used to allow the agent to access persistent data. When you use AgenticFS, you can first complete access point authorization by using <code>GetWorkspaceAgenticFsMountRamAuthorizeUrl</code>.</td>
      * <td></td>
      * <td></td>
      * </tr>
@@ -2470,10 +2470,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tr>
      * </tbody></table>
      * <h3>Query deployment results</h3>
-     * <p>A successful response indicates that the request is accepted. Save the <code>agentId</code> and use <code>GetManagedAgent</code> to query <code>latestVersionStatus</code>, <code>status</code>, and <code>sandboxPhaseCounts</code> to confirm the configuration processing and instance status. <code>clientToken</code> is a reserved query parameter and does not provide idempotence guarantees.</p>
+     * <p>A successful response indicates that the request is accepted. Save the <code>agentId</code> and use <code>GetManagedAgent</code> to query <code>latestVersionStatus</code>, <code>status</code>, and <code>sandboxPhaseCounts</code> to confirm the configuration processing and instance status. <code>clientToken</code> is a reserved query parameter and currently does not provide idempotency guarantees.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a managed Harness agent in a specified workspace, configures the harness, model, skills, and runtime resources, and deploys the agent asynchronously.</p>
+     * <p>Creates a managed Harness agent in a specified workspace, configures the harness, model, skills, and runtime resources, and deploys it asynchronously.</p>
      * 
      * @param tmpReq CreateManagedAgentRequest
      * @param headers map
@@ -2519,10 +2519,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates an agent by using a platform-managed runtime framework. This corresponds to the &quot;Managed Harness&quot; creation method in the console, where you can configure the model, instructions, and skills.</p>
+     * <p>Creates an agent by using a platform-managed runtime framework. This corresponds to the Managed Harness creation method in the console, where you can configure models, instructions, and skills.</p>
      * <h3>Required configurations</h3>
-     * <p>Submit <code>name</code>, <code>model</code>, and <code>runtime</code>. The <code>runtime</code> parameter must include both <code>compute</code> and <code>sessionPolicy</code>. The agent is deployed and run by the platform. You do not need to provide a code package or a container image.</p>
-     * <h3>Harness and model</h3>
+     * <p>Submit <code>name</code>, <code>model</code>, and <code>runtime</code>. The <code>runtime</code> parameter must include both <code>compute</code> and <code>sessionPolicy</code>. The agent is deployed and run by the platform. You do not need to provide a code package or container image.</p>
+     * <h3>Harness and models</h3>
      * <table>
      * <thead>
      * <tr>
@@ -2532,14 +2532,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </thead>
      * <tbody><tr>
      * <td><code>qwenpaw</code></td>
-     * <td>This type is used by default if <code>harness</code> is omitted during creation. Set <code>model.modelConnectionId</code> to the workspace model connection ID, and set <code>model.modelName</code> to the name of the model created under this connection.</td>
+     * <td>This type is used by default if <code>harness</code> is omitted during creation. Set <code>model.modelConnectionId</code> to the workspace model connection ID, and set <code>model.modelName</code> to the name of a model created under this connection.</td>
      * </tr>
      * <tr>
      * <td><code>qodercli</code></td>
      * <td>The qodercli connector must be enabled in the workspace. Set <code>model.modelConnectionId</code> to the model identifier returned by <code>ListConnectorModels</code>. <code>model.modelName</code> can be omitted.</td>
      * </tr>
      * <tr>
-     * <td><code>harness</code> is an object, such as <code>{&quot;type&quot;:&quot;qwenpaw&quot;}</code>. For qodercli, set <code>harness.configuration.connectorServiceAccountKey</code> to the account key record ID returned by <code>ListConnectors</code>, not the original service account key. This parameter can be omitted if only one key record exists, but must be specified if multiple records exist. <code>connectorServiceAccountName</code> is the account name. Do not specify these two binding fields for qwenpaw.</td>
+     * <td><code>harness</code> is an object, such as <code>{&quot;type&quot;:&quot;qwenpaw&quot;}</code>. For qodercli, set <code>harness.configuration.connectorServiceAccountKey</code> to the account key record ID returned by <code>ListConnectors</code>, not the original service account key. This field can be omitted if there is only one key record, but it must be specified if there are multiple records. <code>connectorServiceAccountName</code> is the account name. Do not specify these two binding fields for qwenpaw.</td>
      * <td></td>
      * </tr>
      * <tr>
@@ -2548,11 +2548,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tr>
      * </tbody></table>
      * <h3>Instructions, templates, and skills</h3>
-     * <p><code>skills</code> uses the skill names in the workspace AI Registry. If <code>sourceType=REFERENCE</code>, versions are referenced by <code>versionSelector</code>: use <code>LABEL</code> with a tag name, or <code>VERSION</code> with a specific version number. If the selector is omitted, <code>LABEL/latest</code> is used. If <code>sourceType=STATIC</code>, static files bundled with the package are used, and no version selector is provided.
+     * <p><code>skills</code> uses the skill names in the workspace AI Registry. If <code>sourceType=REFERENCE</code>, versions are referenced by <code>versionSelector</code>: use <code>LABEL</code> with a tag name, or <code>VERSION</code> with a specific version number. If the selector is omitted, <code>LABEL/latest</code> is used. If <code>sourceType=STATIC</code>, static files included in the package are used, and no version selector is provided.
      * For <code>template.aiRegistry</code>, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, <code>instruction</code>, <code>promptVariables</code>, and <code>subAgents</code> are derived from the template, and the corresponding fields in the current request do not take effect. Explicit skills and template skills are recorded separately. You can query the target and effective versions by using <code>configuredSkills</code> and <code>skills</code>.
      * If no template is used, you can set instructions by using <code>instruction</code>, declare variables by using <code>promptVariables</code>, and configure up to 20 sub-agents by using <code>subAgents</code>. The name and instruction of each sub-agent cannot be empty, and the name of each sub-agent must be unique. Tools currently use <code>tools[].type=MCP</code>.</p>
      * <h3>Runtime configurations and mounts</h3>
-     * <p>Omitted fields in <code>runtime.hpa</code> use the following default values:</p>
+     * <p>Fields omitted in <code>runtime.hpa</code> use the following default values:</p>
      * <table>
      * <thead>
      * <tr>
@@ -2584,10 +2584,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <tr>
      * <td><code>sessionTtlSeconds</code></td>
      * <td><code>600</code></td>
-     * <td>The maximum idle time of a session, in seconds. Valid values: 20 to 86400.</td>
+     * <td>The maximum idle time for a session, in seconds. Valid values: 20 to 86400.</td>
      * </tr>
      * <tr>
-     * <td>If <code>sessionPolicy.type=ISOLATED_HEADER_FIELD</code>, you must specify <code>headerName</code>. Do not specify this parameter for other policies.</td>
+     * <td>If <code>sessionPolicy.type=ISOLATED_HEADER_FIELD</code>, you must provide <code>headerName</code>. Do not specify this field for other policies.</td>
      * <td></td>
      * <td></td>
      * </tr>
@@ -2597,12 +2597,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <td></td>
      * </tr>
      * <tr>
-     * <td>The total number of <code>ossMounts</code> and <code>agenticFsMounts</code> cannot exceed 10. The mount target <code>mountPath</code> uses an absolute path in the container, such as <code>/data/train</code>. The path cannot conflict with platform-reserved directories, and cannot be duplicated or form parent-child directory overwrites.</td>
+     * <td>The total number of <code>ossMounts</code> and <code>agenticFsMounts</code> cannot exceed 10. The mount target <code>mountPath</code> uses an absolute path in the container, such as <code>/data/train</code>. It cannot conflict with platform-reserved directories, and it cannot be duplicated or form parent-child directory overwrites.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>File mounts are used to allow the agent to access persistent data. When you use AgenticFS, you can first complete the access point authorization by using <code>GetWorkspaceAgenticFsMountRamAuthorizeUrl</code>.</td>
+     * <td>File mounts are used to allow the agent to access persistent data. When you use AgenticFS, you can first complete access point authorization by using <code>GetWorkspaceAgenticFsMountRamAuthorizeUrl</code>.</td>
      * <td></td>
      * <td></td>
      * </tr>
@@ -2618,10 +2618,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tr>
      * </tbody></table>
      * <h3>Query deployment results</h3>
-     * <p>A successful response indicates that the request is accepted. Save the <code>agentId</code> and use <code>GetManagedAgent</code> to query <code>latestVersionStatus</code>, <code>status</code>, and <code>sandboxPhaseCounts</code> to confirm the configuration processing and instance status. <code>clientToken</code> is a reserved query parameter and does not provide idempotence guarantees.</p>
+     * <p>A successful response indicates that the request is accepted. Save the <code>agentId</code> and use <code>GetManagedAgent</code> to query <code>latestVersionStatus</code>, <code>status</code>, and <code>sandboxPhaseCounts</code> to confirm the configuration processing and instance status. <code>clientToken</code> is a reserved query parameter and currently does not provide idempotency guarantees.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a managed Harness agent in a specified workspace, configures the harness, model, skills, and runtime resources, and deploys the agent asynchronously.</p>
+     * <p>Creates a managed Harness agent in a specified workspace, configures the harness, model, skills, and runtime resources, and deploys it asynchronously.</p>
      * 
      * @param request CreateManagedAgentRequest
      * @return CreateManagedAgentResponse
@@ -3024,7 +3024,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates a named service endpoint that routes to a specific AgentVersion within a specified workspace. For the Router type that runs independently, specifying target.agentVersion registers the independent deployment of the service endpoint. A successful response does not indicate that the deployment is complete. You must check the status of the service endpoint to confirm the deployment status. Service endpoints for collaboration components are created internally by the platform.</p>
+     * <p>Creates a named service endpoint that routes to a specific agent version within a specified workspace. For the Router type that runs independently, specifying target.agentVersion registers the independent deployment of the service endpoint. A successful response does not indicate that the deployment is complete. You must check the status of the service endpoint to confirm the deployment status. Service endpoints for collaboration components are created internally by the platform.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a service endpoint.</p>
@@ -3073,7 +3073,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Creates a named service endpoint that routes to a specific AgentVersion within a specified workspace. For the Router type that runs independently, specifying target.agentVersion registers the independent deployment of the service endpoint. A successful response does not indicate that the deployment is complete. You must check the status of the service endpoint to confirm the deployment status. Service endpoints for collaboration components are created internally by the platform.</p>
+     * <p>Creates a named service endpoint that routes to a specific agent version within a specified workspace. For the Router type that runs independently, specifying target.agentVersion registers the independent deployment of the service endpoint. A successful response does not indicate that the deployment is complete. You must check the status of the service endpoint to confirm the deployment status. Service endpoints for collaboration components are created internally by the platform.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a service endpoint.</p>
@@ -3278,11 +3278,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Create an AgentCore workspace as a resource scope for organizing agents, models, MCP servers, and collaboration configurations.
-     * After successful creation, you can use the returned workspace ID to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace">GetWorkspace</a> to query details, and subsequently manage agents and associated resources in this workspace. For network configuration fields and their dependencies, see the request parameters table.</p>
+     * <p>Creates an AgentCore workspace as a resource scope for organizing agents, models, Model Context Protocol (MCP) services, and collaboration configurations.
+     * After the workspace is created, you can use the returned workspace ID to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace">GetWorkspace</a> to query the details, and then manage agents and associated resources in the workspace. For network configuration fields and their dependencies, see the request parameters table.</p>
      * 
      * <b>summary</b> : 
-     * <p>Create an AgentCore workspace as a resource scope for organizing agents, models, MCP servers, and collaboration configurations.</p>
+     * <p>Creates an AgentCore workspace as a resource scope for organizing agents, models, Model Context Protocol (MCP) services, and collaboration configurations.</p>
      * 
      * @param tmpReq CreateWorkspaceRequest
      * @param headers map
@@ -3336,11 +3336,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Create an AgentCore workspace as a resource scope for organizing agents, models, MCP servers, and collaboration configurations.
-     * After successful creation, you can use the returned workspace ID to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace">GetWorkspace</a> to query details, and subsequently manage agents and associated resources in this workspace. For network configuration fields and their dependencies, see the request parameters table.</p>
+     * <p>Creates an AgentCore workspace as a resource scope for organizing agents, models, Model Context Protocol (MCP) services, and collaboration configurations.
+     * After the workspace is created, you can use the returned workspace ID to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace">GetWorkspace</a> to query the details, and then manage agents and associated resources in the workspace. For network configuration fields and their dependencies, see the request parameters table.</p>
      * 
      * <b>summary</b> : 
-     * <p>Create an AgentCore workspace as a resource scope for organizing agents, models, MCP servers, and collaboration configurations.</p>
+     * <p>Creates an AgentCore workspace as a resource scope for organizing agents, models, Model Context Protocol (MCP) services, and collaboration configurations.</p>
      * 
      * @param request CreateWorkspaceRequest
      * @return CreateWorkspaceResponse
@@ -5190,10 +5190,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>使用知识库绑定的客户密钥读取并解封原件。返回前核对当前授权和原件版本。</p>
+     * <p>Reads and unseals the original file by using the customer key bound to the knowledge base. Verifies the current authorization and original file version before returning the file.</p>
      * 
      * <b>summary</b> : 
-     * <p>下载受保护的知识库原件</p>
+     * <p>Downloads the protected original file of a knowledge base.</p>
      * 
      * @param request DownloadProtectedOriginalRequest
      * @param headers map
@@ -5221,10 +5221,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>使用知识库绑定的客户密钥读取并解封原件。返回前核对当前授权和原件版本。</p>
+     * <p>Reads and unseals the original file by using the customer key bound to the knowledge base. Verifies the current authorization and original file version before returning the file.</p>
      * 
      * <b>summary</b> : 
-     * <p>下载受保护的知识库原件</p>
+     * <p>Downloads the protected original file of a knowledge base.</p>
      * 
      * @param request DownloadProtectedOriginalRequest
      * @return DownloadProtectedOriginalResponse
@@ -5237,10 +5237,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Re-verifies the authorization for the original file on each read. Verifies the SHA-256 hash of the complete file after concatenating the parts in sequence.</p>
+     * <p>Re-verifies the authorization of the original file on each read. After concatenating the parts in sequence, verifies the SHA-256 hash of the complete file.</p>
      * 
      * <b>summary</b> : 
-     * <p>Downloads a part of a protected original file from a knowledge base.</p>
+     * <p>Downloads a part of a protected original file in a knowledge base.</p>
      * 
      * @param request DownloadProtectedOriginalPartRequest
      * @param headers map
@@ -5268,10 +5268,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Re-verifies the authorization for the original file on each read. Verifies the SHA-256 hash of the complete file after concatenating the parts in sequence.</p>
+     * <p>Re-verifies the authorization of the original file on each read. After concatenating the parts in sequence, verifies the SHA-256 hash of the complete file.</p>
      * 
      * <b>summary</b> : 
-     * <p>Downloads a part of a protected original file from a knowledge base.</p>
+     * <p>Downloads a part of a protected original file in a knowledge base.</p>
      * 
      * @param request DownloadProtectedOriginalPartRequest
      * @return DownloadProtectedOriginalPartResponse
@@ -8360,7 +8360,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <p>Queries the service endpoint of an agent or collaboration component to obtain a stable access address, authentication configuration, and current status.
-     * A service endpoint associates an access address with a specified agent version or workspace collaboration component. You can use the target route and address list in the response to verify the access targets.</p>
+     * A service endpoint associates an access address with a specified agent version or workspace collaboration component. You can use the target route and address list in the response to verify the access target.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the details of a specified service endpoint, including the target route, access address, authentication configuration, and current status.</p>
@@ -8392,7 +8392,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <p>Queries the service endpoint of an agent or collaboration component to obtain a stable access address, authentication configuration, and current status.
-     * A service endpoint associates an access address with a specified agent version or workspace collaboration component. You can use the target route and address list in the response to verify the access targets.</p>
+     * A service endpoint associates an access address with a specified agent version or workspace collaboration component. You can use the target route and address list in the response to verify the access target.</p>
      * 
      * <b>summary</b> : 
      * <p>Queries the details of a specified service endpoint, including the target route, access address, authentication configuration, and current status.</p>
@@ -8748,10 +8748,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <p>Queries the basic information, associated resources, and network configurations of a workspace to check the status or verify the configurations.
-     * The response includes the lifecycle status, associated observability workspace, AI registry namespace, and current network policies.</p>
+     * The returned information includes the lifecycle status, associated observability workspace, AI Registry namespace, and current network policies.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of a workspace by workspace ID, including the lifecycle status, CMS workspace, AI registry namespace, and current network policies.</p>
+     * <p>Queries the details of a workspace by workspace ID, including the lifecycle status, CMS workspace, AIRegistry namespace, and current network policies.</p>
      * 
      * @param request GetWorkspaceRequest
      * @param headers map
@@ -8780,10 +8780,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <p>Queries the basic information, associated resources, and network configurations of a workspace to check the status or verify the configurations.
-     * The response includes the lifecycle status, associated observability workspace, AI registry namespace, and current network policies.</p>
+     * The returned information includes the lifecycle status, associated observability workspace, AI Registry namespace, and current network policies.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of a workspace by workspace ID, including the lifecycle status, CMS workspace, AI registry namespace, and current network policies.</p>
+     * <p>Queries the details of a workspace by workspace ID, including the lifecycle status, CMS workspace, AIRegistry namespace, and current network policies.</p>
      * 
      * @param request GetWorkspaceRequest
      * @return GetWorkspaceResponse
@@ -11543,10 +11543,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the models and their capabilities in the built-in model catalog of AgentCore for a specified provider.</p>
+     * <p>Queries the models and their capability information in the AgentCore built-in model catalog for a specified provider.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the models and their capabilities in the built-in model catalog of AgentCore for a specified provider.</p>
+     * <p>Queries the models and their capability information in the AgentCore built-in model catalog for a specified provider.</p>
      * 
      * @param request ListPredefinedModelsRequest
      * @param headers map
@@ -11574,10 +11574,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the models and their capabilities in the built-in model catalog of AgentCore for a specified provider.</p>
+     * <p>Queries the models and their capability information in the AgentCore built-in model catalog for a specified provider.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the models and their capabilities in the built-in model catalog of AgentCore for a specified provider.</p>
+     * <p>Queries the models and their capability information in the AgentCore built-in model catalog for a specified provider.</p>
      * 
      * @param request ListPredefinedModelsRequest
      * @return ListPredefinedModelsResponse
@@ -11590,10 +11590,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Paginates by original asset ID. Verifies the customer key and current authorization before returning results. Returns the registration and processing status of the original assets and indicates whether published results are available.</p>
+     * <p>Paginates results by original asset ID. Verifies the customer key and current authorization before returning the response. Returns the registration and processing status of the original assets, and indicates whether published results are currently available.</p>
      * 
      * <b>summary</b> : 
-     * <p>Lists the protected knowledge base assets.</p>
+     * <p>Lists protected knowledge base assets.</p>
      * 
      * @param request ListProtectedKnowledgeBaseAssetsRequest
      * @param headers map
@@ -11631,10 +11631,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Paginates by original asset ID. Verifies the customer key and current authorization before returning results. Returns the registration and processing status of the original assets and indicates whether published results are available.</p>
+     * <p>Paginates results by original asset ID. Verifies the customer key and current authorization before returning the response. Returns the registration and processing status of the original assets, and indicates whether published results are currently available.</p>
      * 
      * <b>summary</b> : 
-     * <p>Lists the protected knowledge base assets.</p>
+     * <p>Lists protected knowledge base assets.</p>
      * 
      * @param request ListProtectedKnowledgeBaseAssetsRequest
      * @return ListProtectedKnowledgeBaseAssetsResponse
@@ -11801,15 +11801,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paged query of service endpoints in a workspace. This paging operation helps find access entries for agents or collaboration components.</p>
+     * <p>Performs a paged query of service endpoints in a workspace. The paging helps find the access entries for agents or collaboration components.</p>
      * <ul>
-     * <li>Use <code>targetType</code>, <code>agentId</code>, <code>agentVersion</code>, <code>resourceBindingId</code>, <code>collaborationComponent</code>, and <code>status</code> to filter results.</li>
-     * <li>Use <code>maxResults</code> to specify the Settings for the number of items per page. If omitted, the default value is 20.</li>
-     * <li>Use the returned <code>nextToken</code> to continue paging and query the next page.</li>
+     * <li>Use targetType, agentId, agentVersion, resourceBindingId, collaborationComponent, and status to filter results.</li>
+     * <li>Use maxResults to configure the Settings for the number of entries per page. If omitted, the default value is 20.</li>
+     * <li>Use the returned nextToken to query the next page.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Performs a paged query of service endpoints in a specified workspace. This paging operation supports filtering by target type, agent, collaboration component, and status.</p>
+     * <p>Performs a paged query of service endpoints in a specified workspace. The paging supports filtering by target type, agent, collaboration component, and status.</p>
      * 
      * @param request ListServiceEndpointsRequest
      * @param headers map
@@ -11871,15 +11871,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paged query of service endpoints in a workspace. This paging operation helps find access entries for agents or collaboration components.</p>
+     * <p>Performs a paged query of service endpoints in a workspace. The paging helps find the access entries for agents or collaboration components.</p>
      * <ul>
-     * <li>Use <code>targetType</code>, <code>agentId</code>, <code>agentVersion</code>, <code>resourceBindingId</code>, <code>collaborationComponent</code>, and <code>status</code> to filter results.</li>
-     * <li>Use <code>maxResults</code> to specify the Settings for the number of items per page. If omitted, the default value is 20.</li>
-     * <li>Use the returned <code>nextToken</code> to continue paging and query the next page.</li>
+     * <li>Use targetType, agentId, agentVersion, resourceBindingId, collaborationComponent, and status to filter results.</li>
+     * <li>Use maxResults to configure the Settings for the number of entries per page. If omitted, the default value is 20.</li>
+     * <li>Use the returned nextToken to query the next page.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Performs a paged query of service endpoints in a specified workspace. This paging operation supports filtering by target type, agent, collaboration component, and status.</p>
+     * <p>Performs a paged query of service endpoints in a specified workspace. The paging supports filtering by target type, agent, collaboration component, and status.</p>
      * 
      * @param request ListServiceEndpointsRequest
      * @return ListServiceEndpointsResponse
@@ -12298,16 +12298,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paged query for the workspaces accessible to the current account for workspace selection or workspace overview.</p>
+     * <p>Performs a paged query for workspaces accessible to the current account for workspace selection or workspace overview.</p>
      * <ul>
-     * <li>Use <code>nameLike</code> to filter workspaces by name using fuzzy match.</li>
-     * <li>Use <code>maxResults</code> to specify the Settings for the number of entries per page. If this parameter is omitted or set to <code>0</code>, the default value is 20.</li>
-     * <li>Use <code>nextToken</code> to query the next page in the paging sequence, or use <code>skip</code> to skip a specified number of workspaces.
-     * The list is sorted by creation order. By default, deleted (<code>Deleted</code>) workspaces are not returned.</li>
+     * <li>Use <code>nameLike</code> to filter by name using fuzzy match.</li>
+     * <li>Use <code>maxResults</code> to configure the Settings for the number of entries per page. If this parameter is omitted or set to <code>0</code>, the default value is 20.</li>
+     * <li>Use <code>nextToken</code> to query the next page during paging, or use <code>skip</code> to skip a specified number of workspaces.
+     * The list is sorted in the order of creation. By default, deleted workspaces (with the <code>Deleted</code> status) are not returned.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Performs a paged query for the workspaces under the current tenant. By default, the list does not return soft-deleted records with the Deleted status, and the server performs stable sorting of the results by creation order during paging.</p>
+     * <p>Performs a paged query for workspaces under the current tenant. By default, the list does not return soft-deleted records whose status is Deleted. The server applies stable sorting to the results in chronological order of creation, and paging is supported.</p>
      * 
      * @param request ListWorkspacesRequest
      * @param headers map
@@ -12353,16 +12353,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paged query for the workspaces accessible to the current account for workspace selection or workspace overview.</p>
+     * <p>Performs a paged query for workspaces accessible to the current account for workspace selection or workspace overview.</p>
      * <ul>
-     * <li>Use <code>nameLike</code> to filter workspaces by name using fuzzy match.</li>
-     * <li>Use <code>maxResults</code> to specify the Settings for the number of entries per page. If this parameter is omitted or set to <code>0</code>, the default value is 20.</li>
-     * <li>Use <code>nextToken</code> to query the next page in the paging sequence, or use <code>skip</code> to skip a specified number of workspaces.
-     * The list is sorted by creation order. By default, deleted (<code>Deleted</code>) workspaces are not returned.</li>
+     * <li>Use <code>nameLike</code> to filter by name using fuzzy match.</li>
+     * <li>Use <code>maxResults</code> to configure the Settings for the number of entries per page. If this parameter is omitted or set to <code>0</code>, the default value is 20.</li>
+     * <li>Use <code>nextToken</code> to query the next page during paging, or use <code>skip</code> to skip a specified number of workspaces.
+     * The list is sorted in the order of creation. By default, deleted workspaces (with the <code>Deleted</code> status) are not returned.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Performs a paged query for the workspaces under the current tenant. By default, the list does not return soft-deleted records with the Deleted status, and the server performs stable sorting of the results by creation order during paging.</p>
+     * <p>Performs a paged query for workspaces under the current tenant. By default, the list does not return soft-deleted records whose status is Deleted. The server applies stable sorting to the results in chronological order of creation, and paging is supported.</p>
      * 
      * @param request ListWorkspacesRequest
      * @return ListWorkspacesResponse
@@ -12718,10 +12718,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>验证用钥后按已保存原件派发受保护加工。任务异步执行；查询资产的 publishedResultAvailable 确认结果已发布。</p>
+     * <p>Dispatches protected processing based on saved original documents after key verification. The task runs asynchronously. Query the publishedResultAvailable field of the asset to confirm that the result is published.</p>
      * 
      * <b>summary</b> : 
-     * <p>加工受保护的知识库原件</p>
+     * <p>Processes protected original documents in a knowledge base.</p>
      * 
      * @param request ProcessProtectedOriginalRequest
      * @param headers map
@@ -12749,10 +12749,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>验证用钥后按已保存原件派发受保护加工。任务异步执行；查询资产的 publishedResultAvailable 确认结果已发布。</p>
+     * <p>Dispatches protected processing based on saved original documents after key verification. The task runs asynchronously. Query the publishedResultAvailable field of the asset to confirm that the result is published.</p>
      * 
      * <b>summary</b> : 
-     * <p>加工受保护的知识库原件</p>
+     * <p>Processes protected original documents in a knowledge base.</p>
      * 
      * @param request ProcessProtectedOriginalRequest
      * @return ProcessProtectedOriginalResponse
@@ -14060,54 +14060,54 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>Updates the deployment artifact or runtime configuration of a custom code or image agent to release new code, images, or configurations.</p>
      * <h3>Update rules</h3>
-     * <p>Updates a custom code or image agent in a specified workspace. Provide at least one top-level field to update. Omitted top-level fields retain their original configurations.
+     * <p>Updates a custom code or image agent in a specified workspace. You must provide at least one top-level field to update. Omitted top-level fields retain their original configurations.
      * The update rules for each configuration are as follows.</p>
      * <table>
      * <thead>
      * <tr>
      * <th>Configuration</th>
-     * <th>Update rules and precautions</th>
+     * <th>Update method and precautions</th>
      * </tr>
      * </thead>
      * <tbody><tr>
      * <td><code>name</code></td>
-     * <td>If omitted, the original name is retained. It cannot be <code>null</code> or a string of whitespace characters.</td>
+     * <td>Omit to retain the original name. It cannot be <code>null</code> or a blank string.</td>
      * </tr>
      * <tr>
      * <td><code>description</code></td>
-     * <td>If omitted, the original description is retained. Set to <code>null</code> to purge the description.</td>
+     * <td>Omit to retain the original description. Pass <code>null</code> to clear the description.</td>
      * </tr>
      * <tr>
      * <td><code>artifact</code></td>
-     * <td>When committing, specify <code>port</code> and the required fields for the selected source. To retain a custom startup command, also specify <code>entrypoint</code>. <code>code</code> and <code>container</code> are mutually exclusive.</td>
+     * <td>When submitting, specify <code>port</code> and the required fields for the selected source. To retain a custom startup command, also specify <code>entrypoint</code>. <code>code</code> and <code>container</code> are mutually exclusive.</td>
      * </tr>
      * <tr>
      * <td><code>runtime</code></td>
-     * <td>When committing, specify both <code>compute</code> and <code>sessionPolicy</code>. To retain the elastic policy, commit the complete <code>hpa</code> object.</td>
+     * <td>When submitting, specify both <code>compute</code> and <code>sessionPolicy</code>. To retain the elastic policy, submit the complete <code>hpa</code>.</td>
      * </tr>
      * <tr>
      * <td><code>environment</code></td>
-     * <td>The environment variable list is replaced in its entirety. You must include all variables that you want to retain.</td>
+     * <td>The environment variable list is replaced as a whole. It must include all variables that you want to retain.</td>
      * </tr>
      * <tr>
      * <td><code>network</code></td>
-     * <td>When committing, omitted access items are treated as allowed. To retain access restrictions, specify both <code>accessInternet</code> and <code>accessVpc</code>.</td>
+     * <td>When submitting, omitted access items are treated as allowed. To retain access restrictions, specify both <code>accessInternet</code> and <code>accessVpc</code>.</td>
      * </tr>
      * <tr>
      * <td><code>healthCheck</code></td>
-     * <td>When committing, you must specify <code>port</code>. Unspecified fields use default values. Set to <code>null</code> to remove the health check.</td>
+     * <td>When submitting, you must specify <code>port</code>. Other unspecified configurations use default values. Pass <code>null</code> to remove the health check.</td>
      * </tr>
      * <tr>
      * <td><code>logging</code></td>
-     * <td>When committing <code>logging.sls</code>, you must specify both <code>project</code> and <code>logstore</code> with non-empty values.</td>
+     * <td>When submitting <code>logging.sls</code>, specify non-empty <code>project</code> and <code>logstore</code> at the same time.</td>
      * </tr>
      * <tr>
      * <td><code>protocol</code>, <code>ossMounts</code>, <code>agenticFsMounts</code></td>
-     * <td>When committing, the corresponding list is replaced in its entirety. Pass <code>[]</code> to clear the list. <code>agenticFsMounts</code> does not accept <code>null</code>.</td>
+     * <td>When submitting, the corresponding list is replaced as a whole. Pass <code>[]</code> to clear the corresponding list. <code>agenticFsMounts</code> does not accept <code>null</code>.</td>
      * </tr>
      * </tbody></table>
      * <h3>Deployment artifacts</h3>
-     * <p>Supports three deployment methods: code packages, ACR images, and custom images. When updating or switching the deployment method, provide the configuration according to the target method.</p>
+     * <p>Three deployment methods are supported: code packages, ACR images, and custom images. When updating or switching the deployment method, provide the configuration according to the target method.</p>
      * <table>
      * <thead>
      * <tr>
@@ -14117,37 +14117,37 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </thead>
      * <tbody><tr>
      * <td>ACR image</td>
-     * <td>When updating the image label, also provide <code>artifact.port</code>, and <code>type=acr</code>, <code>instanceId</code>, <code>namespace</code>, <code>repo</code>, and <code>tag</code> in <code>artifact.container</code>. To retain a custom startup command, also provide <code>entrypoint</code>.</td>
+     * <td>When updating the image tag, provide <code>artifact.port</code>, as well as <code>type=acr</code>, <code>instanceId</code>, <code>namespace</code>, <code>repo</code>, and <code>tag</code> in <code>artifact.container</code>. To retain a custom startup command, also provide <code>entrypoint</code>.</td>
      * </tr>
      * <tr>
      * <td>Custom image</td>
-     * <td>Settings: <code>artifact.container.type=custom</code>. Provide the complete <code>customImage</code>, and provide <code>clientToken</code> in the query parameters. When switching to this method, also specify <code>artifact.port</code>. Do not include ACR instance, namespace, repository, and label fields in <code>container</code>.</td>
+     * <td>Set <code>artifact.container.type=custom</code>, provide the complete <code>customImage</code>, and provide <code>clientToken</code> in the query parameters. When switching to this method, also specify <code>artifact.port</code>. Do not include ACR instance, namespace, repository, and tag fields in <code>container</code>.</td>
      * </tr>
      * <tr>
      * <td>Code package</td>
-     * <td>Provide <code>artifact.port</code>, and <code>sourceUri</code>, <code>languageRuntime</code>, and <code>entrypoint</code> in <code>artifact.code</code>. Do not commit <code>container</code> at the same time.</td>
+     * <td>Provide <code>artifact.port</code>, as well as <code>sourceUri</code>, <code>languageRuntime</code>, and <code>entrypoint</code> in <code>artifact.code</code>. Do not submit <code>container</code> at the same time.</td>
      * </tr>
      * <tr>
-     * <td><strong>Custom images</strong></td>
+     * <td><strong>Custom image</strong></td>
      * <td></td>
      * </tr>
      * </tbody></table>
      * <ul>
-     * <li><code>customImage</code> must include the full image address <code>image</code> and the dedicated pull network <code>pullNetwork</code>. The image address must not contain a protocol or user information, and can include a label or summary.</li>
-     * <li>To pull over the Internet, set <code>pullNetwork.type=public</code> and do not include VPC fields. To pull over a VPC, set <code>type=vpc</code> and specify <code>vpcId</code>, <code>vSwitchId</code>, and <code>securityGroupId</code>. The image pull network and the agent runtime network are configured separately.</li>
-     * <li>If repository authentication is required, specify both <code>username</code> and <code>password</code> with non-empty values. For anonymous access, omit both. The password is not returned in the response.</li>
-     * <li>Omitting the entire <code>customImage</code> object retains the saved image source. Commit the complete object when updating the custom image source. You do not need to recommit this object if you only adjust the runtime configuration.</li>
-     * <li>Custom images and code packages do not support <code>useImageCache</code>. The value of this field in the final configuration must be <code>false</code>. If omitted for custom images, it defaults to <code>false</code>. When switching to a code package, if the original value is <code>true</code>, you must explicitly set it to <code>false</code>. For other sources, omitting this field retains the original value.
-     * <strong>Code packages</strong></li>
-     * <li>Supports ZIP or TAR.GZ formats. The compressed package size must not exceed <code>500000000</code> bytes. Dependencies must be packaged by the caller. The platform does not execute online builds or install dependencies.</li>
-     * <li>Invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes">ListAgentCodeRuntimes</a> to query active <code>languageRuntime</code> values.</li>
-     * <li><code>sourceUri</code> supports <code>oss://</code> URIs or HTTPS object URLs of standard OSS public domain names, including signed URLs.</li>
-     * <li>For local code packages, first invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl">GetAgentCodePackageUploadUrl</a>, upload the file based on the response, and then commit the returned <code>sourceUri</code>.</li>
-     * <li>Before acceptance, the new source is validated for read permissions, object existence, and size, and is then transferred to a platform-managed replica. If the transfer failed, the current agent configuration is not saved. Routine updates can reuse the saved replica URL.</li>
+     * <li><code>customImage</code> must include the complete image address <code>image</code> and the independent pull network <code>pullNetwork</code>. The image address does not include a protocol or user information, and supports addresses with tags or digests.</li>
+     * <li>For public network pulling, set <code>pullNetwork.type=public</code> and do not include VPC fields. For VPC pulling, set <code>type=vpc</code> and provide <code>vpcId</code>, <code>vSwitchId</code>, and <code>securityGroupId</code> at the same time. The image pull network and the agent runtime network are configured separately.</li>
+     * <li>When repository authentication is required, provide non-empty <code>username</code> and <code>password</code> at the same time. For anonymous access, omit both. The response does not return the password.</li>
+     * <li>Omitting the entire <code>customImage</code> retains the saved image source. Submit the complete object when updating the custom image source. You do not need to resubmit this object when only adjusting the runtime configuration.</li>
+     * <li>Custom images and code packages do not support enabling <code>useImageCache</code>. The value of this field in the final configuration must be <code>false</code>. When this field is omitted for a custom image, it is treated as <code>false</code>. When switching to a code package, if the original configuration is <code>true</code>, you must explicitly change it to <code>false</code>. When updating other sources, omitting this field retains the original value.
+     * <strong>Code package</strong></li>
+     * <li>Supports ZIP or TAR.GZ. The compressed package size cannot exceed <code>500000000</code> bytes. Dependencies are packaged by the caller. The platform does not execute online building or dependency installation.</li>
+     * <li>Query the available <code>languageRuntime</code> values by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes">ListAgentCodeRuntimes</a>.</li>
+     * <li><code>sourceUri</code> supports <code>oss://</code> addresses or HTTPS object addresses of standard OSS public domain names, including signed URLs.</li>
+     * <li>For local code packages, first call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl">GetAgentCodePackageUploadUrl</a>, upload the file according to the response information, and then submit the returned <code>sourceUri</code>.</li>
+     * <li>The new source is verified for read permissions, objects, and size before acceptance, and is transferred to a fixed copy on the platform. If the transfer fails, the current agent configuration is not saved. Common updates can reuse the saved fixed code package address.</li>
      * </ul>
-     * <h3>Runtime configuration and auto-scaling</h3>
-     * <p>Omitting the entire <code>runtime</code> object retains the original runtime configuration. When committing <code>runtime</code>, you must specify both <code>compute</code> and <code>sessionPolicy</code>.
-     * If you commit <code>runtime</code> but omit <code>hpa</code>, or omit some fields in <code>hpa</code>, the unspecified items use the following default values. <strong>To retain the existing elastic policy, commit the complete <code>hpa</code> object.</strong></p>
+     * <h3>Runtime configuration and elasticity</h3>
+     * <p>Omitting the entire <code>runtime</code> retains the original runtime configuration. When submitting <code>runtime</code>, you must specify both <code>compute</code> and <code>sessionPolicy</code>.
+     * If you submit <code>runtime</code> but omit <code>hpa</code>, or omit some fields in <code>hpa</code>, the unspecified items use the following default values. <strong>To retain the existing elastic policy, submit the complete <code>hpa</code>.</strong></p>
      * <table>
      * <thead>
      * <tr>
@@ -14159,7 +14159,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <tbody><tr>
      * <td><code>enabled</code></td>
      * <td><code>false</code></td>
-     * <td>Specifies whether to enable auto-scaling.</td>
+     * <td>Specifies whether to enable elastic scaling.</td>
      * </tr>
      * <tr>
      * <td><code>minSandboxCount</code></td>
@@ -14169,7 +14169,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <tr>
      * <td><code>maxSandboxCount</code></td>
      * <td><code>10</code></td>
-     * <td>The maximum number of instances, which must not be less than the minimum.</td>
+     * <td>The maximum number of instances, which cannot be less than the minimum number.</td>
      * </tr>
      * <tr>
      * <td><code>maxConcurrentSessionsPerSandbox</code></td>
@@ -14193,21 +14193,21 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tr>
      * </tbody></table>
      * <h3>Network and mounts</h3>
-     * <p>Omitting the entire <code>network</code> object retains the original configuration. When submitting this object, omitted access items are treated as allowed on the agent side, but actual access is restricted by the workspace network configuration.
-     * To retain the original restrictions, submit both <code>accessInternet.enabled</code> and <code>accessVpc.enabled</code>. Do not submit only one of them.
-     * The total number of <code>ossMounts</code> and <code>agenticFsMounts</code> must not exceed 10. When updating either list, you must include all mount items to be retained in that list. The two lists are updated separately. You can set <code>agenticFsMounts=[]</code> to clear AgenticFS mounts, but you cannot use <code>null</code> to clear them.
-     * In this operation, ACR images, custom images, and code packages use the same user mount target rules: <code>mountPath</code> is an absolute path in the container, such as <code>/data/train</code>, and must not conflict with platform-reserved directories. Mount targets must not be duplicated or form parent-child directory overrides.</p>
+     * <p>Omitting the entire <code>network</code> retains the original configuration. When submitting this object, omitted access items are treated as allowed on the agent side. Actual access is restricted by the workspace network configuration.
+     * To retain the original restrictions, submit both <code>accessInternet.enabled</code> and <code>accessVpc.enabled</code> at the same time. Do not submit only one of them.
+     * The total number of <code>ossMounts</code> and <code>agenticFsMounts</code> cannot exceed 10. When updating either list, you must include all mount items that you want to retain in the list. The two lists are updated separately. You can set <code>agenticFsMounts=[]</code> to clear AgenticFS mounts. You cannot use <code>null</code> to clear them.
+     * In this operation, ACR images, custom images, and code packages all use the same user mount target rules: <code>mountPath</code> is the absolute path in the container, such as <code>/data/train</code>. It must not conflict with platform reserved directories. Mount targets must not be duplicated or form parent-child directory overwrites.</p>
      * <h3>Environment variables</h3>
-     * <p>Omitting the entire <code>environment</code> object retains the original configuration. When submitting <code>environment.variables</code>, the original list is replaced in its entirety with the current list. You must include all variables to be retained.
-     * The following methods clear the user-configured environment variables:</p>
+     * <p>Omitting the entire <code>environment</code> retains the original configuration. When submitting <code>environment.variables</code>, the original list is replaced as a whole with the current list. You must include all variables that you want to retain.
+     * The following methods all clear the environment variables configured by the user:</p>
      * <ul>
      * <li><code>environment.variables=[]</code>.</li>
      * <li><code>environment=null</code>.</li>
-     * <li>Submitting <code>environment</code> but omitting <code>variables</code>, such as <code>environment={}</code>.
+     * <li>Submit <code>environment</code> but omit <code>variables</code>, such as <code>environment={}</code>.
      * Variable names must be non-empty and unique in the list. Variable values must be strings, and empty strings are allowed.</li>
      * </ul>
      * <h3>Health checks and logging</h3>
-     * <p>Omitting the entire <code>healthCheck</code> object retains the original configuration. Setting it to <code>null</code> removes the health check. When submitting this object, you must specify <code>port</code>. Unspecified items use the following default values.</p>
+     * <p>Omitting the entire <code>healthCheck</code> retains the original configuration. Passing <code>null</code> removes the health check. When submitting this object, you must specify <code>port</code>. Other unspecified items use the following default values.</p>
      * <table>
      * <thead>
      * <tr>
@@ -14236,7 +14236,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <td></td>
      * </tr>
      * <tr>
-     * <td>When configuring log delivery, <code>logging.sls.project</code> and <code>logging.sls.logstore</code> must be specified at the same time and cannot be empty.</td>
+     * <td>When configuring log delivery, <code>logging.sls.project</code> and <code>logging.sls.logstore</code> must be provided at the same time and cannot be empty.</td>
      * <td></td>
      * </tr>
      * </tbody></table>
@@ -14263,7 +14263,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tr>
      * <tr>
      * <td><code>latestExecutionError</code></td>
-     * <td>The reason why the latest configuration is waiting for a retry or failed to execute, and whether to automatically retry.</td>
+     * <td>The reason why the latest configuration is waiting for a retry or fails to be executed, and whether to automatically retry.</td>
      * </tr>
      * <tr>
      * <td><code>status</code></td>
@@ -14271,10 +14271,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tr>
      * <tr>
      * <td><code>sandboxPhaseCounts</code></td>
-     * <td>A snapshot of the number of instances counted by phase.</td>
+     * <td>The snapshot of the number of instances counted by phase.</td>
      * </tr>
      * <tr>
-     * <td>When <code>latestVersionStatus</code> is <code>pending</code>, <code>processing</code>, or <code>waiting_retry</code>, you can query again later. <code>succeeded</code> indicates that the configuration is processed successfully. If <code>failed</code>, troubleshoot the configuration based on <code>latestExecutionError</code>.</td>
+     * <td>When <code>latestVersionStatus</code> is <code>pending</code>, <code>processing</code>, or <code>waiting_retry</code>, you can continue to query later. <code>succeeded</code> indicates that the configuration is processed successfully. When the value is <code>failed</code>, troubleshoot the configuration based on <code>latestExecutionError</code>.</td>
      * <td></td>
      * </tr>
      * <tr>
@@ -14288,7 +14288,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tbody></table>
      * 
      * <b>summary</b> : 
-     * <p>Updates the configuration of a custom code or image agent in a specified workspace and executes the update asynchronously. Omitted top-level fields retain their original configurations. You can call GetCustomAgent to query the update result.</p>
+     * <p>Updates the configuration of a custom code or image agent in a specified workspace and asynchronously executes the update. Omitted top-level fields retain their original configurations. You can call GetCustomAgent to query the update result.</p>
      * 
      * @param tmpReq UpdateCustomAgentRequest
      * @param headers map
@@ -14336,54 +14336,54 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>Updates the deployment artifact or runtime configuration of a custom code or image agent to release new code, images, or configurations.</p>
      * <h3>Update rules</h3>
-     * <p>Updates a custom code or image agent in a specified workspace. Provide at least one top-level field to update. Omitted top-level fields retain their original configurations.
+     * <p>Updates a custom code or image agent in a specified workspace. You must provide at least one top-level field to update. Omitted top-level fields retain their original configurations.
      * The update rules for each configuration are as follows.</p>
      * <table>
      * <thead>
      * <tr>
      * <th>Configuration</th>
-     * <th>Update rules and precautions</th>
+     * <th>Update method and precautions</th>
      * </tr>
      * </thead>
      * <tbody><tr>
      * <td><code>name</code></td>
-     * <td>If omitted, the original name is retained. It cannot be <code>null</code> or a string of whitespace characters.</td>
+     * <td>Omit to retain the original name. It cannot be <code>null</code> or a blank string.</td>
      * </tr>
      * <tr>
      * <td><code>description</code></td>
-     * <td>If omitted, the original description is retained. Set to <code>null</code> to purge the description.</td>
+     * <td>Omit to retain the original description. Pass <code>null</code> to clear the description.</td>
      * </tr>
      * <tr>
      * <td><code>artifact</code></td>
-     * <td>When committing, specify <code>port</code> and the required fields for the selected source. To retain a custom startup command, also specify <code>entrypoint</code>. <code>code</code> and <code>container</code> are mutually exclusive.</td>
+     * <td>When submitting, specify <code>port</code> and the required fields for the selected source. To retain a custom startup command, also specify <code>entrypoint</code>. <code>code</code> and <code>container</code> are mutually exclusive.</td>
      * </tr>
      * <tr>
      * <td><code>runtime</code></td>
-     * <td>When committing, specify both <code>compute</code> and <code>sessionPolicy</code>. To retain the elastic policy, commit the complete <code>hpa</code> object.</td>
+     * <td>When submitting, specify both <code>compute</code> and <code>sessionPolicy</code>. To retain the elastic policy, submit the complete <code>hpa</code>.</td>
      * </tr>
      * <tr>
      * <td><code>environment</code></td>
-     * <td>The environment variable list is replaced in its entirety. You must include all variables that you want to retain.</td>
+     * <td>The environment variable list is replaced as a whole. It must include all variables that you want to retain.</td>
      * </tr>
      * <tr>
      * <td><code>network</code></td>
-     * <td>When committing, omitted access items are treated as allowed. To retain access restrictions, specify both <code>accessInternet</code> and <code>accessVpc</code>.</td>
+     * <td>When submitting, omitted access items are treated as allowed. To retain access restrictions, specify both <code>accessInternet</code> and <code>accessVpc</code>.</td>
      * </tr>
      * <tr>
      * <td><code>healthCheck</code></td>
-     * <td>When committing, you must specify <code>port</code>. Unspecified fields use default values. Set to <code>null</code> to remove the health check.</td>
+     * <td>When submitting, you must specify <code>port</code>. Other unspecified configurations use default values. Pass <code>null</code> to remove the health check.</td>
      * </tr>
      * <tr>
      * <td><code>logging</code></td>
-     * <td>When committing <code>logging.sls</code>, you must specify both <code>project</code> and <code>logstore</code> with non-empty values.</td>
+     * <td>When submitting <code>logging.sls</code>, specify non-empty <code>project</code> and <code>logstore</code> at the same time.</td>
      * </tr>
      * <tr>
      * <td><code>protocol</code>, <code>ossMounts</code>, <code>agenticFsMounts</code></td>
-     * <td>When committing, the corresponding list is replaced in its entirety. Pass <code>[]</code> to clear the list. <code>agenticFsMounts</code> does not accept <code>null</code>.</td>
+     * <td>When submitting, the corresponding list is replaced as a whole. Pass <code>[]</code> to clear the corresponding list. <code>agenticFsMounts</code> does not accept <code>null</code>.</td>
      * </tr>
      * </tbody></table>
      * <h3>Deployment artifacts</h3>
-     * <p>Supports three deployment methods: code packages, ACR images, and custom images. When updating or switching the deployment method, provide the configuration according to the target method.</p>
+     * <p>Three deployment methods are supported: code packages, ACR images, and custom images. When updating or switching the deployment method, provide the configuration according to the target method.</p>
      * <table>
      * <thead>
      * <tr>
@@ -14393,37 +14393,37 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </thead>
      * <tbody><tr>
      * <td>ACR image</td>
-     * <td>When updating the image label, also provide <code>artifact.port</code>, and <code>type=acr</code>, <code>instanceId</code>, <code>namespace</code>, <code>repo</code>, and <code>tag</code> in <code>artifact.container</code>. To retain a custom startup command, also provide <code>entrypoint</code>.</td>
+     * <td>When updating the image tag, provide <code>artifact.port</code>, as well as <code>type=acr</code>, <code>instanceId</code>, <code>namespace</code>, <code>repo</code>, and <code>tag</code> in <code>artifact.container</code>. To retain a custom startup command, also provide <code>entrypoint</code>.</td>
      * </tr>
      * <tr>
      * <td>Custom image</td>
-     * <td>Settings: <code>artifact.container.type=custom</code>. Provide the complete <code>customImage</code>, and provide <code>clientToken</code> in the query parameters. When switching to this method, also specify <code>artifact.port</code>. Do not include ACR instance, namespace, repository, and label fields in <code>container</code>.</td>
+     * <td>Set <code>artifact.container.type=custom</code>, provide the complete <code>customImage</code>, and provide <code>clientToken</code> in the query parameters. When switching to this method, also specify <code>artifact.port</code>. Do not include ACR instance, namespace, repository, and tag fields in <code>container</code>.</td>
      * </tr>
      * <tr>
      * <td>Code package</td>
-     * <td>Provide <code>artifact.port</code>, and <code>sourceUri</code>, <code>languageRuntime</code>, and <code>entrypoint</code> in <code>artifact.code</code>. Do not commit <code>container</code> at the same time.</td>
+     * <td>Provide <code>artifact.port</code>, as well as <code>sourceUri</code>, <code>languageRuntime</code>, and <code>entrypoint</code> in <code>artifact.code</code>. Do not submit <code>container</code> at the same time.</td>
      * </tr>
      * <tr>
-     * <td><strong>Custom images</strong></td>
+     * <td><strong>Custom image</strong></td>
      * <td></td>
      * </tr>
      * </tbody></table>
      * <ul>
-     * <li><code>customImage</code> must include the full image address <code>image</code> and the dedicated pull network <code>pullNetwork</code>. The image address must not contain a protocol or user information, and can include a label or summary.</li>
-     * <li>To pull over the Internet, set <code>pullNetwork.type=public</code> and do not include VPC fields. To pull over a VPC, set <code>type=vpc</code> and specify <code>vpcId</code>, <code>vSwitchId</code>, and <code>securityGroupId</code>. The image pull network and the agent runtime network are configured separately.</li>
-     * <li>If repository authentication is required, specify both <code>username</code> and <code>password</code> with non-empty values. For anonymous access, omit both. The password is not returned in the response.</li>
-     * <li>Omitting the entire <code>customImage</code> object retains the saved image source. Commit the complete object when updating the custom image source. You do not need to recommit this object if you only adjust the runtime configuration.</li>
-     * <li>Custom images and code packages do not support <code>useImageCache</code>. The value of this field in the final configuration must be <code>false</code>. If omitted for custom images, it defaults to <code>false</code>. When switching to a code package, if the original value is <code>true</code>, you must explicitly set it to <code>false</code>. For other sources, omitting this field retains the original value.
-     * <strong>Code packages</strong></li>
-     * <li>Supports ZIP or TAR.GZ formats. The compressed package size must not exceed <code>500000000</code> bytes. Dependencies must be packaged by the caller. The platform does not execute online builds or install dependencies.</li>
-     * <li>Invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes">ListAgentCodeRuntimes</a> to query active <code>languageRuntime</code> values.</li>
-     * <li><code>sourceUri</code> supports <code>oss://</code> URIs or HTTPS object URLs of standard OSS public domain names, including signed URLs.</li>
-     * <li>For local code packages, first invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl">GetAgentCodePackageUploadUrl</a>, upload the file based on the response, and then commit the returned <code>sourceUri</code>.</li>
-     * <li>Before acceptance, the new source is validated for read permissions, object existence, and size, and is then transferred to a platform-managed replica. If the transfer failed, the current agent configuration is not saved. Routine updates can reuse the saved replica URL.</li>
+     * <li><code>customImage</code> must include the complete image address <code>image</code> and the independent pull network <code>pullNetwork</code>. The image address does not include a protocol or user information, and supports addresses with tags or digests.</li>
+     * <li>For public network pulling, set <code>pullNetwork.type=public</code> and do not include VPC fields. For VPC pulling, set <code>type=vpc</code> and provide <code>vpcId</code>, <code>vSwitchId</code>, and <code>securityGroupId</code> at the same time. The image pull network and the agent runtime network are configured separately.</li>
+     * <li>When repository authentication is required, provide non-empty <code>username</code> and <code>password</code> at the same time. For anonymous access, omit both. The response does not return the password.</li>
+     * <li>Omitting the entire <code>customImage</code> retains the saved image source. Submit the complete object when updating the custom image source. You do not need to resubmit this object when only adjusting the runtime configuration.</li>
+     * <li>Custom images and code packages do not support enabling <code>useImageCache</code>. The value of this field in the final configuration must be <code>false</code>. When this field is omitted for a custom image, it is treated as <code>false</code>. When switching to a code package, if the original configuration is <code>true</code>, you must explicitly change it to <code>false</code>. When updating other sources, omitting this field retains the original value.
+     * <strong>Code package</strong></li>
+     * <li>Supports ZIP or TAR.GZ. The compressed package size cannot exceed <code>500000000</code> bytes. Dependencies are packaged by the caller. The platform does not execute online building or dependency installation.</li>
+     * <li>Query the available <code>languageRuntime</code> values by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes">ListAgentCodeRuntimes</a>.</li>
+     * <li><code>sourceUri</code> supports <code>oss://</code> addresses or HTTPS object addresses of standard OSS public domain names, including signed URLs.</li>
+     * <li>For local code packages, first call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl">GetAgentCodePackageUploadUrl</a>, upload the file according to the response information, and then submit the returned <code>sourceUri</code>.</li>
+     * <li>The new source is verified for read permissions, objects, and size before acceptance, and is transferred to a fixed copy on the platform. If the transfer fails, the current agent configuration is not saved. Common updates can reuse the saved fixed code package address.</li>
      * </ul>
-     * <h3>Runtime configuration and auto-scaling</h3>
-     * <p>Omitting the entire <code>runtime</code> object retains the original runtime configuration. When committing <code>runtime</code>, you must specify both <code>compute</code> and <code>sessionPolicy</code>.
-     * If you commit <code>runtime</code> but omit <code>hpa</code>, or omit some fields in <code>hpa</code>, the unspecified items use the following default values. <strong>To retain the existing elastic policy, commit the complete <code>hpa</code> object.</strong></p>
+     * <h3>Runtime configuration and elasticity</h3>
+     * <p>Omitting the entire <code>runtime</code> retains the original runtime configuration. When submitting <code>runtime</code>, you must specify both <code>compute</code> and <code>sessionPolicy</code>.
+     * If you submit <code>runtime</code> but omit <code>hpa</code>, or omit some fields in <code>hpa</code>, the unspecified items use the following default values. <strong>To retain the existing elastic policy, submit the complete <code>hpa</code>.</strong></p>
      * <table>
      * <thead>
      * <tr>
@@ -14435,7 +14435,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <tbody><tr>
      * <td><code>enabled</code></td>
      * <td><code>false</code></td>
-     * <td>Specifies whether to enable auto-scaling.</td>
+     * <td>Specifies whether to enable elastic scaling.</td>
      * </tr>
      * <tr>
      * <td><code>minSandboxCount</code></td>
@@ -14445,7 +14445,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <tr>
      * <td><code>maxSandboxCount</code></td>
      * <td><code>10</code></td>
-     * <td>The maximum number of instances, which must not be less than the minimum.</td>
+     * <td>The maximum number of instances, which cannot be less than the minimum number.</td>
      * </tr>
      * <tr>
      * <td><code>maxConcurrentSessionsPerSandbox</code></td>
@@ -14469,21 +14469,21 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tr>
      * </tbody></table>
      * <h3>Network and mounts</h3>
-     * <p>Omitting the entire <code>network</code> object retains the original configuration. When submitting this object, omitted access items are treated as allowed on the agent side, but actual access is restricted by the workspace network configuration.
-     * To retain the original restrictions, submit both <code>accessInternet.enabled</code> and <code>accessVpc.enabled</code>. Do not submit only one of them.
-     * The total number of <code>ossMounts</code> and <code>agenticFsMounts</code> must not exceed 10. When updating either list, you must include all mount items to be retained in that list. The two lists are updated separately. You can set <code>agenticFsMounts=[]</code> to clear AgenticFS mounts, but you cannot use <code>null</code> to clear them.
-     * In this operation, ACR images, custom images, and code packages use the same user mount target rules: <code>mountPath</code> is an absolute path in the container, such as <code>/data/train</code>, and must not conflict with platform-reserved directories. Mount targets must not be duplicated or form parent-child directory overrides.</p>
+     * <p>Omitting the entire <code>network</code> retains the original configuration. When submitting this object, omitted access items are treated as allowed on the agent side. Actual access is restricted by the workspace network configuration.
+     * To retain the original restrictions, submit both <code>accessInternet.enabled</code> and <code>accessVpc.enabled</code> at the same time. Do not submit only one of them.
+     * The total number of <code>ossMounts</code> and <code>agenticFsMounts</code> cannot exceed 10. When updating either list, you must include all mount items that you want to retain in the list. The two lists are updated separately. You can set <code>agenticFsMounts=[]</code> to clear AgenticFS mounts. You cannot use <code>null</code> to clear them.
+     * In this operation, ACR images, custom images, and code packages all use the same user mount target rules: <code>mountPath</code> is the absolute path in the container, such as <code>/data/train</code>. It must not conflict with platform reserved directories. Mount targets must not be duplicated or form parent-child directory overwrites.</p>
      * <h3>Environment variables</h3>
-     * <p>Omitting the entire <code>environment</code> object retains the original configuration. When submitting <code>environment.variables</code>, the original list is replaced in its entirety with the current list. You must include all variables to be retained.
-     * The following methods clear the user-configured environment variables:</p>
+     * <p>Omitting the entire <code>environment</code> retains the original configuration. When submitting <code>environment.variables</code>, the original list is replaced as a whole with the current list. You must include all variables that you want to retain.
+     * The following methods all clear the environment variables configured by the user:</p>
      * <ul>
      * <li><code>environment.variables=[]</code>.</li>
      * <li><code>environment=null</code>.</li>
-     * <li>Submitting <code>environment</code> but omitting <code>variables</code>, such as <code>environment={}</code>.
+     * <li>Submit <code>environment</code> but omit <code>variables</code>, such as <code>environment={}</code>.
      * Variable names must be non-empty and unique in the list. Variable values must be strings, and empty strings are allowed.</li>
      * </ul>
      * <h3>Health checks and logging</h3>
-     * <p>Omitting the entire <code>healthCheck</code> object retains the original configuration. Setting it to <code>null</code> removes the health check. When submitting this object, you must specify <code>port</code>. Unspecified items use the following default values.</p>
+     * <p>Omitting the entire <code>healthCheck</code> retains the original configuration. Passing <code>null</code> removes the health check. When submitting this object, you must specify <code>port</code>. Other unspecified items use the following default values.</p>
      * <table>
      * <thead>
      * <tr>
@@ -14512,7 +14512,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <td></td>
      * </tr>
      * <tr>
-     * <td>When configuring log delivery, <code>logging.sls.project</code> and <code>logging.sls.logstore</code> must be specified at the same time and cannot be empty.</td>
+     * <td>When configuring log delivery, <code>logging.sls.project</code> and <code>logging.sls.logstore</code> must be provided at the same time and cannot be empty.</td>
      * <td></td>
      * </tr>
      * </tbody></table>
@@ -14539,7 +14539,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tr>
      * <tr>
      * <td><code>latestExecutionError</code></td>
-     * <td>The reason why the latest configuration is waiting for a retry or failed to execute, and whether to automatically retry.</td>
+     * <td>The reason why the latest configuration is waiting for a retry or fails to be executed, and whether to automatically retry.</td>
      * </tr>
      * <tr>
      * <td><code>status</code></td>
@@ -14547,10 +14547,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tr>
      * <tr>
      * <td><code>sandboxPhaseCounts</code></td>
-     * <td>A snapshot of the number of instances counted by phase.</td>
+     * <td>The snapshot of the number of instances counted by phase.</td>
      * </tr>
      * <tr>
-     * <td>When <code>latestVersionStatus</code> is <code>pending</code>, <code>processing</code>, or <code>waiting_retry</code>, you can query again later. <code>succeeded</code> indicates that the configuration is processed successfully. If <code>failed</code>, troubleshoot the configuration based on <code>latestExecutionError</code>.</td>
+     * <td>When <code>latestVersionStatus</code> is <code>pending</code>, <code>processing</code>, or <code>waiting_retry</code>, you can continue to query later. <code>succeeded</code> indicates that the configuration is processed successfully. When the value is <code>failed</code>, troubleshoot the configuration based on <code>latestExecutionError</code>.</td>
      * <td></td>
      * </tr>
      * <tr>
@@ -14564,7 +14564,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tbody></table>
      * 
      * <b>summary</b> : 
-     * <p>Updates the configuration of a custom code or image agent in a specified workspace and executes the update asynchronously. Omitted top-level fields retain their original configurations. You can call GetCustomAgent to query the update result.</p>
+     * <p>Updates the configuration of a custom code or image agent in a specified workspace and asynchronously executes the update. Omitted top-level fields retain their original configurations. You can call GetCustomAgent to query the update result.</p>
      * 
      * @param request UpdateCustomAgentRequest
      * @return UpdateCustomAgentResponse
@@ -15751,7 +15751,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Updates the name, attached version, authentication method, or elastic policy of a service endpoint. The top-level agentVersion is used to reattach the runtime source of the service endpoint. Router-type service endpoints and DEFAULT service endpoints of the GATEWAY_API_WITH_VPC_INGRESS or GATEWAY_API_WITH_PUBLIC_INGRESS type support independent operation. Reattaching or changing the elasticity triggers an independent deployment of the service endpoint. DEFAULT service endpoints of the GATEWAY_API type support reattaching agentVersion to switch to the target version within the namespace of the original gateway runtime instance. If the original gateway runtime instance is not active, ServiceEndpointTargetNotReady is returned. This type does not support elasticity updates. If updateElasticity is set to true, InvalidParameter is returned, and the elasticity configuration of the attached version is retained. When a DEFAULT service endpoint is reattached from latest to another version, if the same agent still has a service endpoint attached to latest that is not running independently, Operation.Conflict is returned. Runtimes with the same target and normalized configuration are not repeatedly published. An explicit commit can trigger initial initialization or retry of a failed node. A successful response does not indicate that the deployment is complete. You must check the status of the service endpoint to confirm.</p>
+     * <p>Updates the name, bound version, authentication method, or elastic policy of a service endpoint. The top-level agentVersion is used to rebind the runtime source of the service endpoint. Router-type service endpoints and DEFAULT service endpoints of the GATEWAY_API_WITH_VPC_INGRESS or GATEWAY_API_WITH_PUBLIC_INGRESS type support independent operation. Rebinding or changing the elastic policy triggers an independent deployment of the service endpoint. DEFAULT service endpoints of the GATEWAY_API type support rebinding the agentVersion to switch to the target version within the namespace of the original gateway runtime instance. If the original gateway runtime instance is unavailable, ServiceEndpointTargetNotReady is returned. This type does not support elasticity updates. If updateElasticity is set to true, InvalidParameter is returned, and the elasticity configuration of the bound version is retained. When a DEFAULT service endpoint is rebound from latest to another version, if the same agent still has a service endpoint bound to latest that is not running independently, Operation.Conflict is returned. Runtimes with the same target and normalized configuration are not repeatedly published. An explicit submission can trigger initial initialization or a retry of a failed task. A successful response does not indicate that the deployment is complete. You must check the status of the service endpoint to confirm the deployment status.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates a service endpoint.</p>
@@ -15800,7 +15800,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Updates the name, attached version, authentication method, or elastic policy of a service endpoint. The top-level agentVersion is used to reattach the runtime source of the service endpoint. Router-type service endpoints and DEFAULT service endpoints of the GATEWAY_API_WITH_VPC_INGRESS or GATEWAY_API_WITH_PUBLIC_INGRESS type support independent operation. Reattaching or changing the elasticity triggers an independent deployment of the service endpoint. DEFAULT service endpoints of the GATEWAY_API type support reattaching agentVersion to switch to the target version within the namespace of the original gateway runtime instance. If the original gateway runtime instance is not active, ServiceEndpointTargetNotReady is returned. This type does not support elasticity updates. If updateElasticity is set to true, InvalidParameter is returned, and the elasticity configuration of the attached version is retained. When a DEFAULT service endpoint is reattached from latest to another version, if the same agent still has a service endpoint attached to latest that is not running independently, Operation.Conflict is returned. Runtimes with the same target and normalized configuration are not repeatedly published. An explicit commit can trigger initial initialization or retry of a failed node. A successful response does not indicate that the deployment is complete. You must check the status of the service endpoint to confirm.</p>
+     * <p>Updates the name, bound version, authentication method, or elastic policy of a service endpoint. The top-level agentVersion is used to rebind the runtime source of the service endpoint. Router-type service endpoints and DEFAULT service endpoints of the GATEWAY_API_WITH_VPC_INGRESS or GATEWAY_API_WITH_PUBLIC_INGRESS type support independent operation. Rebinding or changing the elastic policy triggers an independent deployment of the service endpoint. DEFAULT service endpoints of the GATEWAY_API type support rebinding the agentVersion to switch to the target version within the namespace of the original gateway runtime instance. If the original gateway runtime instance is unavailable, ServiceEndpointTargetNotReady is returned. This type does not support elasticity updates. If updateElasticity is set to true, InvalidParameter is returned, and the elasticity configuration of the bound version is retained. When a DEFAULT service endpoint is rebound from latest to another version, if the same agent still has a service endpoint bound to latest that is not running independently, Operation.Conflict is returned. Runtimes with the same target and normalized configuration are not repeatedly published. An explicit submission can trigger initial initialization or a retry of a failed task. A successful response does not indicate that the deployment is complete. You must check the status of the service endpoint to confirm the deployment status.</p>
      * 
      * <b>summary</b> : 
      * <p>Updates a service endpoint.</p>
@@ -16123,11 +16123,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Modifies the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents.
+     * <p>Updates the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents.
      * The workspace must be in the <code>Initialized</code> state. To enable VPC networking, set <code>Enabled</code> in the network configuration to <code>true</code>, and provide both <code>VpcId</code> and at least one <code>VSwitchIds</code>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. The Status, TenantId, and RegionId fields are maintained by the server and cannot be modified through this operation.</p>
+     * <p>Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. Status, TenantId, and RegionId are maintained by the server and cannot be modified through this operation.</p>
      * 
      * @param tmpReq UpdateWorkspaceRequest
      * @param headers map
@@ -16177,11 +16177,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Modifies the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents.
+     * <p>Updates the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents.
      * The workspace must be in the <code>Initialized</code> state. To enable VPC networking, set <code>Enabled</code> in the network configuration to <code>true</code>, and provide both <code>VpcId</code> and at least one <code>VSwitchIds</code>.</p>
      * 
      * <b>summary</b> : 
-     * <p>Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. The Status, TenantId, and RegionId fields are maintained by the server and cannot be modified through this operation.</p>
+     * <p>Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. Status, TenantId, and RegionId are maintained by the server and cannot be modified through this operation.</p>
      * 
      * @param request UpdateWorkspaceRequest
      * @return UpdateWorkspaceResponse
@@ -16312,10 +16312,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>验证客户密钥及当前授权，使用绑定密钥封套加密后提交原件。相同资产 ID 只允许重放相同文件。上传受理不会自动加工。</p>
+     * <p>Verifies the customer key and current authorization, and submits the original document after envelope encryption with the bound key. Only the same file can be replayed for the same asset ID. Accepted uploads are not automatically processed.</p>
      * 
      * <b>summary</b> : 
-     * <p>上传受保护的知识库原件</p>
+     * <p>Uploads a protected original document to a knowledge base.</p>
      * 
      * @param tmpReq UploadProtectedOriginalRequest
      * @param headers map
@@ -16355,10 +16355,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>验证客户密钥及当前授权，使用绑定密钥封套加密后提交原件。相同资产 ID 只允许重放相同文件。上传受理不会自动加工。</p>
+     * <p>Verifies the customer key and current authorization, and submits the original document after envelope encryption with the bound key. Only the same file can be replayed for the same asset ID. Accepted uploads are not automatically processed.</p>
      * 
      * <b>summary</b> : 
-     * <p>上传受保护的知识库原件</p>
+     * <p>Uploads a protected original document to a knowledge base.</p>
      * 
      * @param request UploadProtectedOriginalRequest
      * @return UploadProtectedOriginalResponse
@@ -16371,10 +16371,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>对每片独立鉴权并加密暂存。全部分片上传后调用 CompleteProtectedOriginalUpload。</p>
+     * <p>Each part is independently authenticated and encrypted for temporary storage. After all parts are uploaded, call CompleteProtectedOriginalUpload.</p>
      * 
      * <b>summary</b> : 
-     * <p>上传受保护的知识库原件分片</p>
+     * <p>Uploads a part of a protected original file for a knowledge base.</p>
      * 
      * @param tmpReq UploadProtectedOriginalPartRequest
      * @param headers map
@@ -16414,10 +16414,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>对每片独立鉴权并加密暂存。全部分片上传后调用 CompleteProtectedOriginalUpload。</p>
+     * <p>Each part is independently authenticated and encrypted for temporary storage. After all parts are uploaded, call CompleteProtectedOriginalUpload.</p>
      * 
      * <b>summary</b> : 
-     * <p>上传受保护的知识库原件分片</p>
+     * <p>Uploads a part of a protected original file for a knowledge base.</p>
      * 
      * @param request UploadProtectedOriginalPartRequest
      * @return UploadProtectedOriginalPartResponse

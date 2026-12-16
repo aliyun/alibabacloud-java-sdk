@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UploadProtectedOriginalShrinkRequest extends TeaModel {
     /**
-     * <p>传输使用 Base64，解码后的原始文件为 1 字节至 50 MiB。</p>
+     * <p>The content is transmitted in Base64 encoding. The decoded original file size ranges from 1 byte to 8 MiB.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("body")
