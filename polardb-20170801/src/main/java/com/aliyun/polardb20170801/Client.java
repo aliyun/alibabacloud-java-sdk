@@ -3900,7 +3900,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Prerequisites: First, call CreateGwConsumerOrder and specify GatewayId, PackageSpec, KeyCount, RegionId, and ExpireTime to obtain a CreditToken. Then, call this operation to create consumers in bulk. Before calling this operation, call DescribeConsumerGroups by specifying GwClusterId and RegionId to obtain a valid ConsumerGroupId and explicitly pass it in the request.</p>
+     * <p>Prerequisites: Call CreateGwConsumerOrder first, providing GatewayId, PackageSpec, KeyCount, RegionId, and ExpireTime to obtain a CreditToken, and then call this operation to create consumers in batches. Before calling this operation, you must also obtain a valid ConsumerGroupId by calling DescribeConsumerGroups with GwClusterId and RegionId, and explicitly pass it in.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates API keys in batches.</p>
@@ -3932,8 +3932,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("Description", request.description);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.expireTime)) {
+            query.put("ExpireTime", request.expireTime);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.gwClusterId)) {
             query.put("GwClusterId", request.gwClusterId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.points)) {
+            query.put("Points", request.points);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
@@ -3959,7 +3967,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Prerequisites: First, call CreateGwConsumerOrder and specify GatewayId, PackageSpec, KeyCount, RegionId, and ExpireTime to obtain a CreditToken. Then, call this operation to create consumers in bulk. Before calling this operation, call DescribeConsumerGroups by specifying GwClusterId and RegionId to obtain a valid ConsumerGroupId and explicitly pass it in the request.</p>
+     * <p>Prerequisites: Call CreateGwConsumerOrder first, providing GatewayId, PackageSpec, KeyCount, RegionId, and ExpireTime to obtain a CreditToken, and then call this operation to create consumers in batches. Before calling this operation, you must also obtain a valid ConsumerGroupId by calling DescribeConsumerGroups with GwClusterId and RegionId, and explicitly pass it in.</p>
      * 
      * <b>summary</b> : 
      * <p>Creates API keys in batches.</p>

@@ -6,6 +6,9 @@ import com.aliyun.tea.*;
 public class CreateBatchConsumerResponseBody extends TeaModel {
     /**
      * <p>The list of consumer objects.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>[{&quot;consumerId&quot;:&quot;c-2ze3x6i1d7g5rto28&quot;,&quot;name&quot;:&quot;campaign-user-1&quot;,&quot;consumerGroupId&quot;:&quot;cg-example&quot;,&quot;apiKey&quot;:&quot;sk-****&quot;,&quot;gwClusterId&quot;:&quot;pg-example&quot;,&quot;apiKeyStatus&quot;:&quot;Active&quot;,&quot;status&quot;:&quot;Active&quot;,&quot;gmtCreated&quot;:&quot;2026-12-15 10:00:00&quot;,&quot;gmtModified&quot;:&quot;2026-12-15 10:00:00&quot;,&quot;description&quot;:&quot;campaign-user-1&quot;,&quot;apiKeyMd5&quot;:&quot;d41d8cd98f00b204e9800998ecf8427e&quot;,&quot;budgetPolicyId&quot;:&quot;bp-2ze3x6i1d7g5rto28&quot;,&quot;budgetLimit&quot;:100,&quot;budgetUsed&quot;:0,&quot;expireTime&quot;:&quot;2027-01-31T23:59:59+08:00&quot;,&quot;active&quot;:true,&quot;expired&quot;:false}]</p>
      */
     @NameInMap("Items")
     public java.util.List<CreateBatchConsumerResponseBodyItems> items;
@@ -44,7 +47,7 @@ public class CreateBatchConsumerResponseBody extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>A7E6A8FD-C50B-46B2-BA85-D8B8D3******</p>
@@ -142,7 +145,7 @@ public class CreateBatchConsumerResponseBody extends TeaModel {
         public Boolean active;
 
         /**
-         * <p>The complete API key. This value is returned only in the current response.</p>
+         * <p>The complete API key. This value is returned only in this response.</p>
          * 
          * <strong>example:</strong>
          * <p>6c4b1f0317cd4fd7a5b446d3503d**</p>
@@ -178,7 +181,7 @@ public class CreateBatchConsumerResponseBody extends TeaModel {
         public String apiStatus;
 
         /**
-         * <p>The budget limit, which is equal to the points of a single package.</p>
+         * <p>The budget quota, which is equal to the points per package.</p>
          * 
          * <strong>example:</strong>
          * <p>3000</p>
@@ -187,7 +190,7 @@ public class CreateBatchConsumerResponseBody extends TeaModel {
         public Long budgetLimit;
 
         /**
-         * <p>The ID of the budget policy. Each key has an independent policy.</p>
+         * <p>The ID of the budget policy. Each key has an independent budget policy.</p>
          * 
          * <strong>example:</strong>
          * <p>023aacc1effc4b56bb154bfbec6ba9**</p>
@@ -214,7 +217,7 @@ public class CreateBatchConsumerResponseBody extends TeaModel {
         public String consumerGroupId;
 
         /**
-         * <p>The ID of the consumer.</p>
+         * <p>The user ID.</p>
          * 
          * <strong>example:</strong>
          * <p>c-mqveroemc***</p>
@@ -242,7 +245,7 @@ public class CreateBatchConsumerResponseBody extends TeaModel {
 
         /**
          * <p>The expiration time.</p>
-         * <p>The time is displayed in the ISO 8601 standard in the UTC time zone. Format: YYYY-MM-DDTHH:mm:ssZ.</p>
+         * <p>The time is in ISO 8601 format and uses the UTC time zone. Format: YYYY-MM-DDTHH:mm:ssZ.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-06-25T09:37:10Z</p>

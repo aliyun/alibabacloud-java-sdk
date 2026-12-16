@@ -23,7 +23,7 @@ public class ItemsEngineConfigsValue extends TeaModel {
     public String directCommand;
 
     /**
-     * <p>The default model parameters for the inference engine. The case of business keys and the value types of nested JSON are preserved.</p>
+     * <p>The default model parameters of the inference engine. The case of business keys and the value types of nested JSON are preserved.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;--max-model-len&quot;:32768}</p>

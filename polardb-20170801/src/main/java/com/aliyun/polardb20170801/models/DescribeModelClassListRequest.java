@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeModelClassListRequest extends TeaModel {
     /**
-     * <p>The specification code used for exact match filtering. The results are intersected with the associated database family and the model support scope.</p>
+     * <p>The specification code used for exact filtering. The filtered results represent the intersection of the associated database family and the model support scope.</p>
      * 
      * <strong>example:</strong>
      * <p>polar.ai.g8.2xlarge</p>
@@ -23,7 +23,7 @@ public class DescribeModelClassListRequest extends TeaModel {
     public String modelName;
 
     /**
-     * <p>The model type. Valid values: public and custom. If this parameter is specified, ModelName must also be provided.</p>
+     * <p>The model type. Valid values: public and custom. If this parameter is not empty, ModelName must also be provided.</p>
      * 
      * <strong>example:</strong>
      * <p>custom</p>
@@ -42,7 +42,7 @@ public class DescribeModelClassListRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The type of the associated database. Valid values: mysql and pg. If this parameter is not specified or is left empty, the default value is pg. This parameter is independent of the inference engine.</p>
+     * <p>The associated database type. Valid values: mysql and pg. If this parameter is not provided or is left empty, the default value is pg. This parameter is independent of the inference engine.</p>
      * 
      * <strong>example:</strong>
      * <p>mysql</p>
