@@ -17,7 +17,7 @@ public class TransportCertificateInfo extends TeaModel {
      * <p>The certificate identifier, which is the certificate ID under the APIG cloud account.</p>
      * 
      * <strong>example:</strong>
-     * <p>cert-1（1716***@cn-hangzhou 形态）</p>
+     * <p>cert-1 (in the 1716***@cn-hangzhou format)</p>
      */
     @NameInMap("certIdentifier")
     public String certIdentifier;

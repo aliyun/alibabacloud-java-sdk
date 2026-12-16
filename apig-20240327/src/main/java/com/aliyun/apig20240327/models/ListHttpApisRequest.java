@@ -23,7 +23,7 @@ public class ListHttpApisRequest extends TeaModel {
     public String gatewayType;
 
     /**
-     * <p>The search keyword. Supports fuzzy search by API name or exact search by API ID.</p>
+     * <p>The search keyword. Fuzzy search by API name or exact search by API ID is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>test-</p>
@@ -68,7 +68,7 @@ public class ListHttpApisRequest extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The types of the HTTP APIs. You can specify multiple types separated by commas (,). Valid values:</p>
+     * <p>The types of the HTTP APIs. Multiple types can be specified and separated by commas (,). Valid values:</p>
      * <ul>
      * <li>Http</li>
      * <li>Rest</li>
@@ -83,7 +83,7 @@ public class ListHttpApisRequest extends TeaModel {
     public String types;
 
     /**
-     * <p>Specifies whether to return the information about APIs published to the specified environment.</p>
+     * <p>Specifies whether to return the API information published to the specified environment.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -92,16 +92,17 @@ public class ListHttpApisRequest extends TeaModel {
     public Boolean withAPIsPublishedToEnvironment;
 
     /**
-     * <p>The environment ID. If specified, the response includes consumer authentication policy information for each API in the specified environment.</p>
+     * <p>The consumer authentication policy information for the specified environment ID included in each API entry in the response.</p>
      * 
      * <strong>example:</strong>
      * <p>env-xxx</p>
      */
     @NameInMap("withAuthPolicyInEnvironmentId")
+    @Deprecated
     public String withAuthPolicyInEnvironmentId;
 
     /**
-     * <p>Specifies whether the authentication policy is enabled.</p>
+     * <p>Specifies whether the permission authentication policy is enabled.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -110,7 +111,7 @@ public class ListHttpApisRequest extends TeaModel {
     public Boolean withAuthPolicyList;
 
     /**
-     * <p>The consumer ID. If specified, the response includes the authorization rule list for the specified consumer in the information of each API.</p>
+     * <p>The list of authorization rules for the specified consumer ID included in each API entry in the response.</p>
      * 
      * <strong>example:</strong>
      * <p>cs-xxx</p>
@@ -119,7 +120,7 @@ public class ListHttpApisRequest extends TeaModel {
     public String withConsumerInfoById;
 
     /**
-     * <p>Specifies whether to include the environment context.</p>
+     * <p>The environment context.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -134,10 +135,11 @@ public class ListHttpApisRequest extends TeaModel {
      * <p>env-ctovu5mm1hksb4q8ln40</p>
      */
     @NameInMap("withEnvironmentInfoById")
+    @Deprecated
     public String withEnvironmentInfoById;
 
     /**
-     * <p>Specifies whether to include Ingress information.</p>
+     * <p>Specifies whether to include the Ingress information.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -146,7 +148,7 @@ public class ListHttpApisRequest extends TeaModel {
     public Boolean withIngressInfo;
 
     /**
-     * <p>The plugin ID. If specified, the plugin release information is retrieved based on this ID.</p>
+     * <p>The ID of the plugin. The plugin release information is retrieved based on this plugin ID.</p>
      * 
      * <strong>example:</strong>
      * <p>pl-ct9qn3um1hktue8dqol0</p>
@@ -155,7 +157,7 @@ public class ListHttpApisRequest extends TeaModel {
     public String withPluginAttachmentByPluginId;
 
     /**
-     * <p>Specifies whether to include policy information.</p>
+     * <p>Specifies whether to include the policy information.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -240,6 +242,7 @@ public class ListHttpApisRequest extends TeaModel {
         return this.withAPIsPublishedToEnvironment;
     }
 
+    @Deprecated
     public ListHttpApisRequest setWithAuthPolicyInEnvironmentId(String withAuthPolicyInEnvironmentId) {
         this.withAuthPolicyInEnvironmentId = withAuthPolicyInEnvironmentId;
         return this;
@@ -272,6 +275,7 @@ public class ListHttpApisRequest extends TeaModel {
         return this.withEnvironmentInfo;
     }
 
+    @Deprecated
     public ListHttpApisRequest setWithEnvironmentInfoById(String withEnvironmentInfoById) {
         this.withEnvironmentInfoById = withEnvironmentInfoById;
         return this;

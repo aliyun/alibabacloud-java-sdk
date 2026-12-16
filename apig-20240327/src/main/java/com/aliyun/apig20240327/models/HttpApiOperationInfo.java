@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class HttpApiOperationInfo extends TeaModel {
     /**
-     * <p>The authentication configuration.</p>
+     * <p>The permission authentication configuration.</p>
      */
     @NameInMap("authConfig")
     public AuthConfig authConfig;
@@ -20,7 +20,7 @@ public class HttpApiOperationInfo extends TeaModel {
     public Long createTimestamp;
 
     /**
-     * <p>The backend service deployment information for the operation.</p>
+     * <p>The API operation backend service deployment information.</p>
      */
     @NameInMap("deployConfigs")
     public java.util.List<HttpApiDeployConfig> deployConfigs;
@@ -44,7 +44,7 @@ public class HttpApiOperationInfo extends TeaModel {
     public Boolean enableAuth;
 
     /**
-     * <p>The operation method.</p>
+     * <p>The API operation method.</p>
      * 
      * <strong>example:</strong>
      * <p>GET</p>
@@ -53,13 +53,13 @@ public class HttpApiOperationInfo extends TeaModel {
     public String method;
 
     /**
-     * <p>The operation mock parameter settings.</p>
+     * <p>The API operation mock parameter settings.</p>
      */
     @NameInMap("mock")
     public HttpApiMockContract mock;
 
     /**
-     * <p>The operation name.</p>
+     * <p>The API operation name.</p>
      * 
      * <strong>example:</strong>
      * <p>GetUserInfo</p>
@@ -68,7 +68,7 @@ public class HttpApiOperationInfo extends TeaModel {
     public String name;
 
     /**
-     * <p>The operation ID.</p>
+     * <p>The API operation ID.</p>
      * 
      * <strong>example:</strong>
      * <p>op-xxx</p>
@@ -77,7 +77,7 @@ public class HttpApiOperationInfo extends TeaModel {
     public String operationId;
 
     /**
-     * <p>The operation path.</p>
+     * <p>The API operation path.</p>
      * 
      * <strong>example:</strong>
      * <p>/user/123</p>
@@ -86,25 +86,31 @@ public class HttpApiOperationInfo extends TeaModel {
     public String path;
 
     /**
-     * <p>The operation request parameter definition.</p>
+     * <p>The API operation request parameter definition.</p>
      */
     @NameInMap("request")
     public HttpApiRequestContract request;
 
     /**
-     * <p>The operation response parameter definition.</p>
+     * <p>The API operation response parameter definition.</p>
      */
     @NameInMap("response")
     public HttpApiResponseContract response;
 
     /**
-     * <p>The publish status of the operation on the gateway.</p>
+     * <p>The publish status of the API operation on the gateway.</p>
      * 
      * <strong>example:</strong>
      * <p>Deployed</p>
      */
     @NameInMap("status")
     public String status;
+
+    /**
+     * <p>Maps the system parameters of the current API operation to backend request headers or query parameters. Each source can be configured only once across the two locations.</p>
+     */
+    @NameInMap("systemParameters")
+    public HttpApiSystemParameters systemParameters;
 
     public static HttpApiOperationInfo build(java.util.Map<String, ?> map) throws Exception {
         HttpApiOperationInfo self = new HttpApiOperationInfo();
@@ -213,6 +219,14 @@ public class HttpApiOperationInfo extends TeaModel {
     }
     public String getStatus() {
         return this.status;
+    }
+
+    public HttpApiOperationInfo setSystemParameters(HttpApiSystemParameters systemParameters) {
+        this.systemParameters = systemParameters;
+        return this;
+    }
+    public HttpApiSystemParameters getSystemParameters() {
+        return this.systemParameters;
     }
 
 }

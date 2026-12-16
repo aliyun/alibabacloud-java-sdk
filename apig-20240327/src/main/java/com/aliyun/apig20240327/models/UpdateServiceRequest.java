@@ -23,7 +23,7 @@ public class UpdateServiceRequest extends TeaModel {
     public AiServiceConfig aiServiceConfig;
 
     /**
-     * <p>Removes a custom upstream API key from the current configuration. The index starts from 1. You must specify expectedConfigRevision, maintain the order of the remaining keys, and retain at least one key.</p>
+     * <p>Removes a custom upstream API key from the current configuration. The index starts from 1. You must specify expectedConfigRevision. The order of the remaining keys is preserved, and at least one key must be retained.</p>
      * 
      * <strong>example:</strong>
      * <p>2</p>
@@ -56,7 +56,7 @@ public class UpdateServiceRequest extends TeaModel {
     public java.util.List<String> dnsServers;
 
     /**
-     * <p>The expected configuration revision for conditional updates of the AI service. If this parameter is not specified, the call is compatible with legacy versions. If the version changes, Conflict.ServiceConfigurationChanged is returned.</p>
+     * <p>The conditional update version for the AI service. If not specified, the call is compatible with earlier versions. If the version changes, Conflict.ServiceConfigurationChanged is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>7e4f52a9b0c34d16a268e913f5c2087b</p>
@@ -108,6 +108,12 @@ public class UpdateServiceRequest extends TeaModel {
      */
     @NameInMap("protocol")
     public String protocol;
+
+    /**
+     * <p>Specifies whether to access backend services through a VPC. If omitted, the original setting is retained.</p>
+     */
+    @NameInMap("useSocks5Proxy")
+    public Boolean useSocks5Proxy;
 
     public static UpdateServiceRequest build(java.util.Map<String, ?> map) throws Exception {
         UpdateServiceRequest self = new UpdateServiceRequest();
@@ -226,6 +232,14 @@ public class UpdateServiceRequest extends TeaModel {
         return this.protocol;
     }
 
+    public UpdateServiceRequest setUseSocks5Proxy(Boolean useSocks5Proxy) {
+        this.useSocks5Proxy = useSocks5Proxy;
+        return this;
+    }
+    public Boolean getUseSocks5Proxy() {
+        return this.useSocks5Proxy;
+    }
+
     public static class UpdateServiceRequestHealthCheckConfig extends TeaModel {
         /**
          * <p>Specifies whether to enable health checks for the service.</p>
@@ -237,7 +251,7 @@ public class UpdateServiceRequest extends TeaModel {
         public Boolean enable;
 
         /**
-         * <p>The list of normal HTTP status codes returned in responses. This parameter is required when the protocol is HTTP.</p>
+         * <p>The list of normal HTTP status codes returned by requests. This parameter is required when the protocol is HTTP.</p>
          */
         @NameInMap("expectedStatuses")
         public java.util.List<String> expectedStatuses;
@@ -279,7 +293,7 @@ public class UpdateServiceRequest extends TeaModel {
         public Integer interval;
 
         /**
-         * <p>The protocol used for health checks.</p>
+         * <p>The protocol for health checks.</p>
          * 
          * <strong>example:</strong>
          * <p>HTTP</p>
@@ -386,7 +400,7 @@ public class UpdateServiceRequest extends TeaModel {
 
     public static class UpdateServiceRequestOutlierDetectionConfig extends TeaModel {
         /**
-         * <p>The initial isolation duration after a node is ejected, such as 30 seconds. The isolation time is calculated as k × base_ejection_time, where the initial value of k is 1. The isolation time increases with each ejection by incrementing k by 1, and gradually decreases when consecutive health checks succeed by decrementing k by 1.</p>
+         * <p>The initial isolation duration after a node is ejected, such as 30 seconds. The isolation time is calculated as k × base_ejection_time, where k starts at 1. The isolation time increases with each ejection (k increases by 1) and gradually decreases if consecutive health checks are normal (k decreases by 1).</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -415,7 +429,7 @@ public class UpdateServiceRequest extends TeaModel {
         public Integer failurePercentageMinimumHosts;
 
         /**
-         * <p>The failure percentage threshold. When the proportion of failed requests for a node reaches this threshold, the system triggers the ejection mechanism for the node.</p>
+         * <p>The failure rate threshold. When the proportion of failed requests for a node reaches this threshold, the system triggers the ejection mechanism for the node.</p>
          * 
          * <strong>example:</strong>
          * <p>80</p>

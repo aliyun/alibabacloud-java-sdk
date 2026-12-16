@@ -23,13 +23,13 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
     public String backendType;
 
     /**
-     * <p>The cloud product configuration.</p>
+     * <p>The cloud service configuration.</p>
      */
     @NameInMap("cloudProductConfig")
     public HttpApiPublishRevisionInfoCloudProductConfig cloudProductConfig;
 
     /**
-     * <p>The publish timestamp.</p>
+     * <p>The release timestamp.</p>
      * 
      * <strong>example:</strong>
      * <p>1718807057927</p>
@@ -44,7 +44,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
     public java.util.List<HttpApiDomainInfo> customDomains;
 
     /**
-     * <p>The DNS domain name configuration. Only one entry can be configured in the single service scenario, and multiple entries can be configured in the by ratio and by content scenarios.</p>
+     * <p>The DNS domain name configurations. Only one entry is allowed in the single service scenario. Multiple entries are allowed in the ratio-based and content-based scenarios.</p>
      */
     @NameInMap("dnsConfigs")
     public java.util.List<HttpApiPublishRevisionInfoDnsConfigs> dnsConfigs;
@@ -53,7 +53,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
      * <p>The environment context.</p>
      * 
      * <strong>example:</strong>
-     * <p>env-xxx</p>
+     * <p>{&quot;environmentId&quot;:&quot;env-xxx&quot;,&quot;name&quot;:&quot;test&quot;,&quot;alias&quot;:&quot;Test&quot;,&quot;gatewayInfo&quot;:{&quot;gatewayId&quot;:&quot;gw-xxx&quot;,&quot;name&quot;:&quot;Instance 1&quot;}}</p>
      */
     @NameInMap("environmentInfo")
     public HttpApiPublishRevisionInfoEnvironmentInfo environmentInfo;
@@ -68,7 +68,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
     public Boolean isCurrentVersion;
 
     /**
-     * <p>The API operation list.</p>
+     * <p>The API operations.</p>
      */
     @NameInMap("operations")
     public java.util.List<HttpApiOperationInfo> operations;
@@ -83,7 +83,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
     public String revisionId;
 
     /**
-     * <p>The existing service configuration. Only one entry can be configured in the single service scenario, and multiple entries can be configured in the by ratio, by content, and by tag scenarios.</p>
+     * <p>The existing service configurations. Only one entry is allowed in the single service scenario. Multiple entries are allowed in the ratio-based, content-based, and tag-based scenarios.</p>
      */
     @NameInMap("serviceConfigs")
     public java.util.List<HttpApiPublishRevisionInfoServiceConfigs> serviceConfigs;
@@ -92,13 +92,13 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
      * <p>The list of default domain names for the environment.</p>
      * 
      * <strong>example:</strong>
-     * <p>env-xxx.com</p>
+     * <p>[{&quot;domainId&quot;:&quot;d-xxx&quot;,&quot;name&quot;:&quot;<a href="http://www.example.com%22,%22protocol%22:%22HTTP%22%7D%5D">www.example.com&quot;,&quot;protocol&quot;:&quot;HTTP&quot;}]</a></p>
      */
     @NameInMap("subDomains")
     public java.util.List<HttpApiDomainInfo> subDomains;
 
     /**
-     * <p>The fixed address configuration. Only one entry can be configured in the single service scenario, and multiple entries can be configured in the by ratio and by content scenarios.</p>
+     * <p>The fixed address configurations. Only one entry is allowed in the single service scenario. Multiple entries are allowed in the ratio-based and content-based scenarios.</p>
      */
     @NameInMap("vipConfigs")
     public java.util.List<HttpApiPublishRevisionInfoVipConfigs> vipConfigs;
@@ -256,7 +256,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
         public Integer port;
 
         /**
-         * <p>The terms of service.</p>
+         * <p>The protocol.</p>
          * 
          * <strong>example:</strong>
          * <p>HTTP</p>
@@ -535,7 +535,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
 
     public static class HttpApiPublishRevisionInfoCloudProductConfig extends TeaModel {
         /**
-         * <p>The cloud product type.</p>
+         * <p>The cloud service type.</p>
          * 
          * <strong>example:</strong>
          * <p>FC</p>
@@ -544,19 +544,19 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
         public String cloudProductType;
 
         /**
-         * <p>The container service configuration.</p>
+         * <p>The container service configurations.</p>
          */
         @NameInMap("containerServiceConfigs")
         public java.util.List<HttpApiPublishRevisionInfoCloudProductConfigContainerServiceConfigs> containerServiceConfigs;
 
         /**
-         * <p>The FC configuration.</p>
+         * <p>The Function Compute configurations.</p>
          */
         @NameInMap("functionConfigs")
         public java.util.List<HttpApiPublishRevisionInfoCloudProductConfigFunctionConfigs> functionConfigs;
 
         /**
-         * <p>The MSE Nacos configuration.</p>
+         * <p>The MSE Nacos configurations.</p>
          */
         @NameInMap("mseNacosConfigs")
         public java.util.List<HttpApiPublishRevisionInfoCloudProductConfigMseNacosConfigs> mseNacosConfigs;
@@ -608,13 +608,13 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
         public java.util.List<String> dnsList;
 
         /**
-         * <p>The match condition. This parameter takes effect only in the by content scenario.</p>
+         * <p>The match condition. This parameter takes effect only in the content-based scenario.</p>
          */
         @NameInMap("match")
         public HttpApiBackendMatchConditions match;
 
         /**
-         * <p>The weight. Valid values: 1 to 100. This parameter takes effect only in the by ratio scenario.</p>
+         * <p>The weight. Valid values: 1 to 100. This parameter takes effect only in the ratio-based scenario.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -883,13 +883,13 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
         public java.util.List<String> endpoints;
 
         /**
-         * <p>The match condition. This parameter takes effect only in the by content scenario.</p>
+         * <p>The match condition. This parameter takes effect only in the content-based scenario.</p>
          */
         @NameInMap("match")
         public HttpApiBackendMatchConditions match;
 
         /**
-         * <p>The weight. Valid values: 1 to 100. This parameter takes effect only in the by ratio scenario.</p>
+         * <p>The weight. Valid values: 1 to 100. This parameter takes effect only in the ratio-based scenario.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>

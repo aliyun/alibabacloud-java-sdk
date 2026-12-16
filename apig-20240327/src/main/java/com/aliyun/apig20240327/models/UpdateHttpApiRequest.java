@@ -17,7 +17,7 @@ public class UpdateHttpApiRequest extends TeaModel {
     public java.util.List<String> aiProtocols;
 
     /**
-     * <p>The authentication configuration.</p>
+     * <p>The permission authentication configuration.</p>
      */
     @NameInMap("authConfig")
     public AuthConfig authConfig;
@@ -41,13 +41,13 @@ public class UpdateHttpApiRequest extends TeaModel {
      * <p>The description of the API.</p>
      * 
      * <strong>example:</strong>
-     * <p>Updated API description</p>
+     * <p>Update API description</p>
      */
     @NameInMap("description")
     public String description;
 
     /**
-     * <p>Specifies whether to enable authentication.</p>
+     * <p>Specifies whether to enable permission authentication.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -56,7 +56,7 @@ public class UpdateHttpApiRequest extends TeaModel {
     public Boolean enableAuth;
 
     /**
-     * <p>The first byte timeout period, in seconds.</p>
+     * <p>The time-to-first-byte timeout, in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>30</p>
@@ -71,7 +71,7 @@ public class UpdateHttpApiRequest extends TeaModel {
     public UpdateHttpApiRequestIngressConfig ingressConfig;
 
     /**
-     * <p>Specifies whether to modify only the configuration. A value of true indicates that only the configuration is modified without triggering a redeployment.</p>
+     * <p>Specifies whether to only modify the configuration. A value of true indicates that only the configuration is modified without triggering a redeployment.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -95,13 +95,13 @@ public class UpdateHttpApiRequest extends TeaModel {
     public Boolean removeBasePathOnForward;
 
     /**
-     * <p>The versioning configuration of the API.</p>
+     * <p>The API versioning configuration.</p>
      */
     @NameInMap("versionConfig")
     public HttpApiVersionConfig versionConfig;
 
     /**
-     * <p>The idempotency token. If the same HTTP API is repeatedly called with the same client token and request parameters, the first successful result is returned.</p>
+     * <p>The idempotent request token. If you call the same HTTP API with the same clientToken and request parameters, the system returns the result of the first successful call.</p>
      * 
      * <strong>example:</strong>
      * <p>update-http-api-client-token-001</p>
@@ -110,7 +110,7 @@ public class UpdateHttpApiRequest extends TeaModel {
     public String clientToken;
 
     /**
-     * <p>Specifies whether to perform a dry run. A value of true indicates that all synchronization checks identical to a real update are executed without updating any configurations or causing side effects. If omitted or set to false, the behavior remains consistent with the current version.</p>
+     * <p>Specifies whether to perform a dry run. If you set this parameter to true, the system performs all synchronous checks consistent with a real update but does not update any configurations or produce side effects. If this parameter is left empty or set to false, the behavior is consistent with the existing version.</p>
      */
     @NameInMap("dryRun")
     public Boolean dryRun;
@@ -248,10 +248,20 @@ public class UpdateHttpApiRequest extends TeaModel {
          * <p>env-cr6ql0tlhtgmc****</p>
          */
         @NameInMap("environmentId")
+        @Deprecated
         public String environmentId;
 
         /**
-         * <p>The Ingress class to listen to.</p>
+         * <p>The gateway instance ID. You must provide at least one of this parameter and environmentId. If you provide only this parameter, the server parses the unique default environment of the gateway.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>gw-xx</p>
+         */
+        @NameInMap("gatewayId")
+        public String gatewayId;
+
+        /**
+         * <p>The Ingress class to listen on.</p>
          * 
          * <strong>example:</strong>
          * <p>mse</p>
@@ -260,7 +270,7 @@ public class UpdateHttpApiRequest extends TeaModel {
         public String ingressClass;
 
         /**
-         * <p>Specifies whether to update the address in the Ingress status.</p>
+         * <p>Specifies whether to update the IP address in the Ingress status.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -291,12 +301,21 @@ public class UpdateHttpApiRequest extends TeaModel {
             return TeaModel.build(map, self);
         }
 
+        @Deprecated
         public UpdateHttpApiRequestIngressConfig setEnvironmentId(String environmentId) {
             this.environmentId = environmentId;
             return this;
         }
         public String getEnvironmentId() {
             return this.environmentId;
+        }
+
+        public UpdateHttpApiRequestIngressConfig setGatewayId(String gatewayId) {
+            this.gatewayId = gatewayId;
+            return this;
+        }
+        public String getGatewayId() {
+            return this.gatewayId;
         }
 
         public UpdateHttpApiRequestIngressConfig setIngressClass(String ingressClass) {

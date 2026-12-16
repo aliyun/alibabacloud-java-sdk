@@ -76,7 +76,7 @@ public class GetSourceResponseBody extends TeaModel {
 
     public static class GetSourceResponseBodyDataK8SSourceInfo extends TeaModel {
         /**
-         * <p>The Container Service cluster ID.</p>
+         * <p>The container service cluster ID.</p>
          * 
          * <strong>example:</strong>
          * <p>c2d290b2d8b5d4935864cace5f0173f31</p>
@@ -187,6 +187,12 @@ public class GetSourceResponseBody extends TeaModel {
         public Long createTimestamp;
 
         /**
+         * <p>Specifies whether a force delete preview is supported for the ACK source.</p>
+         */
+        @NameInMap("forceDeleteSupported")
+        public Boolean forceDeleteSupported;
+
+        /**
          * <p>The gateway ID.</p>
          * 
          * <strong>example:</strong>
@@ -279,6 +285,14 @@ public class GetSourceResponseBody extends TeaModel {
         }
         public Long getCreateTimestamp() {
             return this.createTimestamp;
+        }
+
+        public GetSourceResponseBodyData setForceDeleteSupported(Boolean forceDeleteSupported) {
+            this.forceDeleteSupported = forceDeleteSupported;
+            return this;
+        }
+        public Boolean getForceDeleteSupported() {
+            return this.forceDeleteSupported;
         }
 
         public GetSourceResponseBodyData setGatewayId(String gatewayId) {

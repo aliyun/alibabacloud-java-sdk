@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DeleteModelGroupRequest extends TeaModel {
     /**
-     * <p>The expected version. Only this version is deleted. API saved-state references prevent deletion, and authorization references are cleared.</p>
+     * <p>Deletes only this version. API saved-state references prevent deletion, and authorization references are cleared.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

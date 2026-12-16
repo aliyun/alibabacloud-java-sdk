@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListProductsRequest extends TeaModel {
     /**
-     * <p>The product category IDs. This corresponds to the Categories property of the Product resource, where the members are category IDs.</p>
+     * <p>The product category IDs. This corresponds to the Categories property of the API product resource, where the members are category IDs.</p>
      * 
      * <strong>example:</strong>
      * <p>category-xxxxxxxx</p>
@@ -14,7 +14,7 @@ public class ListProductsRequest extends TeaModel {
     public String categoryIds;
 
     /**
-     * <p>The maximum number of entries returned per request.</p>
+     * <p>The maximum number of entries to return per request.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -23,7 +23,7 @@ public class ListProductsRequest extends TeaModel {
     public Integer maxResults;
 
     /**
-     * <p>The name of the API product. This corresponds to the Name property of the Product resource and matches the name field in the response list.</p>
+     * <p>The name of the API product. This corresponds to the Name property of the API product resource and is the same as the name field in the response list items.</p>
      * 
      * <strong>example:</strong>
      * <p>weather-query-api</p>
@@ -59,7 +59,7 @@ public class ListProductsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The ID of the HiMarket developer portal where the API product is published. This corresponds to the PortalId property of the Product resource. This property is used only for list queries in the product resource definition.</p>
+     * <p>The ID of the HiMarket developer portal where the API product is published. This corresponds to the PortalId property of the API product resource. This property is used only for list queries in the product resource definition.</p>
      * 
      * <strong>example:</strong>
      * <p>portal-xxxxxxxx</p>
@@ -68,7 +68,7 @@ public class ListProductsRequest extends TeaModel {
     public String portalId;
 
     /**
-     * <p>The status of the API product. This corresponds to the Status property of the Product resource and matches the status field in the response list. Valid values: Pending, Ready, Published.</p>
+     * <p>The status of the API product. This corresponds to the Status property of the API product resource and is the same as the status field in the response list items. Valid values: Pending, Ready, and Published.</p>
      * 
      * <strong>example:</strong>
      * <p>Published</p>
@@ -77,7 +77,7 @@ public class ListProductsRequest extends TeaModel {
     public String status;
 
     /**
-     * <p>The type of the API product. This corresponds to the Type property of the Product resource and matches the type field in the response list. The valid values are not declared in the API definition. Refer to the types displayed in the console.</p>
+     * <p>The type of the API product. This corresponds to the Type property of the API product resource and is the same as the type field in the response list items. The valid values are not declared in the API definition. Refer to the types displayed in the console.</p>
      * 
      * <strong>example:</strong>
      * <p>API</p>

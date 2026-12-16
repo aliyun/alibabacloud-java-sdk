@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateConsumerRequest extends TeaModel {
     /**
-     * <p>The list of AK/SK identity authentication configurations.</p>
+     * <p>The list of AccessKey pair identity authentication configurations.</p>
      */
     @NameInMap("akSkIdentityConfigs")
     public java.util.List<AkSkIdentityConfig> akSkIdentityConfigs;
@@ -35,7 +35,7 @@ public class UpdateConsumerRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>Specifies whether to enable the consumer.</p>
+     * <p>Specifies whether the consumer is enabled.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -44,7 +44,7 @@ public class UpdateConsumerRequest extends TeaModel {
     public Boolean enable;
 
     /**
-     * <p>Specifies whether to enable the consumer after renewal. This parameter can be set to true only when renew=true. The default value is false, which retains the current enabled or disabled state and does not implicitly enable a manually disabled consumer.</p>
+     * <p>Specifies whether to enable the consumer after renewal. This parameter can be set to true only when renew=true. The default value is false, which retains the current enabled or disabled status and does not implicitly enable a manually disabled consumer.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -53,7 +53,7 @@ public class UpdateConsumerRequest extends TeaModel {
     public Boolean enableAfterRenewal;
 
     /**
-     * <p>The expiration time of the consumer, in UTC UNIX seconds. It must be a positive integer and later than the current time. If this parameter is not specified, the original value is retained. This parameter cannot be set at the same time as clearExpireAt=true. If renew=true, the value must be later than the original unexpired expiration time. If the configuration is saved but fails to be delivered, a retry with the original expiration time is allowed, but shortening the expiration time is still prohibited.</p>
+     * <p>The expiration time of the consumer, in UTC UNIX seconds. The value must be a positive integer and later than the current time. If this parameter is not specified, the original value is retained. This parameter cannot be set at the same time as clearExpireAt=true. If renew=true, the value must also be later than the original expiration time that has not expired. If the configuration is saved but fails to be delivered, retries with the original expiration time are allowed, but shortening the expiration time is still prohibited.</p>
      * 
      * <strong>example:</strong>
      * <p>1893456000</p>
@@ -62,13 +62,22 @@ public class UpdateConsumerRequest extends TeaModel {
     public Long expireAt;
 
     /**
+     * <p>The extended information of the consumer. The value is saved as a raw string and can be up to 65,535 UTF-8 bytes in length. If this parameter is omitted or set to null, the original value is retained. An empty string clears the value.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>partner-a</p>
+     */
+    @NameInMap("extInfo")
+    public String extInfo;
+
+    /**
      * <p>The JWT identity authentication configuration.</p>
      */
     @NameInMap("jwtIdentityConfig")
     public JwtIdentityConfig jwtIdentityConfig;
 
     /**
-     * <p>Specifies whether to only renew the consumer. If this parameter is set to true, only the validity period is updated and the consumer is explicitly enabled at the same time. The latest credentials, description, and authorizations on the server are retained. You must set expireAt or clearExpireAt=true, and you cannot specify identity configurations or description. The default value is false, which retains the original consumer update semantics.</p>
+     * <p>Specifies whether to only renew the consumer. If this parameter is set to true, only the validity period is updated and the consumer is explicitly enabled at the same time. The latest credentials, description, and authorizations on the server are retained. You must set expireAt or clearExpireAt=true, and cannot include identity configurations or description. The default value is false, which retains the original consumer update semantics.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -135,6 +144,14 @@ public class UpdateConsumerRequest extends TeaModel {
     }
     public Long getExpireAt() {
         return this.expireAt;
+    }
+
+    public UpdateConsumerRequest setExtInfo(String extInfo) {
+        this.extInfo = extInfo;
+        return this;
+    }
+    public String getExtInfo() {
+        return this.extInfo;
     }
 
     public UpdateConsumerRequest setJwtIdentityConfig(JwtIdentityConfig jwtIdentityConfig) {

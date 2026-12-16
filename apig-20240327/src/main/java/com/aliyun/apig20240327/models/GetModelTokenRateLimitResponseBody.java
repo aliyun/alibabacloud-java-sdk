@@ -14,7 +14,7 @@ public class GetModelTokenRateLimitResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The saved quotas, versions, and rule IDs for the current model.</p>
+     * <p>The saved quotas, versions, and rule IDs of the current model.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;gatewayId&quot;:&quot;gw-example01&quot;,&quot;modelId&quot;:&quot;msc-example01&quot;,&quot;revision&quot;:1,&quot;appliedRevision&quot;:1,&quot;globalTpm&quot;:1800,&quot;consumers&quot;:[{&quot;consumerId&quot;:&quot;cs-example01&quot;,&quot;tpm&quot;:300}],&quot;globalRuleId&quot;:&quot;model-tpm/gw-example01/msc-example01/global&quot;,&quot;consumerRuleIds&quot;:{&quot;cs-example01&quot;:&quot;model-tpm/gw-example01/msc-example01/consumer/cs-example01&quot;}}</p>
@@ -77,9 +77,51 @@ public class GetModelTokenRateLimitResponseBody extends TeaModel {
         return this.requestId;
     }
 
+    public static class GetModelTokenRateLimitResponseBodyDataConsumerGroups extends TeaModel {
+        /**
+         * <p>The ID of the API consumer group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>csg-example01</p>
+         */
+        @NameInMap("consumerGroupId")
+        public String consumerGroupId;
+
+        /**
+         * <p>The maximum number of tokens per minute (TPM) allowed for each member of this group when using this model.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>300</p>
+         */
+        @NameInMap("tpm")
+        public Long tpm;
+
+        public static GetModelTokenRateLimitResponseBodyDataConsumerGroups build(java.util.Map<String, ?> map) throws Exception {
+            GetModelTokenRateLimitResponseBodyDataConsumerGroups self = new GetModelTokenRateLimitResponseBodyDataConsumerGroups();
+            return TeaModel.build(map, self);
+        }
+
+        public GetModelTokenRateLimitResponseBodyDataConsumerGroups setConsumerGroupId(String consumerGroupId) {
+            this.consumerGroupId = consumerGroupId;
+            return this;
+        }
+        public String getConsumerGroupId() {
+            return this.consumerGroupId;
+        }
+
+        public GetModelTokenRateLimitResponseBodyDataConsumerGroups setTpm(Long tpm) {
+            this.tpm = tpm;
+            return this;
+        }
+        public Long getTpm() {
+            return this.tpm;
+        }
+
+    }
+
     public static class GetModelTokenRateLimitResponseBodyDataConsumers extends TeaModel {
         /**
-         * <p>The ID of the consumer.</p>
+         * <p>The ID of the API consumer.</p>
          * 
          * <strong>example:</strong>
          * <p>cs-example01</p>
@@ -88,7 +130,7 @@ public class GetModelTokenRateLimitResponseBody extends TeaModel {
         public String consumerId;
 
         /**
-         * <p>The maximum number of tokens per minute (TPM) allowed for this consumer to use this model.</p>
+         * <p>The maximum number of tokens per minute (TPM) allowed for this API consumer when using this model.</p>
          * 
          * <strong>example:</strong>
          * <p>300</p>
@@ -121,7 +163,7 @@ public class GetModelTokenRateLimitResponseBody extends TeaModel {
 
     public static class GetModelTokenRateLimitResponseBodyData extends TeaModel {
         /**
-         * <p>The version of the configuration that was last successfully delivered to the control plane.</p>
+         * <p>The configuration version that was most recently delivered to the control plane.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -130,7 +172,25 @@ public class GetModelTokenRateLimitResponseBody extends TeaModel {
         public Long appliedRevision;
 
         /**
-         * <p>The mapping from consumer IDs to model throttling rule IDs.</p>
+         * <p>The mapping between API consumer group IDs and model throttling rule IDs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;csg-example01&quot;:&quot;model-tpm/gw-example01/msc-example01/consumer-group/csg-example01&quot;}</p>
+         */
+        @NameInMap("consumerGroupRuleIds")
+        public java.util.Map<String, String> consumerGroupRuleIds;
+
+        /**
+         * <p>The list of per-member quotas for API consumer groups. Members of the same group are counted independently.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[{&quot;consumerGroupId&quot;:&quot;csg-example01&quot;,&quot;tpm&quot;:300}]</p>
+         */
+        @NameInMap("consumerGroups")
+        public java.util.List<GetModelTokenRateLimitResponseBodyDataConsumerGroups> consumerGroups;
+
+        /**
+         * <p>The mapping between API consumer IDs and model throttling rule IDs.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;cs-example01&quot;:&quot;model-tpm/gw-example01/msc-example01/consumer/cs-example01&quot;}</p>
@@ -139,7 +199,7 @@ public class GetModelTokenRateLimitResponseBody extends TeaModel {
         public java.util.Map<String, String> consumerRuleIds;
 
         /**
-         * <p>The list of configured consumer quotas for this model.</p>
+         * <p>The list of configured API consumer quotas for this model.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;consumerId&quot;:&quot;cs-example01&quot;,&quot;tpm&quot;:300}]</p>
@@ -148,7 +208,7 @@ public class GetModelTokenRateLimitResponseBody extends TeaModel {
         public java.util.List<GetModelTokenRateLimitResponseBodyDataConsumers> consumers;
 
         /**
-         * <p>The instance ID of the dedicated AI gateway.</p>
+         * <p>The ID of the dedicated AI gateway instance.</p>
          * 
          * <strong>example:</strong>
          * <p>gw-example01</p>
@@ -157,7 +217,7 @@ public class GetModelTokenRateLimitResponseBody extends TeaModel {
         public String gatewayId;
 
         /**
-         * <p>The rule ID for the global model quota, which can be matched with the rule hits in the gateway throttling logs. This field is returned only when a global quota is configured.</p>
+         * <p>The rule ID for the global model quota. This ID corresponds to the rule hits in the gateway throttling logs. This field is returned only when a global quota is configured.</p>
          * 
          * <strong>example:</strong>
          * <p>model-tpm/gw-example01/msc-example01/global</p>
@@ -166,7 +226,7 @@ public class GetModelTokenRateLimitResponseBody extends TeaModel {
         public String globalRuleId;
 
         /**
-         * <p>The maximum number of tokens per minute (TPM) shared by all consumers for this model within the instance.</p>
+         * <p>The maximum number of tokens per minute (TPM) shared by all API consumers for this model within the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>1800</p>
@@ -175,7 +235,7 @@ public class GetModelTokenRateLimitResponseBody extends TeaModel {
         public Long globalTpm;
 
         /**
-         * <p>The physical model card ID that starts with msc- or the logical model ID that starts with vm-.</p>
+         * <p>The actual model card ID (starting with msc-) or the logical model ID (starting with vm-).</p>
          * 
          * <strong>example:</strong>
          * <p>msc-example01</p>
@@ -203,6 +263,22 @@ public class GetModelTokenRateLimitResponseBody extends TeaModel {
         }
         public Long getAppliedRevision() {
             return this.appliedRevision;
+        }
+
+        public GetModelTokenRateLimitResponseBodyData setConsumerGroupRuleIds(java.util.Map<String, String> consumerGroupRuleIds) {
+            this.consumerGroupRuleIds = consumerGroupRuleIds;
+            return this;
+        }
+        public java.util.Map<String, String> getConsumerGroupRuleIds() {
+            return this.consumerGroupRuleIds;
+        }
+
+        public GetModelTokenRateLimitResponseBodyData setConsumerGroups(java.util.List<GetModelTokenRateLimitResponseBodyDataConsumerGroups> consumerGroups) {
+            this.consumerGroups = consumerGroups;
+            return this;
+        }
+        public java.util.List<GetModelTokenRateLimitResponseBodyDataConsumerGroups> getConsumerGroups() {
+            return this.consumerGroups;
         }
 
         public GetModelTokenRateLimitResponseBodyData setConsumerRuleIds(java.util.Map<String, String> consumerRuleIds) {

@@ -39,7 +39,7 @@ public class CreateHttpApiRouteRequest extends TeaModel {
     public java.util.List<String> domainIds;
 
     /**
-     * <p>The ID of the environment.</p>
+     * <p>The environment ID.</p>
      * 
      * <strong>example:</strong>
      * <p>env-cpqnr6tlhtgubcv***</p>
@@ -58,7 +58,7 @@ public class CreateHttpApiRouteRequest extends TeaModel {
     public String gatewayId;
 
     /**
-     * <p>The match rules of the route.</p>
+     * <p>The match rule of the route.</p>
      */
     @NameInMap("match")
     public HttpRouteMatch match;
@@ -79,7 +79,7 @@ public class CreateHttpApiRouteRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The policy types.</p>
+     * <p>The policy type.</p>
      */
     @NameInMap("policyConfigs")
     public java.util.List<HttpApiPolicyConfigs> policyConfigs;
@@ -181,7 +181,7 @@ public class CreateHttpApiRouteRequest extends TeaModel {
 
     public static class CreateHttpApiRouteRequestBackendConfigServices extends TeaModel {
         /**
-         * <p>The group of the service. This parameter is used in HTTP-to-Dubbo conversion scenarios.</p>
+         * <p>The service group. This parameter is used in HTTP-to-Dubbo conversion scenarios.</p>
          * 
          * <strong>example:</strong>
          * <p>DEFAULT_GROUP</p>
@@ -208,7 +208,7 @@ public class CreateHttpApiRouteRequest extends TeaModel {
         public String modelName;
 
         /**
-         * <p>The namespace of the service. This parameter is used in HTTP-to-Dubbo conversion scenarios.</p>
+         * <p>The service namespace. This parameter is used in HTTP-to-Dubbo conversion scenarios.</p>
          * 
          * <strong>example:</strong>
          * <p>public</p>
@@ -217,7 +217,7 @@ public class CreateHttpApiRouteRequest extends TeaModel {
         public String namespace;
 
         /**
-         * <p>The service port. Do not pass this parameter for dynamic ports.</p>
+         * <p>The service port. Do not specify this parameter for dynamic ports.</p>
          * 
          * <strong>example:</strong>
          * <p>8080</p>
@@ -239,7 +239,7 @@ public class CreateHttpApiRouteRequest extends TeaModel {
         public String protocol;
 
         /**
-         * <p>The ID of the service.</p>
+         * <p>The service ID.</p>
          * 
          * <strong>example:</strong>
          * <p>svc-crbgq0dlhtgr***</p>
@@ -365,10 +365,10 @@ public class CreateHttpApiRouteRequest extends TeaModel {
         /**
          * <p>The backend service scenario. Valid values:</p>
          * <ul>
-         * <li>SingleService: single service.</li>
-         * <li>MultiServiceByRatio: canary release for multiple services by ratio.</li>
-         * <li>Mock: mock service.</li>
-         * <li>Redirect: redirect service.</li>
+         * <li>SingleService: Single service.</li>
+         * <li>MultiServiceByRatio: Canary release of multiple services by ratio.</li>
+         * <li>Mock: Mock service.</li>
+         * <li>Redirect: Redirect service.</li>
          * </ul>
          * 
          * <strong>example:</strong>

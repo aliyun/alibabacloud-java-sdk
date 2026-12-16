@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class UpdateModelGroupRequest extends TeaModel {
     /**
-     * <p>The nullable description. The maximum length is 1024 UTF-16 code units.</p>
+     * <p>The description. This parameter can be empty and supports up to 1,024 UTF-16 code units.</p>
      * 
      * <strong>example:</strong>
-     * <p>Model group for service integration</p>
+     * <p>Model group for business integration</p>
      */
     @NameInMap("description")
     public String description;
@@ -24,14 +24,14 @@ public class UpdateModelGroupRequest extends TeaModel {
     public Long expectedVersion;
 
     /**
-     * <p>The actual or logical model identities within the same instance. The list can be null and must not contain duplicates. Model groups are not accepted as members.</p>
+     * <p>The actual or logical model identities within the same instance. This parameter can be empty and must not contain duplicate values. Model groups are not accepted as members.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("modelCardIds")
     public java.util.List<String> modelCardIds;
 
     /**
-     * <p>The unique name within the instance. The length is 1 to 128 UTF-8 bytes after trimming.</p>
+     * <p>The unique name within the instance. The name must be 1 to 128 UTF-8 bytes in length after trimming.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

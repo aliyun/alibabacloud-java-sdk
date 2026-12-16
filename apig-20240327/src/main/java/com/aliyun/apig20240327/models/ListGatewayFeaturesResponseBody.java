@@ -76,7 +76,7 @@ public class ListGatewayFeaturesResponseBody extends TeaModel {
 
     public static class ListGatewayFeaturesResponseBodyDataItemsConstraints extends TeaModel {
         /**
-         * <p>The maximum body collection size per request, in bytes. This value is returned based on the managed form of the gateway deployment cluster. Only the log-request-response feature returns this field.</p>
+         * <p>The maximum collection size limit for a single body in bytes. This field is returned based on the managed mode of the gateway deployment cluster and is returned only for log-request-response.</p>
          * 
          * <strong>example:</strong>
          * <p>5120</p>
@@ -101,7 +101,7 @@ public class ListGatewayFeaturesResponseBody extends TeaModel {
 
     public static class ListGatewayFeaturesResponseBodyDataItemsDefinitionValueOptions extends TeaModel {
         /**
-         * <p>The pass parameter key.</p>
+         * <p>The key used to pass the parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>KEEP_UNCHANGED</p>
@@ -155,7 +155,7 @@ public class ListGatewayFeaturesResponseBody extends TeaModel {
          * <p>The parameter description.</p>
          * 
          * <strong>example:</strong>
-         * <p>Applies to the request and response phases. Enabling gzip compresses request responses, which reduces gateway traffic but increases gateway CPU consumption</p>
+         * <p>Applies to the request and response phases. Enabling gzip compresses requests and responses, which reduces gateway traffic but increases gateway CPU consumption</p>
          */
         @NameInMap("description")
         public String description;
@@ -172,8 +172,8 @@ public class ListGatewayFeaturesResponseBody extends TeaModel {
         /**
          * <p>The parameter group. Valid values:</p>
          * <ul>
-         * <li>Telemetry: An observability parameter.</li>
-         * <li>Engine: An engine parameter.</li>
+         * <li>Telemetry: Observability parameters.</li>
+         * <li>Engine: Engine parameters.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -185,10 +185,10 @@ public class ListGatewayFeaturesResponseBody extends TeaModel {
         /**
          * <p>The input type of the parameter. Valid values:</p>
          * <ul>
-         * <li>Trigger: Toggle.</li>
-         * <li>Input: Text input.</li>
-         * <li>SingleSelect: Single-select.</li>
-         * <li>MultiSelect: Multi-select.</li>
+         * <li>Trigger: Switch.</li>
+         * <li>Input: Input field.</li>
+         * <li>SingleSelect: Single selection.</li>
+         * <li>MultiSelect: Multiple selection.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -198,7 +198,7 @@ public class ListGatewayFeaturesResponseBody extends TeaModel {
         public String inputType;
 
         /**
-         * <p>The maximum length supported by the parameter value. This is valid only when the value type is string.</p>
+         * <p>The maximum length supported for the parameter value. This parameter is valid only when the value type is string.</p>
          * 
          * <strong>example:</strong>
          * <p>64</p>
@@ -207,7 +207,7 @@ public class ListGatewayFeaturesResponseBody extends TeaModel {
         public Integer maxLength;
 
         /**
-         * <p>The maximum value supported by the parameter. This is valid only when the value type is int32, int64, or float.</p>
+         * <p>The maximum value supported for the parameter. This parameter is valid only when the value type is int32, int64, or float.</p>
          * 
          * <strong>example:</strong>
          * <p>65535</p>
@@ -216,7 +216,7 @@ public class ListGatewayFeaturesResponseBody extends TeaModel {
         public String maxValue;
 
         /**
-         * <p>The minimum length supported by the parameter value. This is valid only when the value type is string.</p>
+         * <p>The minimum length supported for the parameter value. This parameter is valid only when the value type is string.</p>
          * 
          * <strong>example:</strong>
          * <p>8</p>
@@ -225,7 +225,7 @@ public class ListGatewayFeaturesResponseBody extends TeaModel {
         public Integer minLength;
 
         /**
-         * <p>The minimum value supported by the parameter. This is valid only when the value type is int32, int64, or float.</p>
+         * <p>The minimum value supported for the parameter. This parameter is valid only when the value type is int32, int64, or float.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -252,7 +252,7 @@ public class ListGatewayFeaturesResponseBody extends TeaModel {
         public Boolean readOnly;
 
         /**
-         * <p>The regular expression that the parameter value must match. This is valid only when the parameter value type is string.</p>
+         * <p>The regular expression that the parameter value must match. This parameter is valid only when the value type is string.</p>
          * 
          * <strong>example:</strong>
          * <p>[a-z].*</p>
@@ -261,13 +261,13 @@ public class ListGatewayFeaturesResponseBody extends TeaModel {
         public String regex;
 
         /**
-         * <p>The list of options supported by the parameter value.</p>
+         * <p>The list of supported options for the parameter value.</p>
          */
         @NameInMap("valueOptions")
         public java.util.List<ListGatewayFeaturesResponseBodyDataItemsDefinitionValueOptions> valueOptions;
 
         /**
-         * <p>The type supported by the parameter value. Valid values:</p>
+         * <p>The supported types of the parameter value. Valid values:</p>
          * <ul>
          * <li>bool: Boolean.</li>
          * <li>string: String.</li>
@@ -275,7 +275,7 @@ public class ListGatewayFeaturesResponseBody extends TeaModel {
          * <li>int64: 64-bit integer.</li>
          * <li>json: JSON format.</li>
          * <li>array: JSON array format.</li>
-         * <li>float: Floating-point.</li>
+         * <li>float: Floating-point number.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -422,7 +422,7 @@ public class ListGatewayFeaturesResponseBody extends TeaModel {
 
     public static class ListGatewayFeaturesResponseBodyDataItems extends TeaModel {
         /**
-         * <p>The runtime constraints calculated based on the current gateway form. Only returned for specific features.</p>
+         * <p>The runtime constraints calculated based on the current gateway form. This field is returned only for specific features.</p>
          */
         @NameInMap("constraints")
         public ListGatewayFeaturesResponseBodyDataItemsConstraints constraints;
@@ -441,6 +441,15 @@ public class ListGatewayFeaturesResponseBody extends TeaModel {
          */
         @NameInMap("value")
         public String value;
+
+        /**
+         * <p>The current value state. This field is returned only for the client address preservation parameter of managed Internet-facing NLB instances. Determined indicates that the value is true or false. Undetermined indicates that the value is undetermined and omitted, and the existing configuration is retained. This field is omitted for other parameters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Determined</p>
+         */
+        @NameInMap("valueState")
+        public String valueState;
 
         public static ListGatewayFeaturesResponseBodyDataItems build(java.util.Map<String, ?> map) throws Exception {
             ListGatewayFeaturesResponseBodyDataItems self = new ListGatewayFeaturesResponseBodyDataItems();
@@ -469,6 +478,14 @@ public class ListGatewayFeaturesResponseBody extends TeaModel {
         }
         public String getValue() {
             return this.value;
+        }
+
+        public ListGatewayFeaturesResponseBodyDataItems setValueState(String valueState) {
+            this.valueState = valueState;
+            return this;
+        }
+        public String getValueState() {
+            return this.valueState;
         }
 
     }

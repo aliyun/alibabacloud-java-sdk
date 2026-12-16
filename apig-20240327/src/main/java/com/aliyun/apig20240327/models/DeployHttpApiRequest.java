@@ -12,13 +12,13 @@ public class DeployHttpApiRequest extends TeaModel {
     public DeployHttpApiRequestHttpApiConfig httpApiConfig;
 
     /**
-     * <p>The REST API deployment configuration. This parameter is required when you publish an HTTP API as a REST API. You must provide at least one of revisionId, environment, and gatewayId to locate the deployment target.</p>
+     * <p>The REST API deployment configuration. This parameter is required when publishing an HTTP API as a REST API. You must provide at least one of revisionId, environment, and gatewayId to locate the deployment target.</p>
      */
     @NameInMap("restApiConfig")
     public DeployHttpApiRequestRestApiConfig restApiConfig;
 
     /**
-     * <p>The route ID. This parameter is required when you publish a route of an HTTP API. Before you deploy by using routeId, make sure that the target route is associated with a publishable domain name. If no domain name is configured when the route is created, you can call UpdateHttpApiRoute to add domainIds. A publishable domain name refers to the default subdomain of the environment and does not include custom dedicated domain names. If the route is associated only with dedicated domain names, you must first call UpdateHttpApiRoute to add the domainIds corresponding to the default subdomain of the environment before deployment.</p>
+     * <p>The route ID. This parameter is required when publishing a route for an HTTP API. Before deploying with a routeId, ensure that the target route is associated with a publishable domain name. If it was not configured when the route was created, call UpdateHttpApiRoute to add domainIds. A publishable domain name refers to the default subdomain of the environment and does not include custom dedicated domain names. If the route is associated only with dedicated domain names, you must first call UpdateHttpApiRoute to add the domainIds corresponding to the default subdomain of the environment before deployment.</p>
      * 
      * <strong>example:</strong>
      * <p>hr-cr82undlhtgrl***</p>
@@ -115,7 +115,7 @@ public class DeployHttpApiRequest extends TeaModel {
         public Integer port;
 
         /**
-         * <p>The service protocol:</p>
+         * <p>The protocol:</p>
          * <ul>
          * <li>HTTP.</li>
          * <li>HTTPS.</li>
@@ -211,7 +211,7 @@ public class DeployHttpApiRequest extends TeaModel {
 
     public static class DeployHttpApiRequestRestApiConfigEnvironment extends TeaModel {
         /**
-         * <p>The API publish scenario. Backend configurations cannot be specified during publishing. You must preconfigure them by using UpdateHttpApi or UpdateHttpApiOperation before publishing.</p>
+         * <p>The API publish scenario. You cannot specify backend configurations during publishing. You must preconfigure them by calling UpdateHttpApi or UpdateHttpApiOperation before publishing.</p>
          * 
          * <strong>example:</strong>
          * <p>SingleService</p>
@@ -237,7 +237,7 @@ public class DeployHttpApiRequest extends TeaModel {
         public String environmentId;
 
         /**
-         * <p>The existing service configurations. Only one entry can be configured in the single service scenario, while multiple entries are allowed in scenarios such as ratio-based or content-based. Backend configurations cannot be specified during publishing. You must preconfigure them by using UpdateHttpApi or UpdateHttpApiOperation before publishing.</p>
+         * <p>The existing service configurations. Only one entry is allowed in the single service scenario, while multiple entries are allowed in scenarios such as ratio-based and content-based. You cannot specify backend configurations during publishing. You must preconfigure them by calling UpdateHttpApi or UpdateHttpApiOperation before publishing.</p>
          * 
          * <strong>if can be null:</strong>
          * <p>true</p>
@@ -341,7 +341,7 @@ public class DeployHttpApiRequest extends TeaModel {
         public String description;
 
         /**
-         * <p>Specifies whether to enable REST API route compression. If this parameter is omitted or set to false, routes are published one by one by operation. If this parameter is set to true, routes are published as a single prefix route for the API. This field is ignored during historical version publishing, and the route mode saved in the historical version is used. If this parameter is set to true, do not specify operationDeployments because prefix route publishing supports only full publishing.</p>
+         * <p>Specifies whether to enable REST API route compression. If this parameter is omitted or set to false, routes are published one by one by operation. If this parameter is set to true, routes are published as a single prefix route for the API. This field is ignored when publishing a historical version, and the route mode saved in the historical version is used. If this parameter is set to true, do not specify operationDeployments because prefix route publishing supports only full publishing.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -365,7 +365,7 @@ public class DeployHttpApiRequest extends TeaModel {
         public String gatewayId;
 
         /**
-         * <p>The operation-level publish control list. This list is valid only when enableRouteCompression is omitted or set to false. If enableRouteCompression is set to true, do not specify this field.</p>
+         * <p>The operation-level deployment control list. This list is valid only when enableRouteCompression is omitted or set to false. Do not specify this field when enableRouteCompression is set to true.</p>
          */
         @NameInMap("operationDeployments")
         public java.util.List<DeployHttpApiRequestRestApiConfigOperationDeployments> operationDeployments;
@@ -378,7 +378,7 @@ public class DeployHttpApiRequest extends TeaModel {
         public java.util.List<String> operationIds;
 
         /**
-         * <p>The historical version number. If this field is specified, the publish information is subject to the historical version information.</p>
+         * <p>The historical version number. If you specify this field, the publish information is subject to the historical version information.</p>
          * 
          * <strong>example:</strong>
          * <p>apr-xxx</p>

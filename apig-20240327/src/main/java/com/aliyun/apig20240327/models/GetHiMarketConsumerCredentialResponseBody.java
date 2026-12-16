@@ -76,13 +76,13 @@ public class GetHiMarketConsumerCredentialResponseBody extends TeaModel {
 
     public static class GetHiMarketConsumerCredentialResponseBodyData extends TeaModel {
         /**
-         * <p>The API key consumer credential configuration. This corresponds to the common data structure HiMarketApiKeyConfig. The members include key, source, and the credential list credentials, where each list item contains an apiKey.</p>
+         * <p>The API key consumer credential configuration, which corresponds to the common data structure HiMarketApiKeyConfig. The members include key, source, and the credentials list, where each item contains an apiKey.</p>
          */
         @NameInMap("apiKeyConfig")
         public HiMarketApiKeyConfig apiKeyConfig;
 
         /**
-         * <p>The HMAC consumer credential configuration. This corresponds to the common data structure HiMarketHmacConfig. The members include the credential list credentials, where each list item contains an ak and an sk.</p>
+         * <p>The HMAC consumer credential configuration, which corresponds to the common data structure HiMarketHmacConfig. The members include the credentials list, where each item contains an ak and an sk.</p>
          */
         @NameInMap("hmacConfig")
         public HiMarketHmacConfig hmacConfig;

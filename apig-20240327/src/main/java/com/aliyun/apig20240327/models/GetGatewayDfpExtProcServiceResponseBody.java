@@ -23,7 +23,7 @@ public class GetGatewayDfpExtProcServiceResponseBody extends TeaModel {
     public GetGatewayDfpExtProcServiceResponseBodyData data;
 
     /**
-     * <p>The request result message. If the request fails, this parameter contains the error message.</p>
+     * <p>The request result description, which contains the fault message if the request fails.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -32,7 +32,7 @@ public class GetGatewayDfpExtProcServiceResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>The request ID, which is used for troubleshooting.</p>
+     * <p>The request ID used for troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>F7B8A1C2-1234-5678-90AB-CDEF12345678</p>

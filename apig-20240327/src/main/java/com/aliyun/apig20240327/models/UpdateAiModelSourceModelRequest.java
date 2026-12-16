@@ -156,7 +156,7 @@ public class UpdateAiModelSourceModelRequest extends TeaModel {
         public Float cacheCost;
 
         /**
-         * <p>The number of credits per million input tokens. The value must be a non-negative number. A value of 0 indicates that input is free of charge.</p>
+         * <p>The number of credits per million input tokens. The value must be a non-negative number. A value of 0 indicates that the input is free of charge.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -165,7 +165,7 @@ public class UpdateAiModelSourceModelRequest extends TeaModel {
         public Float inputCost;
 
         /**
-         * <p>The number of credits per million output tokens. The value must be a non-negative number. A value of 0 indicates that output is free of charge.</p>
+         * <p>The number of credits per million output tokens. The value must be a non-negative number. A value of 0 indicates that the output is free of charge.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>

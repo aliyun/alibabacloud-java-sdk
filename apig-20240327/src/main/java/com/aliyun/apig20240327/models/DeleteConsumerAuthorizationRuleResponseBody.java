@@ -23,7 +23,7 @@ public class DeleteConsumerAuthorizationRuleResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>Id of the request</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>3C3B9A12-3868-5EB9-8BEA-F99E03DD125C</p>

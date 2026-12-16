@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class PluginClassInfo extends TeaModel {
     /**
-     * <p>The alias of the plugin class.</p>
+     * <p>The plugin class alias.</p>
      * 
      * <strong>example:</strong>
      * <p>AI Safety Guardrail</p>
@@ -23,7 +23,7 @@ public class PluginClassInfo extends TeaModel {
     public String configExample;
 
     /**
-     * <p>The description of the plugin class.</p>
+     * <p>The plugin class description.</p>
      * 
      * <strong>example:</strong>
      * <p>AI request content security detection plugin</p>
@@ -77,7 +77,7 @@ public class PluginClassInfo extends TeaModel {
     public String mode;
 
     /**
-     * <p>The name of the plugin class.</p>
+     * <p>The plugin class name.</p>
      * 
      * <strong>example:</strong>
      * <p>ai-security-guard</p>
@@ -149,7 +149,7 @@ public class PluginClassInfo extends TeaModel {
     public String wasmLanguage;
 
     /**
-     * <p>The download URL of the Wasm file.</p>
+     * <p>The Wasm file download URL.</p>
      * 
      * <strong>example:</strong>
      * <p>https://...</p>

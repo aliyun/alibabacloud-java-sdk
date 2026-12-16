@@ -29,7 +29,7 @@ public class CreateAndAttachPolicyResponseBody extends TeaModel {
     public String message;
 
     /**
-     * <p>Request ID</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>585657D2-1C20-5B8A-AF17-D727C6490BE4</p>
@@ -76,7 +76,7 @@ public class CreateAndAttachPolicyResponseBody extends TeaModel {
 
     public static class CreateAndAttachPolicyResponseBodyData extends TeaModel {
         /**
-         * <p>The attachment relationship information.</p>
+         * <p>The attachment information.</p>
          */
         @NameInMap("attachment")
         public Attachment attachment;

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListHttpApiOperationsRequest extends TeaModel {
     /**
-     * <p>Filters API operations by a specific consumer authorization rule ID. The response includes only authorized API operations.</p>
+     * <p>Filters the API list by a specific consumer authorization rule ID. The API list in the response includes only authorized APIs.</p>
      * 
      * <strong>example:</strong>
      * <p>cas-xxx</p>
@@ -32,7 +32,7 @@ public class ListHttpApiOperationsRequest extends TeaModel {
     public Boolean forDeploy;
 
     /**
-     * <p>The ID of the gateway used to filter API operations.</p>
+     * <p>The gateway ID filter.</p>
      * 
      * <strong>example:</strong>
      * <p>gw-001</p>
@@ -41,7 +41,7 @@ public class ListHttpApiOperationsRequest extends TeaModel {
     public String gatewayId;
 
     /**
-     * <p>Filters API operations by HTTP method.</p>
+     * <p>Filters APIs by HTTP method.</p>
      * 
      * <strong>example:</strong>
      * <p>GET</p>
@@ -50,7 +50,7 @@ public class ListHttpApiOperationsRequest extends TeaModel {
     public String method;
 
     /**
-     * <p>Searches for API operations by exact name.</p>
+     * <p>Searches for APIs by exact name match.</p>
      * 
      * <strong>example:</strong>
      * <p>getUserInfo</p>
@@ -59,7 +59,7 @@ public class ListHttpApiOperationsRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>Searches for API operations by name prefix.</p>
+     * <p>Searches for APIs by API name prefix.</p>
      * 
      * <strong>example:</strong>
      * <p>GetUser</p>
@@ -86,7 +86,7 @@ public class ListHttpApiOperationsRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>Searches for API operations by path prefix.</p>
+     * <p>Searches for APIs by matching the path prefix.</p>
      * 
      * <strong>example:</strong>
      * <p>/v1</p>
@@ -95,16 +95,17 @@ public class ListHttpApiOperationsRequest extends TeaModel {
     public String pathLike;
 
     /**
-     * <p>The ID of the environment. The response includes the list of authorization rules for the specified consumer in this environment for each API operation. You must also specify the withConsumerInfoById parameter.</p>
+     * <p>The environment ID. The response includes the list of authorization rules for the specified consumer in the specified environment for each API. You must also specify the withConsumerInfoById field.</p>
      * 
      * <strong>example:</strong>
      * <p>env-xxx</p>
      */
     @NameInMap("withConsumerInEnvironmentId")
+    @Deprecated
     public String withConsumerInEnvironmentId;
 
     /**
-     * <p>The ID of the consumer. The response includes the list of authorization rules for this consumer in the specified environment for each API operation. You must also specify the withConsumerInEnvironmentId parameter.</p>
+     * <p>The consumer ID. The response includes the list of authorization rules for the specified consumer in the specified environment for each API. You must also specify the withConsumerInEnvironmentId field.</p>
      * 
      * <strong>example:</strong>
      * <p>cs-xxx</p>
@@ -113,7 +114,7 @@ public class ListHttpApiOperationsRequest extends TeaModel {
     public String withConsumerInfoById;
 
     /**
-     * <p>The ID of the plugin. Retrieves the plugin release information based on this plugin ID.</p>
+     * <p>The ID of the plug-in. Retrieves the plug-in publishing information based on the plug-in ID.</p>
      * 
      * <strong>example:</strong>
      * <p>pl-xxx</p>
@@ -206,6 +207,7 @@ public class ListHttpApiOperationsRequest extends TeaModel {
         return this.pathLike;
     }
 
+    @Deprecated
     public ListHttpApiOperationsRequest setWithConsumerInEnvironmentId(String withConsumerInEnvironmentId) {
         this.withConsumerInEnvironmentId = withConsumerInEnvironmentId;
         return this;

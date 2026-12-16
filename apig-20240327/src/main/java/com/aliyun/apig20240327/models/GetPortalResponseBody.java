@@ -103,7 +103,7 @@ public class GetPortalResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The list of portal domain name configurations. The list element is named domainConfig.</p>
+         * <p>The portal domain name configuration list. The list element is named domainConfig.</p>
          */
         @NameInMap("portalDomainConfig")
         public java.util.List<HiMarketPortalDomainConfig> portalDomainConfig;
@@ -118,7 +118,7 @@ public class GetPortalResponseBody extends TeaModel {
         public String portalId;
 
         /**
-         * <p>The portal configuration information, which includes whether account and password authentication is enabled, whether developer registrations are automatically approved, and whether subscription requests are automatically approved.</p>
+         * <p>The portal configuration, which specifies whether username and password authentication is enabled, whether developer registrations are automatically approved, and whether subscription requests are automatically approved.</p>
          */
         @NameInMap("portalSettingConfig")
         public HiMarketPortalSettingConfig portalSettingConfig;

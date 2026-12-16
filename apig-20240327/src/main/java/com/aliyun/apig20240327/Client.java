@@ -36,7 +36,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p> Recommended call logic:</p>
      * <ul>
      * <li><ol>
-     * <li>First, perform a dry run to check for rule conflicts.</li>
+     * <li>Perform a dry run to check for rule conflicts.</li>
      * </ol>
      * </li>
      * <li><ul>
@@ -48,15 +48,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * </li>
      * <li><ol start="2">
-     * <li>After confirmation, formally submit the request.</li>
+     * <li>Formally submit the request after confirmation.</li>
      * </ol>
      * </li>
      * <li><ul>
-     * <li>No conflicts: Set dryRun=false and overwrite=false.</li>
+     * <li>If no conflicts exist: Set dryRun=false and overwrite=false.</li>
      * </ul>
      * </li>
      * <li><ul>
-     * <li>Conflicts exist and you confirm to overwrite: Set dryRun=false, overwrite=true, and conflictHash=<the value returned in the previous step>.</li>
+     * <li>If conflicts exist and you confirm to overwrite: Set dryRun=false, overwrite=true, and conflictHash=<the value returned in the previous step>.</li>
      * </ul>
      * </li>
      * </ul>
@@ -150,7 +150,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p> Recommended call logic:</p>
      * <ul>
      * <li><ol>
-     * <li>First, perform a dry run to check for rule conflicts.</li>
+     * <li>Perform a dry run to check for rule conflicts.</li>
      * </ol>
      * </li>
      * <li><ul>
@@ -162,15 +162,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * </li>
      * <li><ol start="2">
-     * <li>After confirmation, formally submit the request.</li>
+     * <li>Formally submit the request after confirmation.</li>
      * </ol>
      * </li>
      * <li><ul>
-     * <li>No conflicts: Set dryRun=false and overwrite=false.</li>
+     * <li>If no conflicts exist: Set dryRun=false and overwrite=false.</li>
      * </ul>
      * </li>
      * <li><ul>
-     * <li>Conflicts exist and you confirm to overwrite: Set dryRun=false, overwrite=true, and conflictHash=<the value returned in the previous step>.</li>
+     * <li>If conflicts exist and you confirm to overwrite: Set dryRun=false, overwrite=true, and conflictHash=<the value returned in the previous step>.</li>
      * </ul>
      * </li>
      * </ul>
@@ -397,8 +397,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Built-in routes cannot be deleted. Non-built-in routes can be deleted only when they are unpublished (<code>NotDeployed</code>), failed to publish (<code>DeployFailed</code>), or failed to go offline (<code>UndeployFailed</code>). Published routes must be taken offline first. If a route is being published or taken offline, you must wait until the operation completes. If clearing the route configuration fails, the route is retained. The failure of a single deletion does not affect other routes in the same batch, and deleted routes are not rolled back.</p>
+     * 
      * <b>summary</b> : 
-     * <p>批量删除HttpApi的路由</p>
+     * <p>Synchronously deletes multiple routes under a specified HTTP API and returns the deletion result for each route along with the count of successful and failed deletions.</p>
      * 
      * @param request BatchDeleteHttpApiRoutesRequest
      * @param headers map
@@ -435,8 +438,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Built-in routes cannot be deleted. Non-built-in routes can be deleted only when they are unpublished (<code>NotDeployed</code>), failed to publish (<code>DeployFailed</code>), or failed to go offline (<code>UndeployFailed</code>). Published routes must be taken offline first. If a route is being published or taken offline, you must wait until the operation completes. If clearing the route configuration fails, the route is retained. The failure of a single deletion does not affect other routes in the same batch, and deleted routes are not rolled back.</p>
+     * 
      * <b>summary</b> : 
-     * <p>批量删除HttpApi的路由</p>
+     * <p>Synchronously deletes multiple routes under a specified HTTP API and returns the deletion result for each route along with the count of successful and failed deletions.</p>
      * 
      * @param request BatchDeleteHttpApiRoutesRequest
      * @return BatchDeleteHttpApiRoutesResponse
@@ -449,10 +455,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Batch requests are processed individually after passing route ownership validation. If some routes fail to be published, other successfully published routes remain valid.</p>
+     * <p>Batch requests are processed individually after passing route ownership validation. If the publishing of some routes fails, other successfully published routes remain valid.</p>
      * 
      * <b>summary</b> : 
-     * <p>Publishes specified routes or all visible routes under the same HTTP API in a batch.</p>
+     * <p>Publishes the specified routes or all visible routes under the same HTTP API in a batch.</p>
      * 
      * @param request BatchDeployHttpApiRoutesRequest
      * @param headers map
@@ -494,10 +500,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Batch requests are processed individually after passing route ownership validation. If some routes fail to be published, other successfully published routes remain valid.</p>
+     * <p>Batch requests are processed individually after passing route ownership validation. If the publishing of some routes fails, other successfully published routes remain valid.</p>
      * 
      * <b>summary</b> : 
-     * <p>Publishes specified routes or all visible routes under the same HTTP API in a batch.</p>
+     * <p>Publishes the specified routes or all visible routes under the same HTTP API in a batch.</p>
      * 
      * @param request BatchDeployHttpApiRoutesRequest
      * @return BatchDeployHttpApiRoutesResponse
@@ -702,8 +708,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Routes that are already in the unpublished state (<code>NotDeployed</code>) are skipped. The undeployment can partially succeed, and the failure of a single route does not affect other routes in the same batch. Asynchronous calls return the acceptance results. For routes that return <code>Pending</code>, you can call <code>GetHttpApiRoute</code> to check the subsequent deployment status. To obtain the final results in the current response, set <code>async=false</code>.</p>
+     * 
      * <b>summary</b> : 
-     * <p>批量下线HttpApi的路由</p>
+     * <p>Undeploys routes in batches under a specified HTTP API while retaining route definitions. By default, the request is processed asynchronously, but you can also synchronously wait for the undeployment result of each route.</p>
      * 
      * @param request BatchUndeployHttpApiRoutesRequest
      * @param headers map
@@ -744,8 +753,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Routes that are already in the unpublished state (<code>NotDeployed</code>) are skipped. The undeployment can partially succeed, and the failure of a single route does not affect other routes in the same batch. Asynchronous calls return the acceptance results. For routes that return <code>Pending</code>, you can call <code>GetHttpApiRoute</code> to check the subsequent deployment status. To obtain the final results in the current response, set <code>async=false</code>.</p>
+     * 
      * <b>summary</b> : 
-     * <p>批量下线HttpApi的路由</p>
+     * <p>Undeploys routes in batches under a specified HTTP API while retaining route definitions. By default, the request is processed asynchronously, but you can also synchronously wait for the undeployment result of each route.</p>
      * 
      * @param request BatchUndeployHttpApiRoutesRequest
      * @return BatchUndeployHttpApiRoutesResponse
@@ -809,6 +821,59 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.batchUpdateHttpApiOperationWithOptions(httpApiId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Submits an order to upgrade or downgrade a running exclusive API gateway. Both pay-as-you-go and subscription billing methods are supported. Before calling this operation, ensure that you have the apig:ChangeGatewaySpec permission on the gateway and disable auto-scaling. The system determines whether to upgrade or downgrade based on the capacity difference between the current and target specifications. The order is automatically paid, which may result in additional charges, refunds, or changes to the subsequent unit price.\n\nEach call is submitted independently. Disable automatic retries in the SDK. A response of Ok indicates that the transaction has been accepted. You can use data.orderId to query the order in the Order Center. If the order ID is missing, a call timeout occurs, a concurrent conflict occurs, or the acceptance result is unknown, query the order by gateway instance and submission time first. Retry only after confirming that no order was generated. Call GetGateway to query the gateway. The specification change takes effect when the target specification is returned and the gateway status is Running.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Modifies the specifications of a gateway.</p>
+     * 
+     * @param request ChangeGatewaySpecRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ChangeGatewaySpecResponse
+     */
+    public ChangeGatewaySpecResponse changeGatewaySpecWithOptions(String gatewayId, ChangeGatewaySpecRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.spec)) {
+            body.put("spec", request.spec);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ChangeGatewaySpec"),
+            new TeaPair("version", "2024-03-27"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/v1/gateways/" + com.aliyun.openapiutil.Client.getEncodeParam(gatewayId) + "/spec-orders"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ChangeGatewaySpecResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Submits an order to upgrade or downgrade a running exclusive API gateway. Both pay-as-you-go and subscription billing methods are supported. Before calling this operation, ensure that you have the apig:ChangeGatewaySpec permission on the gateway and disable auto-scaling. The system determines whether to upgrade or downgrade based on the capacity difference between the current and target specifications. The order is automatically paid, which may result in additional charges, refunds, or changes to the subsequent unit price.\n\nEach call is submitted independently. Disable automatic retries in the SDK. A response of Ok indicates that the transaction has been accepted. You can use data.orderId to query the order in the Order Center. If the order ID is missing, a call timeout occurs, a concurrent conflict occurs, or the acceptance result is unknown, query the order by gateway instance and submission time first. Retry only after confirming that no order was generated. Call GetGateway to query the gateway. The specification change takes effect when the target specification is returned and the gateway status is Running.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Modifies the specifications of a gateway.</p>
+     * 
+     * @param request ChangeGatewaySpecRequest
+     * @return ChangeGatewaySpecResponse
+     */
+    public ChangeGatewaySpecResponse changeGatewaySpec(String gatewayId, ChangeGatewaySpecRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.changeGatewaySpecWithOptions(gatewayId, request, headers, runtime);
     }
 
     /**
@@ -1128,7 +1193,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an AI model in a model source.</p>
+     * <p>Creates an AI model in a source.</p>
      * 
      * @param request CreateAiModelSourceModelRequest
      * @param headers map
@@ -1188,7 +1253,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an AI model in a model source.</p>
+     * <p>Creates an AI model in a source.</p>
      * 
      * @param request CreateAiModelSourceModelRequest
      * @return CreateAiModelSourceModelResponse
@@ -1370,6 +1435,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             body.put("expireAt", request.expireAt);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.extInfo)) {
+            body.put("extInfo", request.extInfo);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.gatewayType)) {
             body.put("gatewayType", request.gatewayType);
         }
@@ -1487,12 +1556,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Prerequisites: Before you create a consumer authorization rule, prepare resources based on the following dependency chain (the parentheses indicate the corresponding creation API and ID passing relationship):
+     * <p>Prerequisites: Before you create a consumer authorization rule, you must prepare resources based on the following dependency chain (the parentheses indicate the corresponding creation API and ID passing relationship):
      * Gateway instance (CreateGateway → gatewayId, gw- prefix)
-     * Environment (A default environment is created with the gateway. You can also call CreateEnvironment → environmentId, env- prefix, and associate it with the gatewayId from Step 1.)
+     * Environment (A default environment is automatically created after the gateway is created. You can also call CreateEnvironment → environmentId, env- prefix. The environment must be associated with the gatewayId from Step 1.)
      * HTTP API (CreateHttpApi → httpApiId, api- prefix)
-     * Route and publish (CreateHttpApiRoute → routeId, hr- prefix, belonging to the API in Step 3; then call DeployHttpApi to publish it to the environment in Step 2. Unpublished routes cannot be authorized.)
-     * Consumer (CreateConsumer → consumerId, cs- prefix; or consumer group consumerGroupId, csg- prefix. Choose one of consumerId and consumerGroupId.)</p>
+     * Route and publish (CreateHttpApiRoute → routeId, hr- prefix, which belongs to the API from Step 3. Then, call DeployHttpApi to publish the route to the environment from Step 2. Unpublished routes cannot be authorized.)
+     * Consumer (CreateConsumer → consumerId, cs- prefix; or consumer group consumerGroupId, csg- prefix. Specify either consumerId or consumerGroupId.)</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a consumer authorization rule.</p>
@@ -1529,12 +1598,12 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Prerequisites: Before you create a consumer authorization rule, prepare resources based on the following dependency chain (the parentheses indicate the corresponding creation API and ID passing relationship):
+     * <p>Prerequisites: Before you create a consumer authorization rule, you must prepare resources based on the following dependency chain (the parentheses indicate the corresponding creation API and ID passing relationship):
      * Gateway instance (CreateGateway → gatewayId, gw- prefix)
-     * Environment (A default environment is created with the gateway. You can also call CreateEnvironment → environmentId, env- prefix, and associate it with the gatewayId from Step 1.)
+     * Environment (A default environment is automatically created after the gateway is created. You can also call CreateEnvironment → environmentId, env- prefix. The environment must be associated with the gatewayId from Step 1.)
      * HTTP API (CreateHttpApi → httpApiId, api- prefix)
-     * Route and publish (CreateHttpApiRoute → routeId, hr- prefix, belonging to the API in Step 3; then call DeployHttpApi to publish it to the environment in Step 2. Unpublished routes cannot be authorized.)
-     * Consumer (CreateConsumer → consumerId, cs- prefix; or consumer group consumerGroupId, csg- prefix. Choose one of consumerId and consumerGroupId.)</p>
+     * Route and publish (CreateHttpApiRoute → routeId, hr- prefix, which belongs to the API from Step 3. Then, call DeployHttpApi to publish the route to the environment from Step 2. Unpublished routes cannot be authorized.)
+     * Consumer (CreateConsumer → consumerId, cs- prefix; or consumer group consumerGroupId, csg- prefix. Specify either consumerId or consumerGroupId.)</p>
      * 
      * <b>summary</b> : 
      * <p>Creates a consumer authorization rule.</p>
@@ -2607,7 +2676,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an API for model creation.</p>
+     * <p>Creates a model creation API.</p>
      * 
      * @param request CreateModelApiRequest
      * @param headers map
@@ -2691,7 +2760,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates an API for model creation.</p>
+     * <p>Creates a model creation API.</p>
      * 
      * @param request CreateModelApiRequest
      * @return CreateModelApiResponse
@@ -2704,7 +2773,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a model group.</p>
+     * <p>Creates a model group for model creation.</p>
      * 
      * @param request CreateModelGroupRequest
      * @param headers map
@@ -2750,7 +2819,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a model group.</p>
+     * <p>Creates a model group for model creation.</p>
      * 
      * @param request CreateModelGroupRequest
      * @return CreateModelGroupResponse
@@ -3477,7 +3546,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>This operation supports creating multiple services.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a service.</p>
+     * <p>Creates one or more services.</p>
      * 
      * @param request CreateServiceRequest
      * @param headers map
@@ -3532,7 +3601,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <p>This operation supports creating multiple services.</p>
      * 
      * <b>summary</b> : 
-     * <p>Creates a service.</p>
+     * <p>Creates one or more services.</p>
      * 
      * @param request CreateServiceRequest
      * @return CreateServiceResponse
@@ -3877,6 +3946,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p><em>[Deprecated]</em>* This operation is deprecated. The route for this operation is not deployed at the APIG gateway layer. Calls to this operation return a gateway-level 404 error with an empty response body. To delete a consumer authorization rule, use RemoveConsumerAuthorizationRule instead. This alternative operation is reachable and returns a structured JSON response.</p>
+     * 
      * <b>summary</b> : 
      * <p>Deletes a consumer authorization rule.</p>
      * 
@@ -3907,6 +3979,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p><em>[Deprecated]</em>* This operation is deprecated. The route for this operation is not deployed at the APIG gateway layer. Calls to this operation return a gateway-level 404 error with an empty response body. To delete a consumer authorization rule, use RemoveConsumerAuthorizationRule instead. This alternative operation is reachable and returns a structured JSON response.</p>
+     * 
      * <b>summary</b> : 
      * <p>Deletes a consumer authorization rule.</p>
      * 
@@ -4302,7 +4377,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes the specified logical model.</p>
+     * <p>Deletes a specified logical model.</p>
      * 
      * @param request DeleteLogicalModelRequest
      * @param headers map
@@ -4336,7 +4411,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Deletes the specified logical model.</p>
+     * <p>Deletes a specified logical model.</p>
      * 
      * @param request DeleteLogicalModelRequest
      * @return DeleteLogicalModelResponse
@@ -5007,10 +5082,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before deployment, the following prerequisites must be met in order: (1) A gateway is created. (2) An HTTP API is created and associated with the gateway by using belongGatewayId. (3) A route is created and associated with an environment by using environmentId. (4) The route is associated with the default subdomain of the environment. Associating only a custom dedicated domain name is insufficient to trigger deployment. You must first call UpdateHttpApiRoute to add the default subdomain of the environment to the route.</p>
+     * <p>Before deployment, the following prerequisites must be met in order: (1) A gateway is created. (2) An HTTP API is created and associated with the gateway (belongGatewayId). (3) A route is created and associated with an environment (environmentId). (4) The route is associated with the default subdomain of the environment. Associating only a custom dedicated domain name is not sufficient to trigger deployment. You must first call UpdateHttpApiRoute to add the default subdomain of the environment to the route.</p>
      * 
      * <b>summary</b> : 
-     * <p>Publishes an HTTP API, including routes in REST APIs and HTTP APIs.</p>
+     * <p>Publishes an HTTP API, including routes for REST APIs and HTTP APIs.</p>
      * 
      * @param request DeployHttpApiRequest
      * @param headers map
@@ -5052,10 +5127,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before deployment, the following prerequisites must be met in order: (1) A gateway is created. (2) An HTTP API is created and associated with the gateway by using belongGatewayId. (3) A route is created and associated with an environment by using environmentId. (4) The route is associated with the default subdomain of the environment. Associating only a custom dedicated domain name is insufficient to trigger deployment. You must first call UpdateHttpApiRoute to add the default subdomain of the environment to the route.</p>
+     * <p>Before deployment, the following prerequisites must be met in order: (1) A gateway is created. (2) An HTTP API is created and associated with the gateway (belongGatewayId). (3) A route is created and associated with an environment (environmentId). (4) The route is associated with the default subdomain of the environment. Associating only a custom dedicated domain name is not sufficient to trigger deployment. You must first call UpdateHttpApiRoute to add the default subdomain of the environment to the route.</p>
      * 
      * <b>summary</b> : 
-     * <p>Publishes an HTTP API, including routes in REST APIs and HTTP APIs.</p>
+     * <p>Publishes an HTTP API, including routes for REST APIs and HTTP APIs.</p>
      * 
      * @param request DeployHttpApiRequest
      * @return DeployHttpApiResponse
@@ -5204,8 +5279,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The detection is performed by domain name. If a conflict occurs, you can identify the conflicting parties by using the resource IDs, route information, and matching rules in the result. This call only performs a dry run. During actual publishing, the system performs another check based on the gateway configuration at that time.</p>
+     * 
      * <b>summary</b> : 
-     * <p>检测HttpApi间的路由冲突</p>
+     * <p>Checks whether existing routes on the target gateway conflict with the matching rules before you publish a route entry. You can check an HTTP or WebSocket route, or a REST API.</p>
      * 
      * @param request DetectHttpApiConflictsRequest
      * @param headers map
@@ -5242,8 +5320,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>description</b> :
+     * <p>The detection is performed by domain name. If a conflict occurs, you can identify the conflicting parties by using the resource IDs, route information, and matching rules in the result. This call only performs a dry run. During actual publishing, the system performs another check based on the gateway configuration at that time.</p>
+     * 
      * <b>summary</b> : 
-     * <p>检测HttpApi间的路由冲突</p>
+     * <p>Checks whether existing routes on the target gateway conflict with the matching rules before you publish a route entry. You can check an HTTP or WebSocket route, or a REST API.</p>
      * 
      * @param request DetectHttpApiConflictsRequest
      * @return DetectHttpApiConflictsResponse
@@ -5307,6 +5388,63 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.exportHttpApiWithOptions(httpApiId, request, headers, runtime);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>First, set dryRun to true to view the affected services, routes, and traffic interruption risks, and then submit the request with the confirmation token. A force delete retains the original gateway services and routes. Calling this operation requires the apig:ForceDeleteSource and apig:DeleteSource permissions on the target source. The preview also verifies the query permissions on the related sources, services, and routes.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Previews the impact of removing a mounted ACK source on gateway services and routes, and removes the source upon user confirmation.</p>
+     * 
+     * @param request ForceDeleteSourceRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ForceDeleteSourceResponse
+     */
+    public ForceDeleteSourceResponse forceDeleteSourceWithOptions(String sourceId, ForceDeleteSourceRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.confirmationToken)) {
+            body.put("confirmationToken", request.confirmationToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.dryRun)) {
+            body.put("dryRun", request.dryRun);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ForceDeleteSource"),
+            new TeaPair("version", "2024-03-27"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/v1/sources/" + com.aliyun.openapiutil.Client.getEncodeParam(sourceId) + "/force-delete"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ForceDeleteSourceResponse());
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>First, set dryRun to true to view the affected services, routes, and traffic interruption risks, and then submit the request with the confirmation token. A force delete retains the original gateway services and routes. Calling this operation requires the apig:ForceDeleteSource and apig:DeleteSource permissions on the target source. The preview also verifies the query permissions on the related sources, services, and routes.</p>
+     * 
+     * <b>summary</b> : 
+     * <p>Previews the impact of removing a mounted ACK source on gateway services and routes, and removes the source upon user confirmation.</p>
+     * 
+     * @param request ForceDeleteSourceRequest
+     * @return ForceDeleteSourceResponse
+     */
+    public ForceDeleteSourceResponse forceDeleteSource(String sourceId, ForceDeleteSourceRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.forceDeleteSourceWithOptions(sourceId, request, headers, runtime);
     }
 
     /**
@@ -5475,7 +5613,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries AI models in a source.</p>
+     * <p>Queries an AI model in a model source.</p>
      * 
      * @param request GetAiModelSourceModelRequest
      * @param headers map
@@ -5503,7 +5641,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries AI models in a source.</p>
+     * <p>Queries an AI model in a model source.</p>
      * 
      * @param request GetAiModelSourceModelRequest
      * @return GetAiModelSourceModelResponse
@@ -5747,6 +5885,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
             query.put("gatewayId", request.gatewayId);
         }
 
+        if (!com.aliyun.teautil.Common.isUnset(request.includeModelRpm)) {
+            query.put("includeModelRpm", request.includeModelRpm);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.includeModelTpm)) {
             query.put("includeModelTpm", request.includeModelTpm);
         }
@@ -5784,7 +5926,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves consumer authorization rules.</p>
+     * <p>Retrieves a consumer authorization rule.</p>
      * 
      * @deprecated OpenAPI GetConsumerAuthorizationRule is deprecated
      * 
@@ -5814,7 +5956,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves consumer authorization rules.</p>
+     * <p>Retrieves a consumer authorization rule.</p>
      * 
      * @deprecated OpenAPI GetConsumerAuthorizationRule is deprecated
      * @return GetConsumerAuthorizationRuleResponse
@@ -6208,10 +6350,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the dynamic forwarding ExtProc gRPC service and port currently bound to a specified gateway. If no service is bound, bound=false is returned.</p>
+     * <p>Queries the dynamic forwarding ExtProc gRPC service and port currently bound to the specified gateway. Returns bound=false if no service is bound.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the dynamic forwarding ExtProc service bound to a gateway.</p>
+     * <p>Retrieves the dynamic forwarding ExtProc service bound to the gateway.</p>
      * 
      * @param request GetGatewayDfpExtProcServiceRequest
      * @param headers map
@@ -6239,10 +6381,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Queries the dynamic forwarding ExtProc gRPC service and port currently bound to a specified gateway. If no service is bound, bound=false is returned.</p>
+     * <p>Queries the dynamic forwarding ExtProc gRPC service and port currently bound to the specified gateway. Returns bound=false if no service is bound.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the dynamic forwarding ExtProc service bound to a gateway.</p>
+     * <p>Retrieves the dynamic forwarding ExtProc service bound to the gateway.</p>
      * 
      * @param request GetGatewayDfpExtProcServiceRequest
      * @return GetGatewayDfpExtProcServiceResponse
@@ -6550,10 +6692,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the current half-open cycle Redis summary of the configured metering policy for the dedicated Professional AI gateway of the current user. It only supports the total number of instances and does not accept filtering by time range, model, connection, or SLS destination. A value of false for data_present indicates that no cycle data is available, and it is not padded with zero values.</p>
+     * <p>Reads the current half-open cycle Redis summary of the configured metering policy for the dedicated Professional AI gateway of the current user. Supports only the total instance count and does not accept filtering by time range, model, connection, or SLS destination. A value of false for data_present indicates that no cycle data is available, and it is not padded with zero values.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the current cycle usage of the configured metering policy for a dedicated Professional AI gateway. Returns a specific error if cycle metering is not configured, and does not pad with zeros when no cycle data is available.</p>
+     * <p>Reads the current cycle usage of the configured metering policy for a dedicated Professional AI gateway. Returns a specific error if cycle metering is not configured, and does not pad with zeros when no cycle data is available.</p>
      * 
      * @param request GetGatewayWebsocketUsageRequest
      * @param headers map
@@ -6581,10 +6723,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the current half-open cycle Redis summary of the configured metering policy for the dedicated Professional AI gateway of the current user. It only supports the total number of instances and does not accept filtering by time range, model, connection, or SLS destination. A value of false for data_present indicates that no cycle data is available, and it is not padded with zero values.</p>
+     * <p>Reads the current half-open cycle Redis summary of the configured metering policy for the dedicated Professional AI gateway of the current user. Supports only the total instance count and does not accept filtering by time range, model, connection, or SLS destination. A value of false for data_present indicates that no cycle data is available, and it is not padded with zero values.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the current cycle usage of the configured metering policy for a dedicated Professional AI gateway. Returns a specific error if cycle metering is not configured, and does not pad with zeros when no cycle data is available.</p>
+     * <p>Reads the current cycle usage of the configured metering policy for a dedicated Professional AI gateway. Returns a specific error if cycle metering is not configured, and does not pad with zeros when no cycle data is available.</p>
      * 
      * @param request GetGatewayWebsocketUsageRequest
      * @return GetGatewayWebsocketUsageResponse
@@ -6638,7 +6780,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the credential information of a HiMarket consumer by consumer ID. The response returns two types of containers: API key credential configuration and HMAC credential configuration. The credential members are defined by the common data structures HiMarketApiKeyConfig and HiMarketHmacConfig.</p>
+     * <p>Queries the credential information of a HiMarket consumer by consumer ID. The response includes API key and HMAC credential configurations. The credential members are defined by the common data structures HiMarketApiKeyConfig and HiMarketHmacConfig.</p>
      * 
      * @param request GetHiMarketConsumerCredentialRequest
      * @param headers map
@@ -6666,7 +6808,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the credential information of a HiMarket consumer by consumer ID. The response returns two types of containers: API key credential configuration and HMAC credential configuration. The credential members are defined by the common data structures HiMarketApiKeyConfig and HiMarketHmacConfig.</p>
+     * <p>Queries the credential information of a HiMarket consumer by consumer ID. The response includes API key and HMAC credential configurations. The credential members are defined by the common data structures HiMarketApiKeyConfig and HiMarketHmacConfig.</p>
      * 
      * @param request GetHiMarketConsumerCredentialRequest
      * @return GetHiMarketConsumerCredentialResponse
@@ -6679,7 +6821,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the HTTP API information.</p>
+     * <p>Retrieves HTTP API information.</p>
      * 
      * @param request GetHttpApiRequest
      * @param headers map
@@ -6713,7 +6855,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the HTTP API information.</p>
+     * <p>Retrieves HTTP API information.</p>
      * 
      * @param request GetHttpApiRequest
      * @return GetHttpApiResponse
@@ -6726,7 +6868,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the API operation information.</p>
+     * <p>Retrieves API operation information.</p>
      * 
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
@@ -6752,7 +6894,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the API operation information.</p>
+     * <p>Retrieves API operation information.</p>
      * @return GetHttpApiOperationResponse
      */
     public GetHttpApiOperationResponse getHttpApiOperation(String httpApiId, String operationId) throws Exception {
@@ -7007,10 +7149,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>During deletion, check deleteStatus for Deleting or DeleteFailed, and review deployErrorMessage. The NotFound.ModelApi error is returned only after the target model API is completely deleted. Missing dependencies, permission issues, or storage errors do not indicate that the deletion is complete.</p>
+     * <p>During deletion, use deleteStatus to read the Deleting or DeleteFailed status and deployErrorMessage. Only the complete deletion of the target model API returns NotFound.ModelApi; missing dependencies, permission issues, or storage errors do not indicate deletion completion.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of a model API.</p>
+     * <p>Query Model API Details</p>
      * 
      * @param request GetModelApiRequest
      * @param headers map
@@ -7038,10 +7180,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>During deletion, check deleteStatus for Deleting or DeleteFailed, and review deployErrorMessage. The NotFound.ModelApi error is returned only after the target model API is completely deleted. Missing dependencies, permission issues, or storage errors do not indicate that the deletion is complete.</p>
+     * <p>During deletion, use deleteStatus to read the Deleting or DeleteFailed status and deployErrorMessage. Only the complete deletion of the target model API returns NotFound.ModelApi; missing dependencies, permission issues, or storage errors do not indicate deletion completion.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the details of a model API.</p>
+     * <p>Query Model API Details</p>
      * 
      * @param request GetModelApiRequest
      * @return GetModelApiResponse
@@ -7091,6 +7233,47 @@ public class Client extends com.aliyun.teaopenapi.Client {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
         return this.getModelGroupWithOptions(modelGroupId, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the request rate limiting rules for a specified model in a dedicated AI gateway, and returns the global limit, the requests per minute (RPM) limits for each consumer and consumer group, and the current revision.</p>
+     * 
+     * @param request GetModelRequestRateLimitRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetModelRequestRateLimitResponse
+     */
+    public GetModelRequestRateLimitResponse getModelRequestRateLimitWithOptions(String gatewayId, String modelId, GetModelRequestRateLimitRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers)
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetModelRequestRateLimit"),
+            new TeaPair("version", "2024-03-27"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/v1/gateways/" + com.aliyun.openapiutil.Client.getEncodeParam(gatewayId) + "/model-rpm/" + com.aliyun.openapiutil.Client.getEncodeParam(modelId) + ""),
+            new TeaPair("method", "GET"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetModelRequestRateLimitResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the request rate limiting rules for a specified model in a dedicated AI gateway, and returns the global limit, the requests per minute (RPM) limits for each consumer and consumer group, and the current revision.</p>
+     * 
+     * @param request GetModelRequestRateLimitRequest
+     * @return GetModelRequestRateLimitResponse
+     */
+    public GetModelRequestRateLimitResponse getModelRequestRateLimit(String gatewayId, String modelId, GetModelRequestRateLimitRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.getModelRequestRateLimitWithOptions(gatewayId, modelId, request, headers, runtime);
     }
 
     /**
@@ -7329,7 +7512,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of a single HiMarket developer portal by portal ID and returns the portal name, description, region ID, portal configurations, and portal domain name configurations.</p>
+     * <p>Queries the details of a single HiMarket developer portal by portal ID, and returns the portal name, description, region ID, portal configuration, and portal domain name configuration.</p>
      * 
      * @param request GetPortalRequest
      * @param headers map
@@ -7357,7 +7540,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the details of a single HiMarket developer portal by portal ID and returns the portal name, description, region ID, portal configurations, and portal domain name configurations.</p>
+     * <p>Queries the details of a single HiMarket developer portal by portal ID, and returns the portal name, description, region ID, portal configuration, and portal domain name configuration.</p>
      * 
      * @param request GetPortalRequest
      * @return GetPortalResponse
@@ -7493,7 +7676,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the resource overview information.</p>
+     * <p>Retrieves resource overview information.</p>
      * 
      * @param request GetResourceOverviewRequest
      * @param headers map
@@ -7527,7 +7710,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the resource overview information.</p>
+     * <p>Retrieves resource overview information.</p>
      * 
      * @param request GetResourceOverviewRequest
      * @return GetResourceOverviewResponse
@@ -8164,7 +8347,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of AI model providers.</p>
+     * <p>Queries AI model providers.</p>
      * 
      * @param request ListAiModelProvidersRequest
      * @param headers map
@@ -8176,6 +8359,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
         java.util.Map<String, Object> query = new java.util.HashMap<>();
         if (!com.aliyun.teautil.Common.isUnset(request.gatewayId)) {
             query.put("gatewayId", request.gatewayId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.includeTaskScenarioModels)) {
+            query.put("includeTaskScenarioModels", request.includeTaskScenarioModels);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.pageNumber)) {
@@ -8210,7 +8397,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of AI model providers.</p>
+     * <p>Queries AI model providers.</p>
      * 
      * @param request ListAiModelProvidersRequest
      * @return ListAiModelProvidersResponse
@@ -8286,7 +8473,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of standalone AI model sources.</p>
+     * <p>Queries a list of independent AI model sources.</p>
      * 
      * @param request ListAiModelSourcesRequest
      * @param headers map
@@ -8336,7 +8523,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of standalone AI model sources.</p>
+     * <p>Queries a list of independent AI model sources.</p>
      * 
      * @param request ListAiModelSourcesRequest
      * @return ListAiModelSourcesResponse
@@ -8475,7 +8662,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of batch import tasks.</p>
+     * <p>Queries a list of batch import tasks.</p>
      * 
      * @param request ListBatchImportTasksRequest
      * @param headers map
@@ -8537,7 +8724,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of batch import tasks.</p>
+     * <p>Queries a list of batch import tasks.</p>
      * 
      * @param request ListBatchImportTasksRequest
      * @return ListBatchImportTasksResponse
@@ -9605,7 +9792,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of gateway load balancers.</p>
+     * <p>Retrieves the list of gateway load balancers.</p>
      * 
      * @param request ListGatewayLoadBalancersRequest
      * @param headers map
@@ -9659,7 +9846,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the list of gateway load balancers.</p>
+     * <p>Retrieves the list of gateway load balancers.</p>
      * 
      * @param request ListGatewayLoadBalancersRequest
      * @return ListGatewayLoadBalancersResponse
@@ -9749,10 +9936,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the historical events delivered by the dedicated Professional AI gateway of the current user to Simple Log Service (SLS). Standard user log delivery and the corresponding indexes must be enabled. The query time range is a left-closed and right-open interval. The time span cannot exceed 31 days and cannot include future time. Uses maxResults and nextToken for cursor-based pagination. The results do not represent an online connection directory, and missing logs do not indicate that no calls occurred.</p>
+     * <p>Retrieves historical events delivered by the current user\&quot;s dedicated Professional AI gateway to the user\&quot;s Simple Log Service (SLS). Standard user log delivery and corresponding indexes must be enabled. The query time range is a left-closed and right-open interval that spans no more than 31 days and cannot include future time. Uses maxResults and nextToken for cursor-based pagination. The results do not represent an online connection directory, and missing logs do not indicate that no calls occurred.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the historical WebSocket events delivered by a dedicated Professional AI gateway to the Simple Log Service (SLS) of the current user. This operation supports a time range of up to 31 days, conditional filtering, and cursor-based pagination. The results do not represent the online connection status.</p>
+     * <p>Queries historical WebSocket events delivered by a dedicated Professional AI gateway to the current user\&quot;s Simple Log Service (SLS). Supports a time range of up to 31 days, conditional filtering, and cursor-based pagination. The results do not represent the online connection status.</p>
      * 
      * @param request ListGatewayWebsocketEventsRequest
      * @param headers map
@@ -9818,10 +10005,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the historical events delivered by the dedicated Professional AI gateway of the current user to Simple Log Service (SLS). Standard user log delivery and the corresponding indexes must be enabled. The query time range is a left-closed and right-open interval. The time span cannot exceed 31 days and cannot include future time. Uses maxResults and nextToken for cursor-based pagination. The results do not represent an online connection directory, and missing logs do not indicate that no calls occurred.</p>
+     * <p>Retrieves historical events delivered by the current user\&quot;s dedicated Professional AI gateway to the user\&quot;s Simple Log Service (SLS). Standard user log delivery and corresponding indexes must be enabled. The query time range is a left-closed and right-open interval that spans no more than 31 days and cannot include future time. Uses maxResults and nextToken for cursor-based pagination. The results do not represent an online connection directory, and missing logs do not indicate that no calls occurred.</p>
      * 
      * <b>summary</b> : 
-     * <p>Queries the historical WebSocket events delivered by a dedicated Professional AI gateway to the Simple Log Service (SLS) of the current user. This operation supports a time range of up to 31 days, conditional filtering, and cursor-based pagination. The results do not represent the online connection status.</p>
+     * <p>Queries historical WebSocket events delivered by a dedicated Professional AI gateway to the current user\&quot;s Simple Log Service (SLS). Supports a time range of up to 31 days, conditional filtering, and cursor-based pagination. The results do not represent the online connection status.</p>
      * 
      * @param request ListGatewayWebsocketEventsRequest
      * @return ListGatewayWebsocketEventsResponse
@@ -10148,7 +10335,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the list of API operations.</p>
+     * <p>Retrieves a list of APIs.</p>
      * 
      * @param request ListHttpApiOperationsRequest
      * @param headers map
@@ -10230,7 +10417,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves the list of API operations.</p>
+     * <p>Retrieves a list of APIs.</p>
      * 
      * @param request ListHttpApiOperationsRequest
      * @return ListHttpApiOperationsResponse
@@ -11265,7 +11452,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of plug-ins.</p>
+     * <p>Retrieves a list of plugins.</p>
      * 
      * @param request ListPluginsRequest
      * @param headers map
@@ -11335,7 +11522,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of plug-ins.</p>
+     * <p>Retrieves a list of plugins.</p>
      * 
      * @param request ListPluginsRequest
      * @return ListPluginsResponse
@@ -11549,7 +11736,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paging query on the list of HiMarket developer portals under the current tenant. Each list item returns the portal ID, portal name, portal description, region ID, portal settings, and portal domain name configurations.</p>
+     * <p>Performs a paging query to retrieve the list of HiMarket developer portals under the current tenant. Each list item returns the portal ID, portal name, portal description, region ID, portal configuration, and portal domain name configuration.</p>
      * 
      * @param request ListPortalsRequest
      * @param headers map
@@ -11599,7 +11786,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Performs a paging query on the list of HiMarket developer portals under the current tenant. Each list item returns the portal ID, portal name, portal description, region ID, portal settings, and portal domain name configurations.</p>
+     * <p>Performs a paging query to retrieve the list of HiMarket developer portals under the current tenant. Each list item returns the portal ID, portal name, portal description, region ID, portal configuration, and portal domain name configuration.</p>
      * 
      * @param request ListPortalsRequest
      * @return ListPortalsResponse
@@ -11842,7 +12029,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the API products under the current tenant by using paging. You can specify the product name, type, status, category, and the portal where the product is published. The response includes the product ID, name, description, status, type, documentation, icon, product category, whether automatic approval of subscriptions is enabled, and the MCP, agent, model, and product capability configurations.</p>
+     * <p>Performs a paging query for the list of API products under the current tenant. Request parameters can specify the product name, product type, product status, product categories, and the portal where the product is published. Each list item returns the product ID, name, description, status, type, documentation, icon, product category, automatic subscription approval status, and MCP, agent, model, and capability configurations.</p>
      * 
      * @param request ListProductsRequest
      * @param headers map
@@ -11908,7 +12095,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries the API products under the current tenant by using paging. You can specify the product name, type, status, category, and the portal where the product is published. The response includes the product ID, name, description, status, type, documentation, icon, product category, whether automatic approval of subscriptions is enabled, and the MCP, agent, model, and product capability configurations.</p>
+     * <p>Performs a paging query for the list of API products under the current tenant. Request parameters can specify the product name, product type, product status, product categories, and the portal where the product is published. Each list item returns the product ID, name, description, status, type, documentation, icon, product category, automatic subscription approval status, and MCP, agent, model, and capability configurations.</p>
      * 
      * @param request ListProductsRequest
      * @return ListProductsResponse
@@ -12613,7 +12800,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Simulates the impact of logical model modifications.</p>
+     * <p>Previews the impact of modifying a logical model.</p>
      * 
      * @param request PreviewLogicalModelUpdateRequest
      * @param headers map
@@ -12671,7 +12858,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Simulates the impact of logical model modifications.</p>
+     * <p>Previews the impact of modifying a logical model.</p>
      * 
      * @param request PreviewLogicalModelUpdateRequest
      * @return PreviewLogicalModelUpdateResponse
@@ -12731,7 +12918,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries consumer authorization rules.</p>
+     * <p>Queries the list of consumer authorization rules.</p>
      * 
      * @param request QueryConsumerAuthorizationRulesRequest
      * @param headers map
@@ -12763,6 +12950,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.environmentId)) {
             query.put("environmentId", request.environmentId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.gatewayId)) {
+            query.put("gatewayId", request.gatewayId);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.groupByApi)) {
@@ -12817,7 +13008,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries consumer authorization rules.</p>
+     * <p>Queries the list of consumer authorization rules.</p>
      * 
      * @param request QueryConsumerAuthorizationRulesRequest
      * @return QueryConsumerAuthorizationRulesResponse
@@ -13188,7 +13379,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Revokes the model card entitlements for a consumer.</p>
+     * <p>Revokes model card permissions for a consumer.</p>
      * 
      * @param request RevokeConsumerModelCardGrantsRequest
      * @param headers map
@@ -13234,7 +13425,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Revokes the model card entitlements for a consumer.</p>
+     * <p>Revokes model card permissions for a consumer.</p>
      * 
      * @param request RevokeConsumerModelCardGrantsRequest
      * @return RevokeConsumerModelCardGrantsResponse
@@ -13893,7 +14084,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates an AI model in a source.</p>
+     * <p>Updates an AI model in a model source.</p>
      * 
      * @param request UpdateAiModelSourceModelRequest
      * @param headers map
@@ -13947,7 +14138,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Updates an AI model in a source.</p>
+     * <p>Updates an AI model in a model source.</p>
      * 
      * @param request UpdateAiModelSourceModelRequest
      * @return UpdateAiModelSourceModelResponse
@@ -14165,6 +14356,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.expireAt)) {
             body.put("expireAt", request.expireAt);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.extInfo)) {
+            body.put("extInfo", request.extInfo);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.jwtIdentityConfig)) {
@@ -15614,6 +15809,65 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Saves the request rate limiting rules for a specified model in a dedicated AI gateway. Performs optimistic concurrency control based on the provided revision. Set the revision to 0 for the initial configuration. Omitting the global model limit disables the global quota.</p>
+     * 
+     * @param request UpdateModelRequestRateLimitRequest
+     * @param headers map
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateModelRequestRateLimitResponse
+     */
+    public UpdateModelRequestRateLimitResponse updateModelRequestRateLimitWithOptions(String gatewayId, String modelId, UpdateModelRequestRateLimitRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.consumerGroups)) {
+            body.put("consumerGroups", request.consumerGroups);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.consumers)) {
+            body.put("consumers", request.consumers);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.expectedRevision)) {
+            body.put("expectedRevision", request.expectedRevision);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.globalRpm)) {
+            body.put("globalRpm", request.globalRpm);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("headers", headers),
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateModelRequestRateLimit"),
+            new TeaPair("version", "2024-03-27"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/v1/gateways/" + com.aliyun.openapiutil.Client.getEncodeParam(gatewayId) + "/model-rpm/" + com.aliyun.openapiutil.Client.getEncodeParam(modelId) + ""),
+            new TeaPair("method", "PUT"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "ROA"),
+            new TeaPair("reqBodyType", "json"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateModelRequestRateLimitResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Saves the request rate limiting rules for a specified model in a dedicated AI gateway. Performs optimistic concurrency control based on the provided revision. Set the revision to 0 for the initial configuration. Omitting the global model limit disables the global quota.</p>
+     * 
+     * @param request UpdateModelRequestRateLimitRequest
+     * @return UpdateModelRequestRateLimitResponse
+     */
+    public UpdateModelRequestRateLimitResponse updateModelRequestRateLimit(String gatewayId, String modelId, UpdateModelRequestRateLimitRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        return this.updateModelRequestRateLimitWithOptions(gatewayId, modelId, request, headers, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Modifies the token throttling rules for a model.</p>
      * 
      * @param request UpdateModelTokenRateLimitRequest
@@ -15624,6 +15878,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public UpdateModelTokenRateLimitResponse updateModelTokenRateLimitWithOptions(String gatewayId, String modelId, UpdateModelTokenRateLimitRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
         com.aliyun.teautil.Common.validateModel(request);
         java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.consumerGroups)) {
+            body.put("consumerGroups", request.consumerGroups);
+        }
+
         if (!com.aliyun.teautil.Common.isUnset(request.consumers)) {
             body.put("consumers", request.consumers);
         }
@@ -16191,6 +16449,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.protocol)) {
             body.put("protocol", request.protocol);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.useSocks5Proxy)) {
+            body.put("useSocks5Proxy", request.useSocks5Proxy);
         }
 
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(

@@ -11,13 +11,13 @@ public class HttpApiOperation extends TeaModel {
     public AuthConfig authConfig;
 
     /**
-     * <p>The deployment configuration.</p>
+     * <p>The deployment configurations.</p>
      */
     @NameInMap("deployConfigs")
     public java.util.List<HttpApiDeployConfig> deployConfigs;
 
     /**
-     * <p>The operation description.</p>
+     * <p>The API description.</p>
      * 
      * <strong>example:</strong>
      * <p>Retrieve user information</p>
@@ -26,7 +26,7 @@ public class HttpApiOperation extends TeaModel {
     public String description;
 
     /**
-     * <p>Indicates whether authentication is enabled.</p>
+     * <p>Specifies whether authentication is enabled.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -45,13 +45,13 @@ public class HttpApiOperation extends TeaModel {
     public String method;
 
     /**
-     * <p>The mock configuration of the operation. This configuration takes effect only when the API is published in Mock mode.</p>
+     * <p>The API mock configuration. This configuration takes effect only when the API publishing scenario is Mock.</p>
      */
     @NameInMap("mock")
     public HttpApiMockContract mock;
 
     /**
-     * <p>The operation name.</p>
+     * <p>The API name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -61,7 +61,7 @@ public class HttpApiOperation extends TeaModel {
     public String name;
 
     /**
-     * <p>The operation path.</p>
+     * <p>The API path.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -71,16 +71,22 @@ public class HttpApiOperation extends TeaModel {
     public String path;
 
     /**
-     * <p>The request parameter definition of the operation.</p>
+     * <p>The request parameter definition.</p>
      */
     @NameInMap("request")
     public HttpApiRequestContract request;
 
     /**
-     * <p>The response parameter definition of the operation.</p>
+     * <p>The response parameter definition.</p>
      */
     @NameInMap("response")
     public HttpApiResponseContract response;
+
+    /**
+     * <p>The system parameter configuration. This is supported only for operations of standard REST APIs. If you omit this parameter or set it to null during creation, no configuration is applied. If you omit this parameter or set it to null during an update, the original configuration is retained. To clear the configuration, explicitly pass an object without mappings, such as {}. Saving only modifies the draft, and the changes take effect after publishing.</p>
+     */
+    @NameInMap("systemParameters")
+    public HttpApiSystemParameters systemParameters;
 
     public static HttpApiOperation build(java.util.Map<String, ?> map) throws Exception {
         HttpApiOperation self = new HttpApiOperation();
@@ -165,6 +171,14 @@ public class HttpApiOperation extends TeaModel {
     }
     public HttpApiResponseContract getResponse() {
         return this.response;
+    }
+
+    public HttpApiOperation setSystemParameters(HttpApiSystemParameters systemParameters) {
+        this.systemParameters = systemParameters;
+        return this;
+    }
+    public HttpApiSystemParameters getSystemParameters() {
+        return this.systemParameters;
     }
 
 }

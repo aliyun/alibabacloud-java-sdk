@@ -32,7 +32,7 @@ public class ListSourcesRequest extends TeaModel {
     public Integer pageSize;
 
     /**
-     * <p>The ID of the resource group used to filter resources. This parameter is also used for Resource Access Management (RAM) authentication.</p>
+     * <p>The ID of the resource group used for filtering and RAM authentication.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-xxxx</p>

@@ -76,7 +76,7 @@ public class ListSourcesResponseBody extends TeaModel {
 
     public static class ListSourcesResponseBodyDataItemsK8sSourceInfo extends TeaModel {
         /**
-         * <p>The ID of the container service cluster.</p>
+         * <p>The ID of the Container Service cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>c09212180612a42adbed6a940d01d***</p>
@@ -187,7 +187,13 @@ public class ListSourcesResponseBody extends TeaModel {
         public Long createTimestamp;
 
         /**
-         * <p>The container service source information.</p>
+         * <p>Specifies whether a force delete preview is supported for the ACK source.</p>
+         */
+        @NameInMap("forceDeleteSupported")
+        public Boolean forceDeleteSupported;
+
+        /**
+         * <p>The Container Service source information.</p>
          */
         @NameInMap("k8sSourceInfo")
         public ListSourcesResponseBodyDataItemsK8sSourceInfo k8sSourceInfo;
@@ -199,7 +205,7 @@ public class ListSourcesResponseBody extends TeaModel {
         public ListSourcesResponseBodyDataItemsNacosSourceInfo nacosSourceInfo;
 
         /**
-         * <p>The source name. If the source type is container service, the name is the name of the container service cluster. If the source is MSE Nacos, the name is the name of the Nacos instance.</p>
+         * <p>The name of the source. If the source type is Container Service, the name is the name of the Container Service cluster. If the source is MSE Nacos, the name is the name of the Nacos instance.</p>
          * 
          * <strong>example:</strong>
          * <p>itemcenter-dev-cluster</p>
@@ -261,6 +267,14 @@ public class ListSourcesResponseBody extends TeaModel {
         }
         public Long getCreateTimestamp() {
             return this.createTimestamp;
+        }
+
+        public ListSourcesResponseBodyDataItems setForceDeleteSupported(Boolean forceDeleteSupported) {
+            this.forceDeleteSupported = forceDeleteSupported;
+            return this;
+        }
+        public Boolean getForceDeleteSupported() {
+            return this.forceDeleteSupported;
         }
 
         public ListSourcesResponseBodyDataItems setK8sSourceInfo(ListSourcesResponseBodyDataItemsK8sSourceInfo k8sSourceInfo) {

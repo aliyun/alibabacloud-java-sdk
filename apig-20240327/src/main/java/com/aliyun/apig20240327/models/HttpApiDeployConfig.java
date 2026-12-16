@@ -5,7 +5,16 @@ import com.aliyun.tea.*;
 
 public class HttpApiDeployConfig extends TeaModel {
     /**
-     * <p>Specifies whether to enable automatic deployment.</p>
+     * <p>The intelligent routing subtype. TaskDifficulty routes by task difficulty, and TaskScenario routes by task scenario. If this field is omitted during creation, task difficulty is used. If omitted during an update to an existing API, the saved value is retained.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>TaskScenario</p>
+     */
+    @NameInMap("aiAutoRouterSubtype")
+    public String aiAutoRouterSubtype;
+
+    /**
+     * <p>Specifies whether to automatically deploy.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -14,7 +23,7 @@ public class HttpApiDeployConfig extends TeaModel {
     public Boolean autoDeploy;
 
     /**
-     * <p>The publishing scenario.</p>
+     * <p>The publish scenario.</p>
      * 
      * <strong>example:</strong>
      * <p>SingleService</p>
@@ -29,13 +38,13 @@ public class HttpApiDeployConfig extends TeaModel {
     public java.util.List<String> builtinRouteNames;
 
     /**
-     * <p>The list of custom domain name IDs.</p>
+     * <p>The list of custom domain IDs.</p>
      */
     @NameInMap("customDomainIds")
     public java.util.List<String> customDomainIds;
 
     /**
-     * <p>The list of custom domain name details.</p>
+     * <p>The list of custom domain information.</p>
      */
     @NameInMap("customDomainInfos")
     public java.util.List<HttpApiDeployConfigCustomDomainInfos> customDomainInfos;
@@ -47,7 +56,7 @@ public class HttpApiDeployConfig extends TeaModel {
     public HttpApiDeployConfigDfpConfig dfpConfig;
 
     /**
-     * <p>Specifies whether to enable gateway system models. This takes effect only when the publishing scenario is AiAutoRouter. The default value is false. This field is used for compatibility with legacy clients. If systemModelTiers is not submitted, true indicates that all three tiers of system models are enabled, and false indicates that none are enabled.</p>
+     * <p>Specifies whether to enable gateway system models. This takes effect only when the publish scenario is AiAutoRouter. Default value: false. This field is used for backward compatibility with older clients. If systemModelTiers is not submitted, true indicates that all three tiers of system models are enabled, and false indicates that none are enabled.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -56,7 +65,7 @@ public class HttpApiDeployConfig extends TeaModel {
     public Boolean enableSystemModels;
 
     /**
-     * <p>The list of environment domain name IDs. If not specified, all environment domain names are bound. An empty array indicates that no environment domain names are bound.</p>
+     * <p>The list of environment domain IDs. If not provided, all environment domains are bound. An empty array indicates that no environment domains are bound.</p>
      */
     @NameInMap("envDomainIds")
     public java.util.List<String> envDomainIds;
@@ -74,6 +83,7 @@ public class HttpApiDeployConfig extends TeaModel {
      * <p>env-xxx</p>
      */
     @NameInMap("environmentId")
+    @Deprecated
     public String environmentId;
 
     /**
@@ -119,7 +129,7 @@ public class HttpApiDeployConfig extends TeaModel {
     public java.util.List<HttpApiPolicyConfigs> policyConfigs;
 
     /**
-     * <p>The current online routing mode for REST APIs. ordinary indicates per-operation routing, and compressed indicates single-prefix routing for the API. This field is not returned for non-REST APIs.</p>
+     * <p>The current online routing mode for REST APIs. ordinary indicates operation-by-operation routing, and compressed indicates a single prefix route for the API. This field is not returned for non-REST APIs.</p>
      * 
      * <strong>example:</strong>
      * <p>ordinary</p>
@@ -149,7 +159,7 @@ public class HttpApiDeployConfig extends TeaModel {
     public java.util.List<HttpApiDeployConfigSubDomains> subDomains;
 
     /**
-     * <p>The set of explicitly enabled gateway system model capability tiers. This takes effect only when the publishing scenario is AiAutoRouter. Valid values: economy, standard, and premium. An explicit empty array indicates that no system models are enabled.</p>
+     * <p>The explicitly enabled gateway system model capability tiers. This takes effect only when the publish scenario is AiAutoRouter. Valid values: economy, standard, and premium. An explicitly empty array indicates that no system models are enabled.</p>
      * 
      * <strong>example:</strong>
      * <p>[&quot;economy&quot;,&quot;standard&quot;,&quot;premium&quot;]</p>
@@ -157,9 +167,23 @@ public class HttpApiDeployConfig extends TeaModel {
     @NameInMap("systemModelTiers")
     public java.util.List<String> systemModelTiers;
 
+    /**
+     * <p>The task scenario routing configuration. Includes up to 10 customer categories and one required fallback model.</p>
+     */
+    @NameInMap("taskScenarioRouting")
+    public TaskScenarioRouting taskScenarioRouting;
+
     public static HttpApiDeployConfig build(java.util.Map<String, ?> map) throws Exception {
         HttpApiDeployConfig self = new HttpApiDeployConfig();
         return TeaModel.build(map, self);
+    }
+
+    public HttpApiDeployConfig setAiAutoRouterSubtype(String aiAutoRouterSubtype) {
+        this.aiAutoRouterSubtype = aiAutoRouterSubtype;
+        return this;
+    }
+    public String getAiAutoRouterSubtype() {
+        return this.aiAutoRouterSubtype;
     }
 
     public HttpApiDeployConfig setAutoDeploy(Boolean autoDeploy) {
@@ -234,6 +258,7 @@ public class HttpApiDeployConfig extends TeaModel {
         return this.envDomainInfos;
     }
 
+    @Deprecated
     public HttpApiDeployConfig setEnvironmentId(String environmentId) {
         this.environmentId = environmentId;
         return this;
@@ -322,9 +347,17 @@ public class HttpApiDeployConfig extends TeaModel {
         return this.systemModelTiers;
     }
 
+    public HttpApiDeployConfig setTaskScenarioRouting(TaskScenarioRouting taskScenarioRouting) {
+        this.taskScenarioRouting = taskScenarioRouting;
+        return this;
+    }
+    public TaskScenarioRouting getTaskScenarioRouting() {
+        return this.taskScenarioRouting;
+    }
+
     public static class HttpApiDeployConfigCustomDomainInfos extends TeaModel {
         /**
-         * <p>The domain name ID.</p>
+         * <p>The domain ID.</p>
          * 
          * <strong>example:</strong>
          * <p>d-cshee6dlhtgk******</p>
@@ -408,7 +441,7 @@ public class HttpApiDeployConfig extends TeaModel {
 
     public static class HttpApiDeployConfigEnvDomainInfos extends TeaModel {
         /**
-         * <p>The domain name ID.</p>
+         * <p>The domain ID.</p>
          * 
          * <strong>example:</strong>
          * <p>d-env-xxx</p>
@@ -526,7 +559,7 @@ public class HttpApiDeployConfig extends TeaModel {
 
     public static class HttpApiDeployConfigServiceConfigs extends TeaModel {
         /**
-         * <p>The capability tier for intelligent routing candidates. Fill in only when the publishing scenario is AiAutoRouter. Valid values: economy, standard, and premium.</p>
+         * <p>The capability tier for intelligent routing candidates. Specify only when the publish scenario is AiAutoRouter. Valid values: economy, standard, and premium.</p>
          * 
          * <strong>example:</strong>
          * <p>standard</p>
@@ -769,7 +802,7 @@ public class HttpApiDeployConfig extends TeaModel {
 
     public static class HttpApiDeployConfigSubDomains extends TeaModel {
         /**
-         * <p>The domain name ID.</p>
+         * <p>The domain ID.</p>
          * 
          * <strong>example:</strong>
          * <p>d-csmn42um******</p>

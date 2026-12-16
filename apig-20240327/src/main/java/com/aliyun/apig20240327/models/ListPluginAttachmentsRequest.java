@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListPluginAttachmentsRequest extends TeaModel {
     /**
-     * <p>The ID of the mounted resource.</p>
+     * <p>The ID of the mount resource.</p>
      * 
      * <strong>example:</strong>
      * <p>hr-cv2h58em1hkg7c6vt43g</p>
@@ -14,7 +14,7 @@ public class ListPluginAttachmentsRequest extends TeaModel {
     public String attachResourceId;
 
     /**
-     * <p>The type of the plugin mount point. This parameter is not yet enabled.</p>
+     * <p>The type of the plugin mount point. This parameter is not enabled.</p>
      * 
      * <strong>example:</strong>
      * <p>GatewayRoute</p>
@@ -23,7 +23,7 @@ public class ListPluginAttachmentsRequest extends TeaModel {
     public String attachResourceType;
 
     /**
-     * <p>The types of mount points. Separate multiple values with commas.</p>
+     * <p>The mount point types. Separate multiple values with commas.</p>
      * 
      * <strong>example:</strong>
      * <p>GatewayRoute</p>
@@ -77,7 +77,7 @@ public class ListPluginAttachmentsRequest extends TeaModel {
     public String pluginId;
 
     /**
-     * <p>Specifies whether to return the mounts of parent resources. <notice>If this parameter is set to true, it must be used together with a single value of attachResourceTypes. Valid values: GatewayRoute and Operation.</notice></p>
+     * <p>Specifies whether to return parent resource mounts. <notice>If this parameter is set to true, it must be used together with a single value for attachResourceTypes. Valid values: GatewayRoute and Operation.</notice></p>
      * 
      * <strong>example:</strong>
      * <p>false</p>

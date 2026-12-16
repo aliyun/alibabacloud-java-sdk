@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class UpdateGatewayLoadBalancerRequest extends TeaModel {
     /**
-     * <p>The load balancer operation DTO.</p>
+     * <p>The load balancer operation data transfer object (DTO).</p>
      */
     @NameInMap("loadBalancerDTO")
     public UpdateGatewayLoadBalancerRequestLoadBalancerDTO loadBalancerDTO;
 
     /**
-     * <p>The operation type. If this parameter is empty or not specified, only the ports are updated based on the ports parameter.</p>
+     * <p>The operation type. If this parameter is empty or not specified, only the ports are updated.</p>
      * 
      * <strong>example:</strong>
      * <p>Add</p>
@@ -65,7 +65,7 @@ public class UpdateGatewayLoadBalancerRequest extends TeaModel {
         public Long port;
 
         /**
-         * <p>The protocol. This parameter is required for CLB. If this parameter is missing for CLB, a &quot;protocol is missing for CLB&quot; error is reported. No backend enum validation is performed. Valid values: tcp, udp, http, https, and tls.</p>
+         * <p>The protocol. This parameter is required for CLB. If this parameter is missing for CLB, the &quot;protocol is missing for CLB&quot; error is reported. No backend enum validation is performed. Valid values: tcp, udp, http, https, and tls.</p>
          * 
          * <strong>example:</strong>
          * <p>http</p>
@@ -83,7 +83,7 @@ public class UpdateGatewayLoadBalancerRequest extends TeaModel {
         public String virtualServiceGroupId;
 
         /**
-         * <p>The group name. This parameter is required. If this parameter is missing, a &quot;virtual service parameter is missing&quot; error is reported.</p>
+         * <p>The name of the group. This parameter is required. If this parameter is missing, the &quot;virtual service parameter is missing&quot; error is reported.</p>
          * 
          * <strong>example:</strong>
          * <p>80-tcp</p>
@@ -132,7 +132,13 @@ public class UpdateGatewayLoadBalancerRequest extends TeaModel {
 
     public static class UpdateGatewayLoadBalancerRequestLoadBalancerDTO extends TeaModel {
         /**
-         * <p>The load balancer instance ID.</p>
+         * <p>Specifies whether to enable PVL connection information pass-through. This feature is disabled by default when you bind an idle custom NLB. For the Edit operation, you must explicitly specify this parameter.</p>
+         */
+        @NameInMap("enablePvlConnectionInfo")
+        public Boolean enablePvlConnectionInfo;
+
+        /**
+         * <p>The ID of the load balancer instance.</p>
          * 
          * <strong>example:</strong>
          * <p>lb-bp1xxxx</p>
@@ -141,7 +147,7 @@ public class UpdateGatewayLoadBalancerRequest extends TeaModel {
         public String loadBalancerId;
 
         /**
-         * <p>The load balancer type.</p>
+         * <p>The type of the load balancer.</p>
          * 
          * <strong>example:</strong>
          * <p>CLB</p>
@@ -176,6 +182,14 @@ public class UpdateGatewayLoadBalancerRequest extends TeaModel {
         public static UpdateGatewayLoadBalancerRequestLoadBalancerDTO build(java.util.Map<String, ?> map) throws Exception {
             UpdateGatewayLoadBalancerRequestLoadBalancerDTO self = new UpdateGatewayLoadBalancerRequestLoadBalancerDTO();
             return TeaModel.build(map, self);
+        }
+
+        public UpdateGatewayLoadBalancerRequestLoadBalancerDTO setEnablePvlConnectionInfo(Boolean enablePvlConnectionInfo) {
+            this.enablePvlConnectionInfo = enablePvlConnectionInfo;
+            return this;
+        }
+        public Boolean getEnablePvlConnectionInfo() {
+            return this.enablePvlConnectionInfo;
         }
 
         public UpdateGatewayLoadBalancerRequestLoadBalancerDTO setLoadBalancerId(String loadBalancerId) {
@@ -222,7 +236,7 @@ public class UpdateGatewayLoadBalancerRequest extends TeaModel {
 
     public static class UpdateGatewayLoadBalancerRequestPortsGatewayLoadBalancerPorts extends TeaModel {
         /**
-         * <p>The listener port. Valid values: 0 to 65535. A maximum of 50 custom ports can be configured on the frontend.</p>
+         * <p>The listener port. Valid values: 0 to 65535. You can configure up to 50 custom ports on the frontend.</p>
          * 
          * <strong>example:</strong>
          * <p>8080</p>
@@ -270,7 +284,7 @@ public class UpdateGatewayLoadBalancerRequest extends TeaModel {
         public java.util.List<UpdateGatewayLoadBalancerRequestPortsGatewayLoadBalancerPorts> gatewayLoadBalancerPorts;
 
         /**
-         * <p>The load balancer type.</p>
+         * <p>The type of the load balancer.</p>
          * 
          * <strong>example:</strong>
          * <p>NLB</p>

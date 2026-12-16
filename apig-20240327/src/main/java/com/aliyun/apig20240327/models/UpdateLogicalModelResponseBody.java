@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateLogicalModelResponseBody extends TeaModel {
     /**
-     * <p>The response status code. Returns Ok on success and a specific business error code on failure.</p>
+     * <p>The response status code. A value of Ok indicates success, and a specific business error code indicates failure.</p>
      * 
      * <strong>example:</strong>
      * <p>Ok</p>
@@ -20,7 +20,7 @@ public class UpdateLogicalModelResponseBody extends TeaModel {
     public UpdateLogicalModelResponseBodyData data;
 
     /**
-     * <p>The response message that describes the request processing result.</p>
+     * <p>The response message that describes the result of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -118,7 +118,7 @@ public class UpdateLogicalModelResponseBody extends TeaModel {
 
     public static class UpdateLogicalModelResponseBodyDataDeployment extends TeaModel {
         /**
-         * <p>The operation ID for the current shared configuration deployment.</p>
+         * <p>The shared configuration delivery ID for this operation.</p>
          * 
          * <strong>example:</strong>
          * <p>op-d00000000000000000000</p>
@@ -127,7 +127,7 @@ public class UpdateLogicalModelResponseBody extends TeaModel {
         public String operationId;
 
         /**
-         * <p>The revision of the object configuration.</p>
+         * <p>The object configuration version.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -136,7 +136,7 @@ public class UpdateLogicalModelResponseBody extends TeaModel {
         public Long revision;
 
         /**
-         * <p>The deployment status. Valid values: Pending, Running, Succeeded, PartiallyFailed, and Failed. This is not the API release status.</p>
+         * <p>The deployment status, which can be Pending, Running, Succeeded, PartiallyFailed, or Failed. This is not the API release status.</p>
          * 
          * <strong>example:</strong>
          * <p>Succeeded</p>
@@ -177,7 +177,7 @@ public class UpdateLogicalModelResponseBody extends TeaModel {
 
     public static class UpdateLogicalModelResponseBodyDataFallbackTargets extends TeaModel {
         /**
-         * <p>The ID of the actual source card in the same instance.</p>
+         * <p>The actual source card ID within the same instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -203,7 +203,7 @@ public class UpdateLogicalModelResponseBody extends TeaModel {
 
     public static class UpdateLogicalModelResponseBodyDataMeta extends TeaModel {
         /**
-         * <p>The minimum value among all primary targets when known. Otherwise, this field is omitted.</p>
+         * <p>The minimum value when all primary targets are known. Otherwise, this field is omitted.</p>
          * 
          * <strong>example:</strong>
          * <p>32768</p>
@@ -212,7 +212,7 @@ public class UpdateLogicalModelResponseBody extends TeaModel {
         public Long maxInputTokens;
 
         /**
-         * <p>The minimum value among all primary targets when known. Otherwise, this field is omitted.</p>
+         * <p>The minimum value when all primary targets are known. Otherwise, this field is omitted.</p>
          * 
          * <strong>example:</strong>
          * <p>8192</p>
@@ -221,7 +221,7 @@ public class UpdateLogicalModelResponseBody extends TeaModel {
         public Long maxOutputTokens;
 
         /**
-         * <p>The minimum value among all primary targets when known. Otherwise, this field is omitted.</p>
+         * <p>The minimum value when all primary targets are known. Otherwise, this field is omitted.</p>
          * 
          * <strong>example:</strong>
          * <p>40960</p>
@@ -230,13 +230,13 @@ public class UpdateLogicalModelResponseBody extends TeaModel {
         public Long maxTokens;
 
         /**
-         * <p>The intersection of supported input modalities for the primary target.</p>
+         * <p>The intersection of the capabilities of the primary targets.</p>
          */
         @NameInMap("supportedInputModalities")
         public java.util.List<String> supportedInputModalities;
 
         /**
-         * <p>The intersection of supported input modalities for the primary target.</p>
+         * <p>The intersection of the capabilities of the primary targets.</p>
          */
         @NameInMap("supportedOutputModalities")
         public java.util.List<String> supportedOutputModalities;
@@ -290,7 +290,7 @@ public class UpdateLogicalModelResponseBody extends TeaModel {
 
     public static class UpdateLogicalModelResponseBodyDataSlotsComplex extends TeaModel {
         /**
-         * <p>The ID of the actual source card in the same instance. The ID starts with msc-. VMs or service overrides are not supported.</p>
+         * <p>The actual source card ID within the same instance, which uses the msc- prefix. VMs or service overrides are not supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -316,7 +316,7 @@ public class UpdateLogicalModelResponseBody extends TeaModel {
 
     public static class UpdateLogicalModelResponseBodyDataSlotsSimple extends TeaModel {
         /**
-         * <p>The ID of the actual source card in the same instance. The ID starts with msc-. VMs or service overrides are not supported.</p>
+         * <p>The actual source card ID within the same instance, which uses the msc- prefix. VMs or service overrides are not supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -342,7 +342,7 @@ public class UpdateLogicalModelResponseBody extends TeaModel {
 
     public static class UpdateLogicalModelResponseBodyDataSlotsStandard extends TeaModel {
         /**
-         * <p>The ID of the actual source card in the same instance. The ID starts with msc-. VMs or service overrides are not supported.</p>
+         * <p>The actual source card ID within the same instance, which uses the msc- prefix. VMs or service overrides are not supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -368,21 +368,21 @@ public class UpdateLogicalModelResponseBody extends TeaModel {
 
     public static class UpdateLogicalModelResponseBodyDataSlots extends TeaModel {
         /**
-         * <p>The complex slot. It requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
+         * <p>The complex slot, which requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("complex")
         public java.util.List<UpdateLogicalModelResponseBodyDataSlotsComplex> complex;
 
         /**
-         * <p>The simple slot. It requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
+         * <p>The simple slot, which requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("simple")
         public java.util.List<UpdateLogicalModelResponseBodyDataSlotsSimple> simple;
 
         /**
-         * <p>The standard slot. It requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
+         * <p>The standard slot, which requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("standard")
@@ -421,7 +421,7 @@ public class UpdateLogicalModelResponseBody extends TeaModel {
 
     public static class UpdateLogicalModelResponseBodyDataTargets extends TeaModel {
         /**
-         * <p>The ID of the actual source model card in the same instance. The ID starts with msc-. VMs or service overrides are not supported.</p>
+         * <p>The actual source model card ID within the same instance, which uses the msc- prefix. VMs or service overrides are not supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -431,7 +431,7 @@ public class UpdateLogicalModelResponseBody extends TeaModel {
         public String modelCardId;
 
         /**
-         * <p>The weight. Valid values: integers from 0 to 10000. The original value is preserved. For Mapping, 0 is allowed.</p>
+         * <p>The weight. It must be an integer from 0 to 10000 and is saved as the original value. For Mapping, 0 is allowed.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -471,7 +471,7 @@ public class UpdateLogicalModelResponseBody extends TeaModel {
         public java.util.List<UpdateLogicalModelResponseBodyDataAvailablePaths> availablePaths;
 
         /**
-         * <p>Returned in the new version of Auto mode. Valid values: balanced, cheap, fast, and quality. This field may be omitted for legacy configurations, where the base name remains balanced. Omitted for Mapping and Weighted modes.</p>
+         * <p>The call strategy. For new Auto, it returns balanced, cheap, fast, or quality. For old configurations, it can be omitted and the base name remains balanced. It is omitted for Mapping or Weighted.</p>
          * 
          * <strong>example:</strong>
          * <p>balanced</p>
@@ -480,19 +480,19 @@ public class UpdateLogicalModelResponseBody extends TeaModel {
         public String callStrategy;
 
         /**
-         * <p>The deployment of the independent configuration corresponding to the save intent. Acceptance does not indicate that the configuration has taken effect.</p>
+         * <p>The independent configuration delivery corresponding to the save intent. Acceptance does not indicate that the configuration has taken effect.</p>
          */
         @NameInMap("deployment")
         public UpdateLogicalModelResponseBodyDataDeployment deployment;
 
         /**
-         * <p>The ordered fallback targets. A maximum of 5 targets are supported. The targets are deduplicated by the actual card ID. This can be an empty array.</p>
+         * <p>The ordered fallback targets. A maximum of 5 targets are allowed. They are deduplicated by the actual card ID and can be an empty array.</p>
          */
         @NameInMap("fallbackTargets")
         public java.util.List<UpdateLogicalModelResponseBodyDataFallbackTargets> fallbackTargets;
 
         /**
-         * <p>The intersection of boolean features for the primary target.</p>
+         * <p>The intersection of the Boolean features of the primary targets.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;nativeStreaming&quot;:true}</p>
@@ -501,7 +501,7 @@ public class UpdateLogicalModelResponseBody extends TeaModel {
         public java.util.Map<String, ?> features;
 
         /**
-         * <p>The ID of the associated instance.</p>
+         * <p>The associated instance.</p>
          * 
          * <strong>example:</strong>
          * <p>gw-d00000000000000000000</p>
@@ -510,7 +510,7 @@ public class UpdateLogicalModelResponseBody extends TeaModel {
         public String gatewayId;
 
         /**
-         * <p>The logical model ID of the independent virtual machine.</p>
+         * <p>The logical model ID of the independent VM.</p>
          * 
          * <strong>example:</strong>
          * <p>vm-d00000000000000000000</p>
@@ -525,7 +525,7 @@ public class UpdateLogicalModelResponseBody extends TeaModel {
         public UpdateLogicalModelResponseBodyDataMeta meta;
 
         /**
-         * <p>The client logical invocation name. It must be encoded in UTF-8 and can be up to 256 bytes in length. It cannot contain spaces or slashes, and cannot start with auto.</p>
+         * <p>The client logical call name. It must be encoded in UTF-8 and can be up to 256 bytes in length. It cannot contain spaces or slashes, and cannot start with auto.</p>
          * 
          * <strong>example:</strong>
          * <p>beta-chat</p>
@@ -534,13 +534,13 @@ public class UpdateLogicalModelResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>Returned only in Auto mode. Set to true if the AI Credits Router commodity is not activated, and false if it is activated. Omitted if the read fails or the status is unknown. Omitted for Mapping and Weighted modes.</p>
+         * <p>This field is returned only for Auto. A value of true indicates that the AI Credits Router product is not activated, and false indicates that it is activated. This field is omitted if the read operation fails or the status is unknown. It is also omitted for Mapping or Weighted.</p>
          */
         @NameInMap("requiresActivation")
         public Boolean requiresActivation;
 
         /**
-         * <p>The response model. If set to Actual, the public name of the actual model is returned. If set to Logical, the entry name is returned, including Server-Sent Events (SSE).</p>
+         * <p>The response model. Valid values: Actual and Logical. Actual returns the public name of the actual model. Logical returns the entry name, including Server-Sent Events (SSE).</p>
          * 
          * <strong>example:</strong>
          * <p>Actual</p>
@@ -549,7 +549,7 @@ public class UpdateLogicalModelResponseBody extends TeaModel {
         public String responseModel;
 
         /**
-         * <p>The revision number. The initial value is 1 upon creation, and it increments upon each successful update.</p>
+         * <p>The revision number. It is set to 1 upon creation and increments upon each successful update.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -567,7 +567,7 @@ public class UpdateLogicalModelResponseBody extends TeaModel {
         public String routingPolicy;
 
         /**
-         * <p>Returned only in Auto mode. Includes 1 to 3 source cards for simple, standard, or complex types. The three slots are globally deduplicated by modelCardId. Omitted for Mapping and Weighted modes.</p>
+         * <p>The slots returned only for Auto. For simple, standard, or complex, 1 to 3 source cards are included, and the three slots are globally deduplicated by modelCardId. This field is omitted for Mapping or Weighted.</p>
          */
         @NameInMap("slots")
         public UpdateLogicalModelResponseBodyDataSlots slots;
@@ -579,7 +579,7 @@ public class UpdateLogicalModelResponseBody extends TeaModel {
         public java.util.List<UpdateLogicalModelResponseBodyDataTargets> targets;
 
         /**
-         * <p>The time when the business was updated. This time is not updated during dry runs. The time is formatted in the ISO 8601 (RFC 3339) standard in UTC, such as 2026-11-12T00:00:00Z.</p>
+         * <p>The business modification time, which is not advanced during dry runs. The time is formatted in ISO 8601 (RFC 3339) in the UTC time zone, such as 2026-11-12T00:00:00Z.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-11-12T00:00:00Z</p>

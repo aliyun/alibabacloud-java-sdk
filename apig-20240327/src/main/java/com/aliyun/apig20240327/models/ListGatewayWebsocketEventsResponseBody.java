@@ -88,7 +88,7 @@ public class ListGatewayWebsocketEventsResponseBody extends TeaModel {
         public String basis;
 
         /**
-         * <p>Indicates whether more pages are available.</p>
+         * <p>Indicates whether there are more pages.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -115,7 +115,7 @@ public class ListGatewayWebsocketEventsResponseBody extends TeaModel {
         public Integer maxResults;
 
         /**
-         * <p>The next pagination token.</p>
+         * <p>The token used to retrieve the next page.</p>
          * 
          * <strong>example:</strong>
          * <p>opaque-token-from-previous-page</p>

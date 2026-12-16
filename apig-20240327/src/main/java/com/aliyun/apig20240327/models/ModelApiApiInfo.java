@@ -20,7 +20,7 @@ public class ModelApiApiInfo extends TeaModel {
     public String basePath;
 
     /**
-     * <p>The read-only correlation identifier for creation requests. It is returned only when the association with the same instance is unique within approximately 24 hours after the first persistence following normal authentication. It is omitted for historical, expired, or ambiguous cases. This identifier cannot be used to determine the success of publishing or authorization, nor does it replace the creation of idempotent records.</p>
+     * <p>The read-only association identifier for creation requests. It is returned only within approximately 24 hours after the first persistence upon successful authentication and when the association with the same instance is unique. It is omitted for historical, expired, or ambiguous cases. This identifier cannot be used to determine the success of publishing or authorization, nor does it replace the creation of idempotent records.</p>
      * 
      * <strong>example:</strong>
      * <p>b1907ca4-952c-4c5f-8d1f-0aa6ae339c96</p>
@@ -29,7 +29,7 @@ public class ModelApiApiInfo extends TeaModel {
     public String creationClientToken;
 
     /**
-     * <p>The deletion status of the new version model API. This field is read-only and optional. Deleting indicates that the deletion request is accepted but not yet completed. DeleteFailed indicates that the background deletion failed, and you can use the original clientToken to retry the DeleteModelApi operation. This field is not returned for normal publishing and historical undeployment. The absence of this field does not indicate that the deletion is complete.</p>
+     * <p>The deletion status of the new model API. This field is read-only and optional. Deleting indicates that the deletion request is accepted but not yet completed. DeleteFailed indicates that the background deletion failed, and you can use the original clientToken to retry the DeleteModelApi operation. This field is not returned for normal publishing and historical offlining. The absence of this field does not indicate that the deletion is complete.</p>
      * 
      * <strong>example:</strong>
      * <p>Deleting</p>
@@ -38,7 +38,7 @@ public class ModelApiApiInfo extends TeaModel {
     public String deleteStatus;
 
     /**
-     * <p>The publish status of the API operation.</p>
+     * <p>The publication status of the API operation.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;example-scope&quot;:{&quot;deployedCnt&quot;:1,&quot;cnt&quot;:1}}</p>
@@ -47,7 +47,7 @@ public class ModelApiApiInfo extends TeaModel {
     public java.util.Map<String, ModelApiApiInfoDeployCntMapValue> deployCntMap;
 
     /**
-     * <p>The reason for the deployment or deletion failure. This field is read-only.</p>
+     * <p>The reason for the publishing or deletion failure. This field is read-only.</p>
      * 
      * <strong>example:</strong>
      * <p>The model configuration is unavailable</p>
@@ -71,7 +71,7 @@ public class ModelApiApiInfo extends TeaModel {
     public java.util.List<String> domainIds;
 
     /**
-     * <p>The read-only domain name details and the default domain name flag.</p>
+     * <p>The read-only details and default domain flag of the domain.</p>
      */
     @NameInMap("domainInfos")
     public java.util.List<ModelApiDomainInfo> domainInfos;
@@ -125,13 +125,13 @@ public class ModelApiApiInfo extends TeaModel {
     public ModelApiApiInfoIngressInfo ingressInfo;
 
     /**
-     * <p>The model API public selection information.</p>
+     * <p>The public selection information of the model API.</p>
      */
     @NameInMap("modelApiInfo")
     public ModelApiApiInfoModelApiInfo modelApiInfo;
 
     /**
-     * <p>The read-only runtime diagnostic information for model cards, derived from the original markers of the deployment configuration. It is used only for the readability and diagnostics of abnormal drafts.</p>
+     * <p>The read-only runtime diagnostics of the model card, derived from the original markers of the deployment configuration. This is used only for the readability and diagnosability of abnormal drafts.</p>
      */
     @NameInMap("modelCardRuntimeDiagnostics")
     public java.util.List<ModelApiApiInfoModelCardRuntimeDiagnostics> modelCardRuntimeDiagnostics;
@@ -155,7 +155,7 @@ public class ModelApiApiInfo extends TeaModel {
     public String name;
 
     /**
-     * <p>The inline configurations for AI request logs and AI security protection.</p>
+     * <p>The inline configuration for AI request logs and AI security protection.</p>
      */
     @NameInMap("policyConfigs")
     public java.util.List<ModelApiPolicyConfig> policyConfigs;
@@ -167,10 +167,16 @@ public class ModelApiApiInfo extends TeaModel {
     public java.util.List<String> protocols;
 
     /**
-     * <p>The collection of successfully published per-path executable models. This field is read-only. It is empty when a snapshot is missing, which does not represent consumer permission.</p>
+     * <p>The read-only collection of successfully published per-path executable models. This collection is empty when a snapshot is missing and does not represent consumer permissions.</p>
      */
     @NameInMap("publishedEndpoints")
     public java.util.List<ModelApiApiInfoPublishedEndpoints> publishedEndpoints;
+
+    /**
+     * <p>The execution rules of the most recent successful publish. This field is read-only. No fallback order is inferred when historical evidence is missing.</p>
+     */
+    @NameInMap("publishedExecution")
+    public ModelApiApiInfoPublishedExecution publishedExecution;
 
     /**
      * <p>The resource group ID.</p>
@@ -182,7 +188,7 @@ public class ModelApiApiInfo extends TeaModel {
     public String resourceGroupId;
 
     /**
-     * <p>The publishing status on the bound instance. In the new version, the status is Undeploying when a deletion is in progress, and UndeployFailed when a deletion fails. To determine whether an operation is a deletion, refer to the deleteStatus field.</p>
+     * <p>The publish status on the bound instance. In the new version, the status is Undeploying when a deletion is in progress, and UndeployFailed when the deletion fails. To determine whether an operation is a deletion, refer to the deleteStatus field.</p>
      * 
      * <strong>example:</strong>
      * <p>Deployed</p>
@@ -386,6 +392,14 @@ public class ModelApiApiInfo extends TeaModel {
         return this.publishedEndpoints;
     }
 
+    public ModelApiApiInfo setPublishedExecution(ModelApiApiInfoPublishedExecution publishedExecution) {
+        this.publishedExecution = publishedExecution;
+        return this;
+    }
+    public ModelApiApiInfoPublishedExecution getPublishedExecution() {
+        return this.publishedExecution;
+    }
+
     public ModelApiApiInfo setResourceGroupId(String resourceGroupId) {
         this.resourceGroupId = resourceGroupId;
         return this;
@@ -476,7 +490,7 @@ public class ModelApiApiInfo extends TeaModel {
         public ModelApiApiInfoIngressInfoEnvironmentInfo environmentInfo;
 
         /**
-         * <p>The ingress class.</p>
+         * <p>The listened ingress class.</p>
          * 
          * <strong>example:</strong>
          * <p>apig</p>
@@ -574,7 +588,7 @@ public class ModelApiApiInfo extends TeaModel {
 
     public static class ModelApiApiInfoModelApiInfoResolvedModelSelection extends TeaModel {
         /**
-         * <p>Indicates whether the expanded collection of the current configuration is fully read. A fully empty group returns true and an empty array. Missing, invalid groups, or read failures return false. This does not reflect the online publishing or consumer permission status.</p>
+         * <p>Specifies whether the expanded collection of the currently configured group is completely read. A complete empty group is true with an empty array. Missing, illegal groups, or read failures result in false. This does not represent the online publication or consumer permission status.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -583,7 +597,7 @@ public class ModelApiApiInfo extends TeaModel {
         public Boolean complete;
 
         /**
-         * <p>The identities of the models selected for public exposure in the current configuration, stably sorted and deduplicated. Logical models retain their own IDs and do not include fallback-only targets or underlying execution cards of logical models. If complete is false, this is an empty array and must not be interpreted as zero models.</p>
+         * <p>The publicly selected model identities for the current configuration, stably sorted and deduplicated. Logical models retain their own IDs and do not include fallback-only targets or underlying execution cards of logical models. It is an empty array when complete=false, which cannot be interpreted as zero models.</p>
          */
         @NameInMap("modelCardIds")
         public java.util.List<String> modelCardIds;
@@ -613,7 +627,7 @@ public class ModelApiApiInfo extends TeaModel {
 
     public static class ModelApiApiInfoModelApiInfo extends TeaModel {
         /**
-         * <p>The saved state of the direct supply fallback. A value of false indicates that it is disabled. This only reflects the saved configuration and does not indicate successful publishing or activation.</p>
+         * <p>The saved state of the direct supply fallback. A value of false indicates that it is disabled. This only reflects the saved configuration and does not indicate successful publication or activation.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -622,7 +636,7 @@ public class ModelApiApiInfo extends TeaModel {
         public Boolean directSupplyFallbackEnabled;
 
         /**
-         * <p>The model exposure mode. Only SELECTED is supported in Phase 1.</p>
+         * <p>The model exposure mode. Only SELECTED is supported in the first phase.</p>
          * 
          * <strong>example:</strong>
          * <p>SELECTED</p>
@@ -637,13 +651,13 @@ public class ModelApiApiInfo extends TeaModel {
         public ModelSelection modelSelection;
 
         /**
-         * <p>The read-only collection of publicly exposed models for the current configuration. It retains the modelSelection edit source, but the successful online collection is still subject to publishedEndpoints.</p>
+         * <p>The read-only collection of public models for the current configuration. It retains the modelSelection edit source, and the online successful collection is still subject to publishedEndpoints.</p>
          */
         @NameInMap("resolvedModelSelection")
         public ModelApiApiInfoModelApiInfoResolvedModelSelection resolvedModelSelection;
 
         /**
-         * <p>The routing mode. Only Direct is supported in Phase 1.</p>
+         * <p>The routing mode. Only Direct is supported in the first phase.</p>
          * 
          * <strong>example:</strong>
          * <p>Direct</p>
@@ -718,7 +732,7 @@ public class ModelApiApiInfo extends TeaModel {
         public String gatewayId;
 
         /**
-         * <p>Indicates whether the marker of the deployment configuration is invalid.</p>
+         * <p>Specifies whether the marker of the deployment configuration is an invalid configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -727,7 +741,7 @@ public class ModelApiApiInfo extends TeaModel {
         public Boolean invalidConfiguration;
 
         /**
-         * <p>The list of reasons for invalidity.</p>
+         * <p>The list of invalidity reasons.</p>
          */
         @NameInMap("reasons")
         public java.util.List<String> reasons;
@@ -782,7 +796,7 @@ public class ModelApiApiInfo extends TeaModel {
         public String endpoint;
 
         /**
-         * <p>The collection of executable ModelCard IDs successfully published for this path.</p>
+         * <p>The collection of successfully published executable ModelCard IDs for the path.</p>
          */
         @NameInMap("modelCardIds")
         public java.util.List<String> modelCardIds;
@@ -806,6 +820,379 @@ public class ModelApiApiInfo extends TeaModel {
         }
         public java.util.List<String> getModelCardIds() {
             return this.modelCardIds;
+        }
+
+    }
+
+    public static class ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks extends TeaModel {
+        /**
+         * <p>The display name of the target.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>qwen-plus</p>
+         */
+        @NameInMap("name")
+        public String name;
+
+        /**
+         * <p>The source. Valid values: Explicit, Logical, and Platform.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Explicit</p>
+         */
+        @NameInMap("source")
+        public String source;
+
+        public static ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks build(java.util.Map<String, ?> map) throws Exception {
+            ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks self = new ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks();
+            return TeaModel.build(map, self);
+        }
+
+        public ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks setName(String name) {
+            this.name = name;
+            return this;
+        }
+        public String getName() {
+            return this.name;
+        }
+
+        public ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks setSource(String source) {
+            this.source = source;
+            return this;
+        }
+        public String getSource() {
+            return this.source;
+        }
+
+    }
+
+    public static class ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets extends TeaModel {
+        /**
+         * <p>The display name of the target.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>qwen-plus</p>
+         */
+        @NameInMap("name")
+        public String name;
+
+        /**
+         * <p>The Auto slot.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>standard</p>
+         */
+        @NameInMap("slot")
+        public String slot;
+
+        /**
+         * <p>The weight of the positive-weight target.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>80</p>
+         */
+        @NameInMap("weight")
+        public Integer weight;
+
+        public static ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets build(java.util.Map<String, ?> map) throws Exception {
+            ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets self = new ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets();
+            return TeaModel.build(map, self);
+        }
+
+        public ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets setName(String name) {
+            this.name = name;
+            return this;
+        }
+        public String getName() {
+            return this.name;
+        }
+
+        public ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets setSlot(String slot) {
+            this.slot = slot;
+            return this;
+        }
+        public String getSlot() {
+            return this.slot;
+        }
+
+        public ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets setWeight(Integer weight) {
+            this.weight = weight;
+            return this;
+        }
+        public Integer getWeight() {
+            return this.weight;
+        }
+
+    }
+
+    public static class ModelApiApiInfoPublishedExecutionEndpointsEntriesReasons extends TeaModel {
+        /**
+         * <p>The reason. Valid values: NotConfigured, BackupFiltered, PrimaryUnavailable, and PolicyUnsupported.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>BackupFiltered</p>
+         */
+        @NameInMap("code")
+        public String code;
+
+        /**
+         * <p>The display name of the filtered fallback.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>qwen-plus</p>
+         */
+        @NameInMap("name")
+        public String name;
+
+        public static ModelApiApiInfoPublishedExecutionEndpointsEntriesReasons build(java.util.Map<String, ?> map) throws Exception {
+            ModelApiApiInfoPublishedExecutionEndpointsEntriesReasons self = new ModelApiApiInfoPublishedExecutionEndpointsEntriesReasons();
+            return TeaModel.build(map, self);
+        }
+
+        public ModelApiApiInfoPublishedExecutionEndpointsEntriesReasons setCode(String code) {
+            this.code = code;
+            return this;
+        }
+        public String getCode() {
+            return this.code;
+        }
+
+        public ModelApiApiInfoPublishedExecutionEndpointsEntriesReasons setName(String name) {
+            this.name = name;
+            return this;
+        }
+        public String getName() {
+            return this.name;
+        }
+
+    }
+
+    public static class ModelApiApiInfoPublishedExecutionEndpointsEntries extends TeaModel {
+        /**
+         * <p>The platform tail status. Valid values: Disabled, Unsupported, Appended, and Deduplicated.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Appended</p>
+         */
+        @NameInMap("directSupply")
+        public String directSupply;
+
+        /**
+         * <p>The public platform tier selected during the last successful publication.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>aigw/pro</p>
+         */
+        @NameInMap("directSupplyModel")
+        public String directSupplyModel;
+
+        /**
+         * <p>The fallback targets arranged in the order of attempts, where the platform tail is deduplicated based on existing execution rules.</p>
+         */
+        @NameInMap("fallbacks")
+        public java.util.List<ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks> fallbacks;
+
+        /**
+         * <p>The selected entry model ID. You cannot infer consumer permissions based on this ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>msc-d00000000000000000000</p>
+         */
+        @NameInMap("modelCardId")
+        public String modelCardId;
+
+        /**
+         * <p>The display name of the entry model.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>my-model</p>
+         */
+        @NameInMap("name")
+        public String name;
+
+        /**
+         * <p>The entry policy. Valid values: Direct, Mapping, Weighted, and Auto.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Direct</p>
+         */
+        @NameInMap("policy")
+        public String policy;
+
+        /**
+         * <p>The primary targets or policy candidates, which do not represent the actual hit result of a specific request.</p>
+         */
+        @NameInMap("primaryTargets")
+        public java.util.List<ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets> primaryTargets;
+
+        /**
+         * <p>The reasons for being inactive or unconfigured.</p>
+         */
+        @NameInMap("reasons")
+        public java.util.List<ModelApiApiInfoPublishedExecutionEndpointsEntriesReasons> reasons;
+
+        public static ModelApiApiInfoPublishedExecutionEndpointsEntries build(java.util.Map<String, ?> map) throws Exception {
+            ModelApiApiInfoPublishedExecutionEndpointsEntries self = new ModelApiApiInfoPublishedExecutionEndpointsEntries();
+            return TeaModel.build(map, self);
+        }
+
+        public ModelApiApiInfoPublishedExecutionEndpointsEntries setDirectSupply(String directSupply) {
+            this.directSupply = directSupply;
+            return this;
+        }
+        public String getDirectSupply() {
+            return this.directSupply;
+        }
+
+        public ModelApiApiInfoPublishedExecutionEndpointsEntries setDirectSupplyModel(String directSupplyModel) {
+            this.directSupplyModel = directSupplyModel;
+            return this;
+        }
+        public String getDirectSupplyModel() {
+            return this.directSupplyModel;
+        }
+
+        public ModelApiApiInfoPublishedExecutionEndpointsEntries setFallbacks(java.util.List<ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks> fallbacks) {
+            this.fallbacks = fallbacks;
+            return this;
+        }
+        public java.util.List<ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks> getFallbacks() {
+            return this.fallbacks;
+        }
+
+        public ModelApiApiInfoPublishedExecutionEndpointsEntries setModelCardId(String modelCardId) {
+            this.modelCardId = modelCardId;
+            return this;
+        }
+        public String getModelCardId() {
+            return this.modelCardId;
+        }
+
+        public ModelApiApiInfoPublishedExecutionEndpointsEntries setName(String name) {
+            this.name = name;
+            return this;
+        }
+        public String getName() {
+            return this.name;
+        }
+
+        public ModelApiApiInfoPublishedExecutionEndpointsEntries setPolicy(String policy) {
+            this.policy = policy;
+            return this;
+        }
+        public String getPolicy() {
+            return this.policy;
+        }
+
+        public ModelApiApiInfoPublishedExecutionEndpointsEntries setPrimaryTargets(java.util.List<ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets> primaryTargets) {
+            this.primaryTargets = primaryTargets;
+            return this;
+        }
+        public java.util.List<ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets> getPrimaryTargets() {
+            return this.primaryTargets;
+        }
+
+        public ModelApiApiInfoPublishedExecutionEndpointsEntries setReasons(java.util.List<ModelApiApiInfoPublishedExecutionEndpointsEntriesReasons> reasons) {
+            this.reasons = reasons;
+            return this;
+        }
+        public java.util.List<ModelApiApiInfoPublishedExecutionEndpointsEntriesReasons> getReasons() {
+            return this.reasons;
+        }
+
+    }
+
+    public static class ModelApiApiInfoPublishedExecutionEndpoints extends TeaModel {
+        /**
+         * <p>The endpoint type. Valid values: standard and passthrough.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>standard</p>
+         */
+        @NameInMap("deliveryMode")
+        public String deliveryMode;
+
+        /**
+         * <p>The built-in endpoint name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>create-chat-completion</p>
+         */
+        @NameInMap("endpoint")
+        public String endpoint;
+
+        /**
+         * <p>The entry models and exclusions under the endpoint.</p>
+         */
+        @NameInMap("entries")
+        public java.util.List<ModelApiApiInfoPublishedExecutionEndpointsEntries> entries;
+
+        public static ModelApiApiInfoPublishedExecutionEndpoints build(java.util.Map<String, ?> map) throws Exception {
+            ModelApiApiInfoPublishedExecutionEndpoints self = new ModelApiApiInfoPublishedExecutionEndpoints();
+            return TeaModel.build(map, self);
+        }
+
+        public ModelApiApiInfoPublishedExecutionEndpoints setDeliveryMode(String deliveryMode) {
+            this.deliveryMode = deliveryMode;
+            return this;
+        }
+        public String getDeliveryMode() {
+            return this.deliveryMode;
+        }
+
+        public ModelApiApiInfoPublishedExecutionEndpoints setEndpoint(String endpoint) {
+            this.endpoint = endpoint;
+            return this;
+        }
+        public String getEndpoint() {
+            return this.endpoint;
+        }
+
+        public ModelApiApiInfoPublishedExecutionEndpoints setEntries(java.util.List<ModelApiApiInfoPublishedExecutionEndpointsEntries> entries) {
+            this.entries = entries;
+            return this;
+        }
+        public java.util.List<ModelApiApiInfoPublishedExecutionEndpointsEntries> getEntries() {
+            return this.entries;
+        }
+
+    }
+
+    public static class ModelApiApiInfoPublishedExecution extends TeaModel {
+        /**
+         * <p>The published endpoints.</p>
+         */
+        @NameInMap("endpoints")
+        public java.util.List<ModelApiApiInfoPublishedExecutionEndpoints> endpoints;
+
+        /**
+         * <p>The availability status of the most recent successful publish result. Valid values: Available, NeverPublished, Offline, and Unknown.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Available</p>
+         */
+        @NameInMap("state")
+        public String state;
+
+        public static ModelApiApiInfoPublishedExecution build(java.util.Map<String, ?> map) throws Exception {
+            ModelApiApiInfoPublishedExecution self = new ModelApiApiInfoPublishedExecution();
+            return TeaModel.build(map, self);
+        }
+
+        public ModelApiApiInfoPublishedExecution setEndpoints(java.util.List<ModelApiApiInfoPublishedExecutionEndpoints> endpoints) {
+            this.endpoints = endpoints;
+            return this;
+        }
+        public java.util.List<ModelApiApiInfoPublishedExecutionEndpoints> getEndpoints() {
+            return this.endpoints;
+        }
+
+        public ModelApiApiInfoPublishedExecution setState(String state) {
+            this.state = state;
+            return this;
+        }
+        public String getState() {
+            return this.state;
         }
 
     }

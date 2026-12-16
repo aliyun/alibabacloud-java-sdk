@@ -24,7 +24,7 @@ public class UpdateAiModelSourceRequest extends TeaModel {
     public Long expectedVersion;
 
     /**
-     * <p>The ID of the actual AI service bound to the model source.</p>
+     * <p>The ID of the actual AI service that is bound to the model source.</p>
      * 
      * <strong>example:</strong>
      * <p>svc-d00000000000000000000</p>

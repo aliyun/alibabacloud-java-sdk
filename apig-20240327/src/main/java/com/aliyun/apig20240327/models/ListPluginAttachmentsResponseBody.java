@@ -106,7 +106,7 @@ public class ListPluginAttachmentsResponseBody extends TeaModel {
         public ParentResourceInfo parentResourceInfo;
 
         /**
-         * <p>The ID of the plugin mount.</p>
+         * <p>The plugin mount ID.</p>
          * 
          * <strong>example:</strong>
          * <p>pa-d0j9t5em1hkncrlo51mg</p>
@@ -115,7 +115,7 @@ public class ListPluginAttachmentsResponseBody extends TeaModel {
         public String pluginAttachmentId;
 
         /**
-         * <p>The plugin class information.</p>
+         * <p>The plugin type information.</p>
          */
         @NameInMap("pluginClassInfo")
         public PluginClassInfo pluginClassInfo;
@@ -139,7 +139,7 @@ public class ListPluginAttachmentsResponseBody extends TeaModel {
         public String pluginId;
 
         /**
-         * <p>The mounted resource information.</p>
+         * <p>The mount resource information.</p>
          */
         @NameInMap("resourceInfos")
         public java.util.List<ResourceInfo> resourceInfos;

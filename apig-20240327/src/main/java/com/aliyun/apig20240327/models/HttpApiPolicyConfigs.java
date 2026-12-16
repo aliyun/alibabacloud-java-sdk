@@ -5,6 +5,18 @@ import com.aliyun.tea.*;
 
 public class HttpApiPolicyConfigs extends TeaModel {
     /**
+     * <p>The optional configuration object used exclusively for the AiBasicGuardrail policy, which is at the same level as the enable parameter of the policy item. The display field is a read-only display qualification. The responseEnabled field controls Detection and Response, and the responseMode field only processes async. If an update omits response fields or the configuration object, the saved values are retained. If no saved values exist, Detection and Response is enabled by default and no response pattern is declared. To only enable or disable protection, modify the outer enable parameter and retain other required API parameters. You do not need to resubmit this object.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;responseEnabled&quot;:true}</p>
+     * 
+     * <strong>if can be null:</strong>
+     * <p>true</p>
+     */
+    @NameInMap("aiBasicGuardrailConfig")
+    public AiBasicGuardrailConfig aiBasicGuardrailConfig;
+
+    /**
      * <p>The AI cache configuration.</p>
      * 
      * <strong>if can be null:</strong>
@@ -32,7 +44,7 @@ public class HttpApiPolicyConfigs extends TeaModel {
     public AiNetworkSearchConfig aiNetworkSearchConfig;
 
     /**
-     * <p>The AI security protection configuration.</p>
+     * <p>The AI security Protection Settings.</p>
      * 
      * <strong>if can be null:</strong>
      * <p>false</p>
@@ -50,7 +62,7 @@ public class HttpApiPolicyConfigs extends TeaModel {
     public AiStatisticsConfig aiStatisticsConfig;
 
     /**
-     * <p>The AI token rate limiting configuration.</p>
+     * <p>The AI token rate limit configuration.</p>
      * 
      * <strong>if can be null:</strong>
      * <p>false</p>
@@ -69,7 +81,7 @@ public class HttpApiPolicyConfigs extends TeaModel {
     public AiToolSelectionConfig aiToolSelectionConfig;
 
     /**
-     * <p>Indicates whether the feature is enabled.</p>
+     * <p>Specifies whether the policy is enabled.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -78,7 +90,7 @@ public class HttpApiPolicyConfigs extends TeaModel {
     public Boolean enable;
 
     /**
-     * <p>The read-only compatible reference. GetHttpApi returns the policyId and policyAttachmentId for ModelAPI AiTokenRateLimit. This field must be stripped before write-path persistence and is not used as a bind or unbind instruction.</p>
+     * <p>The read-only compatibility reference. GetHttpApi returns the policyId or policyAttachmentId for ModelAPI AiTokenRateLimit. This reference must be stripped before persistence in the write path and is not used as a bind or unbind instruction.</p>
      * 
      * <strong>if can be null:</strong>
      * <p>true</p>
@@ -96,7 +108,7 @@ public class HttpApiPolicyConfigs extends TeaModel {
     public HttpApiPolicyConfigsSemanticRouterConfig semanticRouterConfig;
 
     /**
-     * <p>The policy template type.</p>
+     * <p>The policy templatetype.</p>
      * 
      * <strong>example:</strong>
      * <p>K8S</p>
@@ -107,6 +119,14 @@ public class HttpApiPolicyConfigs extends TeaModel {
     public static HttpApiPolicyConfigs build(java.util.Map<String, ?> map) throws Exception {
         HttpApiPolicyConfigs self = new HttpApiPolicyConfigs();
         return TeaModel.build(map, self);
+    }
+
+    public HttpApiPolicyConfigs setAiBasicGuardrailConfig(AiBasicGuardrailConfig aiBasicGuardrailConfig) {
+        this.aiBasicGuardrailConfig = aiBasicGuardrailConfig;
+        return this;
+    }
+    public AiBasicGuardrailConfig getAiBasicGuardrailConfig() {
+        return this.aiBasicGuardrailConfig;
     }
 
     public HttpApiPolicyConfigs setAiCacheConfig(AiCacheConfig aiCacheConfig) {
@@ -200,7 +220,7 @@ public class HttpApiPolicyConfigs extends TeaModel {
 
     public static class HttpApiPolicyConfigsSemanticRouterConfig extends TeaModel {
         /**
-         * <p>The timeout period, in milliseconds.</p>
+         * <p>The timeout period in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>2000</p>

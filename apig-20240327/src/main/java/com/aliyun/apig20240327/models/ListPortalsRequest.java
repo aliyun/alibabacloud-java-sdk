@@ -23,7 +23,7 @@ public class ListPortalsRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The pagination token for the next page.</p>
+     * <p>The cursor token for the next page.</p>
      * 
      * <strong>example:</strong>
      * <p>next-token-xxxxxxxx</p>
@@ -41,7 +41,7 @@ public class ListPortalsRequest extends TeaModel {
     public Integer pageNumber;
 
     /**
-     * <p>The page size.</p>
+     * <p>The number of entries per page.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

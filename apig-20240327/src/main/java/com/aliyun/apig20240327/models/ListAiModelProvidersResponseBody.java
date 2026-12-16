@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAiModelProvidersResponseBody extends TeaModel {
     /**
-     * <p>The response status code. If the request is successful, Ok is returned.</p>
+     * <p>The response status code. Ok is returned if the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>Ok</p>
@@ -20,7 +20,7 @@ public class ListAiModelProvidersResponseBody extends TeaModel {
     public ListAiModelProvidersResponseBodyData data;
 
     /**
-     * <p>The response message. If the request is successful, success is returned.</p>
+     * <p>The response message. The value is success if the request is successful.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -76,7 +76,7 @@ public class ListAiModelProvidersResponseBody extends TeaModel {
 
     public static class ListAiModelProvidersResponseBodyDataItemsModelCardsAvailablePaths extends TeaModel {
         /**
-         * <p>The model call path. The path is up to 2,048 characters in length.</p>
+         * <p>The model call path. The value can be up to 2,048 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>/v1/chat/completions</p>
@@ -85,7 +85,7 @@ public class ListAiModelProvidersResponseBody extends TeaModel {
         public String path;
 
         /**
-         * <p>The protocol type corresponding to the path. The type is up to 64 characters in length.</p>
+         * <p>The protocol type corresponding to the path. The value can be up to 64 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>OpenAICompatible</p>
@@ -145,7 +145,7 @@ public class ListAiModelProvidersResponseBody extends TeaModel {
         public Float outputCost;
 
         /**
-         * <p>The billing type. Currently, only fixed is supported.</p>
+         * <p>The billing type. Valid value: fixed.</p>
          * 
          * <strong>example:</strong>
          * <p>fixed</p>
@@ -281,19 +281,19 @@ public class ListAiModelProvidersResponseBody extends TeaModel {
 
     public static class ListAiModelProvidersResponseBodyDataItemsModelCards extends TeaModel {
         /**
-         * <p>The list of call paths supported by the model. Each item includes a path and a type.</p>
+         * <p>The list of call paths supported by the model. Each item includes both path and type.</p>
          */
         @NameInMap("availablePaths")
         public java.util.List<ListAiModelProvidersResponseBodyDataItemsModelCardsAvailablePaths> availablePaths;
 
         /**
-         * <p>The credit billing information of the model. The unit is credits per million tokens.</p>
+         * <p>The credit billing information of the model. The billing unit is credits per million tokens.</p>
          */
         @NameInMap("credit")
         public ListAiModelProvidersResponseBodyDataItemsModelCardsCredit credit;
 
         /**
-         * <p>The model capability switches. The key is the name of a model capability supported by the API gateway, and the value is a Boolean value.</p>
+         * <p>The model capability switches. The key is the name of a model capability supported by the API gateway, and the value is a Boolean.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;functionCalling&quot;:true,&quot;toolChoice&quot;:true}</p>
@@ -344,7 +344,7 @@ public class ListAiModelProvidersResponseBody extends TeaModel {
         public String modelProvider;
 
         /**
-         * <p>The source of the model card. For instance-level model cards, the value is user.</p>
+         * <p>The source of the model card. The value is user for instance-level model cards.</p>
          * 
          * <strong>example:</strong>
          * <p>user</p>
@@ -362,7 +362,7 @@ public class ListAiModelProvidersResponseBody extends TeaModel {
         public String sourceURL;
 
         /**
-         * <p>The time when the model card was last updated. The time is in the yyyy-MM-dd HH:mm:ss format.</p>
+         * <p>The last update time of the model card. The time is in the yyyy-MM-dd HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-07-14 18:30:00</p>
@@ -467,13 +467,13 @@ public class ListAiModelProvidersResponseBody extends TeaModel {
 
     public static class ListAiModelProvidersResponseBodyDataItems extends TeaModel {
         /**
-         * <p>The list of summaries of AI services that are bound to the model provider.</p>
+         * <p>The list of summaries of AI services currently bound to the model provider.</p>
          */
         @NameInMap("boundServices")
         public java.util.List<ServiceInfo> boundServices;
 
         /**
-         * <p>The default AI service ID. This field is empty if it is not set.</p>
+         * <p>The ID of the default AI service. This field is empty if no default AI service is configured.</p>
          * 
          * <strong>example:</strong>
          * <p>svc-d00000000000000000000</p>
@@ -482,7 +482,7 @@ public class ListAiModelProvidersResponseBody extends TeaModel {
         public String defaultServiceId;
 
         /**
-         * <p>The display name of the model provider. The name is up to 128 characters in length.</p>
+         * <p>The display name of the model provider. The value can be up to 128 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>Qwen Cloud / Alibaba Cloud Model Studio</p>
@@ -500,13 +500,13 @@ public class ListAiModelProvidersResponseBody extends TeaModel {
         public String gatewayId;
 
         /**
-         * <p>The list of model cards that are associated with the model provider.</p>
+         * <p>The list of model cards currently associated with the model provider.</p>
          */
         @NameInMap("modelCards")
         public java.util.List<ListAiModelProvidersResponseBodyDataItemsModelCards> modelCards;
 
         /**
-         * <p>The number of model cards that are associated with the model provider.</p>
+         * <p>The number of model cards currently associated with the model provider.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -524,7 +524,7 @@ public class ListAiModelProvidersResponseBody extends TeaModel {
         public String modelProviderId;
 
         /**
-         * <p>The stable identifier of the model provider. The identifier is up to 128 characters in length.</p>
+         * <p>The stable identifier of the model provider. The value can be up to 128 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>qwen</p>
@@ -542,7 +542,7 @@ public class ListAiModelProvidersResponseBody extends TeaModel {
         public String source;
 
         /**
-         * <p>The time when the model provider was last updated. The time is in the yyyy-MM-dd HH:mm:ss format.</p>
+         * <p>The last update time of the model provider. The time is in the yyyy-MM-dd HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-07-14 18:30:00</p>
@@ -637,6 +637,121 @@ public class ListAiModelProvidersResponseBody extends TeaModel {
 
     }
 
+    public static class ListAiModelProvidersResponseBodyDataTaskScenarioModelsAvailablePaths extends TeaModel {
+        /**
+         * <p>The request path of the model invocation API.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>/v1/chat/completions</p>
+         */
+        @NameInMap("path")
+        public String path;
+
+        /**
+         * <p>The protocol type corresponding to the model call path.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>OpenAI/v1</p>
+         */
+        @NameInMap("type")
+        public String type;
+
+        public static ListAiModelProvidersResponseBodyDataTaskScenarioModelsAvailablePaths build(java.util.Map<String, ?> map) throws Exception {
+            ListAiModelProvidersResponseBodyDataTaskScenarioModelsAvailablePaths self = new ListAiModelProvidersResponseBodyDataTaskScenarioModelsAvailablePaths();
+            return TeaModel.build(map, self);
+        }
+
+        public ListAiModelProvidersResponseBodyDataTaskScenarioModelsAvailablePaths setPath(String path) {
+            this.path = path;
+            return this;
+        }
+        public String getPath() {
+            return this.path;
+        }
+
+        public ListAiModelProvidersResponseBodyDataTaskScenarioModelsAvailablePaths setType(String type) {
+            this.type = type;
+            return this;
+        }
+        public String getType() {
+            return this.type;
+        }
+
+    }
+
+    public static class ListAiModelProvidersResponseBodyDataTaskScenarioModels extends TeaModel {
+        /**
+         * <p>The list of model call paths and protocols supported by the system model.</p>
+         */
+        @NameInMap("availablePaths")
+        public java.util.List<ListAiModelProvidersResponseBodyDataTaskScenarioModelsAvailablePaths> availablePaths;
+
+        /**
+         * <p>The actual model name of the current execution target for the system model. When configuring scenarios and fallback targets, use the alias in systemModelName.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>qwen3.8-flash</p>
+         */
+        @NameInMap("modelName")
+        public String modelName;
+
+        /**
+         * <p>The provider identifier of the current execution target for the system model.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>qwen</p>
+         */
+        @NameInMap("provider")
+        public String provider;
+
+        /**
+         * <p>The alias of the system model. When creating scenarios and fallback targets, set modelName to this value and set provider to aigw-system-default.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>system/qwen-economy</p>
+         */
+        @NameInMap("systemModelName")
+        public String systemModelName;
+
+        public static ListAiModelProvidersResponseBodyDataTaskScenarioModels build(java.util.Map<String, ?> map) throws Exception {
+            ListAiModelProvidersResponseBodyDataTaskScenarioModels self = new ListAiModelProvidersResponseBodyDataTaskScenarioModels();
+            return TeaModel.build(map, self);
+        }
+
+        public ListAiModelProvidersResponseBodyDataTaskScenarioModels setAvailablePaths(java.util.List<ListAiModelProvidersResponseBodyDataTaskScenarioModelsAvailablePaths> availablePaths) {
+            this.availablePaths = availablePaths;
+            return this;
+        }
+        public java.util.List<ListAiModelProvidersResponseBodyDataTaskScenarioModelsAvailablePaths> getAvailablePaths() {
+            return this.availablePaths;
+        }
+
+        public ListAiModelProvidersResponseBodyDataTaskScenarioModels setModelName(String modelName) {
+            this.modelName = modelName;
+            return this;
+        }
+        public String getModelName() {
+            return this.modelName;
+        }
+
+        public ListAiModelProvidersResponseBodyDataTaskScenarioModels setProvider(String provider) {
+            this.provider = provider;
+            return this;
+        }
+        public String getProvider() {
+            return this.provider;
+        }
+
+        public ListAiModelProvidersResponseBodyDataTaskScenarioModels setSystemModelName(String systemModelName) {
+            this.systemModelName = systemModelName;
+            return this;
+        }
+        public String getSystemModelName() {
+            return this.systemModelName;
+        }
+
+    }
+
     public static class ListAiModelProvidersResponseBodyData extends TeaModel {
         /**
          * <p>The list of model providers.</p>
@@ -661,6 +776,12 @@ public class ListAiModelProvidersResponseBody extends TeaModel {
          */
         @NameInMap("pageSize")
         public Integer pageSize;
+
+        /**
+         * <p>The list of scenario routing system models available for the current gateway. This field is returned only when includeTaskScenarioModels is set to true in the request.</p>
+         */
+        @NameInMap("taskScenarioModels")
+        public java.util.List<ListAiModelProvidersResponseBodyDataTaskScenarioModels> taskScenarioModels;
 
         /**
          * <p>The total number of model providers that meet the query conditions.</p>
@@ -698,6 +819,14 @@ public class ListAiModelProvidersResponseBody extends TeaModel {
         }
         public Integer getPageSize() {
             return this.pageSize;
+        }
+
+        public ListAiModelProvidersResponseBodyData setTaskScenarioModels(java.util.List<ListAiModelProvidersResponseBodyDataTaskScenarioModels> taskScenarioModels) {
+            this.taskScenarioModels = taskScenarioModels;
+            return this;
+        }
+        public java.util.List<ListAiModelProvidersResponseBodyDataTaskScenarioModels> getTaskScenarioModels() {
+            return this.taskScenarioModels;
         }
 
         public ListAiModelProvidersResponseBodyData setTotalSize(Integer totalSize) {

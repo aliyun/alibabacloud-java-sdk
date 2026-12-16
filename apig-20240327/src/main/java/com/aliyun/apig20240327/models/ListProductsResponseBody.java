@@ -20,7 +20,7 @@ public class ListProductsResponseBody extends TeaModel {
     public ListProductsResponseBodyData data;
 
     /**
-     * <p>The maximum number of entries returned in the current request.</p>
+     * <p>The maximum number of entries returned in this request.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>
@@ -110,13 +110,13 @@ public class ListProductsResponseBody extends TeaModel {
 
     public static class ListProductsResponseBodyDataContent extends TeaModel {
         /**
-         * <p>The agent-related configurations of the API product. The agentAPIConfig member includes the list of protocols supported by the agent (agentProtocols) and the list of routes (routes).</p>
+         * <p>The agent configurations of the API product. The agentAPIConfig member includes the list of protocols supported by the agent (agentProtocols) and the list of routes (routes).</p>
          */
         @NameInMap("agentConfig")
         public HiMarketAgentConfig agentConfig;
 
         /**
-         * <p>Indicates whether subscription requests for the API product are automatically approved. This corresponds to the AutoApprove property of the Product resource.</p>
+         * <p>Specifies whether subscription requests for the API product are automatically approved. This corresponds to the AutoApprove property of the API product resource.</p>
          */
         @NameInMap("autoApprove")
         public Boolean autoApprove;
@@ -128,7 +128,7 @@ public class ListProductsResponseBody extends TeaModel {
         public java.util.List<HiMarketProductCategory> categories;
 
         /**
-         * <p>The description of the API product. This corresponds to the Description property of the Product resource.</p>
+         * <p>The description of the API product. This corresponds to the Description property of the API product resource.</p>
          * 
          * <strong>example:</strong>
          * <p>An API product that provides weather query capabilities</p>
@@ -137,7 +137,7 @@ public class ListProductsResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The documentation of the API product. This corresponds to the Document property of the Product resource.</p>
+         * <p>The documentation of the API product. This corresponds to the Document property of the API product resource.</p>
          * 
          * <strong>example:</strong>
          * <p>The invocation methods, parameters, and billing instructions for this product</p>
@@ -152,25 +152,25 @@ public class ListProductsResponseBody extends TeaModel {
         public HiMarketProductFeature feature;
 
         /**
-         * <p>The icon of the API product. This corresponds to the Icon property of the Product resource and consists of two fields: icon type (type) and icon information (value).</p>
+         * <p>The icon of the API product. This corresponds to the Icon property of the API product resource and consists of two fields: the icon type (type) and the icon information (value).</p>
          */
         @NameInMap("icon")
         public HiMarketIcon icon;
 
         /**
-         * <p>The MCP-related configurations of the API product. The members include the MCP server name (mcpServerName), tools, MCP server configurations (mcpServerConfig, which includes path and domains), and metadata (meta, which includes protocol).</p>
+         * <p>The Model Context Protocol (MCP) configurations of the API product. The members include the MCP server name (mcpServerName), tools, MCP server configurations including path and domains (mcpServerConfig), and metadata including protocol (meta).</p>
          */
         @NameInMap("mcpConfig")
         public HiMarketMcpConfig mcpConfig;
 
         /**
-         * <p>The model API-related configurations of the API product. The modelAPIConfig member includes the AI model category (modelCategory), the list of AI API protocols (aiProtocols), and the list of routes (routes).</p>
+         * <p>The model API configurations of the API product. The modelAPIConfig member includes the AI model category (modelCategory), the list of AI API protocols (aiProtocols), and the list of routes (routes).</p>
          */
         @NameInMap("modelConfig")
         public HiMarketModelConfig modelConfig;
 
         /**
-         * <p>The name of the API product. This corresponds to the Name property of the Product resource.</p>
+         * <p>The name of the API product. This corresponds to the Name property of the API product resource.</p>
          * 
          * <strong>example:</strong>
          * <p>weather-query-api</p>
@@ -179,7 +179,7 @@ public class ListProductsResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The ID of the API product. This is the primary ID of the Product resource. You can use this ID to locate the product in operations such as GetProduct, UpdateProduct, DeleteProduct, PublishProduct, SetProductCategories, and ListProductPublications.</p>
+         * <p>The ID of the API product, which is the primary ID of the API product resource. You can use this ID to locate the product in operations such as GetProduct, UpdateProduct, DeleteProduct, PublishProduct, SetProductCategories, and ListProductPublications.</p>
          * 
          * <strong>example:</strong>
          * <p>product-xxxxxxxx</p>
@@ -188,7 +188,7 @@ public class ListProductsResponseBody extends TeaModel {
         public String productId;
 
         /**
-         * <p>The status of the API product. This corresponds to the Status property of the Product resource. Valid values: Pending, Ready, Published.</p>
+         * <p>The status of the API product. This corresponds to the Status property of the API product resource. Valid values: Pending, Ready, and Published.</p>
          * 
          * <strong>example:</strong>
          * <p>Published</p>
@@ -197,7 +197,7 @@ public class ListProductsResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The type of the API product. This corresponds to the Type property of the Product resource. The valid values are not declared in the API definition. Refer to the types displayed in the console.</p>
+         * <p>The type of the API product. This corresponds to the Type property of the API product resource. The valid values are not declared in the API definition. Refer to the types displayed in the console.</p>
          * 
          * <strong>example:</strong>
          * <p>API</p>

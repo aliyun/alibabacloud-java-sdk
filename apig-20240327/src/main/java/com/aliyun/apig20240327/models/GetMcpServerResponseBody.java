@@ -200,7 +200,7 @@ public class GetMcpServerResponseBody extends TeaModel {
         public Integer port;
 
         /**
-         * <p>The protocol.</p>
+         * <p>The service protocol.</p>
          * 
          * <strong>example:</strong>
          * <p>HTTP</p>
@@ -323,13 +323,13 @@ public class GetMcpServerResponseBody extends TeaModel {
 
     public static class GetMcpServerResponseBodyDataGrayMcpServerConfigs extends TeaModel {
         /**
-         * <p>The backend configuration of the canary route.</p>
+         * <p>The backend configuration of the canary release route.</p>
          */
         @NameInMap("backendConfig")
         public GetMcpServerResponseBodyDataGrayMcpServerConfigsBackendConfig backendConfig;
 
         /**
-         * <p>The match rule of the canary route.</p>
+         * <p>The match rules of the canary release route.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;change_order_revision&quot;:&quot;3.686.0_fc-sz-futian.1662568293908382_faas-eerouter&quot;}</p>
@@ -338,7 +338,7 @@ public class GetMcpServerResponseBody extends TeaModel {
         public HttpRouteMatch match;
 
         /**
-         * <p>The ID of the canary route.</p>
+         * <p>The ID of the canary release route.</p>
          * 
          * <strong>example:</strong>
          * <p>gray-route-xxx</p>
@@ -388,7 +388,7 @@ public class GetMcpServerResponseBody extends TeaModel {
         public String importInstanceId;
 
         /**
-         * <p>The ID of the synced MCP server.</p>
+         * <p>The ID of the synchronized MCP server.</p>
          * 
          * <strong>example:</strong>
          * <p>test-mcp</p>
@@ -459,12 +459,14 @@ public class GetMcpServerResponseBody extends TeaModel {
         public Backend backend;
 
         /**
-         * <p>The creation source type.</p>
-         * <p>ApiGatewayHttpToMCP: HTTP-to-MCP conversion hosted by the gateway.
-         * ApiGatewayMcpHosting: Direct MCP proxy hosted by the gateway.
-         * ApiGatewayAssembly: MCP assembly by the gateway.
-         * NacosHttpToMCP: HTTP-to-MCP conversion synced from Nacos and hosted by the gateway.
-         * NacosMcpHosting: Direct MCP proxy synced from Nacos and hosted by the gateway.</p>
+         * <p>The creation source type. Valid values:</p>
+         * <ul>
+         * <li>ApiGatewayHttpToMCP: Gateway-hosted HTTP-to-MCP.</li>
+         * <li>ApiGatewayMcpHosting: Gateway-hosted direct MCP proxy.</li>
+         * <li>ApiGatewayAssembly: Gateway MCP assembly.</li>
+         * <li>NacosHttpToMCP: Gateway-hosted Nacos-synchronized HTTP-to-MCP.</li>
+         * <li>NacosMcpHosting: Gateway-hosted Nacos-synchronized direct MCP proxy.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>ApiGatewayHttpToMCP</p>
@@ -485,7 +487,7 @@ public class GetMcpServerResponseBody extends TeaModel {
          * <p>The description.</p>
          * 
          * <strong>example:</strong>
-         * <p>Dedicated MCP server for testing</p>
+         * <p>MCP server dedicated for testing</p>
          */
         @NameInMap("description")
         public String description;
@@ -521,7 +523,7 @@ public class GetMcpServerResponseBody extends TeaModel {
         public String exposedUriPath;
 
         /**
-         * <p>The gateway instance ID.</p>
+         * <p>The instance ID of the gateway.</p>
          * 
          * <strong>example:</strong>
          * <p>gw-cq2vundlhtg***</p>
@@ -530,7 +532,7 @@ public class GetMcpServerResponseBody extends TeaModel {
         public String gatewayId;
 
         /**
-         * <p>The canary route configuration.</p>
+         * <p>The canary release route configurations.</p>
          */
         @NameInMap("grayMcpServerConfigs")
         public java.util.List<GetMcpServerResponseBodyDataGrayMcpServerConfigs> grayMcpServerConfigs;
@@ -545,7 +547,7 @@ public class GetMcpServerResponseBody extends TeaModel {
         public String instructions;
 
         /**
-         * <p>The match rule of the route.</p>
+         * <p>The match rules for the route.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;product_code&quot;:&quot;apigw&quot;}</p>
@@ -563,7 +565,7 @@ public class GetMcpServerResponseBody extends TeaModel {
         public String mcpServerConfig;
 
         /**
-         * <p>The mount ID of the MCP server plugin configuration.</p>
+         * <p>The attachment ID of the MCP server plug-in configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>pa-adfaefwaef</p>
@@ -599,7 +601,7 @@ public class GetMcpServerResponseBody extends TeaModel {
         public Boolean mcpStatisticsEnable;
 
         /**
-         * <p>The information about the MCP server synced and hosted by Nacos.</p>
+         * <p>The information about the Nacos-synchronized managed MCP.</p>
          */
         @NameInMap("nacosMcpSyncInfo")
         public GetMcpServerResponseBodyDataNacosMcpSyncInfo nacosMcpSyncInfo;
@@ -614,7 +616,7 @@ public class GetMcpServerResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The protocol.</p>
+         * <p>The service protocol.</p>
          * 
          * <strong>example:</strong>
          * <p>HTTP</p>

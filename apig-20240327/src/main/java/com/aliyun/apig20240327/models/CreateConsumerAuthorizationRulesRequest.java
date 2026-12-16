@@ -31,7 +31,17 @@ public class CreateConsumerAuthorizationRulesRequest extends TeaModel {
          * <p>env-******</p>
          */
         @NameInMap("environmentId")
+        @Deprecated
         public String environmentId;
+
+        /**
+         * <p>The gateway ID. When provided, the server validates ownership and resolves the unique active default environment of this gateway. When provided together with environmentId, both must belong to the same gateway.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>gw-xxxxxxxx</p>
+         */
+        @NameInMap("gatewayId")
+        public String gatewayId;
 
         /**
          * <p>The ID of the parent resource.</p>
@@ -62,12 +72,21 @@ public class CreateConsumerAuthorizationRulesRequest extends TeaModel {
             return TeaModel.build(map, self);
         }
 
+        @Deprecated
         public CreateConsumerAuthorizationRulesRequestAuthorizationRulesResourceIdentifier setEnvironmentId(String environmentId) {
             this.environmentId = environmentId;
             return this;
         }
         public String getEnvironmentId() {
             return this.environmentId;
+        }
+
+        public CreateConsumerAuthorizationRulesRequestAuthorizationRulesResourceIdentifier setGatewayId(String gatewayId) {
+            this.gatewayId = gatewayId;
+            return this;
+        }
+        public String getGatewayId() {
+            return this.gatewayId;
         }
 
         public CreateConsumerAuthorizationRulesRequestAuthorizationRulesResourceIdentifier setParentResourceId(String parentResourceId) {
@@ -116,7 +135,7 @@ public class CreateConsumerAuthorizationRulesRequest extends TeaModel {
         public String consumerId;
 
         /**
-         * <p>The expiration mode. Only LongTerm is supported.</p>
+         * <p>The expiration mode. Currently, only LongTerm is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>LongTerm</p>
@@ -143,7 +162,7 @@ public class CreateConsumerAuthorizationRulesRequest extends TeaModel {
         public String principalType;
 
         /**
-         * <p>The resource identifier, which is provided to non-standard code sources as a unique identifier for namespace reuse.</p>
+         * <p>The resource identifier, which is provided to non-standard code sources as a unique identifier for space reuse.</p>
          */
         @NameInMap("resourceIdentifier")
         public CreateConsumerAuthorizationRulesRequestAuthorizationRulesResourceIdentifier resourceIdentifier;

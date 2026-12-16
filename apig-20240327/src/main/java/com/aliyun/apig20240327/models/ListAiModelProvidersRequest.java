@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAiModelProvidersRequest extends TeaModel {
     /**
-     * <p>The ID of the AI target instance. The specified instance must exist, belong to the current account, and be an AI target instance.</p>
+     * <p>The ID of the AI gateway instance. The target instance must exist, belong to the current account, and be of the AI gateway type.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -13,6 +13,12 @@ public class ListAiModelProvidersRequest extends TeaModel {
      */
     @NameInMap("gatewayId")
     public String gatewayId;
+
+    /**
+     * <p>Specifies whether to return the system model aliases available to the current customer and their supported protocol paths.</p>
+     */
+    @NameInMap("includeTaskScenarioModels")
+    public Boolean includeTaskScenarioModels;
 
     /**
      * <p>The page number. Default value: 1. The value must be greater than or equal to 1.</p>
@@ -52,6 +58,14 @@ public class ListAiModelProvidersRequest extends TeaModel {
     }
     public String getGatewayId() {
         return this.gatewayId;
+    }
+
+    public ListAiModelProvidersRequest setIncludeTaskScenarioModels(Boolean includeTaskScenarioModels) {
+        this.includeTaskScenarioModels = includeTaskScenarioModels;
+        return this;
+    }
+    public Boolean getIncludeTaskScenarioModels() {
+        return this.includeTaskScenarioModels;
     }
 
     public ListAiModelProvidersRequest setPageNumber(Integer pageNumber) {

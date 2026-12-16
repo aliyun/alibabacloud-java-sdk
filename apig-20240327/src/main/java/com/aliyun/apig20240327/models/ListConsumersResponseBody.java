@@ -76,7 +76,7 @@ public class ListConsumersResponseBody extends TeaModel {
 
     public static class ListConsumersResponseBodyDataExpirationSummary extends TeaModel {
         /**
-         * <p>The number of unexpired consumers with a remaining validity period of no more than seven days, including those that are manually disabled.</p>
+         * <p>The number of unexpired consumers with a remaining validity period of seven days or less, including those that are manually disabled.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -172,13 +172,22 @@ public class ListConsumersResponseBody extends TeaModel {
         public Long expireAt;
 
         /**
-         * <p>The validity status. Valid values: Permanent, InEffect, AboutToExpire, and Expired. The status is accurate to the second. A remaining time of exactly seven days is classified as AboutToExpire, and an exact expiration time is classified as Expired.</p>
+         * <p>The expiration status. Valid values: Permanent, InEffect, AboutToExpire, and Expired. The status is accurate to the second. A remaining validity period of exactly seven days is classified as AboutToExpire, and an expired status is classified as Expired.</p>
          * 
          * <strong>example:</strong>
          * <p>InEffect</p>
          */
         @NameInMap("expireStatus")
         public String expireStatus;
+
+        /**
+         * <p>The saved extended information of the consumer.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>partner-a</p>
+         */
+        @NameInMap("extInfo")
+        public String extInfo;
 
         /**
          * <p>The consumer name.</p>
@@ -259,6 +268,14 @@ public class ListConsumersResponseBody extends TeaModel {
             return this.expireStatus;
         }
 
+        public ListConsumersResponseBodyDataItems setExtInfo(String extInfo) {
+            this.extInfo = extInfo;
+            return this;
+        }
+        public String getExtInfo() {
+            return this.extInfo;
+        }
+
         public ListConsumersResponseBodyDataItems setName(String name) {
             this.name = name;
             return this;
@@ -279,7 +296,7 @@ public class ListConsumersResponseBody extends TeaModel {
 
     public static class ListConsumersResponseBodyData extends TeaModel {
         /**
-         * <p>The expiration reminder count for all consumers under the same account and gateway type. This count is not affected by name filters, status filters, or pagination. This field is returned only when includeExpirationSummary is set to true.</p>
+         * <p>The count of expiration reminders for all consumers under the same account and gateway type. This count is not affected by name, status filters, or pagination. This field is returned only when includeExpirationSummary is set to true.</p>
          */
         @NameInMap("expirationSummary")
         public ListConsumersResponseBodyDataExpirationSummary expirationSummary;

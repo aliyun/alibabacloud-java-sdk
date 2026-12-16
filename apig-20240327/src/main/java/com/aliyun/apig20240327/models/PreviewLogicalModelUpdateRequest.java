@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class PreviewLogicalModelUpdateRequest extends TeaModel {
     /**
-     * <p>The call strategy, which is required for new Auto write requests. Valid values: balanced, cheap, fast, and quality. The new version uses only the basic call name. Do not submit this parameter for Mapping or Weighted. The server performs conditional validation.</p>
+     * <p>The call strategy. This parameter is required for new Auto write requests. Valid values: balanced, cheap, fast, and quality. The new version uses only the basic call name. Do not submit this parameter for Mapping or Weighted. The server performs conditional validation.</p>
      * 
      * <strong>example:</strong>
      * <p>balanced</p>
@@ -14,14 +14,14 @@ public class PreviewLogicalModelUpdateRequest extends TeaModel {
     public String callStrategy;
 
     /**
-     * <p>An ordered list of up to 5 fallback targets. The targets are deduplicated by the actual card ID. This can be an empty array.</p>
+     * <p>The ordered fallback targets. A maximum of five targets are allowed. They are deduplicated by the actual card ID and can be an empty array.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("fallbackTargets")
     public java.util.List<PreviewLogicalModelUpdateRequestFallbackTargets> fallbackTargets;
 
     /**
-     * <p>The client logical call name. The value can be up to 256 bytes in UTF-8 encoding, must not contain spaces or slashes, and must not start with auto.</p>
+     * <p>The client logical call name. It must be encoded in UTF-8 and up to 256 bytes in length. It cannot contain spaces or slashes, or start with auto.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -31,7 +31,7 @@ public class PreviewLogicalModelUpdateRequest extends TeaModel {
     public String name;
 
     /**
-     * <p>The response model type. If set to Actual, the public name of the actual model is returned. If set to Logical, the entry name is returned, including SSE.</p>
+     * <p>The response model. If this parameter is set to Actual, the public name of the actual model is returned. If this parameter is set to Logical, the entry name is returned, including Server-Sent Events (SSE).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -41,7 +41,7 @@ public class PreviewLogicalModelUpdateRequest extends TeaModel {
     public String responseModel;
 
     /**
-     * <p>The routing policy. Valid values: Mapping, Weighted, and Auto. If you set this parameter to Auto, targets must be an empty array and slots is required.</p>
+     * <p>The routing policy. Valid values: Mapping, Weighted, and Auto. If this parameter is set to Auto, targets must be an empty array and slots is required.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -51,13 +51,13 @@ public class PreviewLogicalModelUpdateRequest extends TeaModel {
     public String routingPolicy;
 
     /**
-     * <p>The slots configuration, which is submitted only for Auto. Each of the simple, standard, and complex slots requires 1 to 3 source cards. Cards across the three slots are globally deduplicated by modelCardId. Omit this parameter for Mapping or Weighted.</p>
+     * <p>The slots. This parameter is submitted only for Auto. Each of the simple, standard, and complex slots requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId. Omit this parameter for Mapping and Weighted.</p>
      */
     @NameInMap("slots")
     public PreviewLogicalModelUpdateRequestSlots slots;
 
     /**
-     * <p>The primary targets. For Mapping, exactly one item is required. For Weighted, the sum of the original relative weights must be greater than 0. For Auto, this must be an empty array.</p>
+     * <p>The primary targets. For Mapping, exactly one target is allowed. For Weighted, the sum of the original relative weights must be greater than 0. For Auto, this parameter must be an empty array.</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("targets")
@@ -152,7 +152,7 @@ public class PreviewLogicalModelUpdateRequest extends TeaModel {
 
     public static class PreviewLogicalModelUpdateRequestSlotsComplex extends TeaModel {
         /**
-         * <p>The actual source card ID within the same instance, which starts with msc-. VM or service overrides are not supported.</p>
+         * <p>The actual source card ID within the same instance. The ID starts with msc-. VMs or service overrides are not supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -178,7 +178,7 @@ public class PreviewLogicalModelUpdateRequest extends TeaModel {
 
     public static class PreviewLogicalModelUpdateRequestSlotsSimple extends TeaModel {
         /**
-         * <p>The actual source card ID within the same instance, which starts with msc-. VM or service overrides are not supported.</p>
+         * <p>The actual source card ID within the same instance. The ID starts with msc-. VMs or service overrides are not supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -204,7 +204,7 @@ public class PreviewLogicalModelUpdateRequest extends TeaModel {
 
     public static class PreviewLogicalModelUpdateRequestSlotsStandard extends TeaModel {
         /**
-         * <p>The actual source card ID within the same instance, which starts with msc-. VM or service overrides are not supported.</p>
+         * <p>The actual source card ID within the same instance. The ID starts with msc-. VMs or service overrides are not supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -230,21 +230,21 @@ public class PreviewLogicalModelUpdateRequest extends TeaModel {
 
     public static class PreviewLogicalModelUpdateRequestSlots extends TeaModel {
         /**
-         * <p>The complex slot, which requires 1 to 3 source cards. Cards across the three slots are globally deduplicated by modelCardId.</p>
+         * <p>The complex slot. It requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("complex")
         public java.util.List<PreviewLogicalModelUpdateRequestSlotsComplex> complex;
 
         /**
-         * <p>The simple slot, which requires 1 to 3 source cards. Cards across the three slots are globally deduplicated by modelCardId.</p>
+         * <p>The simple slot. It requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("simple")
         public java.util.List<PreviewLogicalModelUpdateRequestSlotsSimple> simple;
 
         /**
-         * <p>The standard slot, which requires 1 to 3 source cards. Cards across the three slots are globally deduplicated by modelCardId.</p>
+         * <p>The standard slot. It requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("standard")
@@ -283,7 +283,7 @@ public class PreviewLogicalModelUpdateRequest extends TeaModel {
 
     public static class PreviewLogicalModelUpdateRequestTargets extends TeaModel {
         /**
-         * <p>The actual source model card ID within the same instance, which starts with msc-. VM or service overrides are not supported.</p>
+         * <p>The actual source model card ID within the same instance. The ID starts with msc-. VMs or service overrides are not supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -293,7 +293,7 @@ public class PreviewLogicalModelUpdateRequest extends TeaModel {
         public String modelCardId;
 
         /**
-         * <p>The weight value. Valid values: integers from 0 to 10000. The original value is preserved. For Mapping, 0 is allowed.</p>
+         * <p>The weight. It must be an integer from 0 to 10000 and is saved as the original value. A value of 0 is allowed for Mapping.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
