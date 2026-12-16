@@ -11,7 +11,7 @@ public class DescribeBackupPolicyResponseBody extends TeaModel {
     public DescribeBackupPolicyResponseBodyData data;
 
     /**
-     * <p>The message returned. If the request is successful, success is returned. If the request fails, the corresponding error code is returned.</p>
+     * <p>The returned message. If the request is successful, success is returned. If an error occurs, the corresponding error code is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>success</p>
@@ -76,7 +76,7 @@ public class DescribeBackupPolicyResponseBody extends TeaModel {
 
     public static class DescribeBackupPolicyResponseBodyData extends TeaModel {
         /**
-         * <p>The backup cycle. You must specify at least 2 days. The value is a 7-digit string. Each digit from left to right indicates whether backup is enabled from Monday to Sunday. A value of 0 indicates that backup is disabled, and a value of 1 indicates that backup is enabled:</p>
+         * <p>The backup cycle. You must specify at least 2 days. The value is a 7-digit number. Each digit from left to right indicates whether backup is enabled from Monday to Sunday. A value of 0 indicates that backup is disabled, and a value of 1 indicates that backup is enabled:</p>
          * <ul>
          * <li>First digit: Monday</li>
          * <li>Second digit: Tuesday</li>
@@ -197,7 +197,13 @@ public class DescribeBackupPolicyResponseBody extends TeaModel {
         public String destCrossRegion;
 
         /**
-         * <p>Indicates whether binary logs are forcibly cleared when the space usage of the instance is excessively high. A value of 1 indicates yes, and a value of 0 indicates no.</p>
+         * <p>Indicates whether immutable backup is enabled. A value of true indicates that immutable backup is enabled, and a value of false indicates that immutable backup is disabled. After immutable backup is enabled, it cannot be disabled.</p>
+         */
+        @NameInMap("EnableImmutableBackup")
+        public Boolean enableImmutableBackup;
+
+        /**
+         * <p>Indicates whether binary logs are forcibly cleared when the instance space usage is excessively high. A value of 1 indicates yes, and a value of 0 indicates no.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -218,7 +224,7 @@ public class DescribeBackupPolicyResponseBody extends TeaModel {
         public Boolean isCrossRegionLogBackupEnabled;
 
         /**
-         * <p>Indicates whether backup is enabled. The value is fixed as 1, which indicates that backup is enabled.</p>
+         * <p>Indicates whether backup is enabled. The value is fixed to 1, which indicates that backup is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -227,7 +233,7 @@ public class DescribeBackupPolicyResponseBody extends TeaModel {
         public Integer isEnabled;
 
         /**
-         * <p>The retention period of local log backups, in hours. Valid values: 0 to 7 × 24. A value of 0 indicates that local log backups are not retained. Default value: 7.</p>
+         * <p>The retention period of local log backups, in hours. Valid values: 0 to 168 (7 × 24). A value of 0 indicates that log backups are not retained. Default value: 7.</p>
          * 
          * <strong>example:</strong>
          * <p>7</p>
@@ -245,7 +251,7 @@ public class DescribeBackupPolicyResponseBody extends TeaModel {
         public Integer localLogRetentionNumber;
 
         /**
-         * <p>The maximum space usage of binary logs. The parameter value ranges from 0 to 50. This is a loop space. Default value: 30.</p>
+         * <p>The maximum space usage for binary logs. The parameter value ranges from 0 to 50. This is a loop space. Default value: 30.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -361,6 +367,14 @@ public class DescribeBackupPolicyResponseBody extends TeaModel {
         }
         public String getDestCrossRegion() {
             return this.destCrossRegion;
+        }
+
+        public DescribeBackupPolicyResponseBodyData setEnableImmutableBackup(Boolean enableImmutableBackup) {
+            this.enableImmutableBackup = enableImmutableBackup;
+            return this;
+        }
+        public Boolean getEnableImmutableBackup() {
+            return this.enableImmutableBackup;
         }
 
         public DescribeBackupPolicyResponseBodyData setForceCleanOnHighSpaceUsage(Integer forceCleanOnHighSpaceUsage) {

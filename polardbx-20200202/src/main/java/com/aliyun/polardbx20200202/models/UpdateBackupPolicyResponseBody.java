@@ -76,7 +76,7 @@ public class UpdateBackupPolicyResponseBody extends TeaModel {
 
     public static class UpdateBackupPolicyResponseBodyData extends TeaModel {
         /**
-         * <p>The backup cycle. Specify at least two days. The value is a 7-digit string, where each digit from left to right represents whether backups are enabled for Monday through Sunday. A value of 0 indicates that backups are disabled, and a value of 1 indicates that backups are enabled:</p>
+         * <p>The backup cycle. You must specify at least two days. The value is a 7-digit number. Each digit from left to right indicates whether backup is enabled from Monday to Sunday. A value of 0 indicates that backup is disabled, and a value of 1 indicates that backup is enabled:</p>
          * <ul>
          * <li>First digit: Monday</li>
          * <li>Second digit: Tuesday</li>
@@ -94,7 +94,7 @@ public class UpdateBackupPolicyResponseBody extends TeaModel {
         public String backupPeriod;
 
         /**
-         * <p>The time when the daily backup starts, in UTC.</p>
+         * <p>The daily backup start time in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>03:00Z</p>
@@ -103,7 +103,7 @@ public class UpdateBackupPolicyResponseBody extends TeaModel {
         public String backupPlanBegin;
 
         /**
-         * <p>The retention period of the backup set, in days.</p>
+         * <p>The retention period of backup sets, in days.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -112,7 +112,7 @@ public class UpdateBackupPolicyResponseBody extends TeaModel {
         public Integer backupSetRetention;
 
         /**
-         * <p>The backup type. A value of 0 indicates a quick backup.</p>
+         * <p>The backup type. A value of 0 indicates quick backup.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -134,7 +134,7 @@ public class UpdateBackupPolicyResponseBody extends TeaModel {
         public String backupWay;
 
         /**
-         * <p>The interval at which cold data is backed up, in days. Valid values: 1 to 59.</p>
+         * <p>The interval for cold data backups, in days. Valid values: 1 to 59.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -161,7 +161,7 @@ public class UpdateBackupPolicyResponseBody extends TeaModel {
         public Integer crossRegionDataBackupRetention;
 
         /**
-         * <p>The number of days selected for cross-region backups.</p>
+         * <p>The number of days selected for cross-region backup.</p>
          * 
          * <strong>example:</strong>
          * <p>3,7,1,5,6,2,4</p>
@@ -188,7 +188,7 @@ public class UpdateBackupPolicyResponseBody extends TeaModel {
         public String DBInstanceName;
 
         /**
-         * <p>The destination region for cross-region backups.</p>
+         * <p>The destination region for cross-region backup.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-shanghai</p>
@@ -197,7 +197,13 @@ public class UpdateBackupPolicyResponseBody extends TeaModel {
         public String destCrossRegion;
 
         /**
-         * <p>Specifies whether to forcibly clear binary logs when the storage usage of the instance is excessively high. A value of 1 indicates yes, and a value of 0 indicates no.</p>
+         * <p>Indicates whether immutable backup is enabled. A value of true indicates that immutable backup is enabled, and a value of false indicates that immutable backup is disabled. After it is enabled, it cannot be disabled.</p>
+         */
+        @NameInMap("EnableImmutableBackup")
+        public Boolean enableImmutableBackup;
+
+        /**
+         * <p>Indicates whether to forcibly clear binary logs when the space usage of the instance is excessively high. A value of 1 indicates yes, and a value of 0 indicates no.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -206,19 +212,19 @@ public class UpdateBackupPolicyResponseBody extends TeaModel {
         public Integer forceCleanOnHighSpaceUsage;
 
         /**
-         * <p>Specifies whether to enable cross-region data backups. Default value: false.</p>
+         * <p>Specifies whether to enable cross-region data backup. Default value: false.</p>
          */
         @NameInMap("IsCrossRegionDataBackupEnabled")
         public Boolean isCrossRegionDataBackupEnabled;
 
         /**
-         * <p>Specifies whether to enable cross-region log backups. Default value: false.</p>
+         * <p>Specifies whether to enable cross-region log backup. Default value: false.</p>
          */
         @NameInMap("IsCrossRegionLogBackupEnabled")
         public Boolean isCrossRegionLogBackupEnabled;
 
         /**
-         * <p>Specifies whether to enable backups. The fixed value is 1, which indicates that backups are enabled.</p>
+         * <p>Specifies whether to enable backup. The value is fixed to 1, which indicates that backup is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -227,7 +233,7 @@ public class UpdateBackupPolicyResponseBody extends TeaModel {
         public Integer isEnabled;
 
         /**
-         * <p>The local retention period of log backups, in hours. Valid values: 0 to 168. A value of 0 indicates that log backups are not retained. Default value: 7.</p>
+         * <p>The local retention period of log backups, in hours. Valid values: 0 to 168 (7 × 24). A value of 0 indicates that log backups are not retained. Default value: 7.</p>
          * 
          * <strong>example:</strong>
          * <p>7</p>
@@ -245,7 +251,7 @@ public class UpdateBackupPolicyResponseBody extends TeaModel {
         public Integer localLogRetentionNumber;
 
         /**
-         * <p>The maximum space usage for binary logs. The parameter value ranges from 0 to 50. This is a loop space. Default value: 30.</p>
+         * <p>The maximum space usage of local binary logs. The parameter size is 0 to 50. This is a loop space. Default value: 30.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -361,6 +367,14 @@ public class UpdateBackupPolicyResponseBody extends TeaModel {
         }
         public String getDestCrossRegion() {
             return this.destCrossRegion;
+        }
+
+        public UpdateBackupPolicyResponseBodyData setEnableImmutableBackup(Boolean enableImmutableBackup) {
+            this.enableImmutableBackup = enableImmutableBackup;
+            return this;
+        }
+        public Boolean getEnableImmutableBackup() {
+            return this.enableImmutableBackup;
         }
 
         public UpdateBackupPolicyResponseBodyData setForceCleanOnHighSpaceUsage(Integer forceCleanOnHighSpaceUsage) {
