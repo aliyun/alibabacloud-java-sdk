@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class JobSpec extends TeaModel {
     /**
-     * <p>The specified node scheduling configuration.</p>
+     * <p>The designated node scheduling configuration.</p>
      */
     @NameInMap("AssignNodeSpec")
     public AssignNodeSpec assignNodeSpec;
 
     /**
-     * <p>The auto scaling configuration.</p>
+     * <p>The automatic scaling configuration.</p>
      */
     @NameInMap("AutoScalingSpec")
     public AutoScalingSpec autoScalingSpec;
@@ -32,7 +32,7 @@ public class JobSpec extends TeaModel {
     public String driver;
 
     /**
-     * <p>The hardware specifications of the worker. For a detailed list of specifications, see <a href="https://help.aliyun.com/document_detail/171758.html">PAI-DLC billing overview</a>.&gt;Notice: Prices vary by specification.</p>
+     * <p>The hardware specifications of the worker. For a detailed list of specifications, refer to <a href="https://help.aliyun.com/document_detail/171758.html">PAI-DLC billing</a>.&gt;Notice: Prices vary by specification.</p>
      * 
      * <strong>example:</strong>
      * <p>ecs.c6.large</p>
@@ -41,7 +41,7 @@ public class JobSpec extends TeaModel {
     public String ecsSpec;
 
     /**
-     * <p>The list of candidate instance types for this role to participate in elastic spot bidding.</p>
+     * <p>The list of candidate instance specifications for elastic spot bidding for this role.</p>
      */
     @NameInMap("ElasticSpotSpecs")
     public java.util.List<ElasticSpotSpec> elasticSpotSpecs;
@@ -59,7 +59,7 @@ public class JobSpec extends TeaModel {
     public HyperNodeSchedulingConfig hyperNodeSchedulingConfig;
 
     /**
-     * <p>The runtime image URL for this type of worker. You can call <a href="https://help.aliyun.com/document_detail/449118.html">ListImages</a> to obtain images provided by the PAI platform. You can also specify a public third-party image.</p>
+     * <p>The runtime image URL for this type of worker. You can call <a href="https://help.aliyun.com/document_detail/449118.html">ListImages</a> to obtain images provided by the PAI platform. You can also specify a third-party public image.</p>
      * 
      * <strong>example:</strong>
      * <p>registry-vpc.cn-hangzhou.aliyuncs.com/cloud-dsw/tensorflow:1.12PAI-gpu-py36-cu101-ubuntu18.04</p>
@@ -74,14 +74,14 @@ public class JobSpec extends TeaModel {
     public ImageConfig imageConfig;
 
     /**
-     * <p><strong>[Deprecated]</strong> This field is misspelled and deprecated.</p>
+     * <p><strong>[Deprecated]</strong> This field is deprecated due to a spelling error.</p>
      */
     @NameInMap("IsCheif")
     @Deprecated
     public Boolean isCheif;
 
     /**
-     * <p>Specifies whether this role is the chief role. Only one chief role is allowed.</p>
+     * <p>Specifies whether this role is the Chief role. Only one Chief role is allowed.</p>
      */
     @NameInMap("IsChief")
     public Boolean isChief;
@@ -135,6 +135,21 @@ public class JobSpec extends TeaModel {
     public String restartPolicy;
 
     /**
+     * <p>Applies only to asynchronous CustomJobs. Valid values:</p>
+     * <ul>
+     * <li>Pod: Rebuilds only the failed pod.</li>
+     * <li>Role: Rebuilds all pods of the failed role.</li>
+     * <li>Job: Rebuilds the entire job.
+     * If you do not specify this parameter, the job-level recovery behavior is used.</li>
+     * </ul>
+     * 
+     * <strong>example:</strong>
+     * <p>Role</p>
+     */
+    @NameInMap("RestartScope")
+    public String restartScope;
+
+    /**
      * <p>The service configuration.</p>
      */
     @NameInMap("ServiceSpec")
@@ -159,7 +174,7 @@ public class JobSpec extends TeaModel {
     public SystemDisk systemDisk;
 
     /**
-     * <p>The type is closely related to the job type. Different job types support different worker types.</p>
+     * <p>The type. The type is closely related to the job type. Different job types support different worker types.</p>
      * <ul>
      * <li><p><strong>TFJob</strong>: Supports Chief, PS, Worker, Evaluator, and GraphLearn.</p>
      * </li>
@@ -174,7 +189,7 @@ public class JobSpec extends TeaModel {
      * <li><p><strong>RayJob</strong>: Supports Head, Worker, and Worker[-xxx].</p>
      * </li>
      * </ul>
-     * <p>The Master role in PyTorchJob, XGBoostJob, OneFlowJob, and ElasticBatch is optional. If not specified, the system automatically assigns the first worker node as the master.</p>
+     * <p>The Master role in PyTorchJob, XGBoostJob, OneFlowJob, and ElasticBatch is optional. If it is not specified, the system automatically assigns the first Worker node as the Master.</p>
      * 
      * <strong>example:</strong>
      * <p>Worker</p>
@@ -349,6 +364,14 @@ public class JobSpec extends TeaModel {
     }
     public String getRestartPolicy() {
         return this.restartPolicy;
+    }
+
+    public JobSpec setRestartScope(String restartScope) {
+        this.restartScope = restartScope;
+        return this;
+    }
+    public String getRestartScope() {
+        return this.restartScope;
     }
 
     public JobSpec setServiceSpec(ServiceSpec serviceSpec) {

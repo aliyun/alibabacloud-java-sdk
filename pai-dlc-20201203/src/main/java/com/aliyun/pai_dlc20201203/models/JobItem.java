@@ -41,7 +41,7 @@ public class JobItem extends TeaModel {
     public java.util.List<JobItemDataSources> dataSources;
 
     /**
-     * <p>The display name of the job.</p>
+     * <p>The job name.</p>
      * 
      * <strong>example:</strong>
      * <p>tf-mnist-test</p>
@@ -92,7 +92,7 @@ public class JobItem extends TeaModel {
     public java.util.Map<String, String> envs;
 
     /**
-     * <p>The time when the job was created, in UTC format.</p>
+     * <p>The time when the job was created, in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2025-04-16T07:25:34Z</p>
@@ -128,7 +128,7 @@ public class JobItem extends TeaModel {
     public String gmtModifiedTime;
 
     /**
-     * <p>The time when the job started to run, in UTC format.</p>
+     * <p>The time when the job started to run, in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2025-04-16T07:26:41Z</p>
@@ -146,7 +146,7 @@ public class JobItem extends TeaModel {
     public String gmtStoppedTime;
 
     /**
-     * <p>The time when the job was submitted, in UTC format.</p>
+     * <p>The time when the job was submitted, in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2025-04-16T07:26:14Z</p>
@@ -155,7 +155,7 @@ public class JobItem extends TeaModel {
     public String gmtSubmittedTime;
 
     /**
-     * <p>The time when the job was successfully completed, in UTC format.</p>
+     * <p>The time when the job was successfully completed, in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2025-04-16T07:28:20Z</p>
@@ -329,7 +329,7 @@ public class JobItem extends TeaModel {
     public String resourceName;
 
     /**
-     * <p>The resource quota name.</p>
+     * <p>The name of the resource quota.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -365,7 +365,7 @@ public class JobItem extends TeaModel {
     public Integer retryCount;
 
     /**
-     * <p>The job scheduling strategy.</p>
+     * <p>The scheduling strategy for the job.</p>
      * 
      * <strong>example:</strong>
      * <p>Auto</p>
@@ -393,13 +393,13 @@ public class JobItem extends TeaModel {
     public String status;
 
     /**
-     * <p>The job status transition information.</p>
+     * <p>The status history of the job.</p>
      */
     @NameInMap("StatusHistory")
     public java.util.List<StatusTransitionItem> statusHistory;
 
     /**
-     * <p>The job substatus, such as the preemption retry status.</p>
+     * <p>The sub-status of the job, such as the preemption retry status.</p>
      * 
      * <strong>example:</strong>
      * <p>Restarting</p>
@@ -453,7 +453,7 @@ public class JobItem extends TeaModel {
     public String tenantId;
 
     /**
-     * <p>The directory where the requirements.txt file for third-party libraries is located.</p>
+     * <p>The directory where the requirements.txt file is located.</p>
      * 
      * <strong>example:</strong>
      * <p>/root/code/</p>
@@ -468,7 +468,7 @@ public class JobItem extends TeaModel {
     public java.util.List<String> thirdpartyLibs;
 
     /**
-     * <p>Specifies whether the job uses idle resources.</p>
+     * <p>Specifies whether the job uses oversold resources.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
@@ -477,7 +477,7 @@ public class JobItem extends TeaModel {
     public Boolean useOversoldResource;
 
     /**
-     * <p>The startup command run by each node of the job.</p>
+     * <p>The startup command run on each node of the job.</p>
      * 
      * <strong>example:</strong>
      * <p>python /root/code/mnist.py</p>
@@ -513,7 +513,7 @@ public class JobItem extends TeaModel {
     public JobItemUserVpc userVpc;
 
     /**
-     * <p>The username of the user who submitted the job.</p>
+     * <p>The username of the job submitter.</p>
      * 
      * <strong>example:</strong>
      * <p>pai-dlc-role</p>
@@ -555,6 +555,7 @@ public class JobItem extends TeaModel {
      * <p>sysom</p>
      */
     @NameInMap("supportedProfilingTypes")
+    @Deprecated
     public String supportedProfilingTypes;
 
     public static JobItem build(java.util.Map<String, ?> map) throws Exception {
@@ -1058,6 +1059,7 @@ public class JobItem extends TeaModel {
         return this.workspaceName;
     }
 
+    @Deprecated
     public JobItem setSupportedProfilingTypes(String supportedProfilingTypes) {
         this.supportedProfilingTypes = supportedProfilingTypes;
         return this;
@@ -1188,8 +1190,8 @@ public class JobItem extends TeaModel {
         /**
          * <p>The default routing. Valid values:</p>
          * <ul>
-         * <li>eth0: Uses the default network interface controller (NIC) to access the external network through the public gateway.</li>
-         * <li>eth1: Uses the user elastic network interfaces (ENIs) to access the external network through the private gateway.</li>
+         * <li>eth0: Uses the default network interface controller (NIC) to access external networks through the public gateway.</li>
+         * <li>eth1: Uses the user elastic network interfaces (ENIs) to access external networks through the private gateway.</li>
          * </ul>
          * 
          * <strong>example:</strong>

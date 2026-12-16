@@ -751,10 +751,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before using this API operation, ensure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</p>
+     * <p>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC before you call this operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the dashboard URL of a DLC job if it exists.</p>
+     * <p>Retrieves the dashboard URL of a DLC job, if it exists.</p>
      * 
      * @param request GetDashboardRequest
      * @param headers map
@@ -792,10 +792,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before using this API operation, ensure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</p>
+     * <p>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC before you call this operation.</p>
      * 
      * <b>summary</b> : 
-     * <p>Retrieves the dashboard URL of a DLC job if it exists.</p>
+     * <p>Retrieves the dashboard URL of a DLC job, if it exists.</p>
      * 
      * @param request GetDashboardRequest
      * @return GetDashboardResponse
@@ -1052,7 +1052,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</p>
      * <blockquote>
-     * <p>Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</p>
+     * <p>Notice: The total length of the CreateJob request parameters, including system-generated parameters, cannot exceed 65,536 bytes.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -1132,7 +1132,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <p>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</p>
      * <blockquote>
-     * <p>Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</p>
+     * <p>Notice: The total length of the CreateJob request parameters, including system-generated parameters, cannot exceed 65,536 bytes.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
@@ -1679,7 +1679,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a paginated segment of logs for a specified pod.</p>
+     * <p>Retrieves paginated logs for a specified pod.</p>
      * 
      * @param request GetPodPagedLogsRequest
      * @param headers map
@@ -1753,7 +1753,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a paginated segment of logs for a specified pod.</p>
+     * <p>Retrieves paginated logs for a specified pod.</p>
      * 
      * @param request GetPodPagedLogsRequest
      * @return GetPodPagedLogsResponse

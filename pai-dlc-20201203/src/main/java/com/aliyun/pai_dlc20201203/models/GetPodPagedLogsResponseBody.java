@@ -14,7 +14,7 @@ public class GetPodPagedLogsResponseBody extends TeaModel {
     public String container;
 
     /**
-     * <p>The container information that may be associated with the node.</p>
+     * <p>The information about the containers that may be involved in the node.</p>
      */
     @NameInMap("ContainerInfo")
     public ContainerInfo containerInfo;
@@ -47,7 +47,7 @@ public class GetPodPagedLogsResponseBody extends TeaModel {
     public Integer latestLogOffset;
 
     /**
-     * <p>The list of DLC job logs returned in this query.</p>
+     * <p>The list of DLC job logs returned in the current query.</p>
      */
     @NameInMap("Logs")
     public java.util.List<LogInfo> logs;
@@ -62,7 +62,7 @@ public class GetPodPagedLogsResponseBody extends TeaModel {
     public Integer maxLines;
 
     /**
-     * <p>The ID of the pod that generates the logs to be queried.</p>
+     * <p>The ID of the task node to which the queried logs belong.</p>
      * 
      * <strong>example:</strong>
      * <p>dlcxxxxxx-master-0</p>

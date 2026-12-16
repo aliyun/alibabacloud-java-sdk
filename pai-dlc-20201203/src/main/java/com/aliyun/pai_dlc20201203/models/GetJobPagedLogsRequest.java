@@ -23,7 +23,7 @@ public class GetJobPagedLogsRequest extends TeaModel {
     public String endTime;
 
     /**
-     * <p>Specifies whether to ignore log truncation. If this parameter is set to false, single log entries that exceed a specific length threshold are truncated in the response. If this parameter is set to true, no logs are truncated, but the logs may be returned early.</p>
+     * <p>Specifies whether to ignore log truncation. If this parameter is set to false, single log entries that exceed a specific length threshold are truncated. If this parameter is set to true, no logs are truncated, but the logs may be returned early.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -32,7 +32,7 @@ public class GetJobPagedLogsRequest extends TeaModel {
     public Boolean ignoreTruncate;
 
     /**
-     * <p>The search keyword. If this parameter is not empty, only logs that contain the keyword are returned. Default value: empty. If this parameter is left empty, all logs are retrieved. For more information about search rules, see <a href="https://www.alibabacloud.com/help/en/pai/view-training-jobs#2d60e12b946si">View task logs of the node</a>.</p>
+     * <p>The search keyword. If this parameter is not empty, only logs that contain the keyword are returned. The default value is empty, and all logs are retrieved. For more information about search rules, see <a href="https://www.alibabacloud.com/help/en/pai/view-training-jobs#2d60e12b946si">View job logs</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>Error</p>
@@ -59,7 +59,7 @@ public class GetJobPagedLogsRequest extends TeaModel {
     public Integer offset;
 
     /**
-     * <p>The IDs of the pods to be aggregated. Multiple pod IDs are concatenated into a string separated by commas (,). Default value: empty. If this parameter is left empty, the aggregated logs of all nodes are returned.</p>
+     * <p>The IDs of the pods to be aggregated. Separate multiple pod IDs with commas (,). If this parameter is left empty, the aggregated logs of all nodes are returned.</p>
      * 
      * <strong>example:</strong>
      * <p>dlcxxxxxxx-master-0,dlcxxxxxxx-worker-0</p>
@@ -79,9 +79,9 @@ public class GetJobPagedLogsRequest extends TeaModel {
     /**
      * <p>The log source. Valid values:</p>
      * <ul>
-     * <li>stdout: standard output </li>
-     * <li>stderr: standard error</li>
-     * <li>empty: all sources</li>
+     * <li>stdout: Standard output. </li>
+     * <li>stderr: Standard error.</li>
+     * <li>Empty: All logs.</li>
      * </ul>
      * 
      * <strong>example:</strong>

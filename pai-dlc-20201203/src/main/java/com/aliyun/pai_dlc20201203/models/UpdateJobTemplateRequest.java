@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateJobTemplateRequest extends TeaModel {
     /**
-     * <p>The field constraint rules. The key is a JSONPath expression, and the value is the constraint type: locked (locked and cannot be overridden), overridable (can be overridden), or required (required). This parameter must be provided together with Content and cannot be updated separately.</p>
+     * <p>The field constraint rules. The key is a JSONPath expression, and the value is the constraint type: locked (locked and cannot be overridden), overridable (can be overridden), or required (required). This parameter must be provided together with Content and cannot be updated independently.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;JobSpecs[0].Image&quot;:&quot;locked&quot;,&quot;UserCommand&quot;:&quot;locked&quot;,&quot;JobType&quot;:&quot;locked&quot;}</p>
@@ -32,7 +32,7 @@ public class UpdateJobTemplateRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The user-defined key-value metadata.</p>
+     * <p>The user-defined key-value pair metadata.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>

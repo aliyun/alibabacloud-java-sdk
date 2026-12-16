@@ -4,28 +4,63 @@ package com.aliyun.pai_dlc20201203.models;
 import com.aliyun.tea.*;
 
 public class LogInfo extends TeaModel {
+    /**
+     * <p>The text content of the log.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>Network is under initialization...</p>
+     */
     @NameInMap("Content")
     public String content;
 
+    /**
+     * <p>The ID of the log, which is used to retrieve the related context.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>4|xxxxxx|x|x%xxxxxx-x</p>
+     */
     @NameInMap("Id")
     public String id;
 
+    /**
+     * <p>Indicates whether the log is truncated. A value of true indicates that the log is truncated. A value of false indicates that the log is not truncated.</p>
+     */
     @NameInMap("IsTruncated")
     public Boolean isTruncated;
 
+    /**
+     * <p>The ID of the pod to which the log belongs.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>dlcxxxxx-master-0</p>
+     */
     @NameInMap("PodId")
     public String podId;
 
+    /**
+     * <p>The UID of the pod to which the log belongs.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>94a7cc7c-xxxx-xxxxx-xxxx-xxxxxx</p>
+     */
     @NameInMap("PodUid")
     public String podUid;
 
     /**
+     * <p>The source of the log.</p>
+     * 
      * <strong>example:</strong>
-     * <p>stderr, stdout</p>
+     * <p>stderr</p>
      */
     @NameInMap("Source")
     public String source;
 
+    /**
+     * <p>The timestamp of the log in UTC.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>2023-11-21T02:59:42Z</p>
+     */
     @NameInMap("Time")
     public String time;
 

@@ -5,10 +5,10 @@ import com.aliyun.tea.*;
 
 public class GetJobResponseBody extends TeaModel {
     /**
-     * <p>The visibility of the task. Valid values:</p>
+     * <p>The visibility of the job. Valid values:</p>
      * <ul>
      * <li>PUBLIC: Visible to all users in this workspace.</li>
-     * <li>PRIVATE: Visible only to you and administrators in this workspace. This is the default value.</li>
+     * <li>PRIVATE (default): Visible only to you and administrators in this workspace.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -51,7 +51,7 @@ public class GetJobResponseBody extends TeaModel {
     public java.util.List<GetJobResponseBodyDataSources> dataSources;
 
     /**
-     * <p>The description of the task.</p>
+     * <p>The description of the job.</p>
      * 
      * <strong>example:</strong>
      * <p>This is a training job</p>
@@ -69,7 +69,7 @@ public class GetJobResponseBody extends TeaModel {
     public String displayName;
 
     /**
-     * <p>The duration of the job, in seconds.</p>
+     * <p>The duration of the task, in seconds.</p>
      * 
      * <strong>example:</strong>
      * <p>3602</p>
@@ -78,7 +78,7 @@ public class GetJobResponseBody extends TeaModel {
     public Long duration;
 
     /**
-     * <p>The parameters for the elastic job.</p>
+     * <p>The elastic job parameters.</p>
      */
     @NameInMap("ElasticSpec")
     public JobElasticSpec elasticSpec;
@@ -111,7 +111,7 @@ public class GetJobResponseBody extends TeaModel {
     public String gmtCreateTime;
 
     /**
-     * <p>The time when the job failed (UTC).</p>
+     * <p>The time when the task failed (UTC).</p>
      * 
      * <strong>example:</strong>
      * <p>2021-01-12T15:36:08Z</p>
@@ -120,7 +120,7 @@ public class GetJobResponseBody extends TeaModel {
     public String gmtFailedTime;
 
     /**
-     * <p>The job end time in UTC.</p>
+     * <p>The job end time (UTC).</p>
      * 
      * <strong>example:</strong>
      * <p>2021-01-12T15:36:08Z</p>
@@ -156,7 +156,7 @@ public class GetJobResponseBody extends TeaModel {
     public String gmtSubmittedTime;
 
     /**
-     * <p>The time when the job ended normally (UTC).</p>
+     * <p>The time when the job completed successfully (UTC).</p>
      * 
      * <strong>example:</strong>
      * <p>2021-01-12T15:36:08Z</p>
@@ -186,7 +186,7 @@ public class GetJobResponseBody extends TeaModel {
     public java.util.List<JobSpec> jobSpecs;
 
     /**
-     * <p>The job type. It is specified by the JobType parameter in the <a href="https://help.aliyun.com/document_detail/459672.html">CreateJob</a> API.</p>
+     * <p>The job type. This is specified by the JobType parameter in the <a href="https://help.aliyun.com/document_detail/459672.html">CreateJob</a> API.</p>
      * 
      * <strong>example:</strong>
      * <p>TFJob</p>
@@ -201,7 +201,7 @@ public class GetJobResponseBody extends TeaModel {
     public java.util.List<GetJobResponseBodyPods> pods;
 
     /**
-     * <p>The priority of the job. Valid values: 1 to 9.</p>
+     * <p>The priority of the task. Valid values: 1 to 9.</p>
      * 
      * <strong>example:</strong>
      * <p>1</p>
@@ -210,7 +210,7 @@ public class GetJobResponseBody extends TeaModel {
     public Integer priority;
 
     /**
-     * <p>The reason code, which classifies the sub-status under the current status.</p>
+     * <p>The reason code, which categorizes the sub-status under the current status.</p>
      * 
      * <strong>example:</strong>
      * <p>JobStoppedByUser</p>
@@ -219,7 +219,7 @@ public class GetJobResponseBody extends TeaModel {
     public String reasonCode;
 
     /**
-     * <p>The detailed description of the reason message.</p>
+     * <p>The detailed description of the status.</p>
      * 
      * <strong>example:</strong>
      * <p>Job is stopped by user.</p>
@@ -306,7 +306,7 @@ public class GetJobResponseBody extends TeaModel {
     public String restartTimes;
 
     /**
-     * <p>The system environment variables grouped by task role.</p>
+     * <p>The system environment variables grouped by job role.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;Worker&quot;:{&quot;OMP_NUM_THREADS&quot;:&quot;4&quot;}}</p>
@@ -330,7 +330,7 @@ public class GetJobResponseBody extends TeaModel {
     public JobSettings settings;
 
     /**
-     * <p>The job status. Valid values:</p>
+     * <p>The running status of the job. Valid values:</p>
      * <ul>
      * <li>Creating</li>
      * <li>Queuing</li>
@@ -360,7 +360,7 @@ public class GetJobResponseBody extends TeaModel {
     public java.util.List<StatusTransitionItem> statusHistory;
 
     /**
-     * <p>The sub-status of the job, such as the preemption retry status.</p>
+     * <p>The job substatus, such as the preemption retry status.</p>
      * 
      * <strong>example:</strong>
      * <p>Restarting</p>
@@ -387,7 +387,7 @@ public class GetJobResponseBody extends TeaModel {
     public String tenantId;
 
     /**
-     * <p>The directory where the third-party library (requirements.txt) file is located.</p>
+     * <p>The directory where the third-party library file (requirements.txt) is located.</p>
      * 
      * <strong>example:</strong>
      * <p>/root/code/</p>
@@ -456,6 +456,7 @@ public class GetJobResponseBody extends TeaModel {
      * <p>sysom</p>
      */
     @NameInMap("supportedProfilingTypes")
+    @Deprecated
     public String supportedProfilingTypes;
 
     public static GetJobResponseBody build(java.util.Map<String, ?> map) throws Exception {
@@ -879,6 +880,7 @@ public class GetJobResponseBody extends TeaModel {
         return this.workspaceName;
     }
 
+    @Deprecated
     public GetJobResponseBody setSupportedProfilingTypes(String supportedProfilingTypes) {
         this.supportedProfilingTypes = supportedProfilingTypes;
         return this;
@@ -1033,7 +1035,7 @@ public class GetJobResponseBody extends TeaModel {
         public String dataSourceId;
 
         /**
-         * <p>The local mount path. This parameter is optional. Default value: empty (which indicates that the mount path in the data source is used).</p>
+         * <p>The local mount path. This parameter is optional. Default value: empty, which indicates that the mount path in the data source is used.</p>
          * 
          * <strong>example:</strong>
          * <p>/mnt/data/</p>
@@ -1042,7 +1044,7 @@ public class GetJobResponseBody extends TeaModel {
         public String mountPath;
 
         /**
-         * <p>The URI of the data source.</p>
+         * <p>The path of the data source.</p>
          * 
          * <strong>example:</strong>
          * <p>oss://bucket.oss-cn-hangzhou-internal.aliyuncs.com/path/</p>
@@ -1101,7 +1103,7 @@ public class GetJobResponseBody extends TeaModel {
         public String gmtCreateTime;
 
         /**
-         * <p>The time when the pod finished running (UTC).</p>
+         * <p>The time when the pod finished (UTC).</p>
          * 
          * <strong>example:</strong>
          * <p>2021-01-12T14:36:01Z</p>
@@ -1179,7 +1181,7 @@ public class GetJobResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The sub-status of the pod, such as the preemption status. Valid values:</p>
+         * <p>The pod substatus, such as the preemption status. Valid values:</p>
          * <ul>
          * <li>Normal</li>
          * <li>Evicted</li>
@@ -1207,6 +1209,7 @@ public class GetJobResponseBody extends TeaModel {
          * <p>sysom</p>
          */
         @NameInMap("supportedProfilingTypes")
+        @Deprecated
         public String supportedProfilingTypes;
 
         public static GetJobResponseBodyPodsHistoryPods build(java.util.Map<String, ?> map) throws Exception {
@@ -1318,6 +1321,7 @@ public class GetJobResponseBody extends TeaModel {
             return this.type;
         }
 
+        @Deprecated
         public GetJobResponseBodyPodsHistoryPods setSupportedProfilingTypes(String supportedProfilingTypes) {
             this.supportedProfilingTypes = supportedProfilingTypes;
             return this;
@@ -1348,7 +1352,7 @@ public class GetJobResponseBody extends TeaModel {
         public String gmtCreateTime;
 
         /**
-         * <p>The time when the pod finished running (UTC).</p>
+         * <p>The time when the pod finished (UTC).</p>
          * 
          * <strong>example:</strong>
          * <p>2021-01-12T15:36:05Z</p>
@@ -1439,7 +1443,7 @@ public class GetJobResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The sub-status of the pod, such as the preemption status. Valid values:</p>
+         * <p>The pod substatus, such as the preemption status. Valid values:</p>
          * <ul>
          * <li>Normal</li>
          * <li>Evicted</li>
@@ -1467,6 +1471,7 @@ public class GetJobResponseBody extends TeaModel {
          * <p>sysom</p>
          */
         @NameInMap("supportedProfilingTypes")
+        @Deprecated
         public String supportedProfilingTypes;
 
         public static GetJobResponseBodyPods build(java.util.Map<String, ?> map) throws Exception {
@@ -1586,6 +1591,7 @@ public class GetJobResponseBody extends TeaModel {
             return this.type;
         }
 
+        @Deprecated
         public GetJobResponseBodyPods setSupportedProfilingTypes(String supportedProfilingTypes) {
             this.supportedProfilingTypes = supportedProfilingTypes;
             return this;
@@ -1628,7 +1634,7 @@ public class GetJobResponseBody extends TeaModel {
         public String errorCode;
 
         /**
-         * <p>The fault information.</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>Training process exited unexpectedly.</p>
@@ -1750,7 +1756,7 @@ public class GetJobResponseBody extends TeaModel {
 
     public static class GetJobResponseBodyRestartRecord extends TeaModel {
         /**
-         * <p>The fault information list.</p>
+         * <p>The error message list.</p>
          */
         @NameInMap("DetailErrorInfoList")
         public java.util.List<GetJobResponseBodyRestartRecordDetailErrorInfoList> detailErrorInfoList;
@@ -1765,7 +1771,7 @@ public class GetJobResponseBody extends TeaModel {
         public Long jobRestartCount;
 
         /**
-         * <p>The occurrence phase.</p>
+         * <p>The phase in which the event occurred.</p>
          * 
          * <strong>example:</strong>
          * <p>Running</p>
@@ -1810,13 +1816,31 @@ public class GetJobResponseBody extends TeaModel {
         public String restartFailReason;
 
         /**
-         * <p>The restart level, which can be a pod-level restart or a job-level restart.</p>
+         * <p>The restart level (Pod-level restart or job-level restart).</p>
          * 
          * <strong>example:</strong>
          * <p>JobLevel</p>
          */
         @NameInMap("RestartLevelType")
         public String restartLevelType;
+
+        /**
+         * <p>The list of instance names that are individually rebuilt by Pod in the same recovery batch.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[&quot;dlc1234567890abc-rollout-0&quot;]</p>
+         */
+        @NameInMap("RestartPods")
+        public java.util.List<String> restartPods;
+
+        /**
+         * <p>The list of role names that are rebuilt as a whole group by role in the current recovery batch.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[&quot;trainer&quot;]</p>
+         */
+        @NameInMap("RestartRoles")
+        public java.util.List<String> restartRoles;
 
         /**
          * <p>The restart status.</p>
@@ -1905,6 +1929,22 @@ public class GetJobResponseBody extends TeaModel {
             return this.restartLevelType;
         }
 
+        public GetJobResponseBodyRestartRecord setRestartPods(java.util.List<String> restartPods) {
+            this.restartPods = restartPods;
+            return this;
+        }
+        public java.util.List<String> getRestartPods() {
+            return this.restartPods;
+        }
+
+        public GetJobResponseBodyRestartRecord setRestartRoles(java.util.List<String> restartRoles) {
+            this.restartRoles = restartRoles;
+            return this;
+        }
+        public java.util.List<String> getRestartRoles() {
+            return this.restartRoles;
+        }
+
         public GetJobResponseBodyRestartRecord setRestartStatus(String restartStatus) {
             this.restartStatus = restartStatus;
             return this;
@@ -1925,9 +1965,9 @@ public class GetJobResponseBody extends TeaModel {
 
     public static class GetJobResponseBodyUserVpc extends TeaModel {
         /**
-         * <p>The default route. This parameter is valid only for general compute resources. Valid values:</p>
-         * <p>eth0: Uses the default network interface controller (NIC) to access the external network through the public gateway.
-         * eth1: Uses the user elastic network interfaces (ENIs) to access the external network through the private gateway.</p>
+         * <p>The default routing. This parameter is valid only for general compute resources. Valid values:</p>
+         * <p>eth0: uses the default network interface controller (NIC) to access the external network through the public gateway.
+         * eth1: uses the user elastic network interfaces (ENIs) to access the external network through the private gateway.</p>
          * 
          * <strong>example:</strong>
          * <p>eth0</p>
@@ -1936,7 +1976,7 @@ public class GetJobResponseBody extends TeaModel {
         public String defaultRoute;
 
         /**
-         * <p>The extended CIDR blocks. Example: 192.168.0.1/24.</p>
+         * <p>The extended CIDR block. Example: 192.168.0.1/24.</p>
          */
         @NameInMap("ExtendedCidrs")
         public java.util.List<String> extendedCidrs;
