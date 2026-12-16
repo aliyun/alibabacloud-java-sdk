@@ -102,6 +102,96 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>站点内容聚合</p>
+     * 
+     * @param tmpReq AggregateAppDatabaseRecordsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return AggregateAppDatabaseRecordsResponse
+     */
+    public AggregateAppDatabaseRecordsResponse aggregateAppDatabaseRecordsWithOptions(AggregateAppDatabaseRecordsRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        AggregateAppDatabaseRecordsShrinkRequest request = new AggregateAppDatabaseRecordsShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.filters)) {
+            request.filtersShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.filters, "Filters", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.groupBy)) {
+            request.groupByShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.groupBy, "GroupBy", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.metrics)) {
+            request.metricsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.metrics, "Metrics", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.bizId)) {
+            query.put("BizId", request.bizId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.distinctField)) {
+            query.put("DistinctField", request.distinctField);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.filtersShrink)) {
+            query.put("Filters", request.filtersShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.groupByShrink)) {
+            query.put("GroupBy", request.groupByShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.includeDeleted)) {
+            query.put("IncludeDeleted", request.includeDeleted);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.limit)) {
+            query.put("Limit", request.limit);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.metricsShrink)) {
+            query.put("Metrics", request.metricsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.mode)) {
+            query.put("Mode", request.mode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.table)) {
+            query.put("Table", request.table);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "AggregateAppDatabaseRecords"),
+            new TeaPair("version", "2025-04-29"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new AggregateAppDatabaseRecordsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>站点内容聚合</p>
+     * 
+     * @param request AggregateAppDatabaseRecordsRequest
+     * @return AggregateAppDatabaseRecordsResponse
+     */
+    public AggregateAppDatabaseRecordsResponse aggregateAppDatabaseRecords(AggregateAppDatabaseRecordsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.aggregateAppDatabaseRecordsWithOptions(request, runtime);
+    }
+
+    /**
      * <b>description</b> :
      * <p>Queries the information about the Supabase instance associated with a resource.</p>
      * 
@@ -341,6 +431,162 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public BatchCheckResourceMeasureResponse batchCheckResourceMeasure(BatchCheckResourceMeasureRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.batchCheckResourceMeasureWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Updates site content in batches.</p>
+     * 
+     * @param tmpReq BatchUpdateAppDatabaseRecordsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return BatchUpdateAppDatabaseRecordsResponse
+     */
+    public BatchUpdateAppDatabaseRecordsResponse batchUpdateAppDatabaseRecordsWithOptions(BatchUpdateAppDatabaseRecordsRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        BatchUpdateAppDatabaseRecordsShrinkRequest request = new BatchUpdateAppDatabaseRecordsShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.expectedRevisions)) {
+            request.expectedRevisionsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.expectedRevisions, "ExpectedRevisions", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.filters)) {
+            request.filtersShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.filters, "Filters", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.ids)) {
+            request.idsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.ids, "Ids", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.patch)) {
+            request.patchShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.patch, "Patch", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.bizId)) {
+            query.put("BizId", request.bizId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.expectedRevisionsShrink)) {
+            query.put("ExpectedRevisions", request.expectedRevisionsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.filtersShrink)) {
+            query.put("Filters", request.filtersShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.idsShrink)) {
+            query.put("Ids", request.idsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.limit)) {
+            query.put("Limit", request.limit);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.patchShrink)) {
+            query.put("Patch", request.patchShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.table)) {
+            query.put("Table", request.table);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "BatchUpdateAppDatabaseRecords"),
+            new TeaPair("version", "2025-04-29"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new BatchUpdateAppDatabaseRecordsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Updates site content in batches.</p>
+     * 
+     * @param request BatchUpdateAppDatabaseRecordsRequest
+     * @return BatchUpdateAppDatabaseRecordsResponse
+     */
+    public BatchUpdateAppDatabaseRecordsResponse batchUpdateAppDatabaseRecords(BatchUpdateAppDatabaseRecordsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.batchUpdateAppDatabaseRecordsWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Writes site content in batches.</p>
+     * 
+     * @param tmpReq BatchUpsertAppDatabaseRecordsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return BatchUpsertAppDatabaseRecordsResponse
+     */
+    public BatchUpsertAppDatabaseRecordsResponse batchUpsertAppDatabaseRecordsWithOptions(BatchUpsertAppDatabaseRecordsRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        BatchUpsertAppDatabaseRecordsShrinkRequest request = new BatchUpsertAppDatabaseRecordsShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.records)) {
+            request.recordsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.records, "Records", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.bizId)) {
+            query.put("BizId", request.bizId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.conflictKey)) {
+            query.put("ConflictKey", request.conflictKey);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.limit)) {
+            query.put("Limit", request.limit);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.onExisting)) {
+            query.put("OnExisting", request.onExisting);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.recordsShrink)) {
+            query.put("Records", request.recordsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.table)) {
+            query.put("Table", request.table);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "BatchUpsertAppDatabaseRecords"),
+            new TeaPair("version", "2025-04-29"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new BatchUpsertAppDatabaseRecordsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Writes site content in batches.</p>
+     * 
+     * @param request BatchUpsertAppDatabaseRecordsRequest
+     * @return BatchUpsertAppDatabaseRecordsResponse
+     */
+    public BatchUpsertAppDatabaseRecordsResponse batchUpsertAppDatabaseRecords(BatchUpsertAppDatabaseRecordsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.batchUpsertAppDatabaseRecordsWithOptions(request, runtime);
     }
 
     /**
@@ -1072,6 +1318,68 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public CreateAppChatResponse createAppChat(CreateAppChatRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.createAppChatWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>站点内容创建</p>
+     * 
+     * @param tmpReq CreateAppDatabaseRecordRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateAppDatabaseRecordResponse
+     */
+    public CreateAppDatabaseRecordResponse createAppDatabaseRecordWithOptions(CreateAppDatabaseRecordRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        CreateAppDatabaseRecordShrinkRequest request = new CreateAppDatabaseRecordShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.record)) {
+            request.recordShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.record, "Record", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.bizId)) {
+            query.put("BizId", request.bizId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.recordShrink)) {
+            query.put("Record", request.recordShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.table)) {
+            query.put("Table", request.table);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateAppDatabaseRecord"),
+            new TeaPair("version", "2025-04-29"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateAppDatabaseRecordResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>站点内容创建</p>
+     * 
+     * @param request CreateAppDatabaseRecordRequest
+     * @return CreateAppDatabaseRecordResponse
+     */
+    public CreateAppDatabaseRecordResponse createAppDatabaseRecord(CreateAppDatabaseRecordRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.createAppDatabaseRecordWithOptions(request, runtime);
     }
 
     /**
@@ -1994,6 +2302,66 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public CreateRbacRoleResponse createRbacRole(CreateRbacRoleRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.createRbacRoleWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>站点内容软删</p>
+     * 
+     * @param request DeleteAppDatabaseRecordRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DeleteAppDatabaseRecordResponse
+     */
+    public DeleteAppDatabaseRecordResponse deleteAppDatabaseRecordWithOptions(DeleteAppDatabaseRecordRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.bizId)) {
+            query.put("BizId", request.bizId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.checkReferences)) {
+            query.put("CheckReferences", request.checkReferences);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.expectedRevision)) {
+            query.put("ExpectedRevision", request.expectedRevision);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.id)) {
+            query.put("Id", request.id);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.table)) {
+            query.put("Table", request.table);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DeleteAppDatabaseRecord"),
+            new TeaPair("version", "2025-04-29"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DeleteAppDatabaseRecordResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>站点内容软删</p>
+     * 
+     * @param request DeleteAppDatabaseRecordRequest
+     * @return DeleteAppDatabaseRecordResponse
+     */
+    public DeleteAppDatabaseRecordResponse deleteAppDatabaseRecord(DeleteAppDatabaseRecordRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.deleteAppDatabaseRecordWithOptions(request, runtime);
     }
 
     /**
@@ -3212,6 +3580,84 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public GetAppConversationLockStatusResponse getAppConversationLockStatus(GetAppConversationLockStatusRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.getAppConversationLockStatusWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Retrieves the details of a site content record.</p>
+     * 
+     * @param tmpReq GetAppDatabaseRecordRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetAppDatabaseRecordResponse
+     */
+    public GetAppDatabaseRecordResponse getAppDatabaseRecordWithOptions(GetAppDatabaseRecordRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        GetAppDatabaseRecordShrinkRequest request = new GetAppDatabaseRecordShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.include)) {
+            request.includeShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.include, "Include", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.lookupKey)) {
+            request.lookupKeyShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.lookupKey, "LookupKey", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.bizId)) {
+            query.put("BizId", request.bizId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.id)) {
+            query.put("Id", request.id);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.includeShrink)) {
+            query.put("Include", request.includeShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.includeDeleted)) {
+            query.put("IncludeDeleted", request.includeDeleted);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.includeDeletedChildren)) {
+            query.put("IncludeDeletedChildren", request.includeDeletedChildren);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.lookupKeyShrink)) {
+            query.put("LookupKey", request.lookupKeyShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.table)) {
+            query.put("Table", request.table);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetAppDatabaseRecord"),
+            new TeaPair("version", "2025-04-29"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetAppDatabaseRecordResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Retrieves the details of a site content record.</p>
+     * 
+     * @param request GetAppDatabaseRecordRequest
+     * @return GetAppDatabaseRecordResponse
+     */
+    public GetAppDatabaseRecordResponse getAppDatabaseRecord(GetAppDatabaseRecordRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getAppDatabaseRecordWithOptions(request, runtime);
     }
 
     /**
@@ -4701,10 +5147,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>合作商生图任务查询接口，按任务标识返回当前主账号任务的执行状态、数量统计和成功图片；查询可唤醒后台同步未完成任务。</p>
+     * <p>This operation queries partner image generation tasks. It returns the execution status, quantity statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.</p>
      * 
      * <b>summary</b> : 
-     * <p>查询合作商生图任务</p>
+     * <p>Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the status, quantity statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.</p>
      * 
      * @param request GetImageGenerationTaskForPartnerRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4736,10 +5182,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>合作商生图任务查询接口，按任务标识返回当前主账号任务的执行状态、数量统计和成功图片；查询可唤醒后台同步未完成任务。</p>
+     * <p>This operation queries partner image generation tasks. It returns the execution status, quantity statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.</p>
      * 
      * <b>summary</b> : 
-     * <p>查询合作商生图任务</p>
+     * <p>Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the status, quantity statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.</p>
      * 
      * @param request GetImageGenerationTaskForPartnerRequest
      * @return GetImageGenerationTaskForPartnerResponse
@@ -8273,6 +8719,120 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>站点内容查询</p>
+     * 
+     * @param tmpReq QueryAppDatabaseRecordsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return QueryAppDatabaseRecordsResponse
+     */
+    public QueryAppDatabaseRecordsResponse queryAppDatabaseRecordsWithOptions(QueryAppDatabaseRecordsRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        QueryAppDatabaseRecordsShrinkRequest request = new QueryAppDatabaseRecordsShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.cursor)) {
+            request.cursorShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.cursor, "Cursor", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.filters)) {
+            request.filtersShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.filters, "Filters", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.include)) {
+            request.includeShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.include, "Include", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.orderBy)) {
+            request.orderByShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.orderBy, "OrderBy", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.select)) {
+            request.selectShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.select, "Select", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.bizId)) {
+            query.put("BizId", request.bizId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.cursorShrink)) {
+            query.put("Cursor", request.cursorShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.filtersShrink)) {
+            query.put("Filters", request.filtersShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.includeShrink)) {
+            query.put("Include", request.includeShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.includeDeleted)) {
+            query.put("IncludeDeleted", request.includeDeleted);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.includeDeletedChildren)) {
+            query.put("IncludeDeletedChildren", request.includeDeletedChildren);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.needTotal)) {
+            query.put("NeedTotal", request.needTotal);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.orderByShrink)) {
+            query.put("OrderBy", request.orderByShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.page)) {
+            query.put("Page", request.page);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("PageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.paginationMode)) {
+            query.put("PaginationMode", request.paginationMode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.selectShrink)) {
+            query.put("Select", request.selectShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.table)) {
+            query.put("Table", request.table);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "QueryAppDatabaseRecords"),
+            new TeaPair("version", "2025-04-29"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new QueryAppDatabaseRecordsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>站点内容查询</p>
+     * 
+     * @param request QueryAppDatabaseRecordsRequest
+     * @return QueryAppDatabaseRecordsResponse
+     */
+    public QueryAppDatabaseRecordsResponse queryAppDatabaseRecords(QueryAppDatabaseRecordsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.queryAppDatabaseRecordsWithOptions(request, runtime);
+    }
+
+    /**
      * <b>description</b> :
      * <p>Queries the Supabase instance information corresponding to the resource.</p>
      * 
@@ -10224,6 +10784,96 @@ public class Client extends com.aliyun.teaopenapi.Client {
     }
 
     /**
+     * <b>summary</b> : 
+     * <p>Atomically saves site products, category associations, and SKUs.</p>
+     * 
+     * @param tmpReq SaveAppProductAtomicRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return SaveAppProductAtomicResponse
+     */
+    public SaveAppProductAtomicResponse saveAppProductAtomicWithOptions(SaveAppProductAtomicRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        SaveAppProductAtomicShrinkRequest request = new SaveAppProductAtomicShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.categoryIds)) {
+            request.categoryIdsShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.categoryIds, "CategoryIds", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.product)) {
+            request.productShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.product, "Product", "json");
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.skus)) {
+            request.skusShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.skus, "Skus", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.bizId)) {
+            query.put("BizId", request.bizId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.categoryIdsShrink)) {
+            query.put("CategoryIds", request.categoryIdsShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.expectedRevision)) {
+            query.put("ExpectedRevision", request.expectedRevision);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.externalSyncKey)) {
+            query.put("ExternalSyncKey", request.externalSyncKey);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.productShrink)) {
+            query.put("Product", request.productShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.productId)) {
+            query.put("ProductId", request.productId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.skusShrink)) {
+            query.put("Skus", request.skusShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.syncMode)) {
+            query.put("SyncMode", request.syncMode);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "SaveAppProductAtomic"),
+            new TeaPair("version", "2025-04-29"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new SaveAppProductAtomicResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Atomically saves site products, category associations, and SKUs.</p>
+     * 
+     * @param request SaveAppProductAtomicRequest
+     * @return SaveAppProductAtomicResponse
+     */
+    public SaveAppProductAtomicResponse saveAppProductAtomic(SaveAppProductAtomicRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.saveAppProductAtomicWithOptions(request, runtime);
+    }
+
+    /**
      * <b>description</b> :
      * <p>Retrieves the configuration information of the code generation plug-in.</p>
      * 
@@ -10785,10 +11435,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>合作商异步批量生图接口，按提交项生成图片并在受理后返回任务标识；生成过程异步执行，通过查询接口获取任务状态和成功图片。</p>
+     * <p>This API submits asynchronous batch image generation tasks for partners. It generates images based on the submitted items and returns a task ID upon acceptance. The generation process is executed asynchronously. You can use the query API to obtain the task status and successfully generated images.</p>
      * 
      * <b>summary</b> : 
-     * <p>提交合作商异步批量生图任务</p>
+     * <p>Submits image generation items for asynchronous processing by the server and returns a task ID upon successful acceptance. You can use the query API to obtain the execution status and successfully generated images.</p>
      * 
      * @param request SubmitImageGenerationTaskForPartnerRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10832,10 +11482,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>合作商异步批量生图接口，按提交项生成图片并在受理后返回任务标识；生成过程异步执行，通过查询接口获取任务状态和成功图片。</p>
+     * <p>This API submits asynchronous batch image generation tasks for partners. It generates images based on the submitted items and returns a task ID upon acceptance. The generation process is executed asynchronously. You can use the query API to obtain the task status and successfully generated images.</p>
      * 
      * <b>summary</b> : 
-     * <p>提交合作商异步批量生图任务</p>
+     * <p>Submits image generation items for asynchronous processing by the server and returns a task ID upon successful acceptance. You can use the query API to obtain the execution status and successfully generated images.</p>
      * 
      * @param request SubmitImageGenerationTaskForPartnerRequest
      * @return SubmitImageGenerationTaskForPartnerResponse
@@ -11289,6 +11939,72 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public UpdateAppCodeResponse updateAppCode(UpdateAppCodeRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.updateAppCodeWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Updates a site content record.</p>
+     * 
+     * @param tmpReq UpdateAppDatabaseRecordRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateAppDatabaseRecordResponse
+     */
+    public UpdateAppDatabaseRecordResponse updateAppDatabaseRecordWithOptions(UpdateAppDatabaseRecordRequest tmpReq, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(tmpReq);
+        UpdateAppDatabaseRecordShrinkRequest request = new UpdateAppDatabaseRecordShrinkRequest();
+        com.aliyun.openapiutil.Client.convert(tmpReq, request);
+        if (!com.aliyun.teautil.Common.isUnset(tmpReq.patch)) {
+            request.patchShrink = com.aliyun.openapiutil.Client.arrayToStringWithSpecifiedStyle(tmpReq.patch, "Patch", "json");
+        }
+
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.bizId)) {
+            query.put("BizId", request.bizId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.expectedRevision)) {
+            query.put("ExpectedRevision", request.expectedRevision);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.id)) {
+            query.put("Id", request.id);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.patchShrink)) {
+            query.put("Patch", request.patchShrink);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.table)) {
+            query.put("Table", request.table);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateAppDatabaseRecord"),
+            new TeaPair("version", "2025-04-29"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateAppDatabaseRecordResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Updates a site content record.</p>
+     * 
+     * @param request UpdateAppDatabaseRecordRequest
+     * @return UpdateAppDatabaseRecordResponse
+     */
+    public UpdateAppDatabaseRecordResponse updateAppDatabaseRecord(UpdateAppDatabaseRecordRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.updateAppDatabaseRecordWithOptions(request, runtime);
     }
 
     /**

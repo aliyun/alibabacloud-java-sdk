@@ -5,16 +5,23 @@ import com.aliyun.tea.*;
 
 public class SubmitImageGenerationTaskForPartnerResponseBody extends TeaModel {
     /**
+     * <p>The detailed cause of access denial. This parameter is returned only in scenarios such as RAM authentication failures.</p>
+     * 
      * <strong>example:</strong>
      * <p>{}</p>
      */
     @NameInMap("AccessDeniedDetail")
     public String accessDeniedDetail;
 
+    /**
+     * <p>Indicates whether the caller is allowed to retry the current request.</p>
+     */
     @NameInMap("AllowRetry")
     public Boolean allowRetry;
 
     /**
+     * <p>The name of the application that generated the error code.</p>
+     * 
      * <strong>example:</strong>
      * <p>msea-app-builder</p>
      */
@@ -22,6 +29,8 @@ public class SubmitImageGenerationTaskForPartnerResponseBody extends TeaModel {
     public String appName;
 
     /**
+     * <p>The dynamic error code returned by the platform to supplement the specific error.</p>
+     * 
      * <strong>example:</strong>
      * <p>ERROR-oo1</p>
      */
@@ -29,16 +38,23 @@ public class SubmitImageGenerationTaskForPartnerResponseBody extends TeaModel {
     public String dynamicCode;
 
     /**
+     * <p>The dynamic error message used to replace parameter placeholders in the error message.</p>
+     * 
      * <strong>example:</strong>
      * <p>SYSTEM_ERROR</p>
      */
     @NameInMap("DynamicMessage")
     public String dynamicMessage;
 
+    /**
+     * <p>The list of error parameters returned to describe the parameters involved in the error.</p>
+     */
     @NameInMap("ErrorArgs")
     public java.util.List<?> errorArgs;
 
     /**
+     * <p>The error code returned when the request fails. This parameter is empty when the request is successful.</p>
+     * 
      * <strong>example:</strong>
      * <p>PartnerImage.InvalidRequest</p>
      */
@@ -46,16 +62,23 @@ public class SubmitImageGenerationTaskForPartnerResponseBody extends TeaModel {
     public String errorCode;
 
     /**
+     * <p>The error message returned when the request fails. This parameter is empty when the request is successful.</p>
+     * 
      * <strong>example:</strong>
-     * <p>生图参数无效，计量必须指定站点且每批最多10张</p>
+     * <p>Invalid image generation parameters. Metering requires a specified site and a maximum of 10 images per batch</p>
      */
     @NameInMap("ErrorMsg")
     public String errorMsg;
 
+    /**
+     * <p>The business response data, which includes the ID, status, and total number of accepted images of the accepted task.</p>
+     */
     @NameInMap("Module")
     public SubmitImageGenerationTaskForPartnerResponseBodyModule module;
 
     /**
+     * <p>The unique identifier of the request, which is used to locate and troubleshoot call issues.</p>
+     * 
      * <strong>example:</strong>
      * <p>6C6B99AC-39EC-5350-874C-204128C905E6</p>
      */
@@ -63,6 +86,8 @@ public class SubmitImageGenerationTaskForPartnerResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>The root cause error code used to troubleshoot downstream or internal service exceptions.</p>
+     * 
      * <strong>example:</strong>
      * <p>SYSTEM.ERROR</p>
      */
@@ -70,15 +95,23 @@ public class SubmitImageGenerationTaskForPartnerResponseBody extends TeaModel {
     public String rootErrorCode;
 
     /**
+     * <p>The root cause error message used to troubleshoot downstream or internal service exceptions.</p>
+     * 
      * <strong>example:</strong>
-     * <p>系统异常</p>
+     * <p>System exception</p>
      */
     @NameInMap("RootErrorMsg")
     public String rootErrorMsg;
 
+    /**
+     * <p>Indicates whether the submission request is successful. A success only indicates that the task is persistently accepted, not that the image generation is complete.</p>
+     */
     @NameInMap("Success")
     public Boolean success;
 
+    /**
+     * <p>The synchronous processing identifier compatible with the legacy result structure. It does not indicate that the image generation task is synchronously completed.</p>
+     */
     @NameInMap("Synchro")
     public Boolean synchro;
 
@@ -201,6 +234,8 @@ public class SubmitImageGenerationTaskForPartnerResponseBody extends TeaModel {
 
     public static class SubmitImageGenerationTaskForPartnerResponseBodyModule extends TeaModel {
         /**
+         * <p>The status is PENDING for initial acceptance. Idempotent replay returns the current execution status of the original task. For images and partial failures, refer to the snapshot from the query API.</p>
+         * 
          * <strong>example:</strong>
          * <p>PENDING</p>
          */
@@ -208,6 +243,8 @@ public class SubmitImageGenerationTaskForPartnerResponseBody extends TeaModel {
         public String status;
 
         /**
+         * <p>The UUID of the persisted task. Idempotent replay uses the original ID for querying.</p>
+         * 
          * <strong>example:</strong>
          * <p>95495b96-6b2c-4ab6-a0a9-0f318d8c7dd7</p>
          */
@@ -215,6 +252,8 @@ public class SubmitImageGenerationTaskForPartnerResponseBody extends TeaModel {
         public String taskId;
 
         /**
+         * <p>The original total number of accepted images, ranging from 1 to 10. This number does not decrease due to generation failures.</p>
+         * 
          * <strong>example:</strong>
          * <p>1</p>
          */
