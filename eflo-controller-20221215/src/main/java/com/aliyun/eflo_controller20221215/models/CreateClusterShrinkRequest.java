@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateClusterShrinkRequest extends TeaModel {
     /**
-     * <p>The description of the cluster.</p>
+     * <p>The cluster description.</p>
      * 
      * <strong>example:</strong>
      * <p>Standard cluster test</p>
@@ -14,7 +14,7 @@ public class CreateClusterShrinkRequest extends TeaModel {
     public String clusterDescription;
 
     /**
-     * <p>The name of the cluster.</p>
+     * <p>The cluster name.</p>
      * 
      * <strong>example:</strong>
      * <p>Standard_Cluster</p>
@@ -23,7 +23,7 @@ public class CreateClusterShrinkRequest extends TeaModel {
     public String clusterName;
 
     /**
-     * <p>The type of the cluster.</p>
+     * <p>The cluster type.</p>
      * 
      * <strong>example:</strong>
      * <p>Lite</p>
@@ -32,7 +32,7 @@ public class CreateClusterShrinkRequest extends TeaModel {
     public String clusterType;
 
     /**
-     * <p>The components (software instances).</p>
+     * <p>The components, which are software instances.</p>
      */
     @NameInMap("Components")
     public String componentsShrink;

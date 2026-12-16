@@ -14,7 +14,7 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
     public String az;
 
     /**
-     * <p>The ID of the cluster.</p>
+     * <p>The cluster ID.</p>
      * 
      * <strong>example:</strong>
      * <p>i111987311754895199538</p>
@@ -23,7 +23,7 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
     public String clusterId;
 
     /**
-     * <p>The name of the cluster.</p>
+     * <p>The cluster name.</p>
      * 
      * <strong>example:</strong>
      * <p>aliyun-basic-cluster</p>
@@ -32,7 +32,7 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
     public String clusterName;
 
     /**
-     * <p>The creation time in ISO 8601 format.</p>
+     * <p>The creation time. The time is in ISO 8601 format.</p>
      * 
      * <strong>example:</strong>
      * <p>2025-07-07T17:19:42.980000</p>
@@ -50,7 +50,7 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
     public Boolean fileSystemMountEnabled;
 
     /**
-     * <p>The ID of the image.</p>
+     * <p>The image ID.</p>
      * 
      * <strong>example:</strong>
      * <p>i190720111752146430748</p>
@@ -101,6 +101,12 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
     public String machineType;
 
     /**
+     * <p>The network interface parameters.</p>
+     */
+    @NameInMap("NetworkInterface")
+    public java.util.List<DescribeNodeGroupResponseBodyNetworkInterface> networkInterface;
+
+    /**
      * <p>The number of nodes.</p>
      * 
      * <strong>example:</strong>
@@ -110,7 +116,7 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
     public String nodeCount;
 
     /**
-     * <p>The description of the node group.</p>
+     * <p>The node group description.</p>
      * 
      * <strong>example:</strong>
      * <p>lingjun alinux node group</p>
@@ -119,7 +125,7 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
     public String nodeGroupDescription;
 
     /**
-     * <p>The ID of the node group.</p>
+     * <p>The node group ID.</p>
      * 
      * <strong>example:</strong>
      * <p>i120982301752461697971</p>
@@ -128,7 +134,7 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
     public String nodeGroupId;
 
     /**
-     * <p>The name of the node group.</p>
+     * <p>The node group name.</p>
      * 
      * <strong>example:</strong>
      * <p>test-ack</p>
@@ -137,7 +143,7 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
     public String nodeGroupName;
 
     /**
-     * <p>The name of the RAM role for the node. You can call the ListRoles operation of RAM to query the RAM roles that you have created.</p>
+     * <p>The name of the RAM role for the node. You can call the ListRoles operation of the RAM API to query the RAM roles that you have created.</p>
      * 
      * <strong>example:</strong>
      * <p>xianwen-test-ram-role</p>
@@ -161,7 +167,7 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
     public DescribeNodeGroupResponseBodySystemDisk systemDisk;
 
     /**
-     * <p>The update time in ISO 8601 format.</p>
+     * <p>The update time. The time is in ISO 8601 format.</p>
      * 
      * <strong>example:</strong>
      * <p>2025-08-20T11:18:11.164000</p>
@@ -181,7 +187,7 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
     public String userData;
 
     /**
-     * <p>Specifies whether GPU virtualization and partitioning are supported.</p>
+     * <p>Specifies whether GPU virtualization splitting is supported.</p>
      * 
      * <strong>example:</strong>
      * <p>False</p>
@@ -274,6 +280,14 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
         return this.machineType;
     }
 
+    public DescribeNodeGroupResponseBody setNetworkInterface(java.util.List<DescribeNodeGroupResponseBodyNetworkInterface> networkInterface) {
+        this.networkInterface = networkInterface;
+        return this;
+    }
+    public java.util.List<DescribeNodeGroupResponseBodyNetworkInterface> getNetworkInterface() {
+        return this.networkInterface;
+    }
+
     public DescribeNodeGroupResponseBody setNodeCount(String nodeCount) {
         this.nodeCount = nodeCount;
         return this;
@@ -354,9 +368,68 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
         return this.virtualGpuEnabled;
     }
 
+    public static class DescribeNodeGroupResponseBodyNetworkInterface extends TeaModel {
+        /**
+         * <p>The communication mode of the elastic network interface (ENI). Valid values: Standard: uses the TCP communication mode. HighPerformance: enables the Elastic RDMA Interface (ERI) and uses the RDMA communication mode.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Standard</p>
+         */
+        @NameInMap("NetworkInterfaceTrafficMode")
+        public String networkInterfaceTrafficMode;
+
+        /**
+         * <p>The type of elastic network interfaces (ENIs). Currently, only Primary is supported, which indicates the primary network interface controller (NIC).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Primary</p>
+         */
+        @NameInMap("NetworkInterfaceType")
+        public String networkInterfaceType;
+
+        /**
+         * <p>The number of queues for the RDMA network interface. If you want to attach multiple RDMA network interfaces to the instance, we recommend that you manually specify the QueuePairNumber for each network interface based on the maximum QueuePairNumber supported by the instance type and the planned number of network interfaces. Make sure that the total QueuePairNumber of all network interfaces does not exceed the maximum value allowed by the instance type. Call the DescribeNodeType operation to view the upper limit of the instance type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>120</p>
+         */
+        @NameInMap("QueuePairNumber")
+        public Integer queuePairNumber;
+
+        public static DescribeNodeGroupResponseBodyNetworkInterface build(java.util.Map<String, ?> map) throws Exception {
+            DescribeNodeGroupResponseBodyNetworkInterface self = new DescribeNodeGroupResponseBodyNetworkInterface();
+            return TeaModel.build(map, self);
+        }
+
+        public DescribeNodeGroupResponseBodyNetworkInterface setNetworkInterfaceTrafficMode(String networkInterfaceTrafficMode) {
+            this.networkInterfaceTrafficMode = networkInterfaceTrafficMode;
+            return this;
+        }
+        public String getNetworkInterfaceTrafficMode() {
+            return this.networkInterfaceTrafficMode;
+        }
+
+        public DescribeNodeGroupResponseBodyNetworkInterface setNetworkInterfaceType(String networkInterfaceType) {
+            this.networkInterfaceType = networkInterfaceType;
+            return this;
+        }
+        public String getNetworkInterfaceType() {
+            return this.networkInterfaceType;
+        }
+
+        public DescribeNodeGroupResponseBodyNetworkInterface setQueuePairNumber(Integer queuePairNumber) {
+            this.queuePairNumber = queuePairNumber;
+            return this;
+        }
+        public Integer getQueuePairNumber() {
+            return this.queuePairNumber;
+        }
+
+    }
+
     public static class DescribeNodeGroupResponseBodySystemDisk extends TeaModel {
         /**
-         * <p>The category of the cloud disk.</p>
+         * <p>The cloud disk category.</p>
          * 
          * <strong>example:</strong>
          * <p>system</p>
@@ -367,15 +440,15 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
         /**
          * <p>Specifies whether the system cloud disk is encrypted. Valid values:</p>
          * <ul>
-         * <li>true: The system cloud disk is encrypted.</li>
-         * <li>false: The system cloud disk is not encrypted.</li>
+         * <li>true: The disk is encrypted.</li>
+         * <li>false: The disk is not encrypted.</li>
          * </ul>
          * <p>Default value: false.</p>
          * <blockquote>
-         * <p>Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must set the Encrypted request parameter to true for the cloud disk. This ensures that the created cloud disk uses the key of the account that the image is shared with.</notice></p>
+         * <p>Notice: When you use a shared encrypted image to create a cloud disk from an encrypted snapshot, you must set the Encrypted request parameter to true for the cloud disk to ensure that the created cloud disk is encrypted by using the key of the account that receives the shared image.</p>
          * </blockquote>
          * <blockquote>
-         * <p>You cannot encrypt the system cloud disk when you create an instance in Hong Kong (China) Zone D or Singapore Zone A.</p>
+         * <p>System cloud disk encryption during instance creation is not supported in China (Hong Kong) Zone D and Singapore Zone A.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -385,12 +458,12 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
         public Boolean encrypted;
 
         /**
-         * <p>The KMS key ID for the system cloud disk.</p>
-         * <p>If the Encrypted parameter is set to true but KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.</p>
+         * <p>The KMS key ID corresponding to the system cloud disk.</p>
+         * <p>If the Encrypted parameter is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.</p>
          * <ul>
-         * <li>If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used for the snapshot is used by default.</li>
+         * <li>If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used by the snapshot is used by default.</li>
          * <li>If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.</li>
-         * <li>If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.</li>
+         * <li>If the cloud disk is created in a region where account-level default encryption for Elastic Block Storage (EBS) is enabled, the specified account-level key is used by default.</li>
          * <li>In other cases, the service key is used by default.</li>
          * </ul>
          * 
@@ -424,10 +497,10 @@ public class DescribeNodeGroupResponseBody extends TeaModel {
          * <li>PL3: 1261 to 2048.</li>
          * </ul>
          * </li>
-         * <li>ESSD AutoPL cloud disk: 1 to 2048.</li>
+         * <li>ESSD AutoPL: 1 to 2048.</li>
          * <li>Other cloud disk types: 20 to 2048.</li>
          * </ul>
-         * <p>Default value: max{20, the size of the image specified by the ImageId parameter}.</p>
+         * <p>Default value: the larger value between 20 and the size of the image specified by the ImageId parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>1024</p>
