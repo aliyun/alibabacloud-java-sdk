@@ -14,7 +14,7 @@ public class GetPersonalICodeResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The AccessKey model.</p>
+     * <p>The AK model.</p>
      * 
      * <strong>example:</strong>
      * <p>{
@@ -88,7 +88,7 @@ public class GetPersonalICodeResponseBody extends TeaModel {
         public String icodeKey;
 
         /**
-         * <p>The AccessKey type. Currently, only the value 1 is supported, which indicates a personal AccessKey.</p>
+         * <p>The AK type. Currently, only the value 1 is supported, which indicates a personal AK.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

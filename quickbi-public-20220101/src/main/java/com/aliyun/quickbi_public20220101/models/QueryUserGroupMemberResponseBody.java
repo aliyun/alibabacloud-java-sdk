@@ -88,7 +88,7 @@ public class QueryUserGroupMemberResponseBody extends TeaModel {
          * <p>The name of the user group or the nickname of the user group member.</p>
          * 
          * <strong>example:</strong>
-         * <p>Xiao Liu\&quot;s test user group</p>
+         * <p>Xiao Liu&quot;s test user group</p>
          */
         @NameInMap("Name")
         public String name;

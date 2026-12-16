@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateTicket4AiProRequest extends TeaModel {
     /**
-     * <p>The account of the access user to bind. Use this parameter together with AccountType when QuickBIUserId is not specified.</p>
+     * <p>The account of the bound access user. This parameter is used in combination with AccountType when QuickBIUserId is not specified.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -16,11 +16,11 @@ public class CreateTicket4AiProRequest extends TeaModel {
     /**
      * <p>The account type of the user. Valid values:</p>
      * <ul>
-     * <li>1: Alibaba Cloud account.</li>
-     * <li>3: Quick BI custom account.</li>
-     * <li>4: DingTalk.</li>
-     * <li>5: RAM user.</li>
-     * <li>9: WeCom.</li>
+     * <li>1: Alibaba Cloud account</li>
+     * <li>3: Quick BI custom account</li>
+     * <li>4: DingTalk</li>
+     * <li>5: RAM user</li>
+     * <li>9: WeCom</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -40,7 +40,7 @@ public class CreateTicket4AiProRequest extends TeaModel {
     public String aiProId;
 
     /**
-     * <p>The custom pass-through parameter. If specified, it must be a valid JSON string.</p>
+     * <p>The custom pass-through parameter. If specified, the value must be a valid JSON string.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -58,7 +58,7 @@ public class CreateTicket4AiProRequest extends TeaModel {
     public Integer expireTime;
 
     /**
-     * <p>The QuickBI user ID of the access user to bind. Specify either this parameter or the combination of AccountName and AccountType.</p>
+     * <p>The Quick BI user ID of the bound access user. You must specify either this parameter or the combination of AccountName and AccountType. <notice>If neither is specified, the creator of the configuration is bound by default.</notice></p>
      * 
      * <strong>example:</strong>
      * <p>test</p>

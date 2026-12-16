@@ -8,8 +8,8 @@ public class UpdateAuthorizationAttributesRequest extends TeaModel {
      * <p>The edit permission type. Valid values:</p>
      * <ul>
      * <li>0: Private.</li>
-     * <li>11: All workspace members except guests. For data forms, datasets, and data sources, this value indicates all workspace developers.</li>
-     * <li>12: Specified members. For data forms, datasets, and data sources, this value indicates specified developers.</li>
+     * <li>11: All workspace members except visitors. For data entry, datasets, and data sources, this value indicates all workspace developers.</li>
+     * <li>12: Specified members. For data entry, datasets, and data sources, this value indicates specified developers.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -19,7 +19,7 @@ public class UpdateAuthorizationAttributesRequest extends TeaModel {
     public Integer editPermissionType;
 
     /**
-     * <p>The ID of the resource to modify.</p>
+     * <p>The ID of the resource to be modified.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -31,14 +31,14 @@ public class UpdateAuthorizationAttributesRequest extends TeaModel {
     /**
      * <p>The resource type. Valid values:</p>
      * <ul>
-     * <li>dashboard: dashboard.</li>
-     * <li>screen: data visualization.</li>
-     * <li>report: workbook.</li>
-     * <li>ANALYSIS: ad hoc analysis.</li>
-     * <li>dashboardOfflineQuery: self-service data retrieval.</li>
-     * <li>dataForm: data form.</li>
-     * <li>cube: dataset.</li>
-     * <li>datasource: data source.</li>
+     * <li>dashboard: Dashboard.</li>
+     * <li>screen: Data screen.</li>
+     * <li>report: Workbook.</li>
+     * <li>ANALYSIS: Ad hoc analysis.</li>
+     * <li>dashboardOfflineQuery: Self-service data retrieval.</li>
+     * <li>dataForm: Data entry.</li>
+     * <li>cube: Dataset.</li>
+     * <li>datasource: Data source.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -51,7 +51,7 @@ public class UpdateAuthorizationAttributesRequest extends TeaModel {
     /**
      * <p>The usage permission type for datasets and data sources. Valid values:</p>
      * <ul>
-     * <li>1: All workspace members except guests.</li>
+     * <li>1: All workspace members except visitors.</li>
      * <li>2: Specified members.</li>
      * </ul>
      * 

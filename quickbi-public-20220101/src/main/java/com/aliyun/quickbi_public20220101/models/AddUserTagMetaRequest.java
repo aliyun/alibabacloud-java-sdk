@@ -17,7 +17,7 @@ public class AddUserTagMetaRequest extends TeaModel {
      * <p>The tag name. Format requirements:</p>
      * <ul>
      * <li>The maximum length is 50 characters.</li>
-     * <li>Only Chinese characters, English letters, digits, and the /\|<a href=""></a> symbols are allowed.</li>
+     * <li>Only Chinese characters, English letters, digits, and the /|<a href=""></a> symbols are allowed.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

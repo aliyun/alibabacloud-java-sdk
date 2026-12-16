@@ -68,7 +68,7 @@ public class ListDataSourceResponseBody extends TeaModel {
         public String creatorId;
 
         /**
-         * <p>Owner\&quot;s nickname.</p>
+         * <p>Owner&quot;s nickname.</p>
          * 
          * <strong>example:</strong>
          * <p>system</p>

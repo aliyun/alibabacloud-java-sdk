@@ -5,12 +5,12 @@ import com.aliyun.tea.*;
 
 public class UpdateWorkspaceUsersRoleRequest extends TeaModel {
     /**
-     * <p>The ID of the preset workspace role. Existing roles are overwritten. Valid values:</p>
+     * <p>The ID of the preset workspace role. This operation will overwrite existing roles. Valid values:</p>
      * <ul>
-     * <li>25: workspace administrator</li>
-     * <li>26: workspace developer</li>
-     * <li>27: workspace analyst</li>
-     * <li>30: workspace viewer</li>
+     * <li>25: Storage management administrator</li>
+     * <li>26: Workspace developer</li>
+     * <li>27: Storage analysis analyst</li>
+     * <li>30: Workspace viewer</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -21,9 +21,9 @@ public class UpdateWorkspaceUsersRoleRequest extends TeaModel {
     public Long roleId;
 
     /**
-     * <p>The user IDs. The IDs are Quick BI user IDs, not Alibaba Cloud UIDs.</p>
+     * <p>The user IDs. These are Quick BI user IDs, not Alibaba Cloud UIDs.</p>
      * <ul>
-     * <li>You can specify multiple user IDs separated by commas (,).</li>
+     * <li>You can specify multiple user IDs. Separate multiple user IDs with commas (,).</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 

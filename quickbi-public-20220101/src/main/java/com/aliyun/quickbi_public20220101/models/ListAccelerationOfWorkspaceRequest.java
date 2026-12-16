@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ListAccelerationOfWorkspaceRequest extends TeaModel {
     /**
-     * <p>The user ID in Quick BI, not your Alibaba Cloud account ID. You can call the QueryUserInfoByAccount operation to obtain the user ID.</p>
+     * <p>The user ID in Quick BI, which is not your Alibaba Cloud account ID. You can call the QueryUserInfoByAccount operation to obtain the user ID.</p>
      * 
      * <strong>example:</strong>
      * <p>1***************139</p>
@@ -32,8 +32,7 @@ public class ListAccelerationOfWorkspaceRequest extends TeaModel {
     public Integer pageNo;
 
     /**
-     * <p>The number of rows per page for a paged query.</p>
-     * <p>Default value: 10.</p>
+     * <p>The number of entries per page for paging in a paged query. Default value: 10.</p>
      * 
      * <strong>example:</strong>
      * <p>10</p>

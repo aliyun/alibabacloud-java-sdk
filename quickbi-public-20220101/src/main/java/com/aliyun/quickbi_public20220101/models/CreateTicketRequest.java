@@ -11,7 +11,7 @@ public class CreateTicketRequest extends TeaModel {
      * <li>If the user is a Resource Access Management (RAM) users account <strong>zhangsan</strong>@aliyun.cn**, the format is <strong>[primary account:RAM user]</strong>, for example, <strong>wangwu:zhangsan</strong>.</li>
      * </ul>
      * <blockquote>
-     * <p>Specify either UserId or AccountName. If neither is specified, the report owner is attached by default, and the report is accessed under that user\&quot;s identity. To configure row-level permissions for data, see <a href="https://help.aliyun.com/document_detail/322783.html">Row-level permissions</a>.</p>
+     * <p>Specify either UserId or AccountName. If neither is specified, the report owner is attached by default, and the report is accessed under that user&quot;s identity. To configure row-level permissions for data, see <a href="https://help.aliyun.com/document_detail/322783.html">Row-level permissions</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -92,7 +92,7 @@ public class CreateTicketRequest extends TeaModel {
      * <p>The Quick BI user ID, not your Alibaba Cloud account ID.
      * You can call the <a href="https://next.api.aliyun.com/api/quickbi-public/2022-01-01/QueryUserInfoByAccount?spm=a2c4g.11186623.0.0.15615d7aWVvWAl&params=%7B%7D&tab=DOC&sdkStyle=old">QueryUserInfoByAccount</a> operation to obtain the user ID. Example: fe67f61a35a94b7da1a34ba174a7****.</p>
      * <blockquote>
-     * <p>Specify either UserId or AccountName. If neither is specified, the report owner is used by default, and the report is accessed under that user\&quot;s identity. To configure row-level permissions for data, see <a href="https://help.aliyun.com/document_detail/322783.html">Row-level permissions</a>.</p>
+     * <p>Specify either UserId or AccountName. If neither is specified, the report owner is used by default, and the report is accessed under that user&quot;s identity. To configure row-level permissions for data, see <a href="https://help.aliyun.com/document_detail/322783.html">Row-level permissions</a>.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>

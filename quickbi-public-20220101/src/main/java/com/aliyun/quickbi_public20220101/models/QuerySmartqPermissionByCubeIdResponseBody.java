@@ -83,7 +83,7 @@ public class QuerySmartqPermissionByCubeIdResponseBody extends TeaModel {
         public String cubeName;
 
         /**
-         * <p>Indicates whether the current user has permissions for Smart Q\&amp;A.</p>
+         * <p>Indicates whether the current user has permissions for Smart Q&amp;A.</p>
          */
         @NameInMap("HasPerssion")
         public Boolean hasPerssion;

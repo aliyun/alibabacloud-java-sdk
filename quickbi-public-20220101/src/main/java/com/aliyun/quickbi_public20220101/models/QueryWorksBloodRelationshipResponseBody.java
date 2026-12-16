@@ -114,7 +114,7 @@ public class QueryWorksBloodRelationshipResponseBody extends TeaModel {
          * <p>The expression of the calculated field.</p>
          * 
          * <strong>example:</strong>
-         * <p>BI_DATEADD([Time], 100, \&quot;day\&quot;)</p>
+         * <p>BI_DATEADD([Time], 100, &quot;day&quot;)</p>
          */
         @NameInMap("Expression")
         public String expression;

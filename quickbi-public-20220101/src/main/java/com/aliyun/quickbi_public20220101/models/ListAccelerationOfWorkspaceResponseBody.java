@@ -20,9 +20,9 @@ public class ListAccelerationOfWorkspaceResponseBody extends TeaModel {
     public ListAccelerationOfWorkspaceResponseBodyResult result;
 
     /**
-     * <p>Indicates whether the request was successful. Valid values:</p>
+     * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li>true: The request was successful.</li>
+     * <li>true: The request succeeded.</li>
      * <li>false: The request failed.</li>
      * </ul>
      * 
@@ -90,7 +90,7 @@ public class ListAccelerationOfWorkspaceResponseBody extends TeaModel {
         public String cubeName;
 
         /**
-         * <p>The time when acceleration was enabled, in the format of YYYYMMDD HH:mm:ss.</p>
+         * <p>The time when acceleration was enabled in the YYYYMMDD HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>20250911 00:00:00</p>
@@ -117,11 +117,11 @@ public class ListAccelerationOfWorkspaceResponseBody extends TeaModel {
         public String jobId;
 
         /**
-         * <p>The status. Valid values:</p>
+         * <p>The task status. Valid values:</p>
          * <ul>
          * <li>0: pending</li>
          * <li>1: running</li>
-         * <li>2: completed</li>
+         * <li>2: succeeded</li>
          * <li>3: failed</li>
          * <li>4: canceled</li>
          * <li>5: warning</li>
@@ -134,7 +134,7 @@ public class ListAccelerationOfWorkspaceResponseBody extends TeaModel {
         public Integer jobStatus;
 
         /**
-         * <p>The last modification time, in the format of YYYYMMDD HH:mm:ss.</p>
+         * <p>The last update time in the YYYYMMDD HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>20250911 00:00:00</p>
@@ -238,10 +238,10 @@ public class ListAccelerationOfWorkspaceResponseBody extends TeaModel {
         public java.util.List<ListAccelerationOfWorkspaceResponseBodyResultData> data;
 
         /**
-         * <p>The next page number. A value of NULL or 0 indicates that there is no next page.</p>
+         * <p>The next page number. A value of NULL or 0 indicates that no next page exists.</p>
          * 
          * <strong>example:</strong>
-         * <p>null</p>
+         * <p>1</p>
          */
         @NameInMap("Next")
         public Integer next;
@@ -256,7 +256,7 @@ public class ListAccelerationOfWorkspaceResponseBody extends TeaModel {
         public Integer pageNum;
 
         /**
-         * <p>The number of rows per page specified in the request.</p>
+         * <p>The number of entries per page specified in the request.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -265,16 +265,16 @@ public class ListAccelerationOfWorkspaceResponseBody extends TeaModel {
         public Integer pageSize;
 
         /**
-         * <p>The previous page number. A value of NULL or 0 indicates that there is no previous page.</p>
+         * <p>The previous page number. A value of NULL or 0 indicates that no previous page exists.</p>
          * 
          * <strong>example:</strong>
-         * <p>0</p>
+         * <p>1</p>
          */
         @NameInMap("Pre")
         public Integer pre;
 
         /**
-         * <p>The total number of rows.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>18</p>

@@ -1419,7 +1419,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Generates an AIPro Super Box embedding ticket.</p>
+     * <p>Generates an embedding ticket for the AIPro Super Box.</p>
      * 
      * @param request CreateTicket4AiProRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1479,7 +1479,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Generates an AIPro Super Box embedding ticket.</p>
+     * <p>Generates an embedding ticket for the AIPro Super Box.</p>
      * 
      * @param request CreateTicket4AiProRequest
      * @return CreateTicket4AiProResponse
@@ -2419,7 +2419,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of tracking tasks. Note: If the caller\&quot;s AccessKey (AK) does not have permission to view tracking tasks of other users, this operation returns only the tasks that the caller is authorized to access.</p>
+     * <p>Retrieves a list of subscription tasks. Note: If the AccessKey of the caller does not have the permissions to view the subscription tasks of other users, only the tasks that the caller has permissions to view are returned.</p>
      * 
      * @param request GetMailTaskListRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2463,7 +2463,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves a list of tracking tasks. Note: If the caller\&quot;s AccessKey (AK) does not have permission to view tracking tasks of other users, this operation returns only the tasks that the caller is authorized to access.</p>
+     * <p>Retrieves a list of subscription tasks. Note: If the AccessKey of the caller does not have the permissions to view the subscription tasks of other users, only the tasks that the caller has permissions to view are returned.</p>
      * 
      * @param request GetMailTaskListRequest
      * @return GetMailTaskListResponse
@@ -2719,7 +2719,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves acceleration engine task information from the management page of a workspace.</p>
+     * <p>Retrieves task information from the acceleration engine management page in a workspace.</p>
      * 
      * @param request ListAccelerationOfWorkspaceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2767,7 +2767,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves acceleration engine task information from the management page of a workspace.</p>
+     * <p>Retrieves task information from the acceleration engine management page in a workspace.</p>
      * 
      * @param request ListAccelerationOfWorkspaceRequest
      * @return ListAccelerationOfWorkspaceResponse
@@ -4562,16 +4562,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h3>Before you begin</h3>
-     * <p>You must first create an API in the Data Service of Quick BI. For more information, see <a href="https://help.aliyun.com/document_detail/144980.html">Data Service</a>.</p>
+     * <p>You must first create a Data Service API by using the Data Service feature of Quick BI. For more information, see <a href="https://help.aliyun.com/document_detail/144980.html">Data Service</a>.</p>
      * <h3>Limits</h3>
      * <ul>
      * <li>The Data Service feature is available only to Professional Edition users.</li>
-     * <li>For Data Service API calls, the timeout period is 60 seconds, and the queries per second (QPS) limit for a single API is 10.</li>
-     * <li>If row-level permissions are enabled for the dataset referenced by a Data Service API, the row-level access policy also intercepts the request when you make the API call.</li>
+     * <li>For Data Service API calls, the API timeout period is 60s, and the queries per second (QPS) limit for a single API is 10.</li>
+     * <li>If row-level permissions are enabled for the dataset referenced by a Data Service API, API calls are also intercepted by the row-level access policy.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Calls an API created in Data Service.</p>
+     * <p>Calls an API that is created in Data Service.</p>
      * 
      * @param request QueryDataRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -4616,16 +4616,16 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h3>Before you begin</h3>
-     * <p>You must first create an API in the Data Service of Quick BI. For more information, see <a href="https://help.aliyun.com/document_detail/144980.html">Data Service</a>.</p>
+     * <p>You must first create a Data Service API by using the Data Service feature of Quick BI. For more information, see <a href="https://help.aliyun.com/document_detail/144980.html">Data Service</a>.</p>
      * <h3>Limits</h3>
      * <ul>
      * <li>The Data Service feature is available only to Professional Edition users.</li>
-     * <li>For Data Service API calls, the timeout period is 60 seconds, and the queries per second (QPS) limit for a single API is 10.</li>
-     * <li>If row-level permissions are enabled for the dataset referenced by a Data Service API, the row-level access policy also intercepts the request when you make the API call.</li>
+     * <li>For Data Service API calls, the API timeout period is 60s, and the queries per second (QPS) limit for a single API is 10.</li>
+     * <li>If row-level permissions are enabled for the dataset referenced by a Data Service API, API calls are also intercepted by the row-level access policy.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Calls an API created in Data Service.</p>
+     * <p>Calls an API that is created in Data Service.</p>
      * 
      * @param request QueryDataRequest
      * @return QueryDataResponse
@@ -5742,6 +5742,62 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Queries the credit usage of users.</p>
+     * 
+     * @param request QueryUserCreditUsageRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return QueryUserCreditUsageResponse
+     */
+    public QueryUserCreditUsageResponse queryUserCreditUsageWithOptions(QueryUserCreditUsageRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.pageNum)) {
+            query.put("PageNum", request.pageNum);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.pageSize)) {
+            query.put("PageSize", request.pageSize);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.userGroupIds)) {
+            query.put("UserGroupIds", request.userGroupIds);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.userIds)) {
+            query.put("UserIds", request.userIds);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "QueryUserCreditUsage"),
+            new TeaPair("version", "2022-01-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new QueryUserCreditUsageResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the credit usage of users.</p>
+     * 
+     * @param request QueryUserCreditUsageRequest
+     * @return QueryUserCreditUsageResponse
+     */
+    public QueryUserCreditUsageResponse queryUserCreditUsage(QueryUserCreditUsageRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.queryUserCreditUsageWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>You can this operation to obtain information about child user groups under a specified parent user group.</p>
      * 
      * @param request QueryUserGroupListByParentIdRequest
@@ -6669,6 +6725,58 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Sets the credit limit for users.</p>
+     * 
+     * @param request SetUserCreditLimitRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return SetUserCreditLimitResponse
+     */
+    public SetUserCreditLimitResponse setUserCreditLimitWithOptions(SetUserCreditLimitRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.creditLimit)) {
+            query.put("CreditLimit", request.creditLimit);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.userGroupIds)) {
+            query.put("UserGroupIds", request.userGroupIds);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.userIds)) {
+            query.put("UserIds", request.userIds);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "SetUserCreditLimit"),
+            new TeaPair("version", "2022-01-01"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new SetUserCreditLimitResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Sets the credit limit for users.</p>
+     * 
+     * @param request SetUserCreditLimitRequest
+     * @return SetUserCreditLimitResponse
+     */
+    public SetUserCreditLimitResponse setUserCreditLimit(SetUserCreditLimitRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.setUserCreditLimitWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Synchronize the question count permissions of a specified user to other users</p>
      * 
      * @param request SmartqAuthTransferRequest
@@ -6897,7 +7005,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the permission attributes of resource collaborative authorization.</p>
+     * <p>Modifies the permission attributes of collaborative resource authorization.</p>
      * 
      * @param request UpdateAuthorizationAttributesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -6941,7 +7049,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Modifies the permission attributes of resource collaborative authorization.</p>
+     * <p>Modifies the permission attributes of collaborative resource authorization.</p>
      * 
      * @param request UpdateAuthorizationAttributesRequest
      * @return UpdateAuthorizationAttributesResponse

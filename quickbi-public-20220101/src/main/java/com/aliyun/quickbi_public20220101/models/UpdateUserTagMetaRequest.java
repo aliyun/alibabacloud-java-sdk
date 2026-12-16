@@ -24,7 +24,7 @@ public class UpdateUserTagMetaRequest extends TeaModel {
     public String tagId;
 
     /**
-     * <p>The name of the tag. The maximum length is 50 characters. Only letters, digits, and the /, \, |, [, ], (, and ) symbols are allowed.</p>
+     * <p>The name of the tag. The maximum length is 50 characters. Only letters, digits, and the /, , |, [, ], (, and ) symbols are allowed.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

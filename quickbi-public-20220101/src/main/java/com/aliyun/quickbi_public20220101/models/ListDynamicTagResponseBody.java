@@ -121,7 +121,7 @@ public class ListDynamicTagResponseBody extends TeaModel {
          * <p>The table name of the associated data source.</p>
          * 
          * <strong>example:</strong>
-         * <p>testTable02\&quot;\&quot;</p>
+         * <p>testTable02&quot;&quot;</p>
          */
         @NameInMap("TableName")
         public String tableName;

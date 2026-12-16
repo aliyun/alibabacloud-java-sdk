@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class QueryDataResponseBody extends TeaModel {
     /**
-     * <p>The ID of the request.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>a4d1a221d-41za1-****</p>
@@ -21,7 +21,7 @@ public class QueryDataResponseBody extends TeaModel {
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>true</p>
+     * <p>{}</p>
      */
     @NameInMap("Result")
     public QueryDataResponseBodyResult result;
@@ -72,16 +72,16 @@ public class QueryDataResponseBody extends TeaModel {
         /**
          * <p>The aggregation operator. This field is available only for measure fields, such as SUM, AVG, and MAX. Valid values:</p>
          * <ul>
-         * <li>SUM: Sum.</li>
-         * <li>MAX: Maximum value.</li>
-         * <li>MIN: Minimum value.</li>
-         * <li>AVG: Average value.</li>
-         * <li>COUNT: Count.</li>
-         * <li>COUNTD: Deduplicate count.</li>
-         * <li>STDDEV_POP: Population standard deviation.</li>
-         * <li>STDDEV_SAMP: Sample standard deviation.</li>
-         * <li>VAR_POP: Population variance.</li>
-         * <li>VAR_SAMP: Sample variance.</li>
+         * <li>SUM: sum</li>
+         * <li>MAX: maximum value</li>
+         * <li>MIN: minimum value</li>
+         * <li>AVG: average value</li>
+         * <li>COUNT: count</li>
+         * <li>COUNTD: deduplicate count</li>
+         * <li>STDDEV_POP: population standard deviation</li>
+         * <li>STDDEV_SAMP: sample standard deviation</li>
+         * <li>VAR_POP: population variance</li>
+         * <li>VAR_SAMP: sample variance</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -91,7 +91,7 @@ public class QueryDataResponseBody extends TeaModel {
         public String aggregator;
 
         /**
-         * <p>The name of the field, which corresponds to the field name in the physical table.</p>
+         * <p>The field name, which corresponds to the field name in the physical table.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -102,11 +102,11 @@ public class QueryDataResponseBody extends TeaModel {
         /**
          * <p>The data type of the field. Valid values:</p>
          * <ul>
-         * <li>number: Numeric.</li>
-         * <li>string: String.</li>
-         * <li>date: Date.</li>
-         * <li>time: Time.</li>
-         * <li>datetime: Date and time.</li>
+         * <li>number: numeric</li>
+         * <li>string: string</li>
+         * <li>date: date</li>
+         * <li>time: time</li>
+         * <li>datetime: date and time</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -116,11 +116,11 @@ public class QueryDataResponseBody extends TeaModel {
         public String dataType;
 
         /**
-         * <p>The granularity of the dimension field. This field is returned only when the requested field is a date dimension or a geographic dimension. Valid values:</p>
+         * <p>The granularity of the dimension field. This field is returned only when the requested field is a date dimension or geographic dimension field. Valid values:</p>
          * <ul>
          * <li><p>Date granularity: yearRegion (year), monthRegion (month), weekRegion (week), dayRegion (day), hourRegion (hour), minRegion (minute), and secRegion (second).</p>
          * </li>
-         * <li><p>Geographic granularity: COUNTRY (country), PROVINCE (province), CITY (city), XIAN (district/county), and REGION (region).</p>
+         * <li><p>Geographic granularity: COUNTRY (country level), PROVINCE (province level), CITY (city level), XIAN (district/county level), and REGION (region level).</p>
          * </li>
          * </ul>
          * 
@@ -131,7 +131,7 @@ public class QueryDataResponseBody extends TeaModel {
         public String granularity;
 
         /**
-         * <p>The alias of the field, which is the key of the map data row in the values result parameter.</p>
+         * <p>The alias of the field. It is used as the key of the map data row in the Values parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>area</p>
@@ -152,10 +152,10 @@ public class QueryDataResponseBody extends TeaModel {
         public String originalColumn;
 
         /**
-         * <p>The type of the field, which is used to distinguish whether the field is a dimension or a measure. Valid values:</p>
+         * <p>The field type, which is used to distinguish whether the field is a dimension or a measure. Valid values:</p>
          * <ul>
-         * <li>Dimension: Dimension.</li>
-         * <li>Measure: Measure.</li>
+         * <li>Dimension: dimension</li>
+         * <li>Measure: measure</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -247,7 +247,7 @@ public class QueryDataResponseBody extends TeaModel {
         public String r;
 
         /**
-         * <p>The display value.</p>
+         * <p>The displayed value.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -318,11 +318,11 @@ public class QueryDataResponseBody extends TeaModel {
         /**
          * <p>The SQL statement of the query.</p>
          * <blockquote>
-         * <p>In addition to the parameter conditions of the current API, the filter conditions in the returned SQL statement also include the row-level and column-level permission configurations.</p>
+         * <p>In addition to the parameter conditions passed in the current API, the filter conditions in the returned SQL statement also include the row-level and column-level permission configurations.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>SELECT COMPANY_T_1_.<code>area</code> AS D_AREA_2_, COMPANY_T_1_.<code>city</code> AS D_CITY_3_, SUM(COMPANY_T_1_.<code>profit_amt</code>) AS D_PROFIT_4_ FROM <code>quickbi_test</code>.<code>company_sales_record_copy</code> AS COMPANY_T_1_ WHERE COMPANY_T_1_.<code>area</code> LIKE \&quot;%test%\&quot; GROUP BY COMPANY_T_1_.<code>area</code>, COMPANY_T_1_.<code>city</code> HAVING SUM(COMPANY_T_1_.<code>order_amt</code>) &gt; 1 LIMIT 0, 10</p>
+         * <p>SELECT COMPANY_T_1_.<code>area</code> AS D_AREA_2_, COMPANY_T_1_.<code>city</code> AS D_CITY_3_, SUM(COMPANY_T_1_.<code>profit_amt</code>) AS D_PROFIT_4_ FROM <code>quickbi_test</code>.<code>company_sales_record_copy</code> AS COMPANY_T_1_ WHERE COMPANY_T_1_.<code>area</code> LIKE &quot;%test%&quot; GROUP BY COMPANY_T_1_.<code>area</code>, COMPANY_T_1_.<code>city</code> HAVING SUM(COMPANY_T_1_.<code>order_amt</code>) &gt; 1 LIMIT 0, 10</p>
          */
         @NameInMap("Sql")
         public String sql;

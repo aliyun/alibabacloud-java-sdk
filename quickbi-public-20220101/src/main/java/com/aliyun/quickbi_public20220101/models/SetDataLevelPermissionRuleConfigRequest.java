@@ -26,7 +26,7 @@ public class SetDataLevelPermissionRuleConfigRequest extends TeaModel {
      * &quot;ruleContentModel&quot;: {
      * &quot;ruleContentType&quot;: &quot;ROW_FIELD&quot;, // Type of the row and column permission rule
      * &quot;ruleContentJson&quot;: &quot;{&quot;conditionNode&quot;:{&quot;caption&quot;:&quot;Period&quot;,&quot;isMeasure&quot;:false,&quot;pathId&quot;:&quot;7d3b</strong></em>bc6&quot;,&quot;relationOperator&quot;:&quot;not-null&quot;,&quot;name&quot;:&quot;7d3b</em>**&#x62;c6&quot;,&quot;value&quot;:{&quot;value&quot;:[&quot;&quot;],&quot;valueType&quot;:&quot;ENUM&quot;}}}&quot;, // JSON string of the rule
-     * &quot;ruleOriginConfigJson&quot;: &quot;{&quot;operator&quot;:&quot;and&quot;,&quot;operands&quot;:[{&quot;labelName&quot;:&quot;Period&quot;,&quot;isValid&quot;:true,&quot;uniqueId&quot;:&quot;5&quot;,&quot;fieldId&quot;:&quot;7d3b\<em>\</em>\*bc6&quot;,&quot;error&quot;:false,&quot;fieldType&quot;:&quot;string&quot;,&quot;defaultValue&quot;:{&quot;selectType&quot;:&quot;condition&quot;,&quot;value&quot;:{&quot;conditionOp&quot;:&quot;not-null&quot;,&quot;conditionValue&quot;:&quot;&quot;},&quot;valueType&quot;:&quot;ENUM&quot;}}],&quot;isRelation&quot;:true}&quot; // JSON result used by the frontend template (specific to row-level permissions)
+     * &quot;ruleOriginConfigJson&quot;: &quot;{&quot;operator&quot;:&quot;and&quot;,&quot;operands&quot;:[{&quot;labelName&quot;:&quot;Period&quot;,&quot;isValid&quot;:true,&quot;uniqueId&quot;:&quot;5&quot;,&quot;fieldId&quot;:&quot;7d3b***bc6&quot;,&quot;error&quot;:false,&quot;fieldType&quot;:&quot;string&quot;,&quot;defaultValue&quot;:{&quot;selectType&quot;:&quot;condition&quot;,&quot;value&quot;:{&quot;conditionOp&quot;:&quot;not-null&quot;,&quot;conditionValue&quot;:&quot;&quot;},&quot;valueType&quot;:&quot;ENUM&quot;}}],&quot;isRelation&quot;:true}&quot; // JSON result used by the frontend template (specific to row-level permissions)
      * }
      * }</p>
      * <p>This parameter is required.</p>
@@ -43,7 +43,7 @@ public class SetDataLevelPermissionRuleConfigRequest extends TeaModel {
      *                 &quot;264b7a970b&quot;
      *             ]
      *         },
-     *         &quot;ruleContentJson&quot;: &quot;{\&quot;pathId\&quot;:[\&quot;264b7a970b\&quot;]}&quot;,
+     *         &quot;ruleContentJson&quot;: &quot;{&quot;pathId&quot;:[&quot;264b7a970b&quot;]}&quot;,
      *         &quot;ruleContentType&quot;: &quot;COLUMN_FORBID&quot;
      *     },
      *     &quot;ruleId&quot;: &quot;3971fa8e-f7e0-</strong></strong>-b6e3-5b3167dd7247&quot;,

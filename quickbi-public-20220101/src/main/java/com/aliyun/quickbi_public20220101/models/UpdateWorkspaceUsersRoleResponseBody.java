@@ -22,8 +22,8 @@ public class UpdateWorkspaceUsersRoleResponseBody extends TeaModel {
     /**
      * <p>Indicates whether the request is successful. Valid values:</p>
      * <ul>
-     * <li>true: The request is successful. Some members may be updated successfully while others fail. For the failure reasons, refer to FailureDetail in the response.</li>
-     * <li>false: The request fails and no data is persisted.</li>
+     * <li>true: The request is successful. Some members may be updated successfully while others fail. For the cause of failure, refer to FailureDetail in the response.</li>
+     * <li>false: The request fails. No data is persisted.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -63,22 +63,25 @@ public class UpdateWorkspaceUsersRoleResponseBody extends TeaModel {
 
     public static class UpdateWorkspaceUsersRoleResponseBodyResult extends TeaModel {
         /**
-         * <p>The number of users whose roles failed to be updated.</p>
+         * <p>The number of users whose role updates failed.</p>
          * 
          * <strong>example:</strong>
-         * <p>0</p>
+         * <p>1</p>
          */
         @NameInMap("Failure")
         public Integer failure;
 
         /**
-         * <p>The reasons for the update failures.</p>
+         * <p>The cause of the update failure.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;notExsistUserIds&quot; : &quot;AE0150010004: The user is not a member of the group workspace.&quot;}</p>
          */
         @NameInMap("FailureDetail")
         public java.util.Map<String, ?> failureDetail;
 
         /**
-         * <p>The number of users whose roles were successfully updated.</p>
+         * <p>The number of users whose role updates succeeded.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -87,7 +90,7 @@ public class UpdateWorkspaceUsersRoleResponseBody extends TeaModel {
         public Integer success;
 
         /**
-         * <p>The total number of users to be updated.</p>
+         * <p>The total number of users whose roles are updated.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
