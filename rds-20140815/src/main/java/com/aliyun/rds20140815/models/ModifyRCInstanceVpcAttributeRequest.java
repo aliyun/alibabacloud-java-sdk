@@ -8,7 +8,7 @@ public class ModifyRCInstanceVpcAttributeRequest extends TeaModel {
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
-     * <p>rc-u65p1qjg249t3a30738</p>
+     * <p>vn-u65p1qjg249t3a3****</p>
      */
     @NameInMap("InstanceId")
     public String instanceId;

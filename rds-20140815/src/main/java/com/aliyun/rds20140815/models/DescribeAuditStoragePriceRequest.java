@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeAuditStoragePriceRequest extends TeaModel {
     /**
-     * <p>The assumed storage capacity used for estimation, in GB. 1 GB = 2^30 bytes. Valid values: 0 to 1000000000, with up to 9 decimal places. If this parameter is not passed, the most recent billable usage sample is used. If no sample is available, the estimated amount is not returned.</p>
+     * <p>The assumed storage capacity used for estimation, in GB. 1 GB equals 2^30 bytes. Valid values: 0 to 1000000000, with up to 9 decimal places. If this parameter is not specified, the latest billable usage sample is used. If no sample is available, no estimated amount is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>1.5</p>

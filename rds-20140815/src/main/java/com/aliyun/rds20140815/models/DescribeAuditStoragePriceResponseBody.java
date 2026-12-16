@@ -14,7 +14,7 @@ public class DescribeAuditStoragePriceResponseBody extends TeaModel {
     public Boolean billable;
 
     /**
-     * <p>The billable storage bytes in the most recent sample. If AssumedStorageGB is not passed, this value is divided by 2^30 to serve as the estimated capacity. This is not a bill amount.</p>
+     * <p>The billable storage bytes in the latest sample. If AssumedStorageGB is not specified, this value is divided by 2^30 to serve as the estimated capacity. This is not a bill amount.</p>
      * 
      * <strong>example:</strong>
      * <p>1073741824</p>
@@ -23,7 +23,7 @@ public class DescribeAuditStoragePriceResponseBody extends TeaModel {
     public Long billableStorageBytes;
 
     /**
-     * <p>The currency of the list price. Valid values: CNY for the China site and USD for the International site. The currency is determined by the site of the calling account and the actual quote, and is not converted based on the browser language.</p>
+     * <p>The currency of the list price. CNY for the China site and USD for the International site. The currency is determined by the site of the calling account and the actual quote, and is not converted based on the browser language.</p>
      * 
      * <strong>example:</strong>
      * <p>CNY</p>
@@ -53,8 +53,8 @@ public class DescribeAuditStoragePriceResponseBody extends TeaModel {
      * <p>The source of the estimated capacity. Valid values:</p>
      * <ul>
      * <li>ASSUMED: Uses AssumedStorageGB from the request.</li>
-     * <li>LATEST_SAMPLE: Uses the most recent billable usage sample.</li>
-     * <li>NONE: No estimated capacity is available, and the cost is not returned.</li>
+     * <li>LATEST_SAMPLE: Uses the latest billable usage sample.</li>
+     * <li>NONE: No estimated capacity is available, and no cost is returned.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -64,7 +64,7 @@ public class DescribeAuditStoragePriceResponseBody extends TeaModel {
     public String estimateSource;
 
     /**
-     * <p>The linear estimated cost assuming constant capacity, as a decimal string. It is calculated as EstimatedStorageGB × UnitPrice × EstimateHours, and the currency is specified by Currency. This is not a bill or discounted price. This field is omitted if the price is unavailable or no capacity is available.</p>
+     * <p>The linear estimated cost assuming constant capacity as a decimal string. It is calculated as EstimatedStorageGB × UnitPrice × EstimateHours, and the currency is specified by Currency. This is not a bill or discounted price. This field is omitted if the price is unavailable or no capacity is available.</p>
      * 
      * <strong>example:</strong>
      * <p>0.27</p>
@@ -73,7 +73,7 @@ public class DescribeAuditStoragePriceResponseBody extends TeaModel {
     public String estimatedCost;
 
     /**
-     * <p>The capacity used for this estimation, as a decimal string in GB. If EstimateSource is ASSUMED, this is the requested value. If EstimateSource is LATEST_SAMPLE, this is BillableStorageBytes/2^30. This field is omitted if no capacity is available.</p>
+     * <p>The capacity used for this estimation as a decimal string, in GB. If EstimateSource is ASSUMED, this is the requested value. If EstimateSource is LATEST_SAMPLE, this is BillableStorageBytes divided by 2^30. This field is omitted if no capacity is available.</p>
      * 
      * <strong>example:</strong>
      * <p>1.5</p>
@@ -114,7 +114,7 @@ public class DescribeAuditStoragePriceResponseBody extends TeaModel {
     public String priceStatus;
 
     /**
-     * <p>The unit of the list price. Valid values: CNY/(GB<em>hour) or USD/(GB</em>hour). 1 GB = 2^30 bytes.</p>
+     * <p>The unit of the list price. Valid values: CNY/(GB<em>hour) or USD/(GB</em>hour). 1 GB equals 2^30 bytes.</p>
      * 
      * <strong>example:</strong>
      * <p>CNY/(GB*hour)</p>
@@ -132,7 +132,7 @@ public class DescribeAuditStoragePriceResponseBody extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The request ID. It is used to troubleshoot call issues.</p>
+     * <p>The request ID.</p>
      * 
      * <strong>example:</strong>
      * <p>00000000-0000-0000-0000-000000000000</p>
@@ -168,7 +168,7 @@ public class DescribeAuditStoragePriceResponseBody extends TeaModel {
     public Long sealedAtUtc;
 
     /**
-     * <p>The physical storage bytes of all DATA files in the most recent sample. This field is not returned if no sample is available. This is not a cost.</p>
+     * <p>The physical storage bytes of all DATA files in the latest sample. This field is not returned if no sample is available. This is not a cost.</p>
      * 
      * <strong>example:</strong>
      * <p>1073741824</p>
@@ -177,7 +177,7 @@ public class DescribeAuditStoragePriceResponseBody extends TeaModel {
     public Long storageBytes;
 
     /**
-     * <p>The list price of SQL analysis storage, as a decimal string. For the unit, see PriceUnit. This is not the discounted transaction price.</p>
+     * <p>The list price of SQL analysis storage as a decimal string. For the unit, see PriceUnit. This is not the discounted transaction price.</p>
      * 
      * <strong>example:</strong>
      * <p>0.00025</p>
@@ -189,9 +189,9 @@ public class DescribeAuditStoragePriceResponseBody extends TeaModel {
      * <p>The usage sample status. Valid values:</p>
      * <ul>
      * <li>PENDING: No sample has been collected.</li>
-     * <li>CURRENT: The most recent sample.</li>
-     * <li>STALE: The most recent sample has expired.
-     * PENDING does not mean zero usage.</li>
+     * <li>CURRENT: The latest sample.</li>
+     * <li>STALE: The latest sample has expired.
+     * PENDING does not indicate zero usage.</li>
      * </ul>
      * 
      * <strong>example:</strong>
