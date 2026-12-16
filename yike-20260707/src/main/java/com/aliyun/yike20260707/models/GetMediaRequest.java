@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetMediaRequest extends TeaModel {
     /**
-     * <p>Specifies the validity period, in seconds, of the file URL that requires authentication for access.</p>
+     * <p>Specifies the validity period, in seconds, for accessing file URLs that require authentication.</p>
      * 
      * <strong>example:</strong>
      * <p>3600</p>
@@ -14,6 +14,8 @@ public class GetMediaRequest extends TeaModel {
     public Long authTimeout;
 
     /**
+     * <p>The business configuration. The value is a JSON string.</p>
+     * 
      * <strong>example:</strong>
      * <p>{&quot;UrlType&quot;:&quot;raw&quot;}</p>
      */
@@ -30,7 +32,7 @@ public class GetMediaRequest extends TeaModel {
     public String inputURL;
 
     /**
-     * <p>The ID of the media asset. If this parameter is specified, the query is performed based on this ID and the system verifies whether it is a valid media asset ID.</p>
+     * <p>The ID of the media asset. If this parameter is not empty, the system queries based on the ID and verifies whether it is a valid MediaId.</p>
      * 
      * <strong>example:</strong>
      * <p><strong><strong>20b48fb04483915d4f2cd8ac</strong></strong></p>

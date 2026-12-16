@@ -5,8 +5,10 @@ import com.aliyun.tea.*;
 
 public class ImportMediaRequest extends TeaModel {
     /**
+     * <p>The archive location of the media asset, in JSON format. You can specify ProductionId (project ID) and FolderId (folder ID). If you do not specify this parameter, the media asset is archived in the default project and default folder.</p>
+     * 
      * <strong>example:</strong>
-     * <p>{&quot;UrlType&quot;:&quot;raw&quot;}</p>
+     * <p>{&quot;ProductionId&quot;:&quot;pd_158518******8001&quot;}</p>
      */
     @NameInMap("BizConfig")
     public String bizConfig;
@@ -57,7 +59,7 @@ public class ImportMediaRequest extends TeaModel {
     public String entityId;
 
     /**
-     * <p>The media asset source. Set this parameter to url.</p>
+     * <p>The source of the media asset. Set this parameter to url.</p>
      * 
      * <strong>example:</strong>
      * <p>url</p>
@@ -129,7 +131,7 @@ public class ImportMediaRequest extends TeaModel {
     public String title;
 
     /**
-     * <p>The user data. Maximum size: 1024 bytes.</p>
+     * <p>The user data. The maximum size is 1,024 bytes.</p>
      * 
      * <strong>example:</strong>
      * <p>{}</p>
@@ -137,6 +139,12 @@ public class ImportMediaRequest extends TeaModel {
     @NameInMap("UserData")
     public String userData;
 
+    /**
+     * <p>The properties of the media asset, in JSON format. Required properties that are not specified are populated with default values.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;MainUserId&quot;:&quot;158518******8001&quot;,&quot;MediaAssetType&quot;:&quot;HistoricalUpload&quot;}</p>
+     */
     @NameInMap("YikeAssetConfig")
     public String yikeAssetConfig;
 

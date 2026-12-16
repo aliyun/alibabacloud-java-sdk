@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateOssUploadRequest extends TeaModel {
     /**
-     * <p>The <strong>business configuration JSON</strong>, which includes ProductionId and FolderId.</p>
+     * <p><strong>The business configuration JSON</strong>, which includes ProductionId and FolderId.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;ProductionId&quot;: &quot;pd_***&quot;, &quot;FolderId&quot;: &quot;fd_***&quot;}</p>
@@ -23,7 +23,7 @@ public class CreateOssUploadRequest extends TeaModel {
     public String credentialType;
 
     /**
-     * <p>The file name extension, such as mp4, wav, or png. Do not include the dot. If this parameter is missing, <code>MissingParameter</code> is returned.</p>
+     * <p>The file name extension, such as mp4, wav, or png. Do not include a period. If this parameter is missing, the MissingParameter error is returned.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -33,7 +33,7 @@ public class CreateOssUploadRequest extends TeaModel {
     public String fileExt;
 
     /**
-     * <p>The file type. Valid values: <code>Media</code> (default), <code>StoryboardInput</code>, <code>ImageFusion</code>, <code>AIAppParams</code>, <code>Workflow</code>, and <code>CommonFile</code>. If an invalid value is specified, <code>InvalidParameter</code> is returned. This value is used as a path segment in the <code>ObjectKey</code> and is converted to lowercase.</p>
+     * <p>The file type. Valid values: Media (default), StoryboardInput, ImageFusion, AIAppParams, Workflow, and CommonFile. If an invalid value is specified, the InvalidParameter error is returned. This value is used as a path segment in the ObjectKey and is converted to lowercase.</p>
      * 
      * <strong>example:</strong>
      * <p>Media</p>

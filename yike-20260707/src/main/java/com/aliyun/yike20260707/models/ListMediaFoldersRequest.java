@@ -14,7 +14,7 @@ public class ListMediaFoldersRequest extends TeaModel {
     public Integer pageNo;
 
     /**
-     * <p>The number of entries per page. Default value: 20. Maximum value: 50. If the value exceeds 50, it is truncated to 50.</p>
+     * <p>The number of entries per page. Default value: 20. Maximum value: 50. If the specified value exceeds 50, it is truncated to 50.</p>
      * 
      * <strong>example:</strong>
      * <p>20</p>

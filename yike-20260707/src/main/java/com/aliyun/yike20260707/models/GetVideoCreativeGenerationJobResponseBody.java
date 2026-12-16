@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class GetVideoCreativeGenerationJobResponseBody extends TeaModel {
     /**
-     * <p>The time when the job was created. The time is displayed in UTC in the yyyy-MM-dd&quot;T&quot;HH:mm:ss&quot;Z&quot; format.</p>
+     * <p>The job creation time in UTC (yyyy-MM-dd&quot;T&quot;HH:mm:ss&quot;Z&quot;).</p>
      * 
      * <strong>example:</strong>
      * <p>2026-02-06T18:53:34.001+08:00</p>
@@ -14,7 +14,7 @@ public class GetVideoCreativeGenerationJobResponseBody extends TeaModel {
     public String createTime;
 
     /**
-     * <p>The error code. This field is returned only when the job status is Failed.</p>
+     * <p>The error code, which is returned when the job status is Failed.</p>
      * 
      * <strong>example:</strong>
      * <p>WorkflowTaskFailed</p>
@@ -23,7 +23,7 @@ public class GetVideoCreativeGenerationJobResponseBody extends TeaModel {
     public String errorCode;
 
     /**
-     * <p>The time when the job was completed. The time is displayed in UTC.</p>
+     * <p>The job completion time in UTC.</p>
      * 
      * <strong>example:</strong>
      * <p>2026-02-06T18:53:34.001+08:00</p>
@@ -41,13 +41,19 @@ public class GetVideoCreativeGenerationJobResponseBody extends TeaModel {
     public String jobId;
 
     /**
-     * <p>The task result. This field is valid only when the node status is Succeeded. Each element represents a single-language video output.</p>
+     * <p>The task result, which is valid only when the node is in the Succeeded state. Each element represents a single-language produced video.</p>
      */
     @NameInMap("JobResult")
     public java.util.List<GetVideoCreativeGenerationJobResponseBodyJobResult> jobResult;
 
     /**
-     * <p>The job status. Valid values: Running, Succeeded, and Failed.</p>
+     * <p>The job status. Valid values:</p>
+     * <ul>
+     * <li>Created: The job is created.</li>
+     * <li>Executing: The job is running.</li>
+     * <li>Finished: The job succeeded.</li>
+     * <li>Failed: The job failed.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>Succeeded</p>
@@ -65,7 +71,7 @@ public class GetVideoCreativeGenerationJobResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The user-defined parameter. This value is returned as is.</p>
+     * <p>The user-defined parameters, which are returned as-is.</p>
      * 
      * <strong>example:</strong>
      * <p>12374214127312673137132</p>
@@ -144,7 +150,7 @@ public class GetVideoCreativeGenerationJobResponseBody extends TeaModel {
 
     public static class GetVideoCreativeGenerationJobResponseBodyJobResult extends TeaModel {
         /**
-         * <p>The ID of the online editing project.</p>
+         * <p>The online editing project ID.</p>
          * 
          * <strong>example:</strong>
          * <p>01a6adbbd181437eb5030d3d93e0182d</p>
@@ -171,7 +177,7 @@ public class GetVideoCreativeGenerationJobResponseBody extends TeaModel {
         public String outputLanguage;
 
         /**
-         * <p>The download URL of the produced video. The URL is signed and time-sensitive.</p>
+         * <p>The download URL of the produced video. The URL is signed and time-limited.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://test.oss-cn-shanghai.aliyuncs.com/test.mp4">https://test.oss-cn-shanghai.aliyuncs.com/test.mp4</a></p>

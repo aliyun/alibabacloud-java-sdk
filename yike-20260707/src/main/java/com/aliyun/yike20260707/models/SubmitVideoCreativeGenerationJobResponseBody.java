@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class SubmitVideoCreativeGenerationJobResponseBody extends TeaModel {
     /**
-     * <p>The error code. This parameter is returned when the job is in the Failed state.</p>
+     * <p>The error code. Returned when the job is in the Failed state.</p>
      * 
      * <strong>example:</strong>
      * <p>WorkflowTaskFailed</p>

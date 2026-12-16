@@ -367,13 +367,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This API operation generates a temporary OSS upload credential so that the client can directly upload files to a specified OSS bucket.</li>
-     * <li>The <code>FileExt</code> parameter is required and specifies the file name extension of the file to be uploaded, such as mp4 or wav. Do not include the dot.</li>
-     * <li>The <code>FileType</code> parameter is optional. The default value is <code>Media</code>. This parameter affects the path segment in the returned <code>ObjectKey</code>.</li>
+     * <li>This operation generates temporary OSS upload credentials to allow clients to upload files directly to a specified OSS bucket.</li>
+     * <li>The FileExt parameter is required. It specifies the extension of the file to upload, such as mp4 or wav. Do not include a period.</li>
+     * <li>The FileType parameter is optional. The default value is Media. It affects the path segment in the returned ObjectKey.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Generates OSS upload credentials for client-side direct upload without registering media assets or creating media asset records.</p>
+     * <p>Generates Object Storage Service (OSS) upload credentials for client-side direct upload without registering media assets or creating media asset records.</p>
      * 
      * @param request CreateOssUploadRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -423,13 +423,13 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>This API operation generates a temporary OSS upload credential so that the client can directly upload files to a specified OSS bucket.</li>
-     * <li>The <code>FileExt</code> parameter is required and specifies the file name extension of the file to be uploaded, such as mp4 or wav. Do not include the dot.</li>
-     * <li>The <code>FileType</code> parameter is optional. The default value is <code>Media</code>. This parameter affects the path segment in the returned <code>ObjectKey</code>.</li>
+     * <li>This operation generates temporary OSS upload credentials to allow clients to upload files directly to a specified OSS bucket.</li>
+     * <li>The FileExt parameter is required. It specifies the extension of the file to upload, such as mp4 or wav. Do not include a period.</li>
+     * <li>The FileType parameter is optional. The default value is Media. It affects the path segment in the returned ObjectKey.</li>
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Generates OSS upload credentials for client-side direct upload without registering media assets or creating media asset records.</p>
+     * <p>Generates Object Storage Service (OSS) upload credentials for client-side direct upload without registering media assets or creating media asset records.</p>
      * 
      * @param request CreateOssUploadRequest
      * @return CreateOssUploadResponse
@@ -495,7 +495,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and queries.</p>
+     * <p>Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and querying.</p>
      * 
      * @param request CreateStoryboardRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -567,7 +567,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and queries.</p>
+     * <p>Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and querying.</p>
      * 
      * @param request CreateStoryboardRequest
      * @return CreateStoryboardResponse
@@ -1019,7 +1019,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves an AI workflow task.</p>
+     * <p>Retrieves an intelligent workflow task.</p>
      * 
      * @param request GetAIAppJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1055,7 +1055,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Retrieves an AI workflow task.</p>
+     * <p>Retrieves an intelligent workflow task.</p>
      * 
      * @param request GetAIAppJobRequest
      * @return GetAIAppJobResponse
@@ -1513,7 +1513,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries video creative generation jobs.</p>
+     * <p>Queries a video creative generation job.</p>
      * 
      * @param request GetVideoCreativeGenerationJobRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1545,7 +1545,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries video creative generation jobs.</p>
+     * <p>Queries a video creative generation job.</p>
      * 
      * @param request GetVideoCreativeGenerationJobRequest
      * @return GetVideoCreativeGenerationJobResponse
@@ -1603,6 +1603,50 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public GetVideoDetextJobResponse getVideoDetextJob(GetVideoDetextJobRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.getVideoDetextJobWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries a video enhancement task.</p>
+     * 
+     * @param request GetVideoEnhanceJobRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetVideoEnhanceJobResponse
+     */
+    public GetVideoEnhanceJobResponse getVideoEnhanceJobWithOptions(GetVideoEnhanceJobRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.jobId)) {
+            query.put("JobId", request.jobId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetVideoEnhanceJob"),
+            new TeaPair("version", "2026-07-07"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetVideoEnhanceJobResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries a video enhancement task.</p>
+     * 
+     * @param request GetVideoEnhanceJobRequest
+     * @return GetVideoEnhanceJobResponse
+     */
+    public GetVideoEnhanceJobResponse getVideoEnhanceJob(GetVideoEnhanceJobRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getVideoEnhanceJobWithOptions(request, runtime);
     }
 
     /**
@@ -1837,7 +1881,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h2>Request description</h2>
-     * <p>This API operation queries media content understanding jobs.</p>
+     * <p>This API queries media content understanding jobs.</p>
      * 
      * <b>summary</b> : 
      * <p>Imports media assets.</p>
@@ -1933,7 +1977,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <h2>Request description</h2>
-     * <p>This API operation queries media content understanding jobs.</p>
+     * <p>This API queries media content understanding jobs.</p>
      * 
      * <b>summary</b> : 
      * <p>Imports media assets.</p>
@@ -2079,7 +2123,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries a paginated list of media folders in a specified project.</p>
+     * <p>Queries the media folders in a specified project. Pagination is supported.</p>
      * 
      * @param request ListMediaFoldersRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -2126,7 +2170,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </ul>
      * 
      * <b>summary</b> : 
-     * <p>Queries a paginated list of media folders in a specified project.</p>
+     * <p>Queries the media folders in a specified project. Pagination is supported.</p>
      * 
      * @param request ListMediaFoldersRequest
      * @return ListMediaFoldersResponse
@@ -2934,6 +2978,82 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Submits a video enhancement task.</p>
+     * 
+     * @param request SubmitVideoEnhanceJobRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return SubmitVideoEnhanceJobResponse
+     */
+    public SubmitVideoEnhanceJobResponse submitVideoEnhanceJobWithOptions(SubmitVideoEnhanceJobRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.height)) {
+            query.put("Height", request.height);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.input)) {
+            query.put("Input", request.input);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.jobParams)) {
+            query.put("JobParams", request.jobParams);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.model)) {
+            query.put("Model", request.model);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.name)) {
+            query.put("Name", request.name);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.output)) {
+            query.put("Output", request.output);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.targetShortEdge)) {
+            query.put("TargetShortEdge", request.targetShortEdge);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.userData)) {
+            query.put("UserData", request.userData);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.width)) {
+            query.put("Width", request.width);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "SubmitVideoEnhanceJob"),
+            new TeaPair("version", "2026-07-07"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new SubmitVideoEnhanceJobResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Submits a video enhancement task.</p>
+     * 
+     * @param request SubmitVideoEnhanceJobRequest
+     * @return SubmitVideoEnhanceJobResponse
+     */
+    public SubmitVideoEnhanceJobResponse submitVideoEnhanceJob(SubmitVideoEnhanceJobRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.submitVideoEnhanceJobWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Submits a video generation task.</p>
      * 
      * @param request SubmitVideoGenerationJobRequest
@@ -2965,6 +3085,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
         if (!com.aliyun.teautil.Common.isUnset(request.jobType)) {
             query.put("JobType", request.jobType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.mediaProcessing)) {
+            query.put("MediaProcessing", request.mediaProcessing);
         }
 
         if (!com.aliyun.teautil.Common.isUnset(request.model)) {

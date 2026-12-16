@@ -14,7 +14,7 @@ public class SubmitVideoGenerationJobRequest extends TeaModel {
     public String aspectRatio;
 
     /**
-     * <p>The idempotency parameter. A unique, case-sensitive, 32-character random string used to ensure that the request is completed only once and to avoid duplicate operations caused by multiple retries.</p>
+     * <p>The idempotency parameter. A unique, case-sensitive, 32-character random string. This parameter ensures that the request is completed no more than once, preventing duplicate operations caused by multiple retries.</p>
      * 
      * <strong>example:</strong>
      * <p><strong><strong>3e761e9d11edba640c42a1b7</strong></strong></p>
@@ -34,29 +34,31 @@ public class SubmitVideoGenerationJobRequest extends TeaModel {
     /**
      * <p>The task input. Required. A JSON string that contains the following fields:</p>
      * <ul>
-     * <li>Prompt: String. Required. The prompt.</li>
+     * <li>Prompt: string. Required. The prompt.</li>
      * <li>Medias: The media list.<ul>
-     * <li>When JobType is set to image_to_video, this field is required and only one media file is needed.</li>
-     * <li>When JobType is set to first_last_frame, this field is required and exactly two media files are needed.</li>
-     * <li>When JobType is set to reference_to_video, this field is required and up to 9 media files are supported (Wonder-Pro and Wonder-Standard: up to 15; Wonder-Ultra: up to 50; Wonder-Ultra: up to 20).
-     * The Media structure contains the following fields: Type (String, the media type, valid values are image, video, and audio), URL (String, the download URL of the media), and MediaId (String, the media asset ID).</li>
+     * <li>When JobType is set to image_to_video, this parameter is required and only one media item is needed.</li>
+     * <li>When JobType is set to first_last_frame, this parameter is required and exactly two media items are needed.</li>
+     * <li>When JobType is set to reference_to_video, this parameter is required and up to 9 media items are allowed (Wonder-Pro/Wonder-Standard: up to 15; Wonder-Ultra: up to 50; Wonder-Ultra: up to 20).<blockquote>
+     * <p>The Media structure contains the following fields: Type, the media type, string, valid values are <code>image</code>, <code>video</code>, and <code>audio</code>; URL, the media download URL, string; MediaId, the media asset ID, string.</p>
+     * </blockquote>
+     * </li>
      * </ul>
      * </li>
      * </ul>
      * 
      * <strong>example:</strong>
-     * <p>{&quot;Prompt&quot;:&quot;Image 1 is on the basketball court, and Image 2 performs a slam dunk&quot;,&quot;Medias&quot;:[{&quot;Type&quot;:&quot;image&quot;,&quot;Url&quot;:&quot;<a href="https://xxx/xxx.jpg%22%7D,%7B%22Type%22:%22image%22,%22Url%22:%22https://xxx/xxx.jpg%22%7D%5D%7D">https://xxx/xxx.jpg&quot;},{&quot;Type&quot;:&quot;image&quot;,&quot;Url&quot;:&quot;https://xxx/xxx.jpg&quot;}]}</a></p>
+     * <p>{&quot;Prompt&quot;:&quot;Image 1 is on a basketball court, and Image 2 performs a slam dunk&quot;,&quot;Medias&quot;:[{&quot;Type&quot;:&quot;image&quot;,&quot;Url&quot;:&quot;<a href="https://xxx/xxx.jpg%22%7D,%7B%22Type%22:%22image%22,%22Url%22:%22https://xxx/xxx.jpg%22%7D%5D%7D">https://xxx/xxx.jpg&quot;},{&quot;Type&quot;:&quot;image&quot;,&quot;Url&quot;:&quot;https://xxx/xxx.jpg&quot;}]}</a></p>
      */
     @NameInMap("Input")
     public String input;
 
     /**
-     * <p>The job feature parameters. A JSON string that contains the following fields:</p>
+     * <p>The task feature parameters. A JSON string that contains the following fields:</p>
      * <ul>
-     * <li>EnableAudio: Boolean. Optional. Specifies whether to output audio. Valid values: true and false.</li>
-     * <li>Watermark: Boolean. Optional. Specifies whether to include a watermark. Valid values: true (the video contains an &quot;AI-generated&quot; watermark in the lower-right corner) and false (the generated video does not contain a watermark).</li>
-     * <li>PostProcessing: Object. The post-processing feature switch. It contains EnableSubtitleRemoval (Boolean, true to enable subtitle removal, and false to disable it).</li>
-     * <li>OutputFormat: String. Optional. Valid values: mov and mp4 (valid only for Wonder-Ultra and Wonder-Ultra-Flash).</li>
+     * <li>EnableAudio: boolean. Optional. Specifies whether to output audio. Valid values: true and false.</li>
+     * <li>Watermark: boolean. Optional. Specifies whether to include a watermark. Valid values: true (the generated video contains an &quot;AI-generated&quot; watermark in the lower-right corner) and false (the generated video does not contain a watermark).</li>
+     * <li>PostProcessing: object. The post-processing feature switch. This object contains the EnableSubtitleRemoval field, which is a boolean. Valid values for EnableSubtitleRemoval: true (enable subtitle removal) and false (disable subtitle removal).</li>
+     * <li>OutputFormat: string. Optional. The output format. Valid values: mov and mp4 (valid only for Wonder-Ultra and Wonder-Ultra-Flash).</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -66,14 +68,14 @@ public class SubmitVideoGenerationJobRequest extends TeaModel {
     public String jobParameters;
 
     /**
-     * <p>The job type. Required. Valid values:</p>
+     * <p>The task type. Required. Valid values:</p>
      * <ul>
-     * <li>text_to_video: Text-to-video.</li>
-     * <li>image_to_video: Image-to-video.</li>
-     * <li>first_last_frame: First-and-last-frame-to-video.</li>
-     * <li>reference_to_video: Reference-to-video.</li>
-     * <li>video_extend: Video extension (valid only for Wonder-Ultra and Wonder-Ultra-Flash).</li>
-     * <li>video_edit: Video editing (valid only for Wonder-Ultra and Wonder-Ultra-Flash).</li>
+     * <li>text_to_video: text-to-video</li>
+     * <li>image_to_video: image-to-video</li>
+     * <li>first_last_frame: video generation from first and last frames</li>
+     * <li>reference_to_video: reference-to-video</li>
+     * <li>video_extend: video extension (valid only for Wonder-Ultra and Wonder-Ultra-Flash)</li>
+     * <li>video_edit: video editing (valid only for Wonder-Ultra and Wonder-Ultra-Flash)</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -81,6 +83,15 @@ public class SubmitVideoGenerationJobRequest extends TeaModel {
      */
     @NameInMap("JobType")
     public String jobType;
+
+    /**
+     * <p>The media processing configuration.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{&quot;EnableSubtitleRemoval&quot;:true}</p>
+     */
+    @NameInMap("MediaProcessing")
+    public String mediaProcessing;
 
     /**
      * <p>The model name. Required. Valid values:</p>
@@ -107,7 +118,7 @@ public class SubmitVideoGenerationJobRequest extends TeaModel {
     public Integer n;
 
     /**
-     * <p>The output configuration JSON string. OssUri is the optional Object Storage Service (OSS) output directory for the customer. If not specified, a signed URL for the service-generated artifact is returned.</p>
+     * <p>The output configuration as a JSON string. OssUri specifies the optional OSS output directory for the customer. If this parameter is not specified, a signed URL for the service-generated artifact is returned.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;OssUri&quot;:&quot;oss://example-bucket/video-translation/output/&quot;}</p>
@@ -130,7 +141,7 @@ public class SubmitVideoGenerationJobRequest extends TeaModel {
     public String resolution;
 
     /**
-     * <p>The scene type. Currently, only general is supported.</p>
+     * <p>The scene type. Valid values: <code>general</code>.</p>
      * 
      * <strong>example:</strong>
      * <p>general</p>
@@ -139,7 +150,7 @@ public class SubmitVideoGenerationJobRequest extends TeaModel {
     public String scene;
 
     /**
-     * <p>The user-defined parameters. A JSON-formatted string that is returned as-is in the callback result. The system reserved field NotifyAddress specifies the callback URL. The system calls back this URL after the task is completed.</p>
+     * <p>The user-defined parameter. A JSON-formatted string that is returned as-is in the callback result. The system reserves the NotifyAddress field, which specifies the callback URL. The system sends a callback to this URL after the task is completed.</p>
      * 
      * <strong>example:</strong>
      * <p>{&quot;NotifyAddress&quot;: &quot;<a href="http://xxx.callback.url%22%7D">http://xxx.callback.url&quot;}</a></p>
@@ -198,6 +209,14 @@ public class SubmitVideoGenerationJobRequest extends TeaModel {
     }
     public String getJobType() {
         return this.jobType;
+    }
+
+    public SubmitVideoGenerationJobRequest setMediaProcessing(String mediaProcessing) {
+        this.mediaProcessing = mediaProcessing;
+        return this;
+    }
+    public String getMediaProcessing() {
+        return this.mediaProcessing;
     }
 
     public SubmitVideoGenerationJobRequest setModel(String model) {

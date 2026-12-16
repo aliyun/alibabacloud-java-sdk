@@ -45,9 +45,7 @@ public class ListMediaFoldersResponseBody extends TeaModel {
          * <p>The creation time.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>2026-01-01T12:00:00</p>
          */
         @NameInMap("CreateTime")
         public String createTime;
@@ -83,9 +81,7 @@ public class ListMediaFoldersResponseBody extends TeaModel {
          * <p>The modification time.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>2026-01-01T12:00:00</p>
          */
         @NameInMap("ModifiedTime")
         public String modifiedTime;

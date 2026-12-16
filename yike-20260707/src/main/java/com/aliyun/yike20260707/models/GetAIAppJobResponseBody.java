@@ -11,7 +11,7 @@ public class GetAIAppJobResponseBody extends TeaModel {
     public GetAIAppJobResponseBodyAIAppJob AIAppJob;
 
     /**
-     * <p>The output artifacts.</p>
+     * <p>The output assets.</p>
      * 
      * <strong>example:</strong>
      * <p>[
@@ -142,7 +142,7 @@ public class GetAIAppJobResponseBody extends TeaModel {
         public String usage;
 
         /**
-         * <p>The custom data.</p>
+         * <p>The custom information.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;Key&quot;:&quot;Value&quot;}</p>
@@ -154,7 +154,7 @@ public class GetAIAppJobResponseBody extends TeaModel {
          * <p>The application version.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxxxxx</p>
+         * <p>6414082205852633601002</p>
          */
         @NameInMap("Version")
         public String version;
@@ -240,7 +240,7 @@ public class GetAIAppJobResponseBody extends TeaModel {
 
     public static class GetAIAppJobResponseBodyArtifacts extends TeaModel {
         /**
-         * <p>The artifact ID, which is the media asset ID obtained after registration.</p>
+         * <p>The asset ID, which is the media asset ID obtained after registration.</p>
          * 
          * <strong>example:</strong>
          * <p>xxxx77i16crgqtn96ip914bmixxxx</p>
@@ -249,7 +249,7 @@ public class GetAIAppJobResponseBody extends TeaModel {
         public String assetId;
 
         /**
-         * <p>The name of the artifact.</p>
+         * <p>The asset name.</p>
          * 
          * <strong>example:</strong>
          * <p>test_00x</p>
@@ -258,7 +258,7 @@ public class GetAIAppJobResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The status of the artifact.</p>
+         * <p>The asset status.</p>
          * 
          * <strong>example:</strong>
          * <p>completed</p>
@@ -276,7 +276,7 @@ public class GetAIAppJobResponseBody extends TeaModel {
         public String type;
 
         /**
-         * <p>The URL of the artifact.</p>
+         * <p>The asset URL.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://img.alicdn.com/imgextra/i1/O1CN0157aHKQ1LlJ45vCQ8w_!!6000000001339-0-tps-1080-773.jpg">https://img.alicdn.com/imgextra/i1/O1CN0157aHKQ1LlJ45vCQ8w_!!6000000001339-0-tps-1080-773.jpg</a></p>

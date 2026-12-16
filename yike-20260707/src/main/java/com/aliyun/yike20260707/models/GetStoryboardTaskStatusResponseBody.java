@@ -5,10 +5,16 @@ import com.aliyun.tea.*;
 
 public class GetStoryboardTaskStatusResponseBody extends TeaModel {
     /**
-     * <p>The output artifacts.</p>
+     * <p>The output assets.</p>
      * 
      * <strong>example:</strong>
-     * <p>[{&quot;Status&quot;: &quot;failed&quot;, &quot;Type&quot;: &quot;video&quot;, &quot;Name&quot;: &quot;shot_001&quot;}]</p>
+     * <p>[
+     *   {
+     *     &quot;Status&quot;: &quot;failed&quot;,
+     *     &quot;Type&quot;&quot;: &quot;video&quot;,
+     *     &quot;Name&quot;: &quot;shot_001&quot;
+     *   }
+     * ]</p>
      */
     @NameInMap("Artifacts")
     public java.util.List<GetStoryboardTaskStatusResponseBodyArtifacts> artifacts;
@@ -32,10 +38,12 @@ public class GetStoryboardTaskStatusResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>The list of tasks.</p>
+     * <p>The task list.</p>
      * 
      * <strong>example:</strong>
-     * <p>{&quot;SimpleTask&quot;: []}</p>
+     * <p>[{
+     *   &quot;SimpleTask&quot;: []
+     * }]</p>
      */
     @NameInMap("Tasks")
     public java.util.List<GetStoryboardTaskStatusResponseBodyTasks> tasks;
@@ -79,7 +87,7 @@ public class GetStoryboardTaskStatusResponseBody extends TeaModel {
 
     public static class GetStoryboardTaskStatusResponseBodyArtifacts extends TeaModel {
         /**
-         * <p>The artifact ID, which is the media asset ID obtained after registration.</p>
+         * <p>The asset ID, which is the media asset ID obtained after registration.</p>
          * 
          * <strong>example:</strong>
          * <p>xxxx77i16crgqtn96ip914bmixxxx</p>
@@ -88,7 +96,7 @@ public class GetStoryboardTaskStatusResponseBody extends TeaModel {
         public String assetId;
 
         /**
-         * <p>The artifact name.</p>
+         * <p>The asset name.</p>
          * 
          * <strong>example:</strong>
          * <p>test_pre</p>
@@ -97,7 +105,7 @@ public class GetStoryboardTaskStatusResponseBody extends TeaModel {
         public String name;
 
         /**
-         * <p>The artifact status.</p>
+         * <p>The asset status.</p>
          * 
          * <strong>example:</strong>
          * <p>generating</p>
@@ -209,7 +217,7 @@ public class GetStoryboardTaskStatusResponseBody extends TeaModel {
         public String result;
 
         /**
-         * <p>The pre-check status. A value of Success indicates that the check passed. A value of Failed indicates that the check failed.</p>
+         * <p>The pre-check status. Valid values: Success: The check passed. Failed: The check failed.</p>
          * 
          * <strong>example:</strong>
          * <p>Success</p>

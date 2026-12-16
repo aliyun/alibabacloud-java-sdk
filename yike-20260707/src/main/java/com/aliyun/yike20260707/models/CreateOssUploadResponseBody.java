@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class CreateOssUploadResponseBody extends TeaModel {
     /**
-     * <p>OSS ObjectKey</p>
+     * <p>The name of the OSS object.</p>
      */
     @NameInMap("ObjectKey")
     public String objectKey;
 
     /**
-     * <p>The <strong>OSS pre-signed GET URL</strong>, which is valid for 24 hours and uses the public endpoint. If the signature generation fails, null is returned, which does not affect direct upload using the credentials.</p>
+     * <p><strong>The OSS presigned GET URL.</strong> It is valid for 24 hours and uses the public endpoint. If signature generation fails, null is returned, which does not affect direct upload using the credentials.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="https://yike-shared-pre-2.oss-cn-shanghai.aliyuncs.com/yike-v1/ge2tqn-o5zv6m/2026/11/18/13/upload/media/hkyo9v003.mp4?Expires=1795095160&OSSAccessKeyId=STS.Nxxxxxxxxxxxxxxxxxxxxxxxx&Signature=xxxxxxxxxxx%3D">https://yike-shared-pre-2.oss-cn-shanghai.aliyuncs.com/yike-v1/ge2tqn-o5zv6m/2026/11/18/13/upload/media/hkyo9v003.mp4?Expires=1795095160&amp;OSSAccessKeyId=STS.Nxxxxxxxxxxxxxxxxxxxxxxxx&amp;Signature=xxxxxxxxxxx%3D</a></p>
@@ -20,7 +20,7 @@ public class CreateOssUploadResponseBody extends TeaModel {
     public String ossUrl;
 
     /**
-     * <p>The <strong>request ID</strong>.</p>
+     * <p><strong>The request ID.</strong></p>
      * 
      * <strong>example:</strong>
      * <p>F99F2AE5-***-BBD18F101455</p>
@@ -73,7 +73,7 @@ public class CreateOssUploadResponseBody extends TeaModel {
 
     public static class CreateOssUploadResponseBodyUploadCredentials extends TeaModel {
         /**
-         * <p>The STS temporary AccessKey ID.</p>
+         * <p>The Security Token Service (STS) temporary AccessKey ID.</p>
          * 
          * <strong>example:</strong>
          * <p>STS.Nxxxxxxxxxxxxxxxxxxxxxxxx</p>
@@ -85,13 +85,13 @@ public class CreateOssUploadResponseBody extends TeaModel {
          * <p>The STS temporary AccessKey secret.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
+         * <p>KZo1********</p>
          */
         @NameInMap("AccessKeySecret")
         public String accessKeySecret;
 
         /**
-         * <p>OSS Bucket</p>
+         * <p>The name of the OSS bucket.</p>
          * 
          * <strong>example:</strong>
          * <p>yike-shared-cn-shanghai-1</p>
@@ -100,7 +100,7 @@ public class CreateOssUploadResponseBody extends TeaModel {
         public String bucket;
 
         /**
-         * <p>The expiration time of the credential in UTC and ISO 8601 format. The actual return value prevails.</p>
+         * <p>The expiration time of the credentials. The time is in UTC and follows the ISO 8601 standard. The actual return value prevails.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-11-20T01:32:40Z</p>
@@ -109,34 +109,28 @@ public class CreateOssUploadResponseBody extends TeaModel {
         public String expiration;
 
         /**
-         * <p>The PostObject policy, which is Base64-encoded. This is returned when POST_POLICY is used.</p>
+         * <p>The PostObject policy, which is Base64-encoded. This field is returned when CredentialType is set to POST_POLICY.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>eyJleHBpcmF0aW9uIjoiMjAxMy0xMi0wMVQxMjowMDowMFoiLCJjb25kaXRpb25zIjpbWyJjb250ZW50LWxlbmd0aC1yYW5nZSIsIDAsIDEwNDg1NzYwXSx7ImJ1Y2tldCI6ImFoYWhhIn0sIHsiQSI6ICJhIn0seyJrZXkiOiAiQUJDIn1dfQ==</p>
          */
         @NameInMap("Policy")
         public String policy;
 
         /**
-         * <p>The AccessKey ID used for the signature. This is returned when POST_POLICY is used.</p>
+         * <p>The AccessKey ID used for the signature. This field is returned when CredentialType is set to POST_POLICY.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>44CF9590006BF252****</p>
          */
         @NameInMap("PostAccessKeyId")
         public String postAccessKeyId;
 
         /**
-         * <p>The target endpoint for the POST request. This is returned when POST_POLICY is used.</p>
+         * <p>The target endpoint for the POST request. This field is returned when CredentialType is set to POST_POLICY.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p><a href="https://examplebucket.oss-cn-hangzhou.aliyuncs.com">https://examplebucket.oss-cn-hangzhou.aliyuncs.com</a></p>
          */
         @NameInMap("PostEndpoint")
         public String postEndpoint;
@@ -154,29 +148,25 @@ public class CreateOssUploadResponseBody extends TeaModel {
          * <p>The STS security token.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>
+         * <p>CAIS********</p>
          */
         @NameInMap("SecurityToken")
         public String securityToken;
 
         /**
-         * <p>The PostObject signature. This is returned when POST_POLICY is used.</p>
+         * <p>The PostObject signature. This field is returned when CredentialType is set to POST_POLICY.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>kZoYNv66bsmc10+dcGKw5x2P****</p>
          */
         @NameInMap("Signature")
         public String signature;
 
         /**
-         * <p>The pre-signed PUT URL. This is returned when PRESIGNED_URL is used.</p>
+         * <p>The presigned PUT URL. This field is returned when CredentialType is set to PRESIGNED_URL.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p><a href="https://exampleobject.oss-cn-hangzhou.aliyuncs.com/exampleobject.txt?x-oss-date=20241112T083238Z&x-oss-expires=3599&x-oss-signature-version=OSS4-HMAC-SHA256&x-oss-credential=LTAI****************%2F20241112%2Fcn-hangzhou%2Foss%2Faliyun_v4_request&x-oss-signature=ed5a">https://exampleobject.oss-cn-hangzhou.aliyuncs.com/exampleobject.txt?x-oss-date=20241112T083238Z&amp;x-oss-expires=3599&amp;x-oss-signature-version=OSS4-HMAC-SHA256&amp;x-oss-credential=LTAI****************%2F20241112%2Fcn-hangzhou%2Foss%2Faliyun_v4_request&amp;x-oss-signature=ed5a</a>******************************************************</p>
          */
         @NameInMap("SignedUrl")
         public String signedUrl;

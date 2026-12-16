@@ -69,7 +69,7 @@ public class GetMediaResponseBody extends TeaModel {
         public String channels;
 
         /**
-         * <p>The long name of the codec format.</p>
+         * <p>The long name of the codec.</p>
          * 
          * <strong>example:</strong>
          * <p>AAC (Advanced Audio Coding)</p>
@@ -446,7 +446,7 @@ public class GetMediaResponseBody extends TeaModel {
         public String height;
 
         /**
-         * <p>The time when the file was last modified.</p>
+         * <p>The time when the file was modified.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-12-26T04:11:10Z</p>
@@ -585,7 +585,7 @@ public class GetMediaResponseBody extends TeaModel {
 
     public static class GetMediaResponseBodyMediaInfoFileInfoListSubtitleStreamInfoList extends TeaModel {
         /**
-         * <p>The long name of the codec format.</p>
+         * <p>The long name of the codec.</p>
          * 
          * <strong>example:</strong>
          * <p>SubRip Text</p>
@@ -781,7 +781,7 @@ public class GetMediaResponseBody extends TeaModel {
         public String bitrate;
 
         /**
-         * <p>The long name of the codec format.</p>
+         * <p>The long name of the codec.</p>
          * 
          * <strong>example:</strong>
          * <p>H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10</p>
@@ -871,7 +871,7 @@ public class GetMediaResponseBody extends TeaModel {
         public String height;
 
         /**
-         * <p>The index of the video stream.</p>
+         * <p>The video stream index.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -1191,7 +1191,7 @@ public class GetMediaResponseBody extends TeaModel {
         public GetMediaResponseBodyMediaInfoFileInfoListFileBasicInfo fileBasicInfo;
 
         /**
-         * <p>The subtitle stream information. A media asset may contain multiple subtitle streams.</p>
+         * <p>The subtitle stream information. A media asset may have multiple subtitle streams.</p>
          */
         @NameInMap("SubtitleStreamInfoList")
         public java.util.List<GetMediaResponseBodyMediaInfoFileInfoListSubtitleStreamInfoList> subtitleStreamInfoList;
@@ -1270,7 +1270,7 @@ public class GetMediaResponseBody extends TeaModel {
         public String categoryName;
 
         /**
-         * <p>The cover URL, which includes an authenticated access address.</p>
+         * <p>The cover URL. This is a URL with an authenticated access address.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://dtlive-vip.oss-cn-shanghai.aliyuncs.com/cover/4e88a055-75fc-4ff5-8b8a-f32224917514_open_live_cover.jpg">https://dtlive-vip.oss-cn-shanghai.aliyuncs.com/cover/4e88a055-75fc-4ff5-8b8a-f32224917514_open_live_cover.jpg</a></p>
@@ -1306,7 +1306,7 @@ public class GetMediaResponseBody extends TeaModel {
         public String entityId;
 
         /**
-         * <p>The publicly accessible HTTP URL. This corresponds to the request parameter value of the media asset registration API.</p>
+         * <p>The publicly accessible HTTP URL, which is the request parameter value for the media asset registration API.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4">https://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4</a></p>
@@ -1342,7 +1342,7 @@ public class GetMediaResponseBody extends TeaModel {
         public String mediaType;
 
         /**
-         * <p>The time when the media asset was last modified.</p>
+         * <p>The time when the media asset was modified.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-12-26T04:11:08Z</p>
@@ -1592,7 +1592,7 @@ public class GetMediaResponseBody extends TeaModel {
         public String entityId;
 
         /**
-         * <p>The type. This field is currently unused.</p>
+         * <p>The type. This parameter is currently unavailable.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

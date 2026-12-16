@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class CreateStoryboardRequest extends TeaModel {
     /**
-     * <p>The aspect ratio. Valid values: 16:9, 9:16, 4:3, and 3:4. Values outside the whitelist are rejected. Default value: 9:16.</p>
+     * <p>The aspect ratio. Valid values: 16:9, 9:16, 4:3, and 3:4. Other values are rejected. Default value: 9:16.</p>
      * 
      * <strong>example:</strong>
      * <p>9:16</p>
@@ -24,7 +24,7 @@ public class CreateStoryboardRequest extends TeaModel {
 
     /**
      * <p>The language. Default value: zh.
-     * Supported languages:</p>
+     * Supported languages: ar, de, en, es, fr, hi, id, ja, ko, ms, pt, ru, th, vi, yue, zh, and zh-tw.</p>
      * <ul>
      * <li>ar: Arabic</li>
      * <li>de: German</li>
@@ -52,7 +52,7 @@ public class CreateStoryboardRequest extends TeaModel {
     public String language;
 
     /**
-     * <p>The name of the storyboard. The name can be up to 64 characters in length. This parameter is optional and used for display purposes only.</p>
+     * <p>The name of the storyboard. The name can be up to 64 characters in length. This parameter is optional and used only for display purposes.</p>
      * 
      * <strong>example:</strong>
      * <p>test</p>
@@ -70,7 +70,7 @@ public class CreateStoryboardRequest extends TeaModel {
     public String resolution;
 
     /**
-     * <p>The scenario type. This is a scenario semantic declaration at the same level as StoryboardType, which determines the engine type used for delivering shot natural language semantics. This parameter is required when StoryboardType is set to marketing. Valid values: briefing-voiceover (news voiceover broadcast) and creator-sales-oneshot (influencer one-shot sales). For other StoryboardType values, the default value is the StoryboardType itself. If explicitly specified, the value must match the StoryboardType. Otherwise, the request is rejected.</p>
+     * <p>The scenario type. This is a scenario semantic declaration at the same level as StoryboardType, which determines the engine type used for delivering shot natural language semantics. This parameter is required when StoryboardType is set to marketing. Valid values: briefing-voiceover (news voiceover broadcasting) and creator-sales-oneshot (influencer sales one-shot). For other StoryboardType values, the default value is the StoryboardType itself. If explicitly specified, the value must match the StoryboardType. Otherwise, the request is rejected.</p>
      * 
      * <strong>example:</strong>
      * <p>briefing-voiceover</p>
@@ -79,7 +79,7 @@ public class CreateStoryboardRequest extends TeaModel {
     public String scriptType;
 
     /**
-     * <p>The URL for downloading the script content.</p>
+     * <p>The URL used to download the script content.</p>
      * 
      * <strong>example:</strong>
      * <p><a href="http://aiacs.comm/verify">http://aiacs.comm/verify</a>***</p>
@@ -88,7 +88,7 @@ public class CreateStoryboardRequest extends TeaModel {
     public String scriptUrl;
 
     /**
-     * <p>The storyboard type. Valid values: marketing (marketing scenarios), shortDrama (short drama scenarios), and general (general scenarios). Access to these values is controlled by a whitelist.</p>
+     * <p>The storyboard type. Valid values: marketing (marketing scenarios), shortDrama (short drama scenarios), and general (general scenarios).</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
