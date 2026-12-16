@@ -75,9 +75,6 @@ public class DescribeDBInstancesRequest extends TeaModel {
 
     /**
      * <p>The tag information.</p>
-     * 
-     * <strong>example:</strong>
-     * <p>DescribeDBInstances</p>
      */
     @NameInMap("Tags")
     public java.util.List<DescribeDBInstancesRequestTags> tags;

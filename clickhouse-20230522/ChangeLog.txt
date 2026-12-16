@@ -1,3 +1,10 @@
+2026-12-16 Version: 3.3.0
+- Support API CreateLangfuseInstance.
+- Support API DescribeLangfuseInstanceAttribute.
+- Support API DescribeLangfuseSSOSettings.
+- Support API ModifyLangfuseLoginSettings.
+
+
 2026-11-24 Version: 3.2.1
 - Update API RestartDBInstance: add request parameters ComputingGroupId.
 - Update API RestartDBInstance: add request parameters NodeList.

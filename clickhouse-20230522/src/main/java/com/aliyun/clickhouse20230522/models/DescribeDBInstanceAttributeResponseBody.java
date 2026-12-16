@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
     /**
-     * <p>The response result.</p>
+     * <p>The response data.</p>
      */
     @NameInMap("Data")
     public DescribeDBInstanceAttributeResponseBodyData data;
@@ -195,8 +195,7 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         public String category;
 
         /**
-         * <p>The billing method. 
-         * Enterprise Edition clusters only support the pay-as-you-go billing method.</p>
+         * <p>The billing method. Enterprise Edition clusters only support the pay-as-you-go billing method.</p>
          * 
          * <strong>example:</strong>
          * <p>POSTPAY</p>
@@ -235,18 +234,18 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
          * <p>Indicates whether release protection is enabled.</p>
          * 
          * <strong>example:</strong>
-         * <p>0/1</p>
+         * <p>true</p>
          */
         @NameInMap("DeletionProtection")
         public Boolean deletionProtection;
 
         /**
-         * <p>The zone deployment status of the cluster. Valid values:</p>
+         * <p>The zone deployment mode of the cluster. Valid values:</p>
          * <ul>
          * <li>single_az: Servers are deployed in the primary zone specified by ZoneId.</li>
          * <li>multi_az: Servers are deployed in multiple zones specified by MultiZones.</li>
          * </ul>
-         * <p>Keeper nodes are always deployed in multiple zones specified by MultiZones.</p>
+         * <p>Keepers are always deployed in multiple zones specified by MultiZones.</p>
          * 
          * <strong>example:</strong>
          * <p>single_az</p>
@@ -302,7 +301,7 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         /**
          * <p>The expiration time of the cluster. Format: yyyy-MM-ddTHH:mm:ssZ.</p>
          * <blockquote>
-         * <p>Pay-as-you-go clusters do not have an expiration time. An empty value is returned.</p>
+         * <p>This parameter is empty for pay-as-you-go clusters because they do not expire.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -312,7 +311,7 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         public String expireTime;
 
         /**
-         * <p>The Langfuse instance IDs.</p>
+         * <p>The list of Langfuse instance IDs.</p>
          */
         @NameInMap("LangfuseInstanceIds")
         public java.util.List<String> langfuseInstanceIds;
@@ -345,7 +344,7 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         public String lockReason;
 
         /**
-         * <p>The end time of the maintenance window.</p>
+         * <p>The end time of the maintenance window. Format: HH:mmZ. Z represents UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>12:00Z</p>
@@ -354,7 +353,7 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         public String maintainEndTime;
 
         /**
-         * <p>The start time of the maintenance window.</p>
+         * <p>The start time of the maintenance window. Format: HH:mmZ. Z represents UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>11:00Z</p>
@@ -429,7 +428,7 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         public String resourceGroupId;
 
         /**
-         * <p>The maximum value for serverless elastic scaling.</p>
+         * <p>The maximum elastic scaling value for the serverless cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>32</p>
@@ -438,7 +437,7 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         public Integer scaleMax;
 
         /**
-         * <p>The minimum value for serverless elastic scaling.</p>
+         * <p>The minimum elastic scaling value for the serverless cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>8</p>
@@ -456,7 +455,7 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         public String status;
 
         /**
-         * <p>The purchased storage quota, in GB.</p>
+         * <p>The storage quota in GB.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -507,6 +506,8 @@ public class DescribeDBInstanceAttributeResponseBody extends TeaModel {
         public String vpcId;
 
         /**
+         * <p>The public network Source Network Address Translation (SNAT) status of the WebUI service.</p>
+         * 
          * <strong>example:</strong>
          * <p>active</p>
          */

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeDBInstancesResponseBody extends TeaModel {
     /**
-     * <p>The returned result.</p>
+     * <p>The returned results.</p>
      */
     @NameInMap("Data")
     public DescribeDBInstancesResponseBodyData data;
@@ -115,7 +115,7 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
         public String chargeType;
 
         /**
-         * <p>The creation time.</p>
+         * <p>The creation time. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-12-04 21:16:15</p>
@@ -133,7 +133,7 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
         public String DBInstanceId;
 
         /**
-         * <p>Indicates whether deletion protection is enabled.</p>
+         * <p>Indicates whether release protection is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>False</p>
@@ -142,7 +142,7 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
         public String deletionProtection;
 
         /**
-         * <p>The parameter description.</p>
+         * <p>The description.</p>
          * 
          * <strong>example:</strong>
          * <p>test_desc</p>
@@ -160,7 +160,7 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
         public String engine;
 
         /**
-         * <p>The DPI engine version.</p>
+         * <p>The database engine version.</p>
          * 
          * <strong>example:</strong>
          * <p>22.8</p>
@@ -169,7 +169,7 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
         public String engineVersion;
 
         /**
-         * <p>The expiration time.</p>
+         * <p>The expiration time. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-02-16 11:51:06</p>
@@ -196,7 +196,7 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
         public String lockReason;
 
         /**
-         * <p>The end time of the maintenance window.</p>
+         * <p>The end time of the maintenance window. The time is in the HH:mm:ssZ format, where Z indicates UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>04:00:00Z</p>
@@ -205,7 +205,7 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
         public String maintainEndTime;
 
         /**
-         * <p>The start time of the maintenance window.</p>
+         * <p>The start time of the maintenance window. The time is in the HH:mmZ format, where Z indicates UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>00:00Z</p>
@@ -288,7 +288,7 @@ public class DescribeDBInstancesResponseBody extends TeaModel {
         public String vSwitchId;
 
         /**
-         * <p>VPC ID。</p>
+         * <p>The VPC ID.</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-uf6kg****</p>

@@ -54,7 +54,7 @@ public class DescribeProcessListResponseBody extends TeaModel {
          * <p>The query ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>\&quot;79f7e40b-87e2-4ef4-b6df-21889a3a030e\&quot;</p>
+         * <p>&quot;79f7e40b-87e2-4ef4-b6df-21889a3a030e&quot;</p>
          */
         @NameInMap("InitialQueryId")
         public String initialQueryId;

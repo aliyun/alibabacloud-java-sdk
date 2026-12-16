@@ -579,6 +579,62 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Creates a Langfuse instance.</p>
+     * 
+     * @param request CreateLangfuseInstanceRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return CreateLangfuseInstanceResponse
+     */
+    public CreateLangfuseInstanceResponse createLangfuseInstanceWithOptions(CreateLangfuseInstanceRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.clickHouseInstanceId)) {
+            query.put("ClickHouseInstanceId", request.clickHouseInstanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.clickHouseInstanceType)) {
+            query.put("ClickHouseInstanceType", request.clickHouseInstanceType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.clientToken)) {
+            query.put("ClientToken", request.clientToken);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "CreateLangfuseInstance"),
+            new TeaPair("version", "2023-05-22"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new CreateLangfuseInstanceResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Creates a Langfuse instance.</p>
+     * 
+     * @param request CreateLangfuseInstanceRequest
+     * @return CreateLangfuseInstanceResponse
+     */
+    public CreateLangfuseInstanceResponse createLangfuseInstance(CreateLangfuseInstanceRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.createLangfuseInstanceWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Creates a Langfuse organization.</p>
      * 
      * @param request CreateLangfuseOrgRequest
@@ -1873,7 +1929,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of clusters.</p>
+     * <p>Queries the list of clusters.</p>
      * 
      * @param request DescribeDBInstancesRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -1937,7 +1993,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Queries a list of clusters.</p>
+     * <p>Queries the list of clusters.</p>
      * 
      * @param request DescribeDBInstancesRequest
      * @return DescribeDBInstancesResponse
@@ -2045,6 +2101,54 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public DescribeLangfuseEndpointsResponse describeLangfuseEndpoints(DescribeLangfuseEndpointsRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.describeLangfuseEndpointsWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the details of a Langfuse instance.</p>
+     * 
+     * @param request DescribeLangfuseInstanceAttributeRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DescribeLangfuseInstanceAttributeResponse
+     */
+    public DescribeLangfuseInstanceAttributeResponse describeLangfuseInstanceAttributeWithOptions(DescribeLangfuseInstanceAttributeRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.DBInstanceId)) {
+            query.put("DBInstanceId", request.DBInstanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DescribeLangfuseInstanceAttribute"),
+            new TeaPair("version", "2023-05-22"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DescribeLangfuseInstanceAttributeResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the details of a Langfuse instance.</p>
+     * 
+     * @param request DescribeLangfuseInstanceAttributeRequest
+     * @return DescribeLangfuseInstanceAttributeResponse
+     */
+    public DescribeLangfuseInstanceAttributeResponse describeLangfuseInstanceAttribute(DescribeLangfuseInstanceAttributeRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.describeLangfuseInstanceAttributeWithOptions(request, runtime);
     }
 
     /**
@@ -2277,6 +2381,54 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public DescribeLangfuseProjectsResponse describeLangfuseProjects(DescribeLangfuseProjectsRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.describeLangfuseProjectsWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the SSO logon configuration of a Langfuse instance.</p>
+     * 
+     * @param request DescribeLangfuseSSOSettingsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return DescribeLangfuseSSOSettingsResponse
+     */
+    public DescribeLangfuseSSOSettingsResponse describeLangfuseSSOSettingsWithOptions(DescribeLangfuseSSOSettingsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.DBInstanceId)) {
+            query.put("DBInstanceId", request.DBInstanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "DescribeLangfuseSSOSettings"),
+            new TeaPair("version", "2023-05-22"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new DescribeLangfuseSSOSettingsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the SSO logon configuration of a Langfuse instance.</p>
+     * 
+     * @param request DescribeLangfuseSSOSettingsRequest
+     * @return DescribeLangfuseSSOSettingsResponse
+     */
+    public DescribeLangfuseSSOSettingsResponse describeLangfuseSSOSettings(DescribeLangfuseSSOSettingsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.describeLangfuseSSOSettingsWithOptions(request, runtime);
     }
 
     /**
@@ -3530,6 +3682,66 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public ModifyDBInstanceConnectionStringResponse modifyDBInstanceConnectionString(ModifyDBInstanceConnectionStringRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.modifyDBInstanceConnectionStringWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Updates the logon configuration of a Langfuse instance.</p>
+     * 
+     * @param request ModifyLangfuseLoginSettingsRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ModifyLangfuseLoginSettingsResponse
+     */
+    public ModifyLangfuseLoginSettingsResponse modifyLangfuseLoginSettingsWithOptions(ModifyLangfuseLoginSettingsRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.DBInstanceId)) {
+            query.put("DBInstanceId", request.DBInstanceId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.disableSignup)) {
+            query.put("DisableSignup", request.disableSignup);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.disableUsernamePassword)) {
+            query.put("DisableUsernamePassword", request.disableUsernamePassword);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.loginEndpointType)) {
+            query.put("LoginEndpointType", request.loginEndpointType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            query.put("RegionId", request.regionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ModifyLangfuseLoginSettings"),
+            new TeaPair("version", "2023-05-22"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ModifyLangfuseLoginSettingsResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Updates the logon configuration of a Langfuse instance.</p>
+     * 
+     * @param request ModifyLangfuseLoginSettingsRequest
+     * @return ModifyLangfuseLoginSettingsResponse
+     */
+    public ModifyLangfuseLoginSettingsResponse modifyLangfuseLoginSettings(ModifyLangfuseLoginSettingsRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.modifyLangfuseLoginSettingsWithOptions(request, runtime);
     }
 
     /**
