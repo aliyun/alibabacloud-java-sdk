@@ -1851,6 +1851,58 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Modifies the P2P single-desktop egress mode.</p>
+     * 
+     * @param request ModifyP2pDesktopEgressModeRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return ModifyP2pDesktopEgressModeResponse
+     */
+    public ModifyP2pDesktopEgressModeResponse modifyP2pDesktopEgressModeWithOptions(ModifyP2pDesktopEgressModeRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.desktopId)) {
+            body.put("DesktopId", request.desktopId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.egressMode)) {
+            body.put("EgressMode", request.egressMode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.regionId)) {
+            body.put("RegionId", request.regionId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("body", com.aliyun.openapiutil.Client.parseToMap(body))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "ModifyP2pDesktopEgressMode"),
+            new TeaPair("version", "2021-04-20"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new ModifyP2pDesktopEgressModeResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Modifies the P2P single-desktop egress mode.</p>
+     * 
+     * @param request ModifyP2pDesktopEgressModeRequest
+     * @return ModifyP2pDesktopEgressModeResponse
+     */
+    public ModifyP2pDesktopEgressModeResponse modifyP2pDesktopEgressMode(ModifyP2pDesktopEgressModeRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.modifyP2pDesktopEgressModeWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Modifies the name of a virtual private line in a specified workspace.</p>
      * 
      * @param request ModifySdnNameRequest
