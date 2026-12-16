@@ -4,9 +4,15 @@ package com.aliyun.aligenieoauth2_1_0.models;
 import com.aliyun.tea.*;
 
 public class PushDeviceNotificationShrinkRequest extends TeaModel {
+    /**
+     * <p>Identity information.</p>
+     */
     @NameInMap("TenantInfo")
     public String tenantInfoShrink;
 
+    /**
+     * <p>Input parameter object for message push.</p>
+     */
     @NameInMap("body")
     public String bodyShrink;
 

@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class GetUserPhoneResponseBody extends TeaModel {
     /**
+     * <p>Phone number attached to the Tmall Genie user</p>
+     * 
      * <strong>example:</strong>
      * <p>18612345678</p>
      */

@@ -5,6 +5,7 @@ import com.aliyun.tea.*;
 
 public class ExecuteSmartHomeSceneRequest extends TeaModel {
     /**
+     * <p>Family ID</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -14,6 +15,7 @@ public class ExecuteSmartHomeSceneRequest extends TeaModel {
     public String familyId;
 
     /**
+     * <p>Scenario ID</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

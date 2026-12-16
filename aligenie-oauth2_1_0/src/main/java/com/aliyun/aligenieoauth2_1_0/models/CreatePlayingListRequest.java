@@ -5,12 +5,14 @@ import com.aliyun.tea.*;
 
 public class CreatePlayingListRequest extends TeaModel {
     /**
+     * <p>Device identification information</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("DeviceInfo")
     public CreatePlayingListRequestDeviceInfo deviceInfo;
 
     /**
+     * <p>Business parameters</p>
      * <p>This parameter is required.</p>
      */
     @NameInMap("OpenCreatePlayingListRequest")
@@ -39,6 +41,7 @@ public class CreatePlayingListRequest extends TeaModel {
 
     public static class CreatePlayingListRequestDeviceInfo extends TeaModel {
         /**
+         * <p>The value corresponding to the encoding type. Enter the Project ID of the product&quot;s project here. You can view it in the Tmall Genie AI Platform console.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -48,6 +51,7 @@ public class CreatePlayingListRequest extends TeaModel {
         public String encodeKey;
 
         /**
+         * <p>Encoding type. Enter UC_CLIENT_ID here.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -57,6 +61,7 @@ public class CreatePlayingListRequest extends TeaModel {
         public String encodeType;
 
         /**
+         * <p>Device ID. Enter the value of deviceOpenId or deviceUnionId.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -66,6 +71,7 @@ public class CreatePlayingListRequest extends TeaModel {
         public String id;
 
         /**
+         * <p>Type of device ID: OPEN_ID: The default device ID identity. UNION_ID: Device ID identity at the organization dimension. You must request an organization in advance on the Open Platform.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -75,6 +81,8 @@ public class CreatePlayingListRequest extends TeaModel {
         public String idType;
 
         /**
+         * <p>Organization ID. This parameter is required if IdType is UNION_ID.</p>
+         * 
          * <strong>example:</strong>
          * <p>1</p>
          */
@@ -130,6 +138,8 @@ public class CreatePlayingListRequest extends TeaModel {
 
     public static class CreatePlayingListRequestOpenCreatePlayingListRequestContentList extends TeaModel {
         /**
+         * <p>Third-party ID.</p>
+         * <p>If the item is content, this is the content ID. If the item is an album, this is the album ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -139,6 +149,7 @@ public class CreatePlayingListRequest extends TeaModel {
         public String rawId;
 
         /**
+         * <p>Source</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -172,12 +183,16 @@ public class CreatePlayingListRequest extends TeaModel {
 
     public static class CreatePlayingListRequestOpenCreatePlayingListRequest extends TeaModel {
         /**
+         * <p>List of playback content.</p>
+         * <p>If the content type is &quot;content&quot;, multiple items are supported. If the content type is &quot;album&quot;, only the first item takes effect.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("ContentList")
         public java.util.List<CreatePlayingListRequestOpenCreatePlayingListRequestContentList> contentList;
 
         /**
+         * <p>Content type for playback.</p>
+         * <p>Values: &quot;content&quot; for content, &quot;album&quot; for album, &quot;collect&quot; for playlist.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -187,6 +202,8 @@ public class CreatePlayingListRequest extends TeaModel {
         public String contentType;
 
         /**
+         * <p>Extension information</p>
+         * 
          * <strong>example:</strong>
          * <p>{}</p>
          */
@@ -194,6 +211,9 @@ public class CreatePlayingListRequest extends TeaModel {
         public java.util.Map<String, ?> extendInfo;
 
         /**
+         * <p>Playback index</p>
+         * <p>Can be empty. Default value is 0, indicating playback starts from the beginning.</p>
+         * 
          * <strong>example:</strong>
          * <p>1</p>
          */
@@ -201,6 +221,8 @@ public class CreatePlayingListRequest extends TeaModel {
         public Integer index;
 
         /**
+         * <p>Indicates whether album playback should continue from the last position. For example, if the last session stopped at episode 5, playback resumes from episode 5. Default value is true.</p>
+         * 
          * <strong>example:</strong>
          * <p>true</p>
          */
@@ -208,6 +230,9 @@ public class CreatePlayingListRequest extends TeaModel {
         public Boolean needAlbumContinued;
 
         /**
+         * <p>Source of playback, the UUID for configuring playback control capabilities.</p>
+         * <p>Can be empty. Default value is &quot;default&quot;.</p>
+         * 
          * <strong>example:</strong>
          * <p>default</p>
          */
@@ -215,6 +240,9 @@ public class CreatePlayingListRequest extends TeaModel {
         public String playFrom;
 
         /**
+         * <p>Playback pattern</p>
+         * <p>List loop: Repeat; Shuffle: Shuffle; Single track loop: RepeatOne; Sequential playback: Normal.</p>
+         * 
          * <strong>example:</strong>
          * <p>Normal</p>
          */

@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class CreatePlayingListResponseBody extends TeaModel {
     /**
+     * <p>Request ID</p>
+     * 
      * <strong>example:</strong>
      * <p>10002398812</p>
      */

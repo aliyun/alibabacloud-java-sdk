@@ -4,10 +4,15 @@ package com.aliyun.aligenieoauth2_1_0.models;
 import com.aliyun.tea.*;
 
 public class GetSmartHomeSceneListResponseBody extends TeaModel {
+    /**
+     * <p>Family-dimension scenario List</p>
+     */
     @NameInMap("FamilySceneList")
     public java.util.List<GetSmartHomeSceneListResponseBodyFamilySceneList> familySceneList;
 
     /**
+     * <p>Request ID</p>
+     * 
      * <strong>example:</strong>
      * <p>435CF567-12DC-5761-AFA8-650774502E2D</p>
      */
@@ -37,12 +42,20 @@ public class GetSmartHomeSceneListResponseBody extends TeaModel {
 
     public static class GetSmartHomeSceneListResponseBodyFamilySceneListSceneList extends TeaModel {
         /**
+         * <p>Scenario ID</p>
+         * 
          * <strong>example:</strong>
          * <p>6813AH5586qrw1P5ln/123==</p>
          */
         @NameInMap("SceneId")
         public String sceneId;
 
+        /**
+         * <p>Scenario Name</p>
+         * 
+         * <strong>example:</strong>
+         * <p>温馨模式</p>
+         */
         @NameInMap("SceneName")
         public String sceneName;
 
@@ -71,15 +84,26 @@ public class GetSmartHomeSceneListResponseBody extends TeaModel {
 
     public static class GetSmartHomeSceneListResponseBodyFamilySceneList extends TeaModel {
         /**
+         * <p>Family ID</p>
+         * 
          * <strong>example:</strong>
          * <p>2iS1AH5eo8qrw1PYBL/Ulq==</p>
          */
         @NameInMap("familyId")
         public String familyId;
 
+        /**
+         * <p>Family Name</p>
+         * 
+         * <strong>example:</strong>
+         * <p>我的家</p>
+         */
         @NameInMap("familyName")
         public String familyName;
 
+        /**
+         * <p>Scenario List</p>
+         */
         @NameInMap("sceneList")
         public java.util.List<GetSmartHomeSceneListResponseBodyFamilySceneListSceneList> sceneList;
 

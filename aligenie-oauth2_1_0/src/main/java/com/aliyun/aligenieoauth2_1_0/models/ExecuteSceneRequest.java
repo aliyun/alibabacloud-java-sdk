@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class ExecuteSceneRequest extends TeaModel {
     /**
+     * <p>Scenario ID</p>
+     * 
      * <strong>example:</strong>
      * <p>a84a55aa410e460a9ac753570c76fecc</p>
      */

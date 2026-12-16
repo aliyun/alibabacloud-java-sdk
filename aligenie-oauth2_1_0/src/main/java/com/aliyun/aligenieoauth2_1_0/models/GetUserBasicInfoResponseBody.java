@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class GetUserBasicInfoResponseBody extends TeaModel {
     /**
+     * <p>Profile picture URL</p>
+     * 
      * <strong>example:</strong>
      * <p><a href="https://xxxxxx">https://xxxxxx</a></p>
      */
@@ -12,6 +14,8 @@ public class GetUserBasicInfoResponseBody extends TeaModel {
     public String avatarUrl;
 
     /**
+     * <p>User nickname</p>
+     * 
      * <strong>example:</strong>
      * <p>xxxxxx</p>
      */
@@ -19,6 +23,8 @@ public class GetUserBasicInfoResponseBody extends TeaModel {
     public String nickname;
 
     /**
+     * <p>User open ID</p>
+     * 
      * <strong>example:</strong>
      * <p>3hPPBd9YuhfJQCzZ/07AAWdoO3K8zCb/KAqW96zPHXPiFkzjB/JfcWuuFHQQDaGZ4wVbNMV6wYuj075p/rhVLg==</p>
      */
@@ -26,12 +32,17 @@ public class GetUserBasicInfoResponseBody extends TeaModel {
     public String openId;
 
     /**
+     * <p>Request ID</p>
+     * 
      * <strong>example:</strong>
      * <p>4070039E-5822-1F32-9295-1D2883E48BA5</p>
      */
     @NameInMap("RequestId")
     public String requestId;
 
+    /**
+     * <p>List of user union IDs</p>
+     */
     @NameInMap("UnionIds")
     public java.util.List<GetUserBasicInfoResponseBodyUnionIds> unionIds;
 
@@ -81,9 +92,15 @@ public class GetUserBasicInfoResponseBody extends TeaModel {
     }
 
     public static class GetUserBasicInfoResponseBodyUnionIds extends TeaModel {
+        /**
+         * <p>Organization ID</p>
+         */
         @NameInMap("OrganizationId")
         public String organizationId;
 
+        /**
+         * <p>union ID</p>
+         */
         @NameInMap("UnionId")
         public String unionId;
 

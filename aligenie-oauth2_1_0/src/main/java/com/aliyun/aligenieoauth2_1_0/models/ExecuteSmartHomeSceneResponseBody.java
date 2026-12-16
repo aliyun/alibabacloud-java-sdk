@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class ExecuteSmartHomeSceneResponseBody extends TeaModel {
     /**
+     * <p>Request ID</p>
+     * 
      * <strong>example:</strong>
      * <p>435CF567-12DC-5761-AFA8-650774502E2D</p>
      */

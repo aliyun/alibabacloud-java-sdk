@@ -4,9 +4,15 @@ package com.aliyun.aligenieoauth2_1_0.models;
 import com.aliyun.tea.*;
 
 public class PushDeviceNotificationRequest extends TeaModel {
+    /**
+     * <p>Identity information.</p>
+     */
     @NameInMap("TenantInfo")
     public PushDeviceNotificationRequestTenantInfo tenantInfo;
 
+    /**
+     * <p>Input parameter object for message push.</p>
+     */
     @NameInMap("body")
     public PushDeviceNotificationRequestBody body;
 
@@ -33,6 +39,8 @@ public class PushDeviceNotificationRequest extends TeaModel {
 
     public static class PushDeviceNotificationRequestTenantInfo extends TeaModel {
         /**
+         * <p>Cat Spirit application ID obtained after creating an application in [Developer Platform - Skill Applications].</p>
+         * 
          * <strong>example:</strong>
          * <p>12797******304102</p>
          */
@@ -56,6 +64,8 @@ public class PushDeviceNotificationRequest extends TeaModel {
 
     public static class PushDeviceNotificationRequestBodySendTarget extends TeaModel {
         /**
+         * <p>The identity value corresponding to the push target type.</p>
+         * 
          * <strong>example:</strong>
          * <p>2VpiDQ6aMjxz******Eo7r6e08oIVZ3fKrm5TyEfY=</p>
          */
@@ -63,6 +73,8 @@ public class PushDeviceNotificationRequest extends TeaModel {
         public String targetIdentity;
 
         /**
+         * <p>The target type for push, used to obtain the corresponding device type.<br>DEVICE_UNION_ID: Device unionId<br>DEVICE_OPEN_ID: Device openId</p>
+         * 
          * <strong>example:</strong>
          * <p>DEVICE_OPEN_ID</p>
          */
@@ -94,6 +106,7 @@ public class PushDeviceNotificationRequest extends TeaModel {
 
     public static class PushDeviceNotificationRequestBody extends TeaModel {
         /**
+         * <p>Entity key</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -103,6 +116,7 @@ public class PushDeviceNotificationRequest extends TeaModel {
         public String encodeKey;
 
         /**
+         * <p>Entity type</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -112,6 +126,8 @@ public class PushDeviceNotificationRequest extends TeaModel {
         public String encodeType;
 
         /**
+         * <p>Debug flag</p>
+         * 
          * <strong>example:</strong>
          * <p>false</p>
          */
@@ -119,6 +135,7 @@ public class PushDeviceNotificationRequest extends TeaModel {
         public Boolean isDebug;
 
         /**
+         * <p>Message template ID obtained when applying for a message template on the Tmall Genie application platform.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -128,16 +145,22 @@ public class PushDeviceNotificationRequest extends TeaModel {
         public String messageTemplateId;
 
         /**
+         * <p>Organization identifier. This parameter is required only when the push type is XX_UNION_XX. If you obtain MAOJING device or user identifiers through multiple channels and need interoperability among them, you must request an organization from the platform. After approval, the platform will assign an organization identifier.</p>
+         * 
          * <strong>example:</strong>
          * <p>29837******2938</p>
          */
         @NameInMap("OrganizationId")
         public String organizationId;
 
+        /**
+         * <p>Placeholder information. For example, if the template is [Hello, {nick}!], this can be: {&quot;nick&quot;:&quot;Sweetie&quot;}.</p>
+         */
         @NameInMap("PlaceHolder")
         public java.util.Map<String, String> placeHolder;
 
         /**
+         * <p>Target information for message push.</p>
          * <p>This parameter is required.</p>
          */
         @NameInMap("SendTarget")

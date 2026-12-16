@@ -8,7 +8,10 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
-        this._endpointRule = "";
+        this._productId = "AliGenie";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
+        this._endpointRule = "regional";
         this.checkConfig(config);
         this._endpoint = this.getEndpoint("aligenie", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
     }
@@ -28,7 +31,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>创建播放列表</p>
+     * <p>Create a playlist</p>
      * 
      * @param tmpReq CreatePlayingListRequest
      * @param headers map
@@ -78,7 +81,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>创建播放列表</p>
+     * <p>Create a playlist</p>
      * 
      * @param request CreatePlayingListRequest
      * @return CreatePlayingListResponse
@@ -91,7 +94,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>执行场景</p>
+     * <p>Execute scenario</p>
      * 
      * @param request ExecuteSceneRequest
      * @param headers map
@@ -125,7 +128,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>执行场景</p>
+     * <p>Execute scenario</p>
      * 
      * @param request ExecuteSceneRequest
      * @return ExecuteSceneResponse
@@ -138,7 +141,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>执行场景（全屋）</p>
+     * <p>Execute a scenario configured by the User in the Whole House App that includes third-party devices.</p>
      * 
      * @param request ExecuteSmartHomeSceneRequest
      * @param headers map
@@ -176,7 +179,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>执行场景（全屋）</p>
+     * <p>Execute a scenario configured by the User in the Whole House App that includes third-party devices.</p>
      * 
      * @param request ExecuteSmartHomeSceneRequest
      * @return ExecuteSmartHomeSceneResponse
@@ -189,13 +192,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>获取场景列表</p>
+     * <p>Retrieve the scenario list</p>
      * 
+     * @param request GetSceneListRequest
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetSceneListResponse
      */
-    public GetSceneListResponse getSceneListWithOptions(java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetSceneListResponse getSceneListWithOptions(GetSceneListRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("headers", headers)
         ));
@@ -215,24 +220,28 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>获取场景列表</p>
+     * <p>Retrieve the scenario list</p>
+     * 
+     * @param request GetSceneListRequest
      * @return GetSceneListResponse
      */
-    public GetSceneListResponse getSceneList() throws Exception {
+    public GetSceneListResponse getSceneList(GetSceneListRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
-        return this.getSceneListWithOptions(headers, runtime);
+        return this.getSceneListWithOptions(request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
-     * <p>获取场景列表（全屋）</p>
+     * <p>Obtain the User-configured scenario control List in the Whole House App that includes third-party devices.</p>
      * 
+     * @param request GetSmartHomeSceneListRequest
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetSmartHomeSceneListResponse
      */
-    public GetSmartHomeSceneListResponse getSmartHomeSceneListWithOptions(java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetSmartHomeSceneListResponse getSmartHomeSceneListWithOptions(GetSmartHomeSceneListRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("headers", headers)
         ));
@@ -252,24 +261,28 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>获取场景列表（全屋）</p>
+     * <p>Obtain the User-configured scenario control List in the Whole House App that includes third-party devices.</p>
+     * 
+     * @param request GetSmartHomeSceneListRequest
      * @return GetSmartHomeSceneListResponse
      */
-    public GetSmartHomeSceneListResponse getSmartHomeSceneList() throws Exception {
+    public GetSmartHomeSceneListResponse getSmartHomeSceneList(GetSmartHomeSceneListRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
-        return this.getSmartHomeSceneListWithOptions(headers, runtime);
+        return this.getSmartHomeSceneListWithOptions(request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
-     * <p>获取</p>
+     * <p>Obtain basic user information</p>
      * 
+     * @param request GetUserBasicInfoRequest
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetUserBasicInfoResponse
      */
-    public GetUserBasicInfoResponse getUserBasicInfoWithOptions(java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetUserBasicInfoResponse getUserBasicInfoWithOptions(GetUserBasicInfoRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("headers", headers)
         ));
@@ -289,24 +302,28 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>获取</p>
+     * <p>Obtain basic user information</p>
+     * 
+     * @param request GetUserBasicInfoRequest
      * @return GetUserBasicInfoResponse
      */
-    public GetUserBasicInfoResponse getUserBasicInfo() throws Exception {
+    public GetUserBasicInfoResponse getUserBasicInfo(GetUserBasicInfoRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
-        return this.getUserBasicInfoWithOptions(headers, runtime);
+        return this.getUserBasicInfoWithOptions(request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
-     * <p>获取天猫精灵用户绑定的手机号</p>
+     * <p>Retrieve the phone number attached to a Tmall Genie user</p>
      * 
+     * @param request GetUserPhoneRequest
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
      * @return GetUserPhoneResponse
      */
-    public GetUserPhoneResponse getUserPhoneWithOptions(java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public GetUserPhoneResponse getUserPhoneWithOptions(GetUserPhoneRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("headers", headers)
         ));
@@ -326,18 +343,20 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>获取天猫精灵用户绑定的手机号</p>
+     * <p>Retrieve the phone number attached to a Tmall Genie user</p>
+     * 
+     * @param request GetUserPhoneRequest
      * @return GetUserPhoneResponse
      */
-    public GetUserPhoneResponse getUserPhone() throws Exception {
+    public GetUserPhoneResponse getUserPhone(GetUserPhoneRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
-        return this.getUserPhoneWithOptions(headers, runtime);
+        return this.getUserPhoneWithOptions(request, headers, runtime);
     }
 
     /**
      * <b>summary</b> : 
-     * <p>OAuth2令牌撤销端点</p>
+     * <p>OAuth 2.0 token revocation endpoint</p>
      * 
      * @param request OAuth2RevocationEndpointRequest
      * @param headers OAuth2RevocationEndpointHeaders
@@ -388,7 +407,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>OAuth2令牌撤销端点</p>
+     * <p>OAuth 2.0 token revocation endpoint</p>
      * 
      * @param request OAuth2RevocationEndpointRequest
      * @return OAuth2RevocationEndpointResponse
@@ -401,7 +420,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>OAuth2令牌端点</p>
+     * <p>The OAuth2 token endpoint currently supports the following two operations:  </p>
+     * <ol>
+     * <li>Obtain an access_token by using an authorization code.  </li>
+     * <li>Refresh an access_token by using a refresh token.</li>
+     * </ol>
      * 
      * @param request OAuth2TokenEndpointRequest
      * @param headers OAuth2TokenEndpointHeaders
@@ -460,7 +483,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>OAuth2令牌端点</p>
+     * <p>The OAuth2 token endpoint currently supports the following two operations:  </p>
+     * <ol>
+     * <li>Obtain an access_token by using an authorization code.  </li>
+     * <li>Refresh an access_token by using a refresh token.</li>
+     * </ol>
      * 
      * @param request OAuth2TokenEndpointRequest
      * @return OAuth2TokenEndpointResponse
@@ -473,7 +500,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>推送设备通知</p>
+     * <p>Push device notifications</p>
      * 
      * @param tmpReq PushDeviceNotificationRequest
      * @param headers map
@@ -521,7 +548,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>推送设备通知</p>
+     * <p>Push device notifications</p>
      * 
      * @param request PushDeviceNotificationRequest
      * @return PushDeviceNotificationResponse
@@ -534,13 +561,15 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>查询设备列表</p>
+     * <p>Provides third-party clients with a query for the list of devices that the user has authorized (the third party must have previously requested authorization for the PK list).</p>
      * 
+     * @param request QueryDeviceListRequest
      * @param headers map
      * @param runtime runtime options for this request RuntimeOptions
      * @return QueryDeviceListResponse
      */
-    public QueryDeviceListResponse queryDeviceListWithOptions(java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+    public QueryDeviceListResponse queryDeviceListWithOptions(QueryDeviceListRequest request, java.util.Map<String, String> headers, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
         com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
             new TeaPair("headers", headers)
         ));
@@ -560,12 +589,14 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>查询设备列表</p>
+     * <p>Provides third-party clients with a query for the list of devices that the user has authorized (the third party must have previously requested authorization for the PK list).</p>
+     * 
+     * @param request QueryDeviceListRequest
      * @return QueryDeviceListResponse
      */
-    public QueryDeviceListResponse queryDeviceList() throws Exception {
+    public QueryDeviceListResponse queryDeviceList(QueryDeviceListRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         java.util.Map<String, String> headers = new java.util.HashMap<>();
-        return this.queryDeviceListWithOptions(headers, runtime);
+        return this.queryDeviceListWithOptions(request, headers, runtime);
     }
 }

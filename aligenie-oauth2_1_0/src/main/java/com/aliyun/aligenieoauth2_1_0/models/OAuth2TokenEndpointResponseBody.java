@@ -5,6 +5,8 @@ import com.aliyun.tea.*;
 
 public class OAuth2TokenEndpointResponseBody extends TeaModel {
     /**
+     * <p>The token issued by Tmall Genie to your application.</p>
+     * 
      * <strong>example:</strong>
      * <p>UJMiksSwuMJvwXrJLULMykSw6qZ6VqaxOkN4qd5cW1Q4HhsLxvUR5xVOIv1WB3br5LoP20lPa8xiYLSMbt8JqHACXdSdw7fNkhRTIHnadxWW5jfDg7BELUB0FcFfPiv0</p>
      */
@@ -12,6 +14,8 @@ public class OAuth2TokenEndpointResponseBody extends TeaModel {
     public String accessToken;
 
     /**
+     * <p>The remaining lifecycle of the access token, in seconds.</p>
+     * 
      * <strong>example:</strong>
      * <p>604799</p>
      */
@@ -19,6 +23,8 @@ public class OAuth2TokenEndpointResponseBody extends TeaModel {
     public Long expiresIn;
 
     /**
+     * <p>A token that can be used to obtain a new access token.</p>
+     * 
      * <strong>example:</strong>
      * <p>zsEcmaUeb8-NZW4IIUDD7qdgBNflrj6fH8BXJYbW9iXihZTgvbcr1_utC9p5HJLn_lXVwhfivBTgUQZBCGvGl5lxqaxFhmFtt-OrBduFQKL9x8p2lpEMKlxuKHZZZJ3A</p>
      */
@@ -26,6 +32,8 @@ public class OAuth2TokenEndpointResponseBody extends TeaModel {
     public String refreshToken;
 
     /**
+     * <p>Request ID.</p>
+     * 
      * <strong>example:</strong>
      * <p>4070039E-5822-1F32-9295-1D2883E48BA5</p>
      */
@@ -33,6 +41,8 @@ public class OAuth2TokenEndpointResponseBody extends TeaModel {
     public String requestId;
 
     /**
+     * <p>The permission scope granted by the access_token, represented as a space-separated list of case-sensitive strings.</p>
+     * 
      * <strong>example:</strong>
      * <p>aligenie:user:basic:read aligenie:iot:scene:read</p>
      */
@@ -40,6 +50,8 @@ public class OAuth2TokenEndpointResponseBody extends TeaModel {
     public String scope;
 
     /**
+     * <p>The type of the returned token. Currently, the value of this field is always set to Bearer.</p>
+     * 
      * <strong>example:</strong>
      * <p>Bearer</p>
      */

@@ -4,10 +4,15 @@ package com.aliyun.aligenieoauth2_1_0.models;
 import com.aliyun.tea.*;
 
 public class QueryDeviceListResponseBody extends TeaModel {
+    /**
+     * <p>Device List</p>
+     */
     @NameInMap("DeviceList")
     public java.util.List<QueryDeviceListResponseBodyDeviceList> deviceList;
 
     /**
+     * <p>Entity key</p>
+     * 
      * <strong>example:</strong>
      * <p>125****0946</p>
      */
@@ -15,6 +20,8 @@ public class QueryDeviceListResponseBody extends TeaModel {
     public String encodeKey;
 
     /**
+     * <p>Entity Type</p>
+     * 
      * <strong>example:</strong>
      * <p>PROJECT_ID</p>
      */
@@ -22,6 +29,8 @@ public class QueryDeviceListResponseBody extends TeaModel {
     public String encodeType;
 
     /**
+     * <p>Request ID</p>
+     * 
      * <strong>example:</strong>
      * <p>0EC7*726E</p>
      */
@@ -66,9 +75,21 @@ public class QueryDeviceListResponseBody extends TeaModel {
     }
 
     public static class QueryDeviceListResponseBodyDeviceListDeviceUnionIds extends TeaModel {
+        /**
+         * <p>Organization ID</p>
+         * 
+         * <strong>example:</strong>
+         * <p>123456</p>
+         */
         @NameInMap("OrganizationId")
         public String organizationId;
 
+        /**
+         * <p>UnionId</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cJwXrIut3zIgcKyCiS7aKMAiEiE</p>
+         */
         @NameInMap("UnionId")
         public String unionId;
 
@@ -97,26 +118,44 @@ public class QueryDeviceListResponseBody extends TeaModel {
 
     public static class QueryDeviceListResponseBodyDeviceList extends TeaModel {
         /**
+         * <p>Device image URL</p>
+         * 
          * <strong>example:</strong>
          * <p><a href="https://XXXXXX">https://XXXXXX</a></p>
          */
         @NameInMap("DeviceIconUrl")
         public String deviceIconUrl;
 
+        /**
+         * <p>Device name</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CC10电池版</p>
+         */
         @NameInMap("DeviceName")
         public String deviceName;
 
         /**
+         * <p>UUID</p>
+         * 
          * <strong>example:</strong>
          * <p>jMR2********ojVJXk=</p>
          */
         @NameInMap("DeviceOpenId")
         public String deviceOpenId;
 
+        /**
+         * <p>List of device UnionId information</p>
+         */
         @NameInMap("DeviceUnionIds")
         public java.util.List<QueryDeviceListResponseBodyDeviceListDeviceUnionIds> deviceUnionIds;
 
+        @NameInMap("Model")
+        public String model;
+
         /**
+         * <p>Status: 1 for online, 0 for offline</p>
+         * 
          * <strong>example:</strong>
          * <p>1</p>
          */
@@ -158,6 +197,14 @@ public class QueryDeviceListResponseBody extends TeaModel {
         }
         public java.util.List<QueryDeviceListResponseBodyDeviceListDeviceUnionIds> getDeviceUnionIds() {
             return this.deviceUnionIds;
+        }
+
+        public QueryDeviceListResponseBodyDeviceList setModel(String model) {
+            this.model = model;
+            return this;
+        }
+        public String getModel() {
+            return this.model;
         }
 
         public QueryDeviceListResponseBodyDeviceList setOnline(String online) {
