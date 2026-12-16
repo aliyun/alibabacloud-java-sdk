@@ -7,7 +7,7 @@ public class CreateDefenseResourceShrinkRequest extends TeaModel {
     /**
      * <p>The list of specified header fields.</p>
      * <blockquote>
-     * <p>When XffStatus is set to 1, the first IP address in the specified header field is used as the originating IP address of the client to prevent XFF spoofing. If multiple headers are specified, the system attempts to obtain the originating IP address in sequence. If the first header does not contain an IP address, the system checks the second header, and so on. If no IP address is found in any of the specified headers, the first IP address in the X-Forwarded-For header is used. When XffStatus is set to 1, it indicates that the first IP address is obtained.</p>
+     * <p>When XffStatus is set to 1, the first IP address in the specified header field is used as the originating IP address of the client to prevent XFF spoofing. If multiple headers are specified, the system attempts to obtain the originating IP address from the headers in sequence. If the first header does not contain an IP address, the system checks the second header, and so on. If no IP address is found in any of the specified headers, the first IP address in the X-Forwarded-For header is used. When XffStatus is set to 1, the first IP address is obtained.</p>
      * </blockquote>
      */
     @NameInMap("CustomHeaders")
@@ -23,12 +23,12 @@ public class CreateDefenseResourceShrinkRequest extends TeaModel {
     public String description;
 
     /**
-     * <p>The detailed parameter information of the protected object, which is converted into a JSON string constructed from a series of parameters.</p>
+     * <p>The detailed parameters of the protected object, formatted as a JSON string constructed from a series of parameters.</p>
      * <blockquote>
-     * <p>The specific parameters involved vary depending on the specified <strong>cloud service</strong> (<strong>Product</strong>) and <strong>protection mode</strong> (<strong>Pattern</strong>). For more information, see <strong>Parameter description of Detail for protected objects</strong>.</p>
+     * <p>The specific parameters vary based on the specified <strong>cloud service</strong> (<strong>Product</strong>) and <strong>protection mode</strong> (<strong>Pattern</strong>). For more information, see <strong>Detail parameter description for protected objects</strong>.</p>
      * </blockquote>
      * <blockquote>
-     * <p>Notice: When <strong>Product</strong> is set to <strong>ecs</strong>, <strong>clb4</strong>, <strong>clb7</strong>, or <strong>nlb</strong>, domain names that are connected to regions in the Chinese mainland must have an ICP filing.</notice></p>
+     * <p>Notice: When <strong>Product</strong> is set to <strong>ecs</strong>, <strong>clb4</strong>, <strong>clb7</strong>, or <strong>nlb</strong>, domain names added to WAF in regions in the Chinese mainland must have an ICP filing.</notice></p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -41,7 +41,7 @@ public class CreateDefenseResourceShrinkRequest extends TeaModel {
     /**
      * <p>The ID of the WAF instance.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to query the ID of the current WAF instance.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to query the ID of the WAF instance.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -63,13 +63,13 @@ public class CreateDefenseResourceShrinkRequest extends TeaModel {
     /**
      * <p>The protection mode of the protected object. Valid values:</p>
      * <ul>
-     * <li><p><strong>domain</strong>: domain name-based protection.</p>
+     * <li><p><strong>domain</strong>: domain name mode.</p>
      * </li>
-     * <li><p><strong>multi_service</strong>: hybrid cloud service-based protection.</p>
+     * <li><p><strong>multi_service</strong>: hybrid cloud service mode.</p>
      * </li>
      * </ul>
      * <blockquote>
-     * <p>Currently, only the following combinations are supported: When <strong>Product</strong> is set to <strong>alb</strong>, <strong>ecs</strong>, <strong>clb4</strong>, <strong>clb7</strong>, or <strong>nlb</strong>, <strong>Pattern</strong> must be set to <strong>domain</strong>. When <strong>Product</strong> is set to <strong>waf</strong>, <strong>Pattern</strong> must be set to <strong>multi_service</strong>.</p>
+     * <p>Only the following combinations are supported: When <strong>Product</strong> is set to <strong>alb</strong>, <strong>ecs</strong>, <strong>clb4</strong>, <strong>clb7</strong>, or <strong>nlb</strong>, <strong>Pattern</strong> must be set to <strong>domain</strong>. When <strong>Product</strong> is set to <strong>waf</strong>, <strong>Pattern</strong> must be set to <strong>multi_service</strong>.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -151,9 +151,9 @@ public class CreateDefenseResourceShrinkRequest extends TeaModel {
     public String resourceManagerResourceGroupId;
 
     /**
-     * <p>The source of the protected object. Valid values:</p>
+     * <p>The source of the protected object. Valid value:</p>
      * <ul>
-     * <li><strong>custom</strong>: user-defined.</li>
+     * <li><strong>custom</strong>: custom.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -164,7 +164,7 @@ public class CreateDefenseResourceShrinkRequest extends TeaModel {
     public String resourceOrigin;
 
     /**
-     * <p>The list of tags. You can specify up to 20 tags.</p>
+     * <p>The list of tags. You can add up to 20 tags.</p>
      */
     @NameInMap("Tag")
     public java.util.List<CreateDefenseResourceShrinkRequestTag> tag;

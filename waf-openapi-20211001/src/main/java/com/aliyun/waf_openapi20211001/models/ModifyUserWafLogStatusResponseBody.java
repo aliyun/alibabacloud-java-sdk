@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class ModifyUserWafLogStatusResponseBody extends TeaModel {
     /**
-     * <p>The name of the Logstore in Simple Log Service (SLS).</p>
+     * <p>The name of the Logstore in Simple Log Service.</p>
      * 
      * <strong>example:</strong>
      * <p>wafng-logstore</p>
@@ -14,16 +14,24 @@ public class ModifyUserWafLogStatusResponseBody extends TeaModel {
     public String logStoreName;
 
     /**
-     * <p>Indicates whether the Simple Log Service project is created.</p>
+     * <strong>example:</strong>
+     * <p>wafng-project-xxxxxxx-cn-hangzhou</p>
+     */
+    @NameInMap("Project")
+    public String project;
+
+    /**
+     * <p><strong>[Deprecated]</strong> This field is deprecated.</p>
      * 
      * <strong>example:</strong>
      * <p>false</p>
      */
     @NameInMap("ProjectName")
+    @Deprecated
     public Boolean projectName;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>D7861F61-5B61-<strong><strong>-A47C-6B19160</strong></strong>*</p>
@@ -44,6 +52,15 @@ public class ModifyUserWafLogStatusResponseBody extends TeaModel {
         return this.logStoreName;
     }
 
+    public ModifyUserWafLogStatusResponseBody setProject(String project) {
+        this.project = project;
+        return this;
+    }
+    public String getProject() {
+        return this.project;
+    }
+
+    @Deprecated
     public ModifyUserWafLogStatusResponseBody setProjectName(Boolean projectName) {
         this.projectName = projectName;
         return this;

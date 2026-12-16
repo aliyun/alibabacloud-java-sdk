@@ -24,7 +24,7 @@ public class CreateDomainRequest extends TeaModel {
     public String accessType;
 
     /**
-     * <p>The name of the domain name.</p>
+     * <p>The domain name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -86,7 +86,7 @@ public class CreateDomainRequest extends TeaModel {
     public String resourceManagerResourceGroupId;
 
     /**
-     * <p>The list of tags. A maximum of 20 tags are supported.</p>
+     * <p>The list of tags. You can specify up to 20 tags.</p>
      */
     @NameInMap("Tag")
     public java.util.List<CreateDomainRequestTag> tag;
@@ -233,11 +233,11 @@ public class CreateDomainRequest extends TeaModel {
         public Boolean exclusiveIp;
 
         /**
-         * <p>Specifies whether to enable forced HTTPS redirection. This parameter is used only when HttpsPorts is not empty, which indicates that the domain name uses the HTTPS protocol, and HttpPorts is empty, which indicates that the domain name does not use the HTTP protocol. Valid values:</p>
+         * <p>Specifies whether to enable force redirect to HTTPS. This parameter is used only when HttpsPorts is not empty, which indicates that the domain name uses the HTTPS protocol, and HttpPorts is empty, which indicates that the domain name does not use the HTTP protocol. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong>: enables forced HTTPS redirection.</p>
+         * <li><p><strong>true</strong>: enables force redirect to HTTPS.</p>
          * </li>
-         * <li><p><strong>false</strong>: disables forced HTTPS redirection.</p>
+         * <li><p><strong>false</strong>: disables force redirect to HTTPS.</p>
          * </li>
          * </ul>
          * 
@@ -250,9 +250,9 @@ public class CreateDomainRequest extends TeaModel {
         /**
          * <p>Specifies whether HTTP Strict Transport Security (HSTS) includes subdomains. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong>: includes subdomains.</p>
+         * <li><p><strong>true</strong>: enabled.</p>
          * </li>
-         * <li><p><strong>false</strong>: does not include subdomains.</p>
+         * <li><p><strong>false</strong>: disabled.</p>
          * </li>
          * </ul>
          * 
@@ -263,7 +263,7 @@ public class CreateDomainRequest extends TeaModel {
         public Boolean hstsIncludeSubDomain;
 
         /**
-         * <p>The HSTS expiration time. Unit: seconds.</p>
+         * <p>The expiration time of HSTS, in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>365000</p>
@@ -272,10 +272,10 @@ public class CreateDomainRequest extends TeaModel {
         public Long hstsMaxAge;
 
         /**
-         * <p>Specifies whether to enable HSTS preload. Default value: false. Valid values:</p>
+         * <p>Specifies whether to enable HSTS preload. Default value: disabled. Valid values:</p>
          * <ul>
-         * <li>true: enables HSTS preload.</li>
-         * <li>false: disables HSTS preload.</li>
+         * <li>true: enabled.</li>
+         * <li>false: disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -300,13 +300,13 @@ public class CreateDomainRequest extends TeaModel {
         public Boolean http2Enabled;
 
         /**
-         * <p>The listening ports for the HTTP protocol.</p>
+         * <p>The HTTP listening ports.</p>
          */
         @NameInMap("HttpPorts")
         public java.util.List<Integer> httpPorts;
 
         /**
-         * <p>The listening ports for the HTTPS protocol.</p>
+         * <p>The HTTPS listening ports.</p>
          */
         @NameInMap("HttpsPorts")
         public java.util.List<Integer> httpsPorts;
@@ -327,7 +327,7 @@ public class CreateDomainRequest extends TeaModel {
         public Boolean IPv6Enabled;
 
         /**
-         * <p>The type of protection resource to be used. Valid values:</p>
+         * <p>The type of protection resource to use. Valid values:</p>
          * <ul>
          * <li><p><strong>share</strong> (default): uses a shared cluster.</p>
          * </li>
@@ -399,7 +399,7 @@ public class CreateDomainRequest extends TeaModel {
         public String TLSVersion;
 
         /**
-         * <p>The method used by WAF to obtain the actual IP address of the client. Valid values:</p>
+         * <p>The method that WAF uses to obtain the actual IP address of the client. Valid values:</p>
          * <ul>
          * <li><p><strong>0</strong> (default): The client access traffic is not forwarded by other Layer 7 proxies before it reaches WAF.</p>
          * </li>
@@ -654,9 +654,9 @@ public class CreateDomainRequest extends TeaModel {
         /**
          * <p>The protocol of the listening port. Valid values:</p>
          * <ul>
-         * <li><p><strong>http</strong>: the HTTP protocol.</p>
+         * <li><p><strong>http</strong>: The protocol of the listening port is HTTP.</p>
          * </li>
-         * <li><p><strong>https</strong>: the HTTPS protocol.</p>
+         * <li><p><strong>https</strong>: The protocol of the listening port is HTTPS.</p>
          * </li>
          * </ul>
          * 
@@ -699,7 +699,7 @@ public class CreateDomainRequest extends TeaModel {
 
     public static class CreateDomainRequestRedirectRequestHeaders extends TeaModel {
         /**
-         * <p>The custom request header field.</p>
+         * <p>The specified custom request header field.</p>
          * 
          * <strong>example:</strong>
          * <p>aaa</p>
@@ -791,11 +791,11 @@ public class CreateDomainRequest extends TeaModel {
         public Integer connectTimeout;
 
         /**
-         * <p>Specifies whether to enable forced HTTP back-to-origin. This parameter is used only when <strong>HttpsPorts</strong> is not empty, which indicates that the domain name uses the HTTPS protocol. Valid values:</p>
+         * <p>Specifies whether to enable force back-to-origin over HTTP. This parameter is used only when <strong>HttpsPorts</strong> is not empty, which indicates that the domain name uses the HTTPS protocol. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong>: enables forced HTTP back-to-origin.</p>
+         * <li><p><strong>true</strong>: enables force back-to-origin over HTTP.</p>
          * </li>
-         * <li><p><strong>false</strong>: disables forced HTTP back-to-origin.</p>
+         * <li><p><strong>false</strong>: disables force back-to-origin over HTTP.</p>
          * </li>
          * </ul>
          * 
@@ -806,11 +806,11 @@ public class CreateDomainRequest extends TeaModel {
         public Boolean focusHttpBackend;
 
         /**
-         * <p>Specifies whether to enable HTTP/2 back-to-origin. Valid values:</p>
+         * <p>Specifies whether to enable back-to-origin over HTTP/2. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong>: enables HTTP/2 back-to-origin.</p>
+         * <li><p><strong>true</strong>: enables back-to-origin over HTTP/2.</p>
          * </li>
-         * <li><p><strong>false</strong>: disables HTTP/2 back-to-origin.</p>
+         * <li><p><strong>false</strong>: disables back-to-origin over HTTP/2.</p>
          * </li>
          * </ul>
          * 
@@ -821,7 +821,7 @@ public class CreateDomainRequest extends TeaModel {
         public Boolean http2Origin;
 
         /**
-         * <p>The maximum number of concurrent HTTP/2 back-to-origin connections. Valid values: 1 to 512. Default value: 128.</p>
+         * <p>The maximum number of concurrent connections for back-to-origin over HTTP/2. Valid values: 1 to 512. Default value: 128. Unit: connections.</p>
          * 
          * <strong>example:</strong>
          * <p>128</p>
@@ -830,11 +830,11 @@ public class CreateDomainRequest extends TeaModel {
         public Integer http2OriginMaxConcurrency;
 
         /**
-         * <p>Specifies whether to maintain persistent connections. Valid values:</p>
+         * <p>Specifies whether to keep persistent connections alive. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong> (default): maintains persistent connections.</p>
+         * <li><p><strong>true</strong> (default): keeps persistent connections alive.</p>
          * </li>
-         * <li><p><strong>false</strong>: does not maintain persistent connections.</p>
+         * <li><p><strong>false</strong>: does not keep persistent connections alive.</p>
          * </li>
          * </ul>
          * 
@@ -845,7 +845,7 @@ public class CreateDomainRequest extends TeaModel {
         public Boolean keepalive;
 
         /**
-         * <p>The number of requests that reuse a persistent connection. Valid values: 60 to 1000. Default value: 1000.</p>
+         * <p>The number of requests that reuse a persistent connection. Valid values: 60 to 1000. Default value: 1000. Unit: requests.</p>
          * <blockquote>
          * <p>The number of requests that can reuse a persistent connection after persistent connections are enabled.</p>
          * </blockquote>
@@ -859,7 +859,7 @@ public class CreateDomainRequest extends TeaModel {
         /**
          * <p>The timeout period for idle persistent connections. Valid values: 1 to 60. Default value: 15. Unit: seconds.</p>
          * <blockquote>
-         * <p>The duration after which an idle persistent connection is released.</p>
+         * <p>The duration after which an idle reused persistent connection is released.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -899,10 +899,10 @@ public class CreateDomainRequest extends TeaModel {
         public Integer maxBodySize;
 
         /**
-         * <p>Specifies whether to enable the feature of preserving the client source IP address. Valid values:</p>
+         * <p>Specifies whether the feature to preserve the originating IP address of the client is enabled.</p>
          * <ul>
-         * <li><strong>true</strong>: enables the feature. After this feature is enabled, backend services can view the original IP address of the client.</li>
-         * <li><strong>false</strong>: disables the feature.</li>
+         * <li><strong>true</strong>: The feature is enabled. After it is enabled, backend services can view the originating IP address of the client.</li>
+         * <li><strong>false</strong>: The feature is disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -949,7 +949,7 @@ public class CreateDomainRequest extends TeaModel {
          * <ul>
          * <li><p><strong>rs</strong>: Array | The list of back-to-origin IP addresses or back-to-origin CNAMEs.</p>
          * </li>
-         * <li><p><strong>backupRs</strong>: Array | The list of secondary back-to-origin IP addresses or back-to-origin CNAMEs. This field is required. An empty array [] indicates that no secondary back-to-origin addresses are configured.</p>
+         * <li><p><strong>backupRs</strong>: Array | The list of secondary back-to-origin IP addresses or secondary back-to-origin CNAMEs. This field is required. An empty array [] indicates that no secondary addresses are configured.</p>
          * </li>
          * <li><p><strong>location</strong>: String | The name of the protection node.</p>
          * </li>
@@ -993,7 +993,7 @@ public class CreateDomainRequest extends TeaModel {
 
         /**
          * <p>The value of the custom SNI extension field. If you do not specify this parameter, the value of the <strong>Host</strong> field in the request header is used as the value of the SNI extension field by default.
-         * In most cases, you do not need to customize SNI unless your service has special configuration requirements and you want WAF to use an SNI that is different from the actual request Host in back-to-origin requests.</p>
+         * In most cases, you do not need to customize the SNI unless your business has special configuration requirements and you want WAF to use an SNI that is different from the actual request Host in back-to-origin requests, which is the custom SNI specified here.</p>
          * <blockquote>
          * <p>This parameter is required only when <strong>SniEnabled</strong> is set to <strong>true</strong>, which indicates that back-to-origin SNI is enabled.</p>
          * </blockquote>
@@ -1005,11 +1005,11 @@ public class CreateDomainRequest extends TeaModel {
         public String sniHost;
 
         /**
-         * <p>Specifies whether to allow WAF to overwrite WL-Proxy-Client-IP. Valid values:</p>
+         * <p>Specifies whether to allow WAF to overwrite the WL-Proxy-Client-IP header. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong> (default): allows WAF to overwrite WL-Proxy-Client-IP.</p>
+         * <li><p><strong>true</strong> (default): allows WAF to overwrite the header.</p>
          * </li>
-         * <li><p><strong>false</strong>: does not allow WAF to overwrite WL-Proxy-Client-IP.</p>
+         * <li><p><strong>false</strong>: does not allow WAF to overwrite the header.</p>
          * </li>
          * </ul>
          * 
@@ -1020,11 +1020,11 @@ public class CreateDomainRequest extends TeaModel {
         public Boolean WLProxyClientIp;
 
         /**
-         * <p>Specifies whether to allow WAF to overwrite Web-Server-Type. Valid values:</p>
+         * <p>Specifies whether to allow WAF to overwrite the Web-Server-Type header. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong> (default): allows WAF to overwrite Web-Server-Type.</p>
+         * <li><p><strong>true</strong> (default): allows WAF to overwrite the header.</p>
          * </li>
-         * <li><p><strong>false</strong>: does not allow WAF to overwrite Web-Server-Type.</p>
+         * <li><p><strong>false</strong>: does not allow WAF to overwrite the header.</p>
          * </li>
          * </ul>
          * 
@@ -1046,11 +1046,11 @@ public class CreateDomainRequest extends TeaModel {
         public Integer writeTimeout;
 
         /**
-         * <p>Specifies whether to allow WAF to overwrite X-Client-IP. Valid values:</p>
+         * <p>Specifies whether to allow WAF to overwrite the X-Client-IP header. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong> (default): allows WAF to overwrite X-Client-IP.</p>
+         * <li><p><strong>true</strong> (default): allows WAF to overwrite the header.</p>
          * </li>
-         * <li><p><strong>false</strong>: does not allow WAF to overwrite X-Client-IP.</p>
+         * <li><p><strong>false</strong>: does not allow WAF to overwrite the header.</p>
          * </li>
          * </ul>
          * 
@@ -1061,11 +1061,11 @@ public class CreateDomainRequest extends TeaModel {
         public Boolean XClientIp;
 
         /**
-         * <p>Specifies whether to allow WAF to overwrite X-True-IP. Valid values:</p>
+         * <p>Specifies whether to allow WAF to overwrite the X-True-IP header. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong> (default): allows WAF to overwrite X-True-IP.</p>
+         * <li><p><strong>true</strong> (default): allows WAF to overwrite the header.</p>
          * </li>
-         * <li><p><strong>false</strong>: does not allow WAF to overwrite X-True-IP.</p>
+         * <li><p><strong>false</strong>: does not allow WAF to overwrite the header.</p>
          * </li>
          * </ul>
          * 
@@ -1076,7 +1076,7 @@ public class CreateDomainRequest extends TeaModel {
         public Boolean XTrueIp;
 
         /**
-         * <p>Specifies whether to pass the WAF protocol by using X-Forwarded-Proto. Valid values:</p>
+         * <p>Specifies whether to pass the WAF protocol by using the X-Forwarded-Proto header. Valid values:</p>
          * <ul>
          * <li><p><strong>true</strong> (default): passes the WAF protocol.</p>
          * </li>

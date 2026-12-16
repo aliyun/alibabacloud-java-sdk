@@ -7,7 +7,7 @@ public class CreateCloudResourceShrinkRequest extends TeaModel {
     /**
      * <p>The ID of the WAF instance.</p>
      * <blockquote>
-     * <p>Call <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> to query the ID of your WAF instance.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to query the ID of the WAF instance.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -65,7 +65,7 @@ public class CreateCloudResourceShrinkRequest extends TeaModel {
     public String resourceManagerResourceGroupId;
 
     /**
-     * <p>The list of tags. A maximum of 20 tags can be specified.</p>
+     * <p>The list of tags. You can add up to 20 tags.</p>
      */
     @NameInMap("Tag")
     public java.util.List<CreateCloudResourceShrinkRequestTag> tag;

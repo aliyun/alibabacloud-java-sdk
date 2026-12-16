@@ -5,13 +5,13 @@ import com.aliyun.tea.*;
 
 public class DescribeMemberAccountsResponseBody extends TeaModel {
     /**
-     * <p>The information about the member accounts.</p>
+     * <p>The information about the queried member accounts.</p>
      */
     @NameInMap("AccountInfos")
     public java.util.List<DescribeMemberAccountsResponseBodyAccountInfos> accountInfos;
 
     /**
-     * <p>The request ID.</p>
+     * <p>The ID of the request.</p>
      * 
      * <strong>example:</strong>
      * <p>50C4A80D-D46C-57E0-9A7D-03C078474852</p>
@@ -62,11 +62,11 @@ public class DescribeMemberAccountsResponseBody extends TeaModel {
         /**
          * <p>The status of the member accounts. Valid values:</p>
          * <ul>
-         * <li><p><strong>enabled</strong>: The member accounts is managed.</p>
+         * <li><p><strong>enabled</strong>: The member accounts are managed.</p>
          * </li>
-         * <li><p><strong>disabled</strong>: The member accounts is not managed.</p>
+         * <li><p><strong>disabled</strong>: The member accounts are not managed.</p>
          * </li>
-         * <li><p><strong>disabling</strong>: The member accounts is being deleted.</p>
+         * <li><p><strong>disabling</strong>: The member accounts are being deleted.</p>
          * </li>
          * </ul>
          * 
@@ -86,7 +86,7 @@ public class DescribeMemberAccountsResponseBody extends TeaModel {
         public String description;
 
         /**
-         * <p>The time when the member accounts was added.</p>
+         * <p>The time when the member accounts were added.</p>
          * 
          * <strong>example:</strong>
          * <p>1683367751000</p>

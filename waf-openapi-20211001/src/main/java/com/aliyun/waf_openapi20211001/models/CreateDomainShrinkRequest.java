@@ -24,7 +24,7 @@ public class CreateDomainShrinkRequest extends TeaModel {
     public String accessType;
 
     /**
-     * <p>The name of the domain name.</p>
+     * <p>The domain name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -86,7 +86,7 @@ public class CreateDomainShrinkRequest extends TeaModel {
     public String resourceManagerResourceGroupId;
 
     /**
-     * <p>The list of tags. A maximum of 20 tags are supported.</p>
+     * <p>The list of tags. You can specify up to 20 tags.</p>
      */
     @NameInMap("Tag")
     public java.util.List<CreateDomainShrinkRequestTag> tag;

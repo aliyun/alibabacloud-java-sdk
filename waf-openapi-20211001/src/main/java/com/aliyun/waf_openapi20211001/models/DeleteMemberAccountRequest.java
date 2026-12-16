@@ -7,7 +7,7 @@ public class DeleteMemberAccountRequest extends TeaModel {
     /**
      * <p>The ID of the WAF instance.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to query the ID of the current WAF instance.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to query the ID of the WAF instance.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -18,7 +18,7 @@ public class DeleteMemberAccountRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The ID of the managed WAF member account.</p>
+     * <p>The ID of the managed WAF member accounts.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -28,7 +28,7 @@ public class DeleteMemberAccountRequest extends TeaModel {
     public String memberAccountId;
 
     /**
-     * <p>The region where the WAF instance is deployed. Valid values:</p>
+     * <p>The region where the WAF instance resides. Valid values:</p>
      * <ul>
      * <li><p><strong>cn-hangzhou</strong>: the Chinese mainland.</p>
      * </li>
@@ -52,7 +52,7 @@ public class DeleteMemberAccountRequest extends TeaModel {
     public String resourceManagerResourceGroupId;
 
     /**
-     * <p>The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the value.</p>
+     * <p>The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves it.</p>
      * 
      * <strong>example:</strong>
      * <p>0.0.XX.XX</p>

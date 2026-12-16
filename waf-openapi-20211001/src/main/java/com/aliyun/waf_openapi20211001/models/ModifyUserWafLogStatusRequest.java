@@ -7,7 +7,7 @@ public class ModifyUserWafLogStatusRequest extends TeaModel {
     /**
      * <p>The ID of the WAF instance.</p>
      * <blockquote>
-     * <p>Call <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> to query the ID of the WAF instance.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to query the ID of the WAF instance.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -18,15 +18,13 @@ public class ModifyUserWafLogStatusRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The ID of the log storage region. If this parameter is not specified, Simple Log Service is enabled in the region where the WAF instance resides.</p>
+     * <p>The ID of the region where logs are stored. If you do not specify this parameter, Simple Log Service for WAF is enabled in the region where the WAF instance resides.</p>
      * <ul>
-     * <li><p><strong>cn-hangzhou</strong>: the default region where Simple Log Service is enabled for a WAF instance in the Chinese mainland.</p>
-     * </li>
-     * <li><p><strong>ap-southeast-1</strong>: the default region where Simple Log Service is enabled for a WAF instance outside the Chinese mainland.</p>
-     * </li>
+     * <li><strong>cn-hangzhou</strong>: the default log storage region for WAF instances in the Chinese mainland.</li>
+     * <li><strong>ap-southeast-1</strong>: the default log storage region for WAF instances outside the Chinese mainland.</li>
      * </ul>
      * <blockquote>
-     * <p>Call <a href="https://help.aliyun.com/document_detail/2712598.html">DescribeUserSlsLogRegions</a> to query the available log storage regions.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2712598.html">DescribeUserSlsLogRegions</a> operation to query the regions available for log storage.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -36,12 +34,10 @@ public class ModifyUserWafLogStatusRequest extends TeaModel {
     public String logRegionId;
 
     /**
-     * <p>Indicates whether Simple Log Service is enabled. Valid values:</p>
+     * <p>The enabling status of Simple Log Service for WAF. Valid values:</p>
      * <ul>
-     * <li><p><strong>0</strong>: Simple Log Service is disabled.</p>
-     * </li>
-     * <li><p><strong>1</strong>: Simple Log Service is enabled.</p>
-     * </li>
+     * <li><strong>0</strong>: shutdown.</li>
+     * <li><strong>1</strong>: enabled.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -54,10 +50,8 @@ public class ModifyUserWafLogStatusRequest extends TeaModel {
     /**
      * <p>The region where the WAF instance resides. Valid values:</p>
      * <ul>
-     * <li><p><strong>cn-hangzhou</strong>: the Chinese mainland.</p>
-     * </li>
-     * <li><p><strong>ap-southeast-1</strong>: outside the Chinese mainland.</p>
-     * </li>
+     * <li><strong>cn-hangzhou</strong>: the Chinese mainland.</li>
+     * <li><strong>ap-southeast-1</strong>: outside the Chinese mainland.</li>
      * </ul>
      * 
      * <strong>example:</strong>
@@ -67,7 +61,7 @@ public class ModifyUserWafLogStatusRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The ID of the resource group.</p>
+     * <p>The ID of the Alibaba Cloud resource group.</p>
      * 
      * <strong>example:</strong>
      * <p>rg-acfm***q</p>

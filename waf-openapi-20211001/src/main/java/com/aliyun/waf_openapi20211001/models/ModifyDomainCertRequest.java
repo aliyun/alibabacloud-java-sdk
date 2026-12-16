@@ -24,13 +24,13 @@ public class ModifyDomainCertRequest extends TeaModel {
     public String cipherSuite;
 
     /**
-     * <p>The specific custom cipher suites to add. This parameter is used only when <strong>CipherSuite</strong> is set to <strong>99</strong>.</p>
+     * <p>The custom cipher suites to be added. This parameter is used only when <strong>CipherSuite</strong> is set to <strong>99</strong>.</p>
      */
     @NameInMap("CustomCiphers")
     public java.util.List<String> customCiphers;
 
     /**
-     * <p>The domain name that you want to manage.</p>
+     * <p>The domain name.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>
@@ -40,15 +40,15 @@ public class ModifyDomainCertRequest extends TeaModel {
     public String domain;
 
     /**
-     * <p>Specifies whether TLS 1.3 is supported. Valid values:</p>
+     * <p>Specifies whether to support TLS 1.3. Valid values:</p>
      * <ul>
-     * <li><p><strong>true</strong>: TLS 1.3 is supported.</p>
+     * <li><p><strong>true</strong>: supports TLS 1.3.</p>
      * </li>
-     * <li><p><strong>false</strong>: TLS 1.3 is not supported.</p>
+     * <li><p><strong>false</strong>: does not support TLS 1.3.</p>
      * </li>
      * </ul>
      * <blockquote>
-     * <p>This parameter is used only when HttpsPorts is not empty, which indicates that the domain name uses the HTTPS protocol. When TLSVersion is set to tlsv1.3, this value must be true.</p>
+     * <p>This parameter is used only when HttpsPorts is not empty, which indicates that the domain name uses HTTPS. When TLSVersion is set to tlsv1.3, this parameter must be set to true.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -60,7 +60,7 @@ public class ModifyDomainCertRequest extends TeaModel {
     /**
      * <p>The ID of the WAF instance.</p>
      * <blockquote>
-     * <p>You can call <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> to query the ID of the current WAF instance.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to query the ID of the WAF instance.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -71,7 +71,7 @@ public class ModifyDomainCertRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The region where the WAF instance is deployed. Valid values:</p>
+     * <p>The region where the WAF instance resides. Valid values:</p>
      * <ul>
      * <li><p><strong>cn-hangzhou</strong>: the Chinese mainland.</p>
      * </li>

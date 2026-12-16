@@ -5,9 +5,9 @@ import com.aliyun.tea.*;
 
 public class CreateLogDeliveryConfigRequest extends TeaModel {
     /**
-     * <p>The content of the log delivery configuration. The content is a JSON string constructed from a series of parameters.</p>
+     * <p>The content of the log delivery configuration, which is a JSON string constructed from a series of parameters.</p>
      * <blockquote>
-     * <p>The specific parameters vary based on the specified <strong>log delivery configuration type</strong> (<strong>DeliveryType</strong>). For more information, see <strong>Parameter descriptions for log delivery configuration content</strong>.</p>
+     * <p>The specific parameters vary based on the specified <strong>log delivery configuration type</strong> (<strong>DeliveryType</strong>). For more information, see <strong>Parameter description of log delivery configuration content</strong>.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -39,8 +39,8 @@ public class CreateLogDeliveryConfigRequest extends TeaModel {
     /**
      * <p>The type of the log delivery configuration. Valid values:</p>
      * <ul>
-     * <li><strong>syslog</strong>: delivers logs to a syslog service.</li>
-     * <li><strong>kafka</strong>: delivers logs to a Kafka service.</li>
+     * <li><strong>syslog</strong>: Forwards logs to a syslog service.</li>
+     * <li><strong>kafka</strong>: Forwards logs to a Kafka service.</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -53,7 +53,7 @@ public class CreateLogDeliveryConfigRequest extends TeaModel {
     /**
      * <p>The ID of the WAF instance.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to query the ID of the current WAF instance.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to query the ID of the WAF instance.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

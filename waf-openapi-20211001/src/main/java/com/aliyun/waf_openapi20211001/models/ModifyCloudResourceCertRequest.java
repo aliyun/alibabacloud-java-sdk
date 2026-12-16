@@ -7,7 +7,7 @@ public class ModifyCloudResourceCertRequest extends TeaModel {
     /**
      * <p>The list of certificates.</p>
      * <blockquote>
-     * <p>You must enter all certificate IDs, including the default certificate ID and all extension certificate IDs. After you submit the request, WAF compares the submitted certificate IDs with the existing ones. WAF adds the new certificate IDs and deletes the missing ones. Services associated with the deleted certificates may be affected.</p>
+     * <p>You must enter all certificate IDs, including the default certificate ID and all extension certificate IDs. After you submit the request, WAF compares the submitted certificate IDs with the existing ones. WAF adds the new certificate IDs and deletes the missing ones. If a certificate ID is deleted, the related services may be affected.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      */

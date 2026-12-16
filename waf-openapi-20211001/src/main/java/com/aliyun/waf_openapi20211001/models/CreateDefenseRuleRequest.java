@@ -6,7 +6,7 @@ import com.aliyun.tea.*;
 public class CreateDefenseRuleRequest extends TeaModel {
     /**
      * <p>The WAF protection scenario to be created.</p>
-     * <p>Valid values when the protection rule type <strong>DefenseType</strong> is set to <strong>template</strong>:</p>
+     * <p>Valid values when <strong>DefenseType</strong> is set to <strong>template</strong>:</p>
      * <ul>
      * <li><p><strong>waf_group</strong>: basic protection.</p>
      * </li>
@@ -22,11 +22,11 @@ public class CreateDefenseRuleRequest extends TeaModel {
      * </li>
      * <li><p><strong>region_block</strong>: area blocking.</p>
      * </li>
-     * <li><p><strong>custom_response</strong>: custom response of the old version.</p>
+     * <li><p><strong>custom_response</strong>: legacy custom response.</p>
      * </li>
      * <li><p><strong>cc</strong>: HTTP flood protection.</p>
      * </li>
-     * <li><p><strong>tamperproof</strong>: web tamper-proofing.</p>
+     * <li><p><strong>tamperproof</strong>: web tamper proofing.</p>
      * </li>
      * <li><p><strong>dlp</strong>: data leak prevention.</p>
      * </li>
@@ -35,26 +35,26 @@ public class CreateDefenseRuleRequest extends TeaModel {
      * <li><p><strong>bot_manager</strong>: bot management.</p>
      * </li>
      * </ul>
-     * <p>Valid values when the protection rule type <strong>DefenseType</strong> is set to <strong>resource</strong>:</p>
+     * <p>Valid values when <strong>DefenseType</strong> is set to <strong>resource</strong>:</p>
      * <ul>
-     * <li><p><strong>account_identifier</strong>: account extraction.</p>
+     * <li><p><strong>account_identifier</strong>: account fetch.</p>
      * </li>
-     * <li><p><strong>custom_response</strong>: custom response of the new version.</p>
+     * <li><p><strong>custom_response</strong>: new version of custom response.</p>
      * </li>
      * <li><p><strong>waf_codec</strong>: decoding.</p>
      * </li>
      * <li><p><strong>websdk</strong>: WebSDK integration.</p>
      * </li>
      * </ul>
-     * <p>Valid values when the protection rule type <strong>DefenseType</strong> is set to <strong>global</strong>:</p>
+     * <p>Valid values when <strong>DefenseType</strong> is set to <strong>global</strong>:</p>
      * <ul>
      * <li><p><strong>regular_custom</strong>: custom regular expressions.</p>
      * </li>
      * <li><p><strong>address_book</strong>: address book.</p>
      * </li>
-     * <li><p><strong>custom_response</strong>: custom response of the new version.</p>
+     * <li><p><strong>custom_response</strong>: new version of custom response.</p>
      * <blockquote>
-     * <p>For globally configured custom responses, you can reference them under protected objects or rules. When custom response rules are referenced at different dimensions, the actual effective priority is: rule level &gt; protected object level &gt; default page.</p>
+     * <p> For globally configured custom responses, you can reference them in protected objects or rules. If custom response rules are configured and referenced at different dimensions, the actual effective priority is: rule level &gt; protected object level &gt; default page.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -117,7 +117,7 @@ public class CreateDefenseRuleRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The protected object corresponding to the created rule.</p>
+     * <p>The protected object to which the created rule applies.</p>
      * <blockquote>
      * <p>This parameter is required only when <strong>DefenseType</strong> is set to <strong>resource</strong>.</p>
      * </blockquote>
@@ -138,7 +138,7 @@ public class CreateDefenseRuleRequest extends TeaModel {
     public String resourceManagerResourceGroupId;
 
     /**
-     * <p>The type of the protected target. This parameter applies to rules where <strong>DefenseType</strong> is set to <strong>resource</strong>. Valid values:</p>
+     * <p>The type of the protected object. This parameter applies to rules where <strong>DefenseType</strong> is set to <strong>resource</strong>. Valid values:</p>
      * <ul>
      * <li><strong>single</strong> (default): a single protected object.</li>
      * <li><strong>group</strong>: a protection group.</li>
@@ -151,9 +151,9 @@ public class CreateDefenseRuleRequest extends TeaModel {
     public String resourceType;
 
     /**
-     * <p>The rule configuration content, which is converted into a string in JSON format constructed by a series of parameters.</p>
+     * <p>The rule configuration content, which is a JSON string constructed from a series of parameters.</p>
      * <blockquote>
-     * <p>The specific parameters involved vary depending on the specified <strong>protection rule type</strong> (<strong>DefenseScene</strong>). For more information, see <strong>Protection rule parameter description</strong>.</p>
+     * <p> The specific parameters involved vary depending on the specified <strong>protection rule type</strong> (<strong>DefenseScene</strong>). For more information, see <strong>Protection rule parameter description</strong>.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 

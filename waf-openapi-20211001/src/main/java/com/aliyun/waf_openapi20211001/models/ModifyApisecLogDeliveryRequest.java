@@ -7,9 +7,9 @@ public class ModifyApisecLogDeliveryRequest extends TeaModel {
     /**
      * <p>The log subscription type. Valid values:</p>
      * <ul>
-     * <li><strong>risk</strong>: risk information.</li>
-     * <li><strong>event</strong>: attack event information.</li>
-     * <li><strong>asset</strong>: asset information.</li>
+     * <li><strong>risk</strong>: risk information</li>
+     * <li><strong>event</strong>: attack event information</li>
+     * <li><strong>asset</strong>: asset information</li>
      * </ul>
      * <p>This parameter is required.</p>
      * 
@@ -22,7 +22,7 @@ public class ModifyApisecLogDeliveryRequest extends TeaModel {
     /**
      * <p>Instance ID of the WAF instance.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to query instance ID of the WAF instance.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to query instance ID of the current WAF instance.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -33,9 +33,9 @@ public class ModifyApisecLogDeliveryRequest extends TeaModel {
     public String instanceId;
 
     /**
-     * <p>The region ID for log storage.</p>
+     * <p>The ID of the log storage region.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2712598.html">DescribeUserSlsLogRegions</a> operation to query available log storage regions.</p>
+     * <p>You can invoke the <a href="https://help.aliyun.com/document_detail/2712598.html">DescribeUserSlsLogRegions</a> operation to query the active log storage regions for the user.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -48,7 +48,7 @@ public class ModifyApisecLogDeliveryRequest extends TeaModel {
     /**
      * <p>The name of the SLS Logstore.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2932935.html">DescribeApisecSlsLogStores</a> operation to query available Logstores.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2932935.html">DescribeApisecSlsLogStores</a> operation to query the available Logstores.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -61,7 +61,7 @@ public class ModifyApisecLogDeliveryRequest extends TeaModel {
     /**
      * <p>The name of the SLS project.</p>
      * <blockquote>
-     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2932936.html">DescribeApisecSlsProjects</a> operation to query available projects.</p>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/2932936.html">DescribeApisecSlsProjects</a> operation to query the available projects.</p>
      * </blockquote>
      * <p>This parameter is required.</p>
      * 
@@ -72,11 +72,11 @@ public class ModifyApisecLogDeliveryRequest extends TeaModel {
     public String projectName;
 
     /**
-     * <p>The region where the WAF instance is deployed. Valid values:</p>
+     * <p>The region where the WAF instance resides. Valid values:</p>
      * <ul>
-     * <li><p><strong>cn-hangzhou</strong>: the Chinese mainland.</p>
+     * <li><p><strong>cn-hangzhou</strong>: the Chinese mainland</p>
      * </li>
-     * <li><p><strong>ap-southeast-1</strong>: outside the Chinese mainland.</p>
+     * <li><p><strong>ap-southeast-1</strong>: outside the Chinese mainland</p>
      * </li>
      * </ul>
      * 
