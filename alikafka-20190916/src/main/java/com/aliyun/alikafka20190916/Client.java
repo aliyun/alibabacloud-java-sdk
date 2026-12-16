@@ -8,6 +8,9 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     public Client(com.aliyun.teaopenapi.models.Config config) throws Exception {
         super(config);
+        this._productId = "alikafka";
+        com.aliyun.gateway.pop.Client gatewayClient = new com.aliyun.gateway.pop.Client();
+        this._spi = gatewayClient;
         this._endpointRule = "regional";
         this.checkConfig(config);
         this._endpoint = this.getEndpoint("alikafka", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -144,7 +147,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Transfers a resource to another resource group.</p>
+     * <p>Transfers a resource to a different resource group.</p>
      * 
      * @param request ChangeResourceGroupRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -184,7 +187,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Transfers a resource to another resource group.</p>
+     * <p>Transfers a resource to a different resource group.</p>
      * 
      * @param request ChangeResourceGroupRequest
      * @return ChangeResourceGroupResponse
@@ -3271,11 +3274,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>The request frequency is limited to 2 queries per second (QPS) for each user.</p>
+     * <p>The rate limit per user is 2 QPS.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>You must purchase and deploy an ApsaraMQ for Kafka instance before you can send and receive messages. This topic describes how to deploy an instance by calling the StartInstance operation.</p>
+     * <p>To send and receive messages by using ApsaraMQ for Kafka (MSMQ), you must purchase and complete the deployment of an instance. This topic describes how to invoke the StartInstance operation for the deployment of an instance.</p>
      * 
      * @param request StartInstanceRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3388,11 +3391,11 @@ public class Client extends com.aliyun.teaopenapi.Client {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>The request frequency is limited to 2 queries per second (QPS) for each user.</p>
+     * <p>The rate limit per user is 2 QPS.</p>
      * </blockquote>
      * 
      * <b>summary</b> : 
-     * <p>You must purchase and deploy an ApsaraMQ for Kafka instance before you can send and receive messages. This topic describes how to deploy an instance by calling the StartInstance operation.</p>
+     * <p>To send and receive messages by using ApsaraMQ for Kafka (MSMQ), you must purchase and complete the deployment of an instance. This topic describes how to invoke the StartInstance operation for the deployment of an instance.</p>
      * 
      * @param request StartInstanceRequest
      * @return StartInstanceResponse
@@ -3736,8 +3739,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2><strong>Permission information</strong></h2>
-     * <p>RAM users must obtain authorization before they can call the <strong>UpdateInstanceConfig</strong> operation. For more information, see <a href="https://help.aliyun.com/document_detail/185815.html">RAM access policies</a>.</p>
+     * <h2><strong>Authorization</strong></h2>
+     * <p>Resource Access Management (RAM) users must be authorized before they can invoke the <strong>UpdateInstanceConfig</strong> operation. For more information about authorization, see <a href="https://help.aliyun.com/document_detail/185815.html">RAM access policy</a>.</p>
      * <table>
      * <thead>
      * <tr>
@@ -3754,7 +3757,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tbody></table>
      * 
      * <b>summary</b> : 
-     * <p>After an instance is deployed, you can modify configurations such as enabling Access Control List (ACL) and SSL, the message retention period, and the maximum message size. This topic describes how to call the UpdateInstanceConfig operation to modify the configuration of an instance.</p>
+     * <p>Updates the configuration of an instance. You can modify whether ACL and SSL are enabled, the message retention period, and the maximum message size. This topic describes how to call the UpdateInstanceConfig operation to update instance configurations.</p>
      * 
      * @param request UpdateInstanceConfigRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -3794,8 +3797,8 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <h2><strong>Permission information</strong></h2>
-     * <p>RAM users must obtain authorization before they can call the <strong>UpdateInstanceConfig</strong> operation. For more information, see <a href="https://help.aliyun.com/document_detail/185815.html">RAM access policies</a>.</p>
+     * <h2><strong>Authorization</strong></h2>
+     * <p>Resource Access Management (RAM) users must be authorized before they can invoke the <strong>UpdateInstanceConfig</strong> operation. For more information about authorization, see <a href="https://help.aliyun.com/document_detail/185815.html">RAM access policy</a>.</p>
      * <table>
      * <thead>
      * <tr>
@@ -3812,7 +3815,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
      * </tbody></table>
      * 
      * <b>summary</b> : 
-     * <p>After an instance is deployed, you can modify configurations such as enabling Access Control List (ACL) and SSL, the message retention period, and the maximum message size. This topic describes how to call the UpdateInstanceConfig operation to modify the configuration of an instance.</p>
+     * <p>Updates the configuration of an instance. You can modify whether ACL and SSL are enabled, the message retention period, and the maximum message size. This topic describes how to call the UpdateInstanceConfig operation to update instance configurations.</p>
      * 
      * @param request UpdateInstanceConfigRequest
      * @return UpdateInstanceConfigResponse
@@ -4072,7 +4075,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you fully understand the billing method and pricing of subscription instances. For more information, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</p>
+     * <p>Before you call this operation, make sure that you fully understand the billing methods and pricing of subscription instances. For more information, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Upgrades a subscription instance.</p>
@@ -4157,7 +4160,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you fully understand the billing method and pricing of subscription instances. For more information, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</p>
+     * <p>Before you call this operation, make sure that you fully understand the billing methods and pricing of subscription instances. For more information, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</p>
      * 
      * <b>summary</b> : 
      * <p>Upgrades a subscription instance.</p>

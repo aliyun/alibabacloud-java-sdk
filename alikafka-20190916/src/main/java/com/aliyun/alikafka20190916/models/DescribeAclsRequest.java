@@ -7,17 +7,17 @@ public class DescribeAclsRequest extends TeaModel {
     /**
      * <p>The operation type. Valid values:</p>
      * <ul>
-     * <li><p><strong>Write</strong>: Writes.</p>
+     * <li><p><strong>Write</strong>: write</p>
      * </li>
-     * <li><p><strong>Read</strong>: Reads.</p>
+     * <li><p><strong>Read</strong>: read</p>
      * </li>
-     * <li><p><strong>Describe</strong>: Reads a TransactionalId.</p>
+     * <li><p><strong>Describe</strong>: read TransactionalId</p>
      * </li>
-     * <li><p><strong>IdempotentWrite</strong>: Idempotently writes to a cluster. This parameter is not supported for Serverless instances. For Serverless instances, use IDEMPOTENT_WRITE.</p>
+     * <li><p><strong>IdempotentWrite</strong>: idempotent write to a cluster. This value is not supported for serverless instances. For serverless instances, use IDEMPOTENT_WRITE.</p>
      * </li>
-     * <li><p><strong>IDEMPOTENT_WRITE</strong>: Idempotently writes to a cluster. This parameter is available only for Serverless instances.</p>
+     * <li><p><strong>IDEMPOTENT_WRITE</strong>: idempotent write to a cluster. This value is available only for serverless instances.</p>
      * </li>
-     * <li><p><strong>DESCRIBE_CONFIGS</strong>: Queries configurations. This parameter is available only for Serverless instances.</p>
+     * <li><p><strong>DESCRIBE_CONFIGS</strong>: query configurations. This value is available only for serverless instances.</p>
      * </li>
      * </ul>
      * 
@@ -28,13 +28,13 @@ public class DescribeAclsRequest extends TeaModel {
     public String aclOperationType;
 
     /**
-     * <p>The permission type. Valid values:</p>
+     * <p>The authorization type. Valid values:</p>
      * <ul>
-     * <li>DENY: Denies access.</li>
-     * <li>ALLOW: Allows access.</li>
+     * <li>DENY: deny</li>
+     * <li>ALLOW: allow</li>
      * </ul>
      * <blockquote>
-     * <p>This parameter is supported only for Serverless instances.</p>
+     * <p>This parameter is supported only for serverless instances.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -46,14 +46,14 @@ public class DescribeAclsRequest extends TeaModel {
     /**
      * <p>The resource name.</p>
      * <ul>
-     * <li><p>The name of a topic or group.</p>
+     * <li><p>The name of the topic or group.</p>
      * </li>
-     * <li><p>You can use an asterisk (*) to represent the names of all topics or groups.</p>
+     * <li><p>You can use an asterisk (*) to specify all topics or groups.</p>
      * </li>
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>You can use an asterisk (*) to query authorized resources only after permissions are granted to all resources.</li>
+     * <li>You can query the authorized resources by using an asterisk (*) only after you grant permissions to all resources.</li>
      * </ul>
      * </blockquote>
      * <p>This parameter is required.</p>
@@ -65,7 +65,7 @@ public class DescribeAclsRequest extends TeaModel {
     public String aclResourceName;
 
     /**
-     * <p>The match mode. Valid values:</p>
+     * <p>The matching mode. Valid values:</p>
      * <ul>
      * <li><p>LITERAL: exact match</p>
      * </li>
@@ -103,15 +103,13 @@ public class DescribeAclsRequest extends TeaModel {
      * <p>The source IP address.</p>
      * <blockquote>
      * <ul>
-     * <li>Only specific IP addresses or * (all IP addresses allowed) are supported. CIDR blocks are not supported.</li>
-     * <li>This parameter is supported only for Serverless instances.</li>
+     * <li>You can specify only a specific IP address or an asterisk (*) to allow all IP addresses. CIDR blocks are not supported.</li>
+     * <li>This parameter is supported only for serverless instances.</li>
      * </ul>
      * </blockquote>
      * 
      * <strong>example:</strong>
-     * <ul>
-     * <li></li>
-     * </ul>
+     * <p>127.0.0.1</p>
      */
     @NameInMap("Host")
     public String host;
@@ -139,11 +137,11 @@ public class DescribeAclsRequest extends TeaModel {
     /**
      * <p>The username.</p>
      * <ul>
-     * <li>You can use an asterisk (*) to represent all users.</li>
+     * <li>You can use an asterisk (*) to specify all users.</li>
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>You can use an asterisk (*) to query authorized users only after permissions are granted to all users.</li>
+     * <li>You can query the authorized users by using an asterisk (*) only after you grant permissions to all users.</li>
      * </ul>
      * </blockquote>
      * <p>This parameter is required.</p>

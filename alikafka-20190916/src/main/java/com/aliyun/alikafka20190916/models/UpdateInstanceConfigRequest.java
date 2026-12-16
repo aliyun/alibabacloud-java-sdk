@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpdateInstanceConfigRequest extends TeaModel {
     /**
-     * <p>The configuration of ApsaraMQ for Kafka that needs to be updated. The configuration information must be a valid JSON string.</p>
+     * <p>The configuration of the ApsaraMQ for Kafka (MSMQ) instance to be updated. The configuration message must be a valid JSON character string.</p>
      * <p>This parameter is required.</p>
      * 
      * <strong>example:</strong>

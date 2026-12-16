@@ -11,9 +11,9 @@ public class UpdateTopicConfigRequest extends TeaModel {
      * </li>
      * <li><p>You can modify the configurations of topics for Serverless instances.</p>
      * </li>
-     * <li><p>For <code>local topics</code> on reserved instances, the supported keys are \<code>retention.ms\\</code>, \<code>max.message.bytes\\</code>, \<code>message.timestamp.type\\</code>, and \<code>message.timestamp.difference.max.ms\\</code>.</p>
+     * <li><p>For <code>local topics</code> on reserved instances, the supported keys are `retention.ms`, `max.message.bytes`, `message.timestamp.type`, and `message.timestamp.difference.max.ms`.</p>
      * </li>
-     * <li><p>For Serverless instances, the supported keys are \<code>retention.hours\\</code>, \<code>max.message.bytes\\</code>, \<code>message.timestamp.type\\</code>, and \<code>message.timestamp.difference.max.ms\\</code>.</p>
+     * <li><p>For Serverless instances, the supported keys are `retention.hours`, `max.message.bytes`, `message.timestamp.type`, and `message.timestamp.difference.max.ms`.</p>
      * </li>
      * </ul>
      * <p>This parameter is required.</p>
@@ -63,9 +63,9 @@ public class UpdateTopicConfigRequest extends TeaModel {
      * </li>
      * <li><p><code>max.message.bytes</code> specifies the maximum message size. The value must be a string. The value must be in the range of 1,048,576 to 10,485,760.</p>
      * </li>
-     * <li><p><code>message.timestamp.type</code> specifies the message timestamp type. \<code>CreateTime\\</code> indicates the timestamp that is specified by the producer when the message is sent. If no timestamp is specified, the time when the message is created on the client is used. \<code>LogAppendTime\\</code> indicates the time when the message is stored on the server. Valid values: \<code>CreateTime\\</code> and \<code>LogAppendTime\\</code>.</p>
+     * <li><p><code>message.timestamp.type</code> specifies the message timestamp type. `CreateTime` indicates the timestamp that is specified by the producer when the message is sent. If no timestamp is specified, the time when the message is created on the client is used. `LogAppendTime` indicates the time when the message is stored on the server. Valid values: `CreateTime` and `LogAppendTime`.</p>
      * </li>
-     * <li><p><code>message.timestamp.difference.max.ms</code> specifies the maximum allowed difference between the timestamp of the server that receives the message and the timestamp specified in the message. If \<code>message.timestamp.type\\</code> is set to \<code>CreateTime\\</code> and the time difference exceeds this threshold, <strong>the message is rejected</strong>. This configuration does not take effect if \<code>message.timestamp.type\\</code> is set to \<code>LogAppendTime\\</code>.</p>
+     * <li><p><code>message.timestamp.difference.max.ms</code> specifies the maximum allowed difference between the timestamp of the server that receives the message and the timestamp specified in the message. If `message.timestamp.type` is set to `CreateTime` and the time difference exceeds this threshold, <strong>the message is rejected</strong>. This configuration does not take effect if `message.timestamp.type` is set to `LogAppendTime`.</p>
      * </li>
      * </ul>
      * </li>
@@ -75,9 +75,9 @@ public class UpdateTopicConfigRequest extends TeaModel {
      * </li>
      * <li><p><code>max.message.bytes</code> specifies the maximum message size. The value must be a string. The value must be in the range of 1,048,576 to 10,485,760.</p>
      * </li>
-     * <li><p><code>message.timestamp.type</code> specifies the message timestamp type. \<code>CreateTime\\</code> indicates the timestamp that is specified by the producer when the message is sent. If no timestamp is specified, the time when the message is created on the client is used. \<code>LogAppendTime\\</code> indicates the time when the message is stored on the server. Valid values: \<code>CreateTime\\</code> and \<code>LogAppendTime\\</code>.</p>
+     * <li><p><code>message.timestamp.type</code> specifies the message timestamp type. `CreateTime` indicates the timestamp that is specified by the producer when the message is sent. If no timestamp is specified, the time when the message is created on the client is used. `LogAppendTime` indicates the time when the message is stored on the server. Valid values: `CreateTime` and `LogAppendTime`.</p>
      * </li>
-     * <li><p><code>message.timestamp.difference.max.ms</code> specifies the maximum allowed difference between the timestamp of the server that receives the message and the timestamp specified in the message. If \<code>message.timestamp.type\\</code> is set to \<code>CreateTime\\</code> and the time difference exceeds this threshold, <strong>the message is rejected</strong>. This configuration does not take effect if \<code>message.timestamp.type\\</code> is set to \<code>LogAppendTime\\</code>.</p>
+     * <li><p><code>message.timestamp.difference.max.ms</code> specifies the maximum allowed difference between the timestamp of the server that receives the message and the timestamp specified in the message. If `message.timestamp.type` is set to `CreateTime` and the time difference exceeds this threshold, <strong>the message is rejected</strong>. This configuration does not take effect if `message.timestamp.type` is set to `LogAppendTime`.</p>
      * </li>
      * </ul>
      * </li>

@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class DescribeAclsResponseBody extends TeaModel {
     /**
-     * <p>The status code. A 200 status code indicates success.</p>
+     * <p>The HTTP status code. A status code of 200 indicates a successful call.</p>
      * 
      * <strong>example:</strong>
      * <p>200</p>

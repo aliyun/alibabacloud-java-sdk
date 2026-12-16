@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class UpgradePrePayOrderShrinkRequest extends TeaModel {
     /**
-     * <p>The Confluent component configurations.</p>
+     * <p>The configurations of Confluent components.</p>
      */
     @NameInMap("ConfluentConfig")
     public String confluentConfigShrink;
@@ -13,13 +13,13 @@ public class UpgradePrePayOrderShrinkRequest extends TeaModel {
     /**
      * <p>The disk capacity.</p>
      * <ul>
-     * <li><p>The disk capacity that you specify must be greater than or equal to the current disk capacity of the instance.</p>
+     * <li><p>The specified disk capacity must be greater than or equal to the current disk capacity of the instance.</p>
      * </li>
-     * <li><p>For valid values, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</p>
+     * <li><p>For the valid values, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</p>
      * </li>
      * </ul>
      * <blockquote>
-     * <p>If you upgrade a Confluent instance, you do not need to specify this parameter. This parameter is required for subscription instances.</p>
+     * <p>If you upgrade a Confluent series instance, you do not need to specify this parameter. You must specify this parameter for subscription instances.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -29,17 +29,17 @@ public class UpgradePrePayOrderShrinkRequest extends TeaModel {
     public Integer diskSize;
 
     /**
-     * <p>The public network traffic.</p>
+     * <p>The Internet traffic.</p>
      * <ul>
-     * <li><p>The public network traffic that you specify must be greater than or equal to the current public network traffic of the instance.</p>
+     * <li><p>The specified Internet traffic must be greater than or equal to the current Internet traffic of the instance.</p>
      * </li>
-     * <li><p>For valid values, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</p>
+     * <li><p>For the valid values, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</p>
      * </li>
      * </ul>
      * <blockquote>
      * <ul>
-     * <li>If <strong>EipModel</strong> is set to <strong>true</strong>, the value of <strong>EipMax</strong> must be greater than 0.</li>
-     * <li>If <strong>EipModel</strong> is set to <strong>false</strong>, the value of <strong>EipMax</strong> must be <strong>0</strong>.</li>
+     * <li>If <strong>EipModel</strong> is set to <strong>true</strong>, <strong>EipMax</strong> must be greater than 0.</li>
+     * <li>If <strong>EipModel</strong> is set to <strong>false</strong>, <strong>EipMax</strong> must be set to <strong>0</strong>.</li>
      * </ul>
      * </blockquote>
      * 
@@ -50,15 +50,15 @@ public class UpgradePrePayOrderShrinkRequest extends TeaModel {
     public Integer eipMax;
 
     /**
-     * <p>Specifies whether public network access is required. Valid values:</p>
+     * <p>Specifies whether to enable Internet access. Valid values:</p>
      * <ul>
-     * <li><p>true: Public network access is required.</p>
+     * <li><p>true: Enable Internet access.</p>
      * </li>
-     * <li><p>false: Public network access is not required.</p>
+     * <li><p>false: Disable Internet access.</p>
      * </li>
      * </ul>
      * <blockquote>
-     * <p>If you upgrade a Confluent instance, you do not need to specify this parameter. This parameter is required for subscription instances.</p>
+     * <p>If you upgrade a Confluent series instance, you do not need to specify this parameter. You must specify this parameter for subscription instances.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -80,11 +80,11 @@ public class UpgradePrePayOrderShrinkRequest extends TeaModel {
     /**
      * <p>The peak traffic (not recommended).</p>
      * <ul>
-     * <li><p>The peak traffic that you specify must be greater than or equal to the current peak traffic of the instance.</p>
+     * <li><p>The specified peak traffic must be greater than or equal to the current peak traffic of the instance.</p>
      * </li>
-     * <li><p>You must specify one of peak traffic and traffic specification. If you specify both, the traffic specification takes precedence. Specify only the traffic specification.</p>
+     * <li><p>You must specify either the peak traffic or the traffic specification. If you specify both, the traffic specification takes precedence. We recommend that you specify only the traffic specification.</p>
      * </li>
-     * <li><p>For valid values, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</p>
+     * <li><p>For the valid values, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</p>
      * </li>
      * </ul>
      * 
@@ -97,15 +97,15 @@ public class UpgradePrePayOrderShrinkRequest extends TeaModel {
     /**
      * <p>The traffic specification (recommended).</p>
      * <ul>
-     * <li><p>The traffic specification that you specify must be greater than or equal to the current traffic specification of the instance.</p>
+     * <li><p>The specified traffic specification must be greater than or equal to the current traffic specification of the instance.</p>
      * </li>
-     * <li><p>You must specify one of peak traffic and traffic specification. If you specify both, the traffic specification takes precedence. Specify only the traffic specification.</p>
+     * <li><p>You must specify either the peak traffic or the traffic specification. If you specify both, the traffic specification takes precedence. We recommend that you specify only the traffic specification.</p>
      * </li>
-     * <li><p>For valid values, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</p>
+     * <li><p>For the valid values, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</p>
      * </li>
      * </ul>
      * <blockquote>
-     * <p>If you upgrade a Confluent instance, you do not need to specify this parameter. This parameter is required for subscription instances.</p>
+     * <p>If you upgrade a Confluent series instance, you do not need to specify this parameter. You must specify this parameter for subscription instances.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -115,11 +115,11 @@ public class UpgradePrePayOrderShrinkRequest extends TeaModel {
     public String ioMaxSpec;
 
     /**
-     * <p>The billing type. Valid values:</p>
+     * <p>The billing method. Valid values:</p>
      * <ul>
-     * <li><p><strong>0</strong>: subscription.</p>
+     * <li><p><strong>0</strong>: Subscription</p>
      * </li>
-     * <li><p><strong>4</strong>: Confluent series subscription.</p>
+     * <li><p><strong>4</strong>: Subscription for Confluent series</p>
      * </li>
      * </ul>
      * 
@@ -132,15 +132,15 @@ public class UpgradePrePayOrderShrinkRequest extends TeaModel {
     /**
      * <p>The number of partitions (recommended).</p>
      * <ul>
-     * <li><p>You must specify one of the number of partitions and the topic specification. Specify only the number of partitions.</p>
+     * <li><p>You must specify either the number of partitions or the topic specification. We recommend that you specify only the number of partitions.</p>
      * </li>
-     * <li><p>If you specify both the number of partitions and the topic specification, the system validates whether the number of partitions and the topic specification are equivalent based on the legacy topic sales model. If they are not equivalent, the request fails. If they are equivalent, the purchase is made based on the number of partitions.</p>
+     * <li><p>If you specify both the number of partitions and the topic specification, the system verifies whether they are equivalent based on the legacy topic sales model. If they are not equivalent, the request fails. If they are equivalent, the purchase is based on the number of partitions.</p>
      * </li>
-     * <li><p>For valid values, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</p>
+     * <li><p>For the valid values, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</p>
      * </li>
      * </ul>
      * <blockquote>
-     * <p>If you upgrade a Confluent instance, you do not need to specify this parameter. This parameter is required for subscription instances.</p>
+     * <p>If you upgrade a Confluent series instance, you do not need to specify this parameter. You must specify this parameter for subscription instances.</p>
      * </blockquote>
      * 
      * <strong>example:</strong>
@@ -160,24 +160,24 @@ public class UpgradePrePayOrderShrinkRequest extends TeaModel {
     public String regionId;
 
     /**
-     * <p>The specification type.</p>
+     * <p>The edition type.</p>
      * <p>Valid values for ApsaraMQ for Kafka instances:</p>
      * <ul>
-     * <li><p><strong>normal</strong>: Standard Edition (shared throughput)</p>
+     * <li><p><strong>normal</strong>: Standard Edition (High Write)</p>
      * </li>
-     * <li><p><strong>professional</strong>: Professional Edition (shared throughput)</p>
+     * <li><p><strong>professional</strong>: Professional Edition (High Write)</p>
      * </li>
-     * <li><p><strong>professionalForHighRead</strong>: Professional Edition (shared read)</p>
+     * <li><p><strong>professionalForHighRead</strong>: Professional Edition (High Read)</p>
      * </li>
      * </ul>
      * <p>Valid values for Confluent instances:</p>
      * <ul>
-     * <li><p><strong>professional</strong>: Professional Edition.</p>
+     * <li><p><strong>professional</strong>: Professional Edition</p>
      * </li>
-     * <li><p><strong>enterprise</strong>: Enterprise Edition.</p>
+     * <li><p><strong>enterprise</strong>: Enterprise Edition</p>
      * </li>
      * </ul>
-     * <p>Downgrading an instance from Professional Edition to Standard Edition is not supported. For more information about the specification types, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</p>
+     * <p>You cannot downgrade an instance from Professional Edition to Standard Edition. For more information about the preceding edition types, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</p>
      * 
      * <strong>example:</strong>
      * <p>professional</p>
@@ -188,13 +188,13 @@ public class UpgradePrePayOrderShrinkRequest extends TeaModel {
     /**
      * <p>The number of topics (not recommended).</p>
      * <ul>
-     * <li><p>You must specify one of the number of partitions and the topic specification. Specify only the number of partitions.</p>
+     * <li><p>You must specify either the number of partitions or the topic specification. We recommend that you specify only the number of partitions.</p>
      * </li>
-     * <li><p>If you specify both the number of partitions and the topic specification, the system validates whether the number of partitions and the topic specification are equivalent based on the legacy topic sales model. If they are not equivalent, the request fails. If they are equivalent, the purchase is made based on the number of partitions.</p>
+     * <li><p>If you specify both the number of partitions and the topic specification, the system verifies whether they are equivalent based on the legacy topic sales model. If they are not equivalent, the request fails. If they are equivalent, the purchase is based on the number of partitions.</p>
      * </li>
-     * <li><p>The default value varies based on the traffic specification. Additional fees are charged if the value exceeds the default value.</p>
+     * <li><p>The default value varies based on the traffic specification. If the number of topics exceeds the default value, you are charged extra fees.</p>
      * </li>
-     * <li><p>For valid values, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</p>
+     * <li><p>For the valid values, see <a href="https://help.aliyun.com/document_detail/84737.html">Billing</a>.</p>
      * </li>
      * </ul>
      * 

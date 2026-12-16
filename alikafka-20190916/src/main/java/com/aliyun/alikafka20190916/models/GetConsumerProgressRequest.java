@@ -18,8 +18,8 @@ public class GetConsumerProgressRequest extends TeaModel {
      * <p>Specifies whether to hide LastTimestamp. Default value: false. Set this parameter to true.</p>
      * <blockquote>
      * <ul>
-     * <li>If you set this parameter to true, LastTimestamp in the response is returned as -1. Otherwise, the actual value is returned. This is supported only for topics of the cloud storage type in reserved instances.</li>
-     * <li>This operation processes a large amount of data and is resource-intensive. Set this parameter to true to reduce processing time.</li>
+     * <li>If this parameter is set to true, the LastTimestamp parameter in the response is returned as -1. Otherwise, the actual value is returned. This parameter is supported only for topics of the cloud storage type in reserved instances.</li>
+     * <li>This operation processes a large amount of data and consumes significant resources. Set this parameter to true to accelerate processing.</li>
      * </ul>
      * </blockquote>
      * 

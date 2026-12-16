@@ -128,7 +128,7 @@ public class TagResourcesRequest extends TeaModel {
          * <ul>
          * <li><p>The tag value can be an empty string.</p>
          * </li>
-         * <li><p>The tag value can be up to 128 characters long. It cannot start with aliyun or acs: and cannot contain http\:// or https\://.</p>
+         * <li><p>The tag value can be up to 128 characters long. It cannot start with aliyun or acs: and cannot contain http:// or https://.</p>
          * </li>
          * </ul>
          * 
