@@ -1417,6 +1417,50 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Queries the complete JSON of a storyboard, including the latest generation status (init, generating, completed, or failed) of each node such as materials, shots, final video composition, and script generation, and returns the UserData exactly as provided during creation.</p>
+     * 
+     * @param request GetStoryboardRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return GetStoryboardResponse
+     */
+    public GetStoryboardResponse getStoryboardWithOptions(GetStoryboardRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.storyboardId)) {
+            query.put("StoryboardId", request.storyboardId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "GetStoryboard"),
+            new TeaPair("version", "2026-07-07"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new GetStoryboardResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Queries the complete JSON of a storyboard, including the latest generation status (init, generating, completed, or failed) of each node such as materials, shots, final video composition, and script generation, and returns the UserData exactly as provided during creation.</p>
+     * 
+     * @param request GetStoryboardRequest
+     * @return GetStoryboardResponse
+     */
+    public GetStoryboardResponse getStoryboard(GetStoryboardRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.getStoryboardWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Queries the status of storyboard generation tasks.</p>
      * 
      * @param request GetStoryboardTaskStatusRequest
@@ -2692,6 +2736,106 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
+     * <p>Submits a video composition task.</p>
+     * 
+     * @param request SubmitStoryboardComposeRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return SubmitStoryboardComposeResponse
+     */
+    public SubmitStoryboardComposeResponse submitStoryboardComposeWithOptions(SubmitStoryboardComposeRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.composeParams)) {
+            query.put("ComposeParams", request.composeParams);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.storyboardId)) {
+            query.put("StoryboardId", request.storyboardId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "SubmitStoryboardCompose"),
+            new TeaPair("version", "2026-07-07"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new SubmitStoryboardComposeResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Submits a video composition task.</p>
+     * 
+     * @param request SubmitStoryboardComposeRequest
+     * @return SubmitStoryboardComposeResponse
+     */
+    public SubmitStoryboardComposeResponse submitStoryboardCompose(SubmitStoryboardComposeRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.submitStoryboardComposeWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Submits materials for batch generation.</p>
+     * 
+     * @param request SubmitStoryboardMaterialGenerateRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return SubmitStoryboardMaterialGenerateResponse
+     */
+    public SubmitStoryboardMaterialGenerateResponse submitStoryboardMaterialGenerateWithOptions(SubmitStoryboardMaterialGenerateRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.generateType)) {
+            query.put("GenerateType", request.generateType);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.materialIds)) {
+            query.put("MaterialIds", request.materialIds);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.storyboardId)) {
+            query.put("StoryboardId", request.storyboardId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "SubmitStoryboardMaterialGenerate"),
+            new TeaPair("version", "2026-07-07"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new SubmitStoryboardMaterialGenerateResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Submits materials for batch generation.</p>
+     * 
+     * @param request SubmitStoryboardMaterialGenerateRequest
+     * @return SubmitStoryboardMaterialGenerateResponse
+     */
+    public SubmitStoryboardMaterialGenerateResponse submitStoryboardMaterialGenerate(SubmitStoryboardMaterialGenerateRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.submitStoryboardMaterialGenerateWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
      * <p>Submits a storyboard shot script generation task.</p>
      * 
      * @param request SubmitStoryboardScriptGenerateRequest
@@ -2768,6 +2912,62 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public SubmitStoryboardScriptGenerateResponse submitStoryboardScriptGenerate(SubmitStoryboardScriptGenerateRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.submitStoryboardScriptGenerateWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Submits batch storyboard generation.</p>
+     * 
+     * @param request SubmitStoryboardShotGenerateRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return SubmitStoryboardShotGenerateResponse
+     */
+    public SubmitStoryboardShotGenerateResponse submitStoryboardShotGenerateWithOptions(SubmitStoryboardShotGenerateRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.mode)) {
+            query.put("Mode", request.mode);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.params)) {
+            query.put("Params", request.params);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.shotIds)) {
+            query.put("ShotIds", request.shotIds);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.storyboardId)) {
+            query.put("StoryboardId", request.storyboardId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "SubmitStoryboardShotGenerate"),
+            new TeaPair("version", "2026-07-07"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new SubmitStoryboardShotGenerateResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Submits batch storyboard generation.</p>
+     * 
+     * @param request SubmitStoryboardShotGenerateRequest
+     * @return SubmitStoryboardShotGenerateResponse
+     */
+    public SubmitStoryboardShotGenerateResponse submitStoryboardShotGenerate(SubmitStoryboardShotGenerateRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.submitStoryboardShotGenerateWithOptions(request, runtime);
     }
 
     /**
@@ -3546,5 +3746,109 @@ public class Client extends com.aliyun.teaopenapi.Client {
     public UpdateProjectResponse updateProject(UpdateProjectRequest request) throws Exception {
         com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
         return this.updateProjectWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Modifies materials.</p>
+     * 
+     * @param request UpdateStoryboardMaterialRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateStoryboardMaterialResponse
+     */
+    public UpdateStoryboardMaterialResponse updateStoryboardMaterialWithOptions(UpdateStoryboardMaterialRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.materials)) {
+            query.put("Materials", request.materials);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.storyboardId)) {
+            query.put("StoryboardId", request.storyboardId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateStoryboardMaterial"),
+            new TeaPair("version", "2026-07-07"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateStoryboardMaterialResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Modifies materials.</p>
+     * 
+     * @param request UpdateStoryboardMaterialRequest
+     * @return UpdateStoryboardMaterialResponse
+     */
+    public UpdateStoryboardMaterialResponse updateStoryboardMaterial(UpdateStoryboardMaterialRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.updateStoryboardMaterialWithOptions(request, runtime);
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Updates a shot.</p>
+     * 
+     * @param request UpdateStoryboardShotRequest
+     * @param runtime runtime options for this request RuntimeOptions
+     * @return UpdateStoryboardShotResponse
+     */
+    public UpdateStoryboardShotResponse updateStoryboardShotWithOptions(UpdateStoryboardShotRequest request, com.aliyun.teautil.models.RuntimeOptions runtime) throws Exception {
+        com.aliyun.teautil.Common.validateModel(request);
+        java.util.Map<String, Object> query = new java.util.HashMap<>();
+        if (!com.aliyun.teautil.Common.isUnset(request.durationSeconds)) {
+            query.put("DurationSeconds", request.durationSeconds);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.shotDesc)) {
+            query.put("ShotDesc", request.shotDesc);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.shotId)) {
+            query.put("ShotId", request.shotId);
+        }
+
+        if (!com.aliyun.teautil.Common.isUnset(request.storyboardId)) {
+            query.put("StoryboardId", request.storyboardId);
+        }
+
+        com.aliyun.teaopenapi.models.OpenApiRequest req = com.aliyun.teaopenapi.models.OpenApiRequest.build(TeaConverter.buildMap(
+            new TeaPair("query", com.aliyun.openapiutil.Client.query(query))
+        ));
+        com.aliyun.teaopenapi.models.Params params = com.aliyun.teaopenapi.models.Params.build(TeaConverter.buildMap(
+            new TeaPair("action", "UpdateStoryboardShot"),
+            new TeaPair("version", "2026-07-07"),
+            new TeaPair("protocol", "HTTPS"),
+            new TeaPair("pathname", "/"),
+            new TeaPair("method", "POST"),
+            new TeaPair("authType", "AK"),
+            new TeaPair("style", "RPC"),
+            new TeaPair("reqBodyType", "formData"),
+            new TeaPair("bodyType", "json")
+        ));
+        return TeaModel.toModel(this.callApi(params, req, runtime), new UpdateStoryboardShotResponse());
+    }
+
+    /**
+     * <b>summary</b> : 
+     * <p>Updates a shot.</p>
+     * 
+     * @param request UpdateStoryboardShotRequest
+     * @return UpdateStoryboardShotResponse
+     */
+    public UpdateStoryboardShotResponse updateStoryboardShot(UpdateStoryboardShotRequest request) throws Exception {
+        com.aliyun.teautil.models.RuntimeOptions runtime = new com.aliyun.teautil.models.RuntimeOptions();
+        return this.updateStoryboardShotWithOptions(request, runtime);
     }
 }
