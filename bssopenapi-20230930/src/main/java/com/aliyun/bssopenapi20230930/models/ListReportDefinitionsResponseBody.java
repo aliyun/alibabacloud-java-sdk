@@ -6,6 +6,9 @@ import com.aliyun.tea.*;
 public class ListReportDefinitionsResponseBody extends TeaModel {
     /**
      * <p>The metadata of the response structure.</p>
+     * 
+     * <strong>example:</strong>
+     * <p>{}</p>
      */
     @NameInMap("Metadata")
     public Object metadata;
@@ -56,7 +59,7 @@ public class ListReportDefinitionsResponseBody extends TeaModel {
 
     public static class ListReportDefinitionsResponseBodyReportDefinitions extends TeaModel {
         /**
-         * <p>The start billing cycle for data push. After a successful subscription, the system automatically pushes data from the start billing cycle to the current time. This parameter is invalid for monthly bill PDF subscriptions and historical data is not pushed again. Data for up to the last year can be pushed.</p>
+         * <p>The start billing cycle for data push. After the subscription succeeds, the system automatically pushes data from the start billing cycle to the current time. This parameter is invalid for monthly bill PDF subscriptions and does not trigger a re-push of historical data. Data for up to the last year can be pushed.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-05</p>
@@ -74,7 +77,7 @@ public class ListReportDefinitionsResponseBody extends TeaModel {
         public String ossBucketName;
 
         /**
-         * <p>The UID of the OSS bucket owner. Specify this parameter if the subscription is made by a bidder or reseller and data needs to be pushed to the OSS bucket of a RAM user. The target account must be a RAM user of the calling account and must be granted the AliyunConsumeDump2OSSRole permission. Regular users do not need to specify this parameter. By default, the calling account is used.</p>
+         * <p>The UID of the OSS owner that stores the files. Specify this parameter if the subscription is made by a BID or reseller and the data needs to be pushed to the OSS bucket of a RAM user. The RAM user must be a subordinate account of the calling account and must be granted the AliyunConsumeDump2OSSRole permission. Regular users do not need to specify this parameter. The default value is the calling account.</p>
          * 
          * <strong>example:</strong>
          * <p>1234567812345678</p>
@@ -101,7 +104,7 @@ public class ListReportDefinitionsResponseBody extends TeaModel {
         public String reportSourceName;
 
         /**
-         * <p>The type of the subscription source, such as OSS or MC.</p>
+         * <p>The subscription source.</p>
          * 
          * <strong>example:</strong>
          * <p>OSS</p>

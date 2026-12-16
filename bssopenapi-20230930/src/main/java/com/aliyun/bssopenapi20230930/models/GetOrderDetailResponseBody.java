@@ -361,6 +361,13 @@ public class GetOrderDetailResponseBody extends TeaModel {
         @NameInMap("Currency")
         public String currency;
 
+        /**
+         * <strong>example:</strong>
+         * <p>7.42372</p>
+         */
+        @NameInMap("ExchangeRate")
+        public String exchangeRate;
+
         @NameInMap("ExtendInfos")
         public java.util.Map<String, String> extendInfos;
 
@@ -417,6 +424,27 @@ public class GetOrderDetailResponseBody extends TeaModel {
 
         @NameInMap("RelatedOrderId")
         public String relatedOrderId;
+
+        /**
+         * <strong>example:</strong>
+         * <p>HKD</p>
+         */
+        @NameInMap("SettleCurrency")
+        public String settleCurrency;
+
+        /**
+         * <strong>example:</strong>
+         * <p>104.45</p>
+         */
+        @NameInMap("SettleTaxFee")
+        public String settleTaxFee;
+
+        /**
+         * <strong>example:</strong>
+         * <p>8.56</p>
+         */
+        @NameInMap("SettleTotalPayFee")
+        public String settleTotalPayFee;
 
         @NameInMap("SubOrderId")
         public String subOrderId;
@@ -484,6 +512,14 @@ public class GetOrderDetailResponseBody extends TeaModel {
         }
         public String getCurrency() {
             return this.currency;
+        }
+
+        public GetOrderDetailResponseBodyDataOrderListOrder setExchangeRate(String exchangeRate) {
+            this.exchangeRate = exchangeRate;
+            return this;
+        }
+        public String getExchangeRate() {
+            return this.exchangeRate;
         }
 
         public GetOrderDetailResponseBodyDataOrderListOrder setExtendInfos(java.util.Map<String, String> extendInfos) {
@@ -636,6 +672,30 @@ public class GetOrderDetailResponseBody extends TeaModel {
         }
         public String getRelatedOrderId() {
             return this.relatedOrderId;
+        }
+
+        public GetOrderDetailResponseBodyDataOrderListOrder setSettleCurrency(String settleCurrency) {
+            this.settleCurrency = settleCurrency;
+            return this;
+        }
+        public String getSettleCurrency() {
+            return this.settleCurrency;
+        }
+
+        public GetOrderDetailResponseBodyDataOrderListOrder setSettleTaxFee(String settleTaxFee) {
+            this.settleTaxFee = settleTaxFee;
+            return this;
+        }
+        public String getSettleTaxFee() {
+            return this.settleTaxFee;
+        }
+
+        public GetOrderDetailResponseBodyDataOrderListOrder setSettleTotalPayFee(String settleTotalPayFee) {
+            this.settleTotalPayFee = settleTotalPayFee;
+            return this;
+        }
+        public String getSettleTotalPayFee() {
+            return this.settleTotalPayFee;
         }
 
         public GetOrderDetailResponseBodyDataOrderListOrder setSubOrderId(String subOrderId) {
