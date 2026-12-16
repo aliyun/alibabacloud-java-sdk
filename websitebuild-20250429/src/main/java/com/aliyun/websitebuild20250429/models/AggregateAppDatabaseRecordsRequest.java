@@ -5,7 +5,7 @@ import com.aliyun.tea.*;
 
 public class AggregateAppDatabaseRecordsRequest extends TeaModel {
     /**
-     * <p>The business ID of the target site. Specify a site that the current account has permissions to manage and for which standard CMS has been initialized.</p>
+     * <p>The business ID of the target site. Specify a site that the current account has permissions to manage and for which standard CMS is initialized.</p>
      * 
      * <strong>example:</strong>
      * <p>WS20261215090000000001</p>
@@ -23,7 +23,7 @@ public class AggregateAppDatabaseRecordsRequest extends TeaModel {
     public String distinctField;
 
     /**
-     * <p>The list of filter conditions. Each condition specifies the Field, Op, and Value parameters.</p>
+     * <p>The list of filter conditions. Each condition specifies a field (Field), an operator (Op), and a comparison value (Value).</p>
      */
     @NameInMap("Filters")
     public java.util.List<java.util.Map<String, ?>> filters;
@@ -44,7 +44,7 @@ public class AggregateAppDatabaseRecordsRequest extends TeaModel {
     public Boolean includeDeleted;
 
     /**
-     * <p>The maximum number of rows to return in the statistics result. The maximum value is 2000.</p>
+     * <p>The maximum number of rows to return in the aggregation results. Maximum value: 2000.</p>
      * 
      * <strong>example:</strong>
      * <p>100</p>
@@ -59,7 +59,12 @@ public class AggregateAppDatabaseRecordsRequest extends TeaModel {
     public java.util.List<java.util.Map<String, ?>> metrics;
 
     /**
-     * <p>The statistics mode. group_agg performs grouping and aggregation by field, distinct_values is used to deduplicate values, and jsonb_specs_summary summarizes product specifications.</p>
+     * <p>The statistical method. Valid values:</p>
+     * <ul>
+     * <li>group_agg: Performs grouping and aggregation by field.</li>
+     * <li>distinct_values: Queries values to deduplicate.</li>
+     * <li>jsonb_specs_summary: Summarizes product specifications.</li>
+     * </ul>
      * 
      * <strong>example:</strong>
      * <p>group_agg</p>
@@ -68,7 +73,7 @@ public class AggregateAppDatabaseRecordsRequest extends TeaModel {
     public String mode;
 
     /**
-     * <p>The name of the site content table in lowercase. The available options depend on the operation. For example, products represents items.</p>
+     * <p>The name of the site content table. Use lowercase letters for the table name. The valid values depend on the operation. For example, products represents products.</p>
      * 
      * <strong>example:</strong>
      * <p>products</p>

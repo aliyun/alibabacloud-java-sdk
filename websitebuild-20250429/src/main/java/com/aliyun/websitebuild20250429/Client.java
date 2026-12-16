@@ -10837,7 +10837,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Atomically saves site products, category associations, and SKUs.</p>
+     * <p>Atomically saves a site product, its category associations, and SKUs.</p>
      * 
      * @param tmpReq SaveAppProductAtomicRequest
      * @param runtime runtime options for this request RuntimeOptions
@@ -10915,7 +10915,7 @@ public class Client extends com.aliyun.teaopenapi.Client {
 
     /**
      * <b>summary</b> : 
-     * <p>Atomically saves site products, category associations, and SKUs.</p>
+     * <p>Atomically saves a site product, its category associations, and SKUs.</p>
      * 
      * @param request SaveAppProductAtomicRequest
      * @return SaveAppProductAtomicResponse

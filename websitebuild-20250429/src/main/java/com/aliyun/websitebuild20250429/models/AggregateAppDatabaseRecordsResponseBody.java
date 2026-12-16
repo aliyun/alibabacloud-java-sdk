@@ -14,7 +14,7 @@ public class AggregateAppDatabaseRecordsResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The statistics result of the site content records.</p>
+     * <p>The aggregation results of the site content records.</p>
      */
     @NameInMap("Data")
     public AggregateAppDatabaseRecordsResponseBodyData data;

@@ -14,7 +14,7 @@ public class SaveAppProductAtomicResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The result of saving the product along with its categories and specifications in a single transaction.</p>
+     * <p>The result of saving the product, its categories, and its specifications in a single transaction.</p>
      */
     @NameInMap("Data")
     public SaveAppProductAtomicResponseBodyData data;
@@ -23,13 +23,13 @@ public class SaveAppProductAtomicResponseBody extends TeaModel {
      * <p>The error message returned when the request fails.</p>
      * 
      * <strong>example:</strong>
-     * <p>No permission to access the target site</p>
+     * <p>No permissions to access the target site</p>
      */
     @NameInMap("Message")
     public String message;
 
     /**
-     * <p>The unique identifier of the request, which can be used for troubleshooting.</p>
+     * <p>The unique identifier of the request. You can use this ID for troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>2BF206B1-8ACB-48D1-9578-3BEF56881FC9</p>
@@ -93,7 +93,7 @@ public class SaveAppProductAtomicResponseBody extends TeaModel {
 
     public static class SaveAppProductAtomicResponseBodyData extends TeaModel {
         /**
-         * <p>Indicates whether a new record was created.</p>
+         * <p>Indicates whether a record was created.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -102,7 +102,7 @@ public class SaveAppProductAtomicResponseBody extends TeaModel {
         public Boolean created;
 
         /**
-         * <p>The saved product primary record.</p>
+         * <p>The saved product main record.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;id&quot;:&quot;c45ac3e8-e885-4b8f-91c9-b5b9a3103c21&quot;,&quot;title&quot;:&quot;Recycled paper bag&quot;,&quot;slug&quot;:&quot;paper-bag&quot;,&quot;status&quot;:&quot;draft&quot;,&quot;revision&quot;:3}</p>
@@ -111,19 +111,19 @@ public class SaveAppProductAtomicResponseBody extends TeaModel {
         public java.util.Map<String, ?> product;
 
         /**
-         * <p>The product-category association records returned by this save operation.</p>
+         * <p>The product-category association records returned in this save operation.</p>
          */
         @NameInMap("ProductCategoryLinks")
         public java.util.List<java.util.Map<String, ?>> productCategoryLinks;
 
         /**
-         * <p>The SKU records returned by this save operation.</p>
+         * <p>The SKU records returned in this save operation.</p>
          */
         @NameInMap("ProductSkus")
         public java.util.List<java.util.Map<String, ?>> productSkus;
 
         /**
-         * <p>The record version number after the operation is completed, which can be used for the next version check.</p>
+         * <p>The record version number after the operation is completed. You can use this version number for the next version check.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>

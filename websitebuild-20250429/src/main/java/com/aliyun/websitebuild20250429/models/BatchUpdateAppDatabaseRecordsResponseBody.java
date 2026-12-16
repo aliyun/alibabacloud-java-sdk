@@ -14,7 +14,7 @@ public class BatchUpdateAppDatabaseRecordsResponseBody extends TeaModel {
     public String code;
 
     /**
-     * <p>The results of the batch update of site content records.</p>
+     * <p>The result of batch updating site content records.</p>
      */
     @NameInMap("Data")
     public BatchUpdateAppDatabaseRecordsResponseBodyData data;
@@ -23,13 +23,13 @@ public class BatchUpdateAppDatabaseRecordsResponseBody extends TeaModel {
      * <p>The error message returned when the request fails.</p>
      * 
      * <strong>example:</strong>
-     * <p>You are not authorized to access the target site</p>
+     * <p>No permissions to access the target site</p>
      */
     @NameInMap("Message")
     public String message;
 
     /**
-     * <p>The unique identifier of the request. You can use this ID to troubleshoot issues.</p>
+     * <p>The unique identifier of the request. You can use this ID for troubleshooting.</p>
      * 
      * <strong>example:</strong>
      * <p>2BF206B1-8ACB-48D1-9578-3BEF56881FC9</p>
@@ -38,7 +38,7 @@ public class BatchUpdateAppDatabaseRecordsResponseBody extends TeaModel {
     public String requestId;
 
     /**
-     * <p>Indicates whether the request was successful. For batch operations, also check the processing result of each record.</p>
+     * <p>Indicates whether the request is successful. For batch operations, also check the processing result of each record.</p>
      * 
      * <strong>example:</strong>
      * <p>true</p>
@@ -93,7 +93,7 @@ public class BatchUpdateAppDatabaseRecordsResponseBody extends TeaModel {
 
     public static class BatchUpdateAppDatabaseRecordsResponseBodyData extends TeaModel {
         /**
-         * <p>The number of records that were successfully updated.</p>
+         * <p>The number of records that are successfully updated.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -102,13 +102,13 @@ public class BatchUpdateAppDatabaseRecordsResponseBody extends TeaModel {
         public Integer affectedCount;
 
         /**
-         * <p>The records that failed to be updated, including the original index, record ID, and cause of failure.</p>
+         * <p>The list of records that fail to be updated, including the original index, record identifier, and cause of failure.</p>
          */
         @NameInMap("FailedItems")
         public java.util.List<java.util.Map<String, ?>> failedItems;
 
         /**
-         * <p>The UUIDs of the records that were successfully updated.</p>
+         * <p>The UUIDs of the records that are successfully updated.</p>
          */
         @NameInMap("UpdatedIds")
         public java.util.List<String> updatedIds;
